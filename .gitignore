@@ -5,3 +5,5 @@
 !/tools/
 !/tools/sstp/
 !/tools/sstp/**
+!/diary/
+!/diary/**
