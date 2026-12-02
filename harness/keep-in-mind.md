@@ -1,0 +1,6 @@
+- Before changing a file, consider whether the user explicitly permitted the change.
+- Consider whether the user's words are an example or a decision.
+- Consider whether the change solves the root cause.
+- Consider whether it matches existing similar documents in language, format, number of items and level of description.
+- Consider what it ought to be, not merely what it is.
+- When in doubt, ask the user.
