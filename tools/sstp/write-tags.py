@@ -21,6 +21,7 @@ appending the tags to the script is the caller's job, e.g.
   write-tags.py e >> script.txt
 Exit codes: 0 ok, 2 usage error.
 Self-contained: no shared module."""
+import re
 import sys
 
 
@@ -35,7 +36,7 @@ def build_tags(args):
         elif a == "e":
             out.append("\\e")
         elif a == "surface" and i + 1 < len(args) \
-                and args[i + 1].lstrip("-").isdigit():
+                and re.fullmatch(r"-?[0-9]+", args[i + 1]):
             out.append(f"\\s[{args[i + 1]}]")
             i += 1
         elif a == "wait" and i + 1 < len(args) and args[i + 1].isdigit():
