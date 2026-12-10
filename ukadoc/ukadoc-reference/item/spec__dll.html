@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLL共通仕様 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec.html">規格</a> ／ DLL共通仕様</div>
+</header>
+<h1>DLL共通仕様 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/dll.md">spec/dll.md</a></div>
+<h2>書式</h2>
+<div class="syntax">DLL共通仕様</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="dll共通仕様">DLL共通仕様</h3>
+<p>本仕様は、SHIORI、SAORI、その他の伺かシステムで使用されるDLLモジュールの共通インターフェースを定義するものである。</p>
+<h3 id="メモリ管理">メモリ管理</h3>
+<p>引数／戻り値の受け渡しは全て Windows の Global Memory を使用して行う。具体的には以下の手順で処理を行う：</p>
+<ul>
+<li>ベースウェアは GlobalAlloc() に GMEM_FIXED フラグを指定してメモリを確保し、データを書き込む</li>
+<li>モジュールは受け取った HGLOBAL を (char\*) にキャストして直接データにアクセスする</li>
+<li>モジュールは len パラメータを参照してデータ長を取得し、必要なデータを読み込む</li>
+<li>モジュールは GlobalFree() でメモリを解放する</li>
+<li>処理結果を返す場合、モジュールは新たに GlobalAlloc() で GMEM_FIXED 指定のメモリを確保する</li>
+<li>モジュールは確保したメモリに結果を書き込み、len に新しいデータ長を設定する</li>
+<li>ベースウェアは返却されたメモリハンドルを使用後に GlobalFree() で解放する</li>
+</ul>
+<p>注意点：</p>
+<ul>
+<li>GMEM_FIXED フラグ使用時は GlobalLock()/GlobalUnlock() が不要である</li>
+<li>HGLOBAL を (char\*) にキャストすることで直接メモリアクセスが可能である</li>
+<li>渡されたメモリはNULL終端が保証されていないため、必ずlenパラメータを参照してアクセス範囲を制限する</li>
+<li>戻り値用のメモリは、ベースウェアの実装に依存せず堅牢な動作を保証するため、lenより1バイト多く確保してゼロ終端することが望ましい</li>
+</ul>
+<h3 id="request関数">request関数</h3>
+<pre><code>extern "C" __declspec(dllexport) HGLOBAL __cdecl request(HGLOBAL h, long *len);</code></pre>
+<p>全てのリクエストは request という唯一の関数で行われる。request関数は伺かモジュールの主要なインターフェースであり、ベースウェアからの全ての要求を処理する。</p>
+<p>リクエストデータの形式はHTTPやSSTPのヘッダ形式を参考に設計されており、以下の規則に従う：</p>
+<ul>
+<li>全ての行はCR+LF（0x0D, 0x0A）で区切られる</li>
+<li>1行目にはコマンド名とプロトコルバージョンを記載する</li>
+<li>2行目以降は「ヘッダ名: 値」の形式で任意の数のヘッダが続く</li>
+<li>ヘッダ部の終端はCR+LFを2つ連続して配置（空行の追加）することで示す</li>
+<li>文字エンコーディングはヘッダで指定された方式（一般的にはUTF-8かデフォルトのOEM codepage）に従う</li>
+</ul>
+<h3 id="ライフサイクル関数">ライフサイクル関数</h3>
+<p>DLLロード時およびアンロード時に以下の関数がコールされる。</p>
+<h4 id="loadu関数">loadu関数</h4>
+<pre><code>extern "C" __declspec(dllexport) BOOL __cdecl loadu(HGLOBAL h, long len);</code></pre>
+<p>モジュールの初期化を行う関数。<br>
+第1引数のグローバルメモリにはモジュールのディレクトリパスが<em>UTF-8エンコーディング</em>で格納される。</p>
+<p>SSP 2.6.92 (2025/1/16) より実装された。それより前はloadのみの実装である。</p>
+<p>処理内容の例：</p>
+<ul>
+<li>渡されたパスをカレントディレクトリとして、必要なデータファイルを読み込む</li>
+<li>モジュールの動作に必要なリソースを初期化する</li>
+<li>必要に応じてログファイルやデータベースの初期化を行う</li>
+</ul>
+<p>注意点：</p>
+<ul>
+<li>文字列データが不要な場合でも、渡されたグローバルメモリは必ず解放する</li>
+<li>初期化に成功した場合は TRUE を、失敗した場合は FALSE を返却する</li>
+<li>本関数はベースウェアによって優先的に使用される</li>
+</ul>
+<h5 id="load関数">load関数</h5>
+<pre><code>extern "C" __declspec(dllexport) BOOL __cdecl load(HGLOBAL h, long len);</code></pre>
+<p>loadu関数の従来版。<br>
+第1引数のモジュールディレクトリパスがデフォルトのOEM codepage（日本語環境ではCP932）でエンコードされている以外は、loadu関数と同じ仕様。</p>
+<p>注意点：</p>
+<ul>
+<li>loadu関数が実装されていない場合のフォールバック先として使用される</li>
+<li>互換性確保のため、loadとloaduの両方を実装し、loaduで初期化済の時にloadも呼ばれた場合は無視するのが望ましい</li>
+<li>Unicode対応のためには、受け取ったパスを適切にワイド文字列に変換する必要がある</li>
+</ul>
+<h5 id="unload関数">unload関数</h5>
+<pre><code>extern "C" __declspec(dllexport) BOOL __cdecl unload();</code></pre>
+<p>モジュールの終了処理を行う関数。モジュールのアンロード時にベースウェアから呼び出される。</p>
+<p>実装すべき処理：</p>
+<ul>
+<li>CreateFile 等で開いたファイルハンドルを解放する</li>
+<li>CreateMutex 等で作成した同期オブジェクトを解放する</li>
+<li>CreateThread 等で作成したスレッドの終了を待機し、後処理を行う</li>
+<li>その他、モジュールが確保した全てのシステムリソースを解放する</li>
+</ul>
+<p>戻り値は現在は使用されていないが、将来の拡張性を考慮して TRUE を返却することが望ましい。</p>
+<h3 id="マルチインスタンス用関数任意">マルチインスタンス用関数（任意）</h3>
+<p><code>load</code> / <code>request</code> / <code>unload</code> は、1 つの DLL につき 1 つのインスタンスしか持てない。1 つのプロセスで同じ DLL から複数のインスタンスを作りたいベースウェアのために、インスタンスを id で区別する次の関数を、<strong>任意で</strong>実装できる。実装しなくてもモジュールとして成立し、これらを呼ばないベースウェアでも従来どおり動く。</p>
+<pre><code>extern "C" __declspec(dllexport) long __cdecl multi_loadu(HGLOBAL h, long len);
+extern "C" __declspec(dllexport) long __cdecl multi_load(HGLOBAL h, long len);
+extern "C" __declspec(dllexport) BOOL __cdecl multi_unload(long id);
+extern "C" __declspec(dllexport) HGLOBAL __cdecl multi_request(long id, HGLOBAL h, long *len);</code></pre>
+<ul>
+<li><strong>multi_loadu / multi_load</strong>: <code>loadu</code> / <code>load</code> と同じ引数で、新しいインスタンスを作る。モジュールのディレクトリパスの文字コードも <code>loadu</code>（UTF-8）と <code>load</code>（デフォルトの OEM codepage）のとおり。戻り値はそのインスタンスを指す id（1 以上の整数）で、失敗したときは <code>-1</code> を返すことが望ましい。ベースウェアは 0 以下の戻り値を失敗として扱う。メモリの解放も <code>loadu</code> / <code>load</code> と同じく、モジュールが行う</li>
+<li><strong>multi_unload</strong>: id で指したインスタンスを終了する。戻り値は成功で TRUE、存在しない id では FALSE</li>
+<li><strong>multi_request</strong>: id で指したインスタンスへ <code>request</code> と同じ形式のリクエストを渡す。存在しない id では NULL を返す</li>
+</ul>
+<p>注意点：</p>
+<ul>
+<li>id の 0 は従来の <code>load</code> / <code>request</code> / <code>unload</code> が扱うインスタンスに割り当てられている。<code>multi_load*</code> が 0 を返してはならない</li>
+<li>従来の関数とマルチインスタンス用の関数は、同じ DLL に両方実装できる。両者のインスタンスは別のものとして扱う</li>
+<li>YAYA の <code>multi_load*</code> は辞書の読み込みに失敗しても id を返す（<code>load</code> が常に TRUE を返すのと同じで、失敗の確認には <code>CI_check_failed</code> を使う）</li>
+<li>SSP はこれらの関数を使用しない（SSP 以外のベースウェア向けの仕様である）</li>
+</ul>
+<h3 id="yaya-固有の関数">YAYA 固有の関数</h3>
+<p>次の関数は YAYA（<code>yaya.dll</code>）が独自に実装している。デバッグ用のチェックツールとの連携に使うもので、SHIORI の仕様には含まれない。他のモジュールが実装する必要はなく、ベースウェアも呼ばなくてよい。</p>
+<div class="admonition admonition-note"><p class="admonition-title">注</p><p>仕様は YAYA の都合で変わることがある。<code>multi_</code> 付きの関数は前節のマルチインスタンス用関数と同様に、id で指したインスタンスに対して動く。</p></div>
+<h4 id="ci_check_failed関数">CI_check_failed関数</h4>
+<pre><code>extern "C" __declspec(dllexport) BOOL __cdecl CI_check_failed(void);
+extern "C" __declspec(dllexport) BOOL __cdecl multi_CI_check_failed(long id);</code></pre>
+<p>辞書の読み込みに失敗して、動作を抑止している状態、または緊急モードになっているときに TRUE を返す。存在しない id（<code>multi_</code> 版）や、<code>load</code> 前は FALSE を返す。</p>
+<h4 id="set_loghandler関数">Set_loghandler関数</h4>
+<pre><code>extern "C" __declspec(dllexport) void __cdecl Set_loghandler(void (*loghandler)(const wchar_t *str, int mode, int id));
+extern "C" __declspec(dllexport) void __cdecl multi_Set_loghandler(long id, void (*loghandler)(const wchar_t *str, int mode, int id));</code></pre>
+<p>YAYA のログを受け取るコールバック関数を登録する。登録するとログの出力が有効になる。<code>multi_</code> 版は <code>multi_load*</code> で作ったあとのインスタンスにだけ登録でき、存在しない id では何もしない。</p>
+<p>コールバックの引数は次のとおり。</p>
+<ul>
+<li><strong>str</strong>: ログの文字列（UTF-16）。<code>mode</code> が制御用の値のときは空文字列</li>
+<li><strong>mode</strong>: ログの種別または制御の値</li>
+<li><strong>id</strong>: ログのメッセージ番号（インスタンスの id ではない）</li>
+</ul>
+<p><code>mode</code> の値は次のとおり。</p>
+<ul>
+<li><strong>0</strong>: 情報</li>
+<li><strong>1</strong>: 致命的なエラー</li>
+<li><strong>2</strong>: エラー</li>
+<li><strong>3</strong>: 警告</li>
+<li><strong>4</strong>: 注記</li>
+<li><strong>6</strong>: ログの終了</li>
+<li><strong>16 / 17 / 32</strong>: 以降のログのマルチバイト文字の文字コードの通知。16 が Shift_JIS、17 が UTF-8、32 が OS のデフォルト。ログの最初に 1 回呼ばれる</li>
+</ul>
+<p>コールバックは <code>load</code> / <code>request</code> / <code>unload</code> を呼んだスレッドで呼ばれる。</p>
+<h4 id="logsend関数">logsend関数</h4>
+<pre><code>extern "C" __declspec(dllexport) BOOL __cdecl logsend(long hwnd);</code></pre>
+<p>Windows の DLL 版だけが持つ。ログを <code>WM_COPYDATA</code> で受け取るウィンドウのハンドル（HWND）を渡す。常に TRUE を返す。<code>Set_loghandler</code> でコールバックを登録しているときは、そちらが優先される。</p>
+<p><code>WM_COPYDATA</code> の <code>dwData</code> には <code>Set_loghandler</code> の <code>mode</code> と同じ値、<code>lpData</code> にはログの文字列（UTF-16、NUL 終端）が入る。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec.html">規格</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__update-file__generation.html">生成処理</a></span><span><a href="../category/spec.html">目次へ</a></span><span>次: <a href="../item/spec__headline.html">HEADLINE/2.0</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

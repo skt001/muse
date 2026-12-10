@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>developer_options.txt | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__install__developer_options.txt.html">developer_options.txt</a> ／ developer_options.txt</div>
+</header>
+<h1>developer_options.txt <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ developer_options.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/install/developer_options.txt/introduction_developeroptions.txt.md">descript/install/developer_options.txt/introduction_developeroptions.txt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">developer_options.txt</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p><a href="../item/manual__update.html">ファイル構成「ネットワーク更新」</a>・<a href="../item/manual__install.html">ファイル構成「インストール」</a>のページも参考に。</p>
+<p>SSPがアーカイブやネットワーク更新情報ファイルの作成時に、対象とするファイルにオプションを設定するためのもの。<br>
+SSPにゴーストなどのパッケージのフォルダをD&amp;Dすることで、アーカイブ（.nar）やupdateファイル（updates2.dau）を作成する機能があるが、その機能の実行時に参照される。<br>
+従って原則的には他のツール、「そだて」や「ゴースト配布系自動化システム」を使ってそれらのファイルを作成した場合は<em>全く無関係</em>なので注意。<br>
+例外として、「さとりすと」のようにdeveloper_options.txtを読み取って利用する機能が実装されているものもある。</p>
+<h3 id="注意点">注意点</h3>
+<p>設定は一つの対象（ファイル・フォルダ）に対して<em>1行で行う</em>事に注意。例えば以下のような記述を行うと、<em>後ろ（下）で行っている設定だけが反映されて、nonarオプションが無効</em>になる。</p>
+<pre><code>ghost/master/profile/,nonar
+ghost/master/profile/,noupdate</code></pre>
+<p>二つのオプションを指定する場合、正しくは先述の通り</p>
+<pre><code>ghost/master/profile/,nonar,noupdate</code></pre>
+<p>とする。</p>
+<h2>使用例</h2>
+<pre><code>ghost/master/savedata.txt,noupdate
+shell/old/,nonar
+ghost/master/profile/,nonar,noupdate</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__update.html">ネットワーク更新</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__install.html">インストール</a> <span class="count">ファイル構成</span></li><li><a href="../category/descript__install__developer_options.txt.html">developer_options.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__install__delete.txt__entry.html">相対パス</a></span><span><a href="../category/descript__install__developer_options.txt.html">目次へ</a></span><span>次: <a href="../item/descript__install__developer_options.txt__entry.html">相対パス,オプション1,オプション2,...</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メッセージ書式の違い | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/differences.html">原典間の違い</a> ／ メッセージ書式の違い</div></header>
+<h1>メッセージ書式の違い <span class="tag">[原典間の違い]</span></h1>
+<div class="meta"><strong>分類:</strong> 原典間の違い<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/#message-format">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>message ::= [tags] [source] command parameters crlf</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>メッセージ書式の主な違いは次のとおりです。表記は各原典の該当節の記述によります。</p><ul><li><strong>メッセージタグ</strong>: RFC 1459 と RFC 2812 のメッセージ書式にタグ（<code>@</code> で始まる要素）はありません。modern の書式はタグ要素を含む形です。</li><li><strong>長さ</strong>: RFC 1459・RFC 2812 ともに「512 characters including CR-LF（510 最大）」と規定します。modern は「ほとんどのサーバーが 512 バイトに制限する」ことと併せて、タグ実装では追加バイト数（クライアント 8191・サーバー 4096）を認めると定めます。</li><li><strong>引数の数</strong>: RFC 1459 は「up to 15」、RFC 2812 は「maximum of fifteen (15)」です。modern の ABNF は <code>*14( SPACE middle ) [ SPACE ":" trailing ]</code> 相当の形でなく、要素の列として説明されます（詳細は項目ページの説明を参照）。</li><li><strong>コロンの16進表記</strong>: RFC 1459 と RFC 2812 はプレフィックスの冒頭コロンを <code>0x3b</code> と記していますが、modern は <code>0x3A</code> と記しています（<code>:</code> の ASCII コードは 0x3A で、両 RFC の 0x3b は誤記とみられます）。本リファレンスでは原典表記のまま引用し、この注記を付けています。</li><li><strong>空白の数</strong>: RFC 1459 は「one (or more)」、RFC 2812 は「one ASCII space character each」とし、modern は「one or more ASCII SPACE」とします。</li></ul>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/differences.html">原典間の違い</a> <span class="count">（目次）</span></li><li><a href="../item/message-format.html">Message Format（メッセージ書式）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/core-tags-syntax.html">Tags（メッセージタグの書式）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/core-source.html">Source（送信元）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/diff-005.html">005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT）</a></span><span><a href="../category/differences.html">目次へ</a></span><span>次: <a href="../item/diff-casemapping.html">casemapping 対象文字の違い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![open,textareabox,ID,表示時間,テキスト,オプション,...] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__open.html">オープンコマンド</a> ／ \![open,textareabox,ID,表示時間,テキスト,オプション,...]</div>
+</header>
+<h1><code>\![open,textareabox,ID,表示時間,テキスト,オプション,...]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> オープンコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ オープンコマンド<br>
+<strong>対応:</strong> SSP 2.9.10<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/open/bang-open-textareabox-ID.md">list/sakura-script/open/bang-open-textareabox-ID.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![open,textareabox,ID,表示時間,テキスト,オプション,...]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>open</code></td></tr><tr><td><code>textareabox</code></td></tr><tr><td><code>ID</code></td></tr><tr><td><code>表示時間</code></td></tr><tr><td><code>テキスト</code></td></tr><tr><td><code>オプション</code></td></tr><tr><td><code>...</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>複数行の入力ボックス(textareabox)を開く。<br>
+決定時(OKボタンを押すか、Ctrl+Enter)にSHIORIイベント<a href="../item/shiori-event__inputbox__OnTextAreaInput.html">OnTextAreaInput</a>が発生する。Enterキーは改行になる。<br>
+表示時間を過ぎた(タイムアウトした)場合と、閉じるボタンを押して閉じた場合は、<a href="../item/shiori-event__inputbox__OnTextAreaInputCancel.html">OnTextAreaInputCancel</a>が発生する。</p>
+<br />
+入力内容の改行は、バイト値1の文字(`\1`)で区切って渡される。テキスト(初期表示する内容)も同じく`\1`で改行を表す。<br />
+IDの扱い(「On」で始まる場合はID名のイベントが発生する)は[InputBoxのID](bang-close-textareabox-ID.note-2.md)と同じ。<br />
+表示時間・テキストの指定と[※オプション](bang-close-textareabox-ID.note.md)は[inputbox](bang-open-inputbox-ID.md)と同じ。ただし次の点が異なる。<br />
+・--limit=は改行を1文字として数える。<br />
+・--placeholder=(空欄のときに薄く表示する案内文)も`\1`で改行を表す。<br />
+・入力補完([inputbox.autocomplete](../../shiori-event/inputbox/inputbox.autocomplete.md))は使えない。<br />
+・--balloon=を省略した場合はballoonc5を使う。balloonc5が無いバルーンでは、話しているキャラクターの現在のバルーン画像を背景にし、validrectの範囲を入力欄にする(文字の書体・大きさ・色もバルーン本文のもの)。縦書きのバルーンでも入力欄は横書きになる。
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![open,textareabox,感想,--timeout=300000] 複数行の入力ボックスを開く。5分でタイムアウトする。</code></pre>
+<pre><code class="language-sakurascript">\![open,textareabox,OnDiaryInput,--limit=400] 決定時にOnDiaryInputが発生する。改行込みで400文字まで。</code></pre>
+<pre><code class="language-sakurascript">\![open,textareabox,OnDiaryInput,--placeholder=今日の出来事(Ctrl+Enterで決定)] 空欄に案内文を薄く表示する。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__inputbox__OnTextAreaInput.html">OnTextAreaInput</a> <span class="count">入力ボックスイベント</span></li><li><a href="../item/shiori-event__inputbox__OnTextAreaInputCancel.html">OnTextAreaInputCancel</a> <span class="count">入力ボックスイベント</span></li><li><a href="../item/sakura-script__open__bang-close-textareabox-ID.note-2.html">InputBoxのID</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/sakura-script__open__bang-close-textareabox-ID.note.html">InputBoxオプション</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/sakura-script__open__bang-open-inputbox-ID.html"><code>\![open,inputbox,ID,表示時間,テキスト,オプション,...]</code></a> <span class="count">オープンコマンド</span></li><li><a href="../item/shiori-event__inputbox__inputbox.autocomplete.html">inputbox.autocomplete</a> <span class="count">入力ボックスイベント</span></li><li><a href="../category/sakura-script__open.html">オープンコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__open__bang-close-inputbox-ID.html"><code>\![close,inputbox,ID]</code></a></span><span><a href="../category/sakura-script__open.html">目次へ</a></span><span>次: <a href="../item/sakura-script__open__bang-close-textareabox-ID.html"><code>\![close,textareabox,ID]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

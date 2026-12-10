@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameters（引数要素） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Parameters（引数要素）</div></header>
+<h1>Parameters（引数要素） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#parameters">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  parameters      ::=  *( SPACE middle ) [ SPACE &quot;:&quot; trailing ]
+  nospcrlfcl      ::=  &lt;sequence of any characters except NUL, CR, LF, colon (`:`) and SPACE&gt;
+  middle          ::=  nospcrlfcl *( &quot;:&quot; / nospcrlfcl )
+  trailing        ::=  *( &quot;:&quot; / &quot; &quot; / nospcrlfcl )</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>This is the format of the <strong>parameters</strong> part:</p>
+<p><strong>Parameters</strong> (or ‘params’) are extra pieces of information added to the end of a message. These parameters generally make up the ‘data’ portion of the message. What specific parameters mean changes for every single message.</p>
+
+<p>Parameters are a series of values separated by one or more ASCII SPACE characters <code>(' ', 0x20)</code>. However, this syntax is insufficient in two cases: a parameter that contains one or more spaces, and an empty parameter. To permit such parameters, the final parameter can be prepended with a <code>(':', 0x3A)</code> character, in which case that character is stripped and the rest of the message is treated as the final parameter, including any spaces it contains. Parameters that contain spaces, are empty, or begin with a <code>':'</code> character MUST be sent with a preceding <code>':'</code>; in other cases the use of a preceding <code>':'</code> on the final parameter is OPTIONAL.</p>
+
+<p>Software SHOULD AVOID sending more than 15 parameters, as older client protocol documents specified this was the maximum and some clients may have trouble reading more than this. However, clients MUST parse incoming messages with any number of them.</p>
+
+<p>Here are some examples of messages and how the parameters would be represented as <a href="https://www.json.org/">JSON</a> lists:</p>
+<p>As these examples show, a trailing parameter (a final parameter with a preceding <code>':'</code>) has the same semantics as any other parameter, and MUST NOT be treated specially or stored separately once the <code>':'</code> is stripped.</p>
+<h2>使用例</h2>
+<pre>  :irc.example.com CAP * LIST :         -&gt;  [&quot;*&quot;, &quot;LIST&quot;, &quot;&quot;]
+
+  CAP * LS :multi-prefix sasl           -&gt;  [&quot;*&quot;, &quot;LS&quot;, &quot;multi-prefix sasl&quot;]
+
+  CAP REQ :sasl message-tags foo        -&gt;  [&quot;REQ&quot;, &quot;sasl message-tags foo&quot;]
+
+  :dan!d@localhost PRIVMSG #chan :Hey!  -&gt;  [&quot;#chan&quot;, &quot;Hey!&quot;]
+
+  :dan!d@localhost PRIVMSG #chan Hey!   -&gt;  [&quot;#chan&quot;, &quot;Hey!&quot;]
+
+  :dan!d@localhost PRIVMSG #chan ::-)   -&gt;  [&quot;#chan&quot;, &quot;:-)&quot;]</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/core-command-part.html">Command（コマンド要素）</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/core-trailing.html">Trailing（末尾引数）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/core-parameters-part.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

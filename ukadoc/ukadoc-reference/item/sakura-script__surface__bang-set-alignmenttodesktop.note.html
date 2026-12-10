@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![set,alignmenttodesktop,osuwari]について | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__surface.html">サーフェスコマンド</a> ／ \![set,alignmenttodesktop,osuwari]について</div>
+</header>
+<h1><code>\![set,alignmenttodesktop,osuwari]について</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ サーフェスコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/surface/bang-set-alignmenttodesktop.note.md">list/sakura-script/surface/bang-set-alignmenttodesktop.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![set,alignmenttodesktop,osuwari]について</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>set</code></td></tr><tr><td><code>alignmenttodesktop</code></td></tr><tr><td><code>osuwari</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p><code>\![set,alignmenttodesktop,osuwari,オプション,…]</code> [SSP 2.9.33]</p>
+<p>ゴーストのウインドウを、他のウインドウの隅や縁に「座らせる」「貼り付ける」「ぶら下げる」。ukiya氏のSAORI「Osuwari.dll」と同じ処理をSSPが内蔵したもので、オプションもそれに対応する。シェルの<code>descript.txt</code>に<code>seriko.alignmenttodesktop,free</code>を書く必要はない（<code>osuwari</code>を指定すると、それ自体がアラインの指定になる）。</p>
+<h3 id="考え方">考え方</h3>
+<p>osuwariは一定の間隔で、次のことを繰り返している。</p>
+<blockquote><p>ゴーストのウインドウの左上を、画面のどこに置くか。</p></blockquote>
+<p>答えは「どのウインドウの」「どの点に」「ゴーストのウインドウのどの点を」「何ピクセルずらして」合わせるかで決まる。登場するものは次のとおり。</p>
+<ul>
+<li><strong>ゴーストのウインドウ</strong>: キャラクター（<code>\0</code>・<code>\1</code>…）ごとのウインドウ。大きさは今表示しているサーフェスの画像と同じで、透明な部分も含む。位置は左上の座標で表す。サーフェスが変わって大きさが変わると、右端・下端・中央の位置も変わる。</li>
+<li><strong>対象</strong>: ゴーストが座る相手のウインドウ。見た目の枠で測る（影などの見えない枠は含まない）。</li>
+<li><strong>基準の矩形</strong>: 対象に座れないとき、または座ると画面からはみ出すときに、対象の代わりに座る矩形。対象のあるモニタの全体かワークエリアで、<code>--area=</code>と<code>--side=</code>で決める。</li>
+<li><strong>原点</strong>: 「対象の矩形のどの点に、ゴーストのウインドウのどの点を合わせるか」の組。ゴーストのウインドウの側の点を<code>--origin=</code>、対象の矩形の側の点を<code>--target-origin=</code>で決める。</li>
+<li><strong>ずれ</strong>: 合わせた位置からのずれ。<code>--x=</code>と<code>--y=</code>で決める（右・下が正）。</li>
+</ul>
+<p>位置はX軸・Y軸それぞれ次の式で求める。</p>
+<pre><code>ゴーストのウインドウの左上 = 対象の矩形の点 − ゴーストのウインドウの点 + ずれ</code></pre>
+<p>ゴーストのウインドウの点は<code>--origin=</code>、対象の矩形の点は<code>--target-origin=</code>が決める。座る相手が対象のときは対象の矩形、座れないときは基準の矩形である。</p>
+<p>決めることとオプションの対応は次のとおり。</p>
+<table><thead><tr><th>決めること</th><th>オプション</th></tr></thead><tbody><tr><td>どのウインドウに座るか</td><td><code>--target=</code></td></tr><tr><td>ゴーストのウインドウのどの点を合わせるか</td><td><code>--origin=</code></td></tr><tr><td>対象の矩形のどの点に合わせるか</td><td><code>--target-origin=</code></td></tr><tr><td>そこからどれだけずらすか</td><td><code>--x=</code> <code>--y=</code></td></tr><tr><td>座れないとき・はみ出すとき、どこへ座るか</td><td><code>--area=</code> <code>--side=</code> <code>--margin=</code> <code>--noclip</code></td></tr><tr><td>ドラッグで動かせる範囲</td><td><code>--xmove</code> <code>--ymove</code></td></tr><tr><td>対象より手前か、奥か</td><td><code>--zorder=</code></td></tr><tr><td>どのくらいの間隔で追うか</td><td><code>--interval=</code></td></tr></tbody></table>
+<h3 id="位置の決まり方">位置の決まり方</h3>
+<p><code>--interval=</code>の間隔ごとに、次の順で位置を決める。ただし、対象・対象の矩形・ゴーストのウインドウの矩形・サーフェスの基準位置とお座り位置のどれも前回から変わっていなければ、求め直さない。</p>
+<ol>
+<li>対象を探す（<code>--target=</code>）。<ul>
+<li><code>active</code>: 前面のウインドウ。座れないウインドウ（下記）が前面のときは、直前に座れたウインドウ。まだ座れたウインドウが無ければ、対象なし。</li>
+<li><code>@文字列</code>: タイトルに文字列を含むウインドウのうち、座れるもの。複数あれば、Zオーダーで手前にあるもの。</li>
+<li><code>#数値</code>: ウインドウハンドルが数値（10進）のウインドウ。座れなければ、対象なし。</li>
+<li><code>fix</code>: 常に対象なし。</li>
+</ul></li>
+<li>座る相手の矩形を決める。対象があって座れるときは対象の矩形。対象なしのときは基準の矩形（<code>--area=</code>と<code>--side=</code>）。</li>
+<li><code>--origin=</code>（ゴーストのウインドウの点）と<code>--target-origin=</code>（相手の矩形の点）で選んだ2つの点を重ねて、ゴーストのウインドウの左上を求める。そこへ<code>--x=</code>と<code>--y=</code>を足す。</li>
+<li><code>--xmove</code>・<code>--ymove</code>を指定した方向は、ゴーストのウインドウが前回の配置結果から動かされていれば（ドラッグなど）、その位置を相手の内側へ収めて、動かせる範囲の中の比率として覚える。覚えている比率があれば、3で求めた位置の代わりに、相手の矩形の中のその比率の位置を使う（<a href="../item/sakura-script__surface__bang-set-alignmenttodesktop.note.html#ドラッグで動かせる範囲">ドラッグで動かせる範囲</a>）。</li>
+<li>ゴーストのウインドウが画面からはみ出していないかを調べる（見切れ判定）。はみ出していれば、2の相手を基準の矩形に替えて、3〜4をもう一度だけやり直す。やり直したあとは調べない。<code>--target=fix</code>・<code>--noclip</code>・対象なしのときは、調べない。</li>
+<li>求めた位置へゴーストのウインドウを動かし、前後関係（<code>--zorder=</code>）を整える。</li>
+</ol>
+<p>3の2つの点の選び方とずれは5のやり直しでも同じ値を使う。変わるのは、座る相手の矩形だけである。</p>
+<h3 id="オプション">オプション</h3>
+<p>オプションは<code>--名前=値</code>の形で、すべて省略できる。省略したオプションは前回の呼び出しで指定した値ではなく、既定値になる。解釈できないオプションは無視する。</p>
+<table><thead><tr><th>オプション</th><th>既定</th><th>内容</th></tr></thead><tbody><tr><td><code>--target=</code></td><td><code>active</code></td><td>追尾する対象。<code>active</code>: 前面のウインドウ / <code>fix</code>: 画面（ワークエリア）に固定 / <code>@文字列</code>: ウインドウタイトルに文字列を含む（大文字小文字は区別しない）ウインドウ / <code>#数値</code>: ウインドウハンドルが数値のウインドウ</td></tr><tr><td><code>--origin=</code></td><td><code>osuwari</code></td><td>ゴーストのウインドウのどの点を、対象に合わせるか（原点）。<code>左右.上下</code>の形で書く（下の「原点の書き方」）。<code>tl</code> <code>tr</code> <code>bl</code> <code>br</code>のように、隅を2文字で書くこともできる</td></tr><tr><td><code>--target-origin=</code></td><td>省略（自動）</td><td>[SSP 2.9.34] 対象の矩形のどの点に、ゴーストのウインドウの点を合わせるか。書式は<code>--origin=</code>と同じだが、<code>base</code>と<code>osuwari</code>は書けない（下の「対象の矩形の点」）。省略すると、<code>--origin=</code>の点と同じ側（<code>left</code>は左端、<code>right</code>は右端、<code>center</code>・<code>base</code>・<code>osuwari</code>は中央）になる</td></tr><tr><td><code>--x=</code> <code>--y=</code></td><td><code>0</code></td><td>原点からのずれ（ピクセル）。<code>--xmove</code> <code>--ymove</code>を指定した方向では、動かすまでの既定になる</td></tr><tr><td><code>--interval=</code></td><td><code>100</code></td><td>位置を調べる間隔（ミリ秒）。10未満は10</td></tr><tr><td><code>--xmove</code> <code>--ymove</code></td><td>なし</td><td>その方向のドラッグ移動を許す（対象の矩形の内側まで）。動かした位置は、動かせる範囲の中の比率で覚える（下の「ドラッグで動かせる範囲」）。指定しない方向は、ドラッグしても座る位置へ戻る。<code>--xmove=false</code>のようにも書ける</td></tr><tr><td><code>--noclip</code></td><td>なし</td><td>見切れ判定をしない</td></tr><tr><td><code>--area=</code></td><td><code>workarea</code></td><td>座れないとき・見切れのときの基準。<code>desktop</code>: 画面全体 / <code>workarea</code>: ワークエリア（タスクバーなどを除いた部分）</td></tr><tr><td><code>--side=</code></td><td><code>center</code></td><td>座れないとき・見切れのときの、基準に対する「仮想のウインドウ」の置き場所。<code>center</code>: 基準そのもの / <code>top</code> <code>left</code> <code>right</code> <code>bottom</code>: 基準の上・左・右・下側に厚さ100ピクセルの仮想のウインドウを置く</td></tr><tr><td><code>--margin=</code></td><td><code>0_0_0_0</code></td><td>見切れ判定の余裕（ピクセル）。<code>左_上_右_下</code>の順で、空白か<code>_</code>で区切る。<code>0_50_0_100</code>なら、上へ50・下へ100ピクセルはみ出すまでは見切れとしない</td></tr><tr><td><code>--zorder=</code></td><td><code>front</code></td><td>対象のウインドウとの前後関係。<code>front</code>: 対象の直上（手前）に表示する / <code>back</code>: 対象のすぐ奥（直下）に表示する。対象に座っていない間（座れないとき・<code>--target=fix</code>）は何もしない</td></tr></tbody></table>
+<ul>
+<li><code>--origin=</code>と<code>--area=</code>の既定はタグと<code>descript.txt</code>では<code>osuwari</code>と<code>workarea</code>。内蔵SAORIの<code>osuwari</code>（Osuwari.dll互換）は原作に合わせて<code>tl</code>と<code>desktop</code>のままである。[SSP 2.9.34] 2.9.33では、タグ・<code>descript.txt</code>も<code>tl</code>と<code>desktop</code>が既定だった。</li>
+<li>対象に座れないとき（<code>--target=fix</code>、対象のウインドウが無いとき、前面のウインドウが座れないものであり、しかも直前に座れたウインドウも無いとき）と、見切れ（そのまま座ると画面からはみ出す）のときは、<code>--area</code>と<code>--side</code>で決まる基準の矩形を「仮想の対象」として座る。<code>--target=fix</code>では見切れ判定は行わない。</li>
+<li>ウインドウの矩形は見た目の枠（Windows 10以降の見えない枠を含まない）で測る。基準とする画面は、対象のウインドウがあるモニタ（対象が無いときはゴーストのあるモニタ。ドラッグ中はカーソルのあるモニタ）。見切れは全モニタを合わせた領域で判定する。</li>
+<li>最小化・非表示のウインドウ、別の仮想デスクトップのウインドウ、ダイアログなど所有されたウインドウ、SSP自身のウインドウ（<code>--target=active</code>のとき）には座れない。<code>--target=active</code>のときは、さらに明らかに座るべきでないシェルのウインドウ（デスクトップ、Alt+Tab・タスクビュー、スタート・検索・IMEパネルなどシェルが出すUWPのウインドウ、Windows 8のMetroの全画面ウインドウ）にも座れない。前面がそうしたウインドウのときは、直前に座れたウインドウに座り続ける。<code>@文字列</code>・<code>#数値</code>で自分で指定したウインドウは、この除外の対象にならない。</li>
+<li>座っている間、ゴーストは対象のウインドウの上に表示される。osuwariがゴーストを最前面（常に他のウインドウより手前に出る状態）にするのは、対象が最前面のウインドウ（タスクバーなど）のときだけで、そうでなければゴーストは最前面にならない。ただし「常に手前に表示」の設定のゴーストは、その設定により、対象によらず最前面のまま。対象が最前面のウインドウのときも、ゴーストは対象の上に表示される（対象が前面に出るたびに、ゴーストも上へ戻る）。</li>
+<li><code>--zorder=back</code>のときは、ゴーストは対象のウインドウのすぐ奥（Zオーダーで直下）に表示される。対象に隠れる位置から顔をのぞかせる、といった使い方ができる。間に他のアプリのウインドウが入っても、次の位置確認（<code>--interval=</code>の間隔）のときにすぐ奥へ戻る。対象が最前面のウインドウ（タスクバーなど）のときは、ゴーストも最前面になり、最前面のウインドウどうしの並びの中で、対象の直下に入る。「常に手前に表示」の設定のゴーストが、最前面でないウインドウの奥に座るときは、その設定を優先して最前面のままになる（奥の指定は効かない）。</li>
+<li>タスクバーの直上に座るだけ（ウインドウには追従しない）なら、<code>--target=fix</code>で画面に固定し、ワークエリアの下端を使う（例: <code>--target=fix,--origin=bl,--area=workarea,--side=center</code>。右端なら<code>--origin=br</code>）。ワークエリアはタスクバーなどを除いた部分なので、タスクバーが画面の下にあるときだけ、その直上に座ることになる。タスクバーが画面の上・左右にあるときは、画面の下端（ワークエリアの下端）に座る。タスクバーを自動的に隠す設定のときは、ワークエリアが画面全体になるので、画面の下端に座る。</li>
+<li>他のアライン（<code>top</code> <code>bottom</code> <code>left</code> <code>right</code> <code>free</code>）を指定する、シェルを変更する、などでosuwariは止まる。<code>default</code>は、ゴーストのデフォルト設定（<code>descript.txt</code>。後述）へ戻す。ウインドウモードの間は止まり、通常のモードへ戻ると再開する。</li>
+<li>座っている間の位置は立ち位置として保存しない。</li>
+<li>sticky windowで連動している窓のうち、親でない側（連動の子）は、親に従うためosuwariを指定しても効かない。親が座ると子は一緒に動く。</li>
+<li><code>\0</code>と<code>\1</code>はそれぞれ別に指定できる。ただし、ゴーストのウインドウの前後関係はゴースト単位でひとつなので、複数のキャラクターが座るときは、番号の小さい方の対象で決まる。</li>
+</ul>
+<h3 id="原点の書き方-ssp-2934">原点の書き方 [SSP 2.9.34]</h3>
+<p><code>--origin=</code>は、ゴーストのウインドウの上の点を、対象の矩形の上の点へ合わせる。<code>左右.上下</code>の形で、<code>.</code>の前がX軸、後ろがY軸。それぞれ次の語を書ける（大文字小文字は区別しない）。</p>
+<table><thead><tr><th>語</th><th>ゴーストのウインドウの点</th><th>対象の矩形の点（<code>--target-origin=</code>を省略したとき）</th></tr></thead><tbody><tr><td><code>left</code>（Xのとき）/ <code>top</code>（Yのとき）</td><td>左端 / 上端</td><td>左端 / 上端</td></tr><tr><td><code>right</code>（Xのとき）/ <code>bottom</code>（Yのとき）</td><td>右端 / 下端</td><td>右端 / 下端</td></tr><tr><td><code>center</code></td><td>中央</td><td>中央</td></tr><tr><td><code>base</code></td><td>サーフェスの基準位置（<code>point.basepos.x</code>・<code>point.basepos.y</code>。既定は足元の中央）</td><td>中央</td></tr><tr><td><code>osuwari</code></td><td>サーフェスのお座り位置（<code>point.osuwaripos.x</code>・<code>point.osuwaripos.y</code>。既定は<code>base</code>と同じ）</td><td>中央</td></tr></tbody></table>
+<ul>
+<li><code>base</code>と<code>osuwari</code>は<code>.</code>を付けずに1語だけ書くと、X軸・Y軸の両方になる（<code>--origin=osuwari</code>は<code>osuwari.osuwari</code>）。それ以外の語を1語だけ書くと、X軸だけの指定で、Y軸は<code>top</code>になる。</li>
+<li><code>tl</code>は<code>left.top</code>、<code>tr</code>は<code>right.top</code>、<code>bl</code>は<code>left.bottom</code>、<code>br</code>は<code>right.bottom</code>と同じ。</li>
+<li>解釈できない書き方は無視する（原点は変わらない）。</li>
+<li>対象の矩形側に<code>base</code>と<code>osuwari</code>は無いので、<code>--target-origin=</code>を省略したときは中央を使う。たとえば既定の<code>--origin=osuwari</code>はゴーストのお座り位置が対象の矩形の中央に来る。座る位置は<code>--x=</code>と<code>--y=</code>でずらすか、<code>--target-origin=</code>で対象側の点を替える。</li>
+<li>例: <code>--origin=center.bottom</code>は、ゴーストの中央（X）と下端（Y）を、対象の中央（X）と下端（Y）へ合わせる。<code>--origin=right.osuwari</code>は、ゴーストの右端（X）と<code>point.osuwaripos.y</code>（Y）を、対象の右端（X）と中央（Y）へ合わせる。</li>
+</ul>
+<h3 id="対象の矩形の点-ssp-2934">対象の矩形の点 [SSP 2.9.34]</h3>
+<p><code>--target-origin=</code>は、ゴーストのウインドウの点を重ねる、対象の矩形の側の点を決める。書式は<code>--origin=</code>と同じ（<code>左右.上下</code>・<code>tl</code> <code>tr</code> <code>bl</code> <code>br</code>・1語）で、書ける語は<code>left</code> <code>right</code> <code>top</code> <code>bottom</code> <code>center</code>だけである。対象の矩形に<code>base</code>と<code>osuwari</code>は無いので、書くと解釈できない書き方として無視する。</p>
+<ul>
+<li>省略すると、<code>--origin=</code>の点と同じ側になる。<code>left</code>・<code>top</code>は左端・上端、<code>right</code>・<code>bottom</code>は右端・下端、<code>center</code>・<code>base</code>・<code>osuwari</code>は中央である（上の表の右の列）。</li>
+<li>1語だけ書くと、X軸だけの指定で、Y軸は<code>top</code>になる。<code>--target-origin=center</code>は<code>center.top</code>（対象の上端の中央）である。</li>
+<li>解釈できない書き方は無視する（対象の矩形の点は変わらない）。</li>
+<li>座る相手が基準の矩形（座れないとき）のときは、基準の矩形（仮想のウインドウを含む）の点になる。</li>
+<li>例: <code>--origin=osuwari --target-origin=center.top</code>は、サーフェスのお座り位置を、対象の上端の中央へ合わせる。<code>--origin=center.bottom --target-origin=center.top</code>は、ゴーストの中央（X）と下端（Y）を、対象の中央（X）と上端（Y）へ合わせる。ゴーストの足元が対象の上端に乗り、ゴーストの高さによらない。</li>
+<li>内蔵SAORIの<code>osuwari</code>（Osuwari.dll互換）には、これに当たる引数が無い。従来どおり、ゴーストの隅と対象の同じ隅を合わせる。</li>
+</ul>
+<h3 id="サーフェスのお座り位置-ssp-2934">サーフェスのお座り位置 [SSP 2.9.34]</h3>
+<p>シェルの<code>surfaces.txt</code>のsurfaceブレスに、<code>point.osuwaripos.x</code>・<code>point.osuwaripos.y</code>でお座り位置を指定できる（<a href="../item/descript__shell-surfaces__surface-brace__point.osuwaripos.x.html">point.osuwaripos.x</a>・<a href="../item/descript__shell-surfaces__surface-brace__point.osuwaripos.y.html">point.osuwaripos.y</a>）。<code>--origin=</code>の<code>osuwari</code>が使う点で、書かなければ<code>point.basepos.x</code>・<code>point.basepos.y</code>（書いていなければその既定）と同じ。</p>
+<p>たとえば、幅200・高さ300のサーフェスで、腰の位置にお座り位置を置くなら、次のように書く。</p>
+<pre><code>surface0
+{
+point.osuwaripos.x,100
+point.osuwaripos.y,250
+}</code></pre>
+<p>この位置はサーフェスの左上から測ったピクセルで、サーフェスの拡大縮小に合わせて拡大縮小される。足元の基準位置（<code>point.basepos</code>。書かなければ下端の中央(100,300)）とは別の点で、<code>--origin=base</code>は基準位置、<code>--origin=osuwari</code>はお座り位置を使う。</p>
+<h3 id="位置合わせの例">位置合わせの例</h3>
+<p>上のサーフェスが左上(400,400)・右下(1000,900)のウインドウに座る例を示す。<code>--origin=osuwari --target-origin=center.top</code>は、ゴーストのお座り位置を、対象の上端の中央に重ねる。</p>
+<p><img src="../assets/image/osuwari-origin.svg" alt="--origin=osuwari --target-origin=center.top で座ったときの、ゴーストのウインドウと対象の位置関係" loading="lazy"></p>
+<p>対象の上端の中央(700,400)にお座り位置(100,250)が重なるので、ゴーストの左上は(700−100,400−250)=(600,150)になる。足元の基準位置（既定は下端の中央）は、お座り位置の50ピクセル下の(700,450)で、ウインドウの上端より内側に入る。ゴーストは対象の手前に表示されるので、ウインドウの縁に腰かけた形になる。</p>
+<ul>
+<li>サーフェスごとに<code>point.osuwaripos</code>を書いておけば、サーフェスを切り替えたときも、お座り位置が縁に乗るように座り直す。</li>
+<li><code>--target-origin=</code>を省略すると、お座り位置は対象の中央に重なる。縁に座らせたいときは、<code>--target-origin=center.top</code>のように対象側の点を指定する。</li>
+<li>お座り位置を使わず、ゴーストの隅や辺で合わせてもよい。<code>--origin=center.bottom --target-origin=center.top</code>は、ゴーストの下端の中央を対象の上端の中央に合わせる（足元が乗る）。</li>
+<li><code>--target-origin=</code>を省略すると、対象側の点は常にゴースト側と同じ側になるので、下端を上端に合わせる組み合わせは書けない。その場合は、<code>--origin=tr --y=-300</code>のように上端どうしを合わせてずらす。このずれはゴーストの高さに合わせた値なので、高さが変わると足元がずれる。</li>
+</ul>
+<h3 id="座れないときとはみ出すとき">座れないときとはみ出すとき</h3>
+<p>対象に座れないときと、座るとはみ出すときは、対象の代わりに基準の矩形へ座る。基準の矩形は次の順に作る。</p>
+<ol>
+<li><code>--area=</code>で、対象のあるモニタの全体（<code>desktop</code>）か、ワークエリア（<code>workarea</code>）かを選ぶ。対象が無いときは、ゴーストのウインドウのあるモニタ（ドラッグ中はカーソルのあるモニタ）を使う。</li>
+<li><code>--side=</code>で、1をそのまま使う（<code>center</code>）か、その外側に置いた仮想のウインドウを使う（<code>top</code> <code>left</code> <code>right</code> <code>bottom</code>）かを選ぶ。仮想のウインドウは基準の辺と同じ長さで、厚さは100ピクセルである。</li>
+</ol>
+<p><img src="../assets/image/osuwari-side.svg" alt="--side=が作る仮想のウインドウと、基準の矩形の位置関係" loading="lazy"></p>
+<p><code>bottom</code>を選ぶと、仮想のウインドウの上端が基準の下端に重なる。そこへ<code>--origin=osuwari --target-origin=center.top</code>と合わせれば、お座り位置が基準の下端の中央に乗る（ワークエリアなら、タスクバーの上の縁に腰かける）。<code>--origin=center.bottom --target-origin=center.top</code>なら、ゴーストの下端が乗り、足元が基準の下端に立つ。</p>
+<p>基準の矩形へ座るときも、<code>--origin=</code>と<code>--target-origin=</code>と<code>--x=</code> <code>--y=</code>は、対象に座るときと同じように使われる。</p>
+<div class="admonition admonition-note"><p class="admonition-title">注</p><p><code>--origin=osuwari --target-origin=center.top</code>を<code>--side=center</code>（既定）のままにすると、基準の矩形へ落ちたときに、基準（ワークエリア全体）の上端の中央に座る。お座り位置(100,250)が(960,0)に重なるので、ゴーストの左上は(860,-250)になり、ほとんどが画面の外へ出る。基準の矩形へ落ちたあとは見切れ判定をしないので、引き戻されない。画面の下端に座らせたいときは、<code>--side=bottom</code>と組み合わせる。</p></div>
+<p><strong>見切れ判定</strong>は、ゴーストのウインドウ全体（透明な部分を含む）が、全モニタを囲む矩形に収まっているかを見る。</p>
+<ul>
+<li><code>--margin=</code>は、その矩形を外へ広げる量である。<code>--margin=0_0_100_0</code>なら、右へ100ピクセルはみ出すまでは見切れとしない。サーフェスの透明な余白が画面の外へ出るだけで見切れになるときに使う。</li>
+<li><code>--noclip</code>は、見切れ判定そのものをしない。対象の位置によっては、ゴーストが画面の外へ出たままになる。</li>
+<li><code>--target=fix</code>のときと、対象なしのときは、見切れ判定をしない（もともと基準の矩形に座っている）。</li>
+</ul>
+<h3 id="ドラッグで動かせる範囲">ドラッグで動かせる範囲</h3>
+<p>既定ではゴーストのウインドウをドラッグしても、座る位置から動かせない。<code>--xmove</code>は横方向、<code>--ymove</code>は縦方向のドラッグを許す。指定しなかった方向は動かしても座る位置へ戻る。</p>
+<p>動かせるのは、座る相手の矩形の内側だけである。</p>
+<ul>
+<li><code>--xmove</code>: ゴーストのウインドウの左端が相手の左端以上、右端が相手の右端以下。</li>
+<li><code>--ymove</code>: ゴーストのウインドウの上端が相手の上端以上、下端が相手の下端以下。</li>
+</ul>
+<p>座る相手は、対象に座っているときは対象、座っていないとき（<code>--target=fix</code>・基準の矩形へ落ちたとき）は基準の矩形（仮想のウインドウを含む）である。たとえば<code>--target=fix --origin=bl --xmove</code>はワークエリアの下端に立って、横方向にだけ動かせる。</p>
+<p>動かした位置は動かせる範囲の中の比率として、方向ごとに覚える。比率0はゴーストのウインドウの左端（上端）が相手の左端（上端）に重なる位置、比率1は右端（下端）が相手の右端（下端）に重なる位置である。</p>
+<ul>
+<li>動かすまでは、<code>--origin=</code> <code>--target-origin=</code> <code>--x=</code> <code>--y=</code>が決めた位置に座る。これらは座るときの既定である。</li>
+<li>一度動かすと、その方向は比率が優先され、<code>--origin=</code>などは使われない。相手の大きさやゴーストのウインドウの大きさが変わっても、同じ比率の位置に座る。対象を替えたときや、サーフェスを切り替えたときも同じである。</li>
+<li>比率を更新するのは、ゴーストのウインドウが前回の配置結果から動かされたとき（ドラッグや<code>\![move]</code>）だけである。対象が動いたり、大きさが変わったりしただけでは、更新しない。</li>
+<li>動かせない方向はこれまでどおり、原点・対象側の点・ずれが決める。</li>
+<li><code>osuwari</code>を指定し直すと、覚えた比率は消え、既定に戻る。</li>
+<li>動かせる範囲は相手の内側だけなので、一度動かすと、相手の外へずらした位置（対象の上端に腰かける位置など）には戻らない。その位置へ戻すには、<code>osuwari</code>を指定し直す。</li>
+<li>ゴーストのウインドウが相手より大きいとき（動かせる範囲が0以下）は、比率が決まらない。動かしても比率を覚えず、覚えている比率があれば、相手の左端（上端）にそろえて座る。まだ動かしていなければ、既定の位置のままである。</li>
+</ul>
+<p>たとえば、対象が左上(300,400)・右下(1100,1000)で、ゴーストのウインドウが幅200・高さ300、<code>--origin=tl --xmove</code>のとき、最初の左上は(300,400)である。</p>
+<ul>
+<li>ドラッグで左端を600へ動かすと（範囲は300から900。その真ん中）、比率は0.5になる。</li>
+<li>対象の幅が600（左上(300,400)・右下(900,1000)）になると、範囲は300から700になり、左端は500になる。</li>
+<li>別のウインドウ（左上(1000,100)・右下(1400,800)）が前面になると、範囲は1000から1200になり、左端は1100になる。</li>
+</ul>
+<h3 id="前後関係">前後関係</h3>
+<p>座っている間、ゴーストのウインドウは対象との前後関係を保つ。<code>--zorder=</code>で、対象より手前に出るか、すぐ奥に入るかを選ぶ。位置の計算には関係しない。</p>
+<p><img src="../assets/image/osuwari-zorder.svg" alt="--zorder=front と --zorder=back での、ゴーストのウインドウと対象の前後関係" loading="lazy"></p>
+<ul>
+<li><code>front</code>: ゴーストが対象より下にいるときだけ、対象の直上へ移す。すでに対象より上にいるときは動かさない（別のウインドウが間にあっても同じ。同じウインドウに座る別のゴーストと、並び順を奪い合わないため）。</li>
+<li><code>back</code>: 対象のすぐ奥（直下）を保つ。間に他のアプリの見えるウインドウが入ったら、次の位置確認（<code>--interval=</code>の間隔）で直下へ戻す。</li>
+</ul>
+<p>最前面のウインドウ（タスクバーなど）が対象のときと、「常に手前に表示」の設定のゴーストについては、「オプション」の補足を参照。</p>
+<h3 id="数値例">数値例</h3>
+<p>次の条件で、ゴーストのウインドウの左上がどこになるかを示す。</p>
+<ul>
+<li>ゴーストのウインドウ: 幅200・高さ300。サーフェスの基準位置は既定の足元の中央(100,300)。お座り位置は<code>surfaces.txt</code>に<code>point.osuwaripos.x,100</code>・<code>point.osuwaripos.y,250</code>と書いた(100,250)。</li>
+<li>画面: 1920×1080。ワークエリアは1920×1040（タスクバーが下にあり、高さ40）。</li>
+<li>対象: 特記のない限り、左上(400,400)・右下(1000,900)。</li>
+</ul>
+<p><code>--origin=</code>と<code>--area=</code>を省略した指定の値はSSP 2.9.34以降の既定（<code>osuwari</code>と<code>workarea</code>）で求めたものである。2.9.33は既定が<code>tl</code>と<code>desktop</code>なので、結果が異なる。</p>
+<table><thead><tr><th>指定</th><th>左上</th><th>内容</th></tr></thead><tbody><tr><td><code>--origin=osuwari</code>（既定）</td><td>(600,400)</td><td>お座り位置(100,250)が、対象の中央(700,650)に重なる。</td></tr><tr><td><code>--origin=osuwari --target-origin=center.top</code></td><td>(600,150)</td><td>お座り位置が、対象の上端の中央(700,400)に重なる。ウインドウの縁に腰かける（上の図）。</td></tr><tr><td><code>--origin=tr --x=-20 --y=-300</code></td><td>(780,100)</td><td>右上を対象の右上へ合わせ、左へ20・上へ300。下端(400)が対象の上端に重なり、ウインドウの上端に立つ。</td></tr><tr><td><code>--origin=bl</code></td><td>(400,600)</td><td>左下を対象の左下へ合わせる。下端(900)が対象の下端に重なる。</td></tr><tr><td><code>--origin=center.bottom --target-origin=center.top</code></td><td>(600,100)</td><td>ゴーストの下端中央を、対象の上端中央(700,400)へ合わせる。ゴーストの高さによらず、窓の上端に立つ。</td></tr><tr><td><code>--target=fix --origin=osuwari --target-origin=center.top --side=bottom</code></td><td>(860,790)</td><td>ワークエリアの下側の仮想ウインドウの上端中央(960,1040)に、お座り位置を重ねる。ワークエリアの下端の縁に腰かける。</td></tr><tr><td><code>--target=fix --origin=center.bottom --target-origin=center.top --side=bottom</code></td><td>(860,740)</td><td>同じ点に、ゴーストの下端中央を合わせる。ワークエリアの下端に立つ。</td></tr><tr><td>3行目の指定で、対象が最大化（左上(0,0)・右下(1920,1040)）。<code>--side=bottom</code>を加える</td><td>(1700,740)</td><td>上端が画面の外(-300)になるので見切れ。ワークエリアの下側の仮想ウインドウへ落ちて、同じ<code>--origin=</code> <code>--x=</code> <code>--y=</code>で座る。下端は1040（ワークエリアの下端）。</td></tr><tr><td>上の行から<code>--side=bottom</code>を除く</td><td>(1700,-300)</td><td>ワークエリアそのものへ落ちる。見切れ判定はしないので、画面の外に座る。</td></tr><tr><td><code>--target=fix --origin=bl</code></td><td>(0,740)</td><td>ワークエリアの左下に立つ。<code>--origin=br</code>なら(1720,740)。</td></tr><tr><td><code>--target=fix</code></td><td>(860,270)</td><td>お座り位置が、ワークエリアの中央(960,520)に重なる。</td></tr><tr><td>対象が(1500,400)-(2000,900)。<code>--origin=tr --y=-300 --side=bottom</code></td><td>(1720,740)</td><td>右端2000が画面の右端1920を超えるので見切れ。ワークエリアの下側の仮想ウインドウへ落ちる。</td></tr><tr><td>上の行に<code>--margin=0_0_100_0</code>または<code>--noclip</code>を加える</td><td>(1800,100)</td><td>右へ100ピクセルのはみ出しを許す（または判定しない）ので、対象に座ったままになる。</td></tr></tbody></table>
+<h3 id="descripttxtに書く">descript.txtに書く</h3>
+<p>ゴースト・シェルの<code>descript.txt</code>の<code>seriko.alignmenttodesktop</code>（<code>sakura.</code>・<code>kero.</code>・<code>char*.</code>の付いたものも）にも、値として<code>osuwari</code>を書ける。値の後ろに、タグと同じ<code>--</code>オプションをカンマで区切って並べる（<a href="../item/descript__shell__descript-txt__note-1.html#補足">※表示位置情報</a>）。</p>
+<pre><code>sakura.seriko.alignmenttodesktop,osuwari,--target=active,--target-origin=center.top,--xmove,--area=workarea,--side=bottom</code></pre>
+<ul>
+<li>優先順位は他の値と同じ（ゴースト側全体＜ゴースト側スコープ個別＜シェル側全体＜シェル側スコープ個別）。</li>
+<li>ゴーストの起動時・シェルの切り替え時に、その設定で追尾を始める。</li>
+<li><code>\![set,alignmenttodesktop,default]</code>と、内蔵SAORIの<code>osuwari</code>の<code>STOP</code>は、<code>descript.txt</code>の設定へ戻す。<code>descript.txt</code>がosuwariなら、osuwariに座り直す。</li>
+<li>解釈できないオプションは、エラーログに警告を出して無視する。</li>
+</ul>
+<h3 id="内蔵saoriとの関係">内蔵SAORIとの関係</h3>
+<p>内蔵SAORIの<code>osuwari</code>（Osuwari.dll互換）も同じ処理を行う。ただし、SAORIの<code>START</code>は原作に合わせて、7つめ以降の引数を省略すると前回の値を引き継ぐ（<a href="../item/spec__saori-ex__compat.html">互換モジュール</a>）。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\0\![set,alignmenttodesktop,osuwari,--target=active,--target-origin=center.top,--xmove,--area=workarea,--side=bottom]前面のウインドウの上端の中央に腰かける（横にだけ動かせる）。座れないときは、ワークエリアの下端に座る。\![set,alignmenttodesktop,default]</code></pre>
+<pre><code class="language-sakurascript">\0\![set,alignmenttodesktop,osuwari,--target=active,--origin=tr,--x=-20,--y=-90,--xmove,--area=workarea,--side=bottom]前面のウインドウの右上に座る（横にだけ動かせる）。座れないときはワークエリアの下端に座る。\![set,alignmenttodesktop,default]</code></pre>
+<pre><code class="language-sakurascript">\0\![set,alignmenttodesktop,osuwari,--target=fix,--origin=br,--area=workarea,--side=center]ウインドウには追従せず、タスクバーの直上の右端に座る。\![set,alignmenttodesktop,default]</code></pre>
+<pre><code class="language-sakurascript">\0\![set,alignmenttodesktop,osuwari,--target=active,--target-origin=center.top,--area=workarea,--side=bottom,--zorder=back]前面のウインドウの上端の中央に、そのウインドウのすぐ奥から腰かける。上半身が窓の上にのぞく。\![set,alignmenttodesktop,default]</code></pre>
+<pre><code class="language-sakurascript">\0\![set,alignmenttodesktop,osuwari,--target=active,--origin=center.bottom,--target-origin=center.top,--area=workarea,--side=bottom]前面のウインドウの上端の中央に、足元を乗せて立つ。ウインドウが上に寄っていて座れないときは、ワークエリアの下端に立つ。\![set,alignmenttodesktop,default]</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__point.osuwaripos.x.html">point.osuwaripos.x,座標</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__point.osuwaripos.y.html">point.osuwaripos.y,座標</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell__descript-txt__note-1.html">補足</a> <span class="count">設定ファイル</span></li><li><a href="../item/spec__saori-ex__compat.html">互換モジュール</a> <span class="count">規格</span></li><li><a href="../category/sakura-script__surface.html">サーフェスコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__surface__bang-moveasync.note.html"><code>\![move]、\![moveasync]について</code></a></span><span><a href="../category/sakura-script__surface.html">目次へ</a></span><span>次: なし →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

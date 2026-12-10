@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML 版からの移行メモ | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/migration.html">移行メモ</a> ／ HTML 版からの移行メモ</div>
+</header>
+<h1>HTML 版からの移行メモ <span class="tag">[移行メモ]</span></h1>
+<div class="meta"><strong>分類:</strong> 移行メモ<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/migration/README.md">migration/README.md</a></div>
+<h2>書式</h2>
+<div class="syntax">HTML 版からの移行メモ</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>旧 HTML 版（<code>ukatech/ukadoc</code> の <code>manual/*.html</code>、コミット <code>9eb14c5</code> 時点）をこのリポジトリの Markdown に機械的に変換した。このリポジトリが正本で、並存期間中に ukadoc 側へ入った変更は <code>9eb14c5</code> 以降のコミット（<code>git log 9eb14c5..master -- manual</code>）で追い、手で写す。変換は本文の文言を変えない決定的なスクリプトで行い、変換後に次の検査を通している（変換結果は、書式の崩れを別に見るレビューも通した）。</p>
+<ul>
+<li>項目（ファイル）ごとに、元 HTML の本文テキストと、生成した Markdown をサイトと同じ拡張で HTML に戻した本文テキストが、空白を除いて一致する</li>
+<li>ページごとに、元 HTML の本文の文字が 1 文字も欠けずにいずれかの項目に入っている</li>
+<li><code>id-map.json</code> の見出しへのアンカーが、生成した Markdown の見出しの id と一致し、飛び先の見出しの文字が元 HTML の見出しと同じである。本文中のリンクのアンカーも、すべて実在する見出しを指す</li>
+<li>元の <code>pre</code>・複数行の例の行構成が、コードブロックの行と一致する</li>
+</ul>
+<h3 id="id-mapjson">id-map.json</h3>
+<p>キーは <code>旧ページ名#旧id</code>（例: <code>list_shiori_event#OnBoot</code>、<code>list_sakura_script#_!_execute,filewatch,パス,オプション..._</code>）、値は <code>path</code>（リポジトリ内のパス）と <code>anchor</code>（ファイル内の見出しの id。ファイル全体を指すときは <code>null</code>）。旧 URL <code>…/manual/list_shiori_event.html#OnBoot</code> は、ページ名 <code>list_shiori_event</code> と id <code>OnBoot</code> で引ける。</p>
+<h3 id="書式を変えた点">書式を変えた点</h3>
+<p>文言は変えていないが、HTML の表現を Markdown に置き換えた。</p>
+<ul>
+<li>対応ベースウェアのアイコン（<code>&lt;img alt="SSP"&gt; 2.8.91</code>）を <code>**対応:** SSP 2.8.91</code> の文字にした</li>
+<li>既定値（<code>p.default</code>、旧 CSS が「既定値: 」を補っていた）を <code>**既定値:**</code> の行にした</li>
+<li>非推奨の項目（<code>dt.entry.deprecated</code>）に <code>!!! warning "非推奨"</code> を加えた</li>
+<li>項目のカテゴリを <code>**カテゴリ:**</code> の行に出した。各 <code>index.md</code> の <code>## 一覧</code> は新しく作った</li>
+<li>見出しを持たない補足は、タイトルを「補足」とした</li>
+<li><code>dl</code> は <code>- **項目**: 説明</code> の箇条書きにした</li>
+<li>本文中のさくらスクリプトのタグを、コードスパンで囲んだ</li>
+<li>旧版では <code>aside</code>/<code>div.passage.hint</code> に CSS が見出しを付けていた箇所に、<code>!!! tip "ヒント"</code> を付けた</li>
+</ul>
+<h3 id="変換しなかったもの">変換しなかったもの</h3>
+<ul>
+<li><code>ssphelp/</code> <code>ssphelp_src/</code> <code>ssphelp_builder/</code>（SSP ヘルプ。HTML 版のまま）</li>
+<li>旧版のナビゲーション（<code>navigation.html</code> <code>sidemenu.html</code> のフレーム、各ページの <code>nav.menu-header</code>、<code>section.navigation-bar</code>）。目次は <code>INDEX.md</code> と各 <code>index.md</code> が担う</li>
+<li>旧版の動的な部品（<code>ghost_status.js</code> の「対象ゴースト」選択、<code>sakura_player.js</code>、<code>index.html</code> の <code>?event_name=</code> 転送スクリプト、<code>spec_sstp.html</code> の SSTP 試行用 <code>textarea</code>）</li>
+<li><code>sitemap.xml</code>、各種 CSS、各ページ先頭のバナー画像（<code>ukadoc_banner1.png</code>）とサイトタイトル行</li>
+<li><code>&lt;p&gt;&lt;code&gt;行<br>行&lt;/code&gt;&lt;/p&gt;</code> のように書かれていた複数行の例は、コードブロックにした（本文の段落内の <code><br></code> は、そのまま <code><br></code> で残している）</li>
+</ul>
+<h3 id="変換スクリプト">変換スクリプト</h3>
+<p><code>tools/</code> に、変換と検査に使ったスクリプトを残してある（一度きりの作業用で、パスは作業時のもの）。<strong>再生成には使わないこと</strong>（このリポジトリでの修正が上書きされる）。移行の監査用である。<code>layout.py</code> が変換、<code>names.py</code> が日本語カテゴリ名の ASCII 名の対応表、<code>check.py</code> が上の検査（<code>verify.py</code> <code>coverage.py</code> を呼ぶ）。</p>
+<h3 id="旧-html-の不具合を直した箇所">旧 HTML の不具合を直した箇所</h3>
+<ul>
+<li><code>manual_shell.html</code>: <code>&lt;dl class="component"</code> に <code>&gt;</code> が無く、最初の <code>&lt;dt&gt;</code>（descript.txt）がブラウザで表示されなかった。補って出した</li>
+<li><code>dev_bind.html</code>: 2 つ目の節にも <code>id="chapter1"</code> が付いていた（目次は <code>chapter2</code> を指す）。<code>chapter2</code> とした</li>
+<li>リンクの誤記を直した: <code>dev_nar.html</code> の <code>href="chapterEX2"</code>、<code>dev_shell.html</code> の <code>href="chapter=3-2"</code> と <code>#chapter5</code>（<code>#chapter3</code>）、<code>manual_directory.html</code> の <code>developter_options.txt</code>、<code>manual_shell.html</code> の <code>element*,パターン定義,…</code>、<code>descript_shell_surfaces.html</code> の <code>…サーフェスID…</code>、<code>list_propertysystem.html</code> の <code>currentghost.sound(要素名).index(ID)…</code></li>
+<li>存在しないページへのリンク（<code>manual_shiori_saori.html</code>、<code>manual_animation.html</code>）は、リンクを外して文字だけ残した</li>
+<li><code>list_shiori_event_ex.html</code> の <code>reference_OnMahjong</code> は 2 か所に付いている（先のものが <code>id-map.json</code> に入る）</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/migration.html">移行メモ</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/migration.html">目次へ</a></span><span>次: なし →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

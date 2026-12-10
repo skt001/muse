@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderated Channel Mode | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/modes.html">モード・プレフィックス</a> ／ Moderated Channel Mode</div></header>
+<h1>Moderated Channel Mode <span class="tag">[モード・プレフィックス]</span></h1>
+<div class="meta"><strong>分類:</strong> モード・プレフィックス<br>
+<strong>種別:</strong> チャンネルモード<br>
+<strong>モード文字:</strong> m<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#moderated-channel-mode">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>&quot;+m&quot;</pre></div>
+<h2>引数</h2>
+<p class="none-note">モードの付与対象とパラメータの要否は原典の節本文に記載されています。「説明」を参照してください。</p>
+<h2>説明</h2>
+<p>This mode is standard, and the mode letter used for it is <code>"+m"</code>.</p>
+
+<p>This channel mode controls whether users may freely talk on the channel, and does not have any value.</p>
+
+<p>If this mode is set on a channel, only users who have channel privileges may send messages to that channel. The <a href="../item/mode-voice-prefix.html">voice</a> channel mode is designed to let a user talk in a moderated channel without giving them other channel moderation abilities, and users of higher privileges (such as <a href="../item/mode-halfop-prefix.html">halfops</a> or <a href="../item/mode-operator-prefix.html">chanops</a>) may also speak in moderated channels.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/modes.html">モード・プレフィックス</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/mode-voice-prefix.html">Voice Prefix</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-halfop-prefix.html">Halfop Prefix</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-operator-prefix.html">Operator Prefix</a> <span class="count">モード・プレフィックス</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/mode-key-channel-mode.html">Key Channel Mode</a></span><span><a href="../category/modes.html">目次へ</a></span><span>次: <a href="../item/mode-secret-channel-mode.html">Secret Channel Mode</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/mode-moderated-channel-mode.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

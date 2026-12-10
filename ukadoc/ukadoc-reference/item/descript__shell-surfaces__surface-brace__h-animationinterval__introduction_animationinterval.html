@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アニメーションインターバル | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace__h-animationinterval.html">アニメーションインターバル</a> ／ アニメーションインターバル</div>
+</header>
+<h1>アニメーションインターバル <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ アニメーションインターバル<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/h-animationinterval/introduction_animationinterval.md">descript/shell-surfaces/surface-brace/h-animationinterval/introduction_animationinterval.md</a></div>
+<h2>書式</h2>
+<div class="syntax">アニメーションインターバル</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval</a>において指定される、アニメーションが動作する周期・タイミング（トリガー）の指定。</p>
+<h3 id="組み合わせ指定ssp拡張機能">組み合わせ指定（SSP拡張機能）</h3>
+<p>SSPの場合、アニメーションインターバルは「+」区切りで列挙する事で複数の指定を組み合わせた指定をする事ができる。元来bindに対して指定する事が想定された仕様のため、bindなしでの指定については動いているとしても要注意。</p>
+<p>以下に組み合わせの例を挙げる。</p>
+<ul>
+<li><strong>bind+always</strong>: その着せ替えがONの場合に、常に実行されるアニメーション。</li>
+<li><strong>bind+runonce</strong>: その着せ替えがONの場合に、その着せ替え定義のされているサーフェスに切り替わった時か、逆にそのサーフェス表示中にその着せ替え定義がONになった場合に一度だけ実行されるアニメーション。</li>
+<li><strong>bind+random,頻度</strong>: その着せ替えがONの場合に、毎秒(1/頻度)の確率で発生するアニメーション。</li>
+<li><strong>bind+periodic,間隔</strong>: その着せ替えがONの場合に、(間隔)秒毎に発生するアニメーション。</li>
+<li><strong>bind+runonce+random,5</strong>: その着せ替えがONの場合に、その着せ替え定義のされているサーフェスに切り替わった時か、逆にそのサーフェス表示中にその着せ替え定義がONになった場合に一度実行され、以後毎秒5分の1の確率で再生されるアニメーション。</li>
+</ul>
+<p>bindに対して+区切りで他の指定をした場合、bindインターバルが本来持つ「pattern定義のウェイトパラメータが無視されて静止画としてベースサーフェスと一体化する」といった性質は失われる。</p>
+<p>また、random・periodic・talkのようなパラメータが必要な指定では、パラメータは組み合わせ指定の場合も末尾に書く。</p>
+<p>以下は<em>誤り</em>。</p>
+<pre><code>animation0.interval,random,5+bind</code></pre>
+<p>以下は<em>正しい</em>。</p>
+<pre><code>animation1.interval,bind+random,5</code></pre>
+<p>パラメータのあるインターバル指定同士を組み合わせるのは不可。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval,インターバル</a> <span class="count">surfaceブレス</span></li><li><a href="../category/descript__shell-surfaces__surface-brace__h-animationinterval.html">アニメーションインターバル</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__name.html">name,定義名</a></span><span><a href="../category/descript__shell-surfaces__surface-brace__h-animationinterval.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__sometimes.html">sometimes</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

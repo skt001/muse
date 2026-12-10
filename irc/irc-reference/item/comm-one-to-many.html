@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一対多通信 | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ 一対多通信</div></header>
+<h1>一対多通信 <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#one-to-many-communication">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>一対多通信</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The main goal of IRC is to provide a forum which allows easy and efficient conferencing (one to many conversations). IRC offers several means to achieve this, each serving its own purpose.</p>
+
+<h4>
+To A Channel</h4>
+
+<p>In IRC, the channel has a role equivalent to that of the multicast group; their existence is dynamic and the actual conversation carried out on a channel is generally sent only to servers which are supporting users on a given channel, and only once to every local link as each server is responsible for fanning the original message to ensure it will reach all recipients.</p>
+
+<p>The following examples all refer to the above figure:</p>
+
+<ol>
+  <li>
+    <p>Any channel with a single client in it. Messages to this channel go to the server and then nowhere else.</p>
+  </li>
+  <li>
+    <p>Two clients in a channel. All messages traverse a path as if they were private messages between the two clients outside a channel.</p>
+  </li>
+  <li>
+    <p>Clients 1, 2, and 3 are in a channel. All messages to this channel are sent to all clients and only those servers which must be traversed by the message if it were a private message to a single client. If client 1 sends a message, it goes back to client 2 and then via server B to client 3.</p>
+  </li>
+</ol>
+
+<h4>
+To A Host/Server Mask</h4>
+
+<p>To provide with some mechanism to send messages to a large body of related users, host and server mask messages are available. These messages are sent to users whose host or server information match that of the given mask. The messages are only sent to locations where the users are, in a fashion similar to that of channels.</p>
+
+<h4>
+To A List</h4>
+
+<p>The least efficient style of one-to-many conversation is through clients talking to a ‘list’ of targets (client, channel, ask). How this is done is almost self-explanatory: the client gives a list of destinations to which the message is to be delivered and the server breaks it up and dispatches a separate copy of the message to each given destination.</p>
+
+<p>This is not as efficient as using a channel since the destination list may be broken up and the dispatch sent without checking to make sure duplicates aren’t sent down each path.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/comm-one-to-one.html">一対一通信</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/comm-one-to-all.html">一斉通信</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/comm-one-to-many.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

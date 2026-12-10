@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![execute,install,url,URL,種別] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![execute,install,url,URL,種別]</div>
+</header>
+<h1><code>\![execute,install,url,URL,種別]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-execute-install-url-URL.md">list/sakura-script/misc/bang-execute-install-url-URL.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![execute,install,url,URL,種別]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>execute</code></td></tr><tr><td><code>install</code></td></tr><tr><td><code>url</code></td></tr><tr><td><code>URL</code></td></tr><tr><td><code>種別</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>指定したURLのファイルをダウンロードし、種別に応じたインストール／登録処理を行う。<br>
+ファイルのダウンロードを一時ファイル用フォルダ内に自動的に行い、適宜インストール処理を行う。<br>
+このタグで実行されたダウンロード処理については、OnURLQueryは発生しない。</p>
+<p>種別は省略可能。省略した場合はContent-Typeとファイルの中身から自動判別される。</p>
+<ul>
+<li>nar……narファイルとしてインストールする</li>
+<li>feed……<a href="../item/descript__install__install-txt__type.html">ヘッドラインセンサ</a>(RSSFeed)として登録する</li>
+<li>homeurl……そのURLをhomeurlとみなしてネットワーク更新を実行する</li>
+<li>ical……iCal(.ics)を購読する<a href="../item/descript__install__install-txt__type.html">スケジュールセンサ</a>として登録する。カレンダー用フォルダ内にdescript.txtが自動生成され、以後カレンダーの表示や<a href="../item/shiori-event__calendar__OnScheduleTodayNotify.html">OnScheduleTodayNotify</a>の対象になる</li>
+<li>ssf……SSFファイルとして取得し、トークを再生する</li>
+</ul>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![execute,install,url,http://ssp.shillest.net/ghost/emily4.nar,nar]Emily/Phase4.5のnarをダウンロードしてきてインストールする。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__install__install-txt__type.html">type,種別</a> <span class="count">install.txt</span></li><li><a href="../item/shiori-event__calendar__OnScheduleTodayNotify.html">OnScheduleTodayNotify</a> <span class="count">カレンダーイベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-execute-install-path.html"><code>\![execute,install,path,ファイル名]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-execute-dropdefault-file-.-bang-execute-dropdefault-url-URL.html"><code>\![execute,dropdefault,file,ファイルパス,ファイルパス...] \![execute,dropdefault,url,URL,種別]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

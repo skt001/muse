@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\q\[タイトル,ID,r*2*,r*3*...\] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__choice.html">選択肢コマンド</a> ／ \q\[タイトル,ID,r*2*,r*3*...\]</div>
+</header>
+<h1><code>\q\[タイトル,ID,r*2*,r*3*...\]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 選択肢コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 選択肢コマンド<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/choice/q-ID-r2-r3.md">list/sakura-script/choice/q-ID-r2-r3.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\q\[タイトル,ID,r*2*,r*3*...\]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>タイトル</code></td></tr><tr><td><code>ID</code></td></tr><tr><td><code>r*2*</code></td></tr><tr><td><code>r*3*...\</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>選択肢を表示。<br>
+選択後、SHIORIイベント<a href="../item/shiori-event__choice__OnChoiceSelectEx.html">OnChoiceSelect*Ex*</a>が開始される。<br>
+r\<em>はOnChoiceSelectExのReference\</em>に格納される。<br>
+OnChoiceSelectExに続いてOnChoiceSelectも発生するが、Reference1以降に何も入らずこの書き方では無意味。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">好きな季節は？\q[春,LikeSeason,花見,桜]\q[夏,LikeSeason,花火,ひまわり]\q[秋,LikeSeason,月見,菊]\q[冬,LikeSeason,年越し,山茶花]。選択時に、OnChoiceSelectExイベントが発生し、例えば「秋」を選択したなら、Reference0に「秋」、Reference1に「LikeSeason」、Reference2に「月見」、Reference3に「菊」が格納されている。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__choice__OnChoiceSelectEx.html">OnChoiceSelectEx</a> <span class="count">選択肢イベント</span></li><li><a href="../category/sakura-script__choice.html">選択肢コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__choice__q-ID1-ID2-ID3.html"><code>\q[タイトル,ID1,ID2,ID3...]</code></a></span><span><a href="../category/sakura-script__choice.html">目次へ</a></span><span>次: <a href="../item/sakura-script__choice__q-script.html"><code>\q[タイトル,script:実行内容]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

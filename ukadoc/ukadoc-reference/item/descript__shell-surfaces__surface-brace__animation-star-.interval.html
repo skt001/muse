@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>animation\*.interval,インターバル | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ animation\*.interval,インターバル</div>
+</header>
+<h1>animation\*.interval,インターバル <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス<br>
+<strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>既定値:</strong> 挙動なし<br>
+<strong>対応:</strong> Materia / SSP / CROW<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/animation-star-.interval.md">descript/shell-surfaces/surface-brace/animation-star-.interval.md</a></div>
+<h2>書式</h2>
+<div class="syntax">animation\*.interval,インターバル</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>アニメーションが開始するタイミング（周期）の定義。<br>
+インターバルは下記の<a href="../category/descript__shell-surfaces__surface-brace__h-animationinterval.html">アニメーションインターバル</a>参照。SSPのみ+区切りで列挙する事で組み合わせ指定が可能。<br>
+\*の部分（animationID）は任意の数字。そのスコープ内（<code>\0</code>、<code>\1</code>、...）の全surfaceで、共通して同じIDのアニメーションが同じ意味（例えば「瞬き」「口パク」「同じ服の着せ替え」など）を持つようにする。<br>
+interval定義はそのIDのアニメーション定義全体の始点を示し、一連のanimation定義の中で必ず最初に記述されなければならない。<br>
+アニメーションの重なり方とIDの順序の関係は<a href="../item/descript__shell-surfaces__descript-brace__animation-sort.html">animation-sort</a>参照。<br>
+<a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">旧定義</a>：\*interval,インターバル</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__descript-brace__animation-sort.html">animation-sort,ソート順序</a> <span class="count">descriptブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__element-star.html">element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...)</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

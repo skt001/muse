@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メモ | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/memo.html">その他</a> ／ メモ</div>
+</header>
+<h1>メモ <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/memo/memo.md">memo/memo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">メモ</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="ベースウェアの機能比較">ベースウェアの機能比較</h3>
+<table><thead><tr><th>機能一覧</th><th>MATERIA</th><th>SSP</th><th>CROW</th><th>ninix-kagari</th></tr></thead><tbody><tr><td>コンソール</td><td>○</td><td>×</td><td>×</td><td>△</td></tr><tr><td>時計合わせ</td><td>○</td><td>○</td><td>○</td><td>×</td></tr><tr><td>ヘッドライン</td><td>○</td><td>◎</td><td>○</td><td>×</td></tr><tr><td>メールチェック</td><td>○</td><td>○</td><td>○</td><td>×</td></tr><tr><td>プラグイン</td><td>○</td><td>◎</td><td>×</td><td>×</td></tr><tr><td>本体更新</td><td>×</td><td>△</td><td>○</td><td>×</td></tr><tr><td>シェル倍率</td><td>×</td><td>○</td><td>○</td><td>○</td></tr><tr><td>着せ替え</td><td>△</td><td>○</td><td>×</td><td>△</td></tr><tr><td>カレンダー</td><td>×</td><td>○</td><td>×</td><td>×</td></tr><tr><td>IM</td><td>×</td><td>○</td><td>×</td><td>×</td></tr><tr><td>複数起動</td><td>△</td><td>◎</td><td>○</td><td>○</td></tr><tr><td>ゴースト自由移動</td><td>×</td><td>○</td><td>×</td><td>×</td></tr><tr><td>複数の相方</td><td>×</td><td>○</td><td>×</td><td>○</td></tr></tbody></table>
+<p>SSPのヘッドラインはRSSの使用も可。</p>
+<p>SSPの本体更新はチェック機能のみ。</p>
+<p>SSP専用プラグイン多数。</p>
+<p>MATERIA583ではバグのため、相方側の着せ替えができない。</p>
+<p>MATERIAは複数の実行ファイルがあれば複数起動ができる。</p>
+<p>SSPは1つのプロセスで複数キャラクター起動できる。</p>
+<h3 id="おすすめサイトのバナー">おすすめサイトのバナー</h3>
+<p>MATERIA、SSPのみ表示可能。</p>
+<p>バナーは\*/ghost/master/banner/フォルダの中に入れる。</p>
+<p>各shioriの書式にしたがってurllistに</p>
+<p>"サイト名" "URL" "バナーのファイル名(拡張子は入れない)"</p>
+<p>の順に書く。</p>
+<h3 id="互換に関する製作上の注意とかメモ">互換に関する製作上の注意とかメモ</h3>
+<ul>
+<li>MATERIAではメールチェック、ネットワーク更新数などは0からカウントされる。 SSP、CROWは1から開始される。 SSPの場合、SHIORI Resourceのuseorigin1を0にすればMATERIAと同じゼロオリジンになる。</li>
+<li>MATERIAのみサーフェス番号は8192まで。</li>
+<li>MATERIA、CROWではoverlayにpnaを使用すると透過が正常にできない。</li>
+<li>MATERIAのサーフェスアニメーションの待ち時間は10までしか認識しない。 それ以上長くする場合は同じアニメーションを複数回指定し続ける。</li>
+<li>dft/dfp/dgt/dgpによる暗号化されたファイルはSSP、CROWのみロード可能。</li>
+<li>SSPは若干アニメーション速度が速い(軽い)。</li>
+<li>SSPのinputboxは他の操作が可能になっている。</li>
+<li>SSP、CROWはバルーンにも半透明が使える。 ただしinputbox系は透過できない。</li>
+</ul>
+<h3 id="sspのみの機能">SSPのみの機能</h3>
+<ul>
+<li>下記の画像形式を扱える。 BMP/PNG/JPEG/GIF/MAG/XBM/PI/ICO/CUR</li>
+<li>32bitPNGによる透過表示ができる。</li>
+<li>下記の圧縮ファイルをインストールできる。 CAB/自己解凍</li>
+<li>surfacetable.txt (サーフェステストウィンドウの表示が代替される) surfaces2.txt (SSP用にオーバーライドできるsurfaces.txt) developer_options.txt (SSPでupdates2.dauやnar作成時に除外ファイル指定するテキスト)</li>
+<li>SSFファイルのD&amp;Dによるトーク再生。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/memo.html">その他</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/memo__shiori-event.html">補足: SHIORI Eventとは</a></span><span><a href="../category/memo.html">目次へ</a></span><span>次: なし →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompressArchive | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ CompressArchive</div>
+</header>
+<h1>CompressArchive <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_file<br>
+<strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>対応:</strong> SSP 2.9.25<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file.CompressArchive.md">spec/saori-ex/internal_file/internal_file.CompressArchive.md</a></div>
+<h2>書式</h2>
+<div class="syntax">CompressArchive</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>フォルダをZIPファイル（または7zファイル）に圧縮する。<a href="../item/spec__sstp__method_execute.html">SSTPのEXECUTE</a>の<code>CompressArchive</code>と同じ処理を、SAORI over DirectSSTPから呼べるようにしたもの。<br>
+書庫の形式は圧縮先の拡張子で決まる。<code>.7z</code>なら7z（LZMAで固めて圧縮する）、それ以外はすべてZIPである（<code>.lzh</code>や<code>.cab</code>を指定しても、中身はZIPになる）。<br>
+書庫の処理は数秒かかることがあるので、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>を強く推奨する。同期で呼ぶと、処理の間ゴーストが止まる。</p>
+<ul>
+<li><strong>Argument1</strong>: 圧縮先の書庫のパス。相対パスはゴーストのフォルダ（ghost/master）が基準。区切りは<code>/</code>も<code>\</code>も書ける。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）。</li>
+<li><strong>Argument2</strong>: 圧縮するフォルダ（中のファイルを再帰的に含める。ただし、隠しファイルと隠しフォルダ（中身も）は含めない）のパス。書き方はArgument1と同じ。無ければ400（<code>file not found</code>）。このパスはSSP管理下のフォルダに限られず、管理下の外のフォルダも圧縮できる（制限されるのは圧縮先だけ）。[SSP 2.9.33] フォルダでないもの（ファイルのパスなど）を渡すと400（<code>invalid parameter</code>）。それ以前は、ファイルのパスを渡すと500（<code>file not found</code>）で失敗した。</li>
+</ul>
+<p>オプションは次のとおり（同じ名前を2回書くと後のものが有効）。</p>
+<ul>
+<li>--password=パスワード……指定したパスワードで暗号化する（ZIPならAES暗号化ZIP）。</li>
+<li>--option=オプション……次の値をカンマ区切りで<strong>1つにまとめて</strong>指定する（<code>--option=overwrite,lzma</code>のように。<code>--option=</code>を2つに分けて書くと後のものだけが有効になる）。<br> overwrite……圧縮先の書庫が既にあれば置き換える。<br> append……圧縮先の書庫が既にあれば追加する。<br> lzma……LZMAで圧縮する（ZIPのとき。7zは常にLZMAなので、指定しても変わらない）。<br> headerencrypt……ヘッダ（ファイル名の一覧）も暗号化する（<code>--password=</code>が必要）。<strong>7zだけで働き、ZIPでは何も起きない</strong>（ZIPではファイル名が暗号化されずに残る）。<br> 圧縮先の書庫が既にあって、<code>overwrite</code>も<code>append</code>も指定していないときは400（<code>file exists</code>）。</li>
+</ul>
+<p>成功すると200で、<code>Result</code>に圧縮したファイル数、<code>Value0</code>に圧縮後のバイト数、<code>Value1</code>に圧縮前（展開後）のバイト数が入る（10進の整数）。SSTPのEXECUTEの<a href="../item/shiori-event__other__OnCompressArchiveComplete.html">OnCompressArchiveComplete</a>の<code>Reference1</code>～<code>Reference3</code>と同じ値で、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>では<code>Reference1</code>（<code>Result</code>）と<code>Reference4</code>・<code>Reference5</code>（<code>Value0</code>・<code>Value1</code>）に入る。<br>
+ZIPの<code>Value0</code>は書庫に増えたバイト数（ヘッダと中央ディレクトリを含む。<code>append</code>のときは追加分だけ）で、圧縮したデータだけのサイズより少し大きい。<br>
+[SSP 2.9.26] ZIPでも、ファイル数とバイト数が正しく入る（[SSP 2.9.25]では、ZIPへの圧縮では0になる）。</p>
+<p>失敗は次のとおり。400は<code>file not found</code>（圧縮元が無い）/ <code>invalid parameter</code>（引数が足りない、パスが空、オプションが不正、[SSP 2.9.33] 圧縮元がフォルダでない）/ <code>ghost required</code> / <code>file exists</code> / <code>path not allowed</code>（圧縮先がSSP管理下のフォルダの外）。500は<code>open failed</code>など、圧縮に失敗した理由。</p>
+<p>セキュリティ上の観点から、圧縮先は、SSP管理下のフォルダ（ghostフォルダ、balloonフォルダなど「フォルダ」設定で指定した場所）以下に制限される。パスは<code>..</code>などを解決した結果で調べる。また、この制限は適宜強化される可能性があるため、ゴースト自身のデータが置かれているフォルダ以下に限定するのが無難。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: CompressArchive
+Argument1: save/backup.zip
+Argument2: save/data
+Argument3: --option=overwrite
+Argument4: --async=OnBackupDone
+
+→ 204（結果はOnBackupDoneイベントで届く）</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__sstp__method_execute.html">メソッド：EXECUTE</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../item/shiori-event__other__OnCompressArchiveComplete.html">OnCompressArchiveComplete</a> <span class="count">その他イベント</span></li><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file.IsImageLoadable.html">IsImageLoadable</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_file__internal_file.ExtractArchive.html">ExtractArchive</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

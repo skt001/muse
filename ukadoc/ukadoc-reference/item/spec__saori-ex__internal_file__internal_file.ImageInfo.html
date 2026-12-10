@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ImageInfo | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ ImageInfo</div>
+</header>
+<h1>ImageInfo <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_file<br>
+<strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>対応:</strong> SSP 2.9.27<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file.ImageInfo.md">spec/saori-ex/internal_file/internal_file.ImageInfo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ImageInfo</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>画像ファイルの大きさを、<strong>ファイルをロードせずに</strong>（ヘッダだけを読んで）取得する。サーフェスなどを作らなくても、パスだけで読める。<br>
+<strong>環境によっては取得できない場合がある</strong>。SSPはまずOSのプロパティハンドラ（エクスプローラーのファイルの詳細に出るのと同じ仕組み）で読み、取れなければ、SSP自身がファイルのヘッダだけを読んで取る（画像を展開しない）。ヘッダから取れるのは、PNG（APNG）/ JPEG / GIF / BMP / TIFF / WebP / ICO・CUR（最大のエントリ）/ PSD / XCF / PSP（バージョン4.0以降）/ QOI / PCX / TGA / PBM・PGM・PPM・PAM・PFM / XBM / XPM / MAG / PI。ORA / KRA / CLIP（中身を展開しないと分からない形式）は、OSのハンドラがなければ空になる。取れなかったことはエラーにならない。<br>
+ヘッダから読むときの寸法は、TIFFは最初のページ、GIFは論理スクリーン、ICO・CURは最大のエントリ。EXIFの向き（回転）は反映しない。<br>
+同期で呼ぶと、読み出しの間ゴーストが止まる点に注意。読み出しはファイルの置き場所（ネットワークドライブなど）によっては時間がかかるので、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>の利用も検討する。</p>
+<p>音声・動画のタグや長さは<a href="../item/spec__saori-ex__internal_file__internal_file.MediaInfo.html">MediaInfo</a>で読む。</p>
+<ul>
+<li><strong>Argument1</strong>: ファイルのパス。相対パスはゴーストのフォルダ（ghost/master）が基準。区切りは<code>/</code>も<code>\</code>も書ける。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）。ファイルが無い（フォルダを含む）ときは400（<code>file not found</code>）。URLは受け付けない。</li>
+<li><strong>Argument2以降</strong>: 欲しい値のキー。1個以上必須（1個もなければ400 <code>invalid parameter</code>）で、11個まで（12個以上は400 <code>invalid parameter</code>）。キーは大文字小文字を区別しない。</li>
+</ul>
+<p>キーは次のとおり。値は10進の整数の文字列。</p>
+<ul>
+<li><strong>width / height</strong>: 画像の画素数（px）。</li>
+</ul>
+<p>応答の<code>Result</code>は<code>image</code>（画像と判別できたとき）か空。画像と判別できなければ（音声・動画のファイルを含む）、<code>Value</code>はすべて空になる。<br>
+<code>Value0</code>以降は<code>Argument2</code>以降に並べたキーと同じ順に対応する。取れなかった値・知らないキーは<strong>空文字</strong>（エラーにはならない。実装独自のキーは返さない）。読めない・未対応の形式でも、400にはならず、<code>Result</code>も<code>Value</code>もすべて空の200で返る。<br>
+応答の文字コードは要求の<code>Charset</code>に従う。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: ImageInfo
+Argument1: image/bg01.png
+Argument2: width
+Argument3: height
+
+→ 200
+　Result: image
+　Value0: 640
+　Value1: 480</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__internal_file__internal_file.MediaInfo.html">MediaInfo</a> <span class="count">internal_file</span></li><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file.MediaInfo.html">MediaInfo</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_file__internal_file.IsMediaLoadable.html">IsMediaLoadable</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

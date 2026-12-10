@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ファイルを開く / ファイルを保存 / フォルダ選択 / カラーパレット選択 パラメータ | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__open.html">オープンコマンド</a> ／ ファイルを開く / ファイルを保存 / フォルダ選択 / カラーパレット選択 パラメータ</div>
+</header>
+<h1>ファイルを開く / ファイルを保存 / フォルダ選択 / カラーパレット選択 パラメータ <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ オープンコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/open/bang-open-dialog-color.note.md">list/sakura-script/open/bang-open-dialog-color.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ファイルを開く / ファイルを保存 / フォルダ選択 / カラーパレット選択 パラメータ</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<ul>
+<li><strong>--title=テキスト</strong>: ダイアログのタイトルバーに表示されるテキスト<br> 省略した場合、openダイアログなら「Open File」、saveダイアログなら「Save File」、folderダイアログなら空欄、colorダイアログなら「色の設定」。</li>
+<li><strong>--dir=パス</strong>: 初期表示フォルダ、絶対パスで指定<br> 省略した場合は前回ダイアログで開いたフォルダ <br> パス部分に以下で、windowsの特殊なフォルダの指定が可能<br> \_\_system_mydocument\_\_<br> \_\_system_mypictures\_\_<br> \_\_system_myvideo\_\_<br> \_\_system_mymusic\_\_<br> \_\_system_desktop\_\_</li>
+<li><strong>--filter=フィルタ</strong>: BMP|\<em>.bmp|その他|\</em>.png;\*.gif のように記述<br> openダイアログとsaveダイアログのみ有効。</li>
+<li><strong>--ext=拡張子</strong>: 保存時の標準拡張子<br> saveダイアログのみ有効。</li>
+<li><strong>--name=ファイル名</strong>: 保存時の標準ファイル名<br> saveダイアログのみ有効。</li>
+<li><strong>--id=イベントID</strong>: OnSystemDialog/OnSystemDialogCancelに送るID<br> イベントIDをOn～にするとそのIDのイベントが発生する。Referenceの内容はOnSystemDialogと同じ。<br> Reference0はダイアログの種類によって「open」「save」「folder」のいずれかが入っている。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/sakura-script__open.html">オープンコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__open__bang-close-textareabox-ID.note.html">InputBoxオプション</a></span><span><a href="../category/sakura-script__open.html">目次へ</a></span><span>次: <a href="../item/sakura-script__sound__bang-sound-option.note-2.html">sound の --spectrum= で通知される帯域とレベル \[2.9.18\]</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

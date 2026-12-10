@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODE コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ MODE コマンド</div></header>
+<h1>MODE コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> MODE<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#mode-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: MODE
+  Parameters: &lt;target&gt; [&lt;modestring&gt; [&lt;mode arguments&gt;...]]</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;target&gt; [&lt;modestring&gt; [&lt;mode arguments&gt;...]]</code></li></ul>
+<h2>説明</h2>
+<p>The <code>MODE</code> command is used to set or remove options (or <em>modes</em>) from a given target.</p>
+
+<h4>
+User mode</h4>
+
+<p>If <code>&lt;target&gt;</code> is a nickname that does not exist on the network, the <a href="../item/num-401-err_nosuchnick.html"><code>ERR_NOSUCHNICK</code></a> <code>(401)</code> numeric is returned. If <code>&lt;target&gt;</code> is a different nick than the user who sent the command, the <a href="../item/num-502-err_usersdontmatch.html"><code>ERR_USERSDONTMATCH</code></a> <code>(502)</code> numeric is returned.</p>
+
+<p>If <code>&lt;modestring&gt;</code> is not given, the <a href="../item/num-221-rpl_umodeis.html"><code>RPL_UMODEIS</code></a> <code>(221)</code> numeric is sent back containing the current modes of the target user.</p>
+
+<p>If <code>&lt;modestring&gt;</code> is given, the supplied modes will be applied, and a <code>MODE</code> message will be sent to the user containing the changed modes. If one or more modes sent are not implemented on the server, the server MUST apply the modes that are implemented, and then send the <a href="../item/num-501-err_umodeunknownflag.html"><code>ERR_UMODEUNKNOWNFLAG</code></a> <code>(501)</code> in reply along with the <code>MODE</code> message.</p>
+
+<h4>
+Channel mode</h4>
+
+<p>If <code>&lt;target&gt;</code> is a channel that does not exist on the network, the <a href="../item/num-403-err_nosuchchannel.html"><code>ERR_NOSUCHCHANNEL</code></a> <code>(403)</code> numeric is returned.</p>
+
+<p>If <code>&lt;modestring&gt;</code> is not given, the <a href="../item/num-324-rpl_channelmodeis.html"><code>RPL_CHANNELMODEIS</code></a> <code>(324)</code> numeric is returned. Servers MAY choose to hide sensitive information such as channel keys when sending the current modes. Servers SHOULD also return the <a href="../item/num-329-rpl_creationtime.html"><code>RPL_CREATIONTIME</code></a> <code>(329)</code> numeric following <code>RPL_CHANNELMODEIS</code>.</p>
+
+<p>If <code>&lt;modestring&gt;</code> is given, the user sending the command MUST have appropriate channel privileges on the target channel to change the modes given. If a user does not have appropriate privileges to change modes on the target channel, the server MUST NOT process the message, and <a href="../item/num-482-err_chanoprivsneeded.html"><code>ERR_CHANOPRIVSNEEDED</code></a> <code>(482)</code> numeric is returned.
+If the user has permission to change modes on the target, the supplied modes will be applied based on the type of the mode (see below).
+For type A, B, and C modes, arguments will be sequentially obtained from <code>&lt;mode arguments&gt;</code>. If a type B or C mode does not have a parameter when being set, the server MUST ignore that mode.
+If a type A mode has been sent without an argument, the contents of the list MUST be sent to the user, unless it contains sensitive information the user is not allowed to access.
+When the server is done processing the modes, a <code>MODE</code> command is sent to all members of the channel containing the mode changes. Servers MAY choose to hide sensitive information when sending the mode changes.</p>
+<p><code>&lt;modestring&gt;</code> starts with a plus <code>('+',</code> <code>0x2B)</code> or minus <code>('-',</code> <code>0x2D)</code> character, and is made up of the following characters:</p>
+
+<ul>
+  <li>
+<strong><code>'+'</code></strong>: Adds the following mode(s).</li>
+  <li>
+<strong><code>'-'</code></strong>: Removes the following mode(s).</li>
+  <li>
+<strong><code>'a-zA-Z'</code></strong>: Mode letters, indicating which modes are to be added/removed.</li>
+</ul>
+
+<p>The ABNF representation for <code>&lt;modestring&gt;</code> is:</p>
+<p>There are four categories of channel modes, defined as follows:</p>
+
+<ul>
+  <li>
+<strong>Type A</strong>: Modes that add or remove an address to or from a list. These modes MUST always have a parameter when sent from the server to a client. A client MAY issue this type of mode without an argument to obtain the current contents of the list. The numerics used to retrieve contents of Type A modes depends on the specific mode. Also see the <a href="../item/isupport-extban.html"><code>EXTBAN</code></a> parameter.</li>
+  <li>
+<strong>Type B</strong>: Modes that change a setting on a channel. These modes MUST always have a parameter.</li>
+  <li>
+<strong>Type C</strong>: Modes that change a setting on a channel. These modes MUST have a parameter when being set, and MUST NOT have a parameter when being unset.</li>
+  <li>
+<strong>Type D</strong>: Modes that change a setting on a channel. These modes MUST NOT have a parameter.</li>
+</ul>
+
+<p>Channel mode letters, along with their types, are defined in the <a href="../item/isupport-chanmodes.html"><code>CHANMODES</code></a> parameter. User mode letters are always <strong>Type D</strong> modes.</p>
+
+<p>The meaning of standard (and/or well-used) channel and user mode letters can be found in the <a href="https://modern.ircdocs.horse/#channel-modes">Channel Modes</a> and <a href="https://modern.ircdocs.horse/#user-modes">User Modes</a> sections. The meaning of any mode letters not in this list are defined by the server software and configuration.</p>
+<p>Type A modes are lists that can be viewed. The method of viewing these lists is not standardised across modes and different numerics are used for each. The specific numerics used for these are outlined here:</p>
+
+<ul>
+  <li>
+<strong><a href="../item/mode-ban-channel-mode.html">Ban List <code>"+b"</code></a></strong>: Ban lists are returned with zero or more <a href="../item/num-367-rpl_banlist.html"><code>RPL_BANLIST</code></a> <code>(367)</code> numerics, followed by one <a href="../item/num-368-rpl_endofbanlist.html"><code>RPL_ENDOFBANLIST</code></a> <code>(368)</code> numeric.</li>
+  <li>
+<strong><a href="../item/mode-exception-channel-mode.html">Exception List <code>"+e"</code></a></strong>: Exception lists are returned with zero or more <a href="../item/num-348-rpl_exceptlist.html"><code>RPL_EXCEPTLIST</code></a> <code>(348)</code> numerics, followed by one <a href="../item/num-349-rpl_endofexceptlist.html"><code>RPL_ENDOFEXCEPTLIST</code></a> <code>(349)</code> numeric.</li>
+  <li>
+<strong><a href="../item/mode-invite-exception-channel-mode.html">Invite-Exception List <code>"+I"</code></a></strong>: Invite-exception lists are returned with zero or more <a href="../item/num-336-rpl_invitelist.html"><code>RPL_INVITELIST</code></a> <code>(336)</code> numerics, followed by one <a href="../item/num-337-rpl_endofinvitelist.html"><code>RPL_ENDOFINVITELIST</code></a> <code>(337)</code> numeric.</li>
+</ul>
+
+<p>After the initial <code>MODE</code> command is sent to the server, the client receives the above numerics detailing the entries that appear on the given list. Servers MAY choose to restrict the above information to channel operators, or to only those clients who have permissions to change the given list.</p>
+<p>Message Examples:</p>
+<p>Requesting modes for a channel:</p>
+<p>Getting modes for a channel (and channel creation time):</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;target&gt; [&lt;modestring&gt; [&lt;mode arguments&gt;...]]</code>。RFC 1459: <code></code>。RFC 2812: <code>&lt;nickname&gt; *( ( &quot;+&quot; / &quot;-&quot; ) *( &quot;i&quot; / &quot;w&quot; / &quot;o&quot; / &quot;O&quot; / &quot;r&quot; ) )</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  modestring  =  1*( modeset )
+  modeset     =  plusminus *( modechar )
+  plusminus   =  %x2B / %x2D
+                   ; + or -
+  modechar    =  ALPHA</pre>
+<pre>  MODE dan +i                     ; Setting the &quot;invisible&quot; user mode on dan.
+
+  MODE #foobar +mb *@127.0.0.1    ; Setting the &quot;moderated&quot; channel mode and
+                                  adding the &quot;*@127.0.0.1&quot; mask to the ban
+                                  list of the #foobar channel.</pre>
+<pre>  :dan!~h@localhost MODE #foobar -bl+i *@192.168.0.1
+                                  ; dan unbanned the &quot;*@192.168.0.1&quot; mask,
+                                  removed the client limit from, and set the
+                                  #foobar channel to invite-only.
+
+  :irc.example.com MODE #foobar +o bunny
+                                  ; The irc.example.com server gave channel
+                                  operator privileges to bunny on #foobar.</pre>
+<pre>  MODE #foobar</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-modes.html">モード文字定義の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/isupport-extban.html">EXTBAN パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/isupport-chanmodes.html">CHANMODES パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/mode-ban-channel-mode.html">Ban Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-exception-channel-mode.html">Exception Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-invite-exception-channel-mode.html">Invite-Exception Channel Mode</a> <span class="count">モード・プレフィックス</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-info.html">INFO コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-privmsg.html">PRIVMSG コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-mode.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

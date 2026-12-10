@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRC リファレンス</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs">IRC リファレンス</div></header>
+<h1>IRC リファレンス</h1>
+<p>Internet Relay Chat（IRC）プロトコルのリファレンスです。コマンド、numeric、ISUPPORT、メッセージタグ、接続登録、チャンネルまわり、IRCv3 拡張まで、原典4点の範囲を項目ごとにまとめています。各項目は「書式／引数／説明／使用例／関連項目」の形でまとめています。項目の説明本文は原典の英語原文をそのまま載せています。</p>
+<div class="credit">出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</div>
+<p>取り込み範囲: <strong>484 項目</strong>（下記 12 分類）。生成日: 2026-12-10。</p>
+<h2>分類一覧</h2>
+<ul class="item-list"><li><a href="category/core.html">基盤・書式・接続登録</a> <span class="count">(27 項目)</span></li><li><a href="category/commands.html">コマンド</a> <span class="count">(68 項目)</span></li><li><a href="category/modes.html">モード・プレフィックス</a> <span class="count">(20 項目)</span></li><li><a href="category/numerics.html">numeric 応答</a> <span class="count">(200 項目)</span></li><li><a href="category/isupport.html">ISUPPORT パラメータ</a> <span class="count">(35 項目)</span></li><li><a href="category/capabilities.html">CAP 能力</a> <span class="count">(32 項目)</span></li><li><a href="category/tags.html">メッセージタグ</a> <span class="count">(13 項目)</span></li><li><a href="category/extensions.html">IRCv3 拡張仕様</a> <span class="count">(48 項目)</span></li><li><a href="category/formatting.html">表示書式</a> <span class="count">(11 項目)</span></li><li><a href="category/ctcp.html">CTCP</a> <span class="count">(13 項目)</span></li><li><a href="category/dcc.html">DCC</a> <span class="count">(8 項目)</span></li><li><a href="category/differences.html">原典間の違い</a> <span class="count">(9 項目)</span></li></ul>
+<p><a href="all-items.html"><strong>索引（全項目）へ</strong></a> — 項目名から探す場合はこちら。</p>
+<p>BOT 運用（上流サーバーとローカルクライアントの間に BOT が立つ形）での中継可否の判断は <a href="../irc-bot-reference/index.html">irc-bot-reference</a>、AI エージェント向けの同梱版は <a href="../irc-skill/SKILL.md">irc-skill</a> を参照してください。</p>
+<h2>このリファレンスの見方</h2>
+<ul><li><strong>書式</strong>: 原典の節にある Command / Parameters、numeric の reply 文字列、タグやトークンの表記です。</li><li><strong>引数</strong>: 書式欄の引数表記（原典の Parameters 行など）をそのまま並べたものです。独立した引数一覧が原典に無い項目はその旨を表示します。</li><li><strong>説明</strong>: 原典本文です。</li><li><strong>使用例</strong>: 原典の節にある例です。原典に例が無い項目はその旨を表示します（例を作りません）。</li><li><strong>原典間の違い</strong>: RFC 1459、RFC 2812、modern 本体、IRCv3 仕様の間で記述が食い違う場合は、どちらか一方に寄せずこの節に明記します。分類「原典間の違い」にも一覧をまとめています。</li><li><strong>関連項目</strong>: 原典本文中のリンクと、分類・違い項目への参照から作っています。</li></ul>
+<h2>取り込み範囲について</h2>
+<p>コマンドは modern 本体の40件、RFC 1459・RFC 2812 のみに載る9件、IRCv3 が定義する19件を載せています。numeric は modern 本体の130件、RFC のみに載る55件、IRCv3 が定義する15件を載せています。ISUPPORT は modern 本体の24件と IRCv3 追加の11件、CAP 能力は32件、メッセージタグは13件、IRCv3 拡張仕様自体は48件です。原典に無いプロトコルの細部は補っていません。</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

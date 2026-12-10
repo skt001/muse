@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>内蔵モジュールの共通規約 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ 内蔵モジュールの共通規約</div>
+</header>
+<h1>内蔵モジュールの共通規約 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal.md">spec/saori-ex/internal.md</a></div>
+<h2>書式</h2>
+<div class="syntax">内蔵モジュールの共通規約</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>SSPが内蔵している、名前が<code>internal_</code>で始まるモジュールの共通の決まりです。（同じ名前のSAORI DLLと衝突しないように、<code>internal_</code>で始まる名前にしています。）<br>
+これらのモジュールはDirect SSTPからだけ呼べます。DLLとしてloadすることはできません。</p>
+<h3 id="関数と引数">関数と引数</h3>
+<p><code>Argument0</code>が関数名（大文字小文字は区別しない）、<code>Argument1</code>以降がその関数の引数です。知らない関数名は400（<code>unknown function</code>）です。<br>
+引数は関数ごとに決まった数の<strong>位置引数</strong>と、その後ろに並べる<strong>オプション</strong>（<code>--名前=値</code>）からなります。</p>
+<ul>
+<li>位置引数の位置にある値は、<code>--</code>で始まっていてもオプションとしては読まず、データとして扱います。</li>
+<li>オプションは位置引数より後ろにだけ書けます。省略できる位置引数を飛ばしてオプションを書くときは、空の引数を置いてください。</li>
+<li>オプションの名前は大文字小文字を区別しません。同じ名前を2回書くと後のものが有効です。</li>
+<li><code>=</code>の無い<code>--名前</code>は、値が空の<code>--名前=</code>と同じです。値が空のオプションも書けます。たとえば<code>--aad=</code>は「空の追加認証データ」になります。ただし、空では意味をなさないもの（<code>--async=</code>、<code>--iv=</code>など）を空にすると、その関数の失敗（多くは400 <code>invalid parameter</code>）になります。</li>
+<li>数値を受け取る引数とオプションは10進の整数で、符号（<code>+</code> <code>-</code>）を付けられます。空白・16進・小数は書けません。数値として読めなければ400（<code>invalid parameter</code>）、64ビットの符号付き整数に収まらなければ400（<code>out of range</code>）です。値の範囲は関数ごとに決まっています。</li>
+<li>位置引数より後ろにある<code>--</code>で始まらない値、関数が受け付けないオプションは400（<code>invalid parameter</code>）です。新しいSSPで増えたオプションを古いSSPに渡すとこうなるので、使えるかどうかは<a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">internal_systemのDescribe</a>で調べられます。</li>
+<li>[SSP 2.9.25] 位置引数の数が決まっていない関数（<a href="../item/spec__saori-ex__internal_file__internal_file.MediaInfo.html">internal_fileのMediaInfo</a>と、[SSP 2.9.27] <a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a>）は、2番目以降の位置で最初に<code>--</code>で始まる値から後ろをオプションとして読みます。</li>
+<li>どの関数も<a href="../item/spec__saori-ex__async.html"><code>--async=識別子</code></a>を受け付けます。</li>
+</ul>
+<pre><code>Argument0: Digest
+Argument1: sha256
+Argument2: SGVsbG8=
+Argument3: --data-in=base64
+Argument4: --out=base64</code></pre>
+<h3 id="バイト列の入力の形式">バイト列の入力の形式</h3>
+<p>ハッシュなどはバイト列を扱いますが、SAORIで渡せるのは文字列です。バイト列を受け取る引数にはそれぞれ名前（<code>data</code>、<code>key</code>、<code>password</code>、<code>salt</code>、<code>ciphertext</code>、<code>signature</code>、<code>a</code>、<code>b</code>など。各関数の説明を参照）があり、<code>--名前-in=形式</code>でその引数の読み方を変えられます。例：<code>--key-in=hex</code>、<code>--data-in=base64</code>。<br>
+オプションで渡すバイト列（<code>--aad=</code>、<code>--iv=</code>、<code>--info=</code>）も同じで、<code>--aad-in=hex</code>のように読み方を変えられます。</p>
+<ul>
+<li><strong>text</strong>: 文字列を、<code>--charset=</code>の文字コード（既定は<strong>UTF-8</strong>）のバイト列にします。要求の<code>Charset</code>ではありません（送り手の文字コードによらず、Web APIの署名などと同じ値になるように）。その文字コードで表せない文字があれば400（<code>invalid encoding</code>）です。</li>
+<li><strong>hex</strong>: 16進。大文字小文字はどちらでもかまいません。奇数桁・16進以外の文字は400（<code>invalid encoding</code>）です。</li>
+<li><strong>base64 / base64url</strong>: パディング（<code>=</code>）はあってもなくてもかまいません。どちらの形式でも、base64とbase64urlの両方の文字（<code>+ / - _</code>）を読みます。それ以外の文字・パディングの誤りは400（<code>invalid encoding</code>）です。</li>
+<li><strong>base32</strong>: RFC 4648。大文字小文字・パディングの有無は問いません。不正な文字は400（<code>invalid encoding</code>）です。</li>
+<li><strong>url</strong>: パーセントエンコードを戻したもの。<code>+</code>は空白に戻しません。<code>%</code>の後ろが16進2桁でなければ400（<code>invalid encoding</code>）です。</li>
+<li><strong>bech32</strong>: [SSP 2.9.14] BIP-173のbech32（nostrの<code>npub1...</code> / <code>nsec1...</code>など。bech32mは読めません）。データの部分をバイト列にします。<code>1</code>より前の部分（hrp。<code>npub</code>など）は見ないので、種類を確かめたいときはスクリプトで文字列の先頭を見てください。大文字だけ・小文字だけのどちらでもかまいません。混在・チェックサムの誤り・不正な文字は400（<code>invalid encoding</code>）です。長さ（BIP-173の90文字）の制限はありません。</li>
+<li><strong>file</strong>: 値をファイルのパスとして、ファイルの中身を読みます。<code>internal_crypto</code>の<code>Digest</code> / <code>HMAC</code>の<code>data</code>だけで使えます（ほかの関数や、<code>data</code>以外の引数に付けると400 <code>invalid parameter</code>です）。<br> パスの決まりは<a href="#ファイルのパス">ファイルのパス</a>のとおりです。ファイルが無ければ400（<code>file not found</code>）、途中で読めなくなったら500（<code>file read failed</code>）です。</li>
+</ul>
+<p>既定の形式は引数ごとに決まっています（各関数の説明を参照）。デコードした後のデータは1つの引数あたり8MBまで（<code>too large</code>）ですが、Direct SSTPの要求そのものが1MBまでなので、実際にはそれより小さくなります。<code>file</code>は少しずつ読むので大きさの上限はありません。</p>
+<h3 id="バイト列の出力の形式">バイト列の出力の形式</h3>
+<p>バイト列を返す関数は、<code>--out=形式</code>で結果の書き方を変えられます。既定の形式は関数ごとに決まっています。出力の既定の形式は、同じ名前の入力の既定の形式に合わせてあるので、出した値をそのまま別の関数に渡せます。</p>
+<ul>
+<li><strong>hex</strong>: 16進（小文字）。</li>
+<li><strong>HEX</strong>: 16進（大文字）。形式の名前は大文字小文字を区別しませんが、<code>--out=</code>の<code>HEX</code>だけは例外で、<code>HEX</code>と書いたときだけ大文字になります（<code>Hex</code>は小文字の16進）。入力の<code>--名前-in=</code>では、<code>HEX</code>も<code>hex</code>と同じ形式として読みます。</li>
+<li><strong>base64</strong>: パディングあり。</li>
+<li><strong>base64url</strong>: パディングなし。</li>
+<li><strong>base32</strong>: RFC 4648。パディングあり。</li>
+<li><strong>url</strong>: RFC 3986の非予約文字（<code>A-Z a-z 0-9 - . _ ~</code>）以外をすべて<code>%XX</code>（大文字）にします。</li>
+<li><strong>bech32</strong>: [SSP 2.9.14] BIP-173のbech32（小文字）。hrp（<code>npub</code>など。1～83文字）を<code>--hrp=</code>で指定します。<code>--hrp=</code>を受け付けるのは<a href="../item/spec__saori-ex__internal_data__internal_data.Convert.html">internal_dataのConvert</a>だけで、ほかの関数で<code>--out=bech32</code>にすると400（<code>invalid parameter</code>）です。</li>
+<li><strong>text</strong>: <code>--charset=</code>の文字コード（既定はUTF-8）の文字列として返します。その文字コードとして正しく戻せないバイト列や、NUL・改行（SAORIのヘッダに書けない）を含むときは500（<code>not text</code>）です。<br> 応答は要求の<code>Charset</code>の文字コードで返るので、そこで表せない文字は<code>?</code>に化けます。どんな文字でも受け取れるように、要求は<code>Charset: UTF-8</code>で送ってください。</li>
+</ul>
+<p><code>--charset=</code>には文字コードの名前（<code>UTF-8</code>、<code>Shift_JIS</code>、<code>EUC-JP</code>など）を書きます。知らない名前やUTF-16・UTF-32は400（<code>invalid parameter</code>）です。</p>
+<h3 id="ファイルのパス">ファイルのパス</h3>
+<p>ファイルを指定する引数（<code>--data-in=file</code>と、<a href="../category/spec__saori-ex__internal_file.html">internal_file</a>の各関数）に共通の決まりです。</p>
+<ul>
+<li>相対パスはゴーストのフォルダ（ghost/master）が基準です。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）です。</li>
+<li>区切りは<code>/</code>も<code>\</code>も書けます。</li>
+<li>ファイルを受け取る引数にフォルダを渡すと、ファイルが無いものとして400（<code>file not found</code>）です。</li>
+<li>[SSP 2.9.33] フォルダを受け取る引数（<code>CompressArchive</code>の圧縮元）にファイルを渡すと、400（<code>invalid parameter</code>）です。</li>
+<li><strong>読み取りの対象は制限しません。</strong> ファイルを読むだけの処理（<code>--data-in=file</code>でのハッシュ、<code>MediaInfo</code> / <code>ImageInfo</code> / <code>IsMediaLoadable</code> / <code>IsImageLoadable</code>、<code>ExtractArchive</code>の書庫、<code>CompressArchive</code>の圧縮元）は、絶対パスなら、SSP管理下のフォルダの外のファイルも対象にできます。SSP管理下のフォルダに制限されるのは、書き込み先（<code>CompressArchive</code>の圧縮先、<code>ExtractArchive</code>の展開先）だけです。ファイルの有無は<code>file not found</code>かどうかで分かるので、利用者の入力などをそのままパスにして渡さないでください。</li>
+</ul>
+<h3 id="応答と失敗理由">応答と失敗理由</h3>
+<p>成功すれば200で<code>Result</code>に結果が入ります。結果が空文字列のときは204です。真偽を返す関数は、200で<code>1</code>（真）または<code>0</code>（偽）を返します。「一致しない」などは失敗ではありません。<br>
+失敗時の<a href="../item/spec__saori-ex__directsstp.html">ErrorDescription</a>には、共通のもののほかに次のものがあります。</p>
+<ul>
+<li><strong>unsupported algorithm</strong>: 400。知らないアルゴリズム名。</li>
+<li><strong>invalid encoding</strong>: 400。<code>--名前-in=</code>の形式として読めないとき。圧縮データが壊れているとき。</li>
+<li><strong>invalid key</strong>: 400。鍵の長さがアルゴリズムに合わないとき。公開鍵暗号の鍵として読めない、鍵の種類が方式に合わないとき。</li>
+<li><strong>out of range</strong>: 400。数値・日時が扱える範囲の外。</li>
+<li><strong>too large</strong>: 400。データが大きすぎるとき。</li>
+<li><strong>file not found</strong>: 400。<code>--data-in=file</code>のファイルが無いとき。</li>
+<li><strong>not text</strong>: 500。<code>--out=text</code>で文字列に戻せないとき。</li>
+<li><strong>file read failed</strong>: 500。ファイルを途中で読めなくなったとき。</li>
+<li><strong>authentication failed</strong>: 500。復号できないとき（暗号文の改ざん・鍵の違いなど）。JWTを検証できないとき。</li>
+<li><strong>expired / not yet valid</strong>: 500。JWTの有効期限（<code>exp</code>）が切れているとき / 有効になる時刻（<code>nbf</code>）より前のとき。</li>
+<li><strong>internal error</strong>: 500。ベースウェア内部の想定外の失敗。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a> <span class="count">internal_system</span></li><li><a href="../item/spec__saori-ex__internal_file__internal_file.MediaInfo.html">MediaInfo</a> <span class="count">internal_file</span></li><li><a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a> <span class="count">internal_file</span></li><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__internal_data__internal_data.Convert.html">Convert</a> <span class="count">internal_data</span></li><li><a href="../item/spec__saori-ex__directsstp.html">SAORI over DirectSSTP</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__sender.html">送信側の手順</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_data__internal_data.Convert.html">Convert</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

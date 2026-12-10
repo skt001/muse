@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オーナードローメニューの設定 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/dev.html">HowTo</a> ／ オーナードローメニューの設定</div>
+</header>
+<h1>オーナードローメニューの設定 <span class="tag">[HowTo]</span></h1>
+<div class="meta"><strong>分類:</strong> HowTo<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/dev/ownerdraw.md">dev/ownerdraw.md</a></div>
+<h2>書式</h2>
+<div class="syntax">オーナードローメニューの設定</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>オーナードローメニュー（右クリックメニュー）の表示を設定する方法について解説します。</p>
+<p>ファイル構成の「<a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a>」もあわせて参考にしてください。</p>
+<p>設定は、シェルの<code>descript.txt</code>に記載するか、リソース取得用に発行されるいくつかのSHIORI Eventに対するレスポンスとして設定します。</p>
+<h3 id="目次">目次</h3>
+<ol>
+<li><a href="../item/dev__ownerdraw.html#シェルのdescripttxtで設定する">シェルのdescript.txtで設定する</a></li>
+<li><a href="../item/dev__ownerdraw.html#shiori-eventで設定する">SHIORI Eventで設定する</a></li>
+</ol>
+<h3 id="シェルのdescripttxtで設定する">シェルのdescript.txtで設定する</h3>
+<p>シェルの<code>descript.txt</code>で設定できるのは通常時・選択中の背景およびサイドバーとして使われる３枚の画像と、文字色です。</p>
+<p>SSPのみ、文字サイズおよびフォントの指定も可能です。</p>
+<p>また着せ替えメニューの項目の配置などもシェルの<code>descript.txt</code>で行いますが、これについては「<a href="../item/dev__bind.html">着せ替えの設定</a>」のページを参照してください。</p>
+<p>なお、同じ項目についてSHIORI Eventを利用する方法でも同時に設定されている場合、SHIORI Eventによる設定が優先されますので注意してください。</p>
+<p>SSPではゴーストの<code>descript.txt</code>（<code>ghost/master/descript.txt</code>）にも同じ項目を書けます。シェルの<code>descript.txt</code>にも同じ項目がある場合は、シェル側が優先されます。</p>
+<p>以下が<code>descript.txt</code>による記述の例です。</p>
+<pre><code>menu.background.bitmap.filename,background.png
+menu.foreground.bitmap.filename,foreground.png
+menu.sidebar.bitmap.filename,sidebar.png
+
+menu.background.alignment,lefttop
+menu.foreground.alignment,lefttop
+menu.sidebar.alignment,bottom
+
+menu.background.font.color.r,0
+menu.background.font.color.g,0
+menu.background.font.color.b,0
+menu.foreground.font.color.r,0
+menu.foreground.font.color.g,0
+menu.foreground.font.color.b,255
+menu.separator.color.r,0
+menu.separator.color.g,0
+menu.separator.color.b,0
+menu.disable.font.color.r,120
+menu.disable.font.color.g,120
+menu.disable.font.color.b,120</code></pre>
+<p>各行の詳細は、「<a href="../item/descript__shell__descript-txt__menu.font.name.html">Shell設定</a>」にありますが、以下大まかに説明します。</p>
+<pre><code>menu.background.bitmap.filename,background.png
+menu.foreground.bitmap.filename,foreground.png
+menu.sidebar.bitmap.filename,sidebar.png</code></pre>
+<p>上記三行は、オーナードローメニューに使われる3種類の画像それぞれについての設定です。</p>
+<p>backgroundは、通常時のメニュー背景です。</p>
+<p>foregroundは、選択されている項目の背景画像です。少しわかり難いですが、オーナードローメニューの現在カーソルが載っている部分だけ、foreground画像のその位置の部分でbackground画像から置き換わります。</p>
+<p>sidebarは、オーナードローメニューの左側に付属する画像です。</p>
+<p><a href="../assets/image/ownerdraw_materials.png"><img src="../assets/image/ownerdraw_materials.png" alt="オーナードローメニューに使われる三つの画像" loading="lazy"></a></p>
+<p><a href="../assets/image/ownerdraw_view.png"><img src="../assets/image/ownerdraw_view.png" alt="オーナードローメニューの表示" loading="lazy"></a></p>
+<p><em>上が使われる3つの画像、下が実際の表示（例:Emily/Phase4.5）</em></p>
+<pre><code>menu.background.alignment,lefttop
+menu.foreground.alignment,lefttop
+menu.sidebar.alignment,bottom</code></pre>
+<p>上記三行は、3種類の画像それぞれの配置についての設定です。</p>
+<p>background、foregroundの画像は上例の場合左上を起点に配置され、もしメニューの文字数や項目数の関係で、メニューが背景画像よりも大きくなる時、はみ出す領域の右側及び下側は、それぞれ画像の右端と左端の色が延長されて表示されます。</p>
+<pre><code>menu.background.font.color.r,0
+menu.background.font.color.g,0
+menu.background.font.color.b,0
+menu.foreground.font.color.r,0
+menu.foreground.font.color.g,0
+menu.foreground.font.color.b,255
+menu.separator.color.r,0
+menu.separator.color.g,0
+menu.separator.color.b,0
+menu.disable.font.color.r,120
+menu.disable.font.color.g,120
+menu.disable.font.color.b,120</code></pre>
+<p>上記は文字色の設定です。</p>
+<p>backgroundは通常時のメニュー文字色、foregroundは項目にカーソルが載っている時の文字色、separatorはメニューの区切り字の色、disableは例えば着せ替えがないシェルでの着せ替えメニューやネットワーク更新に非対応なゴーストでのネットワーク更新の項目など、非アクティブな項目の文字色です。</p>
+<p>RGBカラーのそれぞれの色要素について、0～255の数値で指定します。rgb全てが255なら白、全てが0なら黒になります。</p>
+<h3 id="shiori-eventで設定する">SHIORI Eventで設定する</h3>
+<p>シェル側<code>descript.txt</code>による設定と同様の設定に加え、メニュー各項目の表示名や、お気に入り・ポータルのリンク集について内容の設定が可能です。</p>
+<p>なお、同じ項目についてシェル側<code>descript.txt</code>に設定があったとしても、SHIORI Eventによる設定が優先されます。</p>
+<p>メニューに関するリソースを取得するためのSHIORI Eventに対して、どのように値を設定し・返却するかは各SHIORIの解説を参照する必要があります。</p>
+<p>例えば里々の場合は以下のページが参考になるでしょう。</p>
+<p><a href="http://soliton.sub.jp/satori/index.php?%B1%A6%A5%AF%A5%EA%A5%C3%A5%AF%A5%E1%A5%CB%A5%E5%A1%BC">里々wiki - 右クリックメニュー</a></p>
+<p>その他どのようなSHIORI Eventがあるかについては「<a href="../item/shiori-resource__ownerdraw-image__menu.sidebar.bitmap.filename.html">SHIORI Resource</a>」のページを参照してください。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a> <span class="count">ファイル構成</span></li><li><a href="../item/dev__bind.html">着せ替えの設定</a> <span class="count">HowTo</span></li><li><a href="../item/descript__shell__descript-txt__menu.font.name.html">menu.font.name,フォント名</a> <span class="count">descript.txt</span></li><li><a href="../item/shiori-resource__ownerdraw-image__menu.sidebar.bitmap.filename.html">menu.sidebar.bitmap.filename</a> <span class="count">オーナードローメニュー画像</span></li><li><a href="../category/dev.html">HowTo</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/dev__bind.html">着せ替えの設定</a></span><span><a href="../category/dev.html">目次へ</a></span><span>次: <a href="../item/dev__shell-error.html">エラーメッセージの解消</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

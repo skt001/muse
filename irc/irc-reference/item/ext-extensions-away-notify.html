@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>away-notify Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ away-notify Extension</div></header>
+<h1>away-notify Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/away-notify<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/away-notify">IRCv3: away-notify Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:nick!user@host AWAY [:message]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012 Keith Buck &lt;mr_flea@esper.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>The away-notify client capability allows a client to specify that it
+would like to be notified when users are marked/unmarked as away. This
+capability is referred to as ‘away-notify’ at capability negotiation
+time.</p>
+<p>This capability is designed to replace polling of WHO as a more
+efficient method of tracking the away state of users in a channel. The
+away-notify capability both conserves bandwidth as WHO requests are
+not continually sent and allows the client to be notified immediately
+upon a user setting, changing or removing their away state (as opposed to when
+WHO is next polled).</p>
+<p>When this capability is enabled, clients will be sent an AWAY message
+when a user sharing a channel with them sets, changes or removes their away
+state, as well as when a user joins and has an away message set.
+(Note that AWAY will not be sent for joining users with no away
+message set.)</p>
+<p>Clients SHOULD NOT be sent AWAY messages to notify them of their own away
+status (as they can rely on <code>RPL_NOWAWAY</code> and <code>RPL_UNAWAY</code>).</p>
+<p>The format of the AWAY message is as follows:</p>
+
+<p>If the message is present, the user (specified by the nick!user@host
+mask) is going away.  If the message is not present, the user is
+removing their away message/state.</p>
+<p>To fully track the away state of users, clients should:</p>
+<p>1) Enable the away-notify capability at negotiation time.</p>
+<p>2) Execute WHO when joining a channel to capture the current away
+   state of all users in that channel.</p>
+<p>3) Update state appropriately upon receiving an AWAY message.</p>
+     <h2>
+          Erratum 
+     </h2>
+<p>The previous version of this specification did not explicitly say
+users should not get notifications of their own away status with AWAY.
+This was clarified in 2023</p>
+   <p>Software supporting away-notify: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/evilnet/nefarious2">Nefarious IRCu</a>, <a href="https://plan.io/business-chat/">Planio Team Chat</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://konversation.kde.org">Konversation</a>, <a href="https://www.kvirc.net">KVIrc</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://bitlbee.org/">BitlBee</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-away-notify.html">CAP: away-notify</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-account-tag.html">account-tag Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-batch.html">batch Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-away-notify.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

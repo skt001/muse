@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direct SSTP | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__sstp.html">SSTP/1.x</a> ／ Direct SSTP</div>
+</header>
+<h1>Direct SSTP <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SSTP/1.x<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/sstp/direct.md">spec/sstp/direct.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Direct SSTP</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Direct SSTPはOSに強く依存したIPCの仕組みを利用した通信仕様です。プロトコル仕様は(Socket) SSTPと同じですが、比較的処理が重いTCP/IPを使用せず、直接ゴーストを指定して軽量な通信を行うことを目的としています。<br>
+現在のところWindows上のみ仕様が決まっており、下記の通りとなります。</p>
+<p><a href="https://docs.microsoft.com/en-us/windows/win32/dataxchg/wm-copydata">WM_COPYDATA</a>をSendMessage系関数で送信(Postは不可)<br>
+SendMessageのhWnd = 通信先ゴーストのHWND <a href="../category/spec__fmo-mutex.html">FMOから取得</a><br>
+wParam = 返信先の「自身の」HWND レスポンスはWM_COPYDATAを指定したHWND（ウインドウ）で受ける。<br>
+lParam = <a href="https://docs.microsoft.com/en-us/windows/win32/api/winuser/ns-winuser-copydatastruct">COPYDATASTRUCT</a>へのポインタ<br>
+copydatastruct.lpData = SSTPプロトコルに従った文字列<br>
+copydatastruct.cbData = 文字列の長さ<br>
+copydatastruct.dwData = 9801<br>
+備考：<br>
+送信側は安全のためlpDataにゼロ終端の文字列を用意し、cbDataにはゼロ終端を含むことが望ましい。<br>
+受信側は安全のためゼロ終端を期待せず、必ずcbDataを考慮して処理を行うこと。<br>
+受信側は通信先として指定されたHWNDを、受信すべきゴーストがSSTPプロトコル内で指定されたものと同等として取り扱い、できる限りそのゴーストを優先する。<br>
+受信側・送信側共にウインドウを1つ以上持つGUIアプリのみを想定しており、コンソールアプリでは使用できない。</p>
+<p>同じ方法でSAORI/1.0の要求を送り、ベースウェアの内蔵モジュールを呼び出すこともできます。<a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a>を参照してください。[SSP 2.9.13]</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__sstp.html">SSTP/1.x</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__sstp__sstp.html">概要</a></span><span><a href="../category/spec__sstp.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__keepalive.html">keep-alive</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴースト | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ ゴースト</div>
+</header>
+<h1>ゴースト <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/ghost.md">manual/ghost.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ゴースト</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>masterゴーストフォルダのファイルは以下の通り。</p>
+<pre><code class="language-filetree">+-(myghost)
+　　+-ghost
+　　　　+-master
+　　　　　　+-descript.txt
+　　　　　　+-shiori.dll
+　　　　　　+-(saori).dll
+　　　　　　+-makoto.dll
+　　　　　　+-updates2.dau （旧仕様）
+　　　　　　+-updates.txt （旧仕様）
+　　　　　　+-*.ico
+　　　　　　+-*.cur
+　　　　　　+-thumbnail.png
+　　　　　　+-ai0.png
+　　　　　　+-ai0_dark.png</code></pre>
+<ul>
+<li><strong><a href="../category/descript__ghost.html">descript.txt</a></strong>: ゴーストを識別するためのファイル。 これがないと本体に認識されない。 テキスト内の記載事項など詳細は<a href="../category/descript__ghost.html">リンク先</a>を参照。</li>
+<li><strong><a href="../item/manual__update.html">updates2.dau</a></strong></li>
+<li><strong><a href="../item/manual__update.html">updates.txt</a></strong>: 更新情報が記載されたファイル。 この位置にあるのは旧仕様で、基本的にルート（(myghost)直下）にのみあればよい。 詳しくは<a href="../item/manual__update.html">リンク先</a>参照</li>
+<li><strong>shiori.dll</strong>: ゴーストのコア。ほぼ必須。 汎用SHIORIが多く出ているので通常はそれを使用する。 ベースウェア（SSPなど）から送信されてくる<a href="../category/shiori-event.html">SHIORI Event</a>（<a href="../item/memo__shiori-event.html">補足説明</a>）を受けて、ゴーストの動作指示である<a href="../category/sakura-script.html">さくらスクリプト</a>を構築してベースウェアに返却する役割を果たす。 実際のトークの書き方など、ゴーストの中核部分の作り方は、SHIORIによって全く異なるので、各SHIORI側のドキュメントを参照。</li>
+<li><strong>(saori).dll</strong>: SHIORIの機能拡張モジュール。 基本的にはshiori.dllと同じ階層に置く。 ただしSHIORIから呼び出す際に相対パスを指定することもできる。 使用手順はSHIORI次第なので、SHIORI側のドキュメントを参照。 このファイルは省略可能。</li>
+<li><strong><a href="../item/manual__translator.html">makoto.dll</a></strong>: トランスレート用のDLL。 詳しくは<a href="../item/manual__translator.html">リンク先</a>参照。<a href="../item/manual__shell.html">シェル側</a>にも設置可能。 このファイルは省略可能。</li>
+<li>**\*.ico**: アイコンファイル。 32×32と16×16を使用することができる。 アイコン化した時やゴーストエクスプローラなどで表示される。 このファイルは省略可能。省略時はデフォルトアイコンが使用される。</li>
+<li>**\*.cur**: カーソルファイル。 ゴーストに乗ったカーソルが指定されたカーソルになる。 このファイルは省略可能。省略時は普段のカーソルのまま。</li>
+<li><strong>thumbnail.png</strong>: メニューツリーでゴーストの選択時に表示されるサムネイル。 使用可能な画像形式はpngもしくはjpg。 pngをpnrにリネームすると画像左上の1ドット(座標0,0)と同色が透過される。 このファイルは省略可能。</li>
+<li><strong>ai0.png / ai0_dark.png</strong>: <a href="../item/descript__shell__descript-txt__shiori.logo.file.html">AIグラフの説明</a>参照。 このファイルは省略可能。</li>
+</ul>
+<p>この他、「辞書」と呼ばれる文字列のリソースファイルなど、SHIORI（など）がdll外部にいくつかのファイルを備えることが一般的である（むしろゴースト製作者はそういったファイルを中心的に編集する場合も多い）。<br>
+そうしたものの詳細については、利用する各SHIORIのドキュメントを参照すること。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__update.html">ネットワーク更新</a> <span class="count">ファイル構成</span></li><li><a href="../item/memo__shiori-event.html">補足: SHIORI Eventとは</a> <span class="count">その他</span></li><li><a href="../item/manual__translator.html">トランスレータ</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__shell.html">シェル</a> <span class="count">ファイル構成</span></li><li><a href="../item/descript__shell__descript-txt__shiori.logo.file.html">shiori.logo.file,ファイル名</a> <span class="count">descript.txt</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__directory.html">全体の構成</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__shell.html">シェル</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

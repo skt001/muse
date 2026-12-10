@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnWeatherStation.Weather | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event-ex__plugin-weather-station.html">プラグイン「Weather Station」</a> ／ OnWeatherStation.Weather</div>
+</header>
+<h1>OnWeatherStation.Weather <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> プラグイン「Weather Station」<br>
+<strong>分類:</strong> SHIORI Event（外部） ／ プラグイン「Weather Station」<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event-ex/plugin-weather-station/OnWeatherStation.Weather.md">list/shiori-event-ex/plugin-weather-station/OnWeatherStation.Weather.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnWeatherStation.Weather</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>天気の状況。考えられる状況の一覧は<a href="../item/shiori-event-ex__plugin-weather-station__note-1.html#天気の状況と状況コードの一覧">※下記</a>を参照。</td></tr><tr><td><code>Reference1</code></td><td>天気の状況を表すアイコンのファイル名。weatherapiの<a href="https://cdn.weatherapi.com/weather.zip">天気アイコンパック</a>と組み合わせて使う。</td></tr><tr><td><code>Reference2</code></td><td>天気の状況コード。考えられる状況コードの一覧は<a href="../item/shiori-event-ex__plugin-weather-station__note-1.html#天気の状況と状況コードの一覧">※下記</a>を参照。</td></tr><tr><td><code>Reference3</code></td><td>昼間かどうか。太陽が出ていれば1、沈んでいれば0。</td></tr><tr><td><code>Reference4</code></td><td>気温（華氏）。</td></tr><tr><td><code>Reference5</code></td><td>気温（摂氏）。</td></tr><tr><td><code>Reference6</code></td><td>「体感」温度（華氏）。</td></tr><tr><td><code>Reference7</code></td><td>「体感」温度（摂氏）。</td></tr><tr><td><code>Reference8</code></td><td>湿度（パーセント）。</td></tr><tr><td><code>Reference9</code></td><td>風速（マイル毎時）。</td></tr><tr><td><code>Reference10</code></td><td>風速（キロメートル毎時）。</td></tr><tr><td><code>Reference11</code></td><td>風向（16方位。例: NNEは北北東）。</td></tr><tr><td><code>Reference12</code></td><td>風向（度）。</td></tr><tr><td><code>Reference13</code></td><td>突風の風速（マイル毎時）。</td></tr><tr><td><code>Reference14</code></td><td>突風の風速（キロメートル毎時）。</td></tr><tr><td><code>Reference15</code></td><td>降水量（インチ）。</td></tr><tr><td><code>Reference16</code></td><td>降水量（ミリメートル）。</td></tr><tr><td><code>Reference17</code></td><td>雲量（パーセント）。</td></tr><tr><td><code>Reference18</code></td><td>「今日は雨が降るか」。降るなら1、降らないなら0。OnWeatherStation.Forecast.Dayの「今日は雨が降るか」と同じ情報。</td></tr><tr><td><code>Reference19</code></td><td>今日雨が降る確率（パーセント）。OnWeatherStation.Forecast.Dayの雨が降る確率と同じ情報。</td></tr><tr><td><code>Reference20</code></td><td>「今日は雪が降るか」。降るなら1、降らないなら0。OnWeatherStation.Forecast.Dayの「今日は雪が降るか」と同じ情報。</td></tr><tr><td><code>Reference21</code></td><td>今日雪が降る確率（パーセント）。OnWeatherStation.Forecast.Dayの雪が降る確率と同じ情報。</td></tr><tr><td><code>Reference22</code></td><td>視程（マイル）。</td></tr><tr><td><code>Reference23</code></td><td>視程（キロメートル）。</td></tr><tr><td><code>Reference24</code></td><td>気圧（インチ）。</td></tr><tr><td><code>Reference25</code></td><td>気圧（ミリバール）。</td></tr><tr><td><code>Reference26</code></td><td>UV指数。</td></tr><tr><td><code>Reference27</code></td><td>CO（一酸化炭素）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference28</code></td><td>O3（オゾン）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference29</code></td><td>NO2（二酸化窒素）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference30</code></td><td>SO2（二酸化硫黄）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference31</code></td><td>PM2.5（直径2.5ミクロン未満の粒子状物質）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference32</code></td><td>PM10（直径10ミクロン未満の粒子状物質）。単位はμg/m3（1立方メートルあたりのマイクログラム）。</td></tr><tr><td><code>Reference33</code></td><td>US EPA指数。1は良好、2は中程度、3は敏感な人に不健康、4は不健康、5は非常に不健康、6は危険。</td></tr><tr><td><code>Reference34</code></td><td>UK Defra指数。詳細は<a href="../item/shiori-event-ex__plugin-weather-station__note-1.html#uk-defra指数の早見表">※下記</a>を参照。</td></tr><tr><td><code>Reference35</code></td><td>ユーザーが選んだ単位系（ImperialまたはMetric）。</td></tr><tr><td><code>Reference36</code></td><td>プラグインが最後に天気データを更新した時刻。EPOCH（1970/1/1 00:00:00）からの秒数。</td></tr><tr><td><code>Reference37</code></td><td>プラグインの現在のバージョン番号。</td></tr><tr><td><code>Reference38</code></td><td>&amp;lt;Deprecated\&gt;</td></tr><tr><td><code>Reference39</code></td><td>&amp;lt;Deprecated\&gt;</td></tr><tr><td><code>Reference40</code></td><td>&amp;lt;Deprecated\&gt;</td></tr><tr><td><code>Reference41</code></td><td>&amp;lt;Deprecated\&gt;</td></tr></tbody></table>
+<h2>説明</h2>
+<p>現在の気象状況に関する情報を、起動中のすべてのゴーストに送る。このイベントは1時間ごと、ほかのゴーストが起動するたび、いずれかのゴーストが<code>\![raiseplugin]</code>で要求したときに発生する。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event-ex__plugin-weather-station__note-1.html">補足</a> <span class="count">SHIORI Event（外部）</span></li><li><a href="../category/shiori-event-ex__plugin-weather-station.html">プラグイン「Weather Station」</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event-ex__plugin-crystaldiskinfo-event__OnCrystalDiskInfoClear.html">OnCrystalDiskInfoClear</a></span><span><a href="../category/shiori-event-ex__plugin-weather-station.html">目次へ</a></span><span>次: <a href="../item/shiori-event-ex__plugin-weather-station__OnWeatherStation.Astro.html">OnWeatherStation.Astro</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

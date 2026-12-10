@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キー名一覧 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__other.html">その他イベント</a> ／ キー名一覧</div>
+</header>
+<h1>キー名一覧 <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>分類:</strong> SHIORI Event ／ その他イベント<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/other/caption_keyname.md">list/shiori-event/other/caption_keyname.md</a></div>
+<h2>書式</h2>
+<div class="syntax">キー名一覧</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>キーを名前で指定する場面（<a href="../item/sakura-script__gamepad__bang-gamepad-keyassign.html"><code>\![gamepad,keyassign]</code></a> のキー名、SSPの設定のスピードアップキーなど）と、<a href="../item/shiori-event__other__OnKeyPress.html">OnKeyPress</a> のReference0に入る名前は、同じ表を使う。<br>
+名前の大文字小文字は区別しない（Reference0には、ここに書いた小文字で届く）。表に名前の無いキーは、Reference0にも名前が入らず、Reference1と同じ仮想キーコードの数値が入る。<br>
+仮想キーコードはWindowsのVK_*の値（10進）。名前の代わりに仮想キーコードを指定できる場面では、<code>vk:</code> に続けて書く（例: <code>vk:96</code>）。<br>
+記号の名前は<strong>日本語配列のキーボードのキートップ</strong>に書かれた文字。他の配列では、同じ文字のキーの位置が違うことがある（その場合は仮想キーコードで指定する）。<br>
+[2.9.45] 名前の表は、<code>\![gamepad,keyassign]</code> のキー名にも使う（<code>vk:</code> による指定も同じ版から）。</p>
+<h3 id="文字数字記号">文字・数字・記号</h3>
+<ul>
+<li><strong>a～z</strong>: 英字キー（仮想キーコード 65～90）。Reference0は小文字。</li>
+<li><strong>0～9</strong>: 数字行のキー（48～57）と、テンキーの数字（96～105）。2つのキーが同じ名前になる。</li>
+<li><strong><code>-</code></strong>: 数字行の右にある <code>-</code>（189）と、テンキーの <code>-</code>（109）。同じ名前になる。</li>
+<li><strong><code>.</code></strong>: 英字の下の段にある <code>.</code>（190）と、テンキーの <code>.</code>（110）。同じ名前になる。</li>
+<li><strong><code>/</code></strong>: 英字の下の段にある <code>/</code>（191）と、テンキーの <code>/</code>（111）。同じ名前になる。</li>
+<li><strong><code>*</code></strong>: テンキーの <code>*</code>（106）。</li>
+<li><strong><code>+</code></strong>: テンキーの <code>+</code>（107）。</li>
+<li><strong><code>=</code></strong>: テンキーの <code>=</code>（146。NEC PC-9800シリーズ配列のテンキー）。</li>
+<li><strong><code>:</code></strong>: <code>:</code> のキー（186）。</li>
+<li><strong><code>;</code></strong>: <code>;</code> のキー（187）。</li>
+<li><strong><code>,</code></strong>: <code>,</code> のキー（188）。</li>
+<li><strong><code>@</code></strong>: <code>@</code> のキー（192）。</li>
+<li><strong><code>[</code></strong>: <code>[</code> のキー（219）。</li>
+<li><strong><code>\</code></strong>: <code>\</code> のキー（220。日本語配列の <code>¥</code> と同じキー）。</li>
+<li><strong><code>]</code></strong>: <code>]</code> のキー（221）。</li>
+<li><strong><code>^</code></strong>: <code>^</code> のキー（222）。</li>
+</ul>
+<h3 id="操作キー">操作キー</h3>
+<ul>
+<li><strong>back</strong>: Backspace（8）</li>
+<li><strong>tab</strong>: Tab（9）</li>
+<li><strong>clear</strong>: Clear（12）</li>
+<li><strong>return</strong>: Enter（13）</li>
+<li><strong>shift</strong>: Shift（16）。左右の区別なし。</li>
+<li><strong>control</strong>: Ctrl（17）。左右の区別なし。</li>
+<li><strong>alt</strong>: Alt（18）。左右の区別なし。</li>
+<li><strong>pause</strong>: Pause（19）</li>
+<li><strong>capslock</strong>: Caps Lock（20）</li>
+<li><strong>kana</strong>: かな（21）</li>
+<li><strong>kanji</strong>: 半角/全角（25）</li>
+<li><strong>escape</strong>: Esc（27）</li>
+<li><strong>space</strong>: スペース（32）</li>
+<li><strong>pageup</strong>: Page Up（33）</li>
+<li><strong>pagedown</strong>: Page Down（34）</li>
+<li><strong>end</strong>: End（35）</li>
+<li><strong>home</strong>: Home（36）</li>
+<li><strong>left</strong>: ←（37）</li>
+<li><strong>up</strong>: ↑（38）</li>
+<li><strong>right</strong>: →（39）</li>
+<li><strong>down</strong>: ↓（40）</li>
+<li><strong>printscreen</strong>: Print Screen（44）</li>
+<li><strong>insert</strong>: Insert（45）</li>
+<li><strong>delete</strong>: Delete（46）</li>
+<li><strong>help</strong>: Help（47）</li>
+<li><strong>numlock</strong>: Num Lock（144）</li>
+<li><strong>scrolllock</strong>: Scroll Lock（145）</li>
+</ul>
+<h3 id="ファンクションキー">ファンクションキー</h3>
+<ul>
+<li><strong>f1～f24</strong>: F1～F24（112～135）</li>
+</ul>
+<h3 id="左右を区別する名前">左右を区別する名前</h3>
+<p>次の名前は、左右のキーを区別して指定するときに使う。<code>OnKeyPress</code> のReference0には入らない（<code>OnKeyPress</code> は左右の区別なしの <code>shift</code> <code>control</code> <code>alt</code> で届く）。Windows NT系のOSでだけ使える。</p>
+<ul>
+<li><strong>shift-left</strong>: 左Shift（160）</li>
+<li><strong>shift-right</strong>: 右Shift（161）</li>
+<li><strong>control-left</strong>: 左Ctrl（162）</li>
+<li><strong>control-right</strong>: 右Ctrl（163）</li>
+<li><strong>alt-left</strong>: 左Alt（164）</li>
+<li><strong>alt-right</strong>: 右Alt（165）</li>
+</ul>
+<h3 id="名前の無いキー">名前の無いキー</h3>
+<p>次のようなキーは表に名前が無い。Reference0には仮想キーコードの数値が入る。</p>
+<ul>
+<li>Windowsキー（91・92）、アプリケーションキー（メニューキー。93）</li>
+<li>変換（28）・無変換（29）、日本語配列の <code>\</code>（<code>_</code>）のキー（226）</li>
+<li>IMEの処理中を示す仮想キーコード（229）</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__gamepad__bang-gamepad-keyassign.html"><code>\![gamepad,keyassign,キー名,割り当て先]</code></a> <span class="count">ゲームパッドコマンド</span></li><li><a href="../item/shiori-event__other__OnKeyPress.html">OnKeyPress</a> <span class="count">その他イベント</span></li><li><a href="../category/shiori-event__other.html">その他イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__other__caption_archive_error_codes.html">アーカイブ操作エラーコード</a></span><span><a href="../category/shiori-event__other.html">目次へ</a></span><span>次: <a href="../item/shiori-event__notify__basewareversion.html">basewareversion</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

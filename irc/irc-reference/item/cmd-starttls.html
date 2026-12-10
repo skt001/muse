@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARTTLS コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ STARTTLS コマンド</div></header>
+<h1>STARTTLS コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> STARTTLS<br>
+<strong>定義仕様:</strong> tls Extension<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/deprecated/tls">IRCv3: tls Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Command: STARTTLS</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The tls client capability indicates that the server supports the STARTTLS command.</p>
+<p>It is worth noting here that a client may request the tls capability with CAP REQ,
+but this won’t affect that client’s ability to later send the STARTTLS command.
+The STARTTLS command will always operate on servers which advertise the capability
+regardless of if the client requests the capability or not.</p>
+<p>To use STARTTLS a client simply sends the STARTTLS command to the server before the
+client registers with the server using the NICK and USER commands, the server then
+sends numeric 670 (RPL_STARTTLS), and the client initiates a SSL/TLS handshake.</p>
+<p>If there is an error with setting up TLS on the server side, the server must send
+numeric 691 (ERR_STARTTLS) containing a human-readable description of the error as
+its parameter.</p>
+<h2>使用例</h2>
+<pre>:server 670 &lt;nick&gt; :STARTTLS successful, proceed with TLS handshake</pre>
+<pre>:server 691 &lt;nick&gt; :STARTTLS failed (Wrong moon phase)</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-deprecated-tls.html">tls Extension</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-webirc.html">WEBIRC コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-register.html">REGISTER コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-starttls.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>account-registration Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ account-registration Extension</div></header>
+<h1>account-registration Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/account-registration<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/account-registration">IRCv3: account-registration Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>REGISTER {&lt;account&gt; | &quot;*&quot;} {&lt;email&gt; | &quot;*&quot;} &lt;password&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2020 Ed Kellett &lt;e@kellett.im&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Val Lorentz &lt;progval+ircv3@progval.net&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2026 Sadie Powell &lt;sadie@sadiepowell.dev&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use
+the unprefixed <code>account-registration</code> capability name.
+Instead, implementations SHOULD use the <code>draft/account-registration</code>
+capability name to be interoperable with other software implementing
+a compatible work-in-progress version.</p>
+<p>The final version of the specification will use an unprefixed capability name.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>A standard method of registering a user account has historically been missing
+from IRC. Instead various methods such as sending messages to services bots
+(e.g. NickServ) have been employed.</p>
+<p>This specification aims to provide a standard baseline for account
+registration that allows client developers to build more reliable and
+integrated user experiences around account registration.</p>
+<p>It does not aim to cover all registration-related use cases that may currently
+be in use by server implementations to varying degrees. However, future
+extensions to the specification might be proposed given a broad enough
+consensus.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>This specification uses <a href='/specs/extensions/standard-replies'>standard replies</a> framework.</p>
+     <h3>
+          Capability 
+     </h3>
+<p>This specification adds the <code>draft/account-registration</code> capability, whose
+presence signifies that the server supports account registration.</p>
+<p>The client MUST enable the <code>draft/account-registration</code> capability before using
+the <code>REGISTER</code> and <code>VERIFY</code> commands defined by this specification.</p>
+<p>The capability MAY be advertised by servers with an OPTIONAL value:
+a comma (<code>,</code>) (0x2C) separated list of tokens. Each token consists of a key
+with an optional value attached. If there is a value attached, the value
+is separated from the key by an equals sign (<code>=</code>) (0x3D).
+That is, <code>&lt;key&gt;[=&lt;value&gt;][,&lt;key2&gt;[=&lt;value2&gt;][,&lt;keyN&gt;[=&lt;valueN&gt;]]]</code>.
+Keys specified in this document MUST only occur at most once.</p>
+<p>Clients MUST ignore every token with a key that they don’t understand,
+and MUST ignore any value in these tokens.</p>
+<p>The only defined capability keys so far are:</p>
+<ul>
+ <li>
+   <p><code>before-connect</code> - if present, indicates the server supports early
+registration, so it MUST NOT use
+<code>FAIL REGISTER COMPLETE_CONNECTION_REQUIRED</code></p>
+ </li>
+ <li>
+   <p><code>custom-account-name</code> - if present, the account name can be different
+from the user’s current nickname</p>
+ </li>
+ <li>
+   <p><code>email-required</code> - if present, registrations require a valid email address
+to process</p>
+ </li>
+ <li>
+   <p><code>max-password-length=&lt;num&gt;</code> - if present, passwords are restricted to a
+  maximum length of <code>&lt;num&gt;</code> bytes. <code>&lt;num&gt;</code> MUST be a non-zero positive integer.</p>
+ </li>
+ <li>
+   <p><code>min-password-length=&lt;num&gt;</code> - if present, passwords are restricted to a
+  minimum length of <code>&lt;num&gt;</code> bytes. <code>&lt;num&gt;</code> MUST be a non-zero positive integer.</p>
+ </li>
+</ul>
+     <h3>
+          ISUPPORT token 
+     </h3>
+<p>This specification also defines the <code>draft/ACCOUNTREQUIRED</code> ISUPPORT token. If
+present, it indicates that the connection to the server cannot be completed
+unless the clients authenticates, typically via SASL. Note, the absence of this
+token does not indicate that connection registration can be completed without
+authentication; it may be disallowed due to specific properties of the
+connection (e.g. an untrustworthy IP address), which will be indicated instead
+by <code>FAIL * ACCOUNT_REQUIRED</code>. If the capability value
+<code>draft/account-registration=before-connect</code> is advertised, clients should
+respond to both of these conditions by suggesting that the user register an
+account.</p>
+     <h3>
+          Commands 
+     </h3>
+
+<p>The <code>REGISTER</code> command informs the server of a request to register
+an account named for the current nick of the requestor.</p>
+<p>If <code>&lt;account&gt;</code> is <code>*</code>, then this value is the user’s current nickname.
+If the server advertises the <code>custom-account-name</code> key, then this desired
+account name can be different from the user’s current nickname.</p>
+<p>The <code>REGISTER</code> command MAY be sent at any point during the connection
+that the client has a valid nickname.
+If the client sends <code>REGISTER</code> before completing connection registration,
+and receives a <code>FAIL REGISTER COMPLETE_CONNECTION_REQUIRED</code>, it SHOULD make
+a second attempt after it receives the welcome message.</p>
+
+<p>The <code>VERIFY</code> command completes a registration that required verification
+(eg. via email or CAPTCHA).</p>
+<p>If <code>&lt;account&gt;</code> is <code>*</code>, then this value is the user’s current nickname.</p>
+     <h3>
+          Responses 
+     </h3>
+
+<p>Sent by the server when the <code>REGISTER</code> or <code>VERIFY</code> fully succeeded, and no
+further action is needed.
+Afterward, the client is assumed to be authenticated to the <code>&lt;account&gt;</code>
+as if it used SASL.</p>
+
+<p>Sent by the server as a response to <code>REGISTER</code> when further action is required
+to complete registration of the <code>&lt;account&gt;</code>, as explain in the human-readable
+<code>&lt;message&gt;</code>.</p>
+
+<p>Sent by the server as a response to <code>REGISTER</code> when the client tried to register
+while using a nick that is not available as a new account’s name
+because someone already registered it.</p>
+<p>The server MUST NOT send this response before the client sent a <code>NICK</code> command.</p>
+<p>The client MAY try registering again later.
+Clients should not automatically retry immediately without changing
+their nickname or waiting.</p>
+
+<p>Sent by the server to indicate that the desired account name is invalid or
+otherwise restricted/disallowed. The message should tell the user how or why
+the desired name has been rejected.</p>
+
+<p>Sent by the server to indicate that the desired account name does not match
+the user’s current nick, when it must match.</p>
+
+<p>Sent by the server if the client sends <code>REGISTER</code> before sending a NICK command.
+This is only possible in setups that advertise the <code>before-connect</code> key.</p>
+
+<p>Sent by the server if the client is already authenticated.</p>
+
+<p>Sent by the server if the password is considered too weak.</p>
+<p>The client MAY try registering again.</p>
+
+<p>Sent by the server if the password is invalid for any reason other than
+weakness.</p>
+<p>The client MAY try registering again.</p>
+
+<p>Sent by the server if it cannot send emails to the provided address.</p>
+
+<p>Sent by the server if the email address is valid, but not available for
+account registration.</p>
+
+<p>Sent by the server if the client sent a <code>REGISTER</code> command before connection
+registration.
+The server MUST NOT sent these replies if it advertizes the <code>before-connect</code>
+key of the <code>draft/account-registration</code> capability.</p>
+
+<p>Sent by the server if the <code>&lt;code&gt;</code> in the <code>VERIFY</code> command is invalid
+or expired.</p>
+
+<p>Sent by the server if the <code>REGISTER</code>/<code>VERIFY</code> commands are temporarily
+unavailable.</p>
+
+<p>Sent by the server in response to the end of connection registration (e.g.
+to <code>USER</code>, <code>NICK</code>, or <code>CAP END</code>) if connection registration cannot proceed
+unless the user logs into an account with SASL.</p>
+     <h2>
+          Examples 
+     </h2>
+     <h3>
+          While connected 
+     </h3>
+<p>A client with nick <code>tester</code> requests registration of an account named <code>test</code>:</p>
+
+<p>The client then inputs the code sent by the server:</p>
+
+     <h3>
+          <code>before-connect</code> 
+     </h3>
+<p>A client connects and asks to register an account named after its current nick:</p>
+
+<p>The client then inputs the code sent by the server, and the server
+immediately authenticates it:</p>
+
+<p>The client can then proceed with the connection:</p>
+
+     <h3>
+          With no email or verification 
+     </h3>
+
+     <h3>
+          With <code>email-required</code>, but not verified 
+     </h3>
+
+     <h2>
+          Client considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Passwords are opaque byte strings. It is recommended for them to be valid UTF-8;
+or authentication may be impossible later (eg. with SASL PLAIN).
+Servers may also choose to reject any non-UTF-8 password with <code>UNACCEPTABLE_PASSWORD</code>.</p>
+<p>As passwords may need to be sent in non-<code>authenticate</code> messages,
+like a <code>PRIVMSG</code> to NickServ), which are limited in length, clients may want to
+prevent or discourage users from setting passwords so long they may not fit
+in these messages. 300 bytes should be a safe reasonable limit.</p>
+     <h2>
+          Server considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Server implementations should be careful not to accidentally send <code>INVALID_EMAIL</code>
+as a response to a valid address.</p>
+<p>As passwords may need to be sent in non-<code>authenticate</code> messages,
+like a <code>PRIVMSG</code> to NickServ), which are limited in length, servers may want to
+prevent or discourage users from setting passwords so long they may not fit
+in these messages. 300 bytes should be a safe reasonable limit.</p>
+<p>Servers should ensure that if they allow REGISTER before connection registration,
+this functionality cannot be used to bypass any authentication restrictions
+defined in the server configuration, e.g. requirements that clients send
+a server password with PASS.</p>
+   <p>Software supporting draft/account-registration: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>VERIFY {&lt;account&gt; | &quot;*&quot;} &lt;code&gt;</pre>
+<pre>REGISTER SUCCESS &lt;account&gt; &lt;message&gt;
+VERIFY SUCCESS &lt;account&gt; &lt;message&gt;</pre>
+<pre>REGISTER VERIFICATION_REQUIRED &lt;account&gt; &lt;message&gt;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-register.html">REGISTER コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-verify.html">VERIFY コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-draft-accountrequired.html">draft/ACCOUNTREQUIRED パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/cap-draft-account-registration.html">CAP: draft/account-registration</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-account-notify.html">account-notify Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-account-tag.html">account-tag Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-account-registration.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

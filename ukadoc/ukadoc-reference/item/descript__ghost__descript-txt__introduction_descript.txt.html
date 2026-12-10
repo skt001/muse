@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>descript.txt（Ghostの） | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__ghost__descript-txt.html">descript.txt</a> ／ descript.txt（Ghostの）</div>
+</header>
+<h1>descript.txt（Ghostの） <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/ghost/descript-txt/introduction_descript.txt.md">descript/ghost/descript-txt/introduction_descript.txt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">descript.txt（Ghostの）</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>ゴーストの基本設定ファイル。<br>
+ゴースト名や作者名を始め、shioriの設定や、バルーンの基本位置情報、アイコンなど様々な情報を設定する（できる）。</p>
+<div class="admonition admonition-note"><p class="admonition-title">シェルのdescript.txtで上書きできる項目</p><p>シェルの<code>descript.txt</code>と共通の項目（<code>sakura.name</code> / <code>kero.name</code>、オーナードローメニューの画像・色、バルーンやキャラクターの位置、サーフェスの位置情報、マウスカーソル、<code>don't need ...</code>、<code>shiori.logo.*</code> など）は、ゴーストの<code>descript.txt</code>にも書ける。<br>
+ゴースト側に書いたものはゴースト全体の既定値になり、シェルの<code>descript.txt</code>に同じ項目があれば、シェル側が優先される（上書きされる）。<br>
+これらの項目は<a href="../category/descript__shell__descript-txt.html">Shell設定</a>に載せてある。該当する項目には「ゴースト側のdescript.txtにも書ける」と記してある。</p></div>
+<h2>使用例</h2>
+<pre><code>charset,Shift_JIS
+type,ghost
+name,凡例さん
+sakura.name,凡例さん
+kero.name,斑糲岩
+homeurl,http://ssp.shillest.net/ukadoc/manual/hogehoge/example/
+
+craftman,ukadog
+craftmanw,うか犬
+craftmanurl,http://ssp.shillest.net/ukadoc/manual/index.html
+
+shiori,satori.dll</code></pre>
+<p>type、name、sakuraname、keroname、craftman、craftmanwは必須（SSPの場合省略可能なものもある）。</p>
+<p>SHIORIに里々などのdll名が「shiori.dll」でないものを使う場合、shioriにdll名の指定を忘れないように注意。</p>
+<p>homeurlはdescript.txtに書く他、ベースウェアからの<a href="../item/shiori-resource__ghost__homeurl.html">SHIORI Resource</a>要求に返却する方法でも設定可能（方法はSHIORIによるため略）。<br>
+基本的にどちらか一方で指定すればよく、両方指定する場合はサイト移転時などに片方を修正し忘れるなどのミスに要注意。</p>
+<p>なお、\\や%で始まる文字列はさくらスクリプトや環境変数のタグと見なされ、セキュリティ上のリスクから破棄される。もし単なる文字としてそれらを含めたい場合は、\\\\や\\%などとしてエスケープする必要がある。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-resource__ghost__homeurl.html">homeurl</a> <span class="count">ゴースト情報</span></li><li><a href="../category/descript__ghost__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/descript__ghost__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__ghost__descript-txt__charset.html">charset,文字コード</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

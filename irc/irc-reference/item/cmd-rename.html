@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENAME コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ RENAME コマンド</div></header>
+<h1>RENAME コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> RENAME<br>
+<strong>定義仕様:</strong> Channel Renaming<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/channel-rename">IRCv3: Channel Renaming</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Command: RENAME</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>This specification adds the <code>RENAME</code> command. This command allows a client to instruct the server to change the name of a channel, and in turn allows a server to inform a client that a channel name has been changed.</p>
+<p>A channel rename preserves all channel state, such as membership, mode and topic.</p>
+<p>The <code>RENAME</code> client to server command has two required parameters: the existing channel name, and the new channel name. An optional third parameter can provide a reason for renaming the channel. The server to client command MUST always include the third parameter, an empty string MAY be used if no reason is provided.</p>
+<p>Server implementations MAY prevent channel renames that change the prefix type, to avoid changing channel properties other than the name.</p>
+<p>Implementations MUST allow channels to be renamed while only changing the casing of a channel name.</p>
+<h2>使用例</h2>
+<pre>C: RENAME #boaring #boring :Typo fix
+S: :nick!user@host RENAME #boaring #boring :Typo fix</pre>
+<pre>C: RENAME #coding #programming
+S: :nick!user@host RENAME #coding #programming :</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-channel-rename.html">Channel Renaming</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-redact.html">REDACT コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-setname.html">SETNAME コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-rename.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

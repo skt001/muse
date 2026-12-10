@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>typing client tag | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ typing client tag</div></header>
+<h1>typing client tag <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/client-tags/typing<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/client-tags/typing">IRCv3: typing client tag</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Client: @+typing=active :nick!ident@host TAGMSG target</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017 MuffinMedic</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2020 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification defines a client-only message tag to indicate the current typing status of users in channels and private messages.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>This tag provides a means of communicating further context to a conversation. Knowing that someone is typing can allow users to hold off on sending messages that simply ask for feedback or check that someone has seen their message. Conversations can have an increased sense of immediacy when participants are aware that others are in the process of replying.</p>
+     <h2>
+          Architecture 
+     </h2>
+<p>For the purpose of this specification, a message is defined as a <code>PRIVMSG</code>, <code>NOTICE</code>, <code>TAGMSG</code>, or <a href='/specs/extensions/batch'><code>batch</code></a> end.</p>
+     <h3>
+          Dependencies 
+     </h3>
+<p>Clients wishing to use this tag MUST negotiate the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capability with the server.</p>
+     <h3>
+          Format 
+     </h3>
+<p>A typing notification is represented by a <a href='/specs/extensions/message-tags'><code>TAGMSG</code></a> command sent with a <code>typing</code> tag using the client-only prefix <code>+</code> and possible values of <code>active</code>, <code>paused</code>, and <code>done</code>.</p>
+<ul>
+ <li>
+   <p>The <code>typing=active</code> notification SHOULD be sent by clients <strong>continuously</strong> while the user is making updates to the text-input field and the text is not a “/slash command”.</p>
+ </li>
+ <li>
+   <p>The <code>typing=paused</code> notification MAY be sent by clients <strong>once</strong> when the user has paused typing in the text-input field and has not cleared their text.</p>
+ </li>
+ <li>
+   <p>The <code>typing=done</code> notification MAY be sent by clients <strong>once</strong> when the user clears the text-input field without sending a message.</p>
+ </li>
+</ul>
+<p>Input event handlers MUST be throttled so that any <code>typing</code> notification is not sent within 3 seconds of another one for a given target.</p>
+<p>After receiving a typing notification, clients SHOULD assume the sender is still typing until any of the following conditions is met on the same target (channel or private message):</p>
+<ul>
+ <li>A message is received from the sender</li>
+ <li>The sender leaves the channel or quits the server</li>
+ <li>A <code>typing=done</code> notification is received from the sender</li>
+ <li>At least 30 seconds have elapsed since the last <code>typing=paused</code> notification was received</li>
+ <li>At least 6 seconds have passed since the last <code>typing=active</code> notification was received</li>
+</ul>
+     <h2>
+          Privacy Considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Typing status indicators introduce additional privacy concerns for users who may not wish to inform others of when they are creating or replying to a message. Clients are recommended to provide appropriate privacy controls when enabling this feature. Standard implementation guidelines on <a href='/specs/extensions/message-tags'>message tag moderation considerations</a> also apply to servers.</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>To prevent unnecessary distraction, clients might choose to not display typing notifications for their own nickname, while still sending them to others.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Client begins typing</p>
+
+<p>Client begins typing and then stops entering new text without clearing the text-input field</p>
+
+<p>Client begins typing then clears the text-input field without sending the message</p>
+
+   <p>Software supporting +typing: <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://telepath.im/projects/j2i/">j2i</a></p>
+<h2>使用例</h2>
+<pre>Client: @+typing=paused :nick!ident@host TAGMSG target</pre>
+<pre>Client: @+typing=done :nick!ident@host TAGMSG target</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/tag-plus-typing.html">@+typing タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-client-tags-reply.html">reply client tag</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-deprecated-tls.html">tls Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-client-tags-typing.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

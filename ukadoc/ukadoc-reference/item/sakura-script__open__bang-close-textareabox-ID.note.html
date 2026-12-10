@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InputBoxオプション | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__open.html">オープンコマンド</a> ／ InputBoxオプション</div>
+</header>
+<h1>InputBoxオプション <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ オープンコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/open/bang-close-textareabox-ID.note.md">list/sakura-script/open/bang-close-textareabox-ID.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">InputBoxオプション</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>○○の形で指定。すべて指定がなくても動く。</p>
+<ul>
+<li><strong>--option=(noclose|noclear)</strong>: noclose:入力後、inputboxを閉じないで表示し続ける。<br> noclear:入力後、入力内容を初期化せずにそのまま表示し続ける。<br> nocloseと同時に指定する(例：<code>\![inputbox,入力内容,,,--option=noclose,--option=noclear]</code>)。<br> noclearは文字を入力しないinputbox(sliderinput,dateinput,timeinput,ipinput)では意味を持たない。</li>
+<li><strong>--text=デフォルト表示</strong>: 最初から表示すべき文字列。<br> sliderinputでは初期値,最小,最大/dateinputでは年,月,日/timeinputでは時,分,秒</li>
+<li><strong>--placeholder=案内文 [2.9.10]</strong>: 入力欄が空のときだけ薄く表示し、何を入力すればよいかを示す文字列(HTMLのplaceholderに相当)。文字を入力すると消え、空に戻すと再び表示される。<br> --text=と違い入力内容には含まれず、--limit=の文字数にも数えない。<br> 文字色はバルーンの<a href="../item/descript__balloon__descript-txt__communicatebox.placeholder.color.r.html">communicatebox.placeholder.color</a>で指定できる。指定が無ければ入力欄の文字色を背景色へ寄せ、さらに彩度を落とした色になる。<br> inputbox・passwordinput・textareaboxで有効(passwordinputでも伏せ字にせずそのまま表示する)。textareaboxでは<code>\1</code>で改行を表す。</li>
+<li><strong>--timeout=タイムアウトミリ秒</strong>: 入力ボックスを自動的に閉じるまでの時間。ゼロ以下を指定すると閉じない。</li>
+<li><strong>--balloon=ID</strong>: balloonc?.png/txtの?のところに入るIDを指定すると、そのIDに対応した画像を利用する。<br> 指定がない場合は入力ボックスごとに標準で決まっているIDになる。 (SSP 2.6.23)</li>
+<li><strong>--limit=文字入力制限長さ</strong>: 入力ボックスに入れられる文字数を制限する。</li>
+<li><strong>--reference=追加情報</strong>: OnUserInputのReference3、またはOnではじまる指定イベントのReference2以降に指定した追加情報を追加する。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__balloon__descript-txt__communicatebox.placeholder.color.r.html">communicatebox.placeholder.color.r,数値</a> <span class="count">descript.txt</span></li><li><a href="../category/sakura-script__open.html">オープンコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__open__bang-close-textareabox-ID.note-2.html">InputBoxのID</a></span><span><a href="../category/sakura-script__open.html">目次へ</a></span><span>次: <a href="../item/sakura-script__open__bang-open-dialog-color.note.html">ファイルを開く / ファイルを保存 / フォルダ選択 / カラーパレット選択 パラメータ</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

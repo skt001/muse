@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tags（メッセージタグの書式） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Tags（メッセージタグの書式）</div></header>
+<h1>Tags（メッセージタグの書式） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#tags">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  &lt;tags&gt;          ::= &lt;tag&gt; [&#x27;;&#x27; &lt;tag&gt;]*
+  &lt;tag&gt;           ::= &lt;key&gt; [&#x27;=&#x27; &lt;escaped value&gt;]
+  &lt;key&gt;           ::= [ &lt;client_prefix&gt; ] [ &lt;vendor&gt; &#x27;/&#x27; ] &lt;sequence of letters, digits, hyphens (`-`)&gt;
+  &lt;client_prefix&gt; ::= &#x27;+&#x27;
+  &lt;escaped value&gt; ::= &lt;sequence of any characters except NUL, CR, LF, semicolon (`;`) and SPACE&gt;
+  &lt;vendor&gt;        ::= &lt;host&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>This is the format of the <strong>tags</strong> part:</p>
+<p>Basically, a series of <code>&lt;key&gt;[=&lt;value&gt;]</code> segments, separated by <code>(';', 0x3B)</code>.</p>
+
+<p>The <strong>tags</strong> part is optional, and MUST NOT be sent unless explicitly enabled by <a href="../item/cap-negotiation-concept.html">a capability</a>. This message part starts with a leading <code>('@', 0x40)</code> character, which MUST be the first character of the message itself. The leading <code>('@', 0x40)</code> is stripped from the value before it gets processed further.</p>
+
+<p>Here are some examples of tags sections and how they could be represented as <a href="https://www.json.org/">JSON</a> objects:</p>
+<p>For more information on processing tags – including the naming and registration of them, and how to escape values – see the IRCv3 <a href="http://ircv3.net/specs/core/message-tags-3.2.html">Message Tags specification</a>.</p>
+<h2>使用例</h2>
+<pre>  @id=123AB;rose         -&gt;  {&quot;id&quot;: &quot;123AB&quot;, &quot;rose&quot;: &quot;&quot;}
+
+  @url=;netsplit=tur,ty  -&gt;  {&quot;url&quot;: &quot;&quot;, &quot;netsplit&quot;: &quot;tur,ty&quot;}</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li><li><a href="../item/diff-message-format.html">メッセージ書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/cap-negotiation-concept.html">Capability Negotiation（能力交渉の概念）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/message-format.html">Message Format（メッセージ書式）</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/core-source.html">Source（送信元）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/core-tags-syntax.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

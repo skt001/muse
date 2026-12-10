@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPER コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ OPER コマンド</div></header>
+<h1>OPER コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> OPER<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#oper-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: OPER
+  Parameters: &lt;name&gt; &lt;password&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;name&gt; &lt;password&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>OPER</code> command is used by a normal user to obtain IRC operator privileges. Both parameters are required for the command to be successful.</p>
+
+<p>If the client does not send the correct password for the given name, the server replies with an <code>ERR_PASSWDMISMATCH</code> message and the request is not successful.</p>
+
+<p>If the client is not connecting from a valid host for the given name, the server replies with an <code>ERR_NOOPERHOST</code> message and the request is not successful.</p>
+
+<p>If the supplied name and password are both correct, and the user is connecting from a valid host, the <code>RPL_YOUREOPER</code> message is sent to the user. The user will also receive a <a href="../item/cmd-mode.html"><code>MODE</code></a> message indicating their new user modes, and other messages may be sent.</p>
+
+<p>The <code>&lt;name&gt;</code> specified by this command is separate to the accounts specified by SASL authentication, and is generally stored in the IRCd configuration.</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;name&gt; &lt;password&gt;</code>。RFC 1459: <code>&lt;user&gt; &lt;password&gt;</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  OPER foo bar                ; Attempt to register as an operator
+                              using a name of &quot;foo&quot; and the password &quot;bar&quot;.</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-464-err_passwdmismatch.html">ERR_PASSWDMISMATCH (464)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-491-err_nooperhost.html">ERR_NOOPERHOST (491)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-381-rpl_youreoper.html">RPL_YOUREOPER (381)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-pong.html">PONG コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-quit.html">QUIT コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-oper.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

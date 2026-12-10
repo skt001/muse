@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chathistory Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ chathistory Extension</div></header>
+<h1>chathistory Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/chathistory<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/chathistory">IRCv3: chathistory Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>CHATHISTORY &lt;subcommand&gt; &lt;target&gt; &lt;timestamp | msgid&gt; [&lt;timestamp | msgid&gt;] &lt;limit&gt;
+CHATHISTORY TARGETS &lt;timestamp&gt; &lt;timestamp&gt; &lt;limit&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017-2018 MuffinMedic</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2018-2020 Darren Whitlen &lt;darren@kiwiirc.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2020 Shivaram Lingamneni &lt;slingamn@cs.stanford.edu&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022 Val Lorentz &lt;progval+ircv3@progval.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the unprefixed <code>chathistory</code> or <code>event-playback</code> CAP names. Instead, implementations SHOULD use the <code>draft/chathistory</code> and <code>draft/event-playback</code> CAP names to be interoperable with other software implementing a compatible work-in-progress version. The final version of the specification will use unprefixed CAP names.</p>
+<p>The <code>chathistory</code> batch type is already ratified and SHOULD be used unprefixed.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This document describes the format of the <code>chathistory</code> extension. This enables clients to request messages that were previously sent if they are still available on the server.</p>
+<p>The server as mentioned in this document may refer to either an IRC server or an IRC bouncer.</p>
+     <h2>
+          Implementation 
+     </h2>
+<p>The <code>chathistory</code> extension uses the <a href='/specs/batches/chathistory'>chathistory</a> batch type and introduces a new client command, <code>CHATHISTORY</code>.</p>
+<p>Full support for this extension requires support for the <a href='/specs/extensions/batch'><code>batch</code></a>, <a href='/specs/extensions/server-time'><code>server-time</code></a> and <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capabilities. However, limited functionality is available to clients without support for these CAPs. Servers SHOULD NOT enforce that clients support all related capabilities before using the <code>chathistory</code> extension. Meanwhile, bouncers implementing the server side of this specification may not be able to provide message IDs (when they are mediating for a server that does not support the <code>message-tags</code> capability). Therefore, clients with full support for <code>message-tags</code> MAY wish to implement fallback logic that relies only on <code>server-time</code>.</p>
+<p>The <code>draft/chathistory</code> capability MUST be negotiated. This allows the server and client to behave differently when history is available and can be queried. In particular, if a client requests this capability, the server (or bouncer) SHOULD NOT play back any history that would otherwise be sent automatically.</p>
+<p>The <code>draft/event-playback</code> capability MAY be negotiated. This allows the client to signal that it is capable of receiving and correctly processing lines that would normally produce a local state change (such as <code>JOIN</code> or <code>MODE</code>) in its history batches.</p>
+     <h3>
+          ISUPPORT tokens 
+     </h3>
+<p>This specification defines two ISUPPORT tokens.</p>
+<p><code>CHATHISTORY</code> MUST be sent to the client to state the maximum number of messages a client can request in a single command, e.g., <code>CHATHISTORY=50</code>. If <code>0</code>, the client SHOULD assume that there is no maximum number of messages.</p>
+<p><code>MSGREFTYPES</code> SHOULD be sent, with a comma-separated list of types of message references they support as parameter to <code>CHATHISTORY</code> commands, in order of decreasing preference. Clients MUST ignore any type they do not support. The currently defined list of types is:</p>
+<ul>
+ <li><code>timestamp</code>, to reference messages by their timestamp</li>
+ <li><code>msgid</code>, to reference them by their <code>msgid</code></li>
+</ul>
+<p>If <code>MSGREFTYPES</code> is missing, clients SHOULD assume the server supports both and has no preference.</p>
+     <h3>
+          <code>CHATHISTORY</code> Command 
+     </h3>
+<p>The client can request message history content by sending the <code>CHATHISTORY</code> command to the server. This command has the following general syntax:</p>
+
+<p>The <code>target</code> parameter specifies a single buffer (channel or nickname) from which history is to be retrieved. If a nickname is given as the <code>target</code> then the server SHOULD include history sent between the current user and the target nickname, including outgoing messages (“self messages”). The server SHOULD attempt to include history involving other nicknames if either the current user or the target nickname has changed during the requested timeframe.</p>
+<p>A <code>timestamp</code> parameter MUST have the format <code>timestamp=YYYY-MM-DDThh:mm:ss.sssZ</code>, as in the <a href='/specs/extensions/server-time'>server-time</a> extension. A <code>msgid</code> parameter MUST have the format <code>msgid=foobar</code>, as in the <a href='/specs/extensions/message-ids'>message-ids</a> extension.</p>
+<p>A <code>limit</code> parameter MUST be a positive integer. Servers should attempt to return exactly <code>limit</code> messages (or as many as available), but MAY return more or fewer due to implementation constraints. The <code>draft/chathistory-end</code> tag indicates whether more messages are available.</p>
+<p>If the <code>batch</code> capability was negotiated, the server MUST reply to a successful <code>CHATHISTORY</code> command using a <a href='/specs/extensions/batch'><code>batch</code></a>. For subcommands that return message history (i.e. all subcommands other than <code>TARGETS</code>), the batch MUST have type <code>chathistory</code> and take a single additional parameter, the canonical name of the target being queried. For <code>TARGETS</code>, the batch MUST have type <code>draft/chathistory-targets</code>. If no content exists to return, the server SHOULD return an empty batch in order to avoid the client waiting for a reply.</p>
+<p>If the client has not negotiated the <code>draft/event-playback</code> capability, the server MUST NOT send any lines other than <code>PRIVMSG</code> and <code>NOTICE</code> in the reply batch, unless allowed by a capability negotiated by the client. If the client has negotiated <code>draft/event-playback</code>, the server SHOULD send additional lines relevant to the chat history, including but not limited to <code>TAGMSG</code>, <code>JOIN</code>, <code>PART</code>, <code>QUIT</code>, <code>MODE</code>, <code>TOPIC</code>, and <code>NICK</code>.</p>
+     <h4>
+          Subcommands 
+     </h4>
+<p>The following subcommands are used to return message history relative to <code>timestamp</code> or <code>msgid</code> selection parameter(s).</p>
+     <h4>
+          <code>BEFORE</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages before and excluding the given <code>timestamp</code> or <code>msgid</code>. Only one timestamp or msgid MUST be given, not both.</p>
+     <h4>
+          <code>AFTER</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages after and excluding the given <code>timestamp</code> or <code>msgid</code>. Only one timestamp or msgid MUST be given, not both.</p>
+     <h4>
+          <code>LATEST</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of the most recent messages that have been sent. If a <code>timestamp</code> or <code>msgid</code> is given, the returned messages are restricted to those sent after and excluding that timestamp or msgid; if a <code>*</code> is given, no such restriction applies. If a <code>*</code> is not given, only one timestamp or msgid MUST be given, not both.</p>
+<p>This is useful for retrieving the latest conversation when first joining a channel or opening a query buffer.</p>
+     <h4>
+          <code>AROUND</code> 
+     </h4>
+
+<p>Request a number of messages before and after the <code>timestamp</code> or <code>msgid</code> with the total number of returned messages not exceeding <code>limit</code>. The implementation may decide how many messages to include before and after the selected message. Only one timestamp or msgid MUST be given, not both.</p>
+<p>This is useful for retrieving conversation context around a single message.</p>
+     <h4>
+          <code>BETWEEN</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages between the given <code>timestamp</code> or <code>msgid</code> values. With respect to the limit, the returned messages MUST be counted starting from and excluding the first message selector, while finishing on and excluding the second. This may be forwards or backwards in time.</p>
+     <h4>
+          <code>TARGETS</code> 
+     </h4>
+<p>Unlike the other subcommands, <code>TARGETS</code> does not return message history. Instead, it lists channels the user has visible history in, together with users with which the user has exchanged direct messages, ordered by the time of the latest message in the channel history or direct message conversation (i.e. sent from or to the other user). This allows the client to discover missed direct message conversations with users it is not currently aware of.</p>
+
+<p>The parameters have the same semantics as <code>BETWEEN</code>, except that they MUST be timestamps and not msgids, and they match against the latest message stored for the target (i.e. a target is not returned if its latest message is outside of the selection parameters, even if it has other messages inside them). Returned messages have the syntax:</p>
+
+<p>where the timestamp is the time of the latest message in the channel history or direct message conversation.</p>
+     <h4>
+          Returned message notes 
+     </h4>
+<p>The order of returned messages within the batch is implementation-defined, but SHOULD be ascending time order or some approximation thereof, regardless of the subcommand used. The <code>server-time</code> tag on each message SHOULD be the time at which the message was received by the IRC server. The <code>msgid</code> tag that identifies each individual message in a response MUST be the <code>msgid</code> tag as originally sent by the IRC server.</p>
+<p>Servers SHOULD provide clients with a consistent message order that is valid across the lifetime of a single connection, and which determinately orders any two messages (even if they share a timestamp); this will allow BEFORE, AFTER, and BETWEEN queries that use msgids for pagination to function as expected. This order SHOULD coincide with the order in which messages are returned within a response batch. It need not coincide with the delivery order of messages when they were relayed on any particular server.</p>
+     <h4>
+          <code>draft/chathistory-context</code> tag 
+     </h4>
+<p>The server may choose to return additional, related messages alongside regular chat history. Such messages MUST be tagged with the <code>draft/chathistory-context</code> tag and MUST immediately follow their parent message. Context messages MUST NOT be counted towards the message limit. Context messages are sent at the server’s discretion and MAY include reacts, redacts, edits, etc.</p>
+     <h4>
+          <code>draft/chathistory-end</code> tag 
+     </h4>
+<p>To signal that no more messages are available, servers SHOULD attach a <code>draft/chathistory-end</code> message tag without a value to the first <code>BATCH</code> message in the <code>chathistory</code> or <code>draft/chathistory-targets</code> batch. This indicates to the client that trying to request the next page of results will return an empty batch.</p>
+     <h4>
+          Errors and Warnings 
+     </h4>
+<p>Errors are returned using the standard replies syntax.</p>
+<p>If the server receives a syntactically invalid <code>CHATHISTORY</code> command, e.g., an unknown subcommand, missing parameters, excess parameters, or parameters that cannot be parsed, the <code>INVALID_PARAMS</code> error code SHOULD be returned:</p>
+
+<p>If an existing error numeric such as <code>ERR_NEEDMOREPARAMS</code> is appropriate, it MAY be used instead.</p>
+<p>If the target does not exist or the client does not have permissions to query it, the <code>INVALID_TARGET</code> error code SHOULD be returned:</p>
+
+<p>If no message history can be returned due to an error, the <code>MESSAGE_ERROR</code> error code SHOULD be returned:</p>
+
+<p>If a client used a reference type (<code>timestamp=</code> or <code>msgid=</code>) the server does not support, the <code>INVALID_MSGREFTYPE</code> error code SHOULD be returned:</p>
+
+     <h3>
+          Examples 
+     </h3>
+<p>Requesting the latest conversation upon joining a channel</p>
+
+<p>Requesting further message history than our client currently has</p>
+
+     <h2>
+          Use Cases 
+     </h2>
+<p>Upon joining a channel, a client may request the latest messages for the channel, to retrieve the immediate context of the active conversation.</p>
+<p>Clients can use <code>CHATHISTORY</code> to implement “infinite scroll”. When the user scrolls to the top of the active window or engages a manual trigger, the client can request <code>CHATHISTORY</code> from the server and then insert the results at the top of the window. The user can repeat this action to retrieve more history, possibly until some limit is met.</p>
+     <h3>
+          Client pseudocode 
+     </h3>
+<p>A client with full support for BATCH, message IDs, and deduplication can fill in gaps in its history using the following pseudocode. <code>FUZZ_INTERVAL</code> is a constant that compensates for clock skew across the IRC network (perhaps 1 to 10 seconds):</p>
+
+<p>A client without support for BATCH, message IDs, or deduplication can still make use of CHATHISTORY, albeit with the possibility of skipping some messages or seeing some duplicated messages. For example, on initial JOIN, the client can do the following:</p>
+
+<p>To avoid the possibility of seeing duplicated messages here (messages that were relayed after the channel join, but also appear in the CHATHISTORY LATEST output), a client could ignore messages relayed to the channel until the CHATHISTORY reply batch is complete.</p>
+<p>Infinite scroll can be implemented as:</p>
+
+<p>To fill in gaps in a client without deduplication support, iterate this infinite scrolling operation until the BETWEEN query returns no results (or until a sane limit of retrieved messages is reached).</p>
+<p>To use <code>TARGETS</code> to retrieve missed direct messages on reconnection:</p>
+
+     <h2>
+          Implementation Considerations 
+     </h2>
+<p>In the typical IRC network, there is no well-defined global linear ordering of messages, since different linked servers may see messages in different orders. Furthermore, due to clock skew between servers and between server and client, messages may be relayed, stored, and replayed in an order that differs from the timestamp order. Within the recommended constraints on message ordering described above, implementations may want to make different tradeoffs between simplicity, consistency, and correctness (i.e., neither missing nor duplicating messages).</p>
+<p>Client implementations should account for the possibility that history reply batches may contain nicknames (as sources or parameters) that have subsequently changed. With direct message history, servers may wish to rewrite the sources or targets of messages to correspond to the current nicknames of the two users.</p>
+     <h2>
+          Security Considerations 
+     </h2>
+<p>Servers MUST ensure that users cannot obtain history they are not authorised to view. Servers SHOULD use secure identification mechanisms such as account names, internal account identifiers, or certificate fingerprints to match content to users.</p>
+<p>Given conventional expectations around channel membership, servers MAY wish to disallow clients from querying the history of channels they are not joined to. If they do not, they SHOULD disallow clients from querying channels that they are banned from, or which are private.</p>
+<p>While an ISUPPORT token value of <code>0</code> may be used to indicate no message limit exists, servers SHOULD set and enforce a reasonable maximum and properly throttle <code>CHATHISTORY</code> commands to prevent abuse.</p>
+   <p>Software supporting draft/chathistory: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>CHATHISTORY BEFORE &lt;target&gt; &lt;timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<pre>CHATHISTORY AFTER &lt;target&gt; &lt;timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<pre>CHATHISTORY LATEST &lt;target&gt; &lt;* | timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-chathistory.html">CHATHISTORY コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-chathistory.html">CHATHISTORY パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/isupport-msgreftypes.html">MSGREFTYPES パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/cap-draft-chathistory.html">CAP: draft/chathistory</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-channel-rename.html">Channel Renaming</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-chghost.html">chghost Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-chathistory.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

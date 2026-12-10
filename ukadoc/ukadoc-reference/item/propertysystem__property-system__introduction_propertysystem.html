@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロパティシステム | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system.html">プロパティシステム</a> ／ プロパティシステム</div>
+</header>
+<h1>プロパティシステム <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>分類:</strong> プロパティシステム<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/introduction_propertysystem.md">list/propertysystem/property-system/introduction_propertysystem.md</a></div>
+<h2>書式</h2>
+<div class="syntax">プロパティシステム</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>プロパティシステムはベースウェアが起動中に保持している各種パラメータに、ゴースト側からアクセスして読み書きする仕組みである。</p>
+<ul>
+<li><a href="http://crow.aqrs.jp/devtest.html">参考:CROW テスト項目資料</a></li>
+</ul>
+<h2>使用例</h2>
+<p>プロパティシステムを利用するには、環境変数と通常のタグの二つの方法がある。<br>
+SAKURA Scriptおよび環境変数のプロパティシステムの項もそれぞれ参照のこと。</p>
+<ul>
+<li><strong><a href="../item/sakura-script__environment-variable__pct-property.html">%property[プロパティ名]</a></strong>: 環境変数としてプロパティを参照し、値を埋め込む。<br><p>単に値をそのまま表示したい場合に用いる。<br>
+以下はベースウェアの名前とバージョンをその場に埋め込む（表示する）。</p>
+<pre><code>  %property[baseware.name] ver,%property[baseware.version]</code></pre></li>
+<li><strong><a href="../item/sakura-script__property-system-operation__bang-get-property.html"><code>\![get,property,イベント名,プロパティ名]</code></a></strong>: さくらスクリプトのタグによって任意名のSHIORI Eventを発生させ、そのReferenceを通じてプロパティを取得する。<br><p>プロパティをもとにSHIORI側でアクションを起こしたい場合に用いる。<br>
+以下はID「OnGetSakuraName」というSHIORI Eventを発生させ、そのreference0としてゴースト「Emily/Phase4.5」の相方側名（Teddy）を通知させる。</p>
+<pre><code>  \![get,property,OnGetSakuraName,ghostlist(Emily/Phase4.5).keroname]</code></pre></li>
+<li><strong><a href="../item/sakura-script__property-system-operation__bang-set-property.html"><code>\![set,property,プロパティ名,値]</code></a></strong>: さくらスクリプトのタグによってプロパティを書き替える。<br><p>全てのプロパティに対して書き込みが許されているわけではないが、このページの項目で<em>[SET有効]</em>とあるものはこのようにして操作可能。<br>
+以下はシェル「ULTIMATE FORM」を、オーナードローメニューのシェル切り替えメニューから隠す例。</p>
+<pre><code>  \![set,property,currentghost.shelllist(ULTIMATE FORM).menu,hidden]</code></pre></li>
+</ul>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__environment-variable__pct-property.html">%property\[プロパティ名\]</a> <span class="count">環境変数</span></li><li><a href="../item/sakura-script__property-system-operation__bang-get-property.html"><code>\![get,property,イベント名,プロパティ名,プロパティ名,...]</code></a> <span class="count">プロパティシステム操作コマンド</span></li><li><a href="../item/sakura-script__property-system-operation__bang-set-property.html"><code>\![set,property,プロパティ名,値]</code></a> <span class="count">プロパティシステム操作コマンド</span></li><li><a href="../category/propertysystem__property-system.html">プロパティシステム</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/propertysystem__property-system.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__system.year.html">system.year</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

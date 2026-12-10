@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メソッド：EXECUTE | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__sstp.html">SSTP/1.x</a> ／ メソッド：EXECUTE</div>
+</header>
+<h1>メソッド：EXECUTE <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SSTP/1.x<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/sstp/method_execute.md">spec/sstp/method_execute.md</a></div>
+<h2>書式</h2>
+<div class="syntax">メソッド：EXECUTE</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>EXECUTEメソッドで、ゴーストの各種情報取得や、SakuraScriptによらない各種コマンド実行などを行うことができます。<br>
+このメソッドの実行では、ゴーストは喋りませんが、内部状態が書き換わる可能性があります。</p>
+<h3 id="request固有ヘッダ">request固有ヘッダ</h3>
+<ul>
+<li><strong>Command または Command[param1,param2...]</strong>: 実行すべきコマンド。実行する内容と返ってくる情報は後述。<br> 大かっこ以降は実行すべきコマンドに渡すパラメータを指定する。</li>
+<li>**Reference\* [SSP]**: 大かっこ指定の代わりにReference0～のヘッダでパラメータを指定することもできる。</li>
+</ul>
+<p>Commandヘッダに指定できる文字列と、responseの「追加データ」で返ってくる結果については、下記を参照してください。</p>
+<h3 id="commandヘッダに指定できるコマンドと返ってくる追加データ">Commandヘッダに指定できるコマンドと、返ってくる追加データ</h3>
+<ul>
+<li><strong>GetName</strong>: 起動中のゴーストの (<code>\0</code>名),(<code>\1</code>名) カンマ区切り</li>
+<li><strong>GetNames [SSP]</strong>: 現在インストールされている<code>\0</code>名のリスト。改行区切り。空行で終端。</li>
+<li><strong>GetFMO [SSP 2.5.57] [リモート制限あり]</strong>: <a href="../category/spec__fmo-mutex.html">FMO</a>の中身と同等の情報を取得する。<br> ただしSSTPで通信したアプリケーション内部での管理分に限り、同時実行中のアプリケーション群共用である本来のFMOとは異なる。<br> 主にウインドウを持たずDirect SSTPを送信できないコンソールアプリなどで、Socket SSTPのみでReceiverGhostHWndヘッダを活用しDirect SSTP相当の機能を実現するために用いられる。<br> 改行区切り、空行で終端。<br> リモートからの要求の場合は、各パス情報が抜け、ヘッダとhwndがダミーに置き換わる。</li>
+<li><strong>GetGhostName [SSP]</strong>: 起動中のゴースト本体の名前(descript.txtのname)</li>
+<li><strong>GetShellName [SSP]</strong>: 起動中のゴーストの現在使用中のシェルの名前</li>
+<li><strong>GetBalloonName [SSP]</strong>: 起動中のゴーストの現在使用中のバルーンの名前</li>
+<li><strong>GetVersion</strong>: ベースウェア(実行中のソフト)のバージョン</li>
+<li><strong>GetGhostNameList [SSP 2.6.53]</strong>: SSPで認識している全ゴーストの名前(descript.txtのname)の改行区切りリスト</li>
+<li><strong>GetShellNameList [SSP 2.6.53]</strong>: 起動中のゴーストで認識している全シェルの名前(descript.txtのname)の改行区切りリスト</li>
+<li><strong>GetBalloonNameList [SSP 2.6.53]</strong>: SSPで認識している全バルーンの名前(descript.txtのname)の改行区切りリスト</li>
+<li><strong>GetHeadlineNameList [SSP 2.6.53]</strong>: SSPで認識している全ヘッドラインの名前(descript.txtのname)の改行区切りリスト</li>
+<li><strong>GetPluginNameList [SSP 2.6.53]</strong>: SSPで認識している全プラグインの名前(descript.txtのname)の改行区切りリスト</li>
+<li><strong>GetGhostUUIDList [SSP 2.9.35]</strong>: SSPで認識している全ゴーストの<a href="../item/propertysystem__property-system__general-property__uuid.html">UUID</a>の改行区切りリスト。並びはGetGhostNameListと同じ。<br> <strong>GetBalloonUUIDList [SSP 2.9.35]</strong>: 全バルーンのUUID。並びはGetBalloonNameListと同じ。<br> <strong>GetShellUUIDList [SSP 2.9.35]</strong>: 起動中のゴーストで認識している全シェルのUUID。並びはGetShellNameListと同じ。<br> UUIDは<a href="https://ukatech.shillest.net/metainfo-standard/">metainfo-standard</a>の手順で、descript.txtの値から計算する(プロパティシステムの<code>uuid</code>と同じ)。</li>
+<li><strong>GetGhostMetaInfoList [SSP 2.9.35]</strong>: SSPで認識している全ゴーストの、metainfoフォルダのURLの改行区切りリスト。並びはGetGhostNameListと同じ。<br> <strong>GetBalloonMetaInfoList [SSP 2.9.35]</strong>: 全バルーンのmetainfoフォルダのURL。並びはGetBalloonNameListと同じ。<br> <strong>GetShellMetaInfoList [SSP 2.9.35]</strong>: 起動中のゴーストで認識している全シェルのmetainfoフォルダのURL。並びはGetShellNameListと同じ。<br> descript.txtの<a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo</a>の値。なければ<a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo</a>から導いたURL(既定ブランチは<code>master</code>とみなす)。どちらもないものは空行になる。</li>
+<li><strong>GetShortVersion [SSP 2.6.53]</strong>: ベースウェア(実行中のソフト)のバージョン(ピリオド区切りのバージョン番号のみ)<br> <a href="https://ssp.shillest.net/archive/version.json">version.json</a>のssp.full.versionなどと単純比較すると最新版かどうかチェックできる</li>
+<li><strong>GetStatus [SSP 2.8.94]</strong>: 起動中のゴーストの現在の実行状態。SHIORI/3.0 requestのStatusヘッダや、プロパティシステムの<a href="../item/propertysystem__property-system__currentghost.status.html">currentghost.status</a>と同じ内容。<br> 複数の状態に当てはまる場合はカンマ区切り。各値の意味は<a href="../item/propertysystem__property-system__currentghost.status.html">※SHIORI Statusヘッダ</a>を参照。<br> どの状態にも当てはまらない場合は追加データなし(ステータスコード200)<br> [SSP 2.9.39] EXECUTEのGetStatusには、<code>scriptbusy</code>(再生待ちのスクリプトがある、または再生中)も加わる。<code>talking</code>は、キューにあるスクリプトの合間や、スクリプトを受け付けてから再生が始まるまでの間は消えるが、<code>scriptbusy</code>は残る。SENDの応答は、スクリプトをキューへ積んだあとに返るので、その直後に読めば必ず見える。SHIORI/3.0 requestのStatusヘッダと<code>currentghost.status</code>には加わらない(ゴースト側の判定を変えないため)。</li>
+<li><strong>SetTimeShift [SSP 2.9.39] [リモート不可]</strong>: 「現在時刻の仮想的変更」(タイムマシン)の差分を、ゴーストのスクリプトを介さず同期で設定する。日付や時刻に依存するゴーストの試験用。<br> パラメータ0：差分の指定。<a href="../item/sakura-script__misc__bang-timemachine-set-value.html"><code>\![timemachine,set,値]</code></a>の値と同じ書式(<code>+秒</code> / <code>-秒</code> / <code>0</code> / ISO8601形式の日時)。いまの差分に足すのではなく、差分をこの値にする。<br> SSPを <code>--allow-timemachine-control</code> 付きで起動したときだけ受け付ける。付けていないときは何もせず、420で失敗し、エラーログに警告を記録する。リモートからは実行できない(420)。値が省略されたとき、解釈できないときは400で失敗する(差分は変わらない)。<br> 成功時は、設定後の差分(秒。符号つき整数)を追加データで返す(ステータスコード200)。応答を受けた時点で差分は反映済みで、プロパティ<code>system.os.timeshift</code>もその値を返す。差分はその起動中だけのもので、設定には保存されない。</li>
+<li><strong>Quiet [リモート不可]</strong>: Restoreを実行するか、16秒間が経過するまで黙る。追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>Restore</strong>: Quietを解除。追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>CompressArchive [SSP 2.7.23] [リモート不可]</strong>: 指定したフォルダ内のファイル群をZIPファイルに圧縮する。圧縮先の拡張子が<code>.7z</code>なら7z形式で、それ以外はZIP形式になる（<code>.lzh</code>や<code>.cab</code>を指定しても中身はZIPである）。隠しファイル・隠しフォルダは含まれない。<br> パラメータ0：圧縮ファイル名(フルパスで指定、相対パス指定不可)<br> パラメータ1：圧縮すべきフォルダのフルパス<br> パラメータ2以降：オプション(省略可)<br> オプションは以下の通り。<br> --event=イベント識別子……イベント識別子を指定すると、レスポンス後に圧縮を続け、終わり次第イベントが起きる。識別子がOnではじまる場合はその識別子のイベントが発生し、それ以外の場合はOnCompressArchiveCompleteまたはOnCompressArchiveFailureが発生する。省略時は処理が完了するまでレスポンスが返らない。<br> --password=パスワード……指定したパスワードを使用してAES暗号化ZIPを有効にする。<br> 動作後のイベントに関する仕様は<a href="../item/shiori-event__other__OnCompressArchiveComplete.html">OnCompressArchiveComplete</a>・<a href="../item/shiori-event__other__OnCompressArchiveFailure.html">OnCompressArchiveFailure</a>を参照。<br> [SSP 2.9.25] SAORI over DirectSSTPからは、<a href="../item/spec__saori-ex__internal_file__internal_file.CompressArchive.html">internal_fileのCompressArchive</a>でも呼べる（相対パス指定や<code>/</code>区切りも書ける）。<br> [SSP 2.9.33] パラメータ1がフォルダでない（ファイルのパスなど）ときは、圧縮せずに400で失敗する（<code>--event=</code>を付けていれば、失敗のイベント（OnCompressArchiveFailure、または識別子に<code>Failure</code>を付けたもの）が<code>invalid parameter</code>で起きる）。それ以前は、ファイルのパスを渡すと圧縮に失敗した（<code>file not found</code>）。<br> セキュリティ上の観点から、圧縮先は、SSP管理下のフォルダ(ghostフォルダ、balloonフォルダなど「フォルダ」設定で指定した場所)以下への展開に制限される。<br> また、この制限は適宜強化される可能性があるため、ゴースト自身のデータが置かれているフォルダ以下に限定するのが無難。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>ExtractArchive [SSP 2.7.23] [リモート不可]</strong>: 指定した書庫を解凍する。ZIPのほか、7zやtarなども解凍できる（対応する形式は<a href="../item/spec__saori-ex__internal_file__internal_file.ExtractArchive.html#対応する形式">internal_fileのExtractArchive</a>を参照）。<br> パラメータ0：圧縮ファイル名(フルパスで指定、相対パス指定不可)<br> パラメータ1：解凍先のフォルダのフルパス<br> パラメータ2以降：オプション(省略可)<br> オプションは以下の通り。<br> --event=イベント識別子……イベント識別子を指定すると、レスポンス後に解凍を続け、終わり次第イベントが起きる。識別子がOnではじまる場合はその識別子のイベントが発生し、それ以外の場合はOnExtractArchiveCompleteまたはOnExtractArchiveFailureが発生する。省略時は処理が完了するまでレスポンスが返らない。<br> --password=パスワード……指定したパスワードを使用して展開する。[SSP 2.9.26] パスワード入力ダイアログは出さない。パスワードが要るのに指定が無い、または違うときは、ダイアログを出さずに失敗する（レスポンスは500、イベントを指定していれば識別子＋Failure、または<a href="../item/shiori-event__other__OnExtractArchiveFailure.html">OnExtractArchiveFailure</a>）。[SSP 2.9.25]以前は、このオプションが無視されてダイアログが出ていた。<br> [SSP 2.9.26] 展開先に<code>..</code>を含む絶対パスを指定しても、解決した結果でSSP管理下のフォルダの外なら拒否される（以前は、管理下の外にも展開できた）。<br> 動作後のイベントに関する仕様は<a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a>・<a href="../item/shiori-event__other__OnExtractArchiveFailure.html">OnExtractArchiveFailure</a>を参照。<br> [SSP 2.9.25] SAORI over DirectSSTPからは、<a href="../item/spec__saori-ex__internal_file__internal_file.ExtractArchive.html">internal_fileのExtractArchive</a>でも呼べる（相対パス指定や<code>/</code>区切りも書ける）。<br> セキュリティ上の観点から、解凍先は、SSP管理下のフォルダ(ghostフォルダ、balloonフォルダなど「フォルダ」設定で指定した場所)以下への展開に制限される。<br> また、この制限は適宜強化される可能性があるため、ゴースト自身のデータが置かれているフォルダ以下に限定するのが無難。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>DumpSurface [SSP 2.5.98] [リモート不可]</strong>: 合成済みのサーフェス画像を指定したディレクトリに出力する。パラメータは<a href="../item/sakura-script__misc__bang-execute-dumpsurface-ID-prefix-ID-ID.html"><code>\![execute,dumpsurface]</code></a>と同じ。<br> ただしイベントIDは指定できず、ディレクトリ・スコープID・サーフェスリスト・prefix・ゼロ位置切り出し・アニメーションID [SSP 2.9.05] の順に指定する。<br> [SSP 2.9.08] SakuraScript版と同じく、--dir= / --scope= / --surface= / --prefix= / --fromzero= / --animation= の形式でも順不同で指定でき、上記の順による指定と混在してもよい（--で始まらないパラメータは、現れた順に上記の順で割り当てられる）。ディレクトリ以外は省略でき、スコープIDの省略時は0になる。--event=は無視される。<br> DumpSurface[...]の形式ではパラメータ中にカンマを書けないため、カンマを含むサーフェスリストはReference0以降で指定すること。<br> 処理が終わるまでレスポンスが返らないので注意。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>MoveAsync [SSP] [リモート不可]</strong>: <a href="../item/sakura-script__surface__bang-moveasync.note.html"><code>\![moveasync]</code></a>と同じことをSakuraScriptを介さずに実行する。パラメータ指定方法はSakuraScript版と同じ（<code>--event=</code>で指定した完了イベントは、そのキャラクターのウインドウを持つゴーストに届く）。<br> SSTPのタイムアウトまでにresponseを返せないのとデッドロックの原因になるため、asyncなしのmoveは実行できない。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>SetTrayIcon [SSP] [リモート不可]</strong>: <a href="../item/sakura-script__event__bang-set-tasktrayicon-.ico-duration-eq-runcount-eq.html"><code>\![set,tasktrayicon]</code></a>と同じことをSakuraScriptを介さずに実行する。パラメータ指定方法はSakuraScript版と同じ。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>SetTrayBalloon [SSP] [リモート不可]</strong>: <a href="../item/sakura-script__event__bang-set-trayballoon.html"><code>\![set,trayballoon]</code></a>と同じことをSakuraScriptを介さずに実行する。パラメータ指定方法はSakuraScript版と同じ。<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>SetProperty [SSP] [リモート不可]</strong>: <a href="../category/propertysystem.html">プロパティシステム</a>に値を書き込む。<br> パラメータ0：プロパティの名前<br> パラメータ1：設定すべき値<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>GetProperty [SSP]</strong>: <a href="../category/propertysystem.html">プロパティシステム</a>から値を読み出す。<br> パラメータ0：プロパティの名前<br> 追加データは取得したプロパティの値。</li>
+<li><strong>SetCookie</strong>: Senderで指定したクライアント名ごとに保存される、汎用データ保存領域に書き込む。<br> ブラウザの「クッキー」と同様の使い方を想定している。<br> パラメータ0：クッキーの名前<br> パラメータ1：設定すべき値<br> 追加データなし(ステータスコード200番台で成功)</li>
+<li><strong>GetCookie</strong>: Senderで指定したクライアント名ごとに保存される、汎用データ保存領域から読み出す。<br> パラメータ0：クッキーの名前<br> 追加データは取得したクッキーの値。</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>EXECUTE SSTP/1.1
+Charset: UTF-8
+Sender: SSTPクライアント
+Command: GetName</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__general-property__uuid.html">uuid</a> <span class="count">プロパティシステム \&gt; 汎用プロパティ名</span></li><li><a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/propertysystem__property-system__currentghost.status.html">currentghost.status</a> <span class="count">プロパティシステム</span></li><li><a href="../item/sakura-script__misc__bang-timemachine-set-value.html"><code>\![timemachine,set,値]</code></a> <span class="count">未分類コマンド</span></li><li><a href="../item/shiori-event__other__OnCompressArchiveComplete.html">OnCompressArchiveComplete</a> <span class="count">その他イベント</span></li><li><a href="../item/shiori-event__other__OnCompressArchiveFailure.html">OnCompressArchiveFailure</a> <span class="count">その他イベント</span></li><li><a href="../item/spec__saori-ex__internal_file__internal_file.CompressArchive.html">CompressArchive</a> <span class="count">internal_file</span></li><li><a href="../item/spec__saori-ex__internal_file__internal_file.ExtractArchive.html">ExtractArchive</a> <span class="count">internal_file</span></li><li><a href="../item/shiori-event__other__OnExtractArchiveFailure.html">OnExtractArchiveFailure</a> <span class="count">その他イベント</span></li><li><a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a> <span class="count">その他イベント</span></li><li><a href="../item/sakura-script__misc__bang-execute-dumpsurface-ID-prefix-ID-ID.html"><code>\![execute,dumpsurface,ディレクトリ,スコープID,サーフェスリスト,prefix,イベントID,ゼロ位置切り出し,アニメーションID]</code></a> <span class="count">未分類コマンド</span></li><li><a href="../item/sakura-script__surface__bang-moveasync.note.html"><code>\![move]、\![moveasync]について</code></a> <span class="count">さくらスクリプト</span></li><li><a href="../item/sakura-script__event__bang-set-tasktrayicon-.ico-duration-eq-runcount-eq.html"><code>\![set,tasktrayicon,ファイル名.ico,テキスト(,--duration=待機時間(,--runcount=繰り返し回数)(,--interval=再生間隔))]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../item/sakura-script__event__bang-set-trayballoon.html"><code>\![set,trayballoon,オプション,オプション,オプション...]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../category/spec__sstp.html">SSTP/1.x</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__sstp__method_communicate.html">メソッド：COMMUNICATE</a></span><span><a href="../category/spec__sstp.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__method_give.html">メソッド：GIVE</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

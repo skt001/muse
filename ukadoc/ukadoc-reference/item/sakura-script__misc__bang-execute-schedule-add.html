@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![execute,schedule-add,オプション,オプション,オプション...] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![execute,schedule-add,オプション,オプション,オプション...]</div>
+</header>
+<h1><code>\![execute,schedule-add,オプション,オプション,オプション...]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP 2.8.91<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-execute-schedule-add.md">list/sakura-script/misc/bang-execute-schedule-add.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![execute,schedule-add,オプション,オプション,オプション...]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>execute</code></td></tr><tr><td><code>schedule-add</code></td></tr><tr><td><code>オプション</code></td></tr><tr><td><code>オプション</code></td></tr><tr><td><code>オプション...</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>ゴースト用の予定表に予定を1件登録する。登録した予定はSSPのカレンダーに表示され、ユーザーの予定と同じく今日の予定や<a href="../item/shiori-event__calendar__OnSchedule5MinutesToGo.html">OnSchedule5MinutesToGo</a>の対象になる。<br>
+ゴースト用の予定表は、ユーザーの予定・スケジュールセンサとは別のファイル（data/schedule/ghost/schedule.ics）に保存され、すべてのゴーストで共有される。他のゴーストが登録した予定も上書き・削除できる。<br>
+ユーザーはカレンダー上で閲覧できるが編集はできない。カレンダーのメニュー「すべて削除」→「ゴーストが登録した予定」で一括削除できる。<br>
+結果は<a href="../item/shiori-event__other-communication__OnExecuteScheduleComplete.html">OnExecuteScheduleComplete</a>、失敗時は<a href="../item/shiori-event__other-communication__OnExecuteScheduleFailure.html">OnExecuteScheduleFailure</a>で通知される。SSTPなど外部から送られたスクリプトでは実行できない。</p>
+<p>オプション（--summary と --start は必須）<br>
+--summary=タイトル : 予定のタイトル(SUMMARY)。<br>
+--start=日時 : 開始日時。yyyymmdd なら終日予定、yyyymmddThhmm または yyyymmddThhmmss なら時刻付き（ローカル時刻）。区切りの - と : は無視される。<br>
+--end=日時 : 終了日時。書式は --start と同じ。省略時は開始日の1日だけの予定になる。<br>
+--uid=UID : 予定の識別子。空白を含まない半角英数記号のみ。同じUIDの予定があれば置き換える。省略時はSSPが割り当て、OnExecuteScheduleCompleteで返す。<br>
+--description=説明 : DESCRIPTION。<br>
+--location=場所 : LOCATION。<br>
+--url=URL : URL。<br>
+--categories=分類 : CATEGORIES。複数ある場合はカンマ区切り（iCalのCATEGORIESの値としてそのまま保存される）。<br>
+--status=状態 : STATUS（CONFIRMED / TENTATIVE / CANCELLED）。<br>
+--type=種類 : 予定の種類。<a href="../item/shiori-event__calendar__OnSchedule5MinutesToGo.html">OnSchedule5MinutesToGo</a>等のReference0に入る。<br>
+--rrule=規則 : 繰り返し規則（RRULEの値部分。例 FREQ=WEEKLY;BYDAY=MO）。<br>
+--exdate=日付 : 繰り返しから除外する日（yyyymmdd）。複数ある場合はカンマ区切り。<br>
+--notify=分 : 何分前に通知するか。省略時はSSPの設定に従う。<br>
+--script=スクリプト : 予定に添えるさくらスクリプト。通知時・予定を読むときに実行される。<br>
+--event=イベントID : Onから始まるIDを指定すると、結果のイベント名がそのIDになる（失敗時はIDの後ろにFailureをつけた名前）。<br>
+カンマを含む値（--rrule・--exdate・--categories など）を指定する場合は、引数全体を " " で囲むこと。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![execute,schedule-add,--uid=myghost-meeting,--summary=打ち合わせ,--start=20261001T1000,--end=20261001T1100,"--rrule=FREQ=WEEKLY;BYDAY=TH",--notify=10,--event=OnMyScheduleAdded]2026年10月1日から毎週木曜10時の予定を登録し、10分前に通知させる。</code></pre>
+<pre><code class="language-sakurascript">\![execute,schedule-add,--summary=記念日,--start=20261224,--rrule=FREQ=YEARLY]毎年12月24日の終日予定を登録する。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__calendar__OnSchedule5MinutesToGo.html">OnSchedule5MinutesToGo</a> <span class="count">カレンダーイベント</span></li><li><a href="../item/shiori-event__other-communication__OnExecuteScheduleComplete.html">OnExecuteScheduleComplete</a> <span class="count">その他通信イベント</span></li><li><a href="../item/shiori-event__other-communication__OnExecuteScheduleFailure.html">OnExecuteScheduleFailure</a> <span class="count">その他通信イベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-execute-ical-post-URL.html"><code>\![execute,ical-post,URL,オプション,オプション,オプション...]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-execute-schedule-delete-UID.html"><code>\![execute,schedule-delete,UID,オプション...]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

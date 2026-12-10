@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>playing | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system__sound-property.html">サウンドプロパティ名</a> ／ playing</div>
+</header>
+<h1>playing <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> プロパティシステム \&gt; サウンドプロパティ名<br>
+<strong>分類:</strong> プロパティシステム ／ サウンドプロパティ名<br>
+<strong>対応:</strong> SSP 2.8.72<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/sound-property/sound.playing.md">list/propertysystem/property-system/sound-property/sound.playing.md</a></div>
+<h2>書式</h2>
+<div class="syntax">playing</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>対象のメディアが再生中なら1、さもなくば0。<br>
+一時停止中も1のままなので、必要なら<a href="../item/propertysystem__property-system__sound-property__sound.pause.html">pause</a>と併用する。<br>
+<em>[SET有効]</em>1をSETすると<a href="../item/sakura-script__sound__bang-sound-play.html"><code>\![sound,play,～]</code></a>、0をSETすると<a href="../item/sakura-script__sound__bang-sound-stop.html"><code>\![sound,stop,～]</code></a>と同じ効果。<br>
+1をSETして再生を開始する場合、対象のメディアの現在のループ指定などはそのまま維持される。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__sound-property__sound.pause.html">pause</a> <span class="count">プロパティシステム \&gt; サウンドプロパティ名</span></li><li><a href="../item/sakura-script__sound__bang-sound-play.html"><code>\!\sound,play,ファイル名,[オプション...\]</code></a> <span class="count">サウンドコマンド</span></li><li><a href="../item/sakura-script__sound__bang-sound-stop.html"><code>\![sound,stop,ファイル名]</code></a> <span class="count">サウンドコマンド</span></li><li><a href="../category/propertysystem__property-system__sound-property.html">サウンドプロパティ名</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__sound-property__sound.duration.html">duration</a></span><span><a href="../category/propertysystem__property-system__sound-property.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__sound-property__sound.pause.html">pause</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

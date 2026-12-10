@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strict Transport Security | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Strict Transport Security</div></header>
+<h1>Strict Transport Security <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/sts<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/sts">IRCv3: Strict Transport Security</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  Insecure Client: CAP LS 302
+           Server: CAP * LS :sts=port=6697</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2015-2017 Attila Molnar &lt;attilamolnar@hush.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2016-2017 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>Strict Transport Security (STS) is a mechanism which allows servers to advertise a policy that clients should only connect to them over a secure connection.</p>
+<p>The policy is communicated to clients via the STS capability and should be processed by the client at capability negotiation time.</p>
+<p>The name of the STS capability is <code>sts</code>.</p>
+<p>The value of the capability specifies the duration during which the client MUST only connect to the server securely (using TLS, aka. SSL), and the port number to use for secure connections.</p>
+<p>Clients MUST use sufficient certificate verification to ensure the connection is secure without any errors. This might involve validation against a system root certificate bundle or a user-specified trust root.</p>
+<p>In server software, this capability MUST be made available as an optional configuration setting. Server administrators might have valid reasons not to enable it.</p>
+     <h2>
+          Details 
+     </h2>
+<p>When enabled, the capability has a REQUIRED value: a comma (<code>,</code>) (0x2C) separated list of tokens. Each token consists of a key which might have a value attached. If there is a value attached, the value is separated from the key by an equals sign (<code>=</code>) (0x3D). That is, <code>&lt;key&gt;[=&lt;value&gt;][,&lt;key2&gt;[=&lt;value2&gt;][,&lt;keyN&gt;[=&lt;valueN&gt;]]]</code>. Keys specified in this document MUST only occur at most once.</p>
+<p>Clients MUST ignore every token with a key that they don’t understand.</p>
+<p>An STS policy has several parts:</p>
+<ul>
+ <li>An <strong>upgrade policy</strong>, expressed via the <a href="https://modern.ircdocs.horse/#the-port-key"><code>port</code> key</a>. <em>REQUIRED</em> on an insecure connection.</li>
+ <li>A <strong>persistence policy</strong>, expressed via the <a href="https://modern.ircdocs.horse/#the-duration-key"><code>duration</code> key</a> <em>REQUIRED</em> on a secure connection.</li>
+ <li>A <strong>preload policy</strong>, expressed via the <a href="https://modern.ircdocs.horse/#the-preload-key"><code>preload</code> key</a> <em>OPTIONAL</em> on a secure connection.</li>
+</ul>
+<p>If any required part is missing from the STS policy, clients MUST continue as if no STS policy was advertised.</p>
+<p>Servers MAY advertise all STS policy parts together on both secure and insecure connections. Clients MUST only respect each policy part on the appropriate connection type.</p>
+<p>See the <a href='/specs/core/capability-negotiation'>capability negotiation</a> specification for more information about capabilities with values.</p>
+     <h3>
+          Mechanism 
+     </h3>
+<p>When a client sees an STS upgrade policy over an insecure connection, it MUST first establish a secure connection (see the <a href="https://modern.ircdocs.horse/#the-port-key"><code>port</code> key</a>) and confirm that the STS persistence policy is present.</p>
+<p>Once a client has connected securely, and it has verified that an STS persistence policy is in place, it then MUST only use a secure transport to connect to the server at the requested hostname in future, until the policy expires (see the <a href="https://modern.ircdocs.horse/#the-duration-key"><code>duration</code> key</a>). Once an STS persistence policy has been verified, clients MUST refuse to connect if a secure connection cannot be established to the server for any reason during the lifetime of the policy.</p>
+<p>If the secure connection succeeds but an STS persistence policy is not present, the client SHOULD continue using the secure connection for that session. This allows servers to upgrade client connections without committing to a more permanent STS policy.</p>
+<p>Clients MUST NOT request this capability with <code>CAP REQ</code>. Servers MAY reply with a <code>CAP NAK</code> message if a client requests this capability.</p>
+<p>Servers MAY communicate changes to their STS persistence policy using the <code>CAP NEW</code> command provided by <code>cap-notify</code> or <a href='/specs/core/capability-negotiation'>CAP Version <code>302</code></a>. Clients MUST store or update an STS policy for the hostname of a securely connected server if they receive a new STS capability notification.</p>
+<p>Servers MUST NOT send <code>CAP DEL</code> to disable this capability, and clients MUST ignore any attempts to do so. The mechanism for disabling an STS persistence policy is described in the <code>duration</code> key section.</p>
+     <h3>
+          The <code>port</code> key 
+     </h3>
+<p>This key indicates the port number for making a secure connection. This key’s value MUST be a single port number.</p>
+<p>If the client is not already connected securely to the server at the requested hostname, it MUST close the insecure connection and reconnect securely on the stated port.</p>
+<p>To enforce an STS upgrade policy, servers MUST send this key to insecurely connected clients. Servers MAY send this key to securely connected clients, but it will be ignored.</p>
+     <h3>
+          The <code>duration</code> key 
+     </h3>
+<p>This key is used on secure connections to indicate how long clients MUST continue to use secure connections when connecting to the server at the requested hostname. The value of this key MUST be given as a single integer which represents the number of seconds until the persistence policy expires.</p>
+<p>To enforce an STS persistence policy, servers MUST send this key to securely connected clients. Servers MAY send this key to all clients, but insecurely connected clients MUST ignore it.</p>
+<p>Clients MUST reset the STS policy expiry time for a requested hostname every time a valid persistence policy with a <code>duration</code> key is received on a secure connection.</p>
+<p>A <code>duration=0</code> value indicates a disabled STS persistence policy with an immediate expiry. This value MAY be used by servers to remove a previously set policy.</p>
+<p>When an STS persistence policy expires, clients MAY continue to connect securely to the server at the requested hostname, but they are no longer required to pre-emptively upgrade insecure connections. Clients MUST still respect any STS upgrade policies encountered when a persistence policy is expired or disabled.</p>
+     <h3>
+          The <code>preload</code> key 
+     </h3>
+<p>This OPTIONAL key, if present on a secure connection, indicates that the server agrees to be included in STS preload lists. If it has a value, the value MUST be ignored.</p>
+<p>Servers MAY send this key to all clients, but insecurely connected clients MUST ignore it.</p>
+<p>Preload list providers MUST only consider hosts for inclusion after validating their connection security and ensuring a valid STS policy with a <code>preload</code> key is in place. This allows IRC network administrators to opt-in for inclusion in preload lists.</p>
+<p>Servers SHOULD be prepared to offer secure connections for the long term when enabling a preload policy. Timely removal of hostnames from preload lists might not be possible.</p>
+<p>Preload list providers SHOULD consider STS persistence policy durations and MAY set minimum duration requirements prior to inclusion. Clients using preload lists SHOULD consider how their release cycle compares to any duration requirements imposed by list providers.</p>
+     <h3>
+          Server Name Indication 
+     </h3>
+<p>Before advertising an STS persistence policy over a secure connection, servers SHOULD verify whether the hostname provided by clients, for example, via TLS Server Name Indication (SNI), has been whitelisted by administrators in the server configuration.</p>
+<p>If no hostname has been provided for the connection, an STS persistence policy SHOULD NOT be advertised.</p>
+<p>This allows server administrators to retain control over which hostnames are STS-enabled in case the server is accessible on multiple hostnames. It is possible that a server uses a wildcard certificate or a certificate with Subject Alternative Names but its administrators only wish to advertise STS on a subset of its hostnames.</p>
+<p>Take for example a server presenting a wildcard certificate for <code>*.example.net</code>. The hostnames <code>irc.example.net</code>, <code>example.net</code>, <code>www.example.net</code> and <code>test.example.net</code> all point to the same IP address. The server administrators may only wish to have STS enabled for <code>irc.example.net</code>, but no other hostname.</p>
+<p>IRCd software SHOULD allow for each part of the STS policy to be configured per hostname. This allows server administrators to, for example, enable STS persistence on all hostnames, but only enable a preload policy for a subset of them.</p>
+<p>SNI hostname verification is not available on insecure connections, so it might not be possible to configure a variable upgrade policy for multiple hostnames that share an IP address.</p>
+     <h3>
+          Rescheduling expiry on disconnect 
+     </h3>
+<p>IRC connections can be long-lived. Connections that last for more than a month are not uncommon. When a client activates an STS persistence policy for a hostname on a long-lived connection, the expiry time might be reached by the time the connection closes. However, the server might still have an STS policy in place.</p>
+<p>To avoid an early STS policy expiry, clients MUST reschedule the expiry time when closing connections. The new expiry time is calculated by adding the policy duration as last advertised by the server to the time the connection is closed.</p>
+     <h2>
+          General Security considerations 
+     </h2>
+<p>This section is non-normative.</p>
+     <h3>
+          STS policy stripping 
+     </h3>
+<p>It’s possible for an attacker to remove the STS <code>port</code> value from an initial connection established via an insecure connection, before the policy has been cached by the client. This represents a bootstrap MITM (man-in-the-middle) vulnerability.</p>
+<p>Clients might choose to mitigate this risk by implementing features such as <a href="https://modern.ircdocs.horse/#user-declared-sts-policy">user-declared</a> and <a href="https://modern.ircdocs.horse/#the-preload-key">preloaded</a> STS policies.</p>
+     <h3>
+          Denial of Service 
+     </h3>
+<p>STS could result in a Denial of Service (DoS) on IRC servers in a number of ways. A non-exhaustive list of examples might include:</p>
+<ul>
+ <li>
+   <p>An attacker could inject an STS policy into an insecure connection that causes clients to reconnect on a secure port under the attacker’s control. If this secure connection succeeds, an unwanted policy could be set for the host and persist in clients even after an administrator has regained control of their server.</p>
+ </li>
+ <li>
+   <p>A 3rd party sets up a hostname with DNS pointing to a server they don’t control, and the hostname isn’t covered by the server’s certificate. This configuration already fails certificate validation, but users might be relying on it for insecure access. If the server administrators enable STS on the server, users would no longer be able to connect with that hostname.</p>
+ </li>
+ <li>
+   <p>An attacker could trick a user into declaring a manual STS policy in their client for an insecure hostname.</p>
+ </li>
+ <li>
+   <p>A server administrator might configure an STS policy for a server whose secure capabilities are later disabled. For example, their host certificate is allowed to expire without being renewed, or is deemed insecure by newly exposed weak cipher suites.</p>
+ </li>
+</ul>
+<p>These issues are not vulnerabilities with STS itself, but rather are compounding issues for configuration errors, or issues involving vulnerable systems exploited by other means.</p>
+<p>Clients and servers can mitigate many of these issues by adopting mechanisms such as preload lists described in the following implementation consideration sections</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>For increased user protection and more advanced management of cached STS policies, clients might consider implementing features such as the following:</p>
+     <h3>
+          Rescheduling while connected 
+     </h3>
+<p>In addition to <a href="https://modern.ircdocs.horse/#rescheduling-expiry-on-disconnect">rescheduling expiry on disconnect</a>, clients might choose to periodically reschedule policy expiry while connected as well. This could provide extra protection in the case of a sudden power failure, for example.</p>
+<p>An appropriate period for rescheduling expiry while connected might depend on the policy’s duration. For instance, a longer policy duration might warrant less frequent rescheduling.</p>
+     <h3>
+          No immediate user recourse 
+     </h3>
+<p>If a client fails to establish a secure connection to a hostname with an active STS policy, there should be no immediate user recourse to bypass the failure. Clients should treat a failure to establish a secure connection to an STS-enabled host as a critical error, and shouldn’t offer a prominent way to retry it insecurely. For example, the user should not be presented with a dialog that allows them to proceed with the connection with a click. Users should instead be required to retry the connection manually at a later time.</p>
+<p>This advice is intended to avoid teaching users that strict security errors can be ignored, and to offer an extra layer of protection from man-in-the-middle attacks.</p>
+     <h3>
+          User-declared STS policy 
+     </h3>
+<p>Clients might consider allowing users to explicitly define an STS policy for a given host, before any interaction with the host. This could help prevent a bootstrap MITM vulnerability as discussed in the <a href="https://modern.ircdocs.horse/#sts-policy-stripping">STS policy stripping</a> section.</p>
+     <h3>
+          STS policy deletion or rejection 
+     </h3>
+<p>Clients might consider allowing users or administrators to reject or remove cached STS policies on a per-host basis, in case a server’s policy is accidentally or maliciously injected on a secure connection.</p>
+<p>Such a feature should be made available very carefully from both user interface and security standpoints. Deleting or rejecting a cache entry for a known STS host should be a very deliberate and well-considered act – it shouldn’t be something that users get used to doing as a matter of course: e.g., just “clicking through” in order to get work done. In other words, these features should not violate the <a href="https://modern.ircdocs.horse/#no-immediate-user-recourse">no immediate user recourse</a> section.</p>
+     <h2>
+          Server implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+     <h3>
+          Policy expiry time 
+     </h3>
+<p>Network administrators should consider whether their policy duration represents a constant value into the future, or a fixed expiry time.</p>
+<p>Constant values into the future can be achieved by a configured number of seconds being sent in the <code>duration</code> key on each connection attempt.</p>
+<p>Fixed expiry times will involve a dynamic <code>duration</code> value being calculated on each connection attempt.</p>
+<p>Server implementers should be aware that fixed expiry times might not be precisely guaranteed in the case where clients reschedule policy expiry on disconnect, or periodically while connected.</p>
+<p>Which approach to take will depend on a number of considerations. For example, a server might wish their STS Policy to expire at the same time as their hostname certificate. Alternatively, a server might wish their STS policy to last for as long as possible.</p>
+<p>Server administrators should be aware of the ability to set a <code>duration=0</code> value at any time to revoke an STS policy if secure connections are no longer enabled for their servers.</p>
+<p>Server implementations should consider using a default value of <code>duration=0</code> in their example configurations. This will require server administrators to deliberately choose an expiry according to their specific needs rather than (perhaps unknowingly) rely on an arbitrary generic value.</p>
+     <h3>
+          Offering multiple IRC servers at alternate ports on the same hostname 
+     </h3>
+<p>An STS policy is imposed for all connections to a hostname. This can create issues when attempting to run multiple IRC servers that share a hostname but use different ports.</p>
+<p>For example, a single host might run a production IRC server which advertises an STS policy and another, insecure IRC server on a different port for testing purposes. STS capable clients will lose the ability to connect to the testing server once an STS policy is established for the production server.</p>
+<p>To avoid these issues, servers can be offered on separate hostnames, perhaps using subdomains.</p>
+     <h2>
+          Relationship with other specifications 
+     </h2>
+<p>This section is non-normative.</p>
+     <h3>
+          Relationship with STARTTLS 
+     </h3>
+<p>STARTTLS is a mechanism for upgrading a connection which has started out as an insecure connection to a secure connection without reconnecting to a different port. This means a server can offer both insecure and secure connections on the same port for compatible clients at the cost of more complex implementations in both clients and servers.</p>
+<p>In practice, switching protocols in the middle of the stream has proven to be complicated enough that only a small number of clients bothered implementing STARTTLS.</p>
+<p>STS expects that servers instead offer a port that directly services secure connections and it is incompatible with servers that offer secure connections only via STARTTLS on an insecure port.</p>
+     <h3>
+          Relationship with the <code>tls</code> capability 
+     </h3>
+<p>The <code>tls</code> capability is a hint for clients that secure connection support is available via STARTTLS.</p>
+<p>STS is an improved solution and should be considered a replacement for multiple reasons.</p>
+<ul>
+ <li>
+   <p>STS is not merely a hint but requires conforming clients to switch to a secure connection. This means that bookmarked servers are upgraded to use secure connections, even if the bookmark was originally set up to use insecure connections.</p>
+ </li>
+ <li>
+   <p>STS mandates that clients only attempt secure connections once a policy has been established, reducing the possibility of users being fooled into allowing a man-in-the-middle attack by downgrading their secure connections to insecure ones. The <code>tls</code> capability has no such provision.</p>
+ </li>
+ <li>
+   <p>STS is more flexible, as server administrators can configure the lifetime of a policy.</p>
+ </li>
+</ul>
+     <h2>
+          Examples 
+     </h2>
+     <h3>
+          Redirecting to a secure port with an upgrade policy 
+     </h3>
+<p>A server tells a client connecting insecurely to connect securely on port 6697.</p>
+
+<p>After the exchange, the client disconnects and reconnects securely to the same hostname on port 6697.</p>
+     <h3>
+          Setting an STS persistence policy with a duration 
+     </h3>
+<p>A server tells a secure client to only use secure connections for roughly 6 months.</p>
+
+<p>Until the policy expires:</p>
+<ul>
+ <li>The client will continue use the port it is currently connected on connect securely in future.</li>
+ <li>It will not make any insecure connection attempts to the same hostname.</li>
+</ul>
+     <h3>
+          Ignoring an invalid request 
+     </h3>
+<p>A server tells an insecure client to use secure connections for roughly 6 months. There is no port advertised.</p>
+
+<p>The client ignores this because it has received an STS persistence policy over an insecure connection and the STS cap doesn’t contain an upgrade policy.</p>
+     <h3>
+          Handling tokens with unknown keys 
+     </h3>
+<p>A server tells a secure client to use secure connections for roughly a year, but the value of the STS capability also contains tokens the client doesn’t recognise.</p>
+
+<p>The client ignores the keys it does not understand and until the policy expires:</p>
+<ul>
+ <li>The client will use the port it is currently connected to in the future to connect securely.</li>
+ <li>It will not make any insecure connection attempts to the same host.</li>
+</ul>
+     <h3>
+          Handling 0 <code>duration</code> 
+     </h3>
+<p>A server tells a client that is already connected securely to remove the STS policy immediately.</p>
+
+<p>If the client has an STS policy stored for the host it clears the policy. Future attempts to connect insecurely will be allowed.</p>
+     <h3>
+          Rescheduling expiry on disconnect 
+     </h3>
+<p>A client securely connects to a server, which advertises an STS policy.</p>
+
+<p>The client saves the policy and notes that it will expire in 2592000 seconds (roughly one month). It completes registration, then proceeds as usual.</p>
+<p>After 48 hours, the client disconnects.</p>
+
+<p>The policy is still valid, so the client reschedules expiry for 2592000 seconds from the time of disconnection.</p>
+     <h3>
+          Updating an STS policy with CAP NEW 
+     </h3>
+<p>A server updates an sts policy by sending a CAP NEW notification.</p>
+
+<p>If the client has an STS policy stored for the host it updates the policy to expire after 31536000 seconds. Otherwise a new policy is saved for the server.</p>
+     <h3>
+          Removing an STS policy with CAP NEW 
+     </h3>
+<p>A server removes an sts policy by sending a CAP NEW notification.</p>
+
+<p>If the client has an STS policy stored for the host it clears the policy. Future attempts to connect insecurely will be allowed.</p>
+     <h3>
+          Receiving CAP DEL 
+     </h3>
+<p>A server makes an invalid attempt to remove an sts policy by disabling the CAP.</p>
+
+<p>The client will ignore this attempt and only rely on receiving a duration of 0 to disable STS policies.</p>
+     <h3>
+          Enabling an STS preload policy 
+     </h3>
+<p>A client securely connects to a server, which advertises an STS policy and opts in to preload lists.</p>
+
+   <p>Software supporting sts: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a></p>
+<h2>使用例</h2>
+<pre>Secure Client: CAP LS 302
+       Server: CAP * LS :sts=duration=15552000</pre>
+<pre>  Insecure Client: CAP LS 302
+           Server: CAP * LS :sts=duration=15552000</pre>
+<pre>Secure Client: CAP LS 302
+       Server: CAP * LS :sts=unknown,duration=31536000,foo=bar</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-sts.html">CAP: sts</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-standard-replies.html">Standard Replies</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-userhost-in-names.html">userhost-in-names Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-sts.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

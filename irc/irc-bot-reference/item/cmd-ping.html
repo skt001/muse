@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PING コマンド | IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC BOT 運用リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ PING コマンド</div></header>
+<h1>PING コマンド <span class="tag">[BOT 運用]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>区別:</strong> 仕様から決まる<br>
+<strong>対応する要素:</strong> <a href="../../irc-reference/item/cmd-ping.html">IRC リファレンスの項目</a></div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: PING
+  Parameters: &lt;token&gt;</pre></div>
+<h2>判断</h2>
+<table><tr><th>方向</th><th>扱い</th></tr><tr><td>クライアント発（下流 → BOT → 上流）</td><td>変換する</td></tr><tr><td>サーバー発（上流 → BOT → 下流）</td><td>中継しない（終端する）</td></tr></table>
+<h2>根拠・理由</h2>
+<p>PING は相手について token を返す仕組みであり、サーバー発 PING への PONG はそのサーバーへ届かなければなりません。サーバー発 PING を下流へ中継すると、応答は BOT 宛になり上流へ届きません。</p>
+<h2>変換の内容</h2>
+<p>クライアント発 PING は BOT が受けて上流へ送り直し、応答の PONG を下流へ返す。サーバー発 PING は中継せず BOT が PONG を返す。BOT 自身の死活監視 PING とは分離する。</p>
+<h2>原典間の違い（関連）</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;token&gt;</code>。RFC 1459: <code>&lt;server1&gt; [&lt;server2&gt;]</code>。RFC 2812: <code>&lt;server1&gt; [ &lt;server2&gt; ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../../irc-reference/item/cmd-ping.html">PING コマンド</a> <span class="count">IRC リファレンス</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-409-err_noorigin.html">ERR_NOORIGIN (409)</a> <span class="count">numeric 応答</span></li><li><a href="../item/cmd-pong.html">PONG コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-user.html">USER コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-pong.html">PONG コマンド</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

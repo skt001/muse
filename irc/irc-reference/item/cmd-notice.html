@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOTICE コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ NOTICE コマンド</div></header>
+<h1>NOTICE コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> NOTICE<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#notice-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: NOTICE
+  Parameters: &lt;target&gt;{,&lt;target&gt;} &lt;text to be sent&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;target&gt;{,&lt;target&gt;} &lt;text to be sent&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>NOTICE</code> command is used to send notices between users, as well as to send notices to channels. <code>&lt;target&gt;</code> is interpreted the same way as it is for the <a href="../item/cmd-privmsg.html"><code>PRIVMSG</code></a> command.</p>
+
+<p>The <code>NOTICE</code> message is used similarly to <a href="../item/cmd-privmsg.html"><code>PRIVMSG</code></a>. The difference between <code>NOTICE</code> and <a href="../item/cmd-privmsg.html"><code>PRIVMSG</code></a> is that automatic replies must never be sent in response to a <code>NOTICE</code> message. This rule also applies to servers – they must not send any error back to the client on receipt of a <code>NOTICE</code> command. The intention of this is to avoid loops between a client automatically sending something in response to something it received. This is typically used by ‘bots’ (a client with a program, and not a user, controlling their actions) and also for server messages to clients.</p>
+
+<p>One thing for bot authors to note is that the <code>NOTICE</code> message may be interpreted differently by various clients. Some clients highlight or interpret any <code>NOTICE</code> sent to a channel in the same way that a <code>PRIVMSG</code> with their nickname gets interpreted. This means that users may be irritated by the use of <code>NOTICE</code> messages rather than <code>PRIVMSG</code> messages by clients or bots, and they are not commonly used by client bots for this reason.</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;target&gt;{,&lt;target&gt;} &lt;text to be sent&gt;</code>。RFC 1459: <code>&lt;nickname&gt; &lt;text&gt;</code>。RFC 2812: <code>&lt;msgtarget&gt; &lt;text&gt;</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-privmsg.html">PRIVMSG コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-privmsg.html">PRIVMSG コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-who.html">WHO コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-notice.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

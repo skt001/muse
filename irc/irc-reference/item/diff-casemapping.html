@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>casemapping 対象文字の違い | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/differences.html">原典間の違い</a> ／ casemapping 対象文字の違い</div></header>
+<h1>casemapping 対象文字の違い <span class="tag">[原典間の違い]</span></h1>
+<div class="meta"><strong>分類:</strong> 原典間の違い<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/#casemapping-parameter">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>CASEMAPPING</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>大文字小文字の同一視（casemapping）の対象文字は原典で食い違います。</p><ul><li><strong>RFC 1459:</strong> <code>{} |</code> が <code>[]\</code> の小文字相当とされます（3組）。</li><li><strong>RFC 2812:</strong> <code>{} | ^</code> が <code>[]\ ~</code> の小文字相当とされます（4組）。</li><li><strong>modern:</strong> <code>CASEMAPPING</code> パラメータで方式を広告します。<code>rfc1459</code> は4組（{}|^）、<code>rfc1459-strict</code> は3組（{}|）、<code>ascii</code> は英字のみです。</li></ul><p>このため、nick や channel 名の同一判定は接続先サーバーの <code>CASEMAPPING</code> 値に依存します。BOT リファレンスでは下流側の広告値を BOT 自身の状態キーに合わせる必要があります（関連項目を参照）。</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/differences.html">原典間の違い</a> <span class="count">（目次）</span></li><li><a href="../item/isupport-casemapping.html">CASEMAPPING パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/appendix-casemapping.html">Casemapping（付録）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/diff-message-format.html">メッセージ書式の違い</a></span><span><a href="../category/differences.html">目次へ</a></span><span>次: <a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

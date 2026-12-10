@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERR_INVALIDCAPCMD (410) | IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC BOT 運用リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/numerics.html">numeric 応答</a> ／ ERR_INVALIDCAPCMD (410)</div></header>
+<h1>ERR_INVALIDCAPCMD (410) <span class="tag">[BOT 運用]</span></h1>
+<div class="meta"><strong>分類:</strong> numeric 応答<br>
+<strong>区別:</strong> 混合（方向は仕様・具体は運用）<br>
+<strong>対応する要素:</strong> <a href="../../irc-reference/item/num-410-err_invalidcapcmd.html">IRC リファレンスの項目</a></div>
+<h2>書式</h2>
+<div class="syntax"><pre>410 ERR_INVALIDCAPCMD</pre></div>
+<h2>判断</h2>
+<table><tr><th>方向</th><th>扱い</th></tr><tr><td>クライアント発（下流 → BOT → 上流）</td><td>なし</td></tr><tr><td>サーバー発（上流 → BOT → 下流）</td><td>中継する</td></tr></table>
+<h2>根拠・理由</h2>
+<p>numeric 応答の内容は上流サーバーが生成する状態情報であり、BOT はクライアントとして得た応答を下流へ伝える構造です。BOT が状態を保持して代替生成する設計も可能であり、その場合は変換になります。</p>
+<h2>変換の内容</h2>
+<p>原則として中継する。先頭パラメータ &lt;client&gt; は接続の現在の nick を指すため、下流の nick と異なる場合だけ置き換える（変換を伴う中継）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/numerics.html">numeric 応答</a> <span class="count">（目次）</span></li><li><a href="../../irc-reference/item/num-410-err_invalidcapcmd.html">ERR_INVALIDCAPCMD (410)</a> <span class="count">IRC リファレンス</span></li><li><a href="../item/ext-extensions-capability-negotiation.html">Client Capability Negotiation</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/num-354-rpl_whospcrpl.html">RPL_WHOSPCRPL (354)</a></span><span><a href="../category/numerics.html">目次へ</a></span><span>次: <a href="../item/num-730-rpl_mononline.html">RPL_MONONLINE (730)</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

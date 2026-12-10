@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExtractArchive | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ ExtractArchive</div>
+</header>
+<h1>ExtractArchive <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_file<br>
+<strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>対応:</strong> SSP 2.9.25<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file.ExtractArchive.md">spec/saori-ex/internal_file/internal_file.ExtractArchive.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ExtractArchive</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>書庫（ZIPのほか、7zやtarなども。下の「対応する形式」を参照）を展開する。<a href="../item/spec__sstp__method_execute.html">SSTPのEXECUTE</a>の<code>ExtractArchive</code>と同じ処理を、SAORI over DirectSSTPから呼べるようにしたもの。<br>
+書庫の処理は数秒かかることがあるので、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>を強く推奨する。同期で呼ぶと、処理の間ゴーストが止まる。</p>
+<ul>
+<li><strong>Argument1</strong>: 展開する書庫のパス。相対パスはゴーストのフォルダ（ghost/master）が基準。区切りは<code>/</code>も<code>\</code>も書ける。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）。ファイルが無い（フォルダを含む）ときは400（<code>file not found</code>）。</li>
+<li><strong>Argument2</strong>: 展開先のフォルダのパス。書き方はArgument1と同じ。フォルダが無ければ作る（作れなければ500 <code>create directory failed</code>）。</li>
+</ul>
+<p>オプションは次のとおり。</p>
+<ul>
+<li>--password=パスワード [SSP 2.9.26]……指定したパスワードでパスワード付きのZIPを展開する。パスワードが要るのに指定が無い、または違うときは、パスワードの入力ダイアログは出さず、500（<code>password mismatch</code>）で失敗する（[SSP 2.9.25]では、指定できず、パスワードの入力ダイアログが出てゴーストが止まる）。</li>
+<li><a href="../item/spec__saori-ex__async.html"><code>--async</code></a></li>
+</ul>
+<p>成功すると200で、<code>Result</code>に展開したファイル数、<code>Value0</code>に圧縮後のバイト数、<code>Value1</code>に展開後のバイト数が入る（10進の整数）。SSTPのEXECUTEの<a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a>の<code>Reference1</code>～<code>Reference3</code>と同じ値で、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>では<code>Reference1</code>（<code>Result</code>）と<code>Reference4</code>・<code>Reference5</code>（<code>Value0</code>・<code>Value1</code>）に入る。<br>
+7zなど、エントリごとの圧縮後のサイズを持たない書庫では、<code>Value0</code>が0になることがある。<br>
+[SSP 2.9.26] ZIPでも、複数のファイルを含む書庫の合計が正しく入る（[SSP 2.9.25]では、バイト数が最後の1ファイル分になる）。</p>
+<p>失敗は次のとおり。400は<code>file not found</code>（展開する書庫が無い）/ <code>invalid parameter</code>（引数が足りない、パスが空）/ <code>ghost required</code> / <code>path not allowed</code>（展開先がSSP管理下のフォルダの外）。500は<code>create directory failed</code>か、展開に失敗した理由（<code>open failed</code>、<code>crc</code>、<code>password mismatch</code>など）。</p>
+<p>セキュリティ上の観点から、展開先は、SSP管理下のフォルダ（ghostフォルダ、balloonフォルダなど「フォルダ」設定で指定した場所）以下に制限される。パスは<code>..</code>などを解決した結果で調べる。また、この制限は適宜強化される可能性があるため、ゴースト自身のデータが置かれているフォルダ以下に限定するのが無難。</p>
+<h3 id="対応する形式">対応する形式</h3>
+<p>書庫の形式は、ファイル名の拡張子で判別する（自己解凍の<code>exe</code>は、中身を調べて中のZIPや7zを展開する）。判別できない形式は、500で失敗する。</p>
+<ul>
+<li><strong>ZIP</strong>: <code>.zip</code> <code>.zipx</code> <code>.nar</code></li>
+<li><strong>LZH</strong>: <code>.lzh</code> <code>.lha</code></li>
+<li><strong>CAB</strong>: <code>.cab</code></li>
+<li><strong>7z</strong>: <code>.7z</code></li>
+<li><strong>tar系</strong>: <code>.tar</code> <code>.tar.gz</code>（<code>.tgz</code>） <code>.tar.xz</code>（<code>.txz</code>） <code>.tar.bz2</code>（<code>.tbz2</code> <code>.tbz</code>） <code>.tar.lzma</code>（<code>.tlz</code>） <code>.tar.zst</code>（<code>.tzst</code>） <code>.tar.br</code>（<code>.tbr</code>） <code>.tar.Z</code>（<code>.taz</code>） <code>.cpio</code> <code>.deb</code> <code>.udeb</code> <code>.rpm</code></li>
+<li><strong>単体圧縮</strong>: <code>.gz</code> <code>.bz2</code> <code>.xz</code> <code>.lzma</code> <code>.zst</code> <code>.zstd</code> <code>.br</code> <code>.Z</code>（1つのファイルを含む書庫として展開する）</li>
+<li><strong>ディスクイメージ</strong>: <code>.iso</code> <code>.img</code></li>
+<li><strong>メール</strong>: <code>.eml</code></li>
+<li><strong>自己解凍</strong>: <code>.exe</code></li>
+</ul>
+<p><code>--password=</code>が意味を持つのはZIPと7zだけで、ほかの形式では無視される。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: ExtractArchive
+Argument1: save/backup.zip
+Argument2: save/restore
+Argument3: --async=OnRestoreDone
+
+→ 204（結果はOnRestoreDoneイベントで届く）
+　Reference0: OnRestoreDone
+　Reference1: 12（展開したファイル数）
+　Reference2: internal_file
+　Reference3: ExtractArchive
+　Reference4: 圧縮後のバイト数
+　Reference5: 展開後のバイト数</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__sstp__method_execute.html">メソッド：EXECUTE</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a> <span class="count">その他イベント</span></li><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file.CompressArchive.html">CompressArchive</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_file__internal_file_impl.html">MediaInfoを実装するベースウェア向けの注記</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MODES パラメータ | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/isupport.html">ISUPPORT パラメータ</a> ／ MODES パラメータ</div></header>
+<h1>MODES パラメータ <span class="tag">[ISUPPORT パラメータ]</span></h1>
+<div class="meta"><strong>分類:</strong> ISUPPORT パラメータ<br>
+<strong>トークン:</strong> MODES<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#modes-parameter">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  Format: MODES=[number]</pre></div>
+<h2>引数</h2>
+<ul><li><code>Format: MODES=[number]</code></li></ul>
+<h2>説明</h2>
+<p>The <code>MODES</code> parameter specifies how many ‘variable’ modes may be set on a channel by a single <a href="../item/cmd-mode.html"><code>MODE</code></a> command from a client. A ‘variable’ mode is defined as being a type A, B or C mode as defined in the <a href="../item/isupport-chanmodes.html"><code>CHANMODES</code></a> parameter, or in the channel modes specified in the <a href="../item/isupport-prefix.html"><code>PREFIX</code></a> parameter.</p>
+
+<p>A client SHOULD NOT issue more ‘variable’ modes than this in a single <a href="../item/cmd-mode.html"><code>MODE</code></a> command. A server MAY however issue more ‘variable’ modes than this in a single <a href="../item/cmd-mode.html"><code>MODE</code></a> message. The value is OPTIONAL and when not specified indicates that there is no limit to the number of ‘variable’ modes that may be set in a single client <a href="../item/cmd-mode.html"><code>MODE</code></a> command. If the parameter is not published by the server at all, clients SHOULD assume <code>MODES=3</code>, corresponding to the RFC1459 behavior.</p>
+
+<p>If the value is specified, it MUST be a positive integer.</p>
+<h2>使用例</h2>
+<pre>  MODES=4
+
+  MODES=12
+
+  MODES=20</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/isupport.html">ISUPPORT パラメータ</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-chanmodes.html">CHANMODES パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/num-005-rpl_isupport.html">RPL_ISUPPORT (005)</a> <span class="count">numeric 応答</span></li><li><a href="../item/isupport-prefix.html">PREFIX パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/isupport-maxtargets.html">MAXTARGETS パラメータ</a></span><span><a href="../category/isupport.html">目次へ</a></span><span>次: <a href="../item/isupport-network.html">NETWORK パラメータ</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/isupport-modes.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

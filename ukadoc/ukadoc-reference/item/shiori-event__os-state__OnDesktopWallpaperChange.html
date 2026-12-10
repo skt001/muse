@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnDesktopWallpaperChange | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__os-state.html">OS状態イベント</a> ／ OnDesktopWallpaperChange</div>
+</header>
+<h1>OnDesktopWallpaperChange <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> OS状態イベント<br>
+<strong>分類:</strong> SHIORI Event ／ OS状態イベント<br>
+<strong>対応:</strong> SSP 2.8.86<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/os-state/OnDesktopWallpaperChange.md">list/shiori-event/os-state/OnDesktopWallpaperChange.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnDesktopWallpaperChange</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>init (起動時通知) か update (起動後の変更)</td></tr><tr><td><code>Reference1</code></td><td>変更のきっかけ。<br> user：利用者が変更した<br> slideshow：スライドショーの自動送り<br> spotlight：Windowsスポットライトの自動更新<br> theme：テーマの切り替えに伴うもの<br> self：SSP自身が変更した(画像のDnD・プロファイルからの復元)<br> unknown：変更されたことは確かだが、きっかけが判別できない<br> ウインドウモードでは、コンテナのメニューやウインドウモードの切り替えによる変更はuser、<code>\![set,wallpaper]</code>・<code>\![restore,wallpaper]</code>による変更はselfになる。起動時通知(init)でコンテナの背景が「デスクトップ」以外の場合はunknown。</td></tr><tr><td><code>Reference2</code></td><td>現在の壁紙画像のフルパス。単色背景の場合や取得できなかった場合は空。<br> Windowsの仕様上、利用者が選んだ元の画像ファイルではなく、OSが作成したキャッシュ(TranscodedWallpaperやスポットライトのキャッシュ)のパスになることがある。<br> ウインドウモードでは、コンテナの背景が「デスクトップ」ならOS側の壁紙、画像ならその画像のフルパス、白・灰・黒や画像なしの色指定なら空。</td></tr><tr><td><code>Reference3</code></td><td>直前の壁紙画像のフルパス。Reference0がinitの場合は空。</td></tr><tr><td><code>Reference4</code></td><td>表示スタイル。center / tile / stretch / fit / fill / span のいずれか。<br> ウインドウモードでコンテナの背景が画像の場合は stretch-x / stretch-y もあり得る。白・灰・黒の場合は center。</td></tr><tr><td><code>Reference5</code></td><td>デスクトップの背景色。壁紙の余白に出る色。R,G,B の半角カンマ区切り。<br> ウインドウモードでは、コンテナの背景が画像ならその地色(色の指定があればその色、無ければ画像から求めた色)、白・灰・黒ならその色。</td></tr><tr><td><code>Reference6～</code></td><td>モニタごとの壁紙情報が以下のフォーマットでモニタの数だけ後ろに続く。[<code>\1</code>]はバイト値1。<br> モニタ番号[<code>\1</code>]壁紙画像のフルパス[<code>\1</code>]表示スタイル<br> モニタ番号は<a href="../item/shiori-event__os-state__OnDisplayChangeEx.html">OnDisplayChangeEx</a>のReference1～の並び順と対応する(Reference1がモニタ番号0)。<br> 表示スタイルはOSがモニタごとに保持していないため、現状はすべて同じ値(Reference4と同一)になる。<br> モニタごとの壁紙を扱えない環境(Windows 7以前)ではReference6以降は付かない。<br> ウインドウモードでは、コンテナの背景の種類によらず、コンテナを1枚の画面とした1件(モニタ番号0)だけが付く。</td></tr></tbody></table>
+<h2>説明</h2>
+<p>OS側でデスクトップの壁紙が変更された際に発生。<em>[起動時NOTIFY/他GET]</em><br>
+利用者が個人用設定などで壁紙を変えた場合のほか、スライドショーやWindowsスポットライトによる自動的な差し替え、テーマの切り替えでも発生する。<br>
+スライドショーとスポットライトは最短1分間隔で自動的に切り替わるため、この2つがきっかけの場合は起動後であってもNOTIFY(喋れない)で通知される。<br>
+画像ファイルのDnDによって壁紙を変更した際の<a href="../item/shiori-event__file-drop__OnWallpaperChange.html">OnWallpaperChange</a>とは別のイベントで、SSP自身が壁紙を変更した場合(Reference1がself)には両方が発生する。両方に反応する場合は二重にならないよう注意。<br>
+<a href="../item/shiori-event__os-state__OnWindowModeChange.html">ウインドウモード</a>では、ゴーストにとっての壁紙はコンテナの背景になる。OS側で壁紙が変更されて発生するのはコンテナの背景が「デスクトップ」の場合だけで、白・灰・黒・画像の場合は発生しない。代わりに、コンテナの背景が切り替わった時(コンテナのメニュー、<a href="../item/sakura-script__event__bang-set-wallpaper.html"><code>\![set,wallpaper]</code></a>、<a href="../item/sakura-script__event__bang-restore-wallpaper.html"><code>\![restore,wallpaper]</code></a>)と、ウインドウモードの切り替えによってゴーストから見える背景が変わった時に発生する。同じ背景を選び直しただけでは発生しない。<br>
+perghost(ゴースト1体につき1枚のコンテナ)の場合は、自分が載っているコンテナの背景が変わった時だけ発生する。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__file-drop__OnWallpaperChange.html">OnWallpaperChange</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../item/shiori-event__os-state__OnWindowModeChange.html">OnWindowModeChange</a> <span class="count">OS状態イベント</span></li><li><a href="../item/sakura-script__event__bang-set-wallpaper.html"><code>\![set,wallpaper,ファイル名,オプション]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../item/sakura-script__event__bang-restore-wallpaper.html"><code>\![restore,wallpaper]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../item/shiori-event__os-state__OnDisplayChangeEx.html">OnDisplayChangeEx</a> <span class="count">OS状態イベント</span></li><li><a href="../category/shiori-event__os-state.html">OS状態イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__os-state__OnDarkTheme.html">OnDarkTheme</a></span><span><a href="../category/shiori-event__os-state.html">目次へ</a></span><span>次: <a href="../item/shiori-event__os-state__OnWindowModeChange.html">OnWindowModeChange</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

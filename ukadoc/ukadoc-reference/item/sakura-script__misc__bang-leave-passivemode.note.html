@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PassiveMode | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ PassiveMode</div>
+</header>
+<h1>PassiveMode <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-leave-passivemode.note.md">list/sakura-script/misc/bang-leave-passivemode.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">PassiveMode</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>パッシブモードの時、以下の制限が発生する。<br>
+ユーザの操作の制限で、さくらスクリプトで実行した場合は可能。</p>
+<ul>
+<li>オーナードローメニューの選択可能な項目が制限される。</li>
+<li>メールチェックしない。</li>
+<li>ヘッドラインセンスしない。</li>
+<li>オートチェンジしない。</li>
+<li>スクリプトブレークしない。</li>
+<li>選択肢がタイムアウトしない。</li>
+<li>吹き出しが時間経過で消えない。</li>
+<li>ファイルが DnD されても無視。</li>
+<li>narダブルクリックのインストールも無視（SSPではインストールはされるがゴーストにイベントが来ない）。</li>
+<li>OnSurfaceRestoreが来ない。</li>
+<li>cantalk は常に false。(OnSecondChange および OnMinuteChange 自体は来る)</li>
+<li>ゴーストを切り替えられない。</li>
+<li>(Materiaのみ：)コミュニケートボックスは閉じられ、また開かない。</li>
+<li>最小化できない。</li>
+<li>終了できない。</li>
+<li>ネットワーク更新できない。</li>
+<li>アンインストールできない。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-leave-inductionmode.note.html">InductionMode</a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__open__bang-close-textareabox-ID.note-2.html">InputBoxのID</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

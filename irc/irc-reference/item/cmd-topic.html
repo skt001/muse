@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIC コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ TOPIC コマンド</div></header>
+<h1>TOPIC コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> TOPIC<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#topic-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: TOPIC
+  Parameters: &lt;channel&gt; [&lt;topic&gt;]</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;channel&gt; [&lt;topic&gt;]</code></li></ul>
+<h2>説明</h2>
+<p>The <code>TOPIC</code> command is used to change or view the topic of the given channel. If <code>&lt;topic&gt;</code> is not given, either <code>RPL_TOPIC</code> or <code>RPL_NOTOPIC</code> is returned specifying the current channel topic or lack of one. If <code>&lt;topic&gt;</code> is an empty string, the topic for the channel will be cleared.</p>
+
+<p>If the client sending this command is not joined to the given channel, and tries to view its’ topic, the server MAY return the <a href="../item/num-442-err_notonchannel.html"><code>ERR_NOTONCHANNEL</code></a> <code>(442)</code> numeric and have the command fail.</p>
+
+<p>If <code>RPL_TOPIC</code> is returned to the client sending this command, <code>RPL_TOPICWHOTIME</code> SHOULD also be sent to that client.</p>
+
+<p>If the <a href="../item/mode-protected-topic-mode.html">protected topic</a> mode is set on a channel, then clients MUST have appropriate channel permissions to modify the topic of that channel. If a client does not have appropriate channel permissions and tries to change the topic, the <a href="../item/num-482-err_chanoprivsneeded.html"><code>ERR_CHANOPRIVSNEEDED</code></a> <code>(482)</code> numeric is returned and the command will fail.</p>
+
+<p>If the topic of a channel is changed or cleared, every client in that channel (including the author of the topic change) will receive a <code>TOPIC</code> command with the new topic as argument (or an empty argument if the topic was cleared) alerting them to how the topic has changed. If the <code>&lt;topic&gt;</code> param is provided but the same as the previous topic (ie. it is unchanged), servers MAY notify the author and/or other users anyway.</p>
+
+<p>Clients joining the channel in the future will receive a <code>RPL_TOPIC</code> numeric (or lack thereof) accordingly.</p>
+<h2>使用例</h2>
+<pre>  TOPIC #test :New topic          ; Setting the topic on &quot;#test&quot; to
+                                  &quot;New topic&quot;.
+
+  TOPIC #test :                   ; Clearing the topic on &quot;#test&quot;
+
+  TOPIC #test                     ; Checking the topic for &quot;#test&quot;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-403-err_nosuchchannel.html">ERR_NOSUCHCHANNEL (403)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-442-err_notonchannel.html">ERR_NOTONCHANNEL (442)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-482-err_chanoprivsneeded.html">ERR_CHANOPRIVSNEEDED (482)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-331-rpl_notopic.html">RPL_NOTOPIC (331)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-332-rpl_topic.html">RPL_TOPIC (332)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-333-rpl_topicwhotime.html">RPL_TOPICWHOTIME (333)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/mode-protected-topic-mode.html">Protected Topic Mode</a> <span class="count">モード・プレフィックス</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-part.html">PART コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-names.html">NAMES コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-topic.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

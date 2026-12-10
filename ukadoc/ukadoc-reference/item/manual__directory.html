@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全体の構成 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ 全体の構成</div>
+</header>
+<h1>全体の構成 <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/directory.md">manual/directory.md</a></div>
+<h2>書式</h2>
+<div class="syntax">全体の構成</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="ゴーストとシェル">ゴーストとシェル</h3>
+<p>ゴーストの構成ファイルは、ベースウェア(SSP,materiaなど)のゴースト格納フォルダに配置される。</p>
+<p>全てのゴーストは必ずひとつのmasterゴーストとmasterシェルを持つ必要がある。</p>
+<p>シェルの立場から見ると、全てのシェルは必ずいずれか一つのゴーストに所属している。</p>
+<p>従って両者のファイル構成は、下記のようにシェルがゴーストに含まれる形になる。</p>
+<pre><code class="language-filetree">+-(myghost)
+　　+-ghost
+　　　　+-master
+　　　　　　+-descript.txt
+　　　　　　+-shiori.dll
+　　　　　　+-makoto.dll
+　　　　　　+-updates2.dau
+　　　　　　+-*.ico
+　　　　　　+-*.cur
+　　+-shell
+　　　　+-master
+　　　　　　+-descript.txt
+　　　　　　+-surface*.png
+　　　　　　+-surface*.pna
+　　　　　　+-(element).png
+　　　　　　+-(element).pna
+　　　　　　+-surfaces.txt
+　　　　　　+-makoto.dll (必要な時のみ)
+　　　　　　+-menu_background.png
+　　　　　　+-menu_foreground.png
+　　　　　　+-menu_sidebar.png
+　　　　　　+-readme.txt (必要な時のみ)
+　　　　　　+-thumbnail.png
+　　　　　　+-surfaces**.txt (SSPのみ）
+　　　　　　+-surfacetable.txt (必要な時のみ)(SSPのみ)
+　　　　　　+-alias.txt (必要な時のみ)(旧仕様）
+　　　　+-(additional_shell)
+　　+-delete.txt (必要な時のみ)
+　　+-delete1.txt (delete[数字].txtも追加で認識できる)
+　　+-developer_options.txt (必要な時のみ)(SSPのみ)
+　　+-.narignore (必要な時のみ)(SSPのみ)
+　　+-.updateignore (必要な時のみ)(SSPのみ)
+　　+-.narinclude (必要な時のみ)(SSPのみ)
+　　+-.updateinclude (必要な時のみ)(SSPのみ)
+　　+-.ukagaka (必要な時のみ)
+　　+-readme.txt または readme.md (必要な時のみ)
+　　+-terms.txt または terms.md (必要な時のみ)
+　　+-thumbnail.png</code></pre>
+<h3 id="バルーン">バルーン</h3>
+<p>バルーンはゴーストごとでなく、一つのベースウェアの元に統括的に管理され、全ゴーストで共有される。</p>
+<p>各バルーン構成ファイルはベースウェアのバルーン格納フォルダ以下に、下記のような形で配置される。</p>
+<pre><code class="language-filetree">+-(myballoon)
+　　+-descript.txt
+　　+-balloons*s.txt
+　　+-balloonk*s.txt
+　　+-readme.txt または readme.md (必要な時のみ)
+　　+-terms.txt または terms.md (必要な時のみ)
+　　+-balloons*.png
+　　+-balloonk*.png
+　　+-balloons*.pna （MATERIA不可）
+　　+-balloonk*.pna （MATERIA不可）
+　　+-balloonc*.png
+　　+-online*.png
+　　+-sstp.png
+　　+-arrow*.png
+　　+-thumbnail.png
+　　+-ok_down.png/ok_up.png （SSPのみ）
+　　+-cancel_down.png/cancel_up.png （SSPのみ）
+　　+-mode_down.png/mode_up.png （SSPのみ）
+　　+-sstp_new.png （SSPのみ）
+　　+-marker.png （SSPのみ）
+　　+-delete.txt (SSPのみ・必要な時のみ)
+　　+-delete1.txt (delete[数字].txtも追加で認識できる)</code></pre>
+<ul>
+<li><strong>(myghost)\\</strong>: 各ゴーストホームディレクトリ（ルートフォルダ）。 フォルダ名称は英数推奨。</li>
+<li><strong>(myghost)\\ghost\\</strong>: ゴーストの内部動作用ファイルのフォルダ。</li>
+<li><strong>(myghost)\\ghost\\master\\</strong>: ゴーストのデフォルトで使用されるフォルダ。 現在はmasterしか使用されない（過去の設計の名残）。</li>
+</ul>
+<p>ゴーストフォルダ内のファイル構成の詳細は「<a href="../item/manual__ghost.html">ゴースト</a>」のページへ。</p>
+<p>makoto.dllについては「<a href="../item/manual__translator.html">トランスレータ</a>」のページへ。</p>
+<ul>
+<li><strong>(myghost)\\shell\\</strong>: ゴーストのシェル（グラフィック表示用ファイル群）のフォルダを格納するフォルダ。</li>
+<li><strong>(myghost)\\shell\\master\\</strong>: デフォルトシェルのフォルダ。必須。</li>
+<li><strong>(myghost)\\shell\\(additional_shell)\\</strong>: 追加シェルのフォルダ。任意名（英数字推奨）。ファイル構成はmasterと同じ。 いくつでも存在できる。存在するとオーナードローメニューなどから切替選択できる。</li>
+</ul>
+<p>シェルフォルダ内のファイル構成の詳細は「<a href="../item/manual__shell.html">シェル</a>」のページへ。</p>
+<p>menu_background.png、menu_foreground.png、menu_sidebar.pngについては「<a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a>」のページへ。</p>
+<p>makoto.dllについては「<a href="../item/manual__translator.html">トランスレータ</a>」のページへ。</p>
+<ul>
+<li><strong>(myghost)\[delete.txt](../descript/install/delete.txt/index.md)</strong>: ファイルの削除設定ファイル。 詳細は<a href="../category/descript__install__delete.txt.html">リンク先</a>を参照。 省略可能。</li>
+<li><strong>(myghost)\[developer_options.txt](../descript/install/developer_options.txt/index.md)</strong>: SSP専用。narおよび更新ファイル作成機能の設定ファイル。 詳細は<a href="../category/descript__install__developer_options.txt.html">リンク先</a>を参照。 省略可能。</li>
+<li><strong>(myghost)\\readme.txt または readme.md</strong>: ゴースト全体のreadme。 配布者や配布元など明記するのが一般的。 1行目にcharset,UTF-8と書いておくか、BOMを含んでおけばShift JIS以外も使える。 インストール時に開かれるほか、オーナードローメニューなどからも開ける。 省略可能だが存在するのが望ましい。 readme.txtの代わりにreadme.mdを使用することができ、その場合はMarkdown形式を解釈して文字サイズや表などの装飾つきで表示される。<br> 画像埋込 <code>\![画像説明]</code>(画像パス) も解釈できるが、画像パスが相対パスで、ゴーストの中に実際にファイルが存在し、かつPNGかJPEGの場合のみ利用可能となる。</li>
+<li><strong>(myghost)\\terms.txt または terms.md</strong>: 利用条件表示。NAR/ZIPファイルのインストール前にこの内容を表示するダイアログが出る。 インストールを中断してダイアログ表示するので、どうしても必要な場合のみ入れること。 readmeと同じく、1行目にcharset,UTF-8と書いておくか、BOMを含んでおけばShift JIS以外も使える。 省略可能、かつ<em>不要なら省略することが望ましい</em>。 readme.mdと同じ条件でterms.mdも利用可能。</li>
+<li><strong>(myghost)\\thumbnail.png</strong>: メニューツリーでゴーストの選択時に表示されるサムネイル。 使用可能な画像形式はpngもしくはjpg。 pngをpnrにリネームすると画像左上の1ドット(座標0,0)と同色が透過される。 省略可能。</li>
+<li><strong>(myghost)\\.ukagaka\\</strong>: metainfoフォルダ。ゴーストの名前、作者、プレビュー画像、タグなどを、ゴーストを紹介するWebサイトや管理ツールが読める形で置く。書式は<a href="https://ukatech.shillest.net/metainfo-standard/">metainfo-standard</a>で定められている。 ベースウェアの動作には関係しない(SSPはmetainfoフォルダにアクセスしない)。<br> ネット上(GitHubなど)に置くだけでなく、ゴーストのNARとネットワーク更新にも含めることが推奨される。ネット上のmetainfoフォルダのURLは、<code>ghost\master\descript.txt</code>の<a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo</a>に書く。 NARと更新ファイルに含めるときは、<a href="../item/descript__install__narignore-updateignore-narinclude-updateinclude.html">.narignore / .updateignore / .narinclude / .updateinclude</a>や<a href="../category/descript__install__developer_options.txt.html">developer_options.txt</a>で<code>.ukagaka</code>を除外していないかを確かめる。隠しファイルは<a href="../item/spec__update-file__generation.html">更新ファイルの生成</a>で除外される。 省略可能。</li>
+<li><strong>(myballoon)\\</strong>: 各バルーンホームディレクトリ（ルートフォルダ）。 フォルダ名称は英数推奨。</li>
+</ul>
+<p>バルーンフォルダ内のファイル構成の詳細は「<a href="../item/manual__balloon.html">バルーン</a>」のページへ。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__ghost.html">ゴースト</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__translator.html">トランスレータ</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__shell.html">シェル</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a> <span class="count">ファイル構成</span></li><li><a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__install__narignore-updateignore-narinclude-updateinclude.html">.narignore / .updateignore / .narinclude / .updateinclude</a> <span class="count">設定ファイル</span></li><li><a href="../item/spec__update-file__generation.html">生成処理</a> <span class="count">規格</span></li><li><a href="../item/manual__balloon.html">バルーン</a> <span class="count">ファイル構成</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__ghost.html">ゴースト</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sakura.balloon.offsetx,座標 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell__descript-txt.html">descript.txt</a> ／ sakura.balloon.offsetx,座標</div>
+</header>
+<h1>sakura.balloon.offsetx,座標 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> descript.txt<br>
+<strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>既定値:</strong> 値なし<br>
+<strong>対応:</strong> Materia / SSP / CROW<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell/descript-txt/sakura.balloon.offsetx.md">descript/shell/descript-txt/sakura.balloon.offsetx.md</a></div>
+<h2>書式</h2>
+<div class="syntax">sakura.balloon.offsetx,座標</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>本体側バルーン位置X座標。<br>
+offsetx / offsety の後ろに方向を表す1文字を付けると、バルーンをどこに出すかによって違う値を使わせることができる(SSPのみ)。</p>
+<ul>
+<li><strong>offsetx / offsety</strong>: 方向指定なし。下記が書かれていない時に使われる既定値。</li>
+<li><strong>offsetxl / offsetyl</strong>: バルーンをシェルの左に出す時。</li>
+<li><strong>offsetxr / offsetyr</strong>: バルーンをシェルの右に出す時。</li>
+<li><strong>offsetxc / offsetyc</strong>: バルーンをシェルの頭上・足元に出す時。中央寄せになる2通りで共通。</li>
+<li><strong>offsetxb / offsetyb</strong>: バルーンをシェルの足元に出す時。頭上と足元で違う値にしたい場合に使う。</li>
+</ul>
+<p>書かれていない時に何が使われるかは以下の通り。X座標とY座標はそれぞれ独立に決まる。</p>
+<ul>
+<li><strong>offsetxb が無い時</strong>: offsetxc → offsetx の順に探す。</li>
+<li><strong>offsetxc / offsetxl / offsetxr が無い時</strong>: offsetx を使う。</li>
+</ul>
+<p>どちらに出すかは、バルーンのdescript.txtの<a href="../item/descript__balloon__descript-txt__windowposition.x.html">windowposition.x</a>、 シェルの<a href="../item/descript__shell__descript-txt__sakura.balloon.alignment.html">sakura.balloon.alignment</a>、 さくらスクリプトの<a href="../item/sakura-script__balloon-text__bang-set-balloonalign-ID.html"><code>\![set,balloonalign,ID]</code></a>で決まる。</p>
+<p><strong>符号に注意。</strong>X座標の＋はどの場合もシェルに近づく向きで、左に出す時は右方向、右に出す時は<strong>左方向</strong>が＋になる (頭上・足元は右方向が＋)。Y座標の＋は常に下方向。<br>
+ただし0の位置(基準)が方向ごとに違う。左右はバルーンの上端とシェル画像の上端が揃う位置、頭上はバルーンの下端がシェル画像の上端に接する位置、足元はバルーンの上端がシェル画像の下端に接する位置。</p>
+<p>ゴースト側のdescript.txtにも書ける。シェル側に書かれていればシェル側が優先され、書かれていなければゴースト側の値が使われる。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__balloon__descript-txt__windowposition.x.html">windowposition.x,座標</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell__descript-txt__sakura.balloon.alignment.html">sakura.balloon.alignment,位置情報</a> <span class="count">descript.txt</span></li><li><a href="../item/sakura-script__balloon-text__bang-set-balloonalign-ID.html"><code>\![set,balloonalign,ID]</code></a> <span class="count">バルーン、テキストコマンド</span></li><li><a href="../category/descript__shell__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell__descript-txt__default.balloon.path.html">default.balloon.path,パス</a></span><span><a href="../category/descript__shell__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__shell__descript-txt__sakura.balloon.offsety.html">sakura.balloon.offsety,座標</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

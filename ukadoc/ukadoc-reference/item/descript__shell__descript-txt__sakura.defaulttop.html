@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sakura.defaulttop,Y座標 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell__descript-txt.html">descript.txt</a> ／ sakura.defaulttop,Y座標</div>
+</header>
+<h1>sakura.defaulttop,Y座標 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> descript.txt<br>
+<strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>既定値:</strong> 値なし(本体側は作業領域の下端に置かれる)<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell/descript-txt/sakura.defaulttop.md">descript/shell/descript-txt/sakura.defaulttop.md</a></div>
+<h2>書式</h2>
+<div class="syntax">sakura.defaulttop,Y座標</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>本体側(<code>\0</code>)の既定位置のY座標。キャラクターウィンドウの上端をこの位置に置く。<br>
+値の書式と意味(単位・座標系・負の値・--の扱い・無効になる条件)は、SHIORIリソースの<a href="../item/shiori-resource__ghost__sakura.defaulttop.html">sakura.defaulttop</a>と同じ。負の値は下端からの余白になる。[2.9.13]<br>
+<a href="../item/descript__shell__descript-txt__seriko.alignmenttodesktop.html">seriko.alignmenttodesktop</a>がfreeである場合など、上端/下端に沿わない設定のときだけ有効。<br>
+優先順位はSHIORIリソース＞シェル側のdescript.txt(これ)＞ゴースト側のdescript.txt。同じdescript.txtに<a href="../item/descript__shell__descript-txt__sakura.defaulty.html">sakura.defaulty</a>も書かれている場合はそちらが優先される。</p>
+<p>ゴースト側のdescript.txtにも書ける。シェル側に書かれていればシェル側が優先され、書かれていなければゴースト側の値が使われる。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-resource__ghost__sakura.defaulttop.html">sakura.defaulttop</a> <span class="count">ゴースト情報</span></li><li><a href="../item/descript__shell__descript-txt__seriko.alignmenttodesktop.html">seriko.alignmenttodesktop,位置情報</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell__descript-txt__sakura.defaulty.html">sakura.defaulty,Y座標</a> <span class="count">descript.txt</span></li><li><a href="../category/descript__shell__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell__descript-txt__char-star-.defaultleft.html">char\*.defaultleft,X座標</a></span><span><a href="../category/descript__shell__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__shell__descript-txt__kero.defaulttop.html">kero.defaulttop,Y座標</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

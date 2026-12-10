@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\_l[x,y] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__balloon-text.html">バルーン、テキストコマンド</a> ／ \_l[x,y]</div>
+</header>
+<h1><code>\_l[x,y]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> バルーン、テキストコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ バルーン、テキストコマンド<br>
+<strong>対応:</strong> Materia / SSP / CROW / Ninix<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/balloon-text/_l-x-y.md">list/sakura-script/balloon-text/_l-x-y.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\_l[x,y]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>x</code></td></tr><tr><td><code>y</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>現スコープ側のカーソル位置をXYの座標に移動する。X,Yについては、以下の定義方法が可能である。<br>
+<code>\_l</code>実行直後には、トラブル防止のため行揃えが左揃えにリセットされる点に注意。必要に応じて再度指定しなおすこと。</p>
+<ul>
+<li><strong>数値</strong>: バルーンの文字描画開始点（<a href="../item/descript__balloon__descript-txt__origin.x.html">origin</a>の位置。横書きでは文字描画範囲の左上）からのピクセル単位座標</li>
+<li><strong>(省略)</strong>: 移動しない。X,Y両方ともに省略すると無効果。</li>
+<li><strong>centerx / centery</strong>: Xにcenterx、Yにcenteryと書くと、バルーン画像の中央（幅／高さの半分）に移動する。これだけは文字描画開始点ではなくバルーン画像そのものが基準。</li>
+<li><strong>XXem</strong>: 後ろにemとつけると、文字高さを基準とした座標指定となる。1em＝タグを書いた時点での文字高さ。小数点指定可能。</li>
+<li><strong>XXlh</strong>: 後ろにlhとつけると、行高さを基準とした座標指定となる。1lh＝1em＋行間 小数点指定可能。</li>
+<li><strong>XX%</strong>: 後ろに%とつけると、文字高さを基準とした座標指定となる。100%＝タグを書いた時点での文字高さ。小数点指定可能。</li>
+<li><strong>@XX</strong>: 現在の文字描画位置からの相対座標となる。Xがマイナス値だと左、Yがマイナス値だと上。emや%指定との共存可能。</li>
+</ul>
+<p><a href="../item/descript__balloon__descript-txt__vertical.html">縦書きバルーン</a>でも座標軸はバルーン画像そのままで、Xは右方向・Yは下方向が正。<br>
+ただし文字描画開始点が文字描画範囲の<em>右上</em>になり、そこから左へ向かって列が進むため、次の列へ移るにはXにマイナス値を指定することになる。Yは字送り方向（上から下）なので横書きと同じ感覚で使える。<br>
+例えば<code>\_l[@-1lh,0]</code>で「1列ぶん左の列の先頭へ」（横書きの<code>\_l[0,@1lh]</code>にあたる）、<code>\_l[,@1em]</code>で「字送りを1文字ぶん進める」となる。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\_l[30,5em]「座標X=30pixel、座標Y=5文字分高さ」に表示。\_l[@-1650%,100]「座標X=最後の文字から文字高さ1650%分左、座標Y=100pixel」に表示。\_l[,@-100]「座標X=変更なし、座標Y=最後の文字から100pixel上」に表示。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__balloon__descript-txt__origin.x.html">origin.x,座標 \*1</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__balloon__descript-txt__vertical.html">vertical,0/1</a> <span class="count">descript.txt</span></li><li><a href="../category/sakura-script__balloon-text.html">バルーン、テキストコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__balloon-text__c-line-2.html"><code>\c[line,数値,開始位置]</code></a></span><span><a href="../category/sakura-script__balloon-text.html">目次へ</a></span><span>次: <a href="../item/sakura-script__balloon-text__C-2.html"><code>\C</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

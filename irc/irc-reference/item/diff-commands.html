@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コマンド集合の違い（追加・廃止） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/differences.html">原典間の違い</a> ／ コマンド集合の違い（追加・廃止）</div></header>
+<h1>コマンド集合の違い（追加・廃止） <span class="tag">[原典間の違い]</span></h1>
+<div class="meta"><strong>分類:</strong> 原典間の違い<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/#obsolete-commands">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Command: &amp;lt;command&amp;gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>コマンド節（<code>Command:</code> のある項目）の集合を機械照合した結果です。modern 本体の付録は SUMMON・TRACE・ISON・WATCH を廃止コマンドとして挙げています。</p><table><tr><th>区分</th><th>コマンド</th></tr><tr><td>RFC 1459 のみにあり、RFC 2812 と modern 本体に無い</td><td>SERVER</td></tr><tr><td>RFC 2812 のみにあり、RFC 1459 と modern 本体に無い</td><td>DIE、SERVICE、SERVLIST、SQUERY</td></tr><tr><td>RFC 両方にあり、modern 本体に無い</td><td>ISON、SUMMON、TRACE、USERS</td></tr><tr><td>RFC 1459 になく RFC 2812 からあるもの</td><td>DIE、LUSERS、MOTD、SERVICE、SERVLIST、SQUERY</td></tr><tr><td>modern 本体のみ（RFC 両方にコマンド節が無い）</td><td>AUTHENTICATE、CAP、HELP</td></tr></table><p>注: RFC 1459 には MOTD・LUSERS の応答 numeric は定義されていますが、コマンド節は独立していません。RFC 2812 でコマンド節として定義され、modern 本体にも載る MOTD・LUSERS は「modern 本体のみ・RFC 2812 あり」に当たります。</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/differences.html">原典間の違い</a> <span class="count">（目次）</span></li><li><a href="../item/appendix-obsolete-commands.html">Obsolete Commands（付録）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/diff-casemapping.html">casemapping 対象文字の違い</a></span><span><a href="../category/differences.html">目次へ</a></span><span>次: <a href="../item/diff-command-params.html">コマンド引数書式の違い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

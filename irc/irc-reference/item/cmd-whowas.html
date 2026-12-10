@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOWAS コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ WHOWAS コマンド</div></header>
+<h1>WHOWAS コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> WHOWAS<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#whowas-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: WHOWAS
+  Parameters: &lt;nick&gt; [&lt;count&gt;]</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;nick&gt; [&lt;count&gt;]</code></li></ul>
+<h2>説明</h2>
+<p>Whowas asks for information about a nickname which no longer exists.
+This may either be due to a nickname change or the user leaving IRC.
+In response to this query, the server searches through its nickname history, looking for any nicks which are lexically the same (no wild card matching here).
+The history is searched backward, returning the most recent entry first.
+If there are multiple entries, up to <code>&lt;count&gt;</code> replies will be returned (or all of them if no <code>&lt;count&gt;</code> parameter is given).</p>
+
+<p>If given, <code>&lt;count&gt;</code> SHOULD be a positive number. Otherwise, a full search is done.</p>
+
+<p>Servers MUST reply with either <a href="../item/num-406-err_wasnosuchnick.html"><code>ERR_WASNOSUCHNICK</code></a> <code>(406)</code> or a non-empty list of WHOWAS entries,
+both followed with <a href="../item/num-369-rpl_endofwhowas.html"><code>RPL_ENDOFWHOWAS</code></a> <code>(369)</code></p>
+
+<p>A WHOWAS entry is a series of numeric messages starting with <a href="../item/num-314-rpl_whowasuser.html"><code>RPL_WHOWASUSER</code></a> <code>(314)</code>, optionally followed by other numerics relevant to that user, such as <a href="../item/num-338-rpl_whoisactually.html"><code>RPL_WHOISACTUALLY</code></a> <code>(338)</code> and <a href="../item/num-312-rpl_whoisserver.html"><code>RPL_WHOISSERVER</code></a> <code>(312)</code>.
+Clients MUST NOT assume any particular numeric other than <a href="../item/num-314-rpl_whowasuser.html"><code>RPL_WHOWASUSER</code></a> <code>(314)</code> is present in a WHOWAS entry.</p>
+
+<p>If the <code>&lt;nick&gt;</code> argument is missing, they SHOULD send a single reply, using either <a href="../item/num-431-err_nonicknamegiven.html"><code>ERR_NONICKNAMEGIVEN</code></a> <code>(431)</code> or <a href="../item/num-461-err_needmoreparams.html"><code>ERR_NEEDMOREPARAMS</code></a> <code>(461)</code>.</p>
+
+<h4>
+Examples</h4>
+<p>Reply Examples:</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;nick&gt; [&lt;count&gt;]</code>。RFC 1459: <code>&lt;nickname&gt; [&lt;count&gt; [&lt;server&gt;]]</code>。RFC 2812: <code>&lt;nickname&gt; *( &quot;,&quot; &lt;nickname&gt; ) [ &lt;count&gt; [ &lt;target&gt; ] ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  WHOWAS someone
+  WHOWAS someone 2</pre>
+<pre>  :inspircd.server.example 314 val someone ident3 127.0.0.1 * :Realname
+  :inspircd.server.example 312 val someone My.Little.Server :Sun Mar 20 2022 10:59:26
+  :inspircd.server.example 314 val someone ident2 127.0.0.1 * :Realname
+  :inspircd.server.example 312 val someone My.Little.Server :Sun Mar 20 2022 10:59:16
+  :inspircd.server.example 369 val someone :End of WHOWAS
+
+  :ergo.server.example 314 val someone ~ident3 127.0.0.1 * Realname
+  :ergo.server.example 314 val someone ~ident2 127.0.0.1 * Realname
+  :ergo.server.example 369 val someone :End of WHOWAS
+
+  :solanum.server.example 314 val someone ~ident3 localhost * :Realname
+  :solanum.server.example 338 val someone 127.0.0.1 :actually using host
+  :solanum.server.example 312 val someone solanum.server.example :Sun Mar 20 10:07:44 2022
+  :solanum.server.example 314 val someone ~ident2 localhost * :Realname
+  :solanum.server.example 338 val someone 127.0.0.1 :actually using host
+  :solanum.server.example 312 val someone solanum.server.example :Sun Mar 20 10:07:34 2022
+  :solanum.server.example 369 val someone :End of WHOWAS
+
+  :server.example 406 val someone :There was no such nickname
+  :server.example 369 val someone :End of WHOWAS</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-whois.html">WHOIS コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-kill.html">KILL コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-whowas.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

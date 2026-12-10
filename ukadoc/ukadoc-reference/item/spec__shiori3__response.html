@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>response | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__shiori3.html">SHIORI/3.0</a> ／ response</div>
+</header>
+<h1>response <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SHIORI/3.0<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/shiori3/response.md">spec/shiori3/response.md</a></div>
+<h2>書式</h2>
+<div class="syntax">response</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p class="none-note">原稿に説明文はありません。</p>
+<h2>使用例</h2>
+<pre><code>SHIORI/3.0 200 OK
+Charset: UTF-8
+Sender: AYA
+Value: \1\s[10]\0\s[0]\e</code></pre>
+<p>※改行コードはCR+LF。<br>
+※最後は空行（前行の終端と合わせて(CR+LF)x2）で終わること。</p>
+<ul>
+<li><strong>ステータスコード</strong>: HTTPと同じく、200番台が成功、ほかはなにかしらの失敗（エラー）を示す。<br> 現在主に使用されているのは下記の通り。<ul>
+<li><strong>200</strong>: 200 OK<br> 成功、返り値(Value)あり。</li>
+<li><strong>204</strong>: 204 No Content<br> 成功、返り値なし。</li>
+<li><strong>311</strong>: 311 Not Enough<br> ID: OnTeach (SHIORI/2系のTEACHメソッド)において、さらなる追加情報を必要とすることを示す。<br> 入力ボックスを再度開いてユーザーに問い合わせ、入力完了後に入力文字列を含むReferenceを追加する。</li>
+<li><strong>312</strong>: 312 Advice<br> ID: OnTeach (SHIORI/2系のTEACHメソッド)において、直近で入力された文字列が解釈不能のため破棄すべきことを示す。<br> 一番最後のReferenceを破棄し、入力ボックスを再度開いてユーザーに問い合わせ、入力完了後に入力文字列を含むReferenceを追加する。</li>
+<li><strong>400</strong>: 400 Bad Request<br> リクエスト文字列が解釈不能だった。</li>
+<li><strong>500</strong>: 500 Internal Server Error<br> SHIORI内部でなにかしらのエラーが起き、レスポンスを返せなかった。</li>
+</ul></li>
+<li><strong>Charset</strong>: 文字コード。最初の行、または少なくとも文字コードがASCII範囲以外の行の前が望ましい。</li>
+<li><strong>Sender</strong>: 送り主。通常はSHIORIの名前。</li>
+<li><strong>Value</strong>: 喋りたいスクリプト。</li>
+<li><strong>ValueNotify [SSP拡張 2.5.35]</strong>: <em>[実験的機能]</em><br> リクエストメソッドがNOTIFYの場合でもSakuraScriptを実行するための拡張機能。<br> このヘッダでSakuraScriptを返すと、即時実行される。GETの場合はValueヘッダのスクリプトを実行する前に実行される。<br> 実行できるタグは極めて限られ、他のタグやその他文字列は全て無視される。<br> &lt;del&gt;メソッドがNOTIFYでない時や、Valueヘッダがすでにある時は無視される。&lt;/del&gt; 2.6.76で制限廃止<br> 現在実行できるタグは以下の通り：<ul>
+<li><code>\![sound]</code></li>
+<li><code>\![set,trayicon]</code></li>
+<li><code>\![set,trayballoon]</code></li>
+<li><code>\![raise]</code></li>
+<li><code>\![raiseother]</code></li>
+<li><code>\![raiseplugin]</code></li>
+<li><code>\![timerraiseother]</code></li>
+<li><code>\![timerraiseplugin]</code></li>
+<li><code>\![notify]</code></li>
+<li><code>\![notifyother]</code></li>
+<li><code>\![notifyplugin]</code></li>
+<li><code>\![get,property]</code> ＋2.6.82</li>
+<li><code>\![set,property]</code> ＋2.6.82</li>
+<li><code>\![gamepad,keyassign]</code> ＋2.9.45</li>
+<li><code>\![gamepad,keyunassign]</code> ＋2.9.45</li>
+<li><code>\![gamepad,keyclear]</code> ＋2.9.45</li>
+</ul></li>
+<li><strong>SecurityLevel [SSP拡張]</strong>: 下記のいずれか。<ul>
+<li><strong>local</strong>: 実行中の端末内からのスクリプト相当のセキュリティレベル。</li>
+<li><strong>external</strong>: 実行中の端末の外部からのスクリプト相当のセキュリティレベル。 喋りたいスクリプトのSecurityLevel。externalだと一部のスクリプトがセキュリティ機能により実行不能になる。</li>
+</ul></li>
+<li><strong>Marker [SSP拡張]</strong>: バルーンマーカー(バルーン下側の追加情報)に表示したい文字列。</li>
+<li><strong>ErrorLevel [SSP拡張]</strong>: SHIORI内部で起きたエラーのレベル。下記のいずれか。複数のエラーを表現したい時はバイト値1で区切る。<ul>
+<li><strong>info</strong>: 情報。エラーではない。</li>
+<li><strong>notice</strong>: 通知。エラーとは言い難いものの修正すべき記述など。</li>
+<li><strong>warning</strong>: 警告。記述ミスなどがあり、処理は停止していないが対処したほうがいいもの。</li>
+<li><strong>error</strong>: 通常のエラー。記述ミスなどで何か処理が停止して再開できない。</li>
+<li><strong>critical</strong>: 致命的エラー。errorより酷く、すぐに何かしら対処をしたほうが良いもの。 このヘッダがある場合は、ユーザーになにかしらのエラーが起きたことが通知される。<br> 通知されるレベルはユーザーが設定変更可能。通常はerror以上。<br> SSPの場合はエラーログに記録され、エラーアイコンが通知領域に出る。</li>
+</ul></li>
+<li><strong>ErrorDescription [SSP拡張]</strong>: SHIORI内部で起きたエラーの詳細情報。ErrorLevelがある場合のみ有効。<br> 複数のエラーを表現したい時はバイト値1で区切る。<br> ErrorLevelとErrorDescriptionの要素数は必ず同じでないといけない。</li>
+<li><strong>BalloonOffset [SSP拡張]</strong>: バルーンのオフセット値(X,Y)。</li>
+<li><strong>Reference0</strong>: コミュニケートを送りたい場合、ゴーストの<code>\0</code>側の名前。</li>
+<li><strong>Reference1～</strong>: コミュニケートの追加情報。<br> レスポンスのReference1＝SSTP CommunicateのReference0＝受け手のOnCommunicateのReference2<br> 互換性の問題で以上のようにずれてしまうことに注意。</li>
+<li><strong>Age [SSP拡張]</strong>: コミュニケートの世代数。初回はゼロ。やりとりを重ねるたびに+1。<br> SSP拡張だが、実質はSHIORI/2.x互換処理。</li>
+<li><strong>MarkerSend [SSP拡張]</strong>: コミュニケート中に「相手側に」表示したいバルーンマーカー文字列。<br> SSTPのMarkerヘッダとして送信される。</li>
+<li><strong>X-SSTP-PassThru-(任意の文字列) [SSP 2.5.03～拡張]</strong>: SSTPからイベント通知が来た場合のレスポンスに限り、このヘッダがSSTPのレスポンスにそのまま追加される。<br> SSTP以外の時は無視される。<br> 複数のヘッダを指定可能だが、複数返したい場合はヘッダ名を変えること。<br> （旧ヘッダ名：X-SSTP-Return- は廃止予定）</li>
+</ul>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__shiori3.html">SHIORI/3.0</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__shiori3__request.html">request</a></span><span><a href="../category/spec__shiori3.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__chapter0.html">SSTP/1.x</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メソッド：COMMUNICATE | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__sstp.html">SSTP/1.x</a> ／ メソッド：COMMUNICATE</div>
+</header>
+<h1>メソッド：COMMUNICATE <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SSTP/1.x<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/sstp/method_communicate.md">spec/sstp/method_communicate.md</a></div>
+<h2>書式</h2>
+<div class="syntax">メソッド：COMMUNICATE</div>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference\</code></td><td>*: コミュニケートの拡張情報。SHIORI/3.0ではReference2以降に格納される。SSTP Reference0 = SHIORI Reference2。</td></tr></tbody></table>
+<h2>説明</h2>
+<p>COMMUNICATEメソッドで、ゴーストに外部から任意の文字列を与えて、反応させることができます。<br>
+基本的にゴースト内部でのコミュニケートボックスを使った反応と同じになりますが、SSTPなのでゴースト側で受理されない場合があります。</p>
+<h3 id="単純なcommunicatecommunicate11">単純なCOMMUNICATE(COMMUNICATE/1.1)</h3>
+<pre><code>COMMUNICATE SSTP/1.1
+Charset: UTF-8
+Sender: User
+Sentence: おはよう。</code></pre>
+<p>コミュニケートはSSTPサーバ同士（≒ゴースト同士）で送受信を繰り返すことができます。<br>
+SHIORI/3.0のレスポンスReference0での送信の場合は、SSTP送信タイミングはSakuraScriptを再生し終わった時となります。<br>
+これを用いて、同時起動しているゴースト同士が会話しているような処理を組むことが可能となります。</p>
+<h3 id="ゴースト間コミュニケートcommunicate12">ゴースト間コミュニケート(COMMUNICATE/1.2)</h3>
+<pre><code>COMMUNICATE SSTP/1.2
+Charset: UTF-8
+Sender: Emily
+HWnd: 28236
+Sentence: \0\s[5]ちゃっらーん！エミリでーす！\nボクのお腹にはまだ若干の余裕が…？\1\s[11]そんなこと言ってたらまた太るよ？
+Surface: 5,11
+Reference0: 芋ちょうだい
+Reference1: たくさんちょうだい
+Reference2: 今すぐちょうだい</code></pre>
+<h3 id="request固有ヘッダ">request固有ヘッダ</h3>
+<ul>
+<li><strong>Surface</strong>: 送信元ゴーストのコミュニケート送信時点（≒スクリプト実行終了時点）での<code>\0</code>と<code>\1</code>のサーフィス番号。<br> OnCommunicateイベントでSurfaceヘッダとして渡される。</li>
+<li><strong>Option</strong>: <em>[旧仕様]</em>substituteを指定すると、Sentenceの内容を<code>\1</code>が喋る。 ※SSP未実装</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__sstp.html">SSTP/1.x</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__sstp__method_send.html">メソッド：SEND</a></span><span><a href="../category/spec__sstp.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__method_execute.html">メソッド：EXECUTE</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

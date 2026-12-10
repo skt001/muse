@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PASS コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ PASS コマンド</div></header>
+<h1>PASS コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> PASS<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#pass-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: PASS
+  Parameters: &lt;password&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;password&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>PASS</code> command is used to set a ‘connection password’. If set, the password must be set before any attempt to register the connection is made. This requires that clients send a <code>PASS</code> command before sending the <code>NICK</code> / <code>USER</code> combination.</p>
+
+<p>The password supplied must match the one defined in the server configuration. It is possible to send multiple <code>PASS</code> commands before registering but only the last one sent is used for verification and it may not be changed once the client has been registered.</p>
+
+<p>If the password supplied does not match the password expected by the server, then the server SHOULD send <a href="../item/num-464-err_passwdmismatch.html"><code>ERR_PASSWDMISMATCH</code></a> <code>(464)</code> and MAY then close the connection with <a href="../item/cmd-error.html"><code>ERROR</code></a>. Servers MUST send at least one of these two messages.</p>
+
+<p>Servers may also consider requiring <a href="../item/cmd-authenticate.html">SASL authentication</a> upon connection as an alternative to this, when more information or an alternate form of identity verification is desired.</p>
+
+<p>Numeric replies:</p>
+
+<ul>
+  <li>
+<a href="../item/num-461-err_needmoreparams.html"><code>ERR_NEEDMOREPARAMS</code></a> <code>(461)</code>
+</li>
+  <li>
+<a href="../item/num-462-err_alreadyregistered.html"><code>ERR_ALREADYREGISTERED</code></a> <code>(462)</code>
+</li>
+  <li>
+<a href="../item/num-464-err_passwdmismatch.html"><code>ERR_PASSWDMISMATCH</code></a> <code>(464)</code>
+</li>
+</ul>
+<h2>使用例</h2>
+<pre>  PASS secretpasswordhere</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-authenticate.html">AUTHENTICATE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/cmd-error.html">ERROR コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-authenticate.html">AUTHENTICATE コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-nick.html">NICK コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-pass.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

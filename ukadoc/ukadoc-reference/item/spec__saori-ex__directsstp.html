@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAORI over DirectSSTP | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ SAORI over DirectSSTP</div>
+</header>
+<h1>SAORI over DirectSSTP <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/directsstp.md">spec/saori-ex/directsstp.md</a></div>
+<h2>書式</h2>
+<div class="syntax">SAORI over DirectSSTP</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="送り方">送り方</h3>
+<p><a href="../item/spec__sstp__direct.html">Direct SSTP</a>と同じく<code>WM_COPYDATA</code>（<code>dwData = 9801</code>）を使い、<code>lpData</code>にSSTPの要求の代わりにSAORI/1.0の要求を入れて、自分のゴーストの窓（<a href="../category/spec__fmo-mutex.html">FMO</a>の<code>hwnd</code>）へ送ります。<br>
+窓・<code>WM_COPYDATA</code>の扱い（SendMessage系で送る、<code>cbData</code>など）はDirect SSTPと同じです。</p>
+<pre><code>EXECUTE SAORI/1.0
+Module: internal_crypto
+Charset: UTF-8
+Sender: YAYA
+SecurityLevel: Local
+HWnd: 1234
+Argument0: Digest
+Argument1: sha256
+Argument2: abc</code></pre>
+<ul>
+<li><strong>Module</strong>: 【必須】呼び出すモジュールの名前。DLL名から<code>.dll</code>を除いた形で書きます（例：<code>internal_crypto</code>、<code>string</code>）。大文字小文字は区別しません。<br> 無ければ400（<code>ErrorDescription: invalid parameter</code>）、知らないモジュールなら400（<code>ErrorDescription: unknown module</code>）。</li>
+<li><strong>HWnd</strong>: 返事を受ける窓。省略時は<code>WM_COPYDATA</code>の<code>wParam</code>の窓（Direct SSTPのSSTPと同じ規則）。</li>
+<li><strong>Charset</strong>: 要求の文字コード。応答も同じ文字コードで返ります。</li>
+<li><strong>SecurityLevel</strong>: Direct SSTPでは常に<code>Local</code>として扱います（ヘッダの値は見ません）。</li>
+<li><strong>Sender</strong>: 呼び出し元の名前。ベースウェアは使いません。</li>
+<li><strong>Argument[n]</strong>: 引数。SAORI/1.0と同じです。</li>
+</ul>
+<h3 id="応答の受け取り">応答の受け取り</h3>
+<p>応答は<code>HWnd</code>（または<code>wParam</code>）の窓へ、<code>WM_COPYDATA</code>（<code>dwData = 9801</code>）で返ります。内容は<code>SAORI/</code>で始まるSAORI/1.0の応答です。<br>
+ベースウェアは要求の処理中に返事を送るので、送信側のSendMessageが戻る前に返事が届きます。</p>
+<h3 id="受け付ける経路">受け付ける経路</h3>
+<p>SAORI over DirectSSTPはDirect SSTPだけで受け付けます。<br>
+ソケットのSSTPやSSTP over HTTPでSAORI/1.0の要求を送ると、<code>SAORI/1.0 400 Bad Request</code>と<code>ErrorDescription: direct sstp only</code>が返ります（SSTP over HTTPでは、HTTPの200の本文としてこの応答が返ります）。<br>
+SAORIの要求はSSTPログに記録されません。</p>
+<h3 id="呼び出し元のゴースト">呼び出し元のゴースト</h3>
+<p>ゴーストの窓へ送った場合は、そのゴーストが呼び出し元になります。<br>
+ベースウェアの主窓へ送ったときなど、呼び出し元のゴーストが分からない場合は「ゴーストなし」として扱います（Direct SSTPのSSTPのように表示中のゴーストを代わりに当てることはしません）。ゴーストを使わない処理は普通に動き、ゴーストに依存する処理（結果をイベントで届ける<a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a>、ゴーストのフォルダを基準にした相対パスなど）は400（<code>ErrorDescription: ghost required</code>）になります。<br>
+<code>ReceiverGhostName</code> / <code>ReceiverGhostHWnd</code> / <code>ReceiverGhostUUID</code>ヘッダは見ません。</p>
+<h3 id="返事の取り違えを防ぐ">返事の取り違えを防ぐ</h3>
+<p>ベースウェアは<code>SAORI/</code>（および<code>SSTP/</code>）で始まる受信を返事とみなし、要求としては扱いません。</p>
+<h3 id="機能の判定">機能の判定</h3>
+<p>モジュールが使えるかどうかは、<code>GET Version SAORI/1.0</code>に<code>Module</code>を付けて送って確かめます。使えれば<code>SAORI/1.0 200 OK</code>（SSPでは<code>Result: SSP Internal</code>）が返ります。<br>
+この拡張に対応していないSSP（2.9.12以前）はSAORI/1.0の要求をSSTPの要求として読み、SSTPのエラー（<code>GET Version</code>には<code>SSTP/1.0 501 Not Implemented</code>、<code>EXECUTE</code>には<code>SSTP/1.0 400 Bad Request</code>）を返します。<br>
+送信側は「<code>SAORI/1.0 200</code>で始まる返事でなければ使えない」「返事が来なければ使えない」と判定してください。<br>
+SSPの内蔵モジュールとその関数の一覧は、<a href="../category/spec__saori-ex__internal_system.html">internal_system</a>で取れます（[SSP 2.9.40] <a href="../item/spec__saori-ex__compat.html">互換モジュール</a>の名前も取れます）。関数が受け付けるオプションやアルゴリズム名（新しいSSPで増えたものを含む）は、<a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a>で調べられます。</p>
+<h3 id="errordescription">ErrorDescription</h3>
+<p>失敗したときは、応答に<code>ErrorDescription</code>ヘッダで失敗理由（固定の英語の文字列）が付きます。SAORI/1.0の原典には無いヘッダで、SHIORI/3.0の同名のヘッダにならっています。<br>
+どのモジュールでも使うものは次のとおりです。ほかは各モジュールの説明を参照してください。</p>
+<ul>
+<li><strong>direct sstp only</strong>: 400。Direct SSTP以外の経路で送ったとき。</li>
+<li><strong>unknown module</strong>: 400。<code>Module</code>のモジュールが無いとき。</li>
+<li><strong>unknown function</strong>: 400。関数名（<code>Argument0</code>）がモジュールに無いとき。</li>
+<li><strong>ghost required</strong>: 400。呼び出し元のゴーストが分からないのに、ゴーストに依存する処理を求めたとき。</li>
+<li><strong>invalid parameter</strong>: 400。<code>Module</code>の欠け・引数の欠けや誤り。</li>
+</ul>
+<p>互換モジュール（DLLのSAORIの互換）は、原作どおり<code>ErrorDescription</code>の付かない400を返すことがあります。</p>
+<h3 id="ヘッダの値に書けないもの">ヘッダの値に書けないもの</h3>
+<p>SAORIのヘッダの値には、改行と、先頭・末尾の空白を書けません（カンマは書けます）。こうしたデータは、内蔵モジュールでは<code>--data-in=base64</code>などの<a href="../item/spec__saori-ex__internal.html#バイト列の入力の形式">形式</a>を使って渡してください。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__sstp__direct.html">Direct SSTP</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__compat.html">互換モジュール</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a> <span class="count">internal_system</span></li><li><a href="../item/spec__saori-ex__internal.html">内蔵モジュールの共通規約</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__saori.html">SAORI/1.0の概要</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Replies | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Standard Replies</div></header>
+<h1>Standard Replies <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/standard-replies<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/standard-replies">IRCv3: Standard Replies</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>&lt;type&gt; &lt;command&gt; &lt;code&gt; [&lt;context&gt;...] &lt;description&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2019 Daniel Oaks &lt;daniel@danieloaks.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This document specifies the standard <code>FAIL</code>, <code>WARN</code>, and <code>NOTE</code> messages, intended to provide a clean, consistent interface for sending general errors, warnings, and informational messages to clients. Implementers should not need to reserve new numerics for error, warning, or general informational messages, especially as numerics themselves and the mapping of numerics to names can be unclear or conflicting.</p>
+<p>The <code>FAIL</code> message indicates a complete failure to process a given command/function, or simply some error about the current session that clients should be aware of.</p>
+<p>The <code>WARN</code> message indicates some non-fatal feedback about a given command/function, or some less vital feedback on the current session.</p>
+<p>The <code>NOTE</code> message indicates some informational message about a given command/function, or about the current session.</p>
+     <h2>
+          Message Format 
+     </h2>
+<p>The <code>FAIL</code>, <code>WARN</code>, and <code>NOTE</code> messages have the same format. Here, we describe the basic format (using <code>&lt;type&gt;</code> as a placeholder for the specific message type), before covering some of the differences of each message type.</p>
+
+<p>Some non-normative examples:</p>
+
+<p>Here’s what each parameter means:</p>
+<ul>
+ <li><code>&lt;type&gt;</code>: Either <code>FAIL</code>, <code>WARN</code>, or <code>NOTE</code>, this indicates the message type.</li>
+ <li><code>&lt;command&gt;</code>: Indicates the client command which this reply is related to. If the reply is initiated outside the context of a client command (for example, an on-connect message), or if the client command is not available or cannot be relayed (for example, if the client’s message could not be parsed), <code>*</code> is substituted.</li>
+ <li><code>&lt;code&gt;</code>: Machine-readable reply code representing the meaning of the message to client software.</li>
+ <li><code>&lt;context&gt;</code>: Optional parameters that give humans extra context as to where and why the reply was spawned (for example, a particular subcommand or sub-process).</li>
+ <li><code>&lt;description&gt;</code>: A required plain-text description of the reply which is shown to users.</li>
+</ul>
+<p><code>&lt;type&gt;</code> is the verb of the reply, and is one of <code>FAIL</code> (indicating that a command/function could not be processed, or some significant issue with the current session), <code>WARN</code> (indicating some non-fatal feedback about a command/function or the session), or <code>NOTE</code> (indicating an informational message).</p>
+<p><code>&lt;command&gt;</code> is a case-insensitive, required parameter which is either a command name (e.g. <code>MODE</code>, <code>AUTHENTICATE</code>, <code>NICK</code>, etc), or is <code>*</code> to indicate a message that was not spawned from a particular command. This message SHOULD also be given a <a href='/specs/extensions/labeled-response'>label</a>, if one was provided by the client with the original command that spawned this reply.</p>
+<p><code>&lt;code&gt;</code> is a case-insensitive, required parameter which lets the client software handle the message appropriately. The <a href='http://ircv3.net/registry'>IRCv3 Reply Code Registry</a> lists the reply codes currently in use, and implementers MUST use an existing code if one is already defined.</p>
+<p>Reply codes (especially more widely-applicable ones such as <code>NO_SUCH_NICK</code>) may require different action or mean different things when referring to different commands. Because of this, clients acting on an incoming reply code should also take the <code>&lt;command&gt;</code> into account, or ensure that the given <code>&lt;code&gt;</code> is intended to be globally-unique.</p>
+<p><code>&lt;context&gt;</code> is a set of optional parameters that give extra context to humans debugging and working out why a certain reply was occurred. These parameters are not intended for end users, but for developers gathering more information.</p>
+<p><code>&lt;description&gt;</code> is a required final parameter, containing a plain-text description of the reply message. For example, for a <code>FAIL</code> message, the description should clearly state what error occurred, and how the user should act to resolve it. Implementers should write their descriptions to be easily understood by end users, for example <em>“Passwords must contain lowercase and uppercase letters, and be 8 or more characters”</em> is a more clear description than <em>“Password consistency and strength enumerability (sec/* internal) check failed”</em>.</p>
+     <h3>
+          Capabilities 
+     </h3>
+<p>This specification adds the <code>standard-replies</code> capability. This capability allows servers to send arbitrary standard replies other than ones enabled by a specific specification. It also allows clients to indicate support for receiving any well-formed standard reply, whether or not it is recognised and used.</p>
+<p>It is RECOMMENDED that servers use standard replies instead of vendor-specific error numerics or server notices for non-standardised features when responding to a client which supports this capability. It is NOT RECOMMENDED that servers which support this capability add new custom error numerics. Servers which support this capability SHOULD NOT replace standardised error numerics with standard replies, unless the replacement is explicitly described by some other specification.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>The below are non-normative examples showing how a server may wish to respond to various failing situations. For actual reply code usage, check the relevant specification(s).</p>
+     <h3>
+          Account registration attempt 
+     </h3>
+
+<p>In this example, the command is <code>ACC</code>, with the argument <code>REGISTER</code>. The code is <code>REG_INVALID_CALLBACK</code>, and the description tells the user that the email address they’ve given is invalid.</p>
+     <h3>
+          Box Stacking 
+     </h3>
+
+<p>In this example, the command is <code>BOX</code>, with the arguments <code>STACK</code> and <code>CLOCKWISE</code>. The code is <code>BOXES_INVALID</code>, and the description tells the user that the boxes they’ve given are not supported.</p>
+     <h3>
+          Rehash Failure 
+     </h3>
+
+<p>In this example, the command is <code>REHASH</code>, with no arguments. The code is <code>CONFIG_BAD</code>, and the description tells the user that the config could not be reloaded from disk.</p>
+     <h3>
+          Rehash Warning 
+     </h3>
+
+<p>In this example, the command is <code>REHASH</code>, with no arguments. The code is <code>CERTS_EXPIRED</code>, and the description tells the user that the certificates have expired, but the rehash still completed successfully.</p>
+     <h3>
+          Note on connecting to the network 
+     </h3>
+
+<p>In this example, this reply isn’t initiated by any particular command. The code is <code>OPER_MESSAGE</code>, and the description indicates the message the oper is giving to newly-connected users.</p>
+     <h3>
+          Message History 
+     </h3>
+
+<p>In this example, the failure isn’t initiated by any particular command. The code is <code>ACCOUNT_REQUIRED_TO_CONNECT</code>, and the description tells the user that they need an account to connect to the network.</p>
+   <p>Software supporting standard-replies: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://github.com/emacs-circe/circe">Circe</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>FAIL * NEED_REGISTRATION :You need to be registered to continue
+NOTE AUTHENTICATE ACCOUNT_PASSPHRASE_UPDATED :Your passphrase hash has been automatically updated to use our new, more secure method</pre>
+<pre>Client: ACC REGISTER * mailto:dan@examplecom passphrase :this is my passphrase
+Server: FAIL ACC REG_INVALID_CALLBACK REGISTER :Email address is not valid</pre>
+<pre>Client: BOX STACK CLOCKWISE UPRIGHT FROM_START b1,x2,z3
+Server: FAIL BOX BOXES_INVALID STACK CLOCKWISE :Given boxes are not supported</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-fail.html">FAIL コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-warn.html">WARN コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-note.html">NOTE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-standard-replies.html">CAP: standard-replies</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-setname.html">setname Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-sts.html">Strict Transport Security</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-standard-replies.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

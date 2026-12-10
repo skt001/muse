@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![execute,dropdefault,file,ファイルパス,ファイルパス...] \![execute,dropdefault,url,URL,種別] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![execute,dropdefault,file,ファイルパス,ファイルパス...] \![execute,dropdefault,url,URL,種別]</div>
+</header>
+<h1><code>\![execute,dropdefault,file,ファイルパス,ファイルパス...] \![execute,dropdefault,url,URL,種別]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP 2.9.10<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-execute-dropdefault-file-.-bang-execute-dropdefault-url-URL.md">list/sakura-script/misc/bang-execute-dropdefault-file-.-bang-execute-dropdefault-url-URL.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![execute,dropdefault,file,ファイルパス,ファイルパス...] \![execute,dropdefault,url,URL,種別]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>execute</code></td></tr><tr><td><code>dropdefault</code></td></tr><tr><td><code>file</code></td></tr><tr><td><code>ファイルパス</code></td></tr><tr><td><code>ファイルパス...</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>ドラッグ＆ドロップのイベントにゴーストが応答したことで行われなかった、本体の既定の処理を行う。<br>
+ドロップを受けて何か喋ったうえで、続きは本体に任せたい場合に使う。イベントに応答したスクリプトの中だけでなく、選択肢を選んだ後など、後から実行してもよい。</p>
+<ul>
+<li>file……<a href="../item/shiori-event__file-drop__OnFileDrop2.html">OnFileDrop2</a>(OnFileDropEx・OnFileDropなどを含む)に応答しなかった場合と同じ処理を行う。画像は画像ビューアー、音声・動画はメディアプレーヤー、書庫はアーカイブビューアーで開く。いずれでも開けないファイルには何もしない(関連付けられたアプリケーションでは開かない)。<br> ファイルパスには、OnFileDrop2のReference0(byte値1区切り)をそのまま渡してもよいし、カンマで区切って複数並べてもよい。パスにカンマが含まれる場合は " " で囲むこと。相対パスはゴーストのフォルダ(ghost/master)基準。<br> ディレクトリには、ゴーストが応答しなかった場合の処理が元々無いため、先頭がディレクトリの場合は何もしない。<br> narやSSFのインストール、壁紙の変更(<a href="../item/shiori-event__file-drop__OnWallpaperChange.html">OnWallpaperChange</a>)はOnFileDrop2より前に処理されるため、このタグでは行わない。</li>
+<li>url……<a href="../item/shiori-event__url-drop__OnURLQuery.html">OnURLQuery</a>に応答しなかった場合と同じ処理を行う。種別にはOnURLQueryのReference3をそのまま渡す。<br> 種別がunknownの場合は何もしない。種別を省略した場合はContent-Typeとファイルの中身から判別し直す(判別のための通信がもう一度発生する)。<br> <a href="../item/sakura-script__misc__bang-execute-install-url-URL.html"><code>\![execute,install,url]</code></a>と同じ処理だが、その後に発生するOnURLDroppingなどのイベントのスコープ番号は、このタグを実行したスコープになる。</li>
+</ul>
+<p>このタグで開いた画像ビューアーなどについても、<a href="../item/shiori-event__file-drop__OnPictureViewerOpen.html">OnPictureViewerOpen</a>・<a href="../item/shiori-event__file-drop__OnMediaPlayerOpen.html">OnMediaPlayerOpen</a>・<a href="../item/shiori-event__file-drop__OnArchiveViewerOpen.html">OnArchiveViewerOpen</a>は発生する。Reference1(スコープ番号)は、このタグを実行したスコープになる。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\0画像を見せてくれるの？\![execute,dropdefault,file,"C:/Users/user/Pictures/photo.png"]OnFileDrop2に応答して喋ったうえで、ドロップされた画像を画像ビューアーで開く。実際にはOnFileDrop2のReference0をそのまま渡す。</code></pre>
+<pre><code class="language-sakurascript">\0ダウンロードするね。\![execute,dropdefault,url,http://ssp.shillest.net/ghost/emily4.nar,nar]OnURLQueryに応答して喋ったうえで、本来の処理(この場合はnarのダウンロードとインストール)を続ける。実際にはOnURLQueryのReference0とReference3をそのまま渡す。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__file-drop__OnFileDrop2.html">OnFileDrop2</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../item/shiori-event__file-drop__OnWallpaperChange.html">OnWallpaperChange</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../item/shiori-event__url-drop__OnURLQuery.html">OnURLQuery</a> <span class="count">URLドロップイベント</span></li><li><a href="../item/sakura-script__misc__bang-execute-install-url-URL.html"><code>\![execute,install,url,URL,種別]</code></a> <span class="count">未分類コマンド</span></li><li><a href="../item/shiori-event__file-drop__OnPictureViewerOpen.html">OnPictureViewerOpen</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../item/shiori-event__file-drop__OnMediaPlayerOpen.html">OnMediaPlayerOpen</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../item/shiori-event__file-drop__OnArchiveViewerOpen.html">OnArchiveViewerOpen</a> <span class="count">ファイルドロップイベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-execute-install-url-URL.html"><code>\![execute,install,url,URL,種別]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-execute-ping-1-2.html"><code>\![execute,ping,パラメータ1,パラメータ2,...]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

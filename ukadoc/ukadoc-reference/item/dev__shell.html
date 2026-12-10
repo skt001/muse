@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シェルの作成 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/dev.html">HowTo</a> ／ シェルの作成</div>
+</header>
+<h1>シェルの作成 <span class="tag">[HowTo]</span></h1>
+<div class="meta"><strong>分類:</strong> HowTo<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/dev/shell.md">dev/shell.md</a></div>
+<h2>書式</h2>
+<div class="syntax">シェルの作成</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ここでは基本的なシェルの作成手順について解説しています。</p>
+<p>ただし設定ファイルの記述についてが中心で、作画や画像の加工などについてはほとんど触れていませんのでご了承ください。</p>
+<p>ファイル構成の<a href="../item/manual__shell.html">シェル</a>も参照してください。</p>
+<h3 id="目次">目次</h3>
+<ol>
+<li><a href="../item/dev__shell.html#立ち絵となる画像を用意する">立ち絵となる画像を用意する</a></li>
+<li><a href="../item/dev__shell.html#descripttxtを書く">descript.txtを書く</a></li>
+<li><a href="../item/dev__shell.html#surfacestxtを書く">surfaces.txtを書く</a><ol>
+<li><a href="../item/dev__shell.html#surfacestxtを書く---当たり判定編">surfaces.txtを書く - 当たり判定編</a></li>
+<li><a href="../item/dev__shell.html#surfacestxtを書く---アニメーション編">surfaces.txtを書く - アニメーション編</a></li>
+<li><a href="../item/dev__shell.html#surfacestxtを書く---element合成編">surfaces.txtを書く - element合成編</a></li>
+</ol></li>
+<li><a href="../item/dev__shell.html#readmetxtを書く">readme.txtを書く</a></li>
+<li><a href="../item/dev__shell.html#半透明のサーフェスについて">半透明のサーフェスについて</a></li>
+<li><a href="../item/dev__shell.html#追加シェルのネットワーク更新について">追加シェルのネットワーク更新について</a></li>
+<li><a href="../item/dev__shell.html#着せ替えについて">着せ替えについて</a></li>
+<li><a href="../item/dev__shell.html#複数のサーフェスで共通の設定をまとめる">複数のサーフェスで共通の設定をまとめる</a></li>
+<li><a href="../item/dev__shell.html#オーナードローメニューを設定する">オーナードローメニューの設定</a></li>
+<li><a href="../item/dev__shell.html#サムネイル画像を設定する">サムネイル画像の設定</a></li>
+</ol>
+<h3 id="立ち絵となる画像を用意する">立ち絵となる画像を用意する</h3>
+<p>まずは立ち絵とする画像を用意します。</p>
+<p>自分で絵を描くか、フリーシェルと呼ばれる配布されている既成シェルを使用するなどします。</p>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p>フリーシェルは以下のようなサイトから探す事ができます。</p>
+<p><a href="http://wikiwiki.jp/feeshell/">freeshell wiki</a></p></div>
+<p>ゴーストにおける画像形式の基本はpngです。</p>
+<p>jpg、bmp等は使えません（SSPでは可）。</p>
+<p>pngを使用していれば大きさ、色数に制限はありませんが、透明度は基本的に無効です（SSPのみ設定次第で有効。後述の<a href="../item/dev__shell.html#半透明のサーフェスについて">半透明のサーフェスについて</a>参照）。</p>
+<p>ファイルサイズを小さくしたい場合は何らかのツールで減色してください。</p>
+<p>シェルを構成する立ち絵の一枚一枚や、後述のアニメーションの一コマは、<em>サーフェス</em>と言う単位で管理されます。</p>
+<p>サーフェスは、「surface○○.png」（○○部分には0以上の数字が入る）という名前の画像を用意するか、<a href="../item/dev__shell.html#surfacestxtを書く">後述のsurfaces.txt</a>で複数の画像を合成することで用意します。</p>
+<p><code>surface0.png</code>と<code>surface10.png</code>の二つの画像は基本的に必須です。</p>
+<p><code>surface0.png</code>はメイン側の基本サーフェス、<code>surface10.png</code>は相方側の基本サーフェスとなります。</p>
+<p>ゴーストとしてキャラクターが一人だけで相方が要らない場合でも、単色で塗り潰した画像(＝全て透明表示。後述)などを<code>surface10.png</code>として用意してください。</p>
+<p>サーフェスは<code>surface0000.png</code>、<code>surface0010.png</code>等の様に記述しても<code>surface0.png</code>、<code>surface10.png</code>と同様に認識されます。</p>
+<p>サーフェス画像では左上端の1ドットが「透過色」としてゴーストとしての表示上透過されます。</p>
+<p>透過色と同じ色がキャラクター内にもあった場合、その部分も透過されてしまいますので、透過色にはキャラクターに使っていない系統の色を用いるなどしてください。</p>
+<p>サーフェスとして用いる画像を自分で用意する場合、注意すべき特徴として輪郭の処理があります。</p>
+<table><thead><tr><th><img src="../assets/image/surface0_alias1.gif" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_alias2.gif" alt="" loading="lazy"></th></tr></thead><tbody></tbody></table>
+<p>キャラクターの輪郭が半透明になって背景と混ざった結果、右のように表示されてしまいます。</p>
+<table><thead><tr><th><img src="../assets/image/surface0_alias3.gif" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_alias4.gif" alt="" loading="lazy"></th></tr></thead><tbody></tbody></table>
+<p>この様に輪郭が背景と混ざらないようにすると綺麗に色が抜けます。</p>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p>Photoshopをして作成する場合、<a href="http://homepage3.nifty.com/khsoft/cbs/">ClearBrain Systems</a>（<a href="https://web.archive.org/web/20100714191818/http://homepage3.nifty.com/khsoft/cbs/">アーカイブ</a>）の<a href="http://homepage3.nifty.com/khsoft/cbs/software/">シェル＆縮小サーフェス制作補助プラグインセット for Photoshop</a>（<a href="https://web.archive.org/web/20070103182224/http://homepage3.nifty.com/khsoft/cbs/software/">アーカイブ</a>）を使うと効率よく作業ができると思います。</p>
+<p>また輪郭を識別して「ふち」をつけてくれる「<a href="http://ukiya.sakura.ne.jp/index.php?%E8%87%AA%E4%BD%9C%E3%82%BD%E3%83%95%E3%83%88%E4%B8%80%E8%A6%A7%2F%E3%81%B5%E3%81%A1%E3%81%A9%E3%82%8A%E3%80%82">ふちどり</a>（<a href="https://web.archive.org/web/20251119211223/http://ukiya.sakura.ne.jp/index.php?%E8%87%AA%E4%BD%9C%E3%82%BD%E3%83%95%E3%83%88%E4%B8%80%E8%A6%A7%2F%E3%81%B5%E3%81%A1%E3%81%A9%E3%82%8A%E3%80%82">アーカイブ</a>）」というツールが公開されています。</p></div>
+<h3 id="descripttxtを書く">descript.txtを書く</h3>
+<p><code>descript.txt</code>は、そのシェルの基本的な情報を設定するためのファイルです。</p>
+<p><code>descript.txt</code>が適切に用意されていないと、シェルがゴーストに認識してもらえません。</p>
+<p>とりあえずは以下の内容をコピーして<code>descript.txt</code>という名前のテキストに貼り付け、自分のシェルに適切な内容へ書き替えましょう。</p>
+<pre><code>charset,Shift_JIS
+type,shell
+name,このシェルの名前
+
+craftman,制作者名(英数のみで書いてください)
+craftmanw,制作者名(日本語表記でも可能)
+craftmanurl,制作者のURL(配布サイトurlなど)</code></pre>
+<p>charsetは基本的にShift_JISにしておいてください。</p>
+<p>他にも色々設定できる項目はありますが、最低限必要なのは上記ぐらいです（厳密にはnameとtypeだけ必須）。</p>
+<p>ここで取り上げていない設定や、各設定のより詳細な説明などは、「<a href="../category/descript__shell.html">Shell設定</a>」のページを参照してください。</p>
+<p>例として一つだけあげると、シェル全体の基本バルーン位置を変えるには</p>
+<pre><code>sakura.balloon.offsetx,0
+sakura.balloon.offsety,0
+kero.balloon.offsetx,0
+kero.balloon.offsety,0</code></pre>
+<p>といった項目を書き足す事になります。</p>
+<p>sakura.balloon.offsetがメイン側、kero.balloon.offsetが相方側のバルーン位置の変更になります。</p>
+<p>数字を増やすとx座標はキャラクター寄りにy座標は下に表示されます。</p>
+<p>マイナスをつけると表示位置が逆の方向になり、x座標はキャラクターから離れ、y座標は上に表示されるようになります。</p>
+<p>着せ替えをメニューに表示する場合も<code>descript.txt</code>への記述が必要ですが、そのあたりについての説明は<a href="../item/dev__bind.html">着せ替えの設定</a>のページをご覧ください。</p>
+<h3 id="surfacestxtを書く">surfaces.txtを書く</h3>
+<p>まずは<code>surfaces.txt</code>という名前のテキストを作ります。</p>
+<p>これはアニメーションの設定や、画像の合成、マウスカーソルでキャラクターを操作する時の当たり判定の設定などを行うファイルです。</p>
+<p>「<a href="../category/descript__shell-surfaces.html">Shell設定 - surfaces.txt</a>」のページも合わせて参照してください。</p>
+<p><code>surfaces.txt</code>を作ったら、まずは先頭に以下をコピーしてください。</p>
+<pre><code>charset,Shift_JIS
+
+descript
+{
+version,1
+}</code></pre>
+<p>先頭の一行は<code>descript.txt</code>のものと同じ文字コードの指定です。特に理由がなければShift_JISで構いません。</p>
+<p>それより下の記述は、アニメーションの設定方法の書式についてのの設定です。</p>
+<p>もしこの記述が無い場合は、アニメーション関係を旧来の定義（SERIKO/1.x）で書かねばなりません。</p>
+<p>このページで以下登場する例は、新しい定義（SERIKO/2.0）によるものなので、注意してください。</p>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p>既に旧定義で書かれているsurfaces.txtは、以下のツールを用いて旧定義から新定義に変換することが可能です。</p>
+<ul>
+<li><a href="http://gallnuts.webcrow.jp/etc/etc.shtml">サクラエディタ用マクロ「SERIKO1to2.js」</a>（<a href="https://web.archive.org/web/20160621201301/http://gallnuts.webcrow.jp/etc/etc.shtml">アーカイブ</a>） 使用方法：<a href="http://sakura-editor.sourceforge.net/">サクラエディタ</a>を導入し、マクロとして使用します。詳細は付属のreadme.txt。</li>
+<li><a href="http://typehoon.kusakage.com/zip/SurfacesTxtConverter.zip">surfaces.txtを旧定義から新定義に変換するツール</a> 使用方法：解凍された.exeをsurfaces.txtと同じフォルダで実行してください。</li>
+</ul></div>
+<h4 id="surfacestxtを書く-当たり判定編">surfaces.txtを書く - 当たり判定編</h4>
+<p>サーフェスに当たり判定を定義することから始めてみましょう。</p>
+<p>最初に、以下を<code>surfaces.txt</code>に追記してください。</p>
+<pre><code>surface0
+{
+}</code></pre>
+<p>これは、このブレス（\{\}中括弧）の中で、surface0について設定する、と言うような意味になります。</p>
+<p>当たり判定に限らず、後に触れるアニメーションやelementの設定もこの中に書いて行きます。</p>
+<p>ここに以下のように書くと、当たり判定の定義になります。</p>
+<pre><code>surface0
+{
+collision0,117,71,185,130,Face
+collision1,115,174,174,217,Bust
+}</code></pre>
+<p>上のように当たり判定１箇所ごとにcollision0、collision1、collision2と順番に書いていきます。</p>
+<p>番号は一つのサーフェス内で重複しないようにしてください。</p>
+<p>1サーフェス辺りのcollision最大個数は256個です。</p>
+<p>それに続く4つの数字は座標指定です。</p>
+<p>サーフェス画像自体の左上を0,0として、四角形の左上x,y座標、右下のx,y座標と言う並びになっています。</p>
+<p>最後の文字列はゴースト側で用いる当たり判定の名前になります。</p>
+<p>なお、同じ名前（上例のFace、Bust）の当り判定を複数回設定しても構いません（例えば手をHandという名前の当たり判定にしたいとき、多くの場合右手と左手で領域が分かれるはずなので、Handを指定する行も2行に分かれるでしょう）。</p>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p>当たり判定の座標の取得には<a href="http://ukgk.s34.xrea.com/poskoma/#content_1_11">Coordin</a>というツールが便利です。</p>
+<p>Coordinに画像をドロップしドラッグで四角い当たり判定を作ります。</p>
+<p>自動的にクリップボードに座標がコピーされているので当たり判定の数字に貼り付けてください。</p></div>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p>MATERIAの場合、設定で開発インターフェイスにチェックするとオーナードローメニューから当たり判定領域を確認できるようになります。</p>
+<p>SSPの場合、設定→本体設定の「一般」で開発者機能をオンにして、機能→開発用パレットを開き、当たり判定を表示で確認できます。</p></div>
+<h4 id="surfacestxtを書く-アニメーション編">surfaces.txtを書く - アニメーション編</h4>
+<p>伺かにおけるアニメーション（SERIKOと呼ばれます）は、静止画を連続で描画することで表現されます。</p>
+<p>ここではアニメーションの実行タイミング、一枚一枚の静止画の重なり方等の設定方法について簡単に紹介します。</p>
+<p>以下surface0をまばたきをさせる例でアニメーションを説明します。</p>
+<pre><code>surface0
+{
+animation0.interval,sometimes
+animation0.pattern0,overlayfast,100,50,0,0
+animation0.pattern1,overlayfast,101,50,0,0
+animation0.pattern2,overlayfast,100,50,0,0
+animation0.pattern3,overlay,-1,100,0,0
+
+collision0,117,71,185,130,Face
+collision1,115,174,174,217,Bust
+}</code></pre>
+<p>surface0.pngにアニメーションさせるにはこのようにsurface0と書き、その下のブレス（\{\}中括弧）内にアニメーションの内容を定義していきます。</p>
+<pre><code>animation0.interval,sometimes</code></pre>
+<p>animation\*,intervalという行は、その番号のアニメーションが実行されるタイミングの定義です。</p>
+<p>「animation」に続く数字は、そのアニメーション定義（タイミングの設定であるintervalと、後に続く「コマ」の設定であるpatternなどのセット）のIDになります。</p>
+<p>アニメーションIDは自由な番号でよく、連番である必要もありませんが、<em>同じ意味のアニメーションについて同じID</em>が与えられることが期待されます<a href="../item/dev__shell.html#surfacestxtを書く---アニメーション編">※</a>。</p>
+<p>animation0.interval,に続く「sometimes」がインターバル定義の内容です。</p>
+<p>例のようにsometimesを指定した場合、そのアニメーションは時々（１秒当たり２分の１の確率）勝手に実行されます。</p>
+<p>つまり「IDが0番のアニメーションは時々勝手に動く」といった指定をしていることになります。</p>
+<p>他にどんなタイミング指定があるかについては、「Shell設定 - surfaces.txt」の<a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__sometimes.html">アニメーションインターバルについての節</a>をご覧ください。</p>
+<p>続けてアニメーションを構成する静止画（コマ）一枚一枚の定義を行います。</p>
+<p>それぞれpattern0、pattern1、pattern2というように順番に書いていきます。パターン番号の抜け・重複はできません。</p>
+<p>先頭に同じアニメーション群のID（animation\*）を入れるのを忘れないでください。</p>
+<p>また、interval定義行と一連のpattern定義行は別々の場所に分けて書いたりせずに、連続して書くようにしてください。</p>
+<pre><code>animation0.pattern0,overlay,100,50,0,0</code></pre>
+<p>overlayの部分は描画方法の指定です。</p>
+<p>overlayとは元の画像の上に重ねて画像を表示する描画方法です。</p>
+<p>この他にも様々な描画方法が用意されています。</p>
+<p>詳しくは「Shell設定 - surfaces.txt」の<a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__base.html">サーフェス描画メソッドについての節</a>をご覧ください。</p>
+<pre><code>animation0.pattern0,overlayfast,100,50,0,0</code></pre>
+<p>100という部分は、このコマで描画するのはsurface100だという意味です。</p>
+<p>基本的には<code>surface100.png</code>のことだと考えてよいです。</p>
+<p>101とすれば<code>surface101.png</code>の画像が用いられます。</p>
+<p>-1とすると、そのアニメーションの描画を停止してベース画像（上例の場合はsurface0）の表示にリセットされます。</p>
+<pre><code>animation0.pattern0,overlayfast,100,50,0,0</code></pre>
+<p>50の部分は表示時間（単位:ミリ秒）です。</p>
+<p>そのコマに<em>切り替わるまでの時間</em>を指定してください。</p>
+<p>そのコマ自身の表示時間ではないので注意しましょう。</p>
+<pre><code>animation0.pattern0,overlayfast,100,50,0,0</code></pre>
+<p>最後の0,0の部分はコマの表示位置です（x座標,y座標）。</p>
+<p>元の画像からどれだけずらして表示するか指定します。</p>
+<p>x方向は右が正、y方向は下が正です。</p>
+<div class="admonition admonition-note"><p class="admonition-title">注</p><h5 id="1"><a href="../item/dev__shell.html#surfacestxtを書く---アニメーション編">※1</a></h5>
+<p>例えばキャラクターに正面向きのポーズのsurface0と横向きのポーズのsurface5があったとして、その両方で「まばたき」アニメーションをしたいとします。</p>
+<p>この時、上例のようにsurface0で瞬き定義をする他に、surface5でも同じような定義をすることになりますが、横向きと正面向きという違いがあるために、コマとして用いるサーフェス（画像）は異なるはずです。</p>
+<p>しかし、両方同じように扱われる「まばたき」ではあるので、同じアニメーションID（例えば0）にすることが望ましいでしょう。</p>
+<p>このルールは特に、別項で説明する「<a href="../item/dev__bind.html">着せ替え</a>」の場合においては必須となります。</p></div>
+<h4 id="surfacestxtを書く-element合成編">surfaces.txtを書く - element合成編</h4>
+<p>elementは、複数のパーツ画像を合成して1枚のサーフェスとして扱うための仕組みです。</p>
+<p>例えば、全てのサーフェスを必ずsurface0.pngといった画像として用意しなければならないなら、キャラクターの表情を増やす場合には、例え口の形が少し違うだけであっても、表情の数だけ全身の立ち絵を用意する必要があります。</p>
+<p>しかし、身体パーツと表情パーツを分け、それを合成することができるならば、表情を増やす場合にも、画像としては表情差分だけ用意すればよくなるので、シェル全体の容量はずいぶん減るでしょう。</p>
+<p>さらにもし目元と口元のパーツを分ければ、目と口の組み合わせで様々な表情になるので、実際にその表情自体を作画することなしに、ある程度の表情を作り出すことさえできます。</p>
+<p>以下がelement定義の記述例となります。</p>
+<pre><code>surface1
+{
+element0,overlay,body0.png,0,0
+element1,overlay,face1.png,0,0
+}</code></pre>
+<p>これで、「body0.png」の上に「face1.png」を重ねたものがsurface1として定義されます。</p>
+<p>重ねたいパーツの数だけいくつでも書き足して行く事ができます。</p>
+<p>なおこの場合surface1.pngは不要です。</p>
+<pre><code>element0,overlay,body0.png,0,0</code></pre>
+<p>「element」のすぐ後に続く数字は、そのサーフェスにおけるelementのID（通し番号）です。</p>
+<p>IDは0から始まる連番です。数字が小さい方が、より下（画面奥側）に合成されるパーツになります。</p>
+<p>なお、surface\*.pngのような名前のpng画像は、element0より下のパーツとみなされる点に注意してください。</p>
+<pre><code>element0,overlay,body0.png,0,0</code></pre>
+<p>続くキーワードは描画メソッドです。</p>
+<p>基本的に<a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__base.html">アニメーションのものと同じ</a>ですが、startやmoveなど、純粋に画像を合成するのでない一部のメソッドは使用できません。</p>
+<pre><code>element0,overlay,body0.png,0,0</code></pre>
+<p>続けて合成するファイル名を指定します。</p>
+<p>任意名のpngファイルが指定可能です。</p>
+<pre><code>element0,overlay,body0.png,0,0</code></pre>
+<p>最後の二つの数字は合成位置の指定です（x座標,y座標）。</p>
+<p>ベース画像に対してどれだけずらして合成するかを指定します。</p>
+<p>x方向は右が正、y方向は下が正です。</p>
+<p>ところで今回の例では、先述の<a href="../item/dev__shell.html#surfacestxtを書く---当たり判定編">当たり判定</a>や<a href="../item/dev__shell.html#surfacestxtを書く---アニメーション編">アニメーション</a>の例の時と違って、surface0ではなくsurface1にelementの定義しています。</p>
+<p>あくまで例示についての話ではありますが、これには一応理由があります<a href="../item/dev__shell.html#surfacestxtを書く---element合成編">※</a>。</p>
+<p>シェル（ゴースト）そのものの動作だけ考える時には、surface0や10でelementを用いることにはまったく問題はありません。</p>
+<div class="admonition admonition-note"><p class="admonition-title">注</p><h5 id="2"><a href="../item/dev__shell.html#surfacestxtを書く---element合成編">※2</a></h5>
+<p>例えばゴーストのデータベースのようなWebサービスなどで、ゴーストのプレビューを表示したい場合を考えます。</p>
+<p><a href="../item/dev__shell.html#立ち絵となる画像を用意する">先にも述べた通り</a>、surface0とsurface10は基本サーフェスとされ、基本的に省略できません。</p>
+<p>つまりsurface0と10は必ずあるものと考えられますから、プレビューに用いるのには都合が良いでしょう。</p>
+<p>しかし、もしsurface0や10がelement合成によって構成されていると、プレビュー表示者はelement定義を読み取って意図どおりに合成する必要が出てきてしまいます。</p>
+<p>これは人力はもとよりプログラムで自動化するシステムにおいてもいくらかの障壁になります。</p>
+<p>従って、そうしたサービスの利用を視野に入れる場合には、surface0と10は実体のpngとして用意した方がよいかもしれません。</p>
+<p>なお、こうしたプレビュー表示を行っているサービスとして、更新フィード「<a href="https://sirefaso.appspot.com/">SiReFaSo</a>（<a href="https://web.archive.org/web/20170423052451/https://sirefaso.appspot.com/">アーカイブ</a>）」があげられます。</p></div>
+<h3 id="readmetxtを書く">readme.txtを書く</h3>
+<p><code>readme.txt</code>というファイルがあるとオーナードローメニューやインストール時などに表示できます。</p>
+<p>省略できますが、ゴーストの作者とシェル作者が異なる場合などは、連絡先を明記した方がよいかもしれません。</p>
+<p>シェルの説明や連絡事項など必要な事を記入してください。</p>
+<p>readmeも他のファイル同様、1行目にcharset,UTF-8などと書いておくか、BOMを含んでおけばShift JIS以外も使えます。</p>
+<h3 id="半透明のサーフェスについて">半透明のサーフェスについて</h3>
+<p>半透明にするには半透明にしたい画像と同じファイル名の「pna」を作ります。</p>
+<p>例えば<code>surface0.png</code>に対して<code>surface0.pna</code>となります。</p>
+<p>SSPの場合、<a href="../item/dev__shell.html#surfacestxtを書く---element合成編">element合成</a>のパーツにも用意できます。<code>face1.png</code>に対して<code>face1.pna</code>といった具合です。</p>
+<p>pnaは透明度をグレースケールで表したpngを単にリネームしたものです。</p>
+<p>pnaで完全に白くした部分が不透明、完全に黒くした部分が透明となり、その中間が半透明となります。</p>
+<table><thead><tr><th><img src="../assets/image/surface0_png1.jpg" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_pna.jpg" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_png2.jpg" alt="" loading="lazy"></th></tr></thead><tbody><tr><td>surface0.png</td><td></td><td>surface0.pna</td><td></td><td>デスクトップの表示</td></tr></tbody></table>
+<p>半透明の部分はキャラクターとしてクリックできます。</p>
+<p>ですので透明部分は完全な黒(RGBが0,0,0)色にしてください。</p>
+<p>またSSPの場合、pnaを用いずに、<code>surface*.png</code>画像をアルファチャンネル付きPNGとして作成し、そのアルファチャンネルを透明度として利用することができます。</p>
+<p>その場合、<code>descript.txt</code>に以下の記述を追加する必要があります。</p>
+<pre><code>seriko.use_self_alpha,1</code></pre>
+<p>なおアルファチャンネル付きPNGの作成方法自体は各種ペイントソフトなどの説明を参照してください（ソフトによっては扱えないこともあります。透明度付きPNG、32bitPNG、αPNGなどのキーワードでも検索してみてください）。</p>
+<h3 id="追加シェルのネットワーク更新について">追加シェルのネットワーク更新について</h3>
+<p>SSPでは、シェル自体にネットワーク更新機能をつけることができます。</p>
+<p>詳しくは「<a href="../item/dev__update.html">ネットワーク更新への対応</a>」のページをお読みください。</p>
+<h3 id="着せ替えについて">着せ替えについて</h3>
+<p>伺かでは、着せ替えはアニメーションの一種として設定されます。</p>
+<p>詳しくは「<a href="../item/dev__bind.html">着せ替えの設定</a>」のページをお読みください。</p>
+<h3 id="複数のサーフェスで共通の設定をまとめる">複数のサーフェスで共通の設定をまとめる</h3>
+<p>例えばキャラクターの姿勢が同じサーフェスがいくつもある場合、当たり判定やアニメーション指定なども全く同じというサーフェスが存在するかもしれません。</p>
+<p>そうした場合、それぞれのsurfaceのブレスに何度も同じ設定をコピペする以外にも、便利な記述方法がいくつかあります。</p>
+<p>ただし、そのうちのほとんどは<em>SSP限定</em>の方法です。</p>
+<p>詳細は「Shell設定 - surfaces.txt」のページ内の「<a href="../item/descript__shell-surfaces__surface-brace__caption_surfacebraceid.html">surface\*ブレスで可能なID指定</a>」をご覧ください。</p>
+<h3 id="オーナードローメニューを設定する">オーナードローメニューを設定する</h3>
+<p>オーナードローメニュー（右クリックメニュー）の背景画像や文字色なども、シェルで設定できます。</p>
+<p>詳しくは「<a href="../item/dev__ownerdraw.html">オーナードローメニューの設定</a>」を参照してください。</p>
+<h3 id="サムネイル画像を設定する">サムネイル画像を設定する</h3>
+<p>オーナードローメニューのシェル選択で、シェルにカーソルが乗った時にサムネイル画像を表示することができます。</p>
+<p>シェルが複数あるなどして一目でわかりやすくしたい場合などに用意するとよいでしょう。</p>
+<p><code>thumbnail.png</code>という画像が同じフォルダに入っていれば自動的に使用されます。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__shell.html">シェル</a> <span class="count">ファイル構成</span></li><li><a href="../item/dev__bind.html">着せ替えの設定</a> <span class="count">HowTo</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__sometimes.html">sometimes</a> <span class="count">surfaceブレス \&gt; アニメーションインターバル</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__base.html">base</a> <span class="count">surfaceブレス \&gt; 描画メソッド</span></li><li><a href="../item/dev__update.html">ネットワーク更新への対応</a> <span class="count">HowTo</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_surfacebraceid.html">surface\*ブレスで可能なID指定</a> <span class="count">設定ファイル</span></li><li><a href="../item/dev__ownerdraw.html">オーナードローメニューの設定</a> <span class="count">HowTo</span></li><li><a href="../category/dev.html">HowTo</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/dev__update.html">ネットワーク更新への対応</a></span><span><a href="../category/dev.html">目次へ</a></span><span>次: <a href="../item/dev__bind.html">着せ替えの設定</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

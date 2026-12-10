@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互換モジュール | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ 互換モジュール</div>
+</header>
+<h1>互換モジュール <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/compat.md">spec/saori-ex/compat.md</a></div>
+<h2>書式</h2>
+<div class="syntax">互換モジュール</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>SSPはよく使われていた次のSAORI DLLの互換の機能を内蔵しています。ゴーストがこれらのDLLをloadすると、SSPはDLLを読まずに内蔵の機能に差し替えます（ファイル名で判定します）。<br>
+[SSP 2.9.13] これらはDirect SSTPからも、DLL名から<code>.dll</code>を除いた名前（<code>Module: string</code>など）で呼べます。引数と戻り値は原作のSAORIのままです。</p>
+<p><code>houchi</code> <code>clipcopy</code> <code>textcopy</code> <code>saori_ip</code> <code>saori_cpuid</code> <code>mciaudio</code> <code>cpuusage</code> <code>httpc</code> <code>string</code> <code>hanayu</code> <code>osuwari</code>（<code>osuwari</code>は [SSP 2.9.33]）</p>
+<p>[SSP 2.9.40] 互換モジュールの名前は、<a href="../category/spec__saori-ex__internal_system.html">internal_system</a>の<a href="../item/spec__saori-ex__internal_system__internal_system.ListModulesCompat.html">ListModulesCompat</a>で、命令名は<a href="../item/spec__saori-ex__internal_system__internal_system.ListFunctions.html">ListFunctions</a>で、Direct SSTPから調べられます。</p>
+<p>[SSP 2.9.40] <code>dsaudio</code>は、これらと違ってDLLのloadを内蔵の機能に差し替えません。Direct SSTPから<code>Module: dsaudio</code>で呼ぶときだけ使えます（ゴーストが<code>dsaudio.dll</code>を持っていれば、本物のDLLが読まれます）。</p>
+<ul>
+<li>Direct SSTPには<code>load</code> / <code>unload</code>が無いので、ゴーストごとに状態を持つもの（<code>mciaudio</code> / <code>httpc</code> / <code>string</code> / <code>hanayu</code> / <code>dsaudio</code>）は、そのゴーストの最初の呼び出しで用意し、ゴーストの終了（SHIORIの再読み込みを含む）で捨てます。DLLとしてloadしたものとは状態を共有しません。</li>
+<li>ゴーストなしの呼び出しでは、ゴーストに依存する処理（<code>httpc</code>の取得・保存と<code>bg</code>、<code>hanayu</code>の<code>show</code>、<code>mciaudio</code>の<code>load</code> / <code>play</code> / <code>loop</code> / <code>stop</code>、<code>dsaudio</code>の<code>load</code> / <code>play</code>）は400（<code>ghost required</code>）になります。</li>
+<li><code>houchi</code>はloadしたときに働くものなので、Direct SSTPから呼んでも何も起きません。</li>
+<li>Direct SSTPの要求はSSPの主スレッドで処理されるので、<code>httpc</code>の取得は<code>bg</code>を付けて行ってください（付けないと、取得の間SSPの画面が止まります）。</li>
+</ul>
+<h3 id="osuwari-ssp-2933">osuwari [SSP 2.9.33]</h3>
+<p>ukiya氏の<code>Osuwari.dll</code>の互換です。ゴーストのウインドウを、前面のウインドウ・指定したウインドウ・画面の矩形に追尾させます（<a href="../item/sakura-script__surface__bang-set-alignmenttodesktop.note.html"><code>\![set,alignmenttodesktop,osuwari,…]</code></a>と同じ処理で、オプションの意味もそちらに書いてあります）。引数は原作と同じ位置引数です。</p>
+<ul>
+<li><code>START</code>: <code>Argument1</code>から順に、制御対象のHWND / 追尾対象（<code>ACTIVE</code> <code>FIX</code> <code>@タイトル</code> <code>#ハンドル</code>） / 原点（<code>TL</code> <code>TR</code> <code>BL</code> <code>BR</code>） / xのずれ / yのずれ / 更新間隔（ミリ秒。0は100） / (省略可)オプション（<code>XMOVE</code> <code>YMOVE</code> <code>NOCLIP</code> <code>BACK</code>をスペース区切り。<code>BACK</code>は対象のウインドウのすぐ奥に座ります。原作にはありません） / (省略可)座れないときの指定（<code>DESKTOP</code> <code>WORKAREA</code>と、<code>CENTER</code> <code>LEFT</code> <code>RIGHT</code> <code>TOP</code> <code>BOTTOM</code>をスペース区切り） / (省略可)見切れマージン（<code>左_上_右_下</code>）。<ul>
+<li>7つめの引数以降を省略すると、前回の<code>START</code>の値を引き継ぎます。原作と同じ動作です。<code>\![set,alignmenttodesktop,osuwari,…]</code>のほうは、省略したオプションを毎回既定値にします（引き継ぎません）。</li>
+<li>制御対象のHWNDは、<code>OnHWND</code>イベント（<code>hwnd</code>）で通知される、<strong>そのゴーストのキャラクターのウインドウ</strong>だけを指定できます。他のウインドウは動かしません（見つからなければ500）。</li>
+</ul></li>
+<li><code>STOP</code>: SAORIが設定したお座りを止め、アラインをゴースト・シェルの既定（<code>descript.txt</code>）へ戻します。<code>descript.txt</code>の既定がosuwariなら、osuwariに座り直します。<code>\![set,alignmenttodesktop,osuwari,…]</code>で設定したものは止めません。SAORIのアンロード（SHIORIの再読み込みを含む）でも止まります。</li>
+<li>成功は204、引数が足りない・解釈できないときは400、制御対象のHWNDが見つからないときは500（<code>source window is not exist</code>）です。</li>
+<li>原作との違いは次のとおりです。<ul>
+<li>ウインドウの矩形は、見た目の枠で測ります。</li>
+<li>基準とする画面は、対象のウインドウがあるモニタです（見切れは全モニタを合わせた領域で判定します）。</li>
+<li><code>DESKTOP</code>を指定したときに<code>side</code>が常に<code>TOP</code>になる原作の不具合はありません。</li>
+<li>最小化・非表示のウインドウには座りません。</li>
+<li>シェルの<code>descript.txt</code>に<code>seriko.alignmenttodesktop,free</code>を書く必要はありません。</li>
+</ul></li>
+<li>名前を変えたDLL（<code>osuwari0.dll</code>など）は互換の対象になりません。本物のDLLが読まれます。</li>
+</ul>
+<h3 id="dsaudio-ssp-2940">dsaudio [SSP 2.9.40]</h3>
+<p>miyama氏の<code>dsaudio.dll</code>（1.5.1）の互換です。ゴーストの<code>\![sound]</code>と同じ再生の仕組みで音を鳴らします。引数は原作と同じ位置引数で、<code>Argument0</code>にコマンド名、<code>Argument1</code>に値を渡します。</p>
+<ul>
+<li><code>hwnd</code>: 受け付けるだけです。イベントは、そのゴーストへ届きます。</li>
+<li><code>load</code>: <code>Argument1</code>のファイルを読み込みます。<code>Result</code>は、ファイルがあれば<code>S_OK</code>、無ければ<code>E_FAIL</code>です（再生できるかどうかまでは確かめません）。<code>Value0</code>に曲名、<code>Value1</code>にアーティスト名、<code>Value2</code>にアルバム名が返ります（ID3・ASF・Vorbis commentなどのタグから読みます。タグが無い項目は空です）。相対パスの基準は、Direct SSTPではゴーストの<code>master</code>フォルダです（原作はDLLのある場所です）。鳴っている曲は止まりません。</li>
+<li><code>play</code>: <code>load</code>した曲を鳴らします。演奏中の曲への<code>play</code>は何もしません。一時停止中の曲への<code>play</code>は、一時停止した位置から再開します。<code>load</code>していなければ204です。</li>
+<li><code>pause</code>: 読み込んだ曲を、フェードアウトしてから一時停止します。</li>
+<li><code>stop</code>: 読み込んだ曲を、フェードアウトしてから止めて、先頭に戻します。止めたときは<code>OnDSAPlayFinish</code>は起きません。</li>
+<li><code>loop</code>: <code>Argument1</code>に<code>enable</code> / <code>disable</code>を指定します（既定は<code>disable</code>）。有効にすると、曲の終わりに先頭へ戻って続けます。</li>
+<li><code>volume</code>: <code>Argument1</code>に0～10000（既定は10000）を指定します。<code>Argument1</code>を省略すると、今の値を<code>Result</code>で返します。原作と同じ曲線で音量が決まります（5000でおよそ-29dB）。</li>
+<li><code>mvolume</code>: 原作はWindowsのマスター音量を操作しますが、SSPはOSの設定に触れないので、値を覚えて返すだけです（音量は変わりません）。</li>
+<li><code>seek</code>: <code>Argument1</code>に0（先頭）～10000（末尾）を指定して、今の曲の再生位置を動かします。</li>
+<li><code>xfade</code>: 曲を切り替えるときのクロスフェードの速さを、<code>Argument1</code>に<code>slow</code> / <code>normal</code> / <code>fast</code>で指定します。指定しないときの速さは、<code>fast</code>より少し速い設定です（原作のreadmeは「既定は<code>normal</code>」と書いていますが、原作の実際の既定も、下の表の「既定」の行のとおりです）。</li>
+<li><code>sing</code> / <code>singoffset</code> / <code>singghost</code> / <code>singghost_all</code> / <code>ghostlist</code>: 歌詞に関するコマンドです。実装していません。204を返します。</li>
+</ul>
+<h4 id="クロスフェードxfade">クロスフェード（<code>xfade</code>）</h4>
+<p>クロスフェードは<strong>ループのためのものではありません</strong>。<code>play</code>を発行したとき、別の曲が演奏中であれば、鳴っていた曲を消しながら新しい曲を上げます。</p>
+<table><thead><tr><th>場面</th><th>新しい曲</th><th>鳴っていた曲</th></tr></thead><tbody><tr><td><code>play</code>（別の曲が演奏中）</td><td><code>xfade</code>の速さで上げる</td><td><code>xfade</code>の速さで下げて、消えたら止める（先頭に戻す）</td></tr><tr><td><code>play</code>（鳴っている曲が無い。一時停止からの再開も同じ）</td><td>約0.1秒で上げる</td><td>-</td></tr><tr><td><code>pause</code> / <code>stop</code></td><td>-</td><td>約0.7秒以内で下げて、消えたら一時停止 / 停止</td></tr><tr><td>ループで先頭に戻るとき</td><td>約0.1秒で上げる（クロスフェードはしない）</td><td>-</td></tr></tbody></table>
+<p>新しい曲は、音量の半分の位置から上げ始めます。<code>xfade</code>で変わる時間は次のとおりです。</p>
+<table><thead><tr><th>設定</th><th>鳴っていた曲が消えるまで</th><th>新しい曲が上がりきるまで</th></tr></thead><tbody><tr><td><code>slow</code></td><td>約13秒</td><td>約7秒</td></tr><tr><td><code>normal</code></td><td>約5秒</td><td>約2.5秒</td></tr><tr><td><code>fast</code></td><td>約3秒</td><td>約1.4秒</td></tr><tr><td>既定</td><td>約2秒</td><td>約1秒</td></tr></tbody></table>
+<ul>
+<li>時間は、音量が最大のときの目安です。小さい音量から下げ始めたときは、そのぶん短くなります。</li>
+<li><code>xfade</code>の指定は、次の<code>play</code>から効きます。</li>
+<li><code>load</code>は鳴っている曲を止めません。曲の切り替えは<code>play</code>で起きます。</li>
+</ul>
+<h4 id="イベント">イベント</h4>
+<p>SAORIを呼んだゴーストに、次のイベントが届きます。</p>
+<ul>
+<li><code>OnDSAPlayFinish</code>: 曲が最後まで演奏された（<code>loop</code>が無効のとき）。<code>stop</code>で止めたときは起きません。<br>Reference0: <code>load</code>で指定したファイル名（指定のまま。相対パスは相対のままです）</li>
+<li><code>OnDSAPlayLoop</code>: ループで曲の先頭に戻った。<br>Reference0: <code>load</code>で指定したファイル名</li>
+</ul>
+<h4 id="原作との違い">原作との違い</h4>
+<ul>
+<li>相対パスの基準が、DLLのある場所ではなく、Direct SSTPではゴーストの<code>master</code>フォルダになります。</li>
+<li>未知のコマンドは、原作が200を返しますが、SSPは400を返します。</li>
+<li>歌詞に関するコマンドは実装していません。<code>mvolume</code>は値を覚えるだけです。</li>
+<li>曲の識別がファイルのパスなので、鳴っている曲と同じファイルを<code>load</code>してから<code>play</code>しても、演奏中なら何もしません。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_system__internal_system.ListModulesCompat.html">ListModulesCompat</a> <span class="count">internal_system</span></li><li><a href="../item/spec__saori-ex__internal_system__internal_system.ListFunctions.html">ListFunctions</a> <span class="count">internal_system</span></li><li><a href="../item/sakura-script__surface__bang-set-alignmenttodesktop.note.html"><code>\![set,alignmenttodesktop,osuwari]について</code></a> <span class="count">さくらスクリプト</span></li><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file_impl.html">MediaInfoを実装するベースウェア向けの注記</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_system__internal_system.ListModules.html">ListModules</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXTBAN パラメータ | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/isupport.html">ISUPPORT パラメータ</a> ／ EXTBAN パラメータ</div></header>
+<h1>EXTBAN パラメータ <span class="tag">[ISUPPORT パラメータ]</span></h1>
+<div class="meta"><strong>分類:</strong> ISUPPORT パラメータ<br>
+<strong>トークン:</strong> EXTBAN<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#extban-parameter">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  Format: EXTBAN=[&lt;prefix&gt;],&lt;types&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>Format: EXTBAN=[&lt;prefix&gt;],&lt;types&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>EXTBAN</code> parameter indicates the types of “extended ban masks” that the server supports.</p>
+
+<p><code>&lt;prefix&gt;</code> denotes the character that indicates an extban to the server and <code>&lt;types&gt;</code> is a list of characters indicating the types of extended bans the server supports. If <code>&lt;prefix&gt;</code> does not exist then the server does not require a prefix for extbans, and they should be sent with no prefix.</p>
+
+<p>Extbans may allow clients to issue bans based on account name, SSL certificate fingerprints and other attributes, based on what the server supports.</p>
+
+<p>Extban masks SHOULD also be supported for the <a href="https://modern.ircdocs.horse/#ban-exception-channel-mode">ban exception</a> and <a href="../item/mode-invite-exception-channel-mode.html">invite exception</a> modes.</p>
+    <p>Ensure that extban masks are actually typically supported in ban exception and invite exception modes.</p>
+
+    <p>We should include a list of 'typical' extban characters and their associated meaning, but make sure we specify that these are not standardised and may change based on server software. See also the irc-defs <a href="https://defs.ircdocs.horse/defs/extbans.html"><code>EXTBAN</code> list</a>.</p>
+<h2>使用例</h2>
+<pre>  EXTBAN=~,cqnr
+
+  EXTBAN=~,qjncrRa
+
+  EXTBAN=,ABCNOQRSTUcjmprsz</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/isupport.html">ISUPPORT パラメータ</a> <span class="count">（目次）</span></li><li><a href="../item/mode-invite-exception-channel-mode.html">Invite-Exception Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/num-005-rpl_isupport.html">RPL_ISUPPORT (005)</a> <span class="count">numeric 応答</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/isupport-excepts.html">EXCEPTS パラメータ</a></span><span><a href="../category/isupport.html">目次へ</a></span><span>次: <a href="../item/isupport-hostlen.html">HOSTLEN パラメータ</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/isupport-extban.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Capability Negotiation | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Client Capability Negotiation</div></header>
+<h1>Client Capability Negotiation <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/capability-negotiation<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/capability-negotiation">IRCv3: Client Capability Negotiation</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Client: CAP LS 302
+Client: NICK dan
+Client: USER d * 0 :This is a really good name
+Server: CAP * LS :multi-prefix sasl
+Client: CAP REQ :multi-prefix
+Server: CAP * ACK multi-prefix
+Client: CAP END
+Server: 001 dan :Welcome to the Internet Relay Network dan
+...</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2004-2012 Kevin L. Mitchell &lt;klmitch@mit.edu&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2004-2012 Perry Lorier &lt;isomer@undernet.org&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2004-2012 Lee Hardy &lt;lee@leeh.co.uk&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2009-2012 William Pitcock &lt;nenolod@dereferenced.org&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 Attila Molnar &lt;attilamolnar@hush.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017-2019 Daniel Oakley &lt;daniel@danieloaks.net&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017-2019 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          What Client Capability Negotiation attempts to solve 
+     </h2>
+<p>Client Capability Negotiation allows IRC clients and servers to negotiate new features
+in a backwards-compatible way – even features that change how the protocol works in deep
+and extensive ways. Capability negotiation avoids the issues of breaking compatibility
+with clients/servers not supporting new features by allowing clients and servers to
+enable the features they both understand.</p>
+<p>Capability Negotiation means that client and server authors can develop new extensions to
+the protocol, and software can use (or not use them) as they wish. It allows older
+clients to connect to servers supporting new features and vice-versa.</p>
+     <h2>
+          Connection Registration 
+     </h2>
+<p>Upon connecting to the IRC server, clients need a way to negotiate capabilities (protocol
+extensions) with the server. Negotiation is done with the <code>CAP</code> command, using the
+subcommands below to list and request capabilities.</p>
+<p>Upon connecting to the server, the client attempts to start the capability negotiation
+process, as well as sending the standard <code>NICK</code>/<code>USER</code> commands (to complete registration
+if the server doesn’t support capability negotiation).</p>
+<p>Upon connecting to the IRC server, clients SHOULD send one of the following messages:</p>
+<ul>
+ <li><code>CAP LS [version]</code> to discover the available capabilities on the server.</li>
+ <li><code>CAP REQ</code> to blindly request a particular set of capabilities.</li>
+</ul>
+<p>Following this, the client MUST send the standard <code>NICK</code> and <code>USER</code> IRC commands.</p>
+<p>Upon receiving either a <code>CAP LS</code> or <code>CAP REQ</code> command during connection registration, the
+server MUST not complete registration until the client sends a <code>CAP END</code> command to
+indicate that capability negotiation has ended. This allows clients to request their
+desired capabilities before completing registration.</p>
+<p>Once capability negotiation has completed with a client-sent <code>CAP END</code> command, registration
+continues as normal.</p>
+<p>With the above registration process, clients will either receive a <code>CAP</code> message indicating
+that registration is paused while capability negotiation happens, or registration will
+complete immediately, indicating that the server doesn’t support capability negotiation.</p>
+<p>Example with capability negotiation:</p>
+
+<p>Example with capability negotiation, but where the client recognises no advertised caps:</p>
+
+<p>Example of capability negotiation without a prior <code>LS</code>:</p>
+
+<p>Example where the server doesn’t support capability negotiation:</p>
+
+<p>Example where the client doesn’t support capability negotiation:</p>
+
+     <h2>
+          The CAP command 
+     </h2>
+<p>The client capability negotiation extension is implemented by the addition of one command
+with several subcommands.  The command added is named <code>CAP</code>.  <code>CAP</code> takes a single
+required subcommand, optionally followed by a single parameter. Each subcommand defines any
+further parameters.</p>
+<p>The format of a client-sent <code>CAP</code> message is:</p>
+
+<p>The format of a server-sent <code>CAP</code> message is:</p>
+
+<p>The subcommands for <code>CAP</code> are: <code>LS</code>, <code>LIST</code>, <code>REQ</code>, <code>ACK</code>, <code>NAK</code>, <code>NEW</code>, <code>DEL</code>, and <code>END</code>.</p>
+<p>Here is a handy table of the available <code>CAP</code> subcommands and which side sends them:</p>
+<table>
+<thead>
+   <tr>
+     <th>Subcommand</th>
+     <th>Client sent</th>
+     <th>Server sent (triggered by)</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>LS</code></td>
+     <td>*</td>
+     <td>* (<code>LS</code>)</td>
+   </tr>
+   <tr>
+     <td><code>LIST</code></td>
+     <td>*</td>
+     <td>* (<code>LIST</code>)</td>
+   </tr>
+   <tr>
+     <td><code>REQ</code></td>
+     <td>*</td>
+     <td> </td>
+   </tr>
+   <tr>
+     <td><code>ACK</code></td>
+     <td> </td>
+     <td>* (<code>REQ</code>)</td>
+   </tr>
+   <tr>
+     <td><code>NAK</code></td>
+     <td> </td>
+     <td>* (<code>REQ</code>)</td>
+   </tr>
+   <tr>
+     <td><code>END</code></td>
+     <td>*</td>
+     <td> </td>
+   </tr>
+   <tr>
+     <td><code>NEW</code> (302)</td>
+     <td> </td>
+     <td>*</td>
+   </tr>
+   <tr>
+     <td><code>DEL</code> (302)</td>
+     <td> </td>
+     <td>*</td>
+   </tr>
+ </tbody>
+</table>
+<p>Some subcommands may include a space-separated list of capabilities as their final parameter.
+The list of capabilities MUST be parsed and processed from left to right and capabilities
+SHOULD only be sent once per command. If a capability with values is sent multiple times, the
+last one received takes priority. Clients MUST ignore any trailing whitespace.</p>
+<p>If a client sends a subcommand which is not in the list above or otherwise issues an
+invalid command, then numeric <code>410</code> (<code>ERR_INVALIDCAPCMD</code>) should be sent.  The first parameter
+after the client identifier (usually nickname) should be the commandname; the second parameter
+should be a human-readable description of the error.</p>
+<p>Replies from the server must contain the client identifier name or asterisk if one is not yet
+available.</p>
+<p>Example with nick <code>jw</code>:</p>
+
+<p>Example before nick is set (e.g. during registration):</p>
+
+<p>The server MUST accept the <code>CAP</code> command at any time, including after registration.</p>
+     <h3>
+          The CAP LS subcommand 
+     </h3>
+<p>The LS subcommand is used to list the capabilities supported by the server.  The client
+should send an LS subcommand with no other arguments to solicit a list of all capabilities.</p>
+<p>The format of a client-sent <code>CAP LS</code> message is:</p>
+
+<p>The format of a server-sent <code>CAP LS</code> message is:</p>
+
+<p>The format of a server-sent <code>CAP LS</code> message, with <code>CAP LS 302</code> is:</p>
+
+<p>If a server receives an <code>LS</code> subcommand while client registration is in progress, it MUST
+suspend registration until an <code>END</code> subcommand is received from the client.</p>
+<p>When sent by the server, the last parameter is a space-separated list of capabilities
+(possibly with values, depending on the CAP LS Version described below). If no
+capabilities are available, an empty parameter MUST be sent.</p>
+<p>Example with no available capabilities:</p>
+
+     <h4>
+          CAP LS Version 
+     </h4>
+<p>The LS subcommand has an additional argument which is the version number of the latest
+capability negotiation protocol supported by the client. Newer versions of capability
+negotiation allow newer features, as described below:</p>
+<p>Clients that send <code>302</code> as the CAP LS version are presumed to support <code>CAP LS 302</code> features
+for the future life of the connection. Clients that do not send any version number with
+<code>CAP LS</code> are presumed to not support these extra features.</p>
+<p>If a client has not indicated support for <code>CAP LS 302</code> features, the server MUST NOT send
+these new features to the client.</p>
+<p>When CAP version <code>302</code> is enabled, the client also implicitly indicates support for the
+<code>cap-notify</code> capability listed below, and support for the relevant <code>NEW</code> and <code>DEL</code>
+subcommands.</p>
+<p>The CAP version number argument MUST be treated as a number by the server. If the client’s
+CAP version is not supported by the server, the server MUST enable the features it does
+support below the given version. For example, if a server supports <code>302</code> and <code>303</code>
+features, and a client sends version <code>304</code>, the server would enable those <code>302</code> and <code>303</code>
+features (just as it would do if a client sent the <code>303</code> version number). However, if the
+server also supported a <code>306</code> feature, it would NOT enable this feature for the client.</p>
+<p>If a client sends a higher CAP version at any time, the server MUST store the higher
+version. If a client sends a lower CAP version (or omits the version number entirely),
+servers SHOULD return a <code>CAP LS</code> reply consistent with the request’s version, but keep
+storing the original (higher) version.</p>
+<p>Example with a server supporting only <code>302</code> versioned features:</p>
+
+     <h5>
+          CAP LS Version Features 
+     </h5>
+<p>As an overview, these are the new features introduced with each <code>CAP LS</code> version:</p>
+<table>
+<thead>
+   <tr>
+     <th>CAP</th>
+     <th>Name</th>
+     <th>Description</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>302</code></td>
+     <td>Capability values</td>
+     <td>Additional data with each capability name when advertised in <code>CAP LS</code> and <code>CAP NEW</code>.</td>
+   </tr>
+   <tr>
+     <td><code>302</code></td>
+     <td>Multiline replies</td>
+     <td><code>CAP LS</code> and <code>CAP LIST</code> can be split across multiple lines, with a minor syntax change that allows clients to wait for the last message and process them together.</td>
+   </tr>
+   <tr>
+     <td><code>302</code></td>
+     <td><code>cap-notify</code></td>
+     <td>This capability is enabled implicitly with <code>302</code>, and adds the <code>CAP NEW</code> and <code>CAP DEL</code> messages which let the client know about added and removed capabilities.</td>
+   </tr>
+ </tbody>
+</table>
+     <h4>
+          Capability Values 
+     </h4>
+<p>If the client supports CAP version <code>302</code>, the server MAY specify additional data for each
+capability using the <code>&lt;name&gt;=&lt;value&gt;</code> format in <code>CAP LS</code> and <code>CAP NEW</code> replies, but MUST NOT specify additional data for any other CAP subcommands.</p>
+<p>Each capability, if it supports a value, defines what this value means in its specification.</p>
+     <h4>
+          Multiline replies to <code>CAP LS</code> and <code>CAP LIST</code> 
+     </h4>
+<p>If the client supports CAP version <code>302</code>, the server MAY send multiple lines in response to <code>CAP LS</code> and <code>CAP LIST</code>. Clients that support CAP version <code>302</code> MUST handle the continuation format described as follows:</p>
+<p>If the reply contains multiple lines (due to IRC line length limitations), and the client
+supports CAP version <code>302</code>, all but the last reply MUST have a parameter containing only
+an asterisk (<code>*</code>) preceding the capability list. This lets clients know that more CAP
+lines are incoming, so that it can delay capability negotiation until it has seen all
+available server capabilities.</p>
+<p>Example of a multiline <code>LS</code> reply to a client that supports CAP version <code>302</code>:</p>
+
+<p>Example of a multiline <code>LIST</code> reply to a client that supports CAP version <code>302</code>:</p>
+
+     <h3>
+          The CAP LIST subcommand 
+     </h3>
+<p>The LIST subcommand is used to list the capabilities enabled on the client’s connection.
+The client should send a LIST subcommand with no other arguments to solicit a list of
+enabled capabilities.</p>
+<p>The format of a client-sent <code>CAP LIST</code> message is:</p>
+
+<p>The format of a server-sent <code>CAP LIST</code> message is:</p>
+
+<p>The format of a server-sent <code>CAP LIST</code> message, with <code>CAP LIST 302</code> is:</p>
+
+<p>When sent by the server, the last parameter is a space-separated list of capabilities.
+If no capabilities are enabled, an empty parameter must be sent.</p>
+<p>Example with no enabled capabilities:</p>
+
+     <h3>
+          The CAP REQ subcommand 
+     </h3>
+<p>The REQ subcommand is used to request a change in capabilities associated with the active
+connection. The last parameter is a space-separated list of capabilities. Each capability
+identifier may be prefixed with a dash (<code>-</code>) to designate that the capability should be
+disabled.</p>
+<p>The format of a <code>CAP REQ</code> message is:</p>
+
+<p>If a client requests a capability which is already enabled, or tries to disable a capability
+which is not enabled, the server MUST continue processing the REQ subcommand as though
+handling this capability was successful.</p>
+<p>The capability identifier set must be accepted as a whole, or rejected entirely.</p>
+<p>Clients SHOULD ensure that their list of requested capabilities is not too long to be
+replied to with a single ACK or NAK message. If a REQ’s final parameter gets sufficiently
+large (approaching the 510 byte limit), clients SHOULD instead send multiple REQ subcommands.</p>
+<p>If a server receives a REQ subcommand while client registration is in progress, it MUST
+suspend registration until an END subcommand is received.</p>
+<p>Example adding a capability:</p>
+
+<p>Example removing a capability:</p>
+
+     <h3>
+          The CAP ACK subcommand 
+     </h3>
+<p>The ACK subcommand is sent by the server to acknowledge a client-sent REQ, and let the client
+know that their requested capabilities have been enabled.</p>
+<p>The format of a <code>CAP ACK</code> message is:</p>
+
+<p>The last parameter is a space-separated list of capabilities. Each capability name may be
+prefixed with a dash (<code>-</code>), indicating that this capability has been disabled as requested.</p>
+<p>If an ACK reply originating from the server is spread across multiple lines, a client MUST NOT
+change capabilities until the last ACK of the set is received. Equally, a server MUST NOT
+change the capabilities of the client until the last ACK of the set has been sent.</p>
+     <h3>
+          The CAP NAK subcommand 
+     </h3>
+<p>The NAK subcommand designates that the requested capability change was rejected.  The server
+MUST NOT make any change to any capabilities if it replies with a NAK subcommand.</p>
+<p>The format of a <code>CAP NAK</code> message is:</p>
+
+<p>The last parameter is a space-separated list of capabilities.</p>
+     <h3>
+          The CAP END subcommand 
+     </h3>
+<p>The END subcommand signals to the server that capability negotiation is complete and requests
+that the server continue with client registration. If the client is already registered, this
+command MUST be ignored by the server.</p>
+<p>The format of a <code>CAP END</code> message is:</p>
+
+     <h3>
+          The CAP NEW subcommand 
+     </h3>
+<p>The NEW subcommand MUST ONLY be sent to clients that have negotiated CAP version <code>302</code> or
+enabled the <code>cap-notify</code> capability.</p>
+<p>The NEW subcommand signals that the server supports one or more new capabilities, and may be
+sent at any time. Clients that support <code>CAP NEW</code> messages SHOULD respond with a <code>CAP REQ</code>
+message if they wish to enable one or more of the newly-offered capabilities.</p>
+<p>The NEW subcommand can also update the value of an existing capability.</p>
+<p>The format of a <code>CAP NEW</code> message is:</p>
+
+<p>As with <code>LS</code>, the last parameter is a space-separated list of new capabilities that are now
+offered by the server. If the client supports CAP version <code>302</code>, the capabilities SHOULD be
+listed with values, as in the <code>CAP LS</code> response.</p>
+<p>Example with following <code>REQ</code>:</p>
+
+<p>Example updating an existing capability:</p>
+
+     <h3>
+          The CAP DEL subcommand 
+     </h3>
+<p>The DEL subcommand MUST ONLY be sent to clients that have negotiated CAP version <code>302</code> or
+enabled the <code>cap-notify</code> capability.</p>
+<p>The DEL subcommand signals that the server no longer supports one or more capabilities that
+have been advertised. Upon receiving a <code>CAP DEL</code> message, the client MUST treat the listed
+capabilities as cancelled and no longer available. Clients SHOULD NOT send <code>CAP REQ</code>
+messages to cancel the capabilities in <code>CAP DEL</code>, as they have already been cancelled by
+the server.</p>
+<p>Servers MUST cancel any capability-specific behavior for a client after sending the
+<code>CAP DEL</code> message to the client.</p>
+<p>Clients MUST gracefully handle situations when the server removes support for any
+capability.</p>
+<p>The format of a <code>CAP DEL</code> message is:</p>
+
+<p>The last parameter is a space-separated list of capabilities that are no longer available.</p>
+     <h2>
+          <code>cap-notify</code> 
+     </h2>
+<p>The <code>cap-notify</code> capability indicates support for the <code>NEW</code> and <code>DEL</code> messages listed above.
+This capability MUST be implicitly enabled if the client requests <code>CAP LS</code> with a version
+of 302 or newer (<code>CAP LS 302</code>), as described in the <code>CAP LS</code> section above.</p>
+<p>Further, servers MUST NOT disable the <code>cap-notify</code> capability if the client requests
+<code>CAP LS</code> with a version of 302 or newer.</p>
+<p>When implicitly enabled via this mechanism, servers MAY list the <code>cap-notify</code> capability
+in <code>CAP LS</code> and <code>CAP LIST</code> responses. Clients MAY also request the capability with
+<code>CAP REQ</code>, and capable servers MUST accept and <code>CAP ACK</code> the request without side effects.
+This lets clients blindly enable this capability, regardless of it being implicitly
+enabled by the server.</p>
+<p>Clients that do not support CAP version 302 MAY request the <code>cap-notify</code> capability
+explicitly. Such clients MAY explicitly disable the capability, and servers MUST allow
+these clients to do so. This to ease the adaptation of new features.</p>
+<p>When enabled, the server MUST notify the client about all new capabilities and about
+existing capabilities that are no longer available using the <code>NEW</code> and <code>DEL</code> subcommands
+listed above.</p>
+     <h2>
+          Rules for naming capabilities 
+     </h2>
+<p>The full capability name MUST be treated as an opaque identifier.</p>
+<p>Capability names are case-sensitive, and MUST NOT start with a hyphen (<code>-</code>). Typical
+capability names SHOULD be lowercase, and use hyphens to separate words. For example:
+<code>echo-message</code>, <code>extended-join</code>, <code>invite-notify</code>, <code>draft/labeled-response</code>,
+<code>message-tags</code>.</p>
+<p>There are different types of capability names, which are described below.</p>
+     <h3>
+          Vendor-Specific capabilities 
+     </h3>
+<p>Names which contain a slash character (<code>/</code>) designate a vendor-specific capability namespace.</p>
+<p>These names are prefixed by a valid DNS domain name.</p>
+<p>For example: <code>znc.in/server-time</code>.</p>
+<p>In cases where the prefix contains non-ASCII characters, punycode MUST be used,
+e.g. <code>xn--e1afmkfd.org/foo</code>.</p>
+<p>Vendor-Specific capabilities should be submitted to the IRCv3 working group for consideration.</p>
+     <h3>
+          Draft capabilities 
+     </h3>
+<p>The <code>draft/</code> vendor namespace may be used when the working group is considering specifications.
+However, vendor names should be preferred.</p>
+<p>While capabilities are in draft status, they may need to be given a new identifier, to prevent
+clients from negotiating incompatible versions. When updating a draft capability name, the
+typical method is to add <code>-0.x</code> to the name, where <code>x</code> is a version number. For example:
+<code>draft/foo</code> would become <code>draft/foo-0.2</code>, and so on.</p>
+     <h3>
+          Standardised capabilities 
+     </h3>
+<p>Standardised capabilities have no vendor namespace, and are listed on the
+<a href='http://ircv3.net/registry#capabilities'>IRCv3 Capability Registry</a>. These capabilities
+also have one or more documents in the set of IRCv3 specifications describing how they work.</p>
+<p>The IRCv3 Working Group reserves the right to reuse names which have not been submitted to the
+registry. If you do not wish to submit your capability then you MUST use a vendor-specific name
+(see above).</p>
+     <h2>
+          Errata 
+     </h2>
+<p>Previous versions of this specification referred to a CAP CLEAR command, which has been removed
+because it is not useful.  We do not recommend implementing or supporting CAP CLEAR.  See
+<a href="https://github.com/ircv3/ircv3-specifications/issues/134">issue #134</a> for more information, including
+rationale for this clarification.</p>
+<p>Previous versions of this spec did not include specific references to re-enabling or re-disabling a
+capability in the CAP REQ subcommand section. This was clarified in later versions of the
+specification.</p>
+<p>Previous versions of this spec did not specify how to handle CAP LS when a server did not support
+any capabilities.  This was clarified to match CAP LIST, requiring a reply with an empty parameter.</p>
+<p>Previous versions of this spec did not specify that the full capability name MUST be treated as
+an opaque identifier. This was added to better suit real-world usage and to improve client
+resiliency.</p>
+<p>Previous versions of this spec defined ‘capability modifiers’. These are not in use by software and
+have been removed from this specification.</p>
+<p>Previous versions of this spec did not specify when the <code>&lt;name&gt;=&lt;value&gt;</code> format could be used. This
+was clarified to limit capability values to the <code>LS</code> and <code>NEW</code> subcommands.</p>
+<p>Previous versions of this spec did not link to the <code>cap-notify</code> specification (nor note the fact
+that it is automatically enabled for clients that enable CAP version 302). The specification now
+includes the <code>cap-notify</code> spec and lets authors know about the implicit enabling of this capability.</p>
+<p>Previous versions of this spec mistakenly missed <code>&lt;nick&gt;</code> between <code>CAP</code> and <code>NEW</code>/<code>DEL</code> subcommands,
+but had it in the examples anyway.</p>
+<p>Previous versions of this spec did not mention whether <code>NEW</code> and <code>DEL</code> can have values or not.</p>
+<p>Previous versions of this spec were missing clarification of client and server behaviour when the
+capability is implicitly enabled with CAP version <code>302</code> or newer.</p>
+<p>Previous versions of this spec listed that <code>CAP ACK</code> could be sent from the client to server, for
+capabilities that required extra client acknowledgement. This was removed since cap modifiers have
+been deprecated and removed (except for <code>-</code>, which has been specified in other ways).</p>
+<p>Previous versions of this spec listed connection registration in the middle. This section has been
+rewritten and placed near the front, now including examples of negotiating capabilities during
+initial registration.</p>
+<p>Previous versions of this spec included capability modifiers. These have been deprecated and removed
+from this specification (and have been as of ~2015 with capability negotiation 3.2).</p>
+<p>Previous versions of this spec recommended sending <code>CAP END</code> upon connection if the client didn’t
+want to perform CAP negotiation. This advice has been removed as sending only <code>CAP END</code> doesn’t
+make much sense in this case.</p>
+<p>Previous versions of this spec required that when sending <code>CAP NAK</code>, servers MUST have the final
+parameter (the capability list) consist of <em>“at least the first 100 characters of the capability list
+in the REQ subcommand which triggered the NAK”</em>. This was removed as it’s a bit arbitrary, already
+covered in the existing language, and honestly more likely to just confuse vendors.</p>
+<p>Previous versions of this spec did not mention how servers treat higher CAP LS versions. This was
+clarified so that if a client sends a higher version number than the server supports, they get the
+appropriate features.</p>
+<p>Previous versions of this spec did not mention how servers handle clients attempting to downgrade
+their CAP LS version. It has been clarified that clients MAY NOT downgrade this.</p>
+<p>Clarified that multiline LS and LIST replies must only be used for CAP 302.</p>
+<p>Previous versions of this spec did not state that capability names MUST NOT start with a hyphen.</p>
+<p>Previous versions of this spec did not state that space-separated capability lists may end with
+a trailing space.</p>
+<p>Previous versions of this spec did not give formats for commands other than <code>CAP NEW</code> and <code>CAP DEL</code>.</p>
+<p>Previous versions of this spec didn’t explicitly state that <code>CAP NEW</code> can update existing
+capabilities. This has been clarified and an example has been added.</p>
+   <p>Software supporting CAP: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ircat.xyz">Codename IRCat</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/evilnet/nefarious2">Nefarious IRCu</a>, <a href="https://plan.io/business-chat/">Planio Team Chat</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://github.com/BitchX/BitchX1.3">BitchX</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://github.com/emacs-circe/circe">Circe</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://konversation.kde.org">Konversation</a>, <a href="https://www.kvirc.net">KVIrc</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.thunderbird.net/">Mozilla Thunderbird</a>, <a href="https://pidgin.im/">Pidgin</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://srain.silverrainz.me">Srain</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=com.countercultured.irc4android">IRC for Android</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://git.sr.ht/~sircmpwn/ChatSharp">ChatSharp</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://metacpan.org/pod/Net::Async::IRC">Net::Async::IRC</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://github.com/itslukej/zirc">zIRC</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://bitlbee.org/">BitlBee</a>, <a href="https://github.com/hifi/heisenbridge">Heisenbridge (bouncer mode)</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/matrix-org/matrix-appservice-irc/">matrix-appservice-irc</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a>, <a href="https://github.com/42wim/matterbridge">Matterbridge</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+   <p>Software supporting CAP 302: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ircat.xyz">Codename IRCat</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://konversation.kde.org">Konversation</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.thunderbird.net/">Mozilla Thunderbird</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://srain.silverrainz.me">Srain</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://git.sr.ht/~sircmpwn/ChatSharp">ChatSharp</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://github.com/itslukej/zirc">zIRC</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://bitlbee.org/">BitlBee</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/matrix-org/matrix-appservice-irc/">matrix-appservice-irc</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a>, <a href="https://github.com/42wim/matterbridge">Matterbridge</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+   <p>Software supporting cap-notify: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://konversation.kde.org">Konversation</a>, <a href="https://www.kvirc.net">KVIrc</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.thunderbird.net/">Mozilla Thunderbird</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://srain.silverrainz.me">Srain</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://git.sr.ht/~sircmpwn/ChatSharp">ChatSharp</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://github.com/itslukej/zirc">zIRC</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+<h2>使用例</h2>
+<pre>Client: CAP LS 302
+Client: NICK dan
+Client: USER d * 0 :This is a really good name
+Server: CAP * LS :draft/example-1 draft/example-2
+Client: CAP END
+Server: 001 dan :Welcome to the Internet Relay Network dan
+...</pre>
+<pre>Client: CAP REQ multi-prefix
+Client: NICK dan
+Client: USER d * 0 :This is a really good name
+Server: CAP * ACK multi-prefix
+Client: CAP END
+Server: 001 dan :Welcome to the Internet Relay Network dan</pre>
+<pre>Client: CAP LS 302
+Client: NICK dan
+Client: USER d * 0 :This is a really good name
+Server: 001 dan :Welcome to the Internet Relay Network dan
+...</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/num-410-err_invalidcapcmd.html">ERR_INVALIDCAPCMD (410)</a> <span class="count">numeric 応答</span></li><li><a href="../item/cap-cap-notify.html">CAP: cap-notify</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-bot-mode.html">Bot Mode</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-channel-rename.html">Channel Renaming</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-capability-negotiation.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

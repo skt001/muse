@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypt | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ Encrypt</div>
+</header>
+<h1>Encrypt <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.13<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.Encrypt.md">spec/saori-ex/internal_crypto/internal_crypto.Encrypt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Encrypt</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>共通鍵暗号で暗号化する。</p>
+<ul>
+<li><strong>Argument1</strong>: アルゴリズム名（<a href="../item/spec__saori-ex__internal_crypto__internal_crypto_cipher.html">共通鍵暗号</a>を参照）</li>
+<li><strong>Argument2</strong>: key（既定の形式は<code>text</code>）</li>
+<li><strong>Argument3</strong>: data（既定の形式は<code>text</code>）</li>
+<li><strong>オプション</strong>: <code>--key-in=</code> / <code>--data-in=</code> / <code>--aad=</code>（追加認証データ。認証付き暗号だけ。<code>--aad-in=</code>、既定の形式は<code>text</code>） / <code>--iv=</code>（<code>--iv-in=</code>、既定の形式は<code>hex</code>） / <code>--pack=none</code> / <code>--out=</code>（既定は<code>base64</code>） / <code>--charset=</code></li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: Encrypt
+Argument1: aes-256-gcm
+Argument2: 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
+Argument3: secret message
+Argument4: --key-in=hex
+
+→ Result: （毎回違うbase64）</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto_cipher.html">共通鍵暗号（Encrypt / Decrypt）</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto_cipher.html">共通鍵暗号（Encrypt / Decrypt）</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Decrypt.html">Decrypt</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

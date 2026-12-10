@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEADLINE/2.0 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec.html">規格</a> ／ HEADLINE/2.0</div>
+</header>
+<h1>HEADLINE/2.0 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/headline.md">spec/headline.md</a></div>
+<h2>書式</h2>
+<div class="syntax">HEADLINE/2.0</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>最終変更：2013-08-07</p>
+<p>参考：<a href="http://usada.sakura.vg/contents/headlinesenser.html">HEADLINE/1.1</a>（外部サイト）</p>
+<h3 id="前書">前書</h3>
+<p>HEADLINE/2.0は、旧来仕様（1.1）の改訂版です。現在SSPのみ実装。</p>
+<p>主な変更は文字コード指定の追加です。</p>
+<h3 id="ヘッドラインの実体">ヘッドラインの実体</h3>
+<p>設定ファイル「descript.txt」とexecute 関数をエクスポートするdllファイルの2つが必要です。</p>
+<h3 id="dll">DLL</h3>
+<p><a href="../item/spec__dll.html">DLLのページ</a>を参照してください。</p>
+<h3 id="request-response-1-version取得">request - response 1: version取得</h3>
+<h4 id="request例">request例</h4>
+<pre><code>GET Version HEADLINE/2.0
+Charset: UTF-8
+Sender: SSP</code></pre>
+<h4 id="requestヘッダ詳細">requestヘッダ詳細</h4>
+<ul>
+<li><strong>Charset</strong>: 文字コード</li>
+<li><strong>Sender</strong>: イベント送信元</li>
+</ul>
+<h4 id="response例">response例</h4>
+<pre><code>HEADLINE/2.0 200 OK
+Charset: UTF-8
+Value: HeadlineModule 1.1</code></pre>
+<h4 id="responseヘッダ詳細">responseヘッダ詳細</h4>
+<ul>
+<li><strong>Charset</strong>: [省略可]文字コード。省略した場合は呼び出し側指定のもの。</li>
+<li><strong>Value</strong>: [省略可]バージョン文字列</li>
+</ul>
+<h3 id="request-response-2-ヘッドライン取得">request - response 2: ヘッドライン取得</h3>
+<h4 id="request例-1">request例</h4>
+<pre><code>GET Headline HEADLINE/2.0
+Charset: UTF-8
+Sender: SSP
+Option: url
+Path: C:\SSP\temp\ad9326dc37cb86a9.html</code></pre>
+<h4 id="requestヘッダ詳細-1">requestヘッダ詳細</h4>
+<ul>
+<li><strong>Charset</strong>: 文字コード</li>
+<li><strong>Sender</strong>: イベント送信元</li>
+<li><strong>Option</strong>: [省略可]応答で解析可能なオプション。カンマ区切りで列挙。<br> 現在urlのみ。responseのHeadlineヘッダの項参照。</li>
+<li><strong>Path</strong>: ヘッドライン解析対象ファイルパス（フルパス）。</li>
+</ul>
+<h4 id="response例-1">response例</h4>
+<pre><code>HEADLINE/2.0 200 OK
+Charset: UTF-8
+Headline: ほげほげ1
+Headline: ほげほげ2
+Headline: ほげほげ3
+Headline: ほげほげ4
+Headline: ほげほげ5</code></pre>
+<h4 id="responseヘッダ詳細-1">responseヘッダ詳細</h4>
+<ul>
+<li><strong>Charset</strong>: [省略可]文字コード。省略した場合は呼び出し側指定のもの。</li>
+<li><strong>RequestCharset</strong>: [省略可]次の呼び出し時に希望する文字コード。省略した場合はCharset。</li>
+<li><strong>Headline</strong>: ヘッドラインの内容。<br> 呼び出し時にOption: urlというふうに、Optionヘッダにurlが入っていた場合、URL拡張に対応しています。<br> その場合は、バイト値1区切りで、 内容[1]URL という形式で応答すると、ゴーストにURLも通知され、ゴースト側が対応していれば項目をクリックするとその詳細にジャンプ、等ができるかもしれません。<br> 尚、返却するのはさくらスクリプトの断片ではなく、タグは使えません。単なるプレーンテキストを返却します。</li>
+</ul>
+<h3 id="descripttxt">descript.txt</h3>
+<p><a href="../category/descript__headline.html">Headline設定のページ</a>を参照してください。</p>
+<h3 id="shiori-event">SHIORI Event</h3>
+<p>いずれも詳細は<a href="../category/shiori-event.html">SHIORI Eventのページ</a>を参照してください。</p>
+<ul>
+<li><strong><a href="../item/shiori-event__headline-rss__OnHeadlinesenseBegin.html">OnHeadlinesenseBegin</a></strong>: ヘッドラインセンス開始時。</li>
+<li><strong><a href="../item/shiori-event__headline-rss__OnHeadlinesense.OnFind.html">OnHeadlinesense.OnFind</a></strong>: 読みあげる内容があった時。</li>
+<li><strong><a href="../item/shiori-event__headline-rss__OnHeadlinesenseComplete.html">OnHeadlinesenseComplete</a></strong>: ヘッドラインセンス正常終了時。</li>
+<li><strong><a href="../item/shiori-event__headline-rss__OnHeadlinesenseFailure.html">OnHeadlinesenseFailure</a></strong>: ヘッドラインセンス失敗時。</li>
+</ul>
+<h3 id="補足">補足</h3>
+<p>GET Headlineは2回呼ばれます。1回目は古いファイルに対して、2回目は新しいファイルに対してです。ただし古-\&gt;新の順番は実装によっては順番が逆になる可能性がありますので、順番に依存するような処理は組んではいけません。</p>
+<p>デバッグ中など、常に表示したい場合（no updateにならない）は、descript.txtにalwaysdisplay,1と書いてみてください（デバッグ終了後に必ず消す事）。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__dll.html">DLL共通仕様</a> <span class="count">規格</span></li><li><a href="../item/shiori-event__headline-rss__OnHeadlinesenseBegin.html">OnHeadlinesenseBegin</a> <span class="count">ヘッドライン/RSSセンスイベント</span></li><li><a href="../item/shiori-event__headline-rss__OnHeadlinesense.OnFind.html">OnHeadlinesense.OnFind</a> <span class="count">ヘッドライン/RSSセンスイベント</span></li><li><a href="../item/shiori-event__headline-rss__OnHeadlinesenseComplete.html">OnHeadlinesenseComplete</a> <span class="count">ヘッドライン/RSSセンスイベント</span></li><li><a href="../item/shiori-event__headline-rss__OnHeadlinesenseFailure.html">OnHeadlinesenseFailure</a> <span class="count">ヘッドライン/RSSセンスイベント</span></li><li><a href="../category/spec.html">規格</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__dll.html">DLL共通仕様</a></span><span><a href="../category/spec.html">目次へ</a></span><span>次: <a href="../item/spec__plugin.html">PLUGIN/2.0</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

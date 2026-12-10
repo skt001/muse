@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![set,tasktrayicon,ファイル名.ico,テキスト(,--duration=待機時間(,--runcount=繰り返し回数)(,--interval=再生間隔))] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__event.html">イベントコマンド</a> ／ \![set,tasktrayicon,ファイル名.ico,テキスト(,--duration=待機時間(,--runcount=繰り返し回数)(,--interval=再生間隔))]</div>
+</header>
+<h1><code>\![set,tasktrayicon,ファイル名.ico,テキスト(,--duration=待機時間(,--runcount=繰り返し回数)(,--interval=再生間隔))]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> イベントコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ イベントコマンド<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/event/bang-set-tasktrayicon-.ico-duration-eq-runcount-eq.md">list/sakura-script/event/bang-set-tasktrayicon-.ico-duration-eq-runcount-eq.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![set,tasktrayicon,ファイル名.ico,テキスト(,--duration=待機時間(,--runcount=繰り返し回数)(,--interval=再生間隔))]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>set</code></td></tr><tr><td><code>tasktrayicon</code></td></tr><tr><td><code>ファイル名.ico</code></td></tr><tr><td><code>テキスト(</code></td></tr><tr><td><code>--duration=待機時間(</code></td></tr><tr><td><code>--runcount=繰り返し回数)(</code></td></tr><tr><td><code>--interval=再生間隔))</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>指定したアイコンファイルを通知領域（タスクトレイ）のアイコンに適用する。<br>
+ファイル名には、[実行したゴーストのフォルダ]から、または[実行したゴーストのフォルダ]/ghost/masterからの相対パスが使用可能。<br>
+テキストはアイコンにマウスを重ねたときの表示、省略可。デフォルトでは「SSP/Emily/Phase4.5」など、SSP/[起動中のゴースト名]。<br>
+--duration=待機時間(ms)を指定すると、アイコンをアニメーションさせることができる。この時、ファイル名.icoを指定すると、ファイル名00.ico・ファイル名01.ico…のように後ろの数字順に複数読み込んで、指定した待機時間（ミリ秒）ごとにアニメーション表示する。 [SSP 2.5.58～]<br>
+さらに --runcount を指定するとアニメーションの繰り返し回数を設定できる。指定がない場合は無限に繰り返す。 [SSP 2.5.59～]</p>
+<h3 id="アニメーション画像の指定">アニメーション画像の指定</h3>
+<p>ファイル名には .ico のほか、アニメーション画像（ANI・GIF・APNG・WebP）や静止画（PNGなど）も指定できる。連番の.icoを用意しなくても、画像1枚でアニメーションさせられる。 [SSP 2.9.40～]</p>
+<ul>
+<li>アニメーション画像はファイルに入っている各コマの待ち時間とループ回数のとおりに動く。--duration は不要。</li>
+<li>--duration=待機時間(ms)を指定すると、全コマの待ち時間をその値に上書きする（下限は50ミリ秒）。</li>
+<li>コマ画像は通知領域のアイコンの大きさに縮小して使う（表示倍率100%で16px角、150%で24px角、200%で32px角。表示倍率が変わると、新しい大きさで作り直す）。正方形でない画像は比率を保ったまま中央に収める。</li>
+<li>.ico（連番を含む）は従来どおり、--duration を指定したときだけアニメーションする。</li>
+<li>この指定はSSPのみで使える。他のベースウェアは .ico しか読めない。</li>
+</ul>
+<h3 id="再生のしかた">再生のしかた</h3>
+<p>--interval=再生間隔 で、アニメーションが動くタイミングを指定できる（SSPのみ）。語は surfaces.txt の<a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバル</a>と同じ。 [SSP 2.9.40～]</p>
+<table><thead><tr><th>再生間隔</th><th>動き</th></tr></thead><tbody><tr><td>always</td><td>止まらず無限に繰り返す。ファイルが持つループ回数は無視する。</td></tr><tr><td>runonce</td><td>1回再生して止まる。</td></tr><tr><td>runcount,N</td><td>N回再生して止まる。--runcount=N と同じ。</td></tr><tr><td>never</td><td>再生しない。1コマ目で止まっている。</td></tr><tr><td>rarely</td><td>毎秒4分の1の確率で1回再生する。</td></tr><tr><td>sometimes</td><td>毎秒2分の1の確率で1回再生する。</td></tr><tr><td>random,N</td><td>毎秒N分の1の確率で1回再生する。Nを省略すると2。</td></tr><tr><td>periodic,N</td><td>再生が終わってからN秒ごとに1回再生する。Nを省略すると1。</td></tr></tbody></table>
+<ul>
+<li>どれも再生が終わったら最後のコマで止まる（surfaces.txtのアニメーションと同じ）。random・periodic・rarely・sometimes は最初は1コマ目で止まっていて、再生のたびに1コマ目から始まる。再生のあと先頭の絵に戻したいときは、最後のコマを先頭と同じ絵にしておく。</li>
+<li>--interval を指定しないときは、--runcount があればそれに従い、なければファイルが持つループ回数に従う（ANI は無限。GIF は NETSCAPE 拡張が無ければ1回で止まる）。連番の.icoは無限。</li>
+<li>--interval と --runcount の両方を指定したら --interval が優先される。ただし random・periodic・rarely・sometimes では、1回の再生あたりの繰り返し回数として --runcount が使われる（指定がなければ1回）。</li>
+<li><code>--interval=random,5</code> のようにカンマで区切って書ける（<code>--interval=random:5</code> とも書ける）。</li>
+<li>指定した --duration・--runcount・--interval はゴーストの最小化・復帰のあとも保たれる。アイコンを既定に戻すときは、ファイル名を空にして <code>\![set,tasktrayicon,]</code> と実行する（テキストは戻らない）。テキストも含めて戻すときは、下の <code>--reset</code> を使う。</li>
+</ul>
+<h3 id="指定をすべて取り消す-reset">指定をすべて取り消す（--reset）</h3>
+<p><code>\![set,tasktrayicon,--reset]</code> のように、ファイル名の代わりに --reset を書くと、このタグで指定したものをすべて取り消して、descript.txt の指定に戻す。 [SSP 2.9.40～]</p>
+<ul>
+<li>ファイル名・テキスト・--duration・--runcount・--interval が取り消される。</li>
+<li>アイコンは descript.txt の<a href="../item/descript__ghost__descript-txt__icon.html">icon</a>（最小化中は<a href="../item/descript__ghost__descript-txt__icon.minimize.html">icon.minimize</a>）に、テキストは既定の「SSP/[起動中のゴースト名]」（最小化中は「SSP[Minimize]/[起動中のゴースト名]」）に戻る。</li>
+<li>--reset のあとに書いた引数は無視される。</li>
+<li>ファイル名を空にした <code>\![set,tasktrayicon,]</code> はアイコンだけを戻し、このタグで指定したテキストはそのまま残る。</li>
+</ul>
+<p>descript.txtの<a href="../item/descript__ghost__descript-txt__icon.html">icon</a>・<a href="../item/descript__ghost__descript-txt__icon.minimize.html">icon.minimize</a>で指定したアイコンも同じようにアニメーションさせられる（再生のしかたは<a href="../item/descript__ghost__descript-txt__icon.interval.html">icon.interval</a>・<a href="../item/descript__ghost__descript-txt__icon.minimize.interval.html">icon.minimize.interval</a>で指定する）。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![set,tasktrayicon,normal.ico,ゴースト/通常モード]アイコンを[実行したゴーストのフォルダ]/ghost/masterにあるnormal.icoにし、マウスオン時のメッセージを「ゴースト/通常モード」に変更する。</code></pre>
+<pre><code class="language-sakurascript">\![set,tasktrayicon,alert.gif,通知あり,--interval=periodic,10]アイコンを alert.gif のアニメーションにし、再生が終わるたびに10秒待ってからもう一度再生する。</code></pre>
+<pre><code class="language-sakurascript">\![set,tasktrayicon,--reset]このタグで指定したアイコンとテキストをすべて取り消して、descript.txtの指定に戻す。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバル</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__ghost__descript-txt__icon.html">icon,ファイル名</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__icon.minimize.html">icon.minimize,ファイル名</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__icon.interval.html">icon.interval,再生間隔</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__icon.minimize.interval.html">icon.minimize.interval,再生間隔</a> <span class="count">descript.txt</span></li><li><a href="../category/sakura-script__event.html">イベントコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__event__bang-set-wallpaper.html"><code>\![set,wallpaper,ファイル名,オプション]</code></a></span><span><a href="../category/sakura-script__event.html">目次へ</a></span><span>次: <a href="../item/sakura-script__event__bang-set-trayballoon.html"><code>\![set,trayballoon,オプション,オプション,オプション...]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

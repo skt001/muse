@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTF8ONLY ISUPPORT token | IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC BOT 運用リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ UTF8ONLY ISUPPORT token</div></header>
+<h1>UTF8ONLY ISUPPORT token <span class="tag">[BOT 運用]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>区別:</strong> 混合（方向は仕様・具体は運用）<br>
+<strong>対応する要素:</strong> <a href="../../irc-reference/item/ext-extensions-utf8-only.html">IRC リファレンスの項目</a></div>
+<h2>書式</h2>
+<div class="syntax"><pre>Client: PRIVMSG #ircv3 :&lt;non-utf-8 message&gt;
+Server: FAIL PRIVMSG INVALID_UTF8 :Message rejected, your IRC software MUST use UTF-8 encoding on this network</pre></div>
+<h2>判断</h2>
+<table><tr><th>方向</th><th>扱い</th></tr><tr><td>クライアント発（下流 → BOT → 上流）</td><td>変換する</td></tr><tr><td>サーバー発（上流 → BOT → 下流）</td><td>変換する</td></tr></table>
+<h2>根拠・理由</h2>
+<p>utf8-only 仕様はサーバーが無効 UTF-8 を拒否する規定です。</p>
+<h2>変換の内容</h2>
+<p>UTF8ONLY の広告と無効 UTF-8 への FAIL 応答は下流接続向けに BOT が行います。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../../irc-reference/item/ext-extensions-utf8-only.html">UTF8ONLY ISUPPORT token</a> <span class="count">IRC リファレンス</span></li><li><a href="../item/feature-advertisement.html">Feature Advertisement（機能広告）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/isupport-utf8only.html">UTF8ONLY パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-userhost-in-names.html">userhost-in-names Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-webirc.html">WebIRC Extension</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

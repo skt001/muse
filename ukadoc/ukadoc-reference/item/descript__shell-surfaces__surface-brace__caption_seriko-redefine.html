@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERIKOの旧定義と新定義について | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ SERIKOの旧定義と新定義について</div>
+</header>
+<h1>SERIKOの旧定義と新定義について <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/caption_seriko-redefine.md">descript/shell-surfaces/surface-brace/caption_seriko-redefine.md</a></div>
+<h2>書式</h2>
+<div class="syntax">SERIKOの旧定義と新定義について</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="serikoの新定義と旧定義とは">SERIKOの新定義と旧定義とは</h3>
+<p>本家伺か（MATERIA）の開発末期のバージョンで、surfaces.txtへのSERIKO（アニメーション）に関する設定書式に変更がありました。<br>
+これについて<a href="http://usada.sakura.vg/contents/seriko.html">本家仕様書</a>にあるSERIKO/1.x系の従来書式の事を旧定義、対する公式にドキュメント化されないままとなった新たな書式（SERIKO/2.0）のことを新定義と呼ぶ事があります。</p>
+<p>なお、<em>これとは全く別に</em>、MATERIA開発終了後にSSPなどがsufraces.txtの書式について独自に追加した記法などがあります（例えばsurface.appendや、surface1-9といった範囲指定）。<br>
+これを含めて新定義と呼ぶ人や文献があるかもしれませんが、少なくともukadocで言う新旧定義はあくまでそのような用法ではなく、SERIKOの書式についての言葉である点に注意してください。</p>
+<h3 id="新定義と旧定義の違い">新定義と旧定義の違い</h3>
+<p>新定義における書式の変更点は以下の四つです。</p>
+<ol>
+<li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">SERIKO関連の定義行</a>を全て「animation」の語からはじめるように変更。</li>
+<li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">pattern定義行</a>のパラメータの順序が変更された（描画メソッド指定を先頭に移動）。</li>
+<li>pattern定義のウェイトパラメータの単位が、10ミリ秒から1ミリ秒に変更された。</li>
+<li>描画メソッドの<a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__alternativestart.html">alternativestart</a>で、ID指定の括弧が[]から()に変更された。</li>
+</ol>
+<p>これに加え、descriptブレスを設けて「<a href="../item/descript__shell-surfaces__descript-brace__version.html">version,1</a>」の定義を行うことが必要です。</p>
+<p>以下は<em>同じ定義内容</em>の旧定義と新定義の例です。</p>
+<pre><code>// 旧定義
+surface1
+{
+0interval,rarely
+0pattern0,0,0,alternativestart,[1,2]
+
+1interval,never
+1pattern0,101,70,overlay,200,100
+1pattern1,102,70,overlay,200,100
+1pattern2,101,70,overlay,200,100
+1pattern3,-1,70,overlay,0,0
+
+2interval,never
+2pattern0,101,70,overlay,200,100
+2pattern1,102,70,overlay,200,100
+2pattern2,101,70,overlay,200,100
+2pattern3,-1,70,overlay,0,0
+2pattern4,101,70,overlay,200,100
+2pattern5,102,70,overlay,200,100
+2pattern6,101,70,overlay,0,0
+2pattern7,-1,70,overlay,0,0
+}</code></pre>
+<pre><code>// 新定義
+surface1
+{
+animation0.interval,rarely
+animation0.pattern0,alternativestart,(1,2)
+
+animation1.interval,never
+animation1.pattern0,overlay,101,700,200,100
+animation1.pattern1,overlay,102,700,200,100
+animation1.pattern2,overlay,101,700,200,100
+animation1.pattern3,overlay,-1,700,0,0
+
+animation2.interval,never
+animation2.pattern0,overlay,101,700,200,100
+animation2.pattern1,overlay,102,700,200,100
+animation2.pattern2,overlay,101,700,200,100
+animation2.pattern3,overlay,-1,700,0,0
+animation2.pattern4,overlay,101,700,200,100
+animation2.pattern5,overlay,102,700,200,100
+animation2.pattern6,overlay,101,700,200,100
+animation2.pattern7,overlay,-1,700,0,0
+}</code></pre>
+<ul>
+<li>アニメーションID</li>
+<li>パターンID</li>
+<li>サーフェスID</li>
+<li>描画メソッド</li>
+<li>ウェイト</li>
+<li>x座標</li>
+<li>y座標</li>
+</ul>
+<p>先頭が「animation」から始まるようになった他、ウェイトの数値が10倍になっていること、描画メソッドの指定がパラメータの先頭に移動したことに注意してください。<br>
+またalternativestartは[]が()に変更されているほか、alternativestartの場合無視されるパラメータである「サーフェスID」「ウェイト」について、旧定義ではダミーの数値0を書いていたのに対し、新定義では描画メソッドが先頭に移動した関係から、「合成位置x,y」含めて丸ごと省略できていることもわかるかと思います。</p>
+<h3 id="新定義で記述する利点">新定義で記述する利点</h3>
+<ul>
+<li>SSPが独自に追加した設定（このページにある項目で<img src="../assets/image/icon_m.png" alt="Materia" loading="lazy">の表示がなく<img src="../assets/image/icon_s.png" alt="SSP" loading="lazy">の表示のみがあるもの）については、旧定義で書かれる事が想定されていない場合があります。<br> 今後追加されるあらゆる設定にも同様の事がいえます。<br> こうした設定を利用する場合は、新定義で記述することが望ましいでしょう（旧定義だと正常動作しない可能性がある）。<br> その場合、新旧定義を混在させるとエラーとなるので、新定義に統一する必要があります。</li>
+<li>ウェイトの単位が10msから1msに変更され、より細やかな設定が可能になります。</li>
+<li>また上例で見た通り、描画メソッドがパラメータの先頭に移動した事で、startやalternativestartのような特殊な描画メソッドで無視されるパラメータが綺麗に省略されることも利点かもしれません。</li>
+<li>他に、「animation」の語句が明示される事で、SERIKOに関する定義のまとまりが強調され、よりその行の意味が解りやすくなる面もあるかもしれませんが、およそ見やすさというものは慣れや個人差によるところが大であり、旧定義の方が親しんでいるし見やすいというのも自然な感じ方です。</li>
+</ul>
+<p>以上のような点にメリットを感じない場合、SSPのみでの対応を考えるなら必ずしも移行する意味はないかもしれません。</p>
+<p>なお、UKADOCでは基本的にSERIKOに関しては新定義で記述を行っているため、旧定義の記述で書きたい場合は上記を参考に適宜読み替えてください。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval,インターバル</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__alternativestart.html">alternativestart,(ID1,ID2...)</a> <span class="count">surfaceブレス \&gt; 描画メソッド</span></li><li><a href="../item/descript__shell-surfaces__descript-brace__version.html">version,\*</a> <span class="count">descriptブレス</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え（MAYUNA）</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__caption_surfacebraceid.html">surface\*ブレスで可能なID指定</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

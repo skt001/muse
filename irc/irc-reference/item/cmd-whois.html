@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHOIS コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ WHOIS コマンド</div></header>
+<h1>WHOIS コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> WHOIS<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#whois-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: WHOIS
+  Parameters: [&lt;target&gt;] &lt;nick&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>[&lt;target&gt;] &lt;nick&gt;</code></li></ul>
+<h2>説明</h2>
+<p>This command is used to query information about a particular user.
+The server SHOULD answer this command with numeric messages with information about the nick.</p>
+
+<p>The server SHOULD end its response (to a syntactically well-formed client message) with <a href="../item/num-318-rpl_endofwhois.html"><code>RPL_ENDOFWHOIS</code></a>, even if it did not send any other numeric message. This allows clients to stop waiting for new numerics. In exceptional error conditions, servers MAY not reply to a <code>WHOIS</code> command. Clients SHOULD implement a hard timeout to avoid waiting for a reply which won’t come.</p>
+
+<p>Client MUST NOT not assume all numeric messages are sent at once, as server can interleave other messages before the end of the WHOIS response.</p>
+
+<p>If the <code>&lt;target&gt;</code> parameter is specified, it SHOULD be a server name or the nick of a user. Servers SHOULD send the query to a specific server with that name, or to the server <code>&lt;target&gt;</code> is connected to, respectively.
+Typically, it is used by clients who want to know how long the user in question has been idle (as typically only the server the user is directly connected to knows that information, while everything else this command returns is globally known).</p>
+
+<p>The following numerics MAY be returned as part of the whois reply:</p>
+
+<ul>
+  <li>
+<a href="../item/num-401-err_nosuchnick.html"><code>ERR_NOSUCHNICK</code></a> <code>(401)</code>
+</li>
+  <li>
+<a href="../item/num-402-err_nosuchserver.html"><code>ERR_NOSUCHSERVER</code></a> <code>(402)</code>
+</li>
+  <li>
+<a href="../item/num-431-err_nonicknamegiven.html"><code>ERR_NONICKNAMEGIVEN</code></a> <code>(431)</code>
+</li>
+  <li>
+<a href="../item/num-276-rpl_whoiscertfp.html"><code>RPL_WHOISCERTFP</code></a> <code>(276)</code>
+</li>
+  <li>
+<a href="../item/num-307-rpl_whoisregnick.html"><code>RPL_WHOISREGNICK</code></a> <code>(307)</code>
+</li>
+  <li>
+<a href="../item/num-311-rpl_whoisuser.html"><code>RPL_WHOISUSER</code></a> <code>(311)</code>
+</li>
+  <li>
+<a href="../item/num-312-rpl_whoisserver.html"><code>RPL_WHOISSERVER</code></a> <code>(312)</code>
+</li>
+  <li>
+<a href="../item/num-313-rpl_whoisoperator.html"><code>RPL_WHOISOPERATOR</code></a> <code>(313)</code>
+</li>
+  <li>
+<a href="../item/num-317-rpl_whoisidle.html"><code>RPL_WHOISIDLE</code></a> <code>(317)</code>
+</li>
+  <li>
+<a href="../item/num-319-rpl_whoischannels.html"><code>RPL_WHOISCHANNELS</code></a> <code>(319)</code>
+</li>
+  <li>
+<a href="../item/num-320-rpl_whoisspecial.html"><code>RPL_WHOISSPECIAL</code></a> <code>(320)</code>
+</li>
+  <li>
+<a href="../item/num-330-rpl_whoisaccount.html"><code>RPL_WHOISACCOUNT</code></a> <code>(330)</code>
+</li>
+  <li>
+<a href="../item/num-338-rpl_whoisactually.html"><code>RPL_WHOISACTUALLY</code></a> <code>(338)</code>
+</li>
+  <li>
+<a href="../item/num-378-rpl_whoishost.html"><code>RPL_WHOISHOST</code></a> <code>(378)</code>
+</li>
+  <li>
+<a href="../item/num-379-rpl_whoismodes.html"><code>RPL_WHOISMODES</code></a> <code>(379)</code>
+</li>
+  <li>
+<a href="../item/num-671-rpl_whoissecure.html"><code>RPL_WHOISSECURE</code></a> <code>(671)</code>
+</li>
+  <li>
+<a href="../item/num-301-rpl_away.html"><code>RPL_AWAY</code></a> <code>(301)</code>
+</li>
+</ul>
+
+<p>Servers typically send some of these numerics only to the client itself and to servers operators, as they contain privacy-sensitive information that should not be revealed to other users.</p>
+
+<p>Server implementers wishing to send information not covered by these numerics may send other vendor-specific numerics, such that:</p>
+
+<ul>
+  <li>the first and second parameters MUST be the client’s nick, and the target nick, and</li>
+  <li>the last parameter SHOULD be designed to be human-readable, so that user interfaces can display unknown numerics</li>
+</ul>
+
+<p>Additionally, server implementers should consider submitting these to <a href="https://ircv3.net/">IRCv3</a> for standardization, if relevant.</p>
+
+<h4>
+Optional extensions</h4>
+
+<p>This section describes extension to the common <code>WHOIS</code> command above.
+They exist mainly on historical servers, and are rarely implemented, because of resource usage they incur.</p>
+
+<ul>
+  <li>
+    <p>Servers MAY allow more than one target nick.
+They can advertise the maximum the number of target users per <code>WHOIS</code> command via the <a href="../item/isupport-targmax.html"><code>TARGMAX</code></a> <code>RPL_ISUPPORT</code> parameter, and silently drop targets if the number of targets exceeds the limit.</p>
+  </li>
+  <li>
+    <p>Servers MAY allow wildcards in <code>&lt;nick&gt;</code>. Servers who do SHOULD reply with information about all matching nicks. They may restrict what information is available in this case, to limit resource usage.</p>
+  </li>
+  <li>
+    <p>IRCv3 <a href="https://ircv3.net/specs/extensions/multi-prefix"><code>multi-prefix</code> Extension</a></p>
+  </li>
+</ul>
+
+<h4>
+Examples</h4>
+<p>Reply Example:</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>[&lt;target&gt;] &lt;nick&gt;</code>。RFC 1459: <code>[&lt;server&gt;] &lt;nickmask&gt;[,&lt;nickmask&gt;[,...]]</code>。RFC 2812: <code>[ &lt;target&gt; ] &lt;mask&gt; *( &quot;,&quot; &lt;mask&gt; )</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  WHOIS val                     ; request information on user &quot;val&quot;
+  WHOIS val val                 ; request information on user &quot;val&quot;,
+                                from the server they are on
+  WHOIS calcium.libera.chat val ; request information on user &quot;val&quot;,
+                                from server calcium.libera.chat</pre>
+<pre>  :calcium.libera.chat 311 val val ~val limnoria/val * :Val
+  :calcium.libera.chat 319 val val :#ircv3 #libera +#limnoria
+  :calcium.libera.chat 319 val val :#weechat
+  :calcium.libera.chat 312 val val calcium.libera.chat :Montreal, CA
+  :calcium.libera.chat 671 val val :is using a secure connection [TLSv1.3, TLS_AES_256_GCM_SHA384]
+  :calcium.libera.chat 317 val val 657 1628028154 :seconds idle, signon time
+  :calcium.libera.chat 330 val val pinkieval :is logged in as
+  :calcium.libera.chat 318 val val :End of /WHOIS list.</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/isupport-targmax.html">TARGMAX パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-who.html">WHO コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-whowas.html">WHOWAS コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-whois.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

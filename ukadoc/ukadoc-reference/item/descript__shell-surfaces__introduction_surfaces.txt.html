@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>surfaces.txt | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces.html">Shell設定 - surfaces.txt</a> ／ surfaces.txt</div>
+</header>
+<h1>surfaces.txt <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ Shell設定 - surfaces.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/introduction_surfaces.txt.md">descript/shell-surfaces/introduction_surfaces.txt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">surfaces.txt</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>シェルの各種定義を行うためのファイル。基本的に全て省略可。必要なものだけ書く。<br>
+例えば各サーフェス（表情・パーツ・コマ・着せ替えパーツ）へのアニメーション、当り判定、画像の合成などの設定はここで行う。<br>
+またサーフェスIDに対して別名（エイリアス）を与えたい場合もここで設定できる。<br>
+SSPではその他にも、当り判定にカーソルを乗せ続けた時に表示されるツールチップや、カーソル表示の変更などの設定も行える。</p>
+<p>一方で、シェル名、シェル作者名などのシェルの基本情報に関する設定や、着せ替えのオーナードローメニュー（右クリックメニュー）の表示設定などはここではなく<a href="../category/descript__shell.html">descript.txt</a>で行うので注意。</p>
+<h3 id="基本の書式">基本の書式</h3>
+<p>基本的にほとんどの設定が<em>省略可能</em>であり、必要に応じて各設定を行えばよい。</p>
+<p>設定は、書くとすれば必ず一行目に書く必要がある<a href="../item/descript__shell-surfaces__file__charset.html">charset</a>の他は、それぞれ「\{」と「\}」で囲まれた各ブレス内に記述する（各ブレスについてはこのページ内のそれぞれの項目参照）。</p>
+<p>「\{」および「\}」はそれのみが書かれた行として存在する必要があり、例えば「surface1 \{」のようにブレス名に続けて書く事はできない。</p>
+<pre><code>ブレス名
+{
+// 設定内容
+}</code></pre>
+<p>ブレス名、\{\}、各設定として認識されない行はすべてコメント行として扱われる。慣例的には行頭を「//」から始める。</p>
+<p>各行インデント可。</p>
+<p>SSPのみ「surfaces\<em>\</em>\<em>.txt（\</em>\<em>\</em>は任意の文字列）」という名前のテキストファイルは全て読み込まれ、surfaces.txtと同様に扱われる。読み込み対象となるファイルが複数ある場合、読み込まれる順序はファイル名順となる。</p>
+<p>なお、複数のsurfaces\<em>\</em>\*.txtを用意した場合、<a href="../item/descript__shell-surfaces__descript-brace__introduction_descriptbrace.html">descriptブレス</a>の設定（および<a href="../item/descript__shell-surfaces__file__charset.html">charset</a>）はそれぞれのファイルに設定する必要がある（逆に言うとそれぞれのファイルで異なる設定が可能）。</p>
+<h2>使用例</h2>
+<pre><code>charset,Shift_JIS
+
+descript
+{
+version,1
+}
+
+surface0
+{
+animation0.interval,sometimes
+animation0.pattern0,overlay,101,100,168,67
+animation0.pattern1,overlay,100,100,168,67
+animation0.pattern2,overlay,101,100,168,67
+animation0.pattern3,overlay,-1,100,168,67
+}
+
+surface1
+{
+element0,overlay,body0.png,0,0
+element1,overlay,face1.png,0,0
+}
+
+surface10
+{
+collision0,40,56,95,90,Head
+
+sakura.balloon.offsetx,80
+sakura.balloon.offsety,-100
+kero.balloon.offsetx,-30
+kero.balloon.offsety,20
+}
+
+// SSPのみで有効な記法 ←このようにコメント行は//から始める
+surface.append0-9
+{
+collision0,188,25,252,63,Head
+collision1,190,92,236,118,Face
+collision2,180,191,220,222,Bust
+collision3,154,311,248,362,Skirt
+}</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__file__charset.html">charset,文字コード</a> <span class="count">surfaces.txt または surfaces\*\*.txt(SSPのみ)</span></li><li><a href="../item/descript__shell-surfaces__descript-brace__introduction_descriptbrace.html">descriptブレス記述例</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces.html">Shell設定 - surfaces.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell__descript-txt__note-1.html">補足</a></span><span><a href="../category/descript__shell-surfaces.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__file__charset.html">charset,文字コード</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

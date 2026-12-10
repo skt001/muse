@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOTP | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ TOTP</div>
+</header>
+<h1>TOTP <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.13<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.TOTP.md">spec/saori-ex/internal_crypto/internal_crypto.TOTP.md</a></div>
+<h2>書式</h2>
+<div class="syntax">TOTP</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>時刻ベースのワンタイムパスワード（RFC 6238。2段階認証のアプリが出す数字）を求める。桁数に満たなければ先頭を0で埋める。</p>
+<ul>
+<li><strong>Argument1</strong>: key（既定の形式は<code>base32</code>。認証アプリに登録する秘密鍵の文字列）</li>
+<li><strong>オプション</strong>: <code>--key-in=</code> / <code>--digits=</code>（既定は6。6～10） / <code>--period=</code>（秒。既定は30。1～86400）（範囲の外は400 <code>out of range</code>） / <code>--digest=</code>（既定は<code>sha1</code>。<code>md5</code>は使えず、400 <code>unsupported algorithm</code>） / <code>--time=</code>（日時。<a href="../category/spec__saori-ex__internal_time.html">internal_time</a>の日時の引数と同じ書き方で、ゾーンの無いものはOSのタイムゾーンの時刻。既定は現在時刻） / <code>--charset=</code></li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: TOTP
+Argument1: GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ
+Argument2: --time=59
+Argument3: --digits=8
+
+→ Result: 94287082</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Unprotect.html">Unprotect</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto_pkey.html">公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Tags | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Message Tags</div></header>
+<h1>Message Tags <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/message-tags<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/message-tags">IRCv3: Message Tags</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>&lt;message&gt;       ::= [&#x27;@&#x27; &lt;tags&gt; &lt;SPACE&gt;] [&#x27;:&#x27; &lt;prefix&gt; &lt;SPACE&gt; ] &lt;command&gt; [params] &lt;crlf&gt;
+&lt;tags&gt;          ::= &lt;tag&gt; [&#x27;;&#x27; &lt;tag&gt;]*
+&lt;tag&gt;           ::= &lt;key&gt; [&#x27;=&#x27; &lt;escaped_value&gt;]
+&lt;key&gt;           ::= [ &lt;client_prefix&gt; ] [ &lt;vendor&gt; &#x27;/&#x27; ] &lt;key_name&gt;
+&lt;client_prefix&gt; ::= &#x27;+&#x27;
+&lt;key_name&gt;      ::= &lt;non-empty sequence of ascii letters, digits, hyphens (&#x27;-&#x27;)&gt;
+&lt;escaped_value&gt; ::= &lt;sequence of zero or more utf8 characters except NUL, CR, LF, semicolon (`;`) and SPACE&gt;
+&lt;vendor&gt;        ::= &lt;host&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012-2014 Alexey Sokolov &lt;alexey-irc@asokolov.org&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012 Stéphan Kochen &lt;stephan@kochen.nl&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012 Kyle Fuller &lt;inbox@kylefuller.co.uk&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2016 Kiyoshi Aman &lt;kiyoshi.aman@gmail.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2016-2019 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>Message tags are a mechanism for adding additional metadata on a per-message basis. This is achieved via an extension to the protocol message format, enabled via capability negotiation.</p>
+<p>Tags are simple keys that MAY have optional string data as values.</p>
+<p>Tagged messages can be sent by both servers and clients. The usage of individual tags are specified in their own documents.</p>
+     <h2>
+          Format 
+     </h2>
+<p>The message pseudo-BNF, as defined in <a href="http://tools.ietf.org/html/rfc1459#section-2.3.1">RFC 1459, section 2.3.1</a> is extended as follows:</p>
+
+<p>The ordering of tags is not meaningful.</p>
+<p>Individual tag keys MUST only be used a maximum of once per message. Implementations receiving messages with more than one occurrence of a tag key name SHOULD disregard all but the final occurrence.</p>
+<p>Implementations MUST treat tag key names as case-sensitive opaque identifiers and MUST NOT perform any validation that would reject the message if an invalid tag key name is used. This allows future modifications to the tag key name format.</p>
+<p>Tag values MUST be encoded as UTF8. This ensures a shared interoperable baseline for data exchange. If tag values are encountered that cannot be decoded as UTF8, implementations MAY drop the value entirely but SHOULD NOT substitute replacement bytes in place of invalid data, which can result in collisions.</p>
+<p>Implementations MUST interpret empty tag values (e.g. <code>foo=</code>) as equivalent to missing tag values (e.g. <code>foo</code>). Specifications MUST NOT differentiate meaning between tags with empty and missing values. Implementations MAY normalise tag values by converting the empty form to the missing form, but MUST NOT convert values from missing to empty, to prevent size limit issues.</p>
+     <h3>
+          Escaping values 
+     </h3>
+<p>The mapping between characters in tag values and their representation in <code>&lt;escaped value&gt;</code> is defined as follows:</p>
+<table>
+<thead>
+   <tr>
+     <th>Character</th>
+     <th>Sequence in <code>&lt;escaped value&gt;</code></th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>;</code> (semicolon)</td>
+     <td><code>\:</code> (backslash and colon)</td>
+   </tr>
+   <tr>
+     <td><code>SPACE</code></td>
+     <td><code>\s</code></td>
+   </tr>
+   <tr>
+     <td><code>\</code></td>
+     <td><code>\\</code></td>
+   </tr>
+   <tr>
+     <td><code>CR</code></td>
+     <td><code>\r</code></td>
+   </tr>
+   <tr>
+     <td><code>LF</code></td>
+     <td><code>\n</code></td>
+   </tr>
+   <tr>
+     <td>all others</td>
+     <td>the character itself</td>
+   </tr>
+ </tbody>
+</table>
+<p>This escape format is space efficient, and ensures that message parts can easily be split on spaces and semi-colons before further parsing.</p>
+<p>If a lone <code>\</code> exists at the end of an escaped value (with no escape character following it), then there
+SHOULD be no output character. For example, the escaped value <code>test\</code> should unescape to <code>test</code>. If a
+<code>\</code> exists with no valid escape character (for example, <code>\b</code>), then the invalid backslash SHOULD be
+dropped. For example, <code>\b</code> should unescape to just <code>b</code>.</p>
+     <h2>
+          Capabilities 
+     </h2>
+<p>Tags are enabled via capability negotiation. Clients and servers that negotiate a capability that uses tags MUST support the full tag format above.</p>
+<p>The following capabilities implicitly depend on the tag format:</p>
+<ul>
+ <li><code>account-tag</code></li>
+ <li><code>server-time</code></li>
+ <li><code>batch</code></li>
+</ul>
+<p>But there is also a generic capability for negotiating tag usage.</p>
+<ul>
+ <li><code>message-tags</code></li>
+</ul>
+     <h3>
+          <code>message-tags</code> capability 
+     </h3>
+<p>The <code>message-tags</code> capability allows clients to indicate support for
+receiving any well-formed tag, whether or not it is recognised or used. It also frees servers from having to filter individual message tags for each client response.</p>
+<p>The <code>message-tags</code> capability is the only guarantee that an implementation supports the full tag format. Following the robustness principle, implementations that use tags MUST support the full message tag format. However, implementations SHOULD NOT assume support for all tags when an individual tag capability is negotiated.</p>
+<p>This capability enables the use of client-only tags and the <code>TAGMSG</code> command, described below.</p>
+<p>Clients requesting this capability indicate that they are capable of parsing all well-formed tags, even if they don’t handle them specifically.</p>
+<p>Servers advertising this capability indicate that they are capable of parsing
+any tag received from a client, with or without the client-only prefix.</p>
+     <h3>
+          Client-only tags 
+     </h3>
+<p>Client-only tags are tags normally sent by clients that servers MUST attach as-is
+to any relevant message relayed to other clients. A client-only tag is prefixed
+with a plus sign (<code>+</code>). Servers MAY send client-only tags that weren’t provided explicitly by the client.</p>
+<p>The client-only tag prefix allows servers to safely relay untrusted client tags,
+keeping them distinct from unprefixed tags that carry verified meaning.</p>
+<p>Client-only tags MUST be relayed on <code>PRIVMSG</code>, <code>NOTICE</code> and <code>TAGMSG</code> messages, and MAY be relayed on other messages.</p>
+<p>Any server-sent tags attached to messages MUST be included before client-only
+tags to prevent them from being pushed outside of the byte limit.</p>
+<p>The expected client behaviour of individual client-only tags are defined
+in separate specifications.</p>
+<p>This means client-only tags that aren’t specified in the IRCv3 extension registry MUST
+use a vendor prefix and SHOULD be submitted to the IRCv3 working group for consideration
+if they are appropriate for more widespread adoption. See <a href="https://modern.ircdocs.horse/#rules-for-naming-message-tags">Rules for naming message tags</a>.</p>
+<p>Client-only tags are intended to replace the use of future <a href="https://tools.ietf.org/html/draft-oakley-irc-ctcp-02">CTCP commands</a>.</p>
+<p>Servers MAY apply moderation to client-only tags using existing or newly specified modes or configuration. See the <a href="https://modern.ircdocs.horse/#rpl_isupport-tokens">RPL_ISUPPORT Tokens</a> section for further information.</p>
+     <h3>
+          The <code>TAGMSG</code> tag-only message 
+     </h3>
+
+<p>A new message command <code>TAGMSG</code> is defined for sending messages with tags but no text content.
+This message MUST be delivered to targets in the same way as <code>PRIVMSG</code> and <code>NOTICE</code>
+messages. This means for example, honouring channel membership, modes,
+<a href='/specs/extensions/echo-message-3.2'><code>echo-message</code></a>,
+<a href="https://tools.ietf.org/html/draft-hardy-irc-isupport-00#section-4.18"><code>STATUSMSG</code></a>
+prefixes, etc.</p>
+<p>Servers MUST NOT deliver <code>TAGMSG</code> to clients that haven’t negotiated the message tags capability.</p>
+<p>See <a href="https://tools.ietf.org/html/rfc2812#section-3.3.1"><code>PRIVMSG</code> in RFC2812</a> for more details on replies and examples.</p>
+<p>Clients that receive a <code>TAGMSG</code> command MUST NOT display them in the message history by default. Display guidelines are defined in the specifications of tags attached to the message.</p>
+     <h2>
+          Rules for naming message tags 
+     </h2>
+<p>Full tag names, including any vendor prefixes MUST be treated as an opaque identifier.</p>
+<p>There are three tag namespaces:</p>
+     <h3>
+          Vendor-Specific 
+     </h3>
+<p>Names which contain a slash character (<code>/</code>) designate a vendor-specific tag namespace.
+These names are prefixed by a valid DNS domain name.</p>
+<p>For example: <code>znc.in/server-time</code>.</p>
+<p>In cases where the prefix contains non-ASCII characters, punycode MUST be used,
+e.g. <code>xn--e1afmkfd.org/foo</code>.</p>
+<p>Vendor-Specific tags should be submitted to the IRCv3 working group for consideration.</p>
+     <h3>
+          Drafts 
+     </h3>
+<p>The <code>draft/</code> vendor namespace may be used when the working group is considering tag specifications.
+However, vendor names should be preferred.</p>
+<p>While tags are in draft status, they may need to be given a new identifier, to prevent
+implementation compatibility issues. When updating a draft tag key name, the
+typical method is to add <code>-0.x</code> to the name, where <code>x</code> is a version number. For example:
+<code>draft/foo</code> would become <code>draft/foo-0.2</code>, and so on.</p>
+     <h3>
+          Standardized 
+     </h3>
+<p>A non-prefixed global namespace of reserved names for which a corresponding document exists in the <a href='https://ircv3.net/registry#tags'>IRCv3 Extension Registry</a>.</p>
+<p>The IRCv3 Working Group reserves the right to reuse names which have not been submitted
+to the registry. If you do not wish to submit your tag then you MUST use a vendor-specific
+name (see above).</p>
+     <h2>
+          Size limit 
+     </h2>
+<p>The size limit for message tags is 8191 bytes, including the leading <code>'@'</code> (0x40) and trailing space <code>' '</code> (0x20) characters. The size limit for the rest of the message remains unchanged at 512 bytes.</p>
+<p>This limit is separated between tags added by the server and tags sent by the client. This prevents servers from overflowing the overall limit by adding tags to a client message sent within the allowed limit.</p>
+<p>In the following description, <strong>tag data</strong> describes the bytes between the leading and trailing tag separators mentioned above.</p>
+<p>Clients MUST NOT send messages with tag data exceeding 4094 bytes, this includes tags with or without the client-only prefix.</p>
+<p>Servers MUST NOT add tag data exceeding 4094 bytes to messages.</p>
+
+<p>Servers MUST reply with the <code>ERR_INPUTTOOLONG</code> (<code>417</code>) error numeric if a client sends a message with more tag data than the allowed limit. Servers MUST NOT truncate tags and MUST always reject lines that exceed this limit.</p>
+
+<p>If a server sends a message with more tag data than the allowed limit, clients MAY ignore the message.</p>
+     <h3>
+          RPL_ISUPPORT Tokens 
+     </h3>
+<p>This specification defines the optional <code>CLIENTTAGDENY</code> token for use in <code>RPL_ISUPPORT</code> (005) responses.</p>
+<p>Servers SHOULD use this token to communicate to clients that certain client-only tags are blocked and will be silently ignored. Blocking client-only tags is not a recommended default behaviour, but server administrators might wish to do so for moderation reasons.</p>
+<p>This token allows clients to selectively remove features from their user interface that rely on any client-only tag that the server has blocked.</p>
+<p>Note that blocking tags will not necessarily block the message that the tag is attached to.</p>
+<p>Clients MAY still send blocked tags to the server.</p>
+<p>The <code>CLIENTTAGDENY</code> token value is a comma <code>,</code> (0x2C) separated list of blocked client-only tags. The client-only prefix (<code>+</code>) is omitted when a tag appears in this list.</p>
+<p>An asterisk <code>*</code> (0x2A) indicates that <strong>all</strong> client-only tags are blocked. When used, this MUST be the first item in the list.</p>
+<p>A hyphen <code>-</code> (0x2D) indicates that a block is negated, i.e. when certain client-only tags are exempt from a catch-all block.</p>
+<p>An empty or missing <code>CLIENTTAGDENY</code> matches the default case and indicates that all client-only tags are allowed.</p>
+     <h4>
+          <code>CLIENTTAGDENY</code> examples 
+     </h4>
+<p>An example where all client-only tags are allowed (omitting the token entirely is recommended instead)</p>
+
+<p>An example where all client-only tags are blocked</p>
+
+<p>An example where the <code>+foo</code> and <code>+example/bar</code> client-only tags are allowed but all others are blocked</p>
+
+<p>An example where only the <code>+foo</code> and <code>+example/bar</code> client-only tags are blocked</p>
+
+     <h2>
+          Security considerations 
+     </h2>
+<p>Client-only tags should be treated as untrusted data. They can contain any value and
+clients cannot assume servers validate them in any way. The server MAY unescape tag values
+after receiving data and escape those values before sending them out.</p>
+<p>Tags without the client-only prefix MUST be removed by the server before being relayed
+with any message to another client.</p>
+<p>Some specifications may involve servers accepting client-sent tags without
+the client-only prefix. These specifications MUST define a process to be performed by the server
+on these tags prior to their removal.</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>There is no guarantee that other clients will support or display the client-only
+tags they receive, so these tags should only be used to enhance messages with non-critical
+information. Messages should still make sense to clients with no support for tags.</p>
+     <h2>
+          Moderation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Moderation tools available to channel and network operators typically operate on message
+text and sender information only. To avoid abusive content being sent in client-only tags,
+servers, services and management bot implementations may wish to enable moderation features
+that act on tag content as well.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>This section is non-normative. The tags used in these examples may or may not have a specified meaning elsewhere.</p>
+<p>A message with 0 tags:</p>
+
+<p>A message sent by the server with 3 tags:</p>
+
+<ul>
+ <li>
+   <p>standardized tag <code>aaa</code> with value <code>bbb</code></p>
+ </li>
+ <li>
+   <p>standardized tag <code>ccc</code> with no value</p>
+ </li>
+ <li>
+   <p>tag <code>ddd</code> specific to software of <code>example.com</code> with value <code>eee</code></p>
+ </li>
+</ul>
+<p>A message sent by a client with the <code>example-tag</code> tag:</p>
+
+<p>A message sent by a client with the <code>+example-client-tag</code> client-only tag:</p>
+
+<p>In this example</p>
+<ul>
+ <li>The user <code>nick!user@example.com</code> shares a URL in a channel (without tags)</li>
+ <li>The bot <code>url_bot!bot@example.com</code> responds with the URL title in the message body and the favicon URL included as the value of the <code>+icon</code> client-only tag:</li>
+</ul>
+<p>The server sends these messages:</p>
+
+<p>An example of a vendor-prefixed client-only tag:</p>
+
+<p>A client-only tag <code>+example</code> with a value containing valid raw and escaped characters:</p>
+<ul>
+ <li>Raw value: <code>raw+:=,escaped; \</code></li>
+ <li>Escaped value: <code>raw+:=,escaped\:\s\\</code></li>
+</ul>
+<p>In this example, plus signs, colons, equals signs and commas are transmitted raw in tag values; while semicolons, spaces and backslashes are escaped.</p>
+
+<p>A <code>TAGMSG</code> sent by a client with the <code>+example-client-tag</code> client-only tag:</p>
+
+<p>A <code>TAGMSG</code> sent by a client to channel ops with a client-only tag and <code>STATUSMSG</code> prefix:</p>
+
+<p>A <code>TAGMSG</code> sent to a channel with <a href='/specs/extensions/labeled-response'><code>labeled-response</code></a> and client-only tags. The message is returned by the server with a <a href='/specs/extensions/message-ids'><code>msgid</code></a> tag via labeled <code>echo-message</code> to the originating client and as normal to other clients in the channel.</p>
+
+<p>A <code>TAGMSG</code> sent by a client with tags that exceed the size limit. The message is rejected by the server with an <code>ERR_INPUTTOOLONG</code> (<code>417</code>) error numeric. <code>[...]</code> is used to represent tags omitted for readability.</p>
+
+<p>A <code>TAGMSG</code> sent by a client with an un-prefixed tag that has no specified behaviour. The server removes the tag before relaying the message</p>
+
+     <h2>
+          Errata 
+     </h2>
+<p>Previous versions of this spec did not explicitly state that tag names are case-sensitive, though it was implied by their “opacity”</p>
+<p>Previous versions of this spec did not specify that the full tag name MUST be parsed as
+an opaque identifier. This was added to improve client resiliency.</p>
+<p>Previous versions of this spec did not specify how to handle trailing backslashes with
+no escape character. This was added to help consistency across implementations.</p>
+<p>Previous versions of this spec did not specify how to handle invalid escapes. This was
+clarified to help consistency across implementations.</p>
+<p>Previous versions of this spec did not specify the difference between empty and missing
+tag values.</p>
+<p>Previous versions of this spec did not specify the UTF8 encoding for tag values</p>
+<p>Previous versions of this spec did not define the <code>CLIENTTAGDENY</code> <code>RPL_ISUPPORT</code> token and were unclear about moderation allowances for client-only tags.</p>
+   <p>Software supporting message-tags: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://github.com/emacs-circe/circe">Circe</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://github.com/hifi/heisenbridge">Heisenbridge (bouncer mode)</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>   Command: TAGMSG
+Parameters: &lt;msgtarget&gt;</pre>
+<pre>&lt;server_max&gt;   (4096)  :: &#x27;@&#x27; &lt;tag_data 4094&gt; &#x27; &#x27;
+&lt;client_max&gt;   (4096)  :: &#x27;@&#x27; &lt;tag_data 4094&gt; &#x27; &#x27;
+&lt;combined_max&gt; (8191)  :: &#x27;@&#x27; &lt;tag_data 4094&gt; &#x27;;&#x27; &lt;tag_data 4094&gt; &#x27; &#x27;</pre>
+<pre>417    ERR_INPUTTOOLONG
+      &quot;:Input line was too long&quot;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-tagmsg.html">TAGMSG コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-clienttagdeny.html">CLIENTTAGDENY パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/cap-message-tags.html">CAP: message-tags</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-message-redaction.html">Message redaction</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-metadata.html">Metadata</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-message-tags.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

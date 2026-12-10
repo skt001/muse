@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![gamepad,keyassign,キー名,割り当て先] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__gamepad.html">ゲームパッドコマンド</a> ／ \![gamepad,keyassign,キー名,割り当て先]</div>
+</header>
+<h1><code>\![gamepad,keyassign,キー名,割り当て先]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> ゲームパッドコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ ゲームパッドコマンド<br>
+<strong>対応:</strong> SSP 2.9.45<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/gamepad/bang-gamepad-keyassign.md">list/sakura-script/gamepad/bang-gamepad-keyassign.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![gamepad,keyassign,キー名,割り当て先]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>gamepad</code></td></tr><tr><td><code>keyassign</code></td></tr><tr><td><code>キー名</code></td></tr><tr><td><code>割り当て先</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>キーボードのキーを、仮想ゲームパッド（パッドインデックス4）のボタンか軸に割り当てる。割り当てたキーの押下・解放が <code>OnGamepadButtonDown</code> / <code>OnGamepadButtonUp</code> / <code>OnGamepadAxisMove</code> として、このゴーストにだけ届く。仕組みの全体は<a href="../item/sakura-script__gamepad__notes_gamepad_keyassign.html">キーアサインについて</a>。<br>
+対象になるのは、SSPで起動中のいずれかのゴーストが前面にある（フォーカスを持っている）ときに、ゴーストの窓へ届いたキー入力だけ。割り当てたキーは、そのゴーストへの <code>OnKeyPress</code> が届かなくなる。<br>
+同じキーをもう一度指定すると、割り当て先を置き換える（押下中なら、古い割り当て先を解放して、新しい割り当て先の押下にする）。<br>
+ゴースト（SHIORI）の起動ごとの状態で、保存されない。SHIORIのアンロードで消えるので、<a href="../item/shiori-event__boot-close-change__OnInitialize.html">OnInitialize</a> の応答（NOTIFY なので<a href="../item/spec__shiori3__response.html">ValueNotifyヘッダ</a>）などで毎回登録する。NOTIFYでも実行できるタグ。認可されていないSSTP（外部から送られたスクリプト）では実行されない。<br>
+指定が正しくないとき（未知のキー名・割り当て先、割り当てできないキー、側の指定が合わない軸）は、何もせず、エラーログに警告を記録する。</p>
+<ul>
+<li><strong>キー名</strong>: キーの名前。<a href="../item/shiori-event__other__caption_keyname.html">キー名一覧</a>の名前（<code>w</code> <code>space</code> <code>return</code> <code>f5</code> <code>shift-left</code> など。大文字小文字は区別しない）、または <code>vk:</code> に続けた10進の仮想キーコード（<code>vk:96</code> はテンキーの <code>0</code>）。<ul>
+<li>数字行とテンキーの <code>0</code>～<code>9</code>、主キーとテンキーの <code>-</code> <code>.</code> <code>/</code> のように、同じ名前のキーが2つあるときは、<strong>両方</strong>に割り当てる。片方だけにしたいときは <code>vk:</code> で指定する。</li>
+<li><code>shift</code> / <code>control</code> は左右どちらのキーにも反応する。<code>shift-left</code> / <code>shift-right</code> / <code>control-left</code> / <code>control-right</code> は、その側だけ。両方を割り当てたときは、左右を指定した割り当てが優先される。</li>
+<li>割り当てできないキーは<a href="../item/sakura-script__gamepad__notes_gamepad_keyassign.html#割り当てできないキー">キーアサインについて</a>。</li>
+</ul></li>
+<li><strong>割り当て先</strong>: 次のいずれか。大文字小文字は区別しない。<ul>
+<li><a href="../item/shiori-event__gamepad__caption_gamepad_button.html">ボタン名</a>: <code>A</code> <code>B</code> <code>X</code> <code>Y</code> <code>LB</code> <code>RB</code> <code>LSB</code> <code>RSB</code> <code>Start</code> <code>Back</code> <code>DPadUp</code> <code>DPadDown</code> <code>DPadLeft</code> <code>DPadRight</code>。押している間が押下中。</li>
+<li>スティックの軸と側: <code>LeftStickX-</code> <code>LeftStickX+</code> <code>LeftStickY-</code> <code>LeftStickY+</code> <code>RightStickX-</code> <code>RightStickX+</code> <code>RightStickY-</code> <code>RightStickY+</code>。末尾の <code>+</code> / <code>-</code> はそのキーを押したときに軸が動く向き（<code>-</code> 側と <code>+</code> 側のキーを別々に割り当てる）。側を省略するとエラー。</li>
+<li>トリガーの軸: <code>LeftTrigger</code> <code>RightTrigger</code>（押している間が最大値。<code>+</code> は付けても付けなくてもよく、<code>-</code> はエラー）。</li>
+</ul></li>
+</ul>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![gamepad,keyassign,w,LeftStickY+]\![gamepad,keyassign,s,LeftStickY-]\![gamepad,keyassign,a,LeftStickX-]\![gamepad,keyassign,d,LeftStickX+]\![gamepad,keyassign,space,A]\![gamepad,keyassign,shift-left,B]</code></pre>
+<p><code>W</code> <code>A</code> <code>S</code> <code>D</code> を左スティックに、<code>Space</code> を <code>A</code> ボタンに、左 <code>Shift</code> を <code>B</code> ボタンに割り当てる。矢印キーも同じ向きに割り当てたいときは、<code>up</code> <code>down</code> <code>left</code> <code>right</code> を同じ割り当て先で足す（同じ割り当て先に複数のキーを割り当てられる）。</p>
+<pre><code class="language-sakurascript">\![gamepad,keyassign,vk:96,X]</code></pre>
+<p>テンキーの <code>0</code> だけを <code>X</code> ボタンに割り当てる（数字行の <code>0</code> は割り当てない）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__gamepad__notes_gamepad_keyassign.html">キーアサインについて</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/shiori-event__boot-close-change__OnInitialize.html">OnInitialize</a> <span class="count">起動・終了・切り替えイベント</span></li><li><a href="../item/spec__shiori3__response.html">response</a> <span class="count">規格</span></li><li><a href="../item/shiori-event__other__caption_keyname.html">キー名一覧</a> <span class="count">SHIORI Event</span></li><li><a href="../item/shiori-event__gamepad__caption_gamepad_button.html">ボタン名一覧</a> <span class="count">SHIORI Event</span></li><li><a href="../category/sakura-script__gamepad.html">ゲームパッドコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__gamepad__notes_gamepad_keyassign.html">キーアサインについて</a></span><span><a href="../category/sakura-script__gamepad.html">目次へ</a></span><span>次: <a href="../item/sakura-script__gamepad__bang-gamepad-keyunassign.html"><code>\![gamepad,keyunassign,キー名]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>currentghost.seriko.zorder | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system.html">プロパティシステム</a> ／ currentghost.seriko.zorder</div>
+</header>
+<h1>currentghost.seriko.zorder <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> プロパティシステム<br>
+<strong>分類:</strong> プロパティシステム<br>
+<strong>対応:</strong> SSP 2.8.78/2.9.35(front,back記法)<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/currentghost.seriko.zorder.md">list/propertysystem/property-system/currentghost.seriko.zorder.md</a></div>
+<h2>書式</h2>
+<div class="syntax">currentghost.seriko.zorder</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>現在の<a href="../item/sakura-script__surface__bang-set-zorder-ID-ID.html"><code>\![set,zorder,～]</code></a>の設定状態。<br>
+グループ内の要素をカンマ区切り、グループ同士をセミコロン区切りで並べたもの。要素は手前にあるものから順に並ぶ。<br>
+要素を明示指定するモードでは <code>s0,b0,s1;s2,b2</code> のように <code>s</code>（サーフェス）・<code>b</code>（バルーン）＋スコープIDの短縮形で返る。<br>
+スコープIDのみを指定する従来のモードでは <code>0,1;2,3</code> のように数値だけが返る。<br>
+<code>front</code>・<code>back</code>を指定するモードでは <code>front,0,1;back,3</code> のように、前面側・背面側をセミコロンで区切って返る。どちらか一方だけの場合は、その分だけが返る。<br>
+設定が一つもない場合は値なし。<br>
+<em>[SET有効]</em></p>
+<p>書き込みの場合は同じ書式で<strong>現在の設定を完全に置き換える</strong>。さくらスクリプトのタグがグループを追加していくのとは異なる点に注意。<br>
+空文字列を書き込むとすべてのZオーダー設定が解除される。<br>
+読み取った値をそのまま書き戻せば元の状態を再現できる。<br>
+要素が2つ未満のグループは無視される(<code>front</code>・<code>back</code>は1つでもよい)。また明示指定モードと従来モードは排他のため、<code>s0,b0;2,3</code> のように<strong>両モードを混在させることはできない</strong>。<code>front</code>・<code>back</code> も他のモードと混在できず、混在させた場合は後に書いたほうの指定になる。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__surface__bang-set-zorder-ID-ID.html"><code>\![set,zorder,スコープID,スコープID,...]</code></a> <span class="count">サーフェスコマンド</span></li><li><a href="../category/propertysystem__property-system.html">プロパティシステム</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__currentghost.seriko.sticky-window.html">currentghost.seriko.sticky-window</a></span><span><a href="../category/propertysystem__property-system.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__currentghost.balloon.scope-ID-.count.html">currentghost.balloon.scope(ID).count</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

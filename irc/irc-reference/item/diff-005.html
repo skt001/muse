@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/differences.html">原典間の違い</a> ／ 005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT）</div></header>
+<h1>005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT） <span class="tag">[原典間の違い]</span></h1>
+<div class="meta"><strong>分類:</strong> 原典間の違い<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/#obsolete-numerics">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>005</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>RFC 2812 では <code>005</code> は <code>RPL_BOUNCE</code> で、書式は次のとおりです。</p><pre>&quot;Try server &lt;server name&gt;, port &lt;port number&gt;&quot;</pre><p>RFC 1459 における RPL_BOUNCE は ありません（numeric 一覧に RPL_BOUNCE が無いことを確認しました）。modern では <code>005</code> は <code>RPL_ISUPPORT</code> となり、<code>RPL_BOUNCE</code> は <code>010</code> に移りました。modern 本体の付録「Obsolete Numerics」にもこの移動が明記されています。</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/differences.html">原典間の違い</a> <span class="count">（目次）</span></li><li><a href="../item/num-005-rpl_isupport.html">RPL_ISUPPORT (005)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-010-rpl_bounce.html">RPL_BOUNCE (010)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-numeric-numbering.html">numeric 番号の食い違い</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/diff-numeric-numbering.html">numeric 番号の食い違い</a></span><span><a href="../category/differences.html">目次へ</a></span><span>次: <a href="../item/diff-message-format.html">メッセージ書式の違い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

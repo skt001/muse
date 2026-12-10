@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メソッド：SEND | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__sstp.html">SSTP/1.x</a> ／ メソッド：SEND</div>
+</header>
+<h1>メソッド：SEND <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SSTP/1.x<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/sstp/method_send.md">spec/sstp/method_send.md</a></div>
+<h2>書式</h2>
+<div class="syntax">メソッド：SEND</div>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference\</code></td><td>*: イベントのReferenceヘッダ。SHIORIには文字コード変換等最低限の処理を行い、そのまま引き渡される。</td></tr></tbody></table>
+<h2>説明</h2>
+<p>SENDは、外部アプリケーションからゴーストにSakuraScriptやSHIORIイベントを送信し、再生させるためのメソッドである。<br>
+SENDとNOTIFYは同一の処理として扱われる。両者に機能上の差異はない。以下の仕様はNOTIFYにもそのまま適用される。<br>
+Scriptヘッダで直接SakuraScriptを指定する方法と、Eventヘッダでイベントを送信しSHIORI応答でスクリプトを得る方法の両方が使用できる。<br>
+EventとScriptは併用可能で、Eventに対するSHIORI応答がスクリプトを返さなかった場合、Scriptヘッダのスクリプトにフォールバックする。<br>
+対象ゴーストが未指定の場合、現在起動中のゴーストが対象となる。</p>
+<h3 id="request固有ヘッダ">request固有ヘッダ</h3>
+<ul>
+<li><strong>Sender</strong>: 共通ヘッダだが、SEND/NOTIFYでの特殊値として<code>Sender: First</code>が使用できる。指定すると、初回起動時のゴースト（さくら）を対象にする。<br> SenderとUser-Agentの両方が未指定の場合、400 Bad Requestとなる。</li>
+<li><strong>Script</strong>: 再生するSakuraScript。<br> Eventヘッダと併用した場合、Eventに対するSHIORI応答がスクリプトを返さなかった場合のフォールバックとして使用される。</li>
+<li><strong>Entry</strong>: エントリデータ。SHIORIに渡される。</li>
+<li><strong>Event</strong>: SHIORIイベント名。SHIORI/3.0ではIDヘッダの指定として取り扱われる。</li>
+<li><strong>IfGhost</strong>: <code>\0</code>側名,<code>\1</code>側名 の書式でゴーストの名前を指定すると、直後に来たScriptヘッダを特定のゴースト専用として取り扱う。<br> IfGhostの直後ではないScriptヘッダが存在した場合は、IfGhostに該当しない場合のデフォルト処理用Scriptとなる。<br> [SSP 2.9.35] 名前の代わりに、ゴーストの<a href="../item/propertysystem__property-system__general-property__uuid.html">UUID</a>も指定できる(カンマなしで、UUIDの形のもの)。名前が同じゴーストを取り違えずに振り分けられる。<br> 省略した場合はどのゴーストに対しても同じScriptヘッダが再生される。<br> 詳細な振り分けルールは後述の<a href="../item/spec__sstp__method_send.html#ifghostによるスクリプト振り分け">IfGhostによるスクリプト振り分け</a>を参照。</li>
+<li><strong>Ghost</strong>: ゴースト名（descript.txtのname）で対象ゴーストを指定する。</li>
+<li><strong>Option</strong>: SSTPで実行されるSakuraScriptがどのように扱われるかのオプションを指定する。<br> カンマ区切りで複数指定可能。共通オプション(nodescript, notranslate等)に加え、SEND/NOTIFYで使用できるオプションフラグは以下の通り。<br> nobreak : 現在再生中のスクリプトを中断せずにキューイングする。<br> notify : SHIORIイベントをnotifyモード（応答不要）で送信する。また、スクリプトが<a href="../item/spec__shiori3__request.html">ValueNotifyヘッダで返された場合</a>と同じように強制的に扱われる。 [SSP 2.6.76]</li>
+</ul>
+<h3 id="response固有ヘッダ">response固有ヘッダ</h3>
+<ul>
+<li><strong>Script</strong>: 実際に再生されたスクリプト。改行は除去される。</li>
+<li><strong>SHIORIカスタムヘッダ</strong>: SHIORIの応答に含まれるヘッダが透過される。</li>
+</ul>
+<h3 id="ifghostによるスクリプト振り分け">IfGhostによるスクリプト振り分け</h3>
+<p>IfGhostヘッダを複数回記述し、対応するScriptヘッダと組み合わせることで、ゴーストごとに異なるスクリプトを指定できる。<br>
+IfGhostとScriptは出現順で対応付けられる。最初のIfGhostより前に記述されたScriptはデフォルトスクリプトとなる。</p>
+<ul>
+<li><strong>名前の照合</strong>: IfGhostが「<code>\0</code>側名,<code>\1</code>側名」形式の場合、両方の名前が一致する必要がある。<br> IfGhostが「<code>\0</code>側名」のみの場合、<code>\0</code>側名の一致だけで選択される。<br> [SSP 2.9.35] IfGhostがUUIDの形(base64の22文字と<code>==</code>)の場合は、名前ではなくゴーストのUUIDの一致で選択される。UUIDが同じゴーストが複数起動していれば、表示中のゴーストが優先される。<br> いずれにも一致しない場合、デフォルトスクリプトが使用される。ただし、ゴースト側が「未指定SSTP拒否」設定の場合はデフォルトスクリプトも使用されない。</li>
+<li><strong>デフォルトゴースト扱い</strong>: 以下の名前はデフォルトゴースト（さくら）として扱われ、そのスクリプトはデフォルトスクリプトとしても機能する。<br> 「さくら」「エミリ」「えみりぃ」</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>SEND SSTP/1.4
+Charset: UTF-8
+Sender: SampleApp
+Script: \h\s[0]こんにちは。\w5\u\s[10]ご機嫌いかが？\e</code></pre>
+<pre><code>SEND SSTP/1.4
+Charset: UTF-8
+Sender: SampleApp
+Event: OnExternalEvent
+Reference0: param1
+Reference1: param2</code></pre>
+<pre><code>SEND SSTP/1.4
+Charset: UTF-8
+Sender: SampleApp
+Event: OnCustomEvent
+Reference0: data
+Script: \h\s[0]イベント未対応時のスクリプト\e</code></pre>
+<p>IfGhostヘッダを複数回記述し、対応するScriptヘッダと組み合わせることで、ゴーストごとに異なるスクリプトを指定できる。</p>
+<pre><code>SEND SSTP/1.4
+Charset: UTF-8
+Sender: SampleApp
+Script: \h\s[0]こんにちは。\e
+IfGhost: まゆら
+Script: \h\s[0]まゆらさん、こんにちは。\e
+IfGhost: 花ちゃん,妹
+Script: \h\s[0]花ちゃんと妹さん、こんにちは。\e</code></pre>
+<pre><code>SEND SSTP/1.4
+Charset: UTF-8
+Sender: SampleApp
+Script: \h\s[0]割り込まないで追加。\e
+Option: nobreak</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__general-property__uuid.html">uuid</a> <span class="count">プロパティシステム \&gt; 汎用プロパティ名</span></li><li><a href="../item/spec__shiori3__request.html">request</a> <span class="count">規格</span></li><li><a href="../category/spec__sstp.html">SSTP/1.x</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__sstp__method_notify.html">メソッド：NOTIFY</a></span><span><a href="../category/spec__sstp.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__method_communicate.html">メソッド：COMMUNICATE</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

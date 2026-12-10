@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>insert,ID | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a> ／ insert,ID</div>
+</header>
+<h1>insert,ID <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス \&gt; 描画メソッド<br>
+<strong>分類:</strong> 設定ファイル ／ 描画メソッド<br>
+<strong>対応:</strong> Materia / SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/h-drowmethod/insert.md">descript/shell-surfaces/surface-brace/h-drowmethod/insert.md</a></div>
+<h2>書式</h2>
+<div class="syntax">insert,ID</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>指定したID（animation\<em>の\</em>の番号）の着せ替えグループ（intervalがbindのアニメーション）をその位置に挿入する。<br>
+着せ替え用に用意されたメソッドで、着せ替えでないアニメーション・elementでの使用は未定義。<br>
+例えばある着せ替えAが、他の着せ替えBよりも部分的に前・部分的に後ろといった位置関係の構造を持つ場合に、着せ替えAの後ろになる部分のコマと前になる部分のコマとの間に着せ替えBをinsertで挿入する事によって、自然な前後関係の表示が実現される。この時、着せ替えBの表示・非表示の状態に関わらず表示の完全性が維持される。<br>
+insert先でのinsert（入れ子）も可能。<br>
+ただし、あくまでも<em>着せ替えAとBの表示順を予約するだけ</em>で、強制的に着せ替えBを表示するものではない。<br>
+実際に着せ替えBを表示するか否かは、着せ替えBの有効/無効状態に依存する。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__import.html">import,ファイル名,ウエイトmsec,X,Y</a></span><span><a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__start.html">start,ID</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

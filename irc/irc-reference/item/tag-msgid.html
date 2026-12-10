@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@msgid タグ | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/tags.html">メッセージタグ</a> ／ @msgid タグ</div></header>
+<h1>@msgid タグ <span class="tag">[メッセージタグ]</span></h1>
+<div class="meta"><strong>分類:</strong> メッセージタグ<br>
+<strong>タグ名:</strong> @msgid<br>
+<strong>種別:</strong> サーバー付与タグ<br>
+<strong>定義仕様:</strong> Message IDs<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/message-ids">IRCv3: Message IDs</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>@msgid=63E1033A051D4B41B1AB1FA3CF4B243E</pre></div>
+<h2>引数</h2>
+<p class="none-note">タグ値の形式は原典の「説明」に記載されています。</p>
+<h2>説明</h2>
+<p>This specification adds the <code>msgid</code> tag, which has a required value.</p>
+<p>Servers MAY attach this tag on any event. If this tag is being used, it SHOULD be attached to all <code>PRIVMSG</code> and <code>NOTICE</code> events.</p>
+     <h4>
+          Tag value 
+     </h4>
+<p>The tag value MUST be a unique ID chosen by the originating server. Uniqueness in this context means that any other message transmitted on the entire network at any time MUST NOT share the same value.</p>
+<p>To allow their use outside the tag space, e.g. as command parameters, message IDs MUST NOT start with a colon (<code>:</code>) and MUST NOT contain any of <code>SPACE</code>, <code>CR</code>, <code>LF</code>.</p>
+<p>However, if a message is re-transmitted as-is, for example with the <a href='/specs/batches/chathistory'><code>chathistory</code></a> batch type, the ID SHOULD be reused. As a result, clients MUST accept shared IDs.</p>
+<p>Clients MUST treat the ID as a case sensitive opaque identifier. Clients MUST NOT use case folding or normalization when comparing IDs.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/tags.html">メッセージタグ</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-message-ids.html">Message IDs</a> <span class="count">IRCv3 拡張仕様</span></li><li><a href="../item/core-tags-syntax.html">Tags（メッセージタグの書式）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/tag-time.html">@time タグ</a></span><span><a href="../category/tags.html">目次へ</a></span><span>次: <a href="../item/tag-account.html">@account タグ</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/tag-msgid.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

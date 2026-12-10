@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHATHISTORY コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ CHATHISTORY コマンド</div></header>
+<h1>CHATHISTORY コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> CHATHISTORY<br>
+<strong>定義仕様:</strong> chathistory Extension<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/chathistory">IRCv3: chathistory Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>CHATHISTORY &lt;subcommand&gt; &lt;target&gt; &lt;timestamp | msgid&gt; [&lt;timestamp | msgid&gt;] &lt;limit&gt;
+CHATHISTORY TARGETS &lt;timestamp&gt; &lt;timestamp&gt; &lt;limit&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The client can request message history content by sending the <code>CHATHISTORY</code> command to the server. This command has the following general syntax:</p>
+
+<p>The <code>target</code> parameter specifies a single buffer (channel or nickname) from which history is to be retrieved. If a nickname is given as the <code>target</code> then the server SHOULD include history sent between the current user and the target nickname, including outgoing messages (“self messages”). The server SHOULD attempt to include history involving other nicknames if either the current user or the target nickname has changed during the requested timeframe.</p>
+<p>A <code>timestamp</code> parameter MUST have the format <code>timestamp=YYYY-MM-DDThh:mm:ss.sssZ</code>, as in the <a href='/specs/extensions/server-time'>server-time</a> extension. A <code>msgid</code> parameter MUST have the format <code>msgid=foobar</code>, as in the <a href='/specs/extensions/message-ids'>message-ids</a> extension.</p>
+<p>A <code>limit</code> parameter MUST be a positive integer. Servers should attempt to return exactly <code>limit</code> messages (or as many as available), but MAY return more or fewer due to implementation constraints. The <code>draft/chathistory-end</code> tag indicates whether more messages are available.</p>
+<p>If the <code>batch</code> capability was negotiated, the server MUST reply to a successful <code>CHATHISTORY</code> command using a <a href='/specs/extensions/batch'><code>batch</code></a>. For subcommands that return message history (i.e. all subcommands other than <code>TARGETS</code>), the batch MUST have type <code>chathistory</code> and take a single additional parameter, the canonical name of the target being queried. For <code>TARGETS</code>, the batch MUST have type <code>draft/chathistory-targets</code>. If no content exists to return, the server SHOULD return an empty batch in order to avoid the client waiting for a reply.</p>
+<p>If the client has not negotiated the <code>draft/event-playback</code> capability, the server MUST NOT send any lines other than <code>PRIVMSG</code> and <code>NOTICE</code> in the reply batch, unless allowed by a capability negotiated by the client. If the client has negotiated <code>draft/event-playback</code>, the server SHOULD send additional lines relevant to the chat history, including but not limited to <code>TAGMSG</code>, <code>JOIN</code>, <code>PART</code>, <code>QUIT</code>, <code>MODE</code>, <code>TOPIC</code>, and <code>NICK</code>.</p>
+     <h4>
+          Subcommands 
+     </h4>
+<p>The following subcommands are used to return message history relative to <code>timestamp</code> or <code>msgid</code> selection parameter(s).</p>
+     <h4>
+          <code>BEFORE</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages before and excluding the given <code>timestamp</code> or <code>msgid</code>. Only one timestamp or msgid MUST be given, not both.</p>
+     <h4>
+          <code>AFTER</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages after and excluding the given <code>timestamp</code> or <code>msgid</code>. Only one timestamp or msgid MUST be given, not both.</p>
+     <h4>
+          <code>LATEST</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of the most recent messages that have been sent. If a <code>timestamp</code> or <code>msgid</code> is given, the returned messages are restricted to those sent after and excluding that timestamp or msgid; if a <code>*</code> is given, no such restriction applies. If a <code>*</code> is not given, only one timestamp or msgid MUST be given, not both.</p>
+<p>This is useful for retrieving the latest conversation when first joining a channel or opening a query buffer.</p>
+     <h4>
+          <code>AROUND</code> 
+     </h4>
+
+<p>Request a number of messages before and after the <code>timestamp</code> or <code>msgid</code> with the total number of returned messages not exceeding <code>limit</code>. The implementation may decide how many messages to include before and after the selected message. Only one timestamp or msgid MUST be given, not both.</p>
+<p>This is useful for retrieving conversation context around a single message.</p>
+     <h4>
+          <code>BETWEEN</code> 
+     </h4>
+
+<p>Request up to <code>limit</code> number of messages between the given <code>timestamp</code> or <code>msgid</code> values. With respect to the limit, the returned messages MUST be counted starting from and excluding the first message selector, while finishing on and excluding the second. This may be forwards or backwards in time.</p>
+     <h4>
+          <code>TARGETS</code> 
+     </h4>
+<p>Unlike the other subcommands, <code>TARGETS</code> does not return message history. Instead, it lists channels the user has visible history in, together with users with which the user has exchanged direct messages, ordered by the time of the latest message in the channel history or direct message conversation (i.e. sent from or to the other user). This allows the client to discover missed direct message conversations with users it is not currently aware of.</p>
+
+<p>The parameters have the same semantics as <code>BETWEEN</code>, except that they MUST be timestamps and not msgids, and they match against the latest message stored for the target (i.e. a target is not returned if its latest message is outside of the selection parameters, even if it has other messages inside them). Returned messages have the syntax:</p>
+
+<p>where the timestamp is the time of the latest message in the channel history or direct message conversation.</p>
+     <h4>
+          Returned message notes 
+     </h4>
+<p>The order of returned messages within the batch is implementation-defined, but SHOULD be ascending time order or some approximation thereof, regardless of the subcommand used. The <code>server-time</code> tag on each message SHOULD be the time at which the message was received by the IRC server. The <code>msgid</code> tag that identifies each individual message in a response MUST be the <code>msgid</code> tag as originally sent by the IRC server.</p>
+<p>Servers SHOULD provide clients with a consistent message order that is valid across the lifetime of a single connection, and which determinately orders any two messages (even if they share a timestamp); this will allow BEFORE, AFTER, and BETWEEN queries that use msgids for pagination to function as expected. This order SHOULD coincide with the order in which messages are returned within a response batch. It need not coincide with the delivery order of messages when they were relayed on any particular server.</p>
+     <h4>
+          <code>draft/chathistory-context</code> tag 
+     </h4>
+<p>The server may choose to return additional, related messages alongside regular chat history. Such messages MUST be tagged with the <code>draft/chathistory-context</code> tag and MUST immediately follow their parent message. Context messages MUST NOT be counted towards the message limit. Context messages are sent at the server’s discretion and MAY include reacts, redacts, edits, etc.</p>
+     <h4>
+          <code>draft/chathistory-end</code> tag 
+     </h4>
+<p>To signal that no more messages are available, servers SHOULD attach a <code>draft/chathistory-end</code> message tag without a value to the first <code>BATCH</code> message in the <code>chathistory</code> or <code>draft/chathistory-targets</code> batch. This indicates to the client that trying to request the next page of results will return an empty batch.</p>
+     <h4>
+          Errors and Warnings 
+     </h4>
+<p>Errors are returned using the standard replies syntax.</p>
+<p>If the server receives a syntactically invalid <code>CHATHISTORY</code> command, e.g., an unknown subcommand, missing parameters, excess parameters, or parameters that cannot be parsed, the <code>INVALID_PARAMS</code> error code SHOULD be returned:</p>
+
+<p>If an existing error numeric such as <code>ERR_NEEDMOREPARAMS</code> is appropriate, it MAY be used instead.</p>
+<p>If the target does not exist or the client does not have permissions to query it, the <code>INVALID_TARGET</code> error code SHOULD be returned:</p>
+
+<p>If no message history can be returned due to an error, the <code>MESSAGE_ERROR</code> error code SHOULD be returned:</p>
+
+<p>If a client used a reference type (<code>timestamp=</code> or <code>msgid=</code>) the server does not support, the <code>INVALID_MSGREFTYPE</code> error code SHOULD be returned:</p>
+<h2>使用例</h2>
+<pre>CHATHISTORY BEFORE &lt;target&gt; &lt;timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<pre>CHATHISTORY AFTER &lt;target&gt; &lt;timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<pre>CHATHISTORY LATEST &lt;target&gt; &lt;* | timestamp=YYYY-MM-DDThh:mm:ss.sssZ | msgid=1234&gt; &lt;limit&gt;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-chathistory.html">chathistory Extension</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-chghost.html">CHGHOST コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-fail.html">FAIL コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-chathistory.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>request | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__shiori3.html">SHIORI/3.0</a> ／ request</div>
+</header>
+<h1>request <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SHIORI/3.0<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/shiori3/request.md">spec/shiori3/request.md</a></div>
+<h2>書式</h2>
+<div class="syntax">request</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p class="none-note">原稿に説明文はありません。</p>
+<h2>使用例</h2>
+<pre><code>GET SHIORI/3.0
+Charset: UTF-8
+Sender: SSP
+SenderType: internal,raise
+SecurityLevel: local
+Status: choosing,balloon(0=0)
+ID: OnFirstBoot
+BaseID: OnBoot
+Reference0: 1</code></pre>
+<p>※改行コードはCR+LF。<br>
+※最後は空行（前行の終端と合わせて(CR+LF)x2）で終わること。</p>
+<ul>
+<li><strong>メソッド</strong>:<ul>
+<li><strong>GET</strong>: レスポンスのValueヘッダでなにかしらを返すことを前提としているメソッド。</li>
+<li><strong>NOTIFY</strong>: 何も値を返さないことを前提としているメソッド。レスポンスのValueヘッダは無視される。<br> 主に何かしらのモードの制約で「喋れない」状態の時や、起動直後の状態通知イベントに使用される。<br> 同じID(イベント名)でGET/NOTIFYの両方とも使われる場合があるので注意。</li>
+</ul></li>
+<li><strong>Charset</strong>: 文字コード。最初の行、または少なくとも文字コードがASCII範囲以外の行の前が望ましい。</li>
+<li><strong>Sender</strong>: イベント送信元。</li>
+<li><strong>SenderType [SSP 2.5.05～拡張]</strong>: イベント送信元の属性。下記の通り。複数ある場合はカンマでつなげたもの。<br> ID: OnTranslateについては、トランスレート元のイベントの属性を引き継ぐ。<ul>
+<li><strong>internal</strong>: アプリケーション内部からのイベント。</li>
+<li><strong>external</strong>: アプリケーション外部からのイベント。</li>
+<li><strong>sakuraapi</strong>: Sakura APIによって起こされたイベント。</li>
+<li><strong>embed</strong>: <code>\![embed]</code>タグによって起こされたイベント。</li>
+<li><strong>raise</strong>: <code>\![raise]</code>タグによって起こされたイベント。</li>
+<li><strong>property</strong>: プロパティシステムの参照命令の結果起こされたイベント。</li>
+<li><strong>plugin</strong>: プラグインによって起こされたイベント。</li>
+<li><strong>sstp</strong>: SSTPによって起こされたイベント。</li>
+<li><strong>communicate</strong>: コミュニケート仕様によって起こされたイベント。</li>
+</ul></li>
+<li><strong>SecurityLevel</strong>: スクリプト実行時のセキュリティレベル。下記のいずれか。<br> ID: OnTranslateについては、トランスレート元のイベントの属性を引き継ぐ。<br> できるだけ最初のほうの行で通知される。少なくともIDヘッダより前に現れる。<ul>
+<li><strong>local</strong>: 実行中の端末内からの通知。</li>
+<li><strong>external</strong>: 実行中端末の外部からの通知。 externalの場合は実行中マシンの外部からの通知なので、セキュリティ的に取り扱いに注意を要する。<br> SenderTypeのinternal/externalとは別の概念であり、アプリケーション外から発生したイベントであっても、安全とみなして良いものはlocal判定となるので、SenderTypeがexternalでもSecurityLevelがlocalとなる場合がある。</li>
+</ul></li>
+<li><strong>SecurityOrigin [SSP拡張]</strong>: 送信元サーバを示すURL風の文字列。以下の形式となる。<a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Origin">HTTPヘッダのOrigin</a>と考え方は同じ。<br> SecurityOrigin: null<br> SecurityOrigin: &amp;lt;scheme\&gt;://&amp;lt;hostname\&gt;<br> SecurityOrigin: &amp;lt;scheme\&gt;://&amp;lt;hostname\&gt;:&amp;lt;port\&gt;<br> scheme は通常、http,https,sstpのいずれか。hostnameは送信元サーバ名かIP。portは返信受付可能なポート。<br> SSTPなどでヘッダが指定されていない、そもそも送信元の概念がないなど、情報なしの場合はnullとなる。<br> SSTP仕様のSecurityOriginも参照すること。</li>
+<li><strong>Status [SSP拡張]</strong>: ゴーストの実行状態。下記の通り。複数ある場合はカンマでつなげたもの。<ul>
+<li><strong>talking</strong>: 喋っている途中</li>
+<li><strong>choosing</strong>: 選択肢表示中</li>
+<li><strong>minimizing</strong>: 最小化中</li>
+<li><strong>induction</strong>: <code>\![enter,inductionmode]</code>中</li>
+<li><strong>passive</strong>: <code>\![enter,passivemode]</code>中</li>
+<li><strong>timecritical</strong>: タイムクリティカルセクション(<code>\t</code>)中</li>
+<li><strong>nouserbreak</strong>: <code>\![enter,nouserbreak]</code>中</li>
+<li><strong>online</strong>: ネットワーク通信中</li>
+<li><strong>opening(種類)</strong>: 入力ボックス等が開いている。<br> 複数種類が開いている場合は/区切りで列挙される。<br> "dialog"はファイル選択・カラーピッカー等。<br> 例：opening(communicate/input/teach/dialog)</li>
+<li><strong>balloon(ID群)</strong>: バルーンが表示状態。<br> キャラクターID=バルーンID の形式で列挙される。<br> 複数開いている場合は/区切りで列挙される。<br> 例：balloon(0=2/1=0) で、<code>\0</code>が大きいバルーン、<code>\1</code>が通常のバルーンを表示中の意。</li>
+</ul></li>
+<li><strong>ID</strong>: イベント名、またはテキストリソースの識別子。</li>
+<li><strong>BaseID [SSP拡張]</strong>: 互換可能な基本のイベント名。<br> 例：OnFirstBootはOnBootと互換で、かつOnFirstBootはOnBootの亜種なので、OnFirstBootのBaseIDにはOnBootが入る。</li>
+<li><strong>Reference\</strong>*: イベントに付随する追加情報群。Referenceの後には数字が入る。入れられる行数は制限なし（メモリが許す限り）</li>
+<li><strong>X-SSTP-PassThru-(任意の文字列) [SSP 2.5.05～拡張]</strong>: SSTPからイベント通知が来た場合に限り、SSTPのリクエストヘッダ内で"X-SSTP-PassThru-"ではじまるものがそのまま通知される。<br> SSTP以外の時は追加されない。</li>
+</ul>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__shiori3.html">SHIORI/3.0</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__shiori3__capability.html">実装対応状況の検知</a></span><span><a href="../category/spec__shiori3.html">目次へ</a></span><span>次: <a href="../item/spec__shiori3__response.html">response</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

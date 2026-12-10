@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiline Messages | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Multiline Messages</div></header>
+<h1>Multiline Messages <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/multiline<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/multiline">IRCv3: Multiline Messages</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:nick!~user@host PRIVMSG #channel :hello \r\n</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2019 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the unprefixed <code>multiline-concat</code> tag or <code>multiline</code> CAP/batch names. Instead, implementations SHOULD use the <code>draft/multiline-concat</code> tag, <code>draft/multiline</code> CAP and <code>draft/multiline</code> batch names to be interoperable with other software implementing a compatible work-in-progress version.</p>
+<p>The final version of the specification will use an unprefixed tag name.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification adds a new batch type and tag sent by clients and servers to send messages that can exceed the usual byte length limit and that can contain line breaks.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>IRC messages have been traditionally limited by the line-based nature of the protocol and the line length limit of 512. To work around these limitations, client implementations split longer messages into multiple lines, and users need to rely on snippet hosting services to send multiple lines without flooding the chat or having their messages interrupted by other users.</p>
+<p>Multiline messages allow for a more coherent experience that avoids the disconnected messages that result from these workarounds.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>This specification depends on the <a href='/specs/extensions/batch'><code>batch</code></a> capability which MUST be negotiated to use multiline messages. The order of capability negotiation is not significant and MUST not be enforced.</p>
+<p>This specification also uses the <a href='/specs/extensions/client-batch'>client batch</a>, <a href='/specs/extensions/message-tags'>message tags</a>, and <a href='/specs/extensions/standard-replies'>standard replies</a> frameworks.</p>
+     <h3>
+          Capabilities 
+     </h3>
+<p>This specification adds the <code>draft/multiline</code> capability.</p>
+<p>Implementations requesting this capability indicate that they are capable of handling the batch type and message tag described below.</p>
+<p>The capability MUST be advertised by servers with a REQUIRED value: a comma (<code>,</code>) (0x2C) separated list of tokens. Each token consists of a key with an optional value attached. If there is a value attached, the value is separated from the key by an equals sign (<code>=</code>) (0x3D). That is, <code>&lt;key&gt;[=&lt;value&gt;][,&lt;key2&gt;[=&lt;value2&gt;][,&lt;keyN&gt;[=&lt;valueN&gt;]]]</code>. Keys specified in this document MUST only occur at most once.</p>
+<p>Clients MUST ignore every token with a key that they don’t understand.</p>
+<p>The following capability keys are defined:</p>
+<ul>
+ <li><code>max-bytes</code> - This defines the maximum allowed total byte length of a multiline batch’s combined message value, as defined below <em>REQUIRED</em></li>
+ <li><code>max-lines</code> - This defines the maximum allowed number of <code>PRIVMSG</code> or <code>NOTICE</code> commands in a multiline batch <em>RECOMMENDED</em></li>
+</ul>
+<p>Only the last parameter of PRIVMSG and NOTICE are counted toward <code>max-bytes</code>; not origin, command, or target.</p>
+     <h3>
+          Tags 
+     </h3>
+<p>This specification adds the <code>draft/multiline-concat</code> message tag, which has no value and is used to send message lines that extend beyond the usual byte length limit. Its usage is described below.</p>
+     <h3>
+          Batch types 
+     </h3>
+<p>This specification adds the <code>draft/multiline</code> batch type.</p>
+<p>In addition to the base batch parameters (reference-tag and type) a multiline batch has one additional parameter, the target recipient.</p>
+<p>Multiline batches MUST only contain one or more PRIVMSG lines, or one or more NOTICE lines. These lines MUST all have a target which matches the batch target.</p>
+<p>When receiving a well-formed multiline message batch, implementations MUST collect the message content from each line in the batch and wait until the full batch has been received before processing the message. Processing in this context refers to:</p>
+<ul>
+ <li>Servers: delivering the batch to the intended recipients</li>
+ <li>Clients: displaying the batched message to the user</li>
+</ul>
+<p>The combined message value of a multiline batch is defined as the concatenation of the messages from each individual line within the batch. Line messages are joined by a single line feed (<code>\n</code>) byte unless the <code>draft/multiline-concat</code> message tag is sent, in which case that line’s message is directly joined with the previous line’s message with no separation.</p>
+<p>Each line feed used to join line messages contributes one byte towards the <code>max-bytes</code> limit. No line feed is appended to the final line message of a batch.</p>
+<p>All lines contribute towards the <code>max-lines</code> limit, including lines that use the <code>draft/multiline-concat</code> tag.</p>
+<p>Servers MUST NOT reject blank lines other than in the following cases:</p>
+<ul>
+ <li>Clients MUST NOT send blank lines with the <code>draft/multiline-concat</code> tag.</li>
+ <li>Clients MUST NOT send messages consisting entirely of blank lines.</li>
+</ul>
+     <h3>
+          Fallback 
+     </h3>
+<p>When delivering multiline batches to clients that have not negotiated the multiline capability, servers MUST deliver the component messages without using a multiline BATCH.</p>
+<p>Servers MUST NOT send blank lines to clients that have not negotiated the multiline capability.</p>
+<p>Servers SHOULD maintain the line composition sent by the client instead of combining to a normalised form before re-splitting. This ensures that steps taken to <a href="https://modern.ircdocs.horse/#splitting-long-lines">split long lines</a> appropriately are preserved.</p>
+<p>Any tags that would have been added to the batch, e.g. message IDs, account tags etc MUST be included on the first message line to be sent. Tags MAY also be included on subsequent lines where it makes sense to do so.</p>
+     <h3>
+          Errors 
+     </h3>
+<p>Servers MUST use <code>FAIL</code> messages from the <a href='/specs/extensions/standard-replies'>standard replies</a> framework to notify clients of errors with multiline batches. The command is <code>BATCH</code> and the following codes are defined:</p>
+<ul>
+ <li><code>MULTILINE_MAX_BYTES &lt;limit&gt;</code>: <code>max-bytes</code> limit exceeded</li>
+ <li><code>MULTILINE_MAX_LINES &lt;limit&gt;</code>: <code>max-lines</code> limit exceeded</li>
+ <li><code>MULTILINE_INVALID_TARGET &lt;batch-target&gt; &lt;provided-target&gt;</code>: mismatched PRIVMSG target within a batch</li>
+ <li><code>MULTILINE_INVALID</code>: any other error</li>
+</ul>
+     <h2>
+          Interaction with other specifications 
+     </h2>
+     <h3>
+          Message tags (<a href='/specs/extensions/message-tags'>spec</a>) 
+     </h3>
+<p>Clients MUST NOT send tags other than <code>draft/multiline-concat</code> and <code>batch</code> on messages within the batch. In particular, all client-only tags associated with the message must be sent attached to the initial BATCH command.</p>
+     <h3>
+          Message ids (<a href='/specs/extensions/message-ids'>spec</a>) 
+     </h3>
+<p>Servers MUST only include a message ID on the first message of a batch when sending a fallback to non-supporting clients.</p>
+     <h3>
+          Labeled response (<a href='/specs/extensions/labeled-response'>spec</a>) with echo-message (<a href='/specs/extensions/echo-message'>spec</a>) 
+     </h3>
+<p>Servers MUST only include the label tag on the opening BATCH command when replying to a client using <code>echo-message</code>.</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+     <h3>
+          Splitting long lines 
+     </h3>
+<p>When using <code>draft/multiline-concat</code> to split longer lines, care is required to ensure messages are displayed appropriately when combined or in the fallback case.</p>
+<p>The recommended splitting method is to split long lines between words where possible and leave the space character at the end of the line. This ensures that pairs of words spanning a line concatenation are still space separated, without adding a space to the start of any fallback lines.</p>
+<p>Take care not to split in the middle of multi-byte character sequences.</p>
+<p>In order to calculate the maximum allowed space before splitting a line, consider the following line:</p>
+
+<p>The parts of a message that must fit within the 512 byte limit are as follows</p>
+<table>
+<thead>
+   <tr>
+     <th>part</th>
+     <th>syntax</th>
+     <th>length</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td>leading</td>
+     <td><code>:</code></td>
+     <td>1</td>
+   </tr>
+   <tr>
+     <td>nick</td>
+     <td><code>nick</code></td>
+     <td>variable</td>
+   </tr>
+   <tr>
+     <td>nick/mask separator</td>
+     <td><code>!</code></td>
+     <td>1</td>
+   </tr>
+   <tr>
+     <td>user</td>
+     <td><code>~user</code></td>
+     <td>variable</td>
+   </tr>
+   <tr>
+     <td>user/host separator</td>
+     <td><code>@</code></td>
+     <td>1</td>
+   </tr>
+   <tr>
+     <td>host</td>
+     <td><code>host</code></td>
+     <td>variable</td>
+   </tr>
+   <tr>
+     <td>command</td>
+     <td><code>PRIVMSG</code></td>
+     <td>7</td>
+   </tr>
+   <tr>
+     <td>channel</td>
+     <td><code>#channel</code></td>
+     <td>variable</td>
+   </tr>
+   <tr>
+     <td>message separator</td>
+     <td><code> :</code></td>
+     <td>2</td>
+   </tr>
+   <tr>
+     <td>crlf</td>
+     <td><code>\r\n</code></td>
+     <td>2</td>
+   </tr>
+   <tr>
+     <td>message</td>
+     <td><code>hello</code></td>
+     <td>variable</td>
+   </tr>
+ </tbody>
+</table>
+<p>Not all parts may appear in a message, but a safe limit should take them into account and include an extra safety buffer in case of any unexpected syntax added by a server, e.g. a statusmsg prefix.</p>
+<p>With a safety buffer of 10, the total message size available before a split is needed can be calculated as follows</p>
+
+<p>Clients might wish to perform a <code>WHO</code> query on themselves when connecting to a server, and keep track of numeric <code>396 RPL_VISIBLEHOST</code> to keep their <code>user@host</code> mask in sync.</p>
+<p>Clients might alternatively prefer to use a hard coded limit. A possible worst case scenario for the variable parts might be:</p>
+<ul>
+ <li>nick: 20</li>
+ <li>user: 20</li>
+ <li>host: 63</li>
+ <li>channel: 32</li>
+</ul>
+<p>Which would leave 353 bytes for each message.</p>
+     <h2>
+          Server implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>For server implementations and operators, consider the impact of relaying a large multiline batch. In particular, the potential to exhaust client send queue budgets, which will either result in client disconnection (a denial-of-service attack) or degraded client performance.</p>
+<p>Each additional protocol line carries extra metadata beyond the message content, such as the sender’s full source mask, the command, and the target. This means that the byte size of a multiline batch sent to clients will typically be a function of max-lines as well as max-bytes. Configuring max-bytes, max-lines, and the send queue length together is recommended to mitigate these issues.</p>
+<p>Additionally, in the context of flood protection and throttling of incoming messages, keep in mind that clients might send an entire batched multiline message all at once.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>This section is non-normative.</p>
+<p>NOTE: In these examples, <code>&lt;SPACE&gt;</code> indicates a space character which would otherwise not be clearly visible.</p>
+<p>Client sending a multiline batch</p>
+
+<p>Server sending the same batch</p>
+
+<p>Server sending messages to clients without multiline support</p>
+
+<p>Final concatenated message</p>
+
+<p>This example is also valid if every instance of PRIVMSG is replaced with NOTICE.</p>
+<p>Invalid multiline batch target</p>
+
+<p><code>max-bytes</code> exceeded multiline batch</p>
+
+<p><code>max-lines</code> exceeded multiline batch</p>
+
+<p>Invalid use of a concatenated blank line</p>
+
+<p>Invalid entirely blank message</p>
+
+<p>Mixing PRIVMSG and NOTICE</p>
+
+<p>Other invalid multiline batch</p>
+
+   <p>Software supporting draft/multiline: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>512 - 14 - 10 - &lt;nick&gt; - &lt;user&gt; - &lt;host&gt; - &lt;channel&gt;</pre>
+<pre>Client: BATCH +123 draft/multiline #channel
+Client: @batch=123 PRIVMSG #channel hello
+Client: @batch=123 PRIVMSG #channel :
+Client: @batch=123 privmsg #channel :how is&lt;SPACE&gt;
+Client: @batch=123;draft/multiline-concat PRIVMSG #channel :everyone?
+Client: BATCH -123</pre>
+<pre>Server: @msgid=xxx;account=account :n!u@h BATCH +123 draft/multiline #channel
+Server: @batch=123 :n!u@h PRIVMSG #channel hello
+Server: @batch=123 :n!u@h PRIVMSG #channel :
+Server: @batch=123 :n!u@h PRIVMSG #channel :how is&lt;SPACE&gt;
+Server: @batch=123;draft/multiline-concat :n!u@h PRIVMSG #channel :everyone?
+Server: BATCH -123</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-draft-multiline.html">CAP: draft/multiline</a> <span class="count">CAP 能力</span></li><li><a href="../item/tag-draft-multiline-concat.html">@draft/multiline-concat タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-multi-prefix.html">multi-prefix Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-network-icon.html">Network Icon</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-multiline.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

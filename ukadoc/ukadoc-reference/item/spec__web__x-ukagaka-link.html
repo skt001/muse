@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x-ukagaka-link スキーム | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__web.html">Web関連</a> ／ x-ukagaka-link スキーム</div>
+</header>
+<h1>x-ukagaka-link スキーム <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ Web関連<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/web/x-ukagaka-link.md">spec/web/x-ukagaka-link.md</a></div>
+<h2>書式</h2>
+<div class="syntax">x-ukagaka-link スキーム</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>[現在SSP限定] ワンクリックでWebサイト上からなにかしらを実行するために、x-ukagaka-link というURLスキームを用意しています。<br>
+必ず文字コードはUTF-8で、URLエンコードされた文字列である必要があります。<br>
+書き方は以下の通りです。</p>
+<ul>
+<li><strong>x-ukagaka-link:type=event&amp;ghost=(ゴースト名)&amp;info=(追加情報)</strong>: URLを開くと<a href="../item/shiori-event__url-drop__OnXUkagakaLinkOpen.html">OnXUkagakaLinkOpen</a>イベントが発生する。<br> (ゴースト名)はdescript.txtのnameかsakura.nameと同じもの、(追加情報)内は任意の文字列。<br> [2.9.41] SSPが起動していない状態でこのリンクから起動した場合は、(ゴースト名)のゴーストを起動し、起動後にそのゴーストへイベントを通知する。<code>--ghost</code> オプションが同時に指定されているときは、そちらを優先する。該当するゴーストがなければ、通常の起動ゴーストが起動し、イベントは通知されない。<br> すでにSSPが起動している場合は、起動中のゴーストにだけ通知する。指定したゴーストが起動していなくても、追加で起動することはない。<br> サンプル：<a href="https://ukatech.shillest.net/ukadoc-spec/x-ukagaka-link%3Atype%3Devent%26ghost%3DEmily%26info%3Dsweet-potato-feeding">x-ukagaka-link:type=event&amp;ghost=Emily&amp;info=sweet-potato-feeding</a></li>
+<li><strong>x-ukagaka-link:type=install&amp;url=(エンコード済URL)</strong>: URLを開くと、指定したURLにあるNARファイルをインストールする。<br> (エンコード済URL)はURLエンコードされたNARの置き場所。<br> サンプル：<a href="https://ukatech.shillest.net/ukadoc-spec/x-ukagaka-link%3Atype%3Dinstall%26url%3Dhttp%3A/ssp.shillest.net/ghost/bonsyou.nar">x-ukagaka-link:type=install&amp;url=http%3A%2F%2Fssp.shillest.net%2Fghost%2Fbonsyou.nar</a></li>
+<li><strong>x-ukagaka-link:type=homeurl&amp;url=(エンコード済URL)</strong>: [2.5.76] URLを開くと、指定したURLを更新先URLとして認識し、ネットワーク更新と同じ方法でファイル群を取得した後、それをインストールする。<br> (エンコード済URL)はURLエンコードされたNARの置き場所。<br> サンプル：<a href="https://ukatech.shillest.net/ukadoc-spec/x-ukagaka-link%3Atype%3Dhomeurl%26url%3Dhttp%3A/ms.shillest.net/ghost/mobilemaster/">x-ukagaka-link:type=homeurl&amp;url=http%3A%2F%2Fms.shillest.net%2Fghost%2Fghost%2Fmobilemaster%2F</a></li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__url-drop__OnXUkagakaLinkOpen.html">OnXUkagakaLinkOpen</a> <span class="count">URLドロップイベント</span></li><li><a href="../category/spec__web.html">Web関連</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__web__chapter0.html">Web関連</a></span><span><a href="../category/spec__web.html">目次へ</a></span><span>次: <a href="../item/spec__web__application-x-nar.html">application/x-nar MIMEタイプ</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

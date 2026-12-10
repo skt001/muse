@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaInfo | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ MediaInfo</div>
+</header>
+<h1>MediaInfo <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_file<br>
+<strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>対応:</strong> SSP 2.9.25<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file.MediaInfo.md">spec/saori-ex/internal_file/internal_file.MediaInfo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">MediaInfo</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>音声・動画ファイルのタグ・長さ・大きさを、<strong>ファイルをロードせずに</strong>（再生の準備をせずに、ヘッダやタグだけを読んで）取得する。<code>\![sound]</code>で要素を作らなくても、パスだけで読める。<code>sound.*</code>の一覧に要素は増えず、<code>OnSound*</code>イベントも出ず、一時ファイルも作らない。[SSP 2.9.27] 画像の大きさは<a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a>で読む。画像ファイルをMediaInfoに渡したときの扱いは保証しない（SSPは、[SSP 2.9.25]から変わらず、画像の<code>Result</code>・<code>width</code> / <code>height</code>も返す）。<br>
+<strong>環境によっては取得できない場合がある</strong>。[SSP 2.9.32] MP3などのID3（v1 / v2.2 / v2.3 / v2.4）、FLAC・Ogg Vorbis・Opusのコメント、WAV・AVIのINFOのタグは、SSPが自分で読む。それ以外の形式（MP4・WMA・MKV / WebMなど）と、SSPが読めなかった項目は、OSのプロパティハンドラ（エクスプローラーのファイルの詳細に出るのと同じ仕組み）に頼って読むので、OSにその形式のハンドラが無い、あるいはハンドラが一部の項目を返さない形式では、その値は空になる（タグが無いファイルと区別はできない）。取れなかったことはエラーにならない。<br>
+同期で呼ぶと、読み出しの間ゴーストが止まる点に注意。読み出しはファイルの置き場所（ネットワークドライブなど）によっては時間がかかるので、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>の利用も検討する。</p>
+<ul>
+<li><strong>Argument1</strong>: ファイルのパス。相対パスはゴーストのフォルダ（ghost/master）が基準。区切りは<code>/</code>も<code>\</code>も書ける。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）。ファイルが無い（フォルダを含む）ときは400（<code>file not found</code>）。URLは受け付けない。</li>
+<li><strong>Argument2以降</strong>: 欲しい値のキー。1個以上必須（1個もなければ400 <code>invalid parameter</code>）で、11個まで（12個以上は400 <code>invalid parameter</code>）。キーは大文字小文字を区別しない。</li>
+</ul>
+<p>キーは次のとおり。値はすべて文字列（数値は10進の整数）。タグの項目は、<code>sound.(要素名).meta.*</code>と同じ名前と意味。</p>
+<ul>
+<li><strong>title / artist / albumartist / album / genre / comment</strong>: 文字列。</li>
+<li><strong>year</strong>: 4桁の西暦。元の値が日付全体なら先頭の4桁。</li>
+<li><strong>track</strong>: 曲番号の整数だけ。総数は含めない（<code>3/12</code>なら<code>3</code>）。</li>
+<li><strong>duration</strong>: 音声・動画の長さ（ミリ秒）。画像は空。VBRのMP3などは推定値のことがある。</li>
+<li><strong>width / height</strong>: 画素数（px）。動画は映像のサイズ。音声は空。アルバムアートなど、埋め込まれたジャケット画像だけの映像は動画と数えない。</li>
+</ul>
+<p>応答の<code>Result</code>は種別で、<code>audio</code>（音声）/ <code>video</code>（動画）のどちらか。判別できなければ空。[SSP 2.9.32] OSが種別を返さないOgg・Opus・WebMなども、ファイルの中身から決まる（Matroska / WebMは映像のトラックがあれば<code>video</code>、無ければ<code>audio</code>）。種別は目安なので、<code>Result</code>が空でも<code>Value</code>は埋まることがある。<code>Result</code>で分岐せず、<code>Value</code>が空かどうかで判断すること。今後、種別が増えることがある。<br>
+<code>Value0</code>以降は、<code>Argument2</code>以降に並べたキーと同じ順に対応する。取れなかった値・知らないキーは<strong>空文字</strong>（エラーにはならない。実装独自のキーは返さない）。読めない・未対応の形式でも、400にはならず、<code>Result</code>も<code>Value</code>もすべて空の200で返る。</p>
+<ul>
+<li>値の中の改行は、バイト値<code>0x01</code>に置き換える（CRLFも<code>0x01</code>1つ。LFだけ・CRだけもそれぞれ<code>0x01</code>1つ）。NULは除く。</li>
+<li>複数の値を持つタグ（複数のアーティストなど）は、<code> ;  </code>（セミコロンと半角空白）でつないだ1つの文字列にする。</li>
+<li>応答の文字コードは要求の<code>Charset</code>に従う。</li>
+<li>[SSP 2.9.32] SSPが自分で読むタグのうち、文字コードの指定が無いもの（ID3v1、ID3v2のISO-8859-1、WAV・AVIのINFO）は、SSPが UTF-8 → Shift_JIS → OSの標準の文字コード の順に推定する。推定なので、特に日本語以外のOSでは、西欧語と日本語の取り違えが起きうる。SSPが自分で読まない形式のタグの文字コードの推定はOSまかせで、文字化けすることがある。</li>
+<li>どの形式のどの項目が取れるかはOSの環境で異なる。SSPで確かめた範囲では、Windows 11の標準の環境で、MKV / WebMのほとんどのタグと映像サイズなどは取れなかった（[SSP 2.9.32]から、WAVのタグとMP3のコメントはSSPが自分で読むので取れる）。</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: MediaInfo
+Argument1: sound/bgm01.mp3
+Argument2: title
+Argument3: artist
+Argument4: duration
+Argument5: --async=OnMediaInfo
+
+→ 204（結果はOnMediaInfoイベントで届く）
+　Reference0: OnMediaInfo
+　Reference1: audio
+　Reference2: internal_file
+　Reference3: MediaInfo
+　Reference4: タイトル
+　Reference5: アーティスト
+　Reference6: 215000</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a> <span class="count">internal_file</span></li><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_jwt__internal_jwt.Verify.html">Verify</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

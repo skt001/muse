@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHO コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ WHO コマンド</div></header>
+<h1>WHO コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> WHO<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#who-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: WHO
+  Parameters: &lt;mask&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;mask&gt;</code></li></ul>
+<h2>説明</h2>
+<p>This command is used to query a list of users who match the provided mask.
+The server will answer this command with zero, one or more <a href="../item/num-352-rpl_whoreply.html"><code>RPL_WHOREPLY</code></a>, and end the list with <a href="../item/num-315-rpl_endofwho.html"><code>RPL_ENDOFWHO</code></a>.</p>
+
+<p>The mask can be one of the following:</p>
+
+<ul>
+  <li>A channel name, in which case the channel members are listed.</li>
+  <li>An exact nickname, in which case a single user is returned.</li>
+  <li>A mask pattern, in which case all visible users whose nickname matches are listed. Servers MAY match other user-specific values, such as the hostname, server, real name or username. Servers MAY not support mask patterns and return an empty list.</li>
+</ul>
+
+<p>Visible users are users who either aren’t invisible (<a href="../item/mode-invisible-user-mode.html">user mode <code>+i</code></a>) or have a common channel with the requesting client.
+Servers MAY filter or limit visible users replies arbitrarily.</p>
+<p>See also:</p>
+
+<ul>
+  <li>IRCv3 <a href="https://ircv3.net/specs/extensions/multi-prefix"><code>multi-prefix</code> Extension</a>
+</li>
+  <li><a href="https://ircv3.net/specs/extensions/whox">WHOX</a></li>
+</ul>
+
+<h4>
+Examples</h4>
+<p>Reply Examples:</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;mask&gt;</code>。RFC 1459: <code>[&lt;name&gt; [&lt;o&gt;]]</code>。RFC 2812: <code>[ &lt;mask&gt; [ &quot;o&quot; ] ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  WHO emersion        ; request information on user &quot;emersion&quot;
+  WHO #ircv3          ; list users in the &quot;#ircv3&quot; channel</pre>
+<pre>  :calcium.libera.chat 352 dan #ircv3 ~emersion sourcehut/staff/emersion calcium.libera.chat emersion H :1 Simon Ser
+  :calcium.libera.chat 315 dan emersion :End of WHO list
+                                  ; Reply to WHO emersion
+
+  :calcium.libera.chat 352 dan #ircv3 ~emersion sourcehut/staff/emersion calcium.libera.chat emersion H :1 Simon Ser
+  :calcium.libera.chat 352 dan #ircv3 ~val limnoria/val calcium.libera.chat val H :1 Val
+  :calcium.libera.chat 315 dan #ircv3 :End of WHO list
+                                  ; Reply to WHO #ircv3</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-352-rpl_whoreply.html">RPL_WHOREPLY (352)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-315-rpl_endofwho.html">RPL_ENDOFWHO (315)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/mode-invisible-user-mode.html">Invisible User Mode</a> <span class="count">モード・プレフィックス</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-notice.html">NOTICE コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-whois.html">WHOIS コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-who.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USER コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ USER コマンド</div></header>
+<h1>USER コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> USER<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#user-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: USER
+  Parameters: &lt;username&gt; 0 * &lt;realname&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;username&gt; 0 * &lt;realname&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>USER</code> command is used at the beginning of a connection to specify the username and realname of a new user.</p>
+
+<p>It must be noted that <code>&lt;realname&gt;</code> must be the last parameter because it may contain SPACE <code>(' ',</code> <code>0x20)</code> characters, and should be prefixed with a colon (<code>:</code>) if required.</p>
+
+<p>Servers MAY use the <a href="http://tools.ietf.org/html/rfc1413">Ident Protocol</a> to look up the ‘real username’ of clients. If username lookups are enabled and a client does not have an Identity Server enabled, the username provided by the client SHOULD be prefixed by a tilde <code>('~', 0x7E)</code> to show that this value is user-set.</p>
+
+<p>The maximum length of <code>&lt;username&gt;</code> may be specified by the <a href="../item/isupport-userlen.html"><code>USERLEN</code></a> <code>RPL_ISUPPORT</code> parameter. If this length is advertised, the username MUST be silently truncated to the given length before being used.
+The minimum length of <code>&lt;username&gt;</code> is 1, ie. it MUST NOT be empty. If it is empty, the server SHOULD reject the command with <a href="../item/num-461-err_needmoreparams.html"><code>ERR_NEEDMOREPARAMS</code></a> (even if an empty parameter is provided); otherwise it MUST use a default value instead.</p>
+
+<p>The second and third parameters of this command SHOULD be sent as one zero <code>('0', 0x30)</code> and one asterisk character <code>('*', 0x2A)</code> by the client, as the meaning of these two parameters varies between different versions of the IRC protocol.</p>
+
+<p>Clients SHOULD use the nickname as a fallback value for <code>&lt;username&gt;</code> and <code>&lt;realname&gt;</code> when they don’t have a meaningful value to use.</p>
+
+<p>If a client tries to send the <code>USER</code> command after they have already completed registration with the server, the <code>ERR_ALREADYREGISTERED</code> reply should be sent and the attempt should fail.</p>
+
+<p>If the client sends a <code>USER</code> command after the server has successfully received a username using the Ident Protocol, the <code>&lt;username&gt;</code> parameter from this command should be ignored in favour of the one received from the identity server.</p>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;username&gt; 0 * &lt;realname&gt;</code>。RFC 1459: <code>&lt;username&gt; &lt;hostname&gt; &lt;servername&gt; &lt;realname&gt;</code>。RFC 2812: <code>&lt;user&gt; &lt;mode&gt; &lt;unused&gt; &lt;realname&gt;</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  USER guest 0 * :Ronnie Reagan
+                              ; No ident server
+                              ; User gets registered with username
+                              &quot;~guest&quot; and real name &quot;Ronnie Reagan&quot;
+
+  USER guest 0 * :Ronnie Reagan
+                              ; Ident server gets contacted and
+                              returns the name &quot;danp&quot;
+                              ; User gets registered with username
+                              &quot;danp&quot; and real name &quot;Ronnie Reagan&quot;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-462-err_alreadyregistered.html">ERR_ALREADYREGISTERED (462)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/isupport-userlen.html">USERLEN パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-nick.html">NICK コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-ping.html">PING コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-user.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

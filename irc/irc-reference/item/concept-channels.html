@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channels（チャンネル） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Channels（チャンネル）</div></header>
+<h1>Channels（チャンネル） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#channels">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Channels（チャンネル）</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>A channel is a named group of one or more clients. All clients in the channel will receive all messages addressed to that channel. The channel is created implicitly when the first client joins it, and the channel ceases to exist when the last client leaves it. While the channel exists, any client can reference the channel using the name of the channel. Networks that support the concept of ‘channel ownership’ may persist specific channels in some way while no clients are connected to them.</p>
+
+<p>Channel names are strings (beginning with specified prefix characters). Apart from the requirement of the first character being a valid <a href="https://modern.ircdocs.horse/#channel-types">channel type</a> prefix character; the only restriction on a channel name is that it may not contain any spaces <code>(' ', 0x20)</code>, a control G / <code>BELL</code> <code>('^G', 0x07)</code>, or a comma <code>(',', 0x2C)</code> (which is used as a list item separator by the protocol).</p>
+
+<p>There are several types of channels used in the IRC protocol. The first standard type of channel is a <a href="../item/channel-regular.html">regular channel</a>, which is known to all servers that are connected to the network. The prefix character for this type of channel is <code>('#', 0x23)</code>. The second type are server-specific or <a href="../item/channel-local.html">local channels</a>, where the clients connected can only see and talk to other clients on the same server. The prefix character for this type of channel is <code>('&amp;', 0x26)</code>. Other types of channels are described in the <a href="https://modern.ircdocs.horse/#channel-types">Channel Types</a> section.</p>
+
+<p>Along with various channel types, there are also channel modes that can alter the characteristics and behaviour of individual channels. See the <a href="https://modern.ircdocs.horse/#channel-modes">Channel Modes</a> section for more information on these.</p>
+
+<p>To create a new channel or become part of an existing channel, a user is required to join the channel using the <a href="../item/cmd-join.html"><code>JOIN</code></a> command. If the channel doesn’t exist prior to joining, the channel is created and the creating user becomes a channel operator. If the channel already exists, whether or not the client successfully joins that channel depends on the modes currently set on the channel. For example, if the channel is set to <code>invite-only</code> mode (<code>+i</code>), the client only joins the channel if they have been invited by another user or they have been exempted from requiring an invite by the channel operators.</p>
+
+<p>Channels also contain a <a href="../item/cmd-topic.html">topic</a>. The topic is a line shown to all users when they join the channel, and all users in the channel are notified when the topic of a channel is changed. Channel topics commonly state channel rules, links, quotes from channel members, a general description of the channel, or whatever the <a href="https://modern.ircdocs.horse/#channel-operators">channel operators</a> want to share with the clients in their channel.</p>
+
+<p>A user may be joined to several channels at once, but a limit may be imposed by the server as to how many channels a client can be in at one time. This limit is specified by the <a href="../item/isupport-chanlimit.html"><code>CHANLIMIT</code></a> <code>RPL_ISUPPORT</code> parameter. See the <a href="../item/feature-advertisement.html">Feature Advertisement</a> section for more details on <code>RPL_ISUPPORT</code>.</p>
+
+<p>If the IRC network becomes disjoint because of a split between servers, the channel on either side is composed of only those clients which are connected to servers on the respective sides of the split, possibly ceasing to exist on one side. When the split is healed, the connecting servers ensure the network state is consistent between them.</p>
+
+<h4>
+Channel Operators</h4>
+
+<p>Channel operators (or “chanops”) on a given channel are considered to ‘run’ or ‘own’ that channel. In recognition of this status, channel operators are endowed with certain powers which let them moderate and keep control of their channel.</p>
+
+<p>Most IRC operators do not concern themselves with ‘channel politics’. In addition, a large number of networks leave the management of specific channels up to chanops where possible, and try not to interfere themselves. However, this is a matter of network policy, and it’s best to consult the <a href="../item/cmd-motd.html">Message of the Day</a> when looking at channel management.</p>
+
+<p>IRC servers may also define other levels of channel moderation. These can include ‘halfop’ (half operator), ‘protected’ (protected user/operator), ‘founder’ (channel founder), and any other positions the server wishes to define. These moderation levels have varying privileges and can execute, and not execute, various channel management commands based on what the server defines.</p>
+
+<p>The commands which may only be used by channel moderators include:</p>
+
+<ul>
+  <li>
+<a href="../item/cmd-kick.html"><code>KICK</code></a>: Eject a client from the channel</li>
+  <li>
+<a href="../item/cmd-mode.html"><code>MODE</code></a>: Change the channel’s modes</li>
+  <li>
+<a href="../item/cmd-invite.html"><code>INVITE</code></a>: Invite a client to an invite-only channel (mode +i)</li>
+  <li>
+<a href="../item/cmd-topic.html"><code>TOPIC</code></a>: Change the channel topic in a mode +t channel</li>
+</ul>
+
+<p>Channel moderators are identified by the channel member prefix (<code>'@'</code> for standard channel operators, <code>'%'</code> for halfops) next to their nickname whenever it is associated with a channel (e.g. replies to the <a href="../item/cmd-names.html"><code>NAMES</code></a>, <a href="../item/cmd-who.html"><code>WHO</code></a>, and <a href="../item/cmd-whois.html"><code>WHOIS</code></a> commands).</p>
+
+<p>Specific prefixes and moderation levels are covered in the <a href="https://modern.ircdocs.horse/#channel-membership-prefixes">Channel Membership Prefixes</a> section.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li><li><a href="../item/feature-advertisement.html">Feature Advertisement（機能広告）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/channel-regular.html">Regular Channels（#）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/channel-local.html">Local Channels（&amp;）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/cmd-join.html">JOIN コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-topic.html">TOPIC コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-chanlimit.html">CHANLIMIT パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/cmd-motd.html">MOTD コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-kick.html">KICK コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-invite.html">INVITE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-names.html">NAMES コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-who.html">WHO コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-whois.html">WHOIS コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/concept-services.html">Services（サービス）</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/comm-one-to-one.html">一対一通信</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/concept-channels.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

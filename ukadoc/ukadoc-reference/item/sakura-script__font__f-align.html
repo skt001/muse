@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\f[align,寄せる側] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__font.html">文字変更コマンド</a> ／ \f[align,寄せる側]</div>
+</header>
+<h1><code>\f[align,寄せる側]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 文字変更コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 文字変更コマンド<br>
+<strong>対応:</strong> SSP 2.5.31<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/font/f-align.md">list/sakura-script/font/f-align.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\f[align,寄せる側]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>align</code></td></tr><tr><td><code>寄せる側</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>文字列の右寄せ(<code>\f[align,right]</code>)・中央揃え(<code>\f[align,center]</code>)・左寄せ(<code>\f[align,left]</code>)を設定する。<br>
+この設定は、次の<code>\n</code>や<code>\_l</code>などの「意図的な改行」が来るまで影響する。<br>
+また、文字等の追加の途中でこのコマンドを実行すると、すでに追加された同じ行に属する文字列も移動される。<br>
+<code>\_l</code>タグが来た場合は左寄せに戻る。<br>
+また、<code>\_l</code>タグで移動後に<code>\f[align]</code>タグで中央揃えを設定した場合、<code>\_l</code>タグのX座標分インデント処理されたと仮定して中央揃え処理される。<br>
+縦書きモードの場合は、left＝上寄せ、right＝下寄せ、center＝縦中央寄せとなる。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\f[align,center]これは中央揃え。\n\f[align,right]これは右揃え。\n\f[align,left]左揃えのつもりが\w9\w9\f[align,right]右揃えに。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/sakura-script__font.html">文字変更コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__balloon-text__note-1.html">補足</a></span><span><a href="../category/sakura-script__font.html">目次へ</a></span><span>次: <a href="../item/sakura-script__font__f-valign.html"><code>\f[valign,寄せる側]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

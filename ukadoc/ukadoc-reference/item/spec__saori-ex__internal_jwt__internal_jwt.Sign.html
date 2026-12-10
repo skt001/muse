@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_jwt.html">internal_jwt</a> ／ Sign</div>
+</header>
+<h1>Sign <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_jwt<br>
+<strong>分類:</strong> 規格 ／ internal_jwt<br>
+<strong>対応:</strong> SSP 2.9.14<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_jwt/internal_jwt.Sign.md">spec/saori-ex/internal_jwt/internal_jwt.Sign.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Sign</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ペイロードに署名して、JWTを作る。<br>
+ペイロードはJSONのオブジェクトで、書かれた文字列のまま（UTF-8で）使う。JSONのオブジェクト1つでなければ400（<code>invalid parameter</code>）。<br>
+ヘッダは<code>{"alg":"HS256","typ":"JWT"}</code>の形。<code>--header=</code>にJSONのオブジェクトを書くと、その項目（<code>kid</code>など）を足せる（<code>typ</code>を書けばそれが優先。<code>alg</code>を書くときはArgument1と同じ値でなければ400 <code>invalid parameter</code>）。</p>
+<ul>
+<li><strong>Argument1</strong>: alg</li>
+<li><strong>Argument2</strong>: 鍵（HS\*は共通鍵、ほかは秘密鍵）</li>
+<li><strong>Argument3</strong>: ペイロード（JSON）</li>
+<li><strong>オプション</strong>: <code>--header=</code>（JSON） / <code>--key-in=</code>（HS\*だけ）</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: Sign
+Argument1: HS256
+Argument2: 0123456789abcdef0123456789abcdef
+Argument3: {"sub":"sakura","exp":4102444800}
+
+→ Result: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzYWt1cmEiLCJleHAiOjQxMDI0NDQ4MDB9.eJKcQzLKm4FjTltXWvPqonVpfwhVaBgpvf9nZw0szuM</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex__internal_jwt.html">internal_jwt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_text__internal_text.Normalize.html">Normalize</a></span><span><a href="../category/spec__saori-ex__internal_jwt.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_jwt__internal_jwt.Verify.html">Verify</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

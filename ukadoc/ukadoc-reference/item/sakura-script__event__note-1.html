@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補足 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__event.html">イベントコマンド</a> ／ 補足</div>
+</header>
+<h1>補足 <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ イベントコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/event/note-1.md">list/sakura-script/event/note-1.md</a></div>
+<h2>書式</h2>
+<div class="syntax">補足</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="更新オプション指定">更新オプション指定</h3>
+<ul>
+<li><strong>checkonly</strong>: 普通の更新イベントの代わりに、SHIORIイベント<a href="../item/shiori-event__network-update__OnUpdateCheckComplete.html">OnUpdateCheckComplete</a>、失敗した場合は<a href="../item/shiori-event__network-update__OnUpdateCheckFailure.html">OnUpdateCheckFailure</a>が通知され、更新の有無を判定でき次第処理を中断する。<br> すべて更新が終わった後に、結果の総括として、updateotherの時は<a href="../item/shiori-event__network-update__OnUpdateCheckResultEx.html">OnUpdateCheckResultEx</a>、そのほかは<a href="../item/shiori-event__network-update__OnUpdateCheckResult.html">OnUpdateCheckResult</a>が発生する。</li>
+<li><strong>testonly</strong>: 本番と同じように更新ファイルのダウンロードを行うが、実際のファイルの置き換えは行わない。<br> SSPでは開発用パレットから実行できる"Update Full Check"と同じ挙動。</li>
+<li><strong>recovery [SSP 2.5.26～]</strong>: 修復モードで更新を実行する。SSPでは設定-ゴースト(1)-修復モードへの切り替えキー有効、で設定したキーを押しながら更新した際と同じ挙動。<br> ローカル側にある更新定義ファイルを全部無視し、ネットワーク上からダウンロードしてきた更新定義のみを採用した上で、ローカル側の全ファイルのハッシュ値と比較し、異なるものをダウンロードする。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__network-update__OnUpdateCheckComplete.html">OnUpdateCheckComplete</a> <span class="count">ネットワーク更新イベント</span></li><li><a href="../item/shiori-event__network-update__OnUpdateCheckFailure.html">OnUpdateCheckFailure</a> <span class="count">ネットワーク更新イベント</span></li><li><a href="../item/shiori-event__network-update__OnUpdateCheckResultEx.html">OnUpdateCheckResultEx</a> <span class="count">ネットワーク更新イベント</span></li><li><a href="../item/shiori-event__network-update__OnUpdateCheckResult.html">OnUpdateCheckResult</a> <span class="count">ネットワーク更新イベント</span></li><li><a href="../category/sakura-script__event.html">イベントコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__event__bang-updateother.html"><code>\![updateother,更新対象/オプション群,...]</code></a></span><span><a href="../category/sakura-script__event.html">目次へ</a></span><span>次: <a href="../item/sakura-script__event__6.html"><code>\6</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

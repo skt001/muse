@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キーアサインについて | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__gamepad.html">ゲームパッドコマンド</a> ／ キーアサインについて</div>
+</header>
+<h1>キーアサインについて <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ ゲームパッドコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/gamepad/notes_gamepad_keyassign.md">list/sakura-script/gamepad/notes_gamepad_keyassign.md</a></div>
+<h2>書式</h2>
+<div class="syntax">キーアサインについて</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>キーボードのキーをゲームパッドのボタン・軸に割り当て、押下・解放を<a href="../category/shiori-event__gamepad.html">ゲームパッドイベント</a>として受け取る仕組み。<br>
+<a href="../item/shiori-event__other__OnKeyPress.html">OnKeyPress</a> は押した瞬間にしか通知せず、離したことが分からず、押しっぱなしのオートリピートが混ざる。キーアサインなら、押下（<code>OnGamepadButtonDown</code>）と解放（<code>OnGamepadButtonUp</code>）が必ず対で届き、押しっぱなしでは繰り返されず、複数のキーの同時押しも状態として取れる。実機のゲームパッドと同じハンドラで、キーボードでのリアルタイムな操作を書ける。<br>
+[2.9.45] 導入。</p>
+<h3 id="仮想ゲームパッド">仮想ゲームパッド</h3>
+<p>割り当てたキーの操作は、パッドインデックス <code>4</code> の<strong>仮想ゲームパッド</strong>の操作として届く（実機は0～3）。各イベントの末尾のReferenceに、入力元として <code>keyboard</code> が入る（実機は <code>xinput</code>）。</p>
+<ul>
+<li><code>OnGamepadConnected</code> / <code>OnGamepadDisconnected</code>: Reference0 = <code>4</code>、Reference1 = <code>keyboard</code></li>
+<li><code>OnGamepadButtonDown</code> / <code>OnGamepadButtonUp</code>: Reference0 = <code>4</code>、Reference1 = <a href="../item/shiori-event__gamepad__caption_gamepad_button.html">ボタン名</a>、Reference2 = <code>keyboard</code></li>
+<li><code>OnGamepadAxisMove</code>: Reference0 = <code>4</code>、Reference1 = <a href="../item/shiori-event__gamepad__caption_gamepad_axis.html">軸名</a>、Reference2 = 生値、Reference3 = 正規化値、Reference4 = <code>keyboard</code></li>
+</ul>
+<p><code>OnGamepadConnected</code> は、そのゴーストで最初のキーを割り当てたときに発生する。<code>OnGamepadDisconnected</code> は、最後の割り当てを外したとき（<a href="../item/sakura-script__gamepad__bang-gamepad-keyunassign.html"><code>\![gamepad,keyunassign]</code></a> か <a href="../item/sakura-script__gamepad__bang-gamepad-keyclear.html"><code>\![gamepad,keyclear]</code></a>）に発生する。どちらも、タグの実行中ではなく、実行したあとに少し遅れて発生する。</p>
+<h3 id="使い方">使い方</h3>
+<p>ゴーストが割り当てを登録する。<strong>割り当てを登録したゴーストにだけ</strong>、キーのイベントが届く。登録していないゴーストは、従来どおり何も変わらない（<code>OnKeyPress</code> もそのまま届く）。<br>
+登録は、<a href="../item/shiori-event__boot-close-change__OnInitialize.html">OnInitialize</a>（SHIORIのロードのたび、リロード時にも発生する）の応答で行うのがよい。<code>OnInitialize</code> は NOTIFY なので <code>Value</code> は再生されないが、<code>\![gamepad,keyassign]</code> などは NOTIFY でも実行できるタグなので、<a href="../item/spec__shiori3__response.html">ValueNotifyヘッダ</a>で返せば実行される。<code>OnBoot</code> など、通常のイベントの応答のスクリプトに書いてもよいが、SHIORIのリロードでは <code>OnBoot</code> が発生しないので、リロードのあとも登録し直すなら <code>OnInitialize</code> で登録する。</p>
+<pre><code class="language-sakurascript">\![gamepad,keyassign,w,LeftStickY+]\![gamepad,keyassign,s,LeftStickY-]\![gamepad,keyassign,a,LeftStickX-]\![gamepad,keyassign,d,LeftStickX+]\![gamepad,keyassign,space,A]</code></pre>
+<p>YAYAでは、<code>OnInitialize</code> の中で変数 <code>res_valuenotify</code> に代入すると、ValueNotifyヘッダとして返る（他のSHIORIでの出し方は、各SHIORIの仕様を参照）。</p>
+<pre><code>OnInitialize
+{
+	res_valuenotify = "\![gamepad,keyassign,w,LeftStickY+]\![gamepad,keyassign,space,A]"
+}</code></pre>
+<ul>
+<li>割り当てはゴースト（SHIORI）の起動ごとの状態で、保存されない。SHIORI のアンロード（ゴーストの終了・切り替え、SHIORIのリロード）で全て消えるので、起動のたびに、リロードのたびに登録し直す。</li>
+<li>シェルやバルーンの切り替え、<code>\![reload,shell]</code> では消えない。</li>
+<li>外部から送られたスクリプト（認可されていないSSTPなど）の <code>\![gamepad,...]</code> は無視される。</li>
+<li>ゴーストの読み込みの途中（<code>OnInitialize</code> など）で登録した <code>OnGamepadConnected</code> は、ゴーストが使えるようになってから、少し待って届く（最大5秒ほど）。</li>
+<li>設定画面など、利用者がキーを選ぶ画面は、ゴースト自身が用意する。SSPは割り当てを変更しない。</li>
+</ul>
+<h3 id="届く範囲">届く範囲</h3>
+<ul>
+<li>入力源は、SSPで起動中のいずれかのゴーストが前面にある（フォーカスを持っている）ときに、ゴーストの窓へ届いたキー入力だけ。他のアプリを使っているときのキーは届かない（SSPがキーボードを常時監視することはない）。</li>
+<li>キーを割り当てたゴーストは、<strong>そのキーを押した窓がどのゴーストのものでも</strong>、それぞれ自分の割り当てに従ってイベントを受け取る（キー入力を受けた窓のゴーストに限らない）。複数のゴーストが同じキーを割り当てていれば、全てに届く。</li>
+<li>実機のゲームパッドのイベントはこれまでどおり全ゴーストに届く。</li>
+</ul>
+<h4 id="フォーカスが必要な理由">フォーカスが必要な理由</h4>
+<p>実機のゲームパッドは、SSPが前面になくても届く。キーボードのキーアサインは、前面にあるSSPのゴーストの窓にキー入力が届いたときだけ働き、他のアプリを使っているときは働かない。これは意図した設計で、ゴーストの設定でも、利用者の設定でも変えられない。</p>
+<div class="admonition admonition-note"><p class="admonition-title">設計の考え方</p><ul>
+<li>キーボードは、ゲームパッドと違って、あらゆるアプリが共有する入力機器である。他のアプリで打っているキーをSSPが拾えるようにすると、それはキーロガーと同じで、パスワードやメッセージの入力を、SSPのゴーストが見られる状態になる。</li>
+<li>ゴーストは第三者が作るプログラムで、通信もできる。キーの割り当てをゴーストのタグで決められる仕組みで、フォーカスなしの入力を許すと、英字キーを全て割り当てるだけで、入力内容を外へ持ち出せてしまう。ゴーストの宣言だけでは安全にできない。</li>
+<li>拾えたとしても、キーは前面のアプリにも届く。<code>W</code> <code>A</code> <code>S</code> <code>D</code> を背景で拾っても、前面のアプリにその文字が打ち込まれるので、文字キーでの背景操作は実用にならない。</li>
+<li>このため、SSPはキーボードの監視（OSのフックやキー状態の常時の読み取り）を行わず、SSPの窓に届いたキー入力だけを使う。ゴーストの窓のどれかにフォーカスがあれば、キーを割り当てたゴーストには、どのゴーストの窓で押したキーでも届く。</li>
+</ul>
+<p>背景でも操作したい場合は、実機のゲームパッドを使う。</p></div>
+<h3 id="押下と解放">押下と解放</h3>
+<ul>
+<li>押している間にオートリピートで押下が繰り返されることはない。</li>
+<li>複数のキーを同じボタンに割り当てたときは、どれか1つでも押されていれば押下中で、全て離したときに解放になる。軸も、同じ側のキーが複数あれば同様に扱う。</li>
+<li>押下中に、キーの解放がSSPに届かなくなる場面では、SSPが解放として扱い、<code>OnGamepadButtonUp</code> / <code>OnGamepadAxisMove</code>（ゼロ復帰）を発生させる。次の場合がある。<ul>
+<li>SSPが非アクティブになった（他のアプリへ切り替えた）。</li>
+<li>SSPの別の窓（設定画面など、キー入力を受けない窓）へフォーカスが移り、押していたキーをそこで離した。</li>
+<li>押下中のキーの割り当てを外した。</li>
+<li>ゴーストがキャッシュに入った（割り当ては残る）。</li>
+</ul></li>
+<li>ただし SHIORI のアンロードのときは、解放のイベントも <code>OnGamepadDisconnected</code> も発生させずに破棄する。</li>
+</ul>
+<h3 id="軸">軸</h3>
+<ul>
+<li>スティックは <code>-</code> 側のキーと <code>+</code> 側のキーを別々に割り当てる。値は <code>-32767</code> / <code>0</code> / <code>32767</code>（正規化値は <code>-1.0</code> / <code>0.0</code> / <code>1.0</code>）の3値で、なだらかには変化しない。両方の側のキーを同時に押しているときは <code>0</code>。</li>
+<li>トリガーは、押している間が <code>255</code>（正規化値 <code>1.0</code>）、離すと <code>0</code>。</li>
+<li>値が変わったときだけ <code>OnGamepadAxisMove</code> が発生する（ゼロ復帰を含む）。斜めの入力の正規化（<code>W</code>+<code>D</code> で長さが1.41倍になる）はしないので、必要ならゴースト側で行う。</li>
+</ul>
+<h3 id="onkeypressとの関係">OnKeyPressとの関係</h3>
+<ul>
+<li><strong>自分が割り当てたキーは、そのゴーストへ <code>OnKeyPress</code> が届かなくなる。</strong> 二重に反応しないための仕様で、割り当てを外せば元に戻る。</li>
+<li>割り当てたキーはSSPの他のキー操作より優先される。<code>Enter</code> や矢印キーを割り当てると、そのゴーストでは、バルーンの選択肢のキー操作（<code>Enter</code>・<code>Ctrl</code>+矢印）に働かなくなる。<code>Shift</code> を割り当てると、領域選択モードの <code>Shift</code> が働かなくなる。</li>
+<li>スピードアップキー（設定の <code>Talk.SpeedUpKey</code>。既定は <code>Ctrl</code>）と重なるキーを割り当てているあいだは、そのゴーストのスクリプトの早送りが効かない。<code>control</code> を割り当てると <code>Ctrl</code> が左右どちらも対象になり、<code>control-left</code> だけを割り当てたときも、スピードアップキーが左右の区別なしの <code>Ctrl</code> なら止まる。</li>
+</ul>
+<h3 id="割り当てできないキー">割り当てできないキー</h3>
+<p>次のキーは割り当てられない（指定したタグは無視される。<code>keyassign</code> はエラーログに警告が記録される）。</p>
+<ul>
+<li><code>alt</code>・<code>alt-left</code>・<code>alt-right</code>（システムメニューと干渉する）</li>
+<li><code>f10</code>・<code>f11</code>（<code>f11</code> は全画面の切り替えに使われる）</li>
+<li><code>printscreen</code></li>
+<li>Windowsキー・アプリケーションキー（メニューキー）など、<a href="../item/shiori-event__other__caption_keyname.html">キー名一覧</a>に名前の無いキー</li>
+</ul>
+<p><code>escape</code> は割り当てられるが、全画面表示中は全画面の解除に使われ、割り当てには届かない。</p>
+<h3 id="注意">注意</h3>
+<ul>
+<li><strong>日本語入力（IME）がオンのあいだは、文字キーの入力は、ゲームパッドのイベントにならない。</strong> IMEが文字キーを先に受け取り、アプリには仮想キーコード229（<code>VK_PROCESSKEY</code>）としてしか届かないため、<code>W</code> <code>A</code> <code>S</code> <code>D</code> などの文字キーは割り当てても働かない（<code>OnKeyPress</code> も同じ）。ゲームのように文字キーで操作させたいゴーストは、利用者にIMEをオフにして操作してもらうよう、案内するとよい。ファンクションキー、矢印キー、<code>Space</code>、<code>Shift</code> などの文字を打たないキーは、IMEがオンでも届く場合がある。</li>
+<li>キーの同時押しが何個まで正しく取れるかは、キーボードの仕様による（機種によっては、特定の組み合わせで取りこぼす）。</li>
+<li>Windowsの「固定キー機能」（<code>Shift</code> を5回押す）などのアクセシビリティの案内がキー操作中に出ると、前面の窓が替わり、押していたキーが解放として扱われる。</li>
+<li>実機のゲームパッドと両対応にするときは、Reference0（実機は0～3、仮想は4）か、末尾のReference（<code>xinput</code> か <code>keyboard</code>）で入力元を区別できる。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other__OnKeyPress.html">OnKeyPress</a> <span class="count">その他イベント</span></li><li><a href="../item/shiori-event__gamepad__caption_gamepad_button.html">ボタン名一覧</a> <span class="count">SHIORI Event</span></li><li><a href="../item/shiori-event__gamepad__caption_gamepad_axis.html">軸名一覧</a> <span class="count">SHIORI Event</span></li><li><a href="../item/sakura-script__gamepad__bang-gamepad-keyunassign.html"><code>\![gamepad,keyunassign,キー名]</code></a> <span class="count">ゲームパッドコマンド</span></li><li><a href="../item/sakura-script__gamepad__bang-gamepad-keyclear.html"><code>\![gamepad,keyclear]</code></a> <span class="count">ゲームパッドコマンド</span></li><li><a href="../item/shiori-event__boot-close-change__OnInitialize.html">OnInitialize</a> <span class="count">起動・終了・切り替えイベント</span></li><li><a href="../item/spec__shiori3__response.html">response</a> <span class="count">規格</span></li><li><a href="../item/shiori-event__other__caption_keyname.html">キー名一覧</a> <span class="count">SHIORI Event</span></li><li><a href="../category/sakura-script__gamepad.html">ゲームパッドコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__sound__bang-sound-option.html"><code>\!\sound,option,ファイル名,[オプション...\]</code></a></span><span><a href="../category/sakura-script__gamepad.html">目次へ</a></span><span>次: <a href="../item/sakura-script__gamepad__bang-gamepad-keyassign.html"><code>\![gamepad,keyassign,キー名,割り当て先]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>着せ替え（MAYUNA） | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ 着せ替え（MAYUNA）</div>
+</header>
+<h1>着せ替え（MAYUNA） <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/introduction_mayuna.md">descript/shell-surfaces/surface-brace/introduction_mayuna.md</a></div>
+<h2>書式</h2>
+<div class="syntax">着せ替え（MAYUNA）</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>伺かのシェルは、着せ替えと呼ばれる仕組みを持つ。これは単一のシェル内で、複数の衣装などのパーツの表示・非表示や種類の切り替えを行うためのものである。</p>
+<p>伺かのシェルにおける着せ替えは、アニメーションの一種として位置づけられる。<br>
+ただし他のアニメーションのようにコマ送りされず、アニメーションの開始時に即時全てのコマ（pattern）およびベースのサーフェスが合成されて、以後静止画として扱われる点が特徴である（従ってpattern定義のウェイトパラメータは無視される）。<br>
+この「描画があたかもベースサーフェスと一体化したかのように振舞う」という性質は、衣服のようなものを表現する目的に良く適う。</p>
+<p>着せ替えのアニメーションとしての開始・終了は、主にオーナードローメニューの着せ替えメニューからスイッチする事で制御される。SSPの場合はそれに加えて、さくらスクリプトの<a href="../item/sakura-script__surface__bang-bind.html"><code>\![bind]</code></a>タグを用いたゴースト側からの制御が可能である。<br>
+オーナードローメニュー側の設定は、surfaces.txtではなく<a href="../category/descript__shell.html">descript.txt</a>で行うので、そちらのページを参照。</p>
+<p>なお、surfaces.txtにおける一連のアニメーションに関する仕様にはMAYUNAという名前が与えられている。</p>
+<h3 id="利用可能な描画メソッド">利用可能な描画メソッド</h3>
+<p>MATERIA（本家伺か）においては、着せ替えのために用意された4つのメソッド、すなわち「bind」「add」「reduce」「insert」が利用可能であった。このうちbindは旧仕様で、addが上位互換にあたる。</p>
+<p>SSPにおいては、普通のアニメーション描画メソッドとして用意されたものの一部が着せ替えでも利用可能である。</p>
+<p>具体的に着せ替えで利用できる描画メソッドなどの詳細については<a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__introduction_drawmethod.html">描画メソッド</a>の節参照。</p>
+<h3 id="インターバルの組み合わせ指定におけるbind">インターバルの組み合わせ指定におけるbind</h3>
+<p>SSPにおいては、<a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバルの節</a>で触れているように、インターバルの組み合わせ指定が可能である。</p>
+<p>組み合わせ指定の中にbindを含めた場合のアニメーションは、bind単体であれば本来持っていた静止画仕様であるという性質は失う（pattern定義のウェイトパラメータが無視されなくなる）。しかしアニメーションの寿命は変わらないので、例えばbind+runonceのような組み合わせ指定の場合、すべてのpatternの描画が終わった時点の表示が、以後ベースサーフェスの変更または着せ替え状態の変化があるまで継続し続けることになる。</p>
+<p>従って、bindを含むインターバル組み合わせ指定では、pattern定義の最終行においてアニメーションの終了を行わず、静止画として残したい描画を合成しておくべきである。</p>
+<h3 id="多重着せ替え定義sspのみ">多重着せ替え定義（SSPのみ）</h3>
+<p>アニメーションのコマとして参照した先のsurfaceに、そのsurfaceのアニメーションが定義されていた場合、通常それらは無視される。</p>
+<p>しかしSSPではintervalがbindのアニメーション（＝着せ替え）のみ無視されず反映されるようになっている。</p>
+<p>これによって、着せ替えの影響を受けるような構造のアニメーションについて、アニメーションのコマ側で着せ替えに応じた定義を行う事が可能である。</p>
+<p>なお多重着せ替えを入れ子にする事も可能であるが、循環的な参照は無視される。</p>
+<h2>使用例</h2>
+<pre><code>surface0
+{
+// 服1の定義　アニメーションIDは0
+animation0.interval,bind
+animation0.pattern0,add,500,0,50,100
+
+// 服2の定義　アニメーションIDは1
+animation1.interval,bind
+animation1.pattern0,add,501,0,50,100
+}
+
+//--- 以下着せ替えパーツ定義 ---
+// 服1
+surface500
+{
+element0,overlay,dress1.png,0,0
+}
+
+// 服2
+surface501
+{
+element0,overlay,dress2.png,0,0
+}</code></pre>
+<p>surfaces.txtにおける着せ替えの定義は、例えば以上のようになる。</p>
+<p>上記では、surface0に対して「服1」と「服2」の二つの着せ替えを定義している。</p>
+<p>通常のアニメーション定義同様、interval定義とpattern定義が必要である。interval定義にbindを指定する事で、そのアニメーションが着せ替えの定義である事を示す。</p>
+<p>アニメーションの場合pattern定義はコマの数だけ行うが、着せ替えの場合は静止画仕様であるので、コマというよりはパーツを必要なだけ合成することになる。例のように着せ替えを構成するパーツが一つで済むならば、pattern行は1行のみになる。また着せ替えの場合各パーツは即時合成されるので、ウェイトパラメータは無視される。</p>
+<p>pattern定義の描画メソッドについては後述。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__surface__bang-bind.html"><code>\![bind,カテゴリ名,パーツ名,数値]</code></a> <span class="count">サーフェスコマンド</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__introduction_drawmethod.html">描画メソッド</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバル</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__introduction_seriko.html">アニメーション（SERIKO）</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

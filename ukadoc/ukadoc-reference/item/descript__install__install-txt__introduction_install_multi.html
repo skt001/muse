@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同時インストール | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__install__install-txt.html">install.txt</a> ／ 同時インストール</div>
+</header>
+<h1>同時インストール <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ install.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/install/install-txt/introduction_install_multi.md">descript/install/install-txt/introduction_install_multi.md</a></div>
+<h2>書式</h2>
+<div class="syntax">同時インストール</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>SSPでは、ゴーストやシェルのアーカイブにバルーンなどを同梱して、まとめてインストールさせる事ができる。<br>
+同梱する内容は「\<em>.」で始まるエントリで指定し、\</em>の部分には同梱する内容の種別が入る。</p>
+<p>\*に書けるのは下記の5種類。</p>
+<ul>
+<li><strong>balloon</strong>: バルーン</li>
+<li><strong>headline</strong>: ヘッドラインセンサ</li>
+<li><strong>plugin</strong>: プラグイン</li>
+<li><strong>calendar.skin</strong>: カレンダーの外見ファイル</li>
+<li><strong>calendar.plugin</strong>: カレンダーのスケジュールセンサ</li>
+</ul>
+<p><a href="../item/descript__install__install-txt__type.html">type</a>での表記と異なり、カレンダー系は<em>ドット区切り</em>である事に注意（calendar skinではなくcalendar.skin）。</p>
+<p>アーカイブ自身の<a href="../item/descript__install__install-txt__type.html">type</a>を問わず機能するが、実用上はtypeが<em>ghost</em>か<em>shell</em>のアーカイブで用いる。</p>
+<h3 id="複数同梱する場合の番号の付け方">複数同梱する場合の番号の付け方</h3>
+<p>同じ種別のものを複数同梱する場合は、\*の部分を balloon0、balloon1、… のように、種別の後ろへ0始まりの番号を付けて並べる。（SSP 2.7.00以降）</p>
+<p>探索は<em>無印→0→1→2…</em>の順に行われ、<em>見つからない番号が出た時点で打ち切られる</em>。<br>
+そのため<em>欠番を作ってはいけない</em>。例えばballoon0とballoon2だけを書いた場合、balloon1が無い時点で打ち切られるため、balloon2は読まれない。</p>
+<p>無印と0は別のものとして扱われる。balloonとballoon0を両方書けば、バルーンが2個インストールされる。</p>
+<p><a href="../item/descript__install__install-txt__star-.directory.html">\*.directory</a>、<a href="../item/descript__install__install-txt__star-.source.directory.html">\*.source.directory</a>、<a href="../item/descript__install__install-txt__star-.refresh.html">\*.refresh</a>、<a href="../item/descript__install__install-txt__star-.refreshundeletemask.html">\*.refreshundeletemask</a>は、いずれも番号ごとに独立して指定できる。</p>
+<p>なお、ゴーストやシェルに<em>紐づくバルーンとして設定されるのは最初の1個だけ</em>である。<br>
+2個目以降はインストールされるだけで、そのゴーストの標準バルーンにはならない。</p>
+<h2>使用例</h2>
+<p>ゴーストにバルーン2個とプラグイン1個を同梱する場合</p>
+<pre><code>charset,Shift_JIS
+name,凡例さん
+type,ghost
+directory,example
+balloon0.directory,example_balloon
+balloon0.source.directory,balloon_normal
+balloon1.directory,example_balloon_ex
+balloon1.source.directory,balloon_special
+plugin0.directory,example_plugin</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__install__install-txt__type.html">type,種別</a> <span class="count">install.txt</span></li><li><a href="../item/descript__install__install-txt__star-.directory.html"><code>\*.directory,ディレクトリ名</code></a> <span class="count">install.txt</span></li><li><a href="../item/descript__install__install-txt__star-.source.directory.html"><code>\*.source.directory,ディレクトリ名</code></a> <span class="count">install.txt</span></li><li><a href="../item/descript__install__install-txt__star-.refresh.html"><code>\*.refresh,数値</code></a> <span class="count">install.txt</span></li><li><a href="../item/descript__install__install-txt__star-.refreshundeletemask.html"><code>\*.refreshundeletemask,ファイル名1:ファイル名2...</code></a> <span class="count">install.txt</span></li><li><a href="../category/descript__install__install-txt.html">install.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__install__install-txt__introduction_install.txt.html">install.txt</a></span><span><a href="../category/descript__install__install-txt.html">目次へ</a></span><span>次: <a href="../item/descript__install__install-txt__charset.html">charset,文字コード</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

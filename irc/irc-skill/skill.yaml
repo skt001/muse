@@ -1,0 +1,4 @@
+name: irc-reference
+description: IRCプロトコル（RFC1459、RFC2812、modern.ircdocs.horse、IRCv3仕様群）のリファレンス。コマンド、numeric、ISUPPORT、CAP能力、メッセージタグ、接続登録、モード、IRCv3拡張の書式と説明を原典どおりに確認する。BOT運用（上流サーバーとローカルクライアントの間にBOTが立つ形）での中継可否の判断も含む。
+activation: IRCのコマンド・numeric・ISUPPORT・CAP・タグ・接続登録などIRC仕様を確認するとき、およびBOTがクライアントとサーバーの間で中継すべきかを判断するとき
+trigger: IRCのコマンド・numeric・ISUPPORT・CAP・タグ・接続登録などIRC仕様を確認するとき、およびBOTがクライアントとサーバーの間で中継すべきかを判断するとき

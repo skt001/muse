@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インストール | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ インストール</div>
+</header>
+<h1>インストール <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/install.md">manual/install.md</a></div>
+<h2>書式</h2>
+<div class="syntax">インストール</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>配布用アーカイブの作成方法自体は「<a href="../item/dev__nar.html">配布用ファイルの作成</a>」のページを参照。</p>
+<p>ゴーストは一般的に<code>nar</code>という拡張子のアーカイブで配布される（なー。Nanika ARchive）。</p>
+<p>narはzipの拡張子を変えただけのもので、実体はzipなので、サーバによってはzipで配布する場合もある。</p>
+<p>lzhでも解凍DLLがあればインストール可能ではあるがよほどの理由が無い場合は使用しない。</p>
+<p>SSPではcabや自己解凍exeでも一応インストール可能。</p>
+<p>アーカイブは解凍して手動でインストールすることもできるが、<code>install.txt</code>が適切に用意されていれば、D&amp;Dなどの手段でインストーラ機能が働き、自動的にインストールできる。</p>
+<p>narはinstall.txtを含んだゴーストフォルダをベースウェア（SSP）本体にD&amp;Dすることによって作成可能。</p>
+<p>手動でzip圧縮しリネームしたものと同等だが、その場合フォルダの階層を深くしてしまわないように注意。</p>
+<p>ゴーストを配布する際にゴーストとシェルのフォルダにあるprofileフォルダや、セーブデータ等を含めないように注意すること。</p>
+<p>ネットワーク更新でも同じことがいえる。</p>
+<p>SSPでは、その制御のために<code>developer_options.txt</code>が用意されている。</p>
+<ul>
+<li><strong>標準的なゴーストの場合</strong>:<pre><code class="language-filetree">  +-(myghost)
+  　　+-ghost
+  　　+-shell
+  　　+-install.txt
+  　　+-developer_options.txt (SSPのみ)
+  　　+-readme.txt
+  　　+-thumbnail.png
+  　　:
+  　　:</code></pre>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><p><em>supplement</em>の場合、上記の内容の<em>フォルダ構造はそのまま</em>、追加するファイルのみ含めた状態でアーカイブ化する。
+例えばdic_supplement.txtというファイルをghost/master/に追加したいなら</p>
+<pre><code class="language-filetree">+-(mysupplement)
+　　+-install.txt
+　　+-developer_options.txt (SSPのみ)
+　　+-ghost
+　　　　+-master
+　　　　　　+-dic_supplement.txt</code></pre>
+<p>となる。</p></div></li>
+<li><strong>標準的な追加シェルの場合</strong>:<pre><code class="language-filetree">  +-(additional_shell)
+  　　+-install.txt
+  　　+-developer_options.txt (SSPのみ)
+  　　+-descript.txt
+  　　+-readme.txt
+  　　+-thumbnail.png
+  　　+-surface*.png
+  　　+-surfaces.txt
+  　　:
+  　　:</code></pre></li>
+<li><strong>標準的なバルーンの場合</strong>:<pre><code class="language-filetree">  +-(myballoon)
+  　　+-install.txt
+  　　+-developer_options.txt (SSPのみ)
+  　　+-descript.txt
+  　　+-balloonc*.png
+  　　+-balloons*.png
+  　　+-balloonk*.png
+  　　:
+  　　:</code></pre></li>
+<li><strong>ゴーストにバルーンなどを同梱する場合</strong>:<pre><code class="language-filetree">  +-(myghost)
+  　　+-install.txt
+  　　+-developer_options.txt (SSPのみ)
+  　　+-ghost
+  　　+-shell
+  　　+-(myballoon)
+  　　　　+-descript.txt
+  　　　　+-balloons0.png
+  　　　　:
+  　　　　:</code></pre>
+<p>プラグインなどでも同様（シェルを同梱する場合はこうせずに普通にshellフォルダ以下に置けばよい）。
+また、同梱される側（上例のバルーン）にはinstall.txt不要。あっても無視される。</p></li>
+<li><strong>(SSP専用)複数インストール用パッケージ</strong>:<pre><code class="language-filetree">  +-(mypackage)
+  　　+-install.txt (package用)
+  　　+-(myghost1)
+  　　　　+-install.txt (myghost1用)
+  　　　　+-developer_options.txt (SSPのみ)
+  　　　　+-ghost
+  　　　　+-shell
+  　　　　:
+  　　+-(myghost2)
+  　　　　+-install.txt (myghost2用)
+  　　　　+-developer_options.txt (SSPのみ)
+  　　　　+-ghost
+  　　　　+-shell
+  　　　　:</code></pre>
+<p>パッケージ用および個別の内容用それぞれに、別のinstall.txtが必要な点に注意。
+ghostに限らず単体のアーカイブにできるあらゆるものを同梱可能だが、shellやsupplementなど特定の対象があるものは、異なる対象のものを混ぜないように注意。</p></li>
+</ul>
+<p>その他、ヘッドラインセンサ、プラグイン単体配布なども同様に、その一番上のディレクトリにinstall.txtを置く。</p>
+<ul>
+<li><strong><a href="../category/descript__install.html">install.txt</a></strong>: インストール設定を記載するテキスト。 このファイルがなければD&amp;Dなどによる自動インストール機能は動作しない。 アーカイブの内容種別、アーカイブ名称、ディレクトリ名などを設定する。 詳細は<a href="../category/descript__install.html">リンク先</a>を参照。</li>
+<li><strong><a href="../category/descript__install__developer_options.txt.html">developer_options.txt</a></strong>: SSPのみ。省略可。 install.txtと同じ場所に配置する。 ただし複数インストール用パッケージの場合、最上位のinstall.txtではなく、各コンテンツのinstall.txtのある場所に用意する点に注意。 SSPでnarを作る場合に、対象に含めないファイルなどを設定するためのファイル。 書式など詳しくは<a href="../category/descript__install__developer_options.txt.html">リンク先</a>を参照。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/dev__nar.html">配布用ファイルの作成</a> <span class="count">HowTo</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__update.html">ネットワーク更新</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

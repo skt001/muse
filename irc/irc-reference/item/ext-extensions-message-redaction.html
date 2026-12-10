@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message redaction | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Message redaction</div></header>
+<h1>Message redaction <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/message-redaction<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/message-redaction">IRCv3: Message redaction</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>REDACT &lt;target&gt; &lt;msgid&gt; [&lt;reason&gt;]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2020 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2023 Val Lorentz &lt;progval+ircv3@progval.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the
+unprefixed <code>message-redaction</code> capability name.
+Instead, implementations SHOULD use the <code>draft/message-redaction</code> capability
+name to be interoperable with other software implementing a compatible
+work-in-progress version.</p>
+<p>The final version of the specification will use an unprefixed capability name.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification enables messages to be deleted.
+Use cases include retracting accidentally sent messages and moderation,
+amongst others. These are cosmetic use cases and do not provide any operational
+security guarantees.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>Clients wishing to use this capability MUST negotiate the <a href='/specs/extensions/message-tags'><code>message-tags</code></a>
+capability with the server.
+Clients SHOULD negotiate the <a href='/specs/extensions/echo-message'><code>echo-message</code></a> capability in order to receive
+message IDs for their own messages, so they can be redacted.</p>
+     <h3>
+          Capability 
+     </h3>
+<p>This specification adds the <code>draft/message-redaction</code> capability.
+Clients MUST ignore this capability’s value, if any.</p>
+<p>Implementations that negotiate this capability indicate that they are
+capable of handling the command described below.</p>
+     <h3>
+          Command 
+     </h3>
+<p>To redact a message, a client MUST negotiate the <code>draft/message-redaction</code>
+capability and send a <code>REDACT</code> command to a target nickname or channel.
+The command is defined as follows:</p>
+
+<p>Where <code>&lt;msgid&gt;</code> is the id of the message to be redacted, which MUST be a
+<code>PRIVMSG</code>, <code>NOTICE</code>, or <code>TAGMSG</code>.</p>
+<p>An optional <code>&lt;reason&gt;</code> MAY be provided. As the last parameter, it MAY contain spaces.
+If the client is authorised to delete the message, the server:</p>
+<ul>
+ <li>SHOULD forward this <code>REDACT</code>, with an appropriate prefix, to the target
+recipients that have negotiated the <code>draft/message-redaction</code> capability, in the
+same way as PRIVMSG messages.</li>
+ <li>MUST not forward this <code>REDACT</code> to target recipients that have not negotiated
+this capability (see “Fallback” below)</li>
+</ul>
+     <h3>
+          Chat history 
+     </h3>
+<p>After a message is redacted, <a href='/specs/extensions/chathistory'><code>chathistory</code></a> responses SHOULD either:</p>
+<ul>
+ <li>exclude it entirely</li>
+ <li>include a <code>REDACT</code> message after the redacted message, which doesn’t count towards message limits.
+The redacted message’s content and/or tags MAY be replaced with a placeholder.</li>
+</ul>
+<p>The <code>draft/event-playback</code> capability is not required in order to include <code>REDACT</code> messages
+in <code>chathistory</code> responses.</p>
+     <h3>
+          Errors 
+     </h3>
+<p>This specification defines <code>FAIL</code> messages using the <a href='/specs/extensions/standard-replies'>standard replies</a>
+framework for notifying clients of errors with message editing and deletion.
+The following codes are defined, with sample plain text descriptions.</p>
+<ul>
+ <li><code>FAIL REDACT INVALID_TARGET &lt;target&gt; :You cannot delete messages from &lt;target&gt;</code></li>
+ <li><code>FAIL REDACT REDACT_FORBIDDEN &lt;target&gt; &lt;target-msgid&gt; :You are not authorised to delete this message</code></li>
+ <li><code>FAIL REDACT REDACT_WINDOW_EXPIRED &lt;target&gt; &lt;target-msgid&gt; &lt;window&gt; :You can no longer edit this message</code></li>
+ <li><code>FAIL REDACT UNKNOWN_MSGID &lt;target&gt; &lt;target-msgid&gt; :This message does not exist or is too old</code></li>
+</ul>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>It is strongly RECOMMENDED that clients provide visible redaction history to users.
+This helps ensure accountability, and mitigates abuse through malicious or
+surreptitious redaction. This could be done via a tool tip, or a separate log.
+Redacted messages MAY be hidden entirely from the primary message log,
+but a deletion log SHOULD be made available.</p>
+<p>Clients MAY choose to display the content of redacted messages to their user,
+for example through configuration or following the user’s explicit request to see
+a specific message.</p>
+<p>For the purposes of user interface, clients MAY assume that their own messages
+are redactable.
+However, this will not always be the case, and there could be other messages
+that they have permission to act on.
+Pending a mechanism for discovering redaction permissions, clients SHOULD
+allow users to attempt to delete any message via some mechanism.</p>
+<p>Clients SHOULD NOT provide a default reason if users do not provide one.</p>
+<p>When a <code>REDACT</code> command’s <code>msgid</code> parameter references a known message not in
+the <code>target</code>’s history, clients MUST ignore it.
+This allows servers to safely relay <code>REDACT</code> commands targeting messages which they
+did not keep in their history.</p>
+     <h2>
+          Server implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>A key motivation for specifying this capability as a server tag, rather than
+a client-only message tag, is to enable more granular redaction permissions.
+Clients might be able to determine which messages are their own, but other
+use cases would not be feasible without server validation.</p>
+<p>Such use cases might include:</p>
+<ul>
+ <li>Allowing channel moderators or server admins to delete unwelcome messages from others</li>
+ <li>Specifying a cut-off time after which message edits are no longer allowed</li>
+</ul>
+<p>Servers may send <code>REDACT</code> commands in <a href='/specs/batches/chathistory'><code>chathistory</code> batches</a> sent to clients on joining a channel.</p>
+<p>If servers use predictable or guessable <code>msgid</code>s, they should consider whether errors
+returned on <code>REDACT</code> may leak a message’s existence to users who did not receive it
+(in a channel they are/were not in or in private messages).</p>
+     <h3>
+          Message validation 
+     </h3>
+<p>To implement validation, servers require a mechanism for determining the permissions of
+a particular edit or delete action.
+The user requesting the action would need to be compared against properties of
+the message, given only the message ID and target.</p>
+<p>Servers with message history storage could look up the message properties from the ID,
+but this might not be possible or desirable in all cases.
+Another mechanism could involve encoding any required properties within the message ID
+itself, e.g. the account ID, timestamp, etc. Servers might choose to encrypt this
+information if it isn’t usually public facing. Any information encoded in a message ID
+is still opaque and not intended to be parsed by clients.</p>
+     <h3>
+          Fallback 
+     </h3>
+<p>Server implementations might choose to inform clients that haven’t negotiated
+the capability that a deletion has taken place.
+The fallback method used (if any) is left up to server implementations, but
+could take the form of a standard NOTICE or PRIVMSG with information about the
+action.
+It might be preferable to use relative time descriptions if referring to
+messages in the past, for example:</p>
+
+<p>Implementations might also choose not to send a fallback, if this behaviour
+is considered too noisy for users.</p>
+     <h2>
+          Security considerations 
+     </h2>
+<p>The ability to delete messages does not offer any information or operational
+security guarantees.
+Once a message has been sent, assume that it will remain visible to any
+recipients or servers, whether or not it is subsequently redacted.
+Above all else, clients that do not support this specification will not see
+any changes to the original message.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>Deleting a PRIVMSG:</p>
+
+<p>Deleting a TAGMSG:</p>
+
+<p>Deleting someone else’s PRIVMSG:</p>
+
+   <p>Software supporting draft/message-redaction: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>:irc.example.com NOTICE #channel :nickname redacted a message from othernick from 5 seconds ago: spam</pre>
+<pre>C: PRIVMSG #channel :an example
+S: @msgid=123 :nick!u@h PRIVMSG #channel :an example
+C: REDACT #channel 123 :bad example
+S: :nick!u@h REDACT #channel 123 :bad example</pre>
+<pre>C: @draft/react=🤞TAGMSG #channel
+S: @msgid=123;draft/react=🤞TAGMSG #channel
+C: REDACT #channel 123
+S: :nick!u@h REDACT #channel 123</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-redact.html">REDACT コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-draft-message-redaction.html">CAP: draft/message-redaction</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-message-ids.html">Message IDs</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-message-tags.html">Message Tags</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-message-redaction.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

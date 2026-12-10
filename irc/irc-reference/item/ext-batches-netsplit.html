@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>netsplit and netjoin Batch Types | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ netsplit and netjoin Batch Types</div></header>
+<h1>netsplit and netjoin Batch Types <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/batches/netsplit<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/batches/netsplit">IRCv3: netsplit and netjoin Batch Types</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:irc.host BATCH +yXNAbvnRHTRBv netsplit irc.hub other.host
+@batch=yXNAbvnRHTRBv :aji!a@a QUIT :irc.hub other.host
+@batch=yXNAbvnRHTRBv :nenolod!a@a QUIT :irc.hub other.host
+@batch=yXNAbvnRHTRBv :jilles!a@a QUIT :irc.hub other.host
+:irc.host BATCH -yXNAbvnRHTRBv</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 Alex Iadicicco &lt;http://github.com/aji&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>This document describes the format of the <code>netsplit</code> and <code>netjoin</code> batch
+types.</p>
+<p>When a netsplit occurs, the server MUST put all resulting QUITs into
+a single <code>netsplit</code> batch. Similarly, all netjoin-related JOINs MUST be
+put into a <em>single</em> <code>netjoin</code> batch. Both types have 2 arguments, which are
+the names of the servers that are splitting or joining, or *.net *.split
+and *.net *.join if the server has chosen to hide links.</p>
+<p>Clients that do not understand the <code>netsplit</code> and <code>netjoin</code> batch types
+can safely interpret the batched QUITs and JOINs as standard QUITs
+and JOINs.</p>
+     <h2>
+          Example 
+     </h2>
+<p>An example netsplit is as follows:</p>
+
+<p>An example netjoin is as follows:</p>
+
+     <h2>
+          Errata 
+     </h2>
+<p>For consistency with capabilities and tags these types were renamed to lower case
+(from <code>NETSPLIT</code> to <code>netsplit</code>).</p>
+<h2>使用例</h2>
+<pre>:irc.host BATCH +4lMeQwsaOMs6s netjoin irc.hub other.host
+@batch=4lMeQwsaOMs6s :aji!a@a JOIN #atheme
+@batch=4lMeQwsaOMs6s :nenolod!a@a JOIN #atheme
+@batch=4lMeQwsaOMs6s :jilles!a@a JOIN #atheme
+@batch=4lMeQwsaOMs6s :nenolod!a@a JOIN #ircv3
+@batch=4lMeQwsaOMs6s :jilles!a@a JOIN #ircv3
+@batch=4lMeQwsaOMs6s :Elizacat!a@a JOIN #ircv3
+:irc.host BATCH -4lMeQwsaOMs6s</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-batches-chathistory.html">chathistory Batch Type</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-client-tags-channel-context.html">channel-context client tag</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-batches-netsplit.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

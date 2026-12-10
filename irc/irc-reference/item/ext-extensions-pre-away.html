@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pre-away Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ pre-away Extension</div></header>
+<h1>pre-away Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/pre-away<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/pre-away">IRCv3: pre-away Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>AWAY :Gone to lunch.  Back in 5</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2023 Shivaram Lingamneni &lt;slingamn@cs.stanford.edu&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the unprefixed <code>pre-away</code> CAP name. Instead, implementations SHOULD use the <code>draft/pre-away</code> CAP name to be interoperable with other software implementing a compatible work-in-progress version. The final version of the specification will use an unprefixed CAP name.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>Some IRC server implementations offer a mode of operation where a single nickname can be associated with multiple concurrent client connections, or no client connections. Typically, such implementations are bouncers (i.e., intermediaries between the client and another server), but some are full server implementations.</p>
+<p>Such implementations may wish to update publicly visible state depending on the status of the user’s actual client connections. For example, if the user has no active connections, it may be desirable to mark them as AWAY, then mark them un-AWAY if they reconnect. However, a client implementation may wish to connect without active involvement from the user, e.g. to retrieve <a href='/specs/extensions/chathistory'><code>chathistory</code></a>, in which case it would be undesirable to suggest that the user is present. This extension provides a mechanism for such clients to flag their connections as automatically initiated, so servers can disregard them for this or other purposes related to user presence.</p>
+     <h2>
+          Implementation 
+     </h2>
+<p>This specification introduces a new capability, <code>draft/pre-away</code>. Clients wishing to make use of this specification MUST negotiate the capability; this gives the server more information about the context and meaning of the client’s <code>AWAY</code> commands.</p>
+<p>If the capability has been negotiated, servers MUST accept the <code>AWAY</code> command before connection registration has completed. The <code>AWAY</code> command has its normal semantics, except that servers SHOULD treat the form:</p>
+
+<p>i.e. an <code>AWAY</code> message consisting of the single character <code>*</code>, as indicating that the user is not present for an unspecified reason. Clients MAY also send <code>AWAY *</code> post-registration to indicate that the user is no longer present for an unspecified reason.</p>
+<p>In its conventional form:</p>
+
+<p>the <code>AWAY</code> command MAY be used pre-registration to set a human-readable away message associated with the connection as usual. Similarly, <code>AWAY</code> with no parameters indicates that the user is present.</p>
+<p>If the client’s nickname was not already present on the server, then <code>AWAY</code> pre-registration sets the away message but does not inhibit reporting of the change in nickname status, e.g. via <a href='/specs/extensions/monitor'><code>monitor</code></a>.</p>
+<p>Clients that have negotiated this capability and subsequently receive <code>*</code> as an away message (for example, in <code>301 RPL_AWAY</code> or [away-notify][away-notify]) SHOULD treat it as indicating that the user is not present for an unspecified reason. Servers MAY substitute a human-readable message for the <code>*</code> if it would otherwise be relayed as an away message.</p>
+     <h2>
+          Implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>In general, the server-side aggregation of away statuses across multiple connections is outside the scope of this specification. However, in most cases, an away message of <code>*</code> should be treated as though the connection did not exist at all (for example, it should not supersede a human-readable <code>AWAY</code> message set by another connection, even if it is more recent).</p>
+   <p>Software supporting draft/pre-away: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a></p>
+<h2>使用例</h2>
+<pre>AWAY *</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-draft-pre-away.html">CAP: draft/pre-away</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-oper-tag.html">oper-tag Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-read-marker.html">Read marker</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-pre-away.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

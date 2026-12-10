@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chathistory Batch Type | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ chathistory Batch Type</div></header>
+<h1>chathistory Batch Type <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/batches/chathistory<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/batches/chathistory">IRCv3: chathistory Batch Type</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:irc.host BATCH +sxtUfAeXBgNoD chathistory #channel
+@batch=sxtUfAeXBgNoD;time=2015-06-26T19:40:31.230Z :foo!foo@example.com PRIVMSG #channel :I like turtles.
+@batch=sxtUfAeXBgNoD;time=2015-06-26T19:43:53.410Z :bar!bar@example.com NOTICE #channel :Tortoises are better.
+@batch=sxtUfAeXBgNoD;time=2015-06-26T19:48:18.140Z :irc.host PRIVMSG #channel :Squishy animals are inferior to computers.
+:irc.host BATCH -sxtUfAeXBgNoD</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2015 Sadie Powell &lt;sadie@sadiepowell.dev&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>This document describes the format of the <code>chathistory</code> batch type.</p>
+<p>The <code>chathistory</code> batch type takes one parameter. This parameter contains the
+target of messages within the batch. The target MUST either be the nick of the
+remote client for private messages or the name of a channel which the
+local client is in for public messages.</p>
+<p>When a client which has enabled the <a href='/specs/extensions/batch'><code>batch</code> capability</a> performs an
+action which requires chat history to be relayed to it (e.g. joining a channel
+with InspIRCd’s <code>chanhistory</code> mode enabled) the server SHOULD put all PRIVMSGs
+and NOTICEs into a single <code>chathistory</code> batch. If the client has also enabled
+the <a href='/specs/extensions/server-time'><code>server-time</code> capability</a> then messages inside the batch MUST
+be tagged with the time at which they were originally sent.</p>
+     <h2>
+          Examples 
+     </h2>
+     <h3>
+          Channel Message 
+     </h3>
+
+     <h3>
+          Private Message 
+     </h3>
+<h2>使用例</h2>
+<pre>:irc.host BATCH +sxtUfAeXBgNoD chathistory remote
+@batch=sxtUfAeXBgNoD;time=2015-06-26T19:40:31.230Z :remote!foo@example.com PRIVMSG local :I like turtles.
+@batch=sxtUfAeXBgNoD;time=2015-06-26T19:43:53.410Z :local!bar@example.com PRIVMSG remote :Tortoises are better.
+:irc.host BATCH -sxtUfAeXBgNoD</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-batches-netsplit.html">netsplit and netjoin Batch Types</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-batches-chathistory.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

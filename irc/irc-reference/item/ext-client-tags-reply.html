@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reply client tag | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ reply client tag</div></header>
+<h1>reply client tag <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/client-tags/reply<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/client-tags/reply">IRCv3: reply client tag</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>+reply=&lt;msgid&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2016 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification defines a client-only message tag to indicate replies to other messages</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>Clients wishing to use this tag MUST negotiate the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capability with the server. Additionally, this tag relies on messages being sent with the <a href='/specs/extensions/message-ids'><code>msgid</code></a> tag. Clients SHOULD negotiate the <a href='/specs/extensions/echo-message'><code>echo-message</code></a> capability in order to receive message IDs for their own messages, and therefore understand any replies.</p>
+     <h3>
+          Format 
+     </h3>
+<p>The reply tag is sent by a client with the client-only prefix <code>+</code> and its value references the server provided ID of another message:</p>
+
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative</p>
+<p>When displaying replies, take care with the chronology of messages. Clients might choose to display a reply message adjacent to its parent, to make a “thread” apparent. This might work well when the messages are close together in the message history, but could cause problems if there have been several intervening messages in the mean time. People following the conversation may not see a reply if it’s hoisted too far into the backlog.</p>
+<p>In this situation, it might make more sense to leave the reply in place chronologically, but provide a way to jump to the original message instead.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>In this example, a <code>PRIVMSG</code> is sent to a channel with an ID provided by the server. A client sends a reply to this message and the server sends an echo-message back to the client.</p>
+
+   <p>Software supporting +reply: <a href="https://birc.app">bIRC</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://telepath.im/projects/j2i/">j2i</a></p>
+<h2>使用例</h2>
+<pre>S: @msgid=123 :nick!user@host PRIVMSG #channel :Hello!
+C: @+reply=123 PRIVMSG #channel :Hello to you!
+S: @msgid=456;+reply=123 :nick2!user2@host2 PRIVMSG #channel :Hello to you!</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/tag-plus-reply.html">@+reply タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-client-tags-react.html">react client tag</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-client-tags-typing.html">typing client tag</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-client-tags-reply.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

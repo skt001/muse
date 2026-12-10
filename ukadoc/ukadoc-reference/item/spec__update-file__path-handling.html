@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パスの扱い | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__update-file.html">更新定義ファイル</a> ／ パスの扱い</div>
+</header>
+<h1>パスの扱い <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ 更新定義ファイル<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/update-file/path-handling.md">spec/update-file/path-handling.md</a></div>
+<h2>書式</h2>
+<div class="syntax">パスの扱い</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<ul>
+<li><strong>URLエンコード</strong>: 全エントリがパーセントエンコード済みの場合はデコードして使用する。そうでない場合はURL側のみエンコードされる。</li>
+<li><strong>セキュリティチェック</strong>: 以下の条件に該当するエントリは無効として扱われる。<ul>
+<li>MD5がない。</li>
+<li>末尾が <code>/</code> または <code>\</code>（ディレクトリエントリ）。</li>
+<li><code>..\</code> や <code>../</code> を含む（ディレクトリトラバーサル防止）。</li>
+</ul></li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__update-file.html">更新定義ファイル</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__update-file__fields.html">フィールド詳細</a></span><span><a href="../category/spec__update-file.html">目次へ</a></span><span>次: <a href="../item/spec__update-file__generation.html">生成処理</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

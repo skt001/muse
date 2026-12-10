@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>各要素の上下構造 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ 各要素の上下構造</div>
+</header>
+<h1>各要素の上下構造 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/caption_z-axis.md">descript/shell-surfaces/surface-brace/caption_z-axis.md</a></div>
+<h2>書式</h2>
+<div class="syntax">各要素の上下構造</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="上位と下位">上位と下位</h3>
+<p>以下画面手前側を上位、画面奥側を下位として表現する。</p>
+<h3 id="各パーツの上下構造">各パーツの上下構造</h3>
+<p>elementおよび着せ替え（インターバルがbindのアニメーション）では、それぞれelementID・patternIDが小さい方が下位、大きい方が上位となる。</p>
+<h3 id="ベースサーフェスと各アニメーションの上下構造">ベースサーフェスと各アニメーションの上下構造</h3>
+<p>ベースサーフェスは基本的にすべての合成の最下位に置かれる画像だが、SSPの<a href="../item/descript__shell-surfaces__surface-brace__animation-star-.option-2.html">backgroundオプション</a>が指定されたアニメーションは、ベースサーフェスより下位に（裏に）合成される。</p>
+<p>着せ替えを含む各アニメーション間の上下構造は、通常アニメーションIDの大きい方から降順で上位となる（番号が大きい方から画面手前側に配置される）。ただしSSPではdescriptブレスで<a href="../item/descript__shell-surfaces__descript-brace__animation-sort.html">animation-sort</a>定義を行えば、昇順にもできる。</p>
+<h3 id="当たり判定collisionの上下構造">当たり判定（collision）の上下構造</h3>
+<p>あるサーフェスの当たり判定は、基本的にsurfaces.txtにおいて先に登場したcollision定義が上位となる。ただしSSPではdescriptブレスで<a href="../item/descript__shell-surfaces__descript-brace__collision-sort.html">collision-sort</a>定義を行えば、collisionIDを基準として昇順・降順にも設定できる。</p>
+<p>またSSPでは<a href="../item/descript__shell-surfaces__surface-brace__animation-star-.collision-star.html">animation\*.collision</a>の設定によって、特定のアニメーションが表示されている場合にのみ有効な当たり判定が設定できる。この場合はまず各アニメーションの上下構造が考慮された上で、それぞれアニメーション・ベースサーフェスの当たり判定が通常どおりの順序で評価される。</p>
+<p>animation-sortの設定がdescendの場合を例としてまとめると、上位から下位へ順に</p>
+<ol>
+<li>IDがより大きい通常のアニメーションの、より上位の当たり判定</li>
+<li>IDがより大きい通常のアニメーションの、より下位の当たり判定</li>
+<li>IDがより小さい通常のアニメーションの、より上位の当たり判定</li>
+<li>IDがより小さい通常のアニメーションの、より下位の当たり判定</li>
+<li>ベースサーフェスの、より上位の当たり判定</li>
+<li>ベースサーフェスの、より下位の当たり判定</li>
+<li>IDがより大きいbackgroundオプション付アニメーションの、より上位の当たり判定</li>
+<li>IDがより大きいbackgroundオプション付アニメーションの、より下位の当たり判定</li>
+<li>IDがより小さいbackgroundオプション付アニメーションの、より上位の当たり判定</li>
+<li>IDがより小さいbackgroundオプション付アニメーションの、より下位の当たり判定</li>
+</ol>
+<p>となる（ここでいうアニメーションには着せ替えも含む）。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.option-2.html">animation\*.option,background</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__descript-brace__animation-sort.html">animation-sort,ソート順序</a> <span class="count">descriptブレス</span></li><li><a href="../item/descript__shell-surfaces__descript-brace__collision-sort.html">collision-sort,ソート順序</a> <span class="count">descriptブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.collision-star.html">animation\*.collision\*,当たり判定定義 animation\*.collisionex\*,当たり判定定義(ex)</a> <span class="count">surfaceブレス</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__caption_basesurface.html">ベースサーフェス</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__caption_standarddef.html">サーフェスIDの割り振り</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

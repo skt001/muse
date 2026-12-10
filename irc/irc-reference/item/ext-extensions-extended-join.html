@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>extended-join Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ extended-join Extension</div></header>
+<h1>extended-join Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/extended-join<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/extended-join">IRCv3: extended-join Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:nick!user@host JOIN #channelname accountname :Real Name</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2011 Kiyoshi Aman &lt;kiyoshi.aman@gmail.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>The extended-join capability extends the JOIN message to include the
+account name, or a placeholder if the user hasn’t identified with
+services. This capability MUST be referred to as ‘extended-join’ at
+capability negotiation time.</p>
+<p>When enabled, the JOIN message will designate the account name of the
+user when they join a channel.</p>
+<p>The JOIN message is one of the following:</p>
+
+<p>This message represents that the user identified by nick!user@host has
+logged in to an account prior to channel ingress. The penultimate
+parameter is the display name of that account. The last parameter is
+the user’s GECOS.</p>
+
+<p>This message represents that the user has not logged in to an account
+prior to channel ingress. As the penultimate parameter is an asterisk,
+this means that an asterisk is not a valid account name (which it is
+not in P10 or TS6 or ESVID).</p>
+<p>Please see <a href='/specs/extensions/account-notify'><code>account-notify</code></a> for information
+on how to take advantage of this capability.</p>
+   <p>Software supporting extended-join: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/evilnet/nefarious2">Nefarious IRCu</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://github.com/emacs-circe/circe">Circe</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://konversation.kde.org">Konversation</a>, <a href="https://www.kvirc.net">KVIrc</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://bitlbee.org/">BitlBee</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+<h2>使用例</h2>
+<pre>:nick!user@host JOIN #channelname * :Real Name</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-extended-join.html">CAP: extended-join</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-extended-isupport.html">extended-isupport Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-extended-monitor.html">extended-monitor Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-extended-join.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

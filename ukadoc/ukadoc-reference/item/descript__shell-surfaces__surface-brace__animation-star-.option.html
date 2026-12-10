@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>animation\*.option,exclusive | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ animation\*.option,exclusive</div>
+</header>
+<h1>animation\*.option,exclusive <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス<br>
+<strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>既定値:</strong> 挙動なし<br>
+<strong>対応:</strong> Materia / SSP / CROW<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/animation-star-.option.md">descript/shell-surfaces/surface-brace/animation-star-.option.md</a></div>
+<h2>書式</h2>
+<div class="syntax">animation\*.option,exclusive</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>アニメーションの排他的実行オプション。<br>
+即ちexclusiveオプションが指定されたアニメーションが実行された時点で、他のすべてのアニメーションが停止し、またexclusiveオプションのアニメーションの終了まで、他のいかなるアニメーションも新たに開始されない。<br>
+animationに続く\<em>の部分はanimationID（animation\</em>.intervalの\*と同一）。<br>
+なおintervalがbindのアニメーションについてはこの指定は未定義である。<br>
+SSPのみ、animation\*.option,exclusive,(1,3,5)のようにすると、指定IDのアニメーションに対してのみ限定的に排他制御することができる。<br>
+<a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">旧定義</a>：\*option,exclusive</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.option-2.html">animation\*.option,background</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

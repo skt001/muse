@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sound play/load/option のオプション | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__sound.html">サウンドコマンド</a> ／ sound play/load/option のオプション</div>
+</header>
+<h1>sound play/load/option のオプション <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ サウンドコマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/sound/bang-sound-option.note.md">list/sakura-script/sound/bang-sound-option.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">sound play/load/option のオプション</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<ul>
+<li><strong>--volume=0～100</strong>: 再生音量を変える。Maxが100。ただしOS全体の音量を操作するわけではない。</li>
+<li><strong>--balance=-100～0～100</strong>: 左右バランス。-100が左一杯、100が右一杯。</li>
+<li><strong>--rate=1～100～10000</strong>: 再生速度。100が通常速度。<br> 実際に指定可能な範囲はサウンドドライバ等の実装に依存し、400程度以上(435以上)はエラーになる場合が多い。</li>
+<li><strong>--seektime=時刻 [2.8.70/72]</strong>: 再生開始位置を指定する。playの場合は指定位置までシークしてから再生を開始する。optionの場合は、再生中ならその位置へジャンプして再生を継続し、一時停止中ならその位置へ内部的にシークして待機する(音は鳴り出さない)。<br> loadの場合は指定位置へシークした状態で待機し、その位置は次のplayまで保持される。ただし既にload済みのファイルに再度loadを指定しても位置は変わらない。その場合はoptionを使うこと。<br> 時刻の書式は2種類あり、「:」を含まない場合はミリ秒単位の整数、「:」を含む場合は[[時:]分:]秒[.ミリ秒]として解釈する。「90500」「1:30.5」「0:01:30.5」はいずれも1分30.5秒を指す。<br> 小数点以下は3桁(ミリ秒)までで、4桁目以降は切り捨てられる。解釈できない書式や負の値を指定した場合は0(先頭)として扱う。<br> ファイル形式によってはシークできない場合があり、その場合は無視されて先頭から再生される。特にwavは非圧縮のPCM/IEEE floatのみ対応で、ADPCM等の圧縮waveはシークできない。<br> 頭に@をつけると現在再生中の位置から相対位置指定となる。この時は負の値も指定できる。</li>
+<li><strong>--window=false/true (=OFF/ON)</strong>: シークバーつきのウインドウを表示するかどうか。trueの場合は音声のみでも強制表示する。指定しなければ音声のみならなし、動画ならあり。</li>
+<li><strong>--sound-only=false/true (=OFF/ON)</strong>: load時限定：動画ファイルの音声のみ再生が可能。指定しなければfalseと同じ。</li>
+<li><strong>--spectrum=間隔 [2.9.18]</strong>: 再生中の音のスペクトラム(帯域ごとの音量レベル)を、指定した間隔(ミリ秒)ごとに<a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a>イベントで通知する。指定できる範囲は20～1000で、1～19は20に、1001以上は1000に収められる。[2.9.33] Windows 10 (1803)以降では、間隔は精密に刻まれて指定どおりに届く(処理が遅れても周期はずれない。ゴーストの処理が間に合わないときは、通知は溜まらずに間引かれる)。2.9.32以前、およびそれより古いOSでは、実際の間隔がOSのタイマーの刻み(通常は約15.6ミリ秒単位)に左右され、短い間隔ほど指定どおりにならない(100なら約111ミリ秒おき)。0（負の値も同じ）なら通知を止める。指定しなければ通知しない。<br> 再生中でもoptionでいつでも開始・停止・間隔の変更ができる。途中から開始した場合、開始直後の短い間は帯域が小さめに出ることがある。</li>
+<li><strong>--spectrum-bands=0/5/10/15/31 [2.9.18]</strong>: --spectrum=で通知する帯域の数。0・5・10・15・31のどれかを指定する(それ以外の数を指定した場合は一番近いもの。例：16なら15、20なら15、64なら31)。指定しなければ10。再生中でも変更できる。<br> [2.9.19] 0にすると帯域ごとの解析を行わず、チャンネルごとの全体の音量レベル(<a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a>のReference2・3)と再生位置(Reference6)だけを通知する。音量つきの経過時間通知として使える。MIDI・CDトラックなど波形を取り出せないサウンドでも再生位置は通知される(音量は0)。<br> 各帯域の周波数は帯域数ごとに固定の表で決まっており、<a href="../item/sakura-script__sound__bang-sound-option.note-2.html">下表</a>のとおり。</li>
+<li><strong>--spectrum-hold=ミリ秒 [2.9.18]</strong>: --spectrum=で通知するピークホールド値(<a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a>のReference3・5)のホールド時間。0～10000で、指定しなければ500。0にするとホールドなし(ピークは現在の値と同じ)。再生中でも変更できる。<br> ピークは、現在の値がピークを超えるたびにその値に上がってホールド時間を数え直し、ホールド時間のあいだ動かず、それを過ぎると1秒で100(0までの全幅)の速さで落ちていく。落ちている途中で現在の値に追いつかれたら、そこからまた同じ動きを始める。</li>
+<li><strong>--spectrum-skipbusy=false/true (=OFF/ON) [2.9.33]</strong>: --spectrum=で通知するとき、ゴーストのスクリプトが再生中、または再生待ちのあいだは、通知しない(間引く)。指定しなければfalse。再生中でも変更できる。<br> <a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a>が返したスクリプトは、頭に<code>\C</code>を付けない限り、再生中や再生待ちのスクリプト(ほかのイベントが返したものを含む)を中断する。通知が頻繁なので、秒ごとのイベントなどが返したスクリプトを、タグを実行する前に潰してしまうことがある。それを避けたいときに指定する。<br> 間引いた通知は届かない(次の間隔で、空いていればまた出る)。再生・停止のときの、全てのレベルが0の通知は間引かない。<br> このオプションでは防げないこととして、ゴーストが通知のスクリプトを再生している最中に起きたOnSecondChangeなどは、通常のイベントと同じく、スクリプトを返せないNOTIFYになる。</li>
+<li><strong>--eq=ゲイン:ゲイン:… [2.9.29]</strong>: グラフィックイコライザ。帯域ごとのゲイン(dB)を、低音側の帯域から順に<code>:</code>で区切って並べる。例：<code>\![sound,play,bgm.wav,--eq=-12:-12:-6:0:0:0:6:12:12:12]</code><br> 並べた個数が帯域の数になり、5・10・15・31のどれかでなければならない。各帯域の周波数は--spectrum-bands=と同じ<a href="../item/sakura-script__sound__bang-sound-option.note-2.html">固定の表</a>で、スペクトラム表示の帯域とそのまま対応する(10個なら32,64,125,…,16kHz)。ゲインは整数でも小数でもよく、符号をつけられる。-24～24の範囲に収められる（範囲外は端の値になる）。全帯域が0なら、音を加工しない。区切りにカンマは使えない(<code>\![sound,…]</code>の引数の区切りになるため)。<br> <code>--eq=</code>だけ(値が空)にすると全帯域を0dBに戻す。個数が5・10・15・31のどれでもないときや、数として読めない値が含まれるときは、指定全体を無視して今の設定のままにする。<br> 再生中でも<a href="../item/sakura-script__sound__bang-sound-option.html"><code>\![sound,option,…]</code></a>でいつでも変更できる。変更は約10ミリ秒かけてなめらかに移るので、プチノイズは出ない。指定はそのサウンドにかかる設定で、再生が終わったあとに同じファイルを再生し直すときは引き継がれない。<br> 各帯域は、その中心周波数での音量がちょうど指定のゲインになるように作ってある(隣の帯域との重なりは補正される)。帯域と帯域のあいだは、ゲインを大きく上げ下げするほど少しずれる(±12dBで1dB前後)。ずれは、多くの境目で指定より0dB寄りになる(上げたときは少し低く、下げたときは少し浅くなる)。サンプルレートの半分(ナイキスト周波数)に近すぎる帯域は効かない。<br> イコライザは、--volumeや--balanceより前、<a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a>の解析より前に掛かる。そのためOnSoundSpectrumの値にもイコライザが反映される。MIDI・CDトラックなど、波形を取り出せないサウンドでは効かない。</li>
+<li><strong>--eq-preamp=ゲイン [2.9.29]</strong>: イコライザ全体のゲイン(dB)。-24～24の範囲に収められ（範囲外は端の値になる）、指定しなければ0。帯域を上げて音が割れる(大きすぎて頭打ちになる)ときに、全体を下げて音割れを避けるために使う。--eq=とは別に指定でき、--eq=を指定していなくても効く。再生中でも変更できる。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other__OnSoundSpectrum.html">OnSoundSpectrum</a> <span class="count">その他イベント</span></li><li><a href="../item/sakura-script__sound__bang-sound-option.note-2.html">sound の --spectrum= で通知される帯域とレベル \[2.9.18\]</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/sakura-script__sound__bang-sound-option.html"><code>\!\sound,option,ファイル名,[オプション...\]</code></a> <span class="count">サウンドコマンド</span></li><li><a href="../category/sakura-script__sound.html">サウンドコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__sound__bang-sound-option.note-2.html">sound の --spectrum= で通知される帯域とレベル \[2.9.18\]</a></span><span><a href="../category/sakura-script__sound.html">目次へ</a></span><span>次: <a href="../item/sakura-script__surface__bang-moveasync.note.html"><code>\![move]、\![moveasync]について</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

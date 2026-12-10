@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>描画メソッド | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a> ／ 描画メソッド</div>
+</header>
+<h1>描画メソッド <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ 描画メソッド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/h-drowmethod/introduction_drawmethod.md">descript/shell-surfaces/surface-brace/h-drowmethod/introduction_drawmethod.md</a></div>
+<h2>書式</h2>
+<div class="syntax">描画メソッド</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animationパターン定義</a>および<a href="../item/descript__shell-surfaces__surface-brace__element-star.html">element定義</a>における、各コマ（パーツ）の合成・描画方法。</p>
+<p>画像の合成ではなく、<a href="../item/descript__shell-surfaces__surface-brace__caption_basesurface.html">ベースサーフェス</a>の置き換え(base)、ベースサーフェスの移動（move）や他のアニメーションの挿入・実行（insert、start、stop、alternativestart、alternativestop）といった様々な役割のメソッドが存在する。</p>
+<h3 id="着せ替えにおける描画メソッドの扱い">着せ替えにおける描画メソッドの扱い</h3>
+<p>着せ替え定義中では、画像の合成でないメソッド（move、insert、start、stop、alternativestart、alternativestop）は無効である（overlayとして扱われる）。ただしbaseは一番最初のpatternに使用した場合のみ有効であり、その着せ替えがONになっている場合のみベースサーフェスを置き換えるような仕組みが実現できる。</p>
+<p>着せ替え用のメソッドとして実装されているaddとbindは、実装上はoverlayと同義である。着せ替えにおいてこの三つはどれを指定しても結局同じ効果となる。</p>
+<h3 id="element定義における描画メソッドの扱い">element定義における描画メソッドの扱い</h3>
+<p>element定義中では、画像の合成でないメソッド（base、move、insert、start、stop、alternativestart、alternativestop）は無効である（overlayとして扱われる）。</p>
+<p>その他着せ替え用のメソッドadd、bindも無効である（が、SSPの現実装において無効な指定はoverlayと読み替えられるため、結果的に指定どおりの描画にはなる）。</p>
+<p>自明ではあるが、最初のelement（element0、surface\*.pngが存在しない場合のはそれ以降の場合もある）で指定された描画メソッドはほとんどのものがbaseと同義になる。ただしasisメソッドで透過色がそのまま表示される点は有効である。</p>
+<p>なお、element合成されたサーフェスがアニメーションパーツとして用いられた場合、element合成の結果が一枚の画像のように扱われる。ただしこの実装はSSP2.3.53からのもので、それ以前は未定義であった事に注意。</p>
+<h3 id="合成系メソッドのelementアニメーション着せ替えでの相違点と共通点">合成系メソッドのelement・アニメーション・着せ替えでの相違点と共通点</h3>
+<p>合成系のメソッドの意味合いは、element・アニメーション・着せ替えのそれぞれで異なってくる。</p>
+<p>element定義は、ベースサーフェスとなる一枚の静止画を得ることが目的である。element定義では、直前までの合成結果に対してさらに次の合成が繰り返されてゆき、最終的な合成結果として一枚の静止画を得る。</p>
+<p>着せ替え定義もelement定義と同様に、静止画を得るための仕組みであるので、描画メソッドの解決の流れはelement定義とよく似ている。着せ替えのpattern定義では、最初のpatternがベースサーフェスに対して合成され、以後直前までの合成結果に対してさらに次の合成が繰り返されてゆき、最終的な合成結果として得られた一枚の静止画を得る。従って、着せ替えはベースサーフェスと一体化したように振る舞うことになる。</p>
+<p>対して着せ替えでない通常のアニメーションは、動画的表現であるので、前二者とは流れが大きく異なる。アニメーションの各pattern定義は、あくまでもアニメーションを構成する各コマの定義であり、それぞれ独立している。各pattern定義はベースサーフェスと新たな画像の二つを合成して新たなコマを作り出すので、前のpattern定義（前のコマ）での合成結果は次のコマには影響しない。そうして次々と新しいコマを描画することで、動画的な表現が実現される。</p>
+<p>しかしながらいずれの場合も、合成系メソッドは「元の画像」と「新たな画像」の二つ画像を合成する機能を担う点は共通している。そこでukadocでは、便宜上描画メソッドの説明において、<em>「元の画像」</em>を<em>ベースレイヤ</em>、後者の<em>「新たな画像」</em>を<em>新規レイヤ</em>と呼ぶことにする。</p>
+<p>この二語を用いて言い換えると、アニメーションの各pattern定義は、ベースサーフェスをベースレイヤとして新規レイヤを合成することでコマを作り出すものである。対して着せ替え及びelement合成は、直前までの合成結果をベースレイヤとして新規レイヤを合成してゆく繰り返しの結果として、一枚の静止画を得るものである。</p>
+<h3 id="描画メソッドと透過色">描画メソッドと透過色</h3>
+<p>画像の左上隅1ピクセルの色が透過色として扱われ、実際の表示上は同色の部分が透過されるのは、pattern定義に使われるsurfaceや、element定義に使われる画像についても同様である。</p>
+<p>この時合成される各画像の透過色のRGB値は、特に統一されている必要はない。</p>
+<p>なお各描画メソッドは、透過色の扱いについてそれぞれ特徴があるため、各項目を参照されたい。</p>
+<h3 id="ベースレイヤと新規レイヤのずれ重なり">ベースレイヤと新規レイヤのずれ・重なり</h3>
+<p>（画像サイズまたは位置の関係で）ベースレイヤの外側の領域に新規レイヤを合成した場合の挙動は、ベースウェアの実装に委ねられている。</p>
+<p>MATERIAではベースレイヤの外にはみ出た部分は単に表示されない。</p>
+<p>CROWではベースレイヤの外にはみ出るような合成を行うと、正しく描画されなくなる。</p>
+<p>SSPにおいてはベースレイヤの外にはみ出るような新規レイヤの合成が許されており、<em>新規レイヤがはみ出なくなるだけベースレイヤに全透明領域が補われる</em>ような挙動となる。</p>
+<p>また逆に新規レイヤの外側の領域は、<em>全透明領域とは異なる空の領域</em>であり、合成に際して<em>何も起こらず、ベースレイヤの内容がそのまま残る</em>。この事は、特に新規レイヤの全透明領域が合成結果に影響するreplaceメソッドおよびreduceメソッドを理解する上で注意すべき前提である。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__element-star.html">element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...)</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_basesurface.html">ベースサーフェス</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__bind.html">bind</a></span><span><a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__base.html">base</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOSTLEN パラメータ | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/isupport.html">ISUPPORT パラメータ</a> ／ HOSTLEN パラメータ</div></header>
+<h1>HOSTLEN パラメータ <span class="tag">[ISUPPORT パラメータ]</span></h1>
+<div class="meta"><strong>分類:</strong> ISUPPORT パラメータ<br>
+<strong>トークン:</strong> HOSTLEN<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#hostlen-parameter">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  Format: HOSTLEN=&lt;number&gt;
+  Status: Proposed</pre></div>
+<h2>引数</h2>
+<ul><li><code>Format: HOSTLEN=&lt;number&gt;</code></li><li><code>Status: Proposed</code></li></ul>
+<h2>説明</h2>
+<p>The <code>HOSTLEN</code> parameter indicates the maximum length that a hostname may be on the server (whether cloaked, spoofed, or a looked-up domain name). Networks SHOULD be consistent with this value across different servers.</p>
+
+<p>If a looked-up domain name is longer than this length, the server SHOULD opt to use the IP address instead, so that the hostname is underneath this length.</p>
+
+<p>The value MUST be specified and MUST be a positive integer.</p>
+<h2>使用例</h2>
+<pre>  HOSTLEN=63
+  HOSTLEN=64</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/isupport.html">ISUPPORT パラメータ</a> <span class="count">（目次）</span></li><li><a href="../item/num-005-rpl_isupport.html">RPL_ISUPPORT (005)</a> <span class="count">numeric 応答</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/isupport-extban.html">EXTBAN パラメータ</a></span><span><a href="../category/isupport.html">目次へ</a></span><span>次: <a href="../item/isupport-invex.html">INVEX パラメータ</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/isupport-hostlen.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

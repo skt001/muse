@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACCOUNT コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ ACCOUNT コマンド</div></header>
+<h1>ACCOUNT コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> ACCOUNT<br>
+<strong>定義仕様:</strong> account-notify Extension<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/account-notify">IRCv3: account-notify Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:nick!user@host ACCOUNT accountname</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The account-notify client capability allows a client to be notified
+when a client’s account name changes.  This capability MUST be
+referred to as ‘account-notify’ at capability negotiation time.</p>
+<p>When enabled, clients will get the ACCOUNT message to designate the
+account name changes for clients on common channels with them, including
+themselves.</p>
+<p>The ACCOUNT message is one of the following:</p>
+
+<p>This message represents that the user identified by nick!user@host has
+logged into a new account.  The last parameter is the display name of
+that account.</p>
+
+<p>This message represents that the user identified by nick!user@host has
+logged out of their account.  As the last parameter is an asterisk, this
+means that an asterisk is not a valid account name (which it is not in P10
+or TS6 or ESVID).</p>
+<p>In order to take full advantage of the ACCOUNT message, WHOX must be
+supported by the ircd.  In this case, the appropriate strategy to ensuring
+you always have the account name to display is to do the following:</p>
+<ol>
+ <li>
+   <p>Enable the “account-notify” capability at capability negotiation time
+during the login handshake.</p>
+ </li>
+ <li>
+   <p>When joining a channel, query the channel using WHO and ensure that you
+include the <code>a</code> format token in your WHOX token request.  When you get a
+reply, do appropriate caching.</p>
+ </li>
+ <li>
+   <p>If the extended-join capability is available, enable it at client
+capability negotiation time during the login handshake, and then set the
+account name based on what is sent in the extended JOIN command.</p>
+   <p>Otherwise, if extended-join is unavailable: When new users join a channel
+that your client does not know the account name for yet, do a WHO query
+against that client, again including the <code>a</code> format token in your WHOX
+token request field.  When you get a reply, do appropriate caching.</p>
+ </li>
+ <li>
+   <p>When the client receives an ACCOUNT message, update the account name for the
+client in question in your account name cache.</p>
+ </li>
+</ol>
+<h2>使用例</h2>
+<pre>:nick!user@host ACCOUNT *</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-account-notify.html">account-notify Extension</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-die.html">DIE コマンド（RFC のみ）</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-batch.html">BATCH コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-account.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

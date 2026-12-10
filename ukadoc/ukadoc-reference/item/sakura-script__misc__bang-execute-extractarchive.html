@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![execute,extractarchive,ファイル名,ディレクトリ名,オプション...] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![execute,extractarchive,ファイル名,ディレクトリ名,オプション...]</div>
+</header>
+<h1><code>\![execute,extractarchive,ファイル名,ディレクトリ名,オプション...]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP オプション指定は2.7.23以降<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-execute-extractarchive.md">list/sakura-script/misc/bang-execute-extractarchive.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![execute,extractarchive,ファイル名,ディレクトリ名,オプション...]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>execute</code></td></tr><tr><td><code>extractarchive</code></td></tr><tr><td><code>ファイル名</code></td></tr><tr><td><code>ディレクトリ名</code></td></tr><tr><td><code>オプション...</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>ZIPファイルの解凍をする。指定はフルパスで行うことを推奨する。相対パス指定の場合はghost/master/以下の相対パスと解釈される。<br>
+オプションは以下の通り。</p>
+<ul>
+<li>--event=イベント識別子……イベント識別子を指定すると、Sakura Scriptの続きを実行しながら解凍を続け、終わり次第イベントが起きる。識別子がOnではじまる場合はその識別子のイベントが発生し、それ以外の場合はOnExtractArchiveCompleteまたはOnExtractArchiveFailureが発生する。省略時は処理が完了するまでスクリプトの実行は停止する。</li>
+<li>--password=パスワード……指定したパスワードを使用してパスワード問い合わせなしで展開する。</li>
+</ul>
+<p>動作後のイベントに関する仕様は<a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a>・<a href="../item/shiori-event__other__OnExtractArchiveFailure.html">OnExtractArchiveFailure</a>を参照。<br>
+セキュリティ上の観点から、解凍先は、SSP管理下のフォルダ(ghostフォルダ、balloonフォルダなど「フォルダ」設定で指定した場所)以下への展開に制限される。<br>
+また、この制限は適宜強化される可能性があるため、ゴースト自身のデータが置かれているフォルダ以下に限定するのが無難。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![execute,extractarchive,C:/SSP/ghost/test.zip,C:/SSP/ghost/emily4]Cドライブ直下にSSPがインストールされている場合、test.zipをemily4フォルダに解凍する。処理が完了するまでスクリプトの実行は停止する。</code></pre>
+<pre><code class="language-sakurascript">\![execute,extractarchive,C:/SSP/ghost/test.zip,C:/SSP/ghost/emily4,--event=OnExtractComplete]非同期で解凍を実行し、完了時にOnExtractCompleteイベントが発生する。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other__OnExtractArchiveComplete.html">OnExtractArchiveComplete</a> <span class="count">その他イベント</span></li><li><a href="../item/shiori-event__other__OnExtractArchiveFailure.html">OnExtractArchiveFailure</a> <span class="count">その他イベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-cancel-ical-URL.html"><code>\![cancel,ical,URL]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-execute-compressarchive.html"><code>\![execute,compressarchive,ファイル名,ディレクトリ名,オプション...]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

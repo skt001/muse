@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digest | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ Digest</div>
+</header>
+<h1>Digest <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.13<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.Digest.md">spec/saori-ex/internal_crypto/internal_crypto.Digest.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Digest</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ハッシュ値を求める。</p>
+<ul>
+<li><strong>Argument1</strong>: アルゴリズム名（<a href="../category/spec__saori-ex__internal_crypto.html">一覧</a>のハッシュ関数のほか、[SSP 2.9.27] 暗号用ではない検査値の<code>crc32</code> / <code>adler32</code>）</li>
+<li><strong>Argument2</strong>: data（既定の形式は<code>text</code>。<code>file</code>も使える）</li>
+<li><strong>オプション</strong>: <code>--data-in=</code> / <code>--out=</code>（既定は<code>hex</code>） / <code>--charset=</code></li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: Digest
+Argument1: sha256
+Argument2: abc
+
+→ Result: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code></pre>
+<p>文字列は既定でUTF-8のバイト列としてハッシュする。Shift_JISのバイト列のハッシュがほしいときは<code>--charset=Shift_JIS</code>を付けてください。</p>
+<p>[SSP 2.9.27] <code>crc32</code>（CRC-32。zlib・gzip・PNGと同じ）と<code>adler32</code>（Adler-32。zlibと同じ）は、ファイルが壊れていないかを確かめるための検査値で、暗号としての強さは無い（改ざんの検出には使わない。それにはSHA-256などを使う）。結果は4バイト（上位から）で、<code>--out=</code>の既定の<code>hex</code>では8文字になる（<code>123456789</code>の<code>crc32</code>は<code>cbf43926</code>、<code>adler32</code>は<code>091e01de</code>）。<code>file</code>も使える。<code>HMAC</code>・<code>DeriveKey</code>・<code>TOTP</code>のアルゴリズムには使えない（400 <code>unsupported algorithm</code>）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.HMAC.html">HMAC</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

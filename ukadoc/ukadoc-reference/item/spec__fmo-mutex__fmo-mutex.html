@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMO用Mutex | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__fmo-mutex.html">FMO/Mutex</a> ／ FMO用Mutex</div>
+</header>
+<h1>FMO用Mutex <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ FMO/Mutex<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/fmo-mutex/fmo-mutex.md">spec/fmo-mutex/fmo-mutex.md</a></div>
+<h2>書式</h2>
+<div class="syntax">FMO用Mutex</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>FMO自体に排他制御の仕組みはないため、書き込み・読み取りの衝突を避けるために、別途Mutexを保持しています。<br>
+FMO名+"FMO"という名前になり、例えば以下のようになります。<br>
+FMO = Sakura : Mutex = SakuraFMO<br>
+FMO = SakuraUnicode : Mutex = SakuraUnicodeFMO<br>
+こちらはシグナル状態・非シグナル状態の判定が重要になります。<br>
+読み書きを行う際は、必ずWaitForSingleObjectや同等の待機関数を使い所有権を取得し、終わったらReleaseMutexで所有権を開放してください。</p>
+<p>旧いベースウェア等でFMO用Mutexに対応していない場合があるので、Mutexの取得に失敗してもエラーにはしないでください。<br>
+ただしこの場合は、不完全な書き込み中のFMOを取得する可能性を考慮して、できるだけ安全に処理できるコードを書くよう留意してください。</p>
+<h3 id="fmoを読み書きするコード例c">FMOを読み書きするコード例(C++)</h3>
+<pre><code>//ベースウェア等の保持すべきアプリは代わりにCreateMutexを使う
+HANDLE hMutex = OpenMutex(MUTEX_ALL_ACCESS,FALSE,"SakuraFMO");
+
+//FMO用Mutexに対応していないベースウェアもあるので、見つからなかったら単にスキップ
+bool isWaitSuccess = true;
+
+if ( hMutex ) {
+
+    //INFINITEで待機すると永遠に待ち続けてGUIが止まるので適宜工夫すること
+    DWORD result = WaitForSingleObject(hMutex,INFINITE);
+    
+    if ( result != WAIT_OBJECT_0 ) {
+        isWaitSuccess = false;
+    }
+}
+
+if ( isWaitSuccess ) {
+
+    //保持すべきアプリは代わりにCreateMutexを使う
+    HANDLE hFMO = OpenFileMapping(FILE_MAP_ALL_ACCESS,FALSE,"Sakura");
+
+    if ( hFMO ) {
+
+        char *pDataStart = static_cast&lt;char*&gt;(MapViewOfFile(hFMO,FILE_MAP_ALL_ACCESS,0,0,0));
+
+        if ( pDataStart ) {
+
+            //頭の4バイトはFMO最大サイズ。
+            //文字列終端（C言語文字列のゼロ終端）とは異なるので注意。
+            unsigned long length = *reinterpret_cast&lt;unsigned long*&gt;(pDataStart);
+
+            char *pData = pDataStart;
+            pData += 4;
+
+            //****************************************
+            //ここでpDataとlengthをつかってなにかやる
+            //****************************************
+
+            //MapViewOfFileの解除
+            UnmapViewOfFile(pDataStart);
+        }
+            
+        //FMOハンドルを開放
+        //ベースウェア等の保持すべきアプリは開放せず持ち続けること
+        CloseHandle(hFMO);
+    }
+}
+
+if ( hMutex ) {
+    if ( isWaitSuccess ) {
+    
+        //WaitForSingleObjectでMutexが非シグナル状態になるので、シグナル状態に戻す(Release)
+        ReleaseMutex(hMutex);
+    }
+
+    //最後にMutexのハンドルも要らないので開放
+    //ベースウェア等の保持すべきアプリは開放せず持ち続けること
+    CloseHandle(hMutex);
+}</code></pre>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__fmo-mutex.html">FMO/Mutex</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__fmo-mutex__fmo.html">FMO (File Mapping Object)</a></span><span><a href="../category/spec__fmo-mutex.html">目次へ</a></span><span>次: <a href="../item/spec__web__chapter0.html">Web関連</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

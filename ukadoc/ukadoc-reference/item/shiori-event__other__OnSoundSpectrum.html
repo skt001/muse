@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnSoundSpectrum | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__other.html">その他イベント</a> ／ OnSoundSpectrum</div>
+</header>
+<h1>OnSoundSpectrum <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> その他イベント<br>
+<strong>分類:</strong> SHIORI Event ／ その他イベント<br>
+<strong>対応:</strong> SSP 2.9.18<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/other/OnSoundSpectrum.md">list/shiori-event/other/OnSoundSpectrum.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnSoundSpectrum</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>再生ファイル名。</td></tr><tr><td><code>Reference1</code></td><td>帯域の数。--spectrum-bands=で指定した数(0・5・10・15・31のどれか、既定は10)。0は帯域なしで、Reference4・5は空になる。各帯域の周波数は<a href="../item/sakura-script__sound__bang-sound-option.note-2.html">帯域数ごとの固定の表</a>で決まっており、ファイルの形式にかかわらず同じ。</td></tr><tr><td><code>Reference2</code></td><td>[2.9.20] 全体の音量レベル(0～100)を、チャンネルごとにバイト値1(<code>\1</code>)区切りで並べたもの。モノラルなら1個、ステレオなら左・右の2個で、それ以上のチャンネルがある音はその分だけチャンネルの順に並ぶ(最大8個。9チャンネル目以降は含まれない)。並んだ個数がそのまま音のチャンネル数になる。チャンネルの順は、WAVE形式の標準の並び(前方左・前方右・中央・低音・後方左・後方右・側方左・側方右)に従う。<br> そのため、2チャンネル以上の音なら、先頭の2個(1つめと2つめ)が左右の音量にあたり、5.1chなどでもそこだけを見ればステレオとほぼ同じように扱える(モノラルは1個だけなので、その値が左右共通の音量になる)。<br> 例：Reference2を<code>\1</code>で分けた配列は、ステレオなら[左, 右]の2個(例：[60, 55])、5.1chなら[前方左, 前方右, 中央, 低音, 後方左, 後方右]の6個(例：[60, 55, 70, 30, 20, 25])になる。どちらも先頭の2個が左右。<br> 波形を取り出せずに通知する場合(--spectrum-bands=0のとき)は、チャンネル数が分かっていればその数、分からなければ1個の0になる。<br> 2.9.19までは、全チャンネルをまとめた1個の値だった。</td></tr><tr><td><code>Reference3</code></td><td>[2.9.20] 全体の音量レベル(Reference2)のピークホールド値(0～100)。Reference2と同じ並び・同じ個数。ホールド時間は--spectrum-hold=で指定する(既定は500ミリ秒)。</td></tr><tr><td><code>Reference4</code></td><td>帯域ごとの音量レベル(0～100)。低音の帯域から高音の帯域の順に、バイト値1(<code>\1</code>)区切りで並ぶ。個数はReference1と同じ(0なら空)。帯域は全チャンネルを平均した音から測る(チャンネルごとの帯域は通知しない)。</td></tr><tr><td><code>Reference5</code></td><td>帯域ごとのピークホールド値(0～100)。Reference4と同じ並び・同じ個数。ホールド時間はReference3と同じ。</td></tr><tr><td><code>Reference6</code></td><td>[2.9.19] 再生位置(ミリ秒)。音量レベルを測った時点のメディア上の位置で、--seektime=と同じ尺度。動画なら動画の再生位置になり、ループ再生では繰り返しのたびに0へ戻る(<a href="../item/shiori-event__other__OnSoundLoop.html">OnSoundLoop</a>)。<br> 再生・停止のときの全レベル0の通知では、最後に通知した位置になる。</td></tr></tbody></table>
+<h2>説明</h2>
+<p><a href="../item/sakura-script__sound__bang-sound-option.note.html">--spectrum=</a>を指定したサウンドの再生中に、一定間隔で発生。再生中の音のスペクトラム(チャンネルごとの全体の音量レベルと、低音から高音までの帯域ごとの音量レベル、およびそれぞれのピークホールド値)を通知する。スペクトラムアナライザなどの表示用。<br>
+解析するのは再生中の波形で、<a href="../item/sakura-script__sound__bang-sound-option.note.html">--volume=</a>を掛けたあとの値になる(聞こえる音量に合わせる)。音量を絞れば値も小さくなり、0なら全てのレベルが0になる。--balance=は掛けない。[2.9.29] 2.9.28以前は、--volumeを掛ける前の波形を解析していたため、音量を絞っても値は小さくならなかった。<br>
+[2.9.29] <a href="../item/sakura-script__sound__bang-sound-option.note.html">--eq=</a>でイコライザを指定している場合は、イコライザを掛けたあとの波形を解析する(帯域を上げ下げすると、その帯域の値もそのとおりに動く)。--eq-preamp=も同じ。<br>
+一時停止中は発生しない。再生が停止・終了するとき、または--spectrum=0で通知を止めるときは、全てのレベルが0の通知を1回発生させる(停止・終了のときは、そのあとに<a href="../item/shiori-event__other__OnSoundStop.html">OnSoundStop</a>が発生する)。<br>
+[2.9.33] <a href="../item/sakura-script__sound__bang-sound-option.note.html">--spectrum-skipbusy=true</a>を指定したサウンドでは、ゴーストのスクリプトが再生中、または再生待ちのあいだは発生しない(間引かれる。上の全てのレベルが0の通知は、間引かれずに発生する)。<br>
+MIDI・CDトラック・xWMAのwavのように、再生中の波形を取り出せないサウンドでは発生しない(再生自体は通常どおり行われる)。ただし<a href="../item/sakura-script__sound__bang-sound-option.note.html">--spectrum-bands=0</a>のときは、波形を取り出せなくても発生する(Reference2・3は0になる)。<br>
+ADPCM(MS-ADPCM・IMA-ADPCM)のwavは、通知を始めたときに解析用として別に波形を展開する。展開後が64MBを超える長いファイル(44.1kHzステレオで約6分以上)では発生しない(--spectrum-bands=0のときを除く)。<br>
+[2.9.19] --spectrum-bands=0を指定すると、帯域ごとの解析を行わず、全体の音量レベルと再生位置(Reference6)だけを通知する。音量つきの経過時間通知として使える。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__sound__bang-sound-option.note.html">sound play/load/option のオプション</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/shiori-event__other__OnSoundStop.html">OnSoundStop</a> <span class="count">その他イベント</span></li><li><a href="../item/sakura-script__sound__bang-sound-option.note-2.html">sound の --spectrum= で通知される帯域とレベル \[2.9.18\]</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/shiori-event__other__OnSoundLoop.html">OnSoundLoop</a> <span class="count">その他イベント</span></li><li><a href="../category/shiori-event__other.html">その他イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__other__OnSoundLoop.html">OnSoundLoop</a></span><span><a href="../category/shiori-event__other.html">目次へ</a></span><span>次: <a href="../item/shiori-event__other__OnSoundError.html">OnSoundError</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnMahjong | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event-ex__app-mahjong.html">麻雀通信イベント</a> ／ OnMahjong</div>
+</header>
+<h1>OnMahjong <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 麻雀通信イベント<br>
+<strong>分類:</strong> SHIORI Event（外部） ／ 麻雀通信イベント<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event-ex/app-mahjong/OnMahjong.md">list/shiori-event-ex/app-mahjong/OnMahjong.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnMahjong</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>バージョン（UKAJONG/0.2）</td></tr><tr><td><code>Reference1</code></td><td><a href="../item/shiori-event-ex__app-mahjong__OnMahjong.html#ukajong02におけるサーバコマンドとその追加情報">※サーバコマンド</a></td></tr><tr><td><code>Reference\</code></td><td>*: <a href="../item/shiori-event-ex__app-mahjong__OnMahjong.html#ukajong02におけるサーバコマンドとその追加情報">※サーバコマンド</a>に応じた追加情報</td></tr><tr><td><code>Reference1</code></td><td>gamestart（ゲーム開始時）</td></tr><tr><td><code>Reference2</code></td><td>席（東|南|西|北）</td></tr><tr><td><code>Reference3</code></td><td>プレイヤー名1</td></tr><tr><td><code>Reference4</code></td><td>プレイヤー名2</td></tr><tr><td><code>Reference5</code></td><td>プレイヤー名3</td></tr><tr><td><code>Reference6</code></td><td>プレイヤー名4</td></tr><tr><td><code>Reference1</code></td><td>gameend（ゲーム終了時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名1（バイト値１）点数</td></tr><tr><td><code>Reference3</code></td><td>プレイヤー名2（バイト値１）点数</td></tr><tr><td><code>Reference4</code></td><td>プレイヤー名3（バイト値１）点数</td></tr><tr><td><code>Reference5</code></td><td>プレイヤー名4（バイト値１）点数</td></tr><tr><td><code>Reference1</code></td><td>kyokustart（一局開始時）</td></tr><tr><td><code>Reference2</code></td><td>場風（東|南|西|北）</td></tr><tr><td><code>Reference3</code></td><td>親プレイヤー名</td></tr><tr><td><code>Reference4</code></td><td>本場（例 1）</td></tr><tr><td><code>Reference5</code></td><td>供託（例 1000）</td></tr><tr><td><code>Reference1</code></td><td>kyokuend（一局終了時）</td></tr><tr><td><code>Reference1</code></td><td>point（プレイヤーの点数を通知）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名</td></tr><tr><td><code>Reference3</code></td><td>(=|+|-) =は点数の直指定、+-は増減を意味する</td></tr><tr><td><code>Reference4</code></td><td>点数</td></tr><tr><td><code>Reference1</code></td><td>haipai（配牌を配る時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名</td></tr><tr><td><code>Reference3</code></td><td>配牌（例 1m2m3m4p5p6p7s8s9s1z5z6z7z）</td></tr><tr><td><code>Reference1</code></td><td>dora（ドラ表示牌を送る時）</td></tr><tr><td><code>Reference2</code></td><td>牌（例 7z）</td></tr><tr><td><code>Reference1</code></td><td>open（手牌を公開する時 チー、ポン、カン等）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名</td></tr><tr><td><code>Reference3</code></td><td>牌（例 1p2p3p）</td></tr><tr><td><code>Reference1</code></td><td>tsumo（ツモの時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名（自分）</td></tr><tr><td><code>Reference3</code></td><td>残り枚数</td></tr><tr><td><code>Reference4</code></td><td>牌（例 7z）</td></tr><tr><td><code>Reference1</code></td><td>sutehai（捨牌時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名（自分）</td></tr><tr><td><code>Reference3</code></td><td>牌（例 7z）</td></tr><tr><td><code>Reference1</code></td><td>say（発声時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名</td></tr><tr><td><code>Reference3</code></td><td>発声内容（chi|pon|kan|ron|tsumo|richi|tenpai|noten）</td></tr><tr><td><code>Reference1</code></td><td>agari（あがりの時）</td></tr><tr><td><code>Reference2</code></td><td>プレイヤー名</td></tr><tr><td><code>Reference3</code></td><td>符</td></tr><tr><td><code>Reference4</code></td><td>役,ハン数</td></tr><tr><td><code>Reference5</code></td><td>以降、Reference4同様</td></tr><tr><td><code>Reference1</code></td><td>ryukyoku（流局時）</td></tr><tr><td><code>Reference1</code></td><td>hello（接続確認）</td></tr><tr><td><code>Reference1</code></td><td>sutehai?（捨牌を尋ねる）</td></tr><tr><td><code>Reference1</code></td><td>naku?（牌を鳴くか尋ねる。クライアントが可能なコマンドも送る）</td></tr><tr><td><code>Reference2</code></td><td>(ron|kan|pon|chi)</td></tr><tr><td><code>Reference3</code></td><td>以降、Reference2同様</td></tr><tr><td><code>Reference1</code></td><td>tenpai?（テンパイを宣言するか尋ねる）</td></tr></tbody></table>
+<h2>説明</h2>
+<p>ゲームの各タイミングで通知。後述の<a href="../item/shiori-event-ex__app-mahjong__OnMahjong.html#ukajong02におけるサーバコマンドとその追加情報">※サーバコマンド</a>参照。</p>
+<h3 id="ukajong02におけるサーバコマンドとその追加情報">UKAJONG/0.2におけるサーバコマンドとその追加情報</h3>
+<p>以下のコマンドは返信が要求されている。要求元がGHOSTである場合は<code>\![raiseother]</code>等で返信しても良いが、要求元が外部アプリでSSTPによる通知であった場合はX-SSTP-PassThru-\*ヘッダを用いて返信する必要がある。</p>
+<p><code>\![raiseother]</code>で返信する場合はOnMahjongResponseイベントを返す。SHIORIレスポンスヘッダを用いる場合はX-SSTP-PassThru-ID: OnMahjongResponseとする。</p>
+<p>要求された対象に空文字を設定した場合、サーバーに対応を委任したものとみなす。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/shiori-event-ex__app-mahjong.html">麻雀通信イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event-ex__app-elona-omake-mma__OnElonaOmakeMMAEventGrandmapocalypse.html">OnElonaOmakeMMAEventGrandmapocalypse</a></span><span><a href="../category/shiori-event-ex__app-mahjong.html">目次へ</a></span><span>次: <a href="../item/shiori-event-ex__app-mahjong__OnMahjongResponse.html">OnMahjongResponse</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

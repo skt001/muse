@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![timerraiseplugin,時間,繰り返すか否か,プラグインのIDまたは名前,イベント名,r0,r1,r2...] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__event.html">イベントコマンド</a> ／ \![timerraiseplugin,時間,繰り返すか否か,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</div>
+</header>
+<h1><code>\![timerraiseplugin,時間,繰り返すか否か,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> イベントコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ イベントコマンド<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/event/bang-timerraiseplugin-ID-r0-r1-r2.md">list/sakura-script/event/bang-timerraiseplugin-ID-r0-r1-r2.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![timerraiseplugin,時間,繰り返すか否か,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>timerraiseplugin</code></td></tr><tr><td><code>時間</code></td></tr><tr><td><code>繰り返すか否か</code></td></tr><tr><td><code>プラグインのIDまたは名前</code></td></tr><tr><td><code>イベント名</code></td></tr><tr><td><code>r0</code></td></tr><tr><td><code>r1</code></td></tr><tr><td><code>r2...</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>待ち時間(ミリ秒)を指定してプラグインに指定したイベントを送信する。<br>
+「繰り返すか否か」は0で指定時間ごとに繰り返しイベントが発生し、1以上で一回のみイベントが発生。<br>
+別名のイベントはそれぞれに実行可能だが、同名のイベントに対して繰り返し実行した場合は上書きされる。<br>
+同じイベント名で時間が0のさくらスクリプトを実行するとキャンセルできる。<br>
+[SSP 2.9.35] プラグインの<a href="../item/propertysystem__property-system__general-property__uuid.html">UUID</a>も指定できる(<a href="../item/sakura-script__event__bang-raiseplugin-ID-r0-r1-r2.html">raiseplugin</a>と同じ)。宛先は、タイマーを設定したときではなく、イベントを送信するたびに決められる。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![timerraiseplugin,60000,0,実体化,OnMenuExec]プラグイン「実体化」を60秒(60000ミリ秒)おきに繰り返し実行。\![timerraiseplugin,0,0,実体化,OnMenuExec]ここで繰り返し実行をキャンセル。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__general-property__uuid.html">uuid</a> <span class="count">プロパティシステム \&gt; 汎用プロパティ名</span></li><li><a href="../item/sakura-script__event__bang-raiseplugin-ID-r0-r1-r2.html"><code>\![raiseplugin,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../category/sakura-script__event.html">イベントコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__event__bang-raiseplugin-ID-r0-r1-r2.html"><code>\![raiseplugin,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</code></a></span><span><a href="../category/sakura-script__event.html">目次へ</a></span><span>次: <a href="../item/sakura-script__event__bang-notify-r0-r1-r2.html"><code>\![notify,イベント名,r0,r1,r2...]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

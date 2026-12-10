@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>system.power.(キー) | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system.html">プロパティシステム</a> ／ system.power.(キー)</div>
+</header>
+<h1>system.power.(キー) <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> プロパティシステム<br>
+<strong>分類:</strong> プロパティシステム<br>
+<strong>対応:</strong> SSP 2.8.17<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/system.power.md">list/propertysystem/property-system/system.power.md</a></div>
+<h2>書式</h2>
+<div class="syntax">system.power.(キー)</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>電源・バッテリーの状態。(キー)に入る文字列は以下の通り。情報が取得できない環境（デスクトップPC等でバッテリーが存在しない場合を含む）では、各値は下記の「取得不能時」の値になる。</p>
+<ul>
+<li><strong>source</strong>: 現在の電源供給元。battery（バッテリー駆動）、ac（AC電源/コンセント接続）、ups（UPS経由）のいずれか。取得不能時はunknown。</li>
+<li><strong>battery.percent</strong>: バッテリー残量（％、整数）。取得不能時・残量不明時は-1。</li>
+<li><strong>battery.lifetime</strong>: バッテリーのみで動作可能な残り時間（秒）。取得不能時・残り時間不明時は-1。</li>
+<li><strong>battery.flag</strong>: バッテリーの状態フラグ。該当する状態をカンマ区切りで列挙する。取り得る値は high（残量十分）、low（残量低下）、critical（残量危機的）、charging（充電中）、no_battery（バッテリーなし）、power_saving（バッテリー節約機能が有効、Windows 10以降のみ）。取得不能時は空文字列。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/propertysystem__property-system.html">プロパティシステム</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__system.monitor.index-ID-.primary.html">system.monitor.index(ID).primary</a></span><span><a href="../category/propertysystem__property-system.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__system.disk.count.html">system.disk.count</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediaInfoを実装するベースウェア向けの注記 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ MediaInfoを実装するベースウェア向けの注記</div>
+</header>
+<h1>MediaInfoを実装するベースウェア向けの注記 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file_impl.md">spec/saori-ex/internal_file/internal_file_impl.md</a></div>
+<h2>書式</h2>
+<div class="syntax">MediaInfoを実装するベースウェア向けの注記</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>MediaInfoは他のOSのベースウェアでも既存の部品（ffprobe / libavformat、TagLib、OS標準のメディアAPIなど）で無理なく実装できる範囲に絞ってある。</p>
+<ul>
+<li><strong>必ず守ること（MUST）</strong>：上のキーの名前・単位・形、取れなかった値は空文字にすること、値の整形（改行の<code>0x01</code>、NULの除去）、相対パスの基準（ghost/master）、応答の形（<code>Result</code> + <code>Value0..</code>）、仕様にないキーは空にして独自のキーを返さないこと、パスの区切りに<code>/</code>を受け付けること。</li>
+<li><strong>望ましいこと（SHOULD）</strong>：パスの区切りに<code>\</code>も受け付けること（ゴーストの作者は<code>\</code>で書くが、他のOSでは<code>\</code>が普通のファイル名の文字になりうる）。複数の値のタグを<code> ;  </code>でつなぐこと。</li>
+<li><strong>実装によって違ってよいこと</strong>：対応する形式（ICO、HEICなどの追加の形式は、取れれば取れたでよく、取れなくても不具合ではない）、元のタグの文字コードの推定、VBRの長さの精度、<code>Result</code>の判定方法、どの形式のどの項目が取れるか。形式ごとのタグの対応（ID3v2の<code>TIT2</code>が<code>title</code>になる、など）は仕様では決めない。</li>
+<li><strong>適合の確かめ方</strong>：値が出たら正しいこと。出ないこと（空）は合格。<code>duration</code>は誤差を許す（目安は±100ミリ秒か1%）。</li>
+</ul>
+<p>ffprobe / libavformatで実装するときの目安：</p>
+<ul>
+<li><code>duration</code>は<code>format.duration</code>。<code>width</code> / <code>height</code>は、動画は映像ストリームの値。</li>
+<li>OggやOpusのタグは<code>format.tags</code>ではなく<code>streams[].tags</code>にある。</li>
+<li>MP3やM4Aの埋め込みジャケット画像は、<code>attached_pic</code>つきの映像ストリームとして報告される。これを映像と数えないと、音声が<code>video</code>になってしまう。</li>
+<li><code>track</code>（<code>3/12</code>の形）と<code>date</code>（<code>2024-05-06</code>の形）は、仕様の<code>track</code>（曲番号だけ）と<code>year</code>（先頭の4桁）の形に整える必要がある。</li>
+</ul>
+<h3 id="imageinfo-ismedialoadable-isimageloadable-を実装するとき">ImageInfo / IsMediaLoadable / IsImageLoadable を実装するとき</h3>
+<ul>
+<li><strong>ImageInfo</strong>は、MediaInfoと同じ規則（キー・単位・取れなかった値は空文字・パスの扱い）を守る。画像自体の画素数が取れたときだけ<code>Result</code>を<code>image</code>にし、音声・動画のファイルでは<code>Value</code>をすべて空にする。</li>
+<li><strong>IsMediaLoadable / IsImageLoadable</strong>の4段階（<code>none</code> / <code>read</code> / <code>embed</code> / <code>write</code>）は、そのベースウェア自身の能力を答えるもの。<code>embed</code>は「ゴーストやバルーンに組み込んで処理できること」（サーフェス・バルーンの画像、<code>\![sound]</code>の音声などの素材として自分が読み込めること）、<code>write</code>は「自分がその形式で書き出せること」。<code>read</code>は「読めるが、組み込んで処理するところまでは保証できない」形式のための段で、SSPでは内蔵ローダを持たず、OSのコーデックに任せている形式がこれにあたる。自前のローダで素材を読む実装では、読める形式のほとんどが<code>embed</code>になるので、<code>read</code>にあたる形式がなければ<code>read</code>は返さなくてよい。後のレベルは前のレベルを含む。</li>
+<li>判定の根拠（ヘッダか拡張子か）は決めない。ファイルが無い、フォルダのときは400（<code>file not found</code>）で、それ以外はエラーにせず、読めないときは<code>none</code>を返す。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file.ExtractArchive.html">ExtractArchive</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__compat.html">互換モジュール</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

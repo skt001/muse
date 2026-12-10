@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAP: sasl | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/capabilities.html">CAP 能力</a> ／ CAP: sasl</div></header>
+<h1>CAP: sasl <span class="tag">[CAP 能力]</span></h1>
+<div class="meta"><strong>分類:</strong> CAP 能力<br>
+<strong>能力名:</strong> sasl<br>
+<strong>定義仕様:</strong> IRCv3.1 SASL Authentication<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/sasl-3.1">IRCv3: IRCv3.1 SASL Authentication</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>sasl</pre></div>
+<h2>引数</h2>
+<p>能力名は CAP LS / CAP REQ 等のパラメータとして指定します。書式は CAP コマンドの項目を参照してください。</p>
+<h2>説明</h2>
+<p>Support for SASL authentication is indicated with the “sasl” capability.
+The client MUST enable the sasl capability before using the AUTHENTICATE
+command defined by this specification.</p><p>The AUTHENTICATE command MUST be used before registration is complete and
+with the sasl capability enabled. To enforce the former, it is RECOMMENDED
+to only send CAP END when the SASL exchange is completed or needs to be
+aborted. Clients SHOULD be prepared for timeouts at all times during the SASL
+authentication.</p>
+<h2>使用例</h2>
+<pre>C: CAP REQ :sasl
+C: NICK jilles
+C: USER jilles cheetah.stack.nl 1 :Jilles Tjoelker
+S: NOTICE AUTH :*** Processing connection to jaguar.test
+S: NOTICE AUTH :*** Looking up your hostname...
+S: NOTICE AUTH :*** Checking Ident
+S: NOTICE AUTH :*** No Ident response
+S: NOTICE AUTH :*** Found your hostname
+S: :jaguar.test CAP jilles ACK :sasl
+C: AUTHENTICATE PLAIN
+S: AUTHENTICATE +
+C: AUTHENTICATE amlsbGVzAGppbGxlcwBzZXNhbWU=
+S: :jaguar.test 900 jilles jilles!jilles@localhost.stack.nl jilles :You are now logged in as jilles
+S: :jaguar.test 903 jilles :SASL authentication successful
+C: CAP END
+S: :jaguar.test 001 jilles :Welcome to the jillestest Internet Relay Chat Network jilles
+(usual welcome messages)</pre>
+<pre>C: CAP REQ :sasl
+C: NICK jilles
+C: USER jilles cheetah.stack.nl 1 :Jilles Tjoelker
+S: NOTICE AUTH :*** Processing connection to jaguar.test
+S: NOTICE AUTH :*** Looking up your hostname...
+S: NOTICE AUTH :*** Checking Ident
+S: NOTICE AUTH :*** No Ident response
+S: NOTICE AUTH :*** Found your hostname
+S: :jaguar.test CAP jilles ACK :sasl
+C: AUTHENTICATE SCRAM-SHA-1
+S: AUTHENTICATE +
+C: AUTHENTICATE bixhPWppbGxlcyxuPWppbGxlcyxyPWM1UnFMQ1p5MEw0ZkdrS0FaMGh1akZCcw==
+S: AUTHENTICATE cj1jNVJxTENaeTBMNGZHa0tBWjBodWpGQnNYUW9LY2l2cUN3OWlEWlBTcGIscz01bUpPNmQ0cmpDbnNCVTFYLGk9NDA5Ng==
+C: AUTHENTICATE Yz1iaXhoUFdwcGJHeGxjeXc9LHI9YzVScUxDWnkwTDRmR2tLQVowaHVqRkJzWFFvS2NpdnFDdzlpRFpQU3BiLHA9T1ZVaGdQdTh3RW0yY0RvVkxmYUh6VlVZUFdVPQ==
+S: AUTHENTICATE dj1aV1IyM2M5TUppcjBaZ2ZHZjVqRXRMT242Tmc9
+C: AUTHENTICATE +
+S: :jaguar.test 900 jilles jilles!jilles@localhost.stack.nl jilles :You are now logged in as jilles
+S: :jaguar.test 903 jilles :SASL authentication successful
+C: CAP END
+S: :jaguar.test 001 jilles :Welcome to the jillestest Internet Relay Chat Network jilles
+(usual welcome messages)</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/capabilities.html">CAP 能力</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-sasl-3.1.html">IRCv3.1 SASL Authentication</a> <span class="count">IRCv3 拡張仕様</span></li><li><a href="../item/cmd-cap.html">CAP コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-negotiation-concept.html">Capability Negotiation（能力交渉の概念）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cap-multi-prefix.html">CAP: multi-prefix</a></span><span><a href="../category/capabilities.html">目次へ</a></span><span>次: <a href="../item/cap-server-time.html">CAP: server-time</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cap-sasl.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

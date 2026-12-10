@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![set,balloonmarker,マーカー表示文字列] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__balloon-text.html">バルーン、テキストコマンド</a> ／ \![set,balloonmarker,マーカー表示文字列]</div>
+</header>
+<h1><code>\![set,balloonmarker,マーカー表示文字列]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> バルーン、テキストコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ バルーン、テキストコマンド<br>
+<strong>対応:</strong> SSP 2.6.67<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/balloon-text/bang-set-balloonmarker.md">list/sakura-script/balloon-text/bang-set-balloonmarker.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![set,balloonmarker,マーカー表示文字列]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>set</code></td></tr><tr><td><code>balloonmarker</code></td></tr><tr><td><code>マーカー表示文字列</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>SSTP受信時に表示するマーカー文字列を表示する。<br>
+表示先は現在のスコープが所属するバルーン。<br>
+表示文字列は省略可。消去する場合は引数を省略するか空欄にする。</p>
+<p>ゴースト終了か、SSTP受信など本来この部分を使う機能が発動するまで有効。</p>
+<p>消去は「このタグで指定した文字列を取り消す」という意味で、マーカーそのものを隠すものではない。SSTPで受信したスクリプトの再生中に消去すると、既定の送信元表示（from 送信元）に戻る。<br>
+また、SSTPやSHIORIのMarkerヘッダでマーカー文字列が指定されている場合はそちらが優先され、このタグの指定は表示されない。<br>
+画像として出力する際にマーカーを除きたい場合は、<a href="../item/sakura-script__misc__bang-execute-dumpballoon-ID-prefix-ID.html"><code>\![execute,dumpballoon]</code></a>の--hide=balloonmarkerを使う。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__misc__bang-execute-dumpballoon-ID-prefix-ID.html"><code>\![execute,dumpballoon,ディレクトリ,スコープID,prefix,イベントID]</code></a> <span class="count">未分類コマンド</span></li><li><a href="../category/sakura-script__balloon-text.html">バルーン、テキストコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__balloon-text__bang-set-balloonalign-ID.html"><code>\![set,balloonalign,ID]</code></a></span><span><a href="../category/sakura-script__balloon-text.html">目次へ</a></span><span>次: <a href="../item/sakura-script__balloon-text__bang-set-balloonnum.html"><code>\![set,balloonnum,ファイル名,現在の数,最大数]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

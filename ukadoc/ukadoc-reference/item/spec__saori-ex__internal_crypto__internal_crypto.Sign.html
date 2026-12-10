@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ Sign</div>
+</header>
+<h1>Sign <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.14<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.Sign.md">spec/saori-ex/internal_crypto/internal_crypto.Sign.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Sign</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>秘密鍵でデータに署名する。</p>
+<ul>
+<li><strong>Argument1</strong>: 方式（<a href="../item/spec__saori-ex__internal_crypto__internal_crypto_pkey.html">公開鍵暗号</a>を参照）</li>
+<li><strong>Argument2</strong>: 秘密鍵</li>
+<li><strong>Argument3</strong>: data（既定の形式は<code>text</code>）</li>
+<li><strong>オプション</strong>: <code>--data-in=</code> / <code>--out=</code>（既定は<code>base64url</code>。<code>bip340</code>は<code>hex</code>） / <code>--charset=</code> / <code>--key-in=</code>（<code>bip340</code>だけ。既定は<code>hex</code>） / <code>--aux=</code>（<code>bip340</code>だけ。BIP-340の補助の乱数32バイト。<code>--aux-in=</code>、既定の形式は<code>hex</code>。省略時は毎回乱数。テストベクタと突き合わせるとき以外は使わないこと）</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: Sign
+Argument1: ed25519
+Argument2: MC4CAQAwBQYDK2VwBCIEIJ1hsZ3v/VpguoRK9JLsLMREScVpezJpGXA7rAMcrn9g
+Argument3: eyJhbGciOiJFZERTQSJ9.RXhhbXBsZSBvZiBFZDI1NTE5IHNpZ25pbmc
+
+→ Result: hgyY0il_MGCjP0JzlnLWG1PPOt7-09PGcvMg3AIbQR6dWbhijcNR4ki4iylGjg5BhVsPt9g7sVvpAr_MuM0KAg</code></pre>
+<pre><code>Argument0: Sign
+Argument1: bip340
+Argument2: b7e151628aed2a6abf7158809cf4f3c762e7160f38b4da56a784d9045190cfef
+Argument3: 243f6a8885a308d313198a2e03707344a4093822299f31d0082efa98ec4e6c89
+Argument4: --data-in=hex
+Argument5: --aux=0000000000000000000000000000000000000000000000000000000000000001
+
+→ Result: 6896bd60eeae296db48a229ff71dfe071bde413e6d43f917dc8dcf8c78de33418906d11ac976abccb20b091292bff4ea897efcb639ea871cfa95f6de339e4b0a</code></pre>
+<p>（BIP-340のテストベクタ1）</p>
+<p>Ed25519とRSA（rs256 / rs384 / rs512）は、同じ鍵とデータなら毎回同じ署名になる。es256 / es384 / es512・ps256 / ps384 / ps512・bip340は毎回違う署名になる（どれも<a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Verify.html">Verify</a>で検証できる）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto_pkey.html">公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement）</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Verify.html">Verify</a> <span class="count">internal_crypto</span></li><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Verify.html">Verify</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Mode | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Bot Mode</div></header>
+<h1>Bot Mode <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/bot-mode<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/bot-mode">IRCv3: Bot Mode</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:&lt;server&gt; 335 &lt;nick&gt; &lt;target&gt; :&lt;message&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Daniel Oaks &lt;daniel@danieloaks.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification defines a standardised mechanism to allow clients to mark themselves as bots.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>This functionality was previously implemented by several IRC servers in independent ways using fixed mode letters and conflicting WHOIS numerics. This specification seeks to standardise the functionality, adding a message tag for increased visibility of bot status and an ISUPPORT token to allow for more flexible implementations.</p>
+     <h2>
+          The <code>BOT</code> ISUPPORT token 
+     </h2>
+<p>Servers publishing the <code>BOT</code> <a href="../item/feature-advertisement.html">ISUPPORT</a> token let clients mark themselves as bots by setting a user mode. The value of the <code>BOT</code> token is the mode character which is used to enable bot mode and is also the flag used in <code>WHO</code> responses of bots (e.g. <code>BOT=B</code> or <code>BOT=b</code>).</p>
+<p>When a client is marked as a bot, they are given a special numeric as part of their <code>WHOIS</code> response, it is indicated in their <code>WHO</code> flags, and servers may include the <code>bot</code> tag on that client’s outgoing messages.</p>
+     <h2>
+          The <code>RPL_WHOISBOT</code> <code>(335)</code> numeric 
+     </h2>
+
+<p>This numeric is returned as part of a bot’s <code>WHOIS</code> reply.</p>
+<p>Like other WHOIS reply numerics, <code>&lt;nick&gt;</code> is the nick of the sender, <code>&lt;target&gt;</code> the nick of the client being whoised (the bot), and <code>&lt;message&gt;</code> is arbitrary human-readable text.</p>
+     <h2>
+          The <code>WHO</code> bot flag 
+     </h2>
+<p>When a <code>RPL_WHOREPLY</code> <code>(352)</code> numeric is returned for a bot, the character used as the value of the ISUPPORT <code>BOT</code> token is returned in the flags (alongside <code>H|G</code>).</p>
+     <h2>
+          The <code>bot</code> tag 
+     </h2>
+<p>The <code>bot</code> tag indicates that the given user is a bot. This tag SHOULD be added by the server to all commands sent by a bot (e.g. <code>PRIVMSG</code>, <code>JOIN</code>, <code>MODE</code>, <code>NOTICE</code>, and all others). The tag SHOULD also be added by the ircd to all numerics directly caused by the bot. This tag MUST only be sent to users who have requested the <code>message-tags</code> capability. Servers MUST NOT send this tag with a value, and clients MUST ignore any value if it exists.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>The conventional <code>BOT</code> ISUPPORT value is <code>"B"</code>, but this example uses <code>"b"</code> to demonstrate where the value’s used:</p>
+
+<p>Example of some future value being sent, which the receiving client will ignore and process as a bare <code>@bot</code> tag:</p>
+
+   <p>Software supporting Bot Mode: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://telepath.im/projects/j2i/">j2i</a></p>
+<h2>使用例</h2>
+<pre>Bot:    NICK robodan
+Bot:    USER u * * :Hi, I&#x27;m a bot!
+Server: :irc.ircv3.net 001 robodan :Welcome to the IRCv3 IRC Network robodan
+Server: [ ... ]
+Server: :irc.ircv3.net 005 robodan BOT=b CASEMAPPING=ascii CHANNELLEN=64 CHANTYPES=# ELIST=U EXCEPTS EXTBAN=,m :are supported by this server
+Server: [ ... ]
+Bot:    MODE robodan +b
+Server: :robodan!~u@203.0.113.22 MODE robodan +b
+Bot:    WHOIS robodan
+Server: :irc.ircv3.net 311 robodan robodan ~u 203.0.113.22 * :Hi, I&#x27;m a bot!
+Server: :irc.ircv3.net 338 robodan robodan ~u@203.0.113.22 203.0.113.22 :Actual user@host, Actual IP
+Server: :irc.ircv3.net 379 robodan robodan :is using modes +bi
+Server: :irc.ircv3.net 335 robodan robodan :is a Bot on IRCv3
+Server: :irc.ircv3.net 317 robodan robodan 24 1614290357 :seconds idle, signon time
+Server: :irc.ircv3.net 318 robodan robodan :End of /WHOIS list
+Bot:    WHO robodan
+Server: :irc.ircv3.net 352 robodan * ~u 203.0.113.22 irc.ircv3.net robodan Hb :0 Hi, I&#x27;m a bot!
+Server: :irc.ircv3.net 315 robodan robodan!*@* :End of WHO list
+
+
+Alice:  whois robodan
+Server: :irc.ircv3.net 311 alice robodan ~u 203.0.113.22 * :Hi, I&#x27;m a bot!
+Server: :irc.ircv3.net 319 alice robodan :#chat
+Server: :irc.ircv3.net 335 alice robodan :is a Bot on IRCv3
+Server: :irc.ircv3.net 317 alice robodan 258 1614290467 :seconds idle, signon time
+Server: :irc.ircv3.net 318 alice robodan :End of /WHOIS list
+Alice:  who #chat
+Server: :irc.ircv3.net 352 alice #chat ~u 198.51.100.103 irc.ircv3.net alice H :0 I&#x27;m a human!
+Server: :irc.ircv3.net 352 alice #chat ~u 203.0.113.22 irc.ircv3.net robodan Hb :0 Hi, I&#x27;m a bot!
+Server: :irc.ircv3.net 315 alice #chat :End of WHO list
+[ ... ]
+Server: @bot :robodan!~u@203.0.113.22 PRIVMSG #chat :Hello! Try typing .help to see my commands!</pre>
+<pre>Server: @bot=someFutureValueHere=2343 :robodan!~u@203.0.113.22 PRIVMSG #chat :Hello! Try typing .help to see my commands!</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/feature-advertisement.html">Feature Advertisement（機能広告）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/num-335-rpl_whoisbot.html">RPL_WHOISBOT (335)</a> <span class="count">numeric 応答</span></li><li><a href="../item/isupport-bot.html">BOT パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/tag-bot.html">@bot タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-batch.html">batch Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-capability-negotiation.html">Client Capability Negotiation</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-bot-mode.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAP: draft/message-redaction | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/capabilities.html">CAP 能力</a> ／ CAP: draft/message-redaction</div></header>
+<h1>CAP: draft/message-redaction <span class="tag">[CAP 能力]</span></h1>
+<div class="meta"><strong>分類:</strong> CAP 能力<br>
+<strong>能力名:</strong> draft/message-redaction<br>
+<strong>定義仕様:</strong> Message redaction<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/message-redaction">IRCv3: Message redaction</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>draft/message-redaction</pre></div>
+<h2>引数</h2>
+<p>能力名は CAP LS / CAP REQ 等のパラメータとして指定します。書式は CAP コマンドの項目を参照してください。</p>
+<h2>説明</h2>
+<p>Software implementing this work-in-progress specification MUST NOT use the
+unprefixed <code>message-redaction</code> capability name.
+Instead, implementations SHOULD use the <code>draft/message-redaction</code> capability
+name to be interoperable with other software implementing a compatible
+work-in-progress version.</p><p>This specification adds the <code>draft/message-redaction</code> capability.
+Clients MUST ignore this capability’s value, if any.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/capabilities.html">CAP 能力</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-message-redaction.html">Message redaction</a> <span class="count">IRCv3 拡張仕様</span></li><li><a href="../item/cmd-cap.html">CAP コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-negotiation-concept.html">Capability Negotiation（能力交渉の概念）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cap-draft-extended-isupport.html">CAP: draft/extended-isupport</a></span><span><a href="../category/capabilities.html">目次へ</a></span><span>次: <a href="../item/cap-draft-metadata-2.html">CAP: draft/metadata-2</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cap-draft-message-redaction.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

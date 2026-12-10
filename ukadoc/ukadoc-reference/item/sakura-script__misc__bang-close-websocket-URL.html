@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![close,websocket,URL] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![close,websocket,URL]</div>
+</header>
+<h1><code>\![close,websocket,URL]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP 2.8.05<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-close-websocket-URL.md">list/sakura-script/misc/bang-close-websocket-URL.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![close,websocket,URL]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>close</code></td></tr><tr><td><code>websocket</code></td></tr><tr><td><code>URL</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>RFC 6455に従いCloseフレームを送信して正常に切断する。サーバー側のCloseフレーム応答を待ってから接続を閉じる。切断後に<a href="../item/shiori-event__other-communication__OnExecuteWebSocketClose.html">OnExecuteWebSocketClose</a> (Reference2="1000") が発生する。</p>
+<ul>
+<li>URL……接続時に使ったURLと同じ文字列。</li>
+<li>status_code……省略時は1000（正常終了）。1001=going away、1008=policy violation等 (RFC 6455 §7.4.1)。</li>
+</ul>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![close,websocket,ws://example.com/chat]ws://example.com/chat を正常に切断する。</code></pre>
+<pre><code class="language-sakurascript">\![close,websocket,ws://example.com/chat,1001]ステータスコード1001 (going away) で切断する。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other-communication__OnExecuteWebSocketClose.html">OnExecuteWebSocketClose</a> <span class="count">その他通信イベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-send-websocket-binary-URL-base64data.html"><code>\![send,websocket-binary,URL,base64data]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-cancel-websocket-URL.html"><code>\![cancel,websocket,URL]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

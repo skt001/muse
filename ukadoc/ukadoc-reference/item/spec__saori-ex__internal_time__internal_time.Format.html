@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Format | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_time.html">internal_time</a> ／ Format</div>
+</header>
+<h1>Format <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_time<br>
+<strong>分類:</strong> 規格 ／ internal_time<br>
+<strong>対応:</strong> SSP 2.9.13<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_time/internal_time.Format.md">spec/saori-ex/internal_time/internal_time.Format.md</a></div>
+<h2>書式</h2>
+<div class="syntax">Format</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>日時を<code>--tz=</code>のゾーンの日時として整形する。曜日・月名は英語で固定（言語・地域の設定によらない）。</p>
+<ul>
+<li><strong>Argument1</strong>: 日時</li>
+<li><strong>Argument2</strong>: 書式（省略時・空のときは<code>iso8601</code>）</li>
+<li><strong>オプション</strong>: <code>--tz=</code></li>
+</ul>
+<p>書式は次の名前か、<code>%</code>を使った書式。知らない書式名・知らない<code>%</code>の文字は400（<code>invalid parameter</code>）。</p>
+<ul>
+<li><strong>iso8601 / rfc3339</strong>: <code>2026-10-11T21:00:00+09:00</code>。オフセットが0なら末尾は<code>Z</code>。</li>
+<li><strong>http</strong>: <code>Sun, 11 Oct 2026 12:00:00 GMT</code>。<code>--tz=</code>によらず常にGMT。</li>
+<li><strong>epoch / epochms</strong>: エポック秒 / エポックミリ秒。</li>
+<li><strong>%書式</strong>: <code>%Y</code>（西暦4桁） <code>%y</code>（西暦の下2桁） <code>%m</code>（月） <code>%d</code>（日） <code>%H</code>（時） <code>%M</code>（分） <code>%S</code>（秒） <code>%j</code>（年の何日目） <code>%u</code>（曜日 月=1～日=7） <code>%w</code>（曜日 日=0～土=6） <code>%a</code>（Sun） <code>%A</code>（Sunday） <code>%b</code>（Jan） <code>%B</code>（January） <code>%z</code>（+0900） <code>%:z</code>（+09:00） <code>%s</code>（エポック秒） <code>%%</code>（%）。<br> <code>%</code>以外の文字はそのまま出力する。</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>Argument0: Format
+Argument1: 0
+Argument2: %Y/%m/%d %H:%M (%a)
+Argument3: --tz=+09:00
+
+→ Result: 1970/01/01 09:00 (Thu)</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex__internal_time.html">internal_time</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_time__zone-tz.html">ゾーン（--tz=）</a></span><span><a href="../category/spec__saori-ex__internal_time.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_time__internal_time.Add.html">Add</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

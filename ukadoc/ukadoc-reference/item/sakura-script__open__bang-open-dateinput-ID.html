@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![open,dateinput,ID,表示時間,年,月,日,オプション] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__open.html">オープンコマンド</a> ／ \![open,dateinput,ID,表示時間,年,月,日,オプション]</div>
+</header>
+<h1><code>\![open,dateinput,ID,表示時間,年,月,日,オプション]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> オープンコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ オープンコマンド<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/open/bang-open-dateinput-ID.md">list/sakura-script/open/bang-open-dateinput-ID.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![open,dateinput,ID,表示時間,年,月,日,オプション]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>open</code></td></tr><tr><td><code>dateinput</code></td></tr><tr><td><code>ID</code></td></tr><tr><td><code>表示時間</code></td></tr><tr><td><code>年</code></td></tr><tr><td><code>月</code></td></tr><tr><td><code>日</code></td></tr><tr><td><code>オプション</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>年月日入力InputBoxを開く。<br>
+表示時間はミリ秒で指定。<br>
+年,月,日は初期値。<br>
+入力決定時にSHIORIイベント<a href="../item/shiori-event__inputbox__OnUserInput.html">OnUserInput</a>が発生し、Reference1にカンマ区切りで「年,月,日」と入る。<br>
+表示時間を過ぎた(タイムアウトした)場合と、閉じるボタンを押して閉じた場合は、<a href="../item/shiori-event__inputbox__OnUserInputCancel.html">OnUserInputCancel</a>が発生する。<br>
+--option=○○の形で<a href="../item/sakura-script__open__bang-close-textareabox-ID.note.html">※オプション</a>指定可能。<br>
+その他の動作は<a href="../item/sakura-script__open__bang-open-inputbox-ID.html">inputbox</a>と同じ。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![open,dateinput,日付入力テスト,30000,2012,12,23]初期値が2012年12月23日の年月日入力InputBoxを開く。30秒でタイムアウトする。</code></pre>
+<pre><code class="language-sakurascript">\![open,dateinput,日付入力テスト,--timeout=30000,--text="2012,12,23"] 上記と同じ(新オプション指定)</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__inputbox__OnUserInput.html">OnUserInput</a> <span class="count">入力ボックスイベント</span></li><li><a href="../item/shiori-event__inputbox__OnUserInputCancel.html">OnUserInputCancel</a> <span class="count">入力ボックスイベント</span></li><li><a href="../item/sakura-script__open__bang-close-textareabox-ID.note.html">InputBoxオプション</a> <span class="count">さくらスクリプト</span></li><li><a href="../item/sakura-script__open__bang-open-inputbox-ID.html"><code>\![open,inputbox,ID,表示時間,テキスト,オプション,...]</code></a> <span class="count">オープンコマンド</span></li><li><a href="../category/sakura-script__open.html">オープンコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__open__bang-open-passwordinput-ID.html"><code>\![open,passwordinput,ID,表示時間,テキスト,オプション]</code></a></span><span><a href="../category/sakura-script__open.html">目次へ</a></span><span>次: <a href="../item/sakura-script__open__bang-open-sliderinput-ID.html"><code>\![open,sliderinput,ID,表示時間,現在値,最小,最大,オプション]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

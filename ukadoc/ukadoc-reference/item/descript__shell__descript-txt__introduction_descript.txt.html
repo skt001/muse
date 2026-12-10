@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>descript.txt（Shellの） | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell__descript-txt.html">descript.txt</a> ／ descript.txt（Shellの）</div>
+</header>
+<h1>descript.txt（Shellの） <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell/descript-txt/introduction_descript.txt.md">descript/shell/descript-txt/introduction_descript.txt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">descript.txt（Shellの）</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>シェルの基本設定ファイル。<br>
+シェル名や作者情報の他、バルーンの表示位置設定や、オーナードローメニュー（右クリックメニュー）の画像設定、着せ替えのオーナードローメニューでの表示設定などもここで行う。</p>
+<div class="admonition admonition-note"><p class="admonition-title">ゴーストのdescript.txtにも書ける項目</p><p>このページの項目のうち「ゴースト側のdescript.txtにも書ける」と記したものは、<a href="../category/descript__ghost__descript-txt.html">ゴーストの<code>descript.txt</code></a>にも同じ書式で書ける。ゴースト側に書いたものは全てのシェルに共通の既定値になり、シェルの<code>descript.txt</code>に同じ項目があれば、シェル側が優先される（上書きする）。</p></div>
+<h2>使用例</h2>
+<pre><code>charset,Shift_JIS
+type,shell
+name,master
+
+craftman,ukadog
+craftmanw,うか犬
+craftmanurl,http://ssp.shillest.net/ukadoc/manual/index.html
+
+menu.background.bitmap.filename,menu_background.png
+menu.foreground.bitmap.filename,menu_foreground.png
+menu.sidebar.bitmap.filename,menu_sidebar.png
+
+sakura.balloon.offsetx,0
+sakura.balloon.offsety,80
+kero.balloon.offsetx,-20
+kero.balloon.offsety,10
+sakura.balloon.alignment,none
+kero.balloon.alignment,none
+
+sakura.bindgroup0.name,服,エプロンドレス,apron
+sakura.bindgroup1.name,リボン,白リボン,ribbonwhite
+sakura.bindgroup2.name,服,黒服,black
+sakura.bindgroup3.name,リボン,黒リボン,ribbonblack
+sakura.bindgroup0.default,1
+sakura.bindgroup1.default,1
+
+kero.bindgroup0.name,ネクタイ,ネクタイ
+kero.bindgroup1.name,腕章,黒腕章
+kero.bindgroup2.name,腕,ドリル
+kero.bindgroup0.default,1
+kero.bindgroup1.default,1
+
+sakura.menuitem0,2
+sakura.menuitem1,3
+sakura.menuitem2,-
+sakura.menuitem3,0
+sakura.menuitem4,1
+
+kero.menuitem0,0
+kero.menuitem1,1
+kero.menuitem2,-
+kero.menuitem3,2</code></pre>
+<p>type、nameは必須。</p>
+<p>SSPでは、シェルに対してもhomeurlを設定しておくことで、エクスプローラなどからネットワーク更新が可能になる。</p>
+<p>着せ替え設定の各項目については後述のそれぞれの節を参照。<br>
+基本的な仕組みは、<a href="../category/descript__shell-surfaces.html">surfaces.txt</a>で定義した、タイミングbindのanimationIDに対して、着せ替え名と着せ替えカテゴリ名を与え（sakura(kero).bindgroup\<em>.name,～）、またオーナードローメニュー上での配置を指定する必要がある（sakura(kero).menuitem\</em>,～）。</p>
+<p>なお、\\や%で始まる文字列はさくらスクリプトや環境変数のタグと見なされ、セキュリティ上のリスクから破棄される。もし単なる文字としてそれらを含めたい場合は、\\\\や\\%などとしてエスケープする必要がある。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/descript__shell__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__ghost__recommended-balloon__caption_recommended.html">標準と推奨の使い分け</a></span><span><a href="../category/descript__shell__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__shell__descript-txt__charset.html">charset,文字コード</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

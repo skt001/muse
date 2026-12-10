@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エラーメッセージの解消 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/dev.html">HowTo</a> ／ エラーメッセージの解消</div>
+</header>
+<h1>エラーメッセージの解消 <span class="tag">[HowTo]</span></h1>
+<div class="meta"><strong>分類:</strong> HowTo<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/dev/shell-error.md">dev/shell-error.md</a></div>
+<h2>書式</h2>
+<div class="syntax">エラーメッセージの解消</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="エラーメッセージの解消">エラーメッセージの解消</h3>
+<p>開発をしていると、時々SSPがこんなエラーを吐いた、というバグ報告に出くわすことがあります。<br>
+ここでは、エラーメッセージの解消方法について、いくつか参考になる情報を列挙しています。<br>
+完全に解決するためのマニュアルではありませんが、ちょっとしたヒントになるとは思います。</p>
+<h3 id="目次">目次</h3>
+<ol>
+<li><a href="../item/dev__shell-error.html#-存在していません">～ 存在していません。</a></li>
+<li><a href="../item/dev__shell-error.html#旧定義新定義がどうこう言われた">旧定義/新定義がどうこう言われた</a></li>
+</ol>
+<h3 id="存在していません">～ 存在していません。</h3>
+<p>最もよく表示されがちなエラーです。だいたいの場合はアニメーションIDの誤記とか、定義を書き損ねたとか、簡単に修正できる場合が多いのですが、一部対処に悩むものもあります。</p>
+<h4 id="ghostdefaultmaster-shell-存在していません">[GHOST]default(master) shell 存在していません。</h4>
+<p>伺かの仕様上、shell/masterフォルダは必ず必要で、無いと互換性の問題が発生します。<br>
+ただし、どうしてもmasterシェルを作りたくない場合は、以下の定義で回避できます。</p>
+<p><a href="../item/descript__ghost__descript-txt__seriko.defaultsurfacedirectoryname.html">seriko.defaultsurfacedirectoryname</a></p>
+<h4 id="serikosurface0または10-存在していません">[SERIKO]Surface=0(または10) 存在していません。</h4>
+<p>伺かの仕様では、0番と10番サーフェスは特殊な扱いで、存在しない番号を<code>\s</code>タグで指定した時などに代わりに表示する「デフォルトサーフェス」となります。<br>
+0番はともかくとしても、10番を作りたくない場合はそれなりにあると思うので、以下の定義を追加してみてください。</p>
+<p><a href="../item/descript__shell__descript-txt__sakura.seriko.defaultsurface.html">sakura.seriko.defaultsurface</a></p>
+<p><a href="../item/descript__shell__descript-txt__kero.seriko.defaultsurface.html">kero.seriko.defaultsurface</a></p>
+<p><a href="../item/descript__shell__descript-txt__char-star-.seriko.defaultsurface.html">char\*.seriko.defaultsurface</a></p>
+<h3 id="旧定義新定義がどうこう言われた">旧定義/新定義がどうこう言われた</h3>
+<p>「旧定義を使用しているのに、新しい定義方法が使われている」<br>
+「新定義を使用しているのに、旧い定義方法が使われている」<br>
+などのようなエラーメッセージに出くわした場合、以下を見てみてください。</p>
+<p><a href="../item/descript__shell-surfaces__descript-brace__version.html">descript - version</a></p>
+<p><a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a></p>
+<p>場合によっては、以下をsurfaces.txtの一番上に追加するだけでエラーが出なくなる時もあります。</p>
+<pre><code>descript
+{
+version,1
+}</code></pre>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__ghost__descript-txt__seriko.defaultsurfacedirectoryname.html">seriko.defaultsurfacedirectoryname,ディレクトリ名</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell__descript-txt__sakura.seriko.defaultsurface.html">sakura.seriko.defaultsurface,数値</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell__descript-txt__kero.seriko.defaultsurface.html">kero.seriko.defaultsurface,数値</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell__descript-txt__char-star-.seriko.defaultsurface.html">char\*.seriko.defaultsurface,数値</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell-surfaces__descript-brace__version.html">version,\*</a> <span class="count">descriptブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a> <span class="count">設定ファイル</span></li><li><a href="../category/dev.html">HowTo</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/dev__ownerdraw.html">オーナードローメニューの設定</a></span><span><a href="../category/dev.html">目次へ</a></span><span>次: なし →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

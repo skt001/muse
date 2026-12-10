@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyAgreement | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ KeyAgreement</div>
+</header>
+<h1>KeyAgreement <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.14（`x25519` / `p256`は SSP 2.9.27）<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.KeyAgreement.md">spec/saori-ex/internal_crypto/internal_crypto.KeyAgreement.md</a></div>
+<h2>書式</h2>
+<div class="syntax">KeyAgreement</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>自分の秘密鍵と相手の公開鍵から、2人だけが同じ値を得られる共有の秘密を求める（ECDH）。結果は32バイトで、ハッシュはしない（<code>secp256k1</code>は点のx座標そのままで、nostrのNIP-44と同じ。<code>x25519</code>はRFC 7748の結果そのまま、<code>p256</code>は点のx座標そのまま）。<br>
+<strong>結果をそのまま暗号の鍵にしないこと。</strong><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.DeriveKey.html">DeriveKey</a>の<code>hkdf</code>（または<code>hkdf-extract</code>）を通してから使ってください。</p>
+<ul>
+<li><strong>Argument1</strong>: 方式：<code>secp256k1</code> / <code>x25519</code>（[SSP 2.9.27]） / <code>p256</code>（[SSP 2.9.27]。NIST P-256 = secp256r1 = prime256v1）</li>
+<li><strong>Argument2</strong>: 秘密鍵（32バイト。既定の形式は<code>hex</code>）</li>
+<li><strong>Argument3</strong>: 相手の公開鍵（既定の形式は<code>hex</code>）</li>
+<li><strong>オプション</strong>: <code>--key-in=</code> / <code>--peer-in=</code> / <code>--out=</code>（既定は<code>hex</code>）</li>
+</ul>
+<p>鍵は、DER / PEMではなく生の値である。</p>
+<ul>
+<li><strong>secp256k1</strong>: 相手の公開鍵は、x座標だけの32バイト（BIP-340 / nostrの形）、圧縮形式の33バイト、非圧縮形式の65バイトのどれでもよい。</li>
+<li><strong>x25519</strong>: 秘密鍵も相手の公開鍵も32バイト（RFC 7748。秘密鍵のビットの調整（clamping）はSSPがする）。結果が全部0になる公開鍵（位数の小さい点）は、受け付けない。</li>
+<li><strong>p256</strong>: 相手の公開鍵は、圧縮形式の33バイト（先頭が<code>02</code>か<code>03</code>）か、非圧縮形式の65バイト（先頭が<code>04</code>）。x座標だけの32バイトは受け付けない（<code>secp256k1</code>と違い、P-256の公開鍵の形ではない）。</li>
+</ul>
+<p>秘密鍵が範囲外（0や位数以上、<code>x25519</code>では32バイトでない）、相手の公開鍵が曲線上の点でない・長さが違うときは400（<code>invalid key</code>）。<code>x25519</code> / <code>p256</code>の鍵は<a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a>で作れる。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: KeyAgreement
+Argument1: secp256k1
+Argument2: 315e59ff51cb9209768cf7da80791ddcaae56ac9775eb25b6dee1234bc5d2268
+Argument3: c2f9d9948dc8c7c38321e4b85c8558872eafa0641cd269db76848a6073e69133
+
+→ Result: 5ad01c0fc57ed5f92a0518b6440ca876eb1f247ddbb237ba1caaabbf4cebbdce</code></pre>
+<pre><code>Argument0: DeriveKey
+Argument1: hkdf-extract
+Argument2: 5ad01c0fc57ed5f92a0518b6440ca876eb1f247ddbb237ba1caaabbf4cebbdce
+Argument3: nip44-v2
+Argument4: 32
+Argument5: --password-in=hex
+
+→ Result: 3dfef0ce2a4d80a25e7a328accf73448ef67096f65f79588e358d9a0eb9013f1</code></pre>
+<p>（NIP-44の会話鍵。NIP-44のテストベクタ）</p>
+<pre><code>Argument0: KeyAgreement
+Argument1: x25519
+Argument2: 77076d0a7318a57d3c16c17251b26645df4c2f87ebc0992ab177fba51db92c2a
+Argument3: de9edb7d7b7dc1b4d35b61c2ece435373f8343c85b78674dadfc7e146f882b4f
+
+→ Result: 4a5d9d5ba4ce2de1728e3bf480350f25e07e21c947d19e3376f09b3c1e161742</code></pre>
+<p>（RFC 7748 §6.1のテストベクタ。<code>p256</code>は、RFC 5903 §8.1の<code>i</code>を秘密鍵に、相手の公開鍵を<code>04</code>＋<code>gr</code>のx・yにして、<code>d6840f6b42f6edafd13116e0e12565202fef8e9ece7dce03812464d04b9442de</code>が得られる）</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.DeriveKey.html">DeriveKey</a> <span class="count">internal_crypto</span></li><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a> <span class="count">internal_crypto</span></li><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Verify.html">Verify</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_random__internal_random.Bytes.html">Bytes</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

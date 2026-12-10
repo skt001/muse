@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Metadata</div></header>
+<h1>Metadata <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/metadata<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/metadata">IRCv3: Metadata</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>capability ::= &#x27;metadata&#x27; [&#x27;=&#x27; tokens]
+tokens     ::= token [&#x27;,&#x27; token]*
+token      ::= key [&#x27;=&#x27; value]
+key        ::= &lt;sequence of one or more a-z0-9_./-&gt;
+value      ::= &lt;utf8&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012 Kiyoshi Aman &lt;kiyoshi.aman@gmail.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2015-2016 Attila Molnar &lt;attilamolnar@hush.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2018 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Daniel Oaks &lt;daniel@danieloaks.net&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022 Valerie Pond &lt;v.a.pond@outlook.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022-2023 Val Lorentz &lt;progval+ircv3@progval.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the
+unprefixed <code>metadata-2</code> capability name.
+Instead, implementations SHOULD use the <code>draft/metadata-2</code> capability name to be interoperable with other
+software implementing a compatible work-in-progress version.</p>
+<p>The final version of the specification will use an unprefixed capability name.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>It is useful to associate metadata with one’s IRC presence, e.g. to make one’s homepage or non-IRC contact details more discoverable.
+There are several mechanisms for doing this, but they normally rely on the presence of services and aren’t really suitable for transient metadata like a user’s current location.</p>
+<p>This feature lays out a command that can be used to set metadata, and a message that can be used to receive metadata updates from the server.</p>
+     <h2>
+          Concepts 
+     </h2>
+<p>Clients and channels can both contain metadata. Metadata acts as a key:value store (for example, the <code>display-name</code> key on a user, or the <code>url</code> key on a channel).</p>
+<p>Clients can <a href="https://modern.ircdocs.horse/#metadata-set">set/delete</a> metadata on themselves, and on channels they administer. Privileged users (e.g. network admins) may be able to set certain metadata on other users, and set special keys on themselves or channels.</p>
+<p>Server administrators can setup lists of allowed or blocked keys, and may also restrict the setting/viewing of keys depending on whether the user is an admin, what kind of admin they are, etc (see the <code>Visibility</code> field).</p>
+<p>On joining a server, clients have to configure their ‘metadata key <a href="https://modern.ircdocs.horse/#metadata-sub">subscriptions</a>’. This is a list of which keys the client understands and wants to get updates about (for example, they may subscribe to a <code>status</code> key if they support user-set statuses). By default, this subscription list is empty.</p>
+<p>When metadata is updated, users who have subscribed to the changed key will receive a <a href="https://modern.ircdocs.horse/#metadata-server-message"><code>METADATA</code> message</a> notifying them of the change.</p>
+<p>For channel metadata, this applies only to subscribers who are members of the updated channel. For user metadata, this applies only to subscribers who either share a channel with the updated user or are <a href='https://ircv3.net/specs/extensions/monitor#monitor-command'>monitoring</a> them.</p>
+<p>On joining a channel, users will get the channel’s current metadata sent to them with <code>METADATA</code> messages, and get the same information for all users who are in the channel. Specifically, they get that information for the keys they are subscribed to. The server may also tell them to request that information <a href="https://modern.ircdocs.horse/#metadata-sync">at a later time</a>.</p>
+     <h2>
+          Relation with other specifications 
+     </h2>
+<p>This specification depends on the <a href='/specs/extensions/batch'><code>batch</code></a> capability which MUST be negotiated to use <code>draft/metadata-2</code>. The order of capability negotiation is not significant and MUST NOT be enforced.</p>
+<p>This specification also uses the <a href='/specs/extensions/standard-replies'>standard replies</a> framework.</p>
+<p>Clients MUST NOT request both <code>metadata-notify</code> and <code>draft/metadata-2</code>. Servers MUST NOT accept these requests either.</p>
+     <h2>
+          <code>draft/metadata-2</code> Capability 
+     </h2>
+<p>The <code>draft/metadata-2</code> capability indicates that a server supports metadata, and provides any limits and information about the system that clients must be aware of. Clients MUST request this capability in order to receive <a href="https://modern.ircdocs.horse/#notifications"><code>METADATA</code> notifications</a>.</p>
+<p>The ABNF format of the <code>metadata</code> capability is:</p>
+
+<p>These are the defined tokens:</p>
+<ul>
+ <li><code>before-connect</code>: if present, indicates the server supports <code>METADATA</code> commands during connection registration</li>
+ <li><code>max-subs</code>: the maximum number of keys a client is allowed in its subscription list. See the <a href="https://modern.ircdocs.horse/#metadata-sub"><code>SUB</code></a> subcommand for more details.</li>
+ <li><code>max-keys</code>: the maximum number of keys a client is allowed to set on its own nickname.</li>
+ <li><code>max-value-bytes</code>: the maximum size of values a client is allowed to set. Servers MAY send longer values.</li>
+</ul>
+<p>Clients MUST silently ignore any unknown tokens.</p>
+     <h2>
+          Keys and Values 
+     </h2>
+<p>Key names are restricted to the ranges <code>a-z</code>, <code>0-9</code>, and <code>_./-</code>. The empty string is an invalid value.</p>
+<p>Values can take any form, but MUST be encoded using UTF-8. The empty string is a valid value.</p>
+<p>The expected handling of individual metadata keys SHOULD be <a href="https://ircv3.net/registry">defined and listed in the IRCv3 extension registry</a>.</p>
+     <h2>
+          Batch types 
+     </h2>
+<p>This specification adds the <code>metadata</code> and <code>metadata-subs</code> batch types.</p>
+<p>The <code>metadata</code> batch type MUST be sent to clients under the following circumstances:</p>
+<ul>
+ <li>To enclose 0 or more <code>761 RPL_KEYVALUE</code> responses to <code>METADATA GET</code> or <code>METADATA LIST</code></li>
+ <li>To enclose 0 or more <code>METADATA</code> commands in response to <code>METADATA SYNC</code></li>
+ <li>To enclose 0 or more <code>METADATA</code> commands in response to a metadata-capable client completing connection registration and receiving its own metadata</li>
+</ul>
+<p>It takes one parameter and clients MUST ignore extra parameters. This parameter contains the target for which the metadata was requested, allowing the client to correctly process empty batches. Since a batch sent in response to <code>METADATA SYNC</code> on a channel may contain metadata on users as well as the channel itself, clients MUST NOT assume that all metadata in the batch applies to the entity referenced in the batch parameter.</p>
+<p>The <code>metadata-subs</code> batch type MUST be sent to clients in response to the <code>SUBS</code> subcommand, to enclose 0 or more <code>772 RPL_METADATASUBS</code> replies. It takes no parameters and clients MUST ignore any parameters sent.</p>
+     <h2>
+          Notifications 
+     </h2>
+<p>Clients can either be subscribed to a key, or not subscribed to it. By default, clients are not subscribed to any keys. They can subscribe and unsubscribe from keys using the <a href="https://modern.ircdocs.horse/#metadata-sub"><code>SUB</code></a> and <a href="https://modern.ircdocs.horse/#metadata-unsub"><code>UNSUB</code></a> subcommands. The server MUST allow clients to subscribe to any valid keys, including privileged keys the client cannot access at the time of subscription.</p>
+<p>The client will receive <a href="https://modern.ircdocs.horse/#metadata-server-message"><code>METADATA</code> messages</a> about the keys they are subscribed to. They can also use the <a href="https://modern.ircdocs.horse/#metadata-get"><code>GET</code></a> and <a href="https://modern.ircdocs.horse/#metadata-list"><code>LIST</code></a> subcommands to receive information about keys they are not subscribed to.</p>
+<p>Clients automatically receive metadata updates for:</p>
+<ul>
+ <li>themselves (excluding changes they make themselves)</li>
+ <li>channels they are joined to,</li>
+ <li>other clients in the channels they are joined to, and</li>
+ <li>users they are currently monitoring.</li>
+</ul>
+<p>Servers MUST reply to erroneous requests using <a href="https://ircv3.net/specs/extensions/standard-replies">Standard Replies</a></p>
+<p>If a channel/user the client is receiving updates for changes one of the keys the client is subscribed to, they will receive a <a href="https://modern.ircdocs.horse/#metadata-server-message"><code>METADATA</code> message</a> notifying them of the change. Clients MAY also receive metadata notifications for keys they have not subscribed to, or even when they have not subscribed to any keys.</p>
+<p>Here are additional cases where clients will receive <code>METADATA</code> messages:</p>
+<ul>
+ <li>If the <code>metadata</code> capability was negotiated during connection registration, clients receive their current metadata (any metadata stored by the server or by services, plus any metadata set by the client during connection registration via <code>before-connect</code>) in a <code>metadata</code> batch with their own nick as target as part of the registration burst, i.e. before <code>RPL_ENDOFMOTD</code> or <code>ERR_NOMOTD</code>. If none exists, the server MUST send an empty batch instead.</li>
+ <li>When subscribing to a key, clients SHOULD receive the current value of that key for channels/users they are receiving updates for.</li>
+ <li>Clients SHOULD receive the current values of keys they are subscribed to when they <a href='https://ircv3.net/specs/extensions/monitor#monitor-command'><code>MONITOR</code></a> a user, or when one of their monitored users comes online.</li>
+</ul>
+     <h2>
+          Postponed synchronization 
+     </h2>
+<p>If the client joins a large channel, or the client is already on some channels and enables the <code>metadata</code> capability, the server may not be able to send the client all current metadata for their targets.</p>
+<p>In this case, the server MUST respond with a <code>RPL_METADATASYNCLATER</code> numeric instead of propagating the current metadata of the targets. This numeric indicates that the specified target has some metadata set that the client SHOULD request synchronization of at a later time.</p>
+<p>The client can use the <a href="https://modern.ircdocs.horse/#metadata-sync"><code>SYNC</code></a> subcommand to request the sync of metadata for the given target. If the <code>[&lt;RetryAfter&gt;]</code> is given, the client SHOULD wait at least that many seconds before sending the sync request.</p>
+     <h2>
+          METADATA server message 
+     </h2>
+<p>Clients that request the <code>metadata</code> capability MUST be able to handle incoming <code>METADATA</code> messages. After negotiating this capability, servers MAY send this message to clients at any time.</p>
+<p>The format of the <code>METADATA</code> server message is:</p>
+
+<p><code>Target</code> is a valid nickname or channel name.</p>
+<p><code>Key</code> is a valid key name</p>
+<p><code>Visibility</code> is an asterisk (<code>*</code>) for keys visible to everyone, or an implementation-defined value which describes the key’s visibility status; for instance, it MAY be a permission level or flag. (TODO should we define a prefix like STATUSMSG for this value?)</p>
+<p><code>Value</code> is a UTF-8 encoded value.</p>
+     <h2>
+          METADATA client command 
+     </h2>
+
+<p><code>Target</code> is a valid nickname or channel name. Clients SHOULD use the asterisk symbol (<code>*</code>) when targeting their own nickname.</p>
+<p><code>Subcommand</code> is one of the subcommands listed below. The allowed params are described in each subcommand description.</p>
+<p>Clients MAY use this command during connection registration if the server advertises the <code>before-connect</code> token. Clients that have not completed connection registration MUST use <code>*</code> to target themselves, since they have not been assigned a nickname, even if they sent a <code>NICK</code> command.</p>
+     <h3>
+          METADATA GET 
+     </h3>
+
+<p>This subcommand lets clients lookup keys on the given target.</p>
+<p>Multiple keys may be given.</p>
+<p>The response will be a <code>metadata</code> batch containing:</p>
+<ul>
+ <li><code>RPL_KEYVALUE</code></li>
+ <li><code>RPL_KEYNOTSET</code></li>
+ <li><code>FAIL METADATA KEY_INVALID</code></li>
+</ul>
+<p>for every key in order.</p>
+<p>Servers MAY replace metadata which is considered not visible for the requesting user, with <code>RPL_KEYNOTSET</code> or with <code>FAIL METADATA KEY_NO_PERMISSION</code>.</p>
+<p><em>Failures</em>: <code>KEY_INVALID</code>, <code>KEY_NO_PERMISSION</code></p>
+     <h3>
+          METADATA LIST 
+     </h3>
+
+<p>This subcommand lists all of the target’s currently-set metadata keys along with their values.</p>
+<p>If the target is valid, the response is a <code>metadata</code> batch containing zero or more <code>RPL_KEYVALUE</code> events.
+If the target is not valid, ONLY a <code>FAIL METADATA INVALID_TARGET</code> reply is sent.</p>
+<p>Servers MAY omit metadata which is considered not visible for the requesting user, or replace it with <code>FAIL METADATA KEY_NO_PERMISSION</code> within the batch.</p>
+<p><em>Failures</em>: <code>FAIL METADATA KEY_NO_PERMISSION</code>.</p>
+     <h3>
+          METADATA SET 
+     </h3>
+
+<p>This subcommand sets the key on the target to the given value. If no value is given, the key is removed.</p>
+<p>If the key is invalid, the server responsds with <code>FAIL METADATA KEY_INVALID</code> and fails the request.</p>
+<p>If the key is valid, but not set, and the client tries to remove the key, the server responds with <code>FAIL METADATA KEY_NOT_SET</code> and fails the request.</p>
+<p>If the user cannot set keys on the given target, the server responds with <code>FAIL METADATA KEY_NO_PERMISSION</code> and fails the request.</p>
+<p>Servers MAY respond to certain keys considered not settable by the requesting user, or otherwise disallowed by the server, with <code>FAIL METADATA KEY_NO_PERMISSION</code> and fail the request.</p>
+<p>Servers MAY respond with <code>FAIL METADATA RATE_LIMITED</code> and fail the request. When a client receives <code>FAIL METADATA RATE_LIMITED</code>, it SHOULD retry the <code>METADATA SET</code> request at a later time. If the <code>FAIL METADATA RATE_LIMITED</code> event contains the <code>&lt;RetryAfter&gt;</code> parameter, the parameter value MUST be a positive integer indicating the minimum number of seconds the client should wait before retrying the request.</p>
+<p>If the request is successful, the server carries out the requested change and responds with one <code>RPL_KEYVALUE</code> event, representing the new value if any, or <code>RPL_KEYNOTSET</code> if no value is set.
+This new value MAY differ from the one sent by the client.</p>
+<p><em>Failures</em>: <code>FAIL METADATA LIMIT_REACHED</code>, <code>FAIL METADATA KEY_INVALID</code>, <code>FAIL METADATA KEY_NO_PERMISSION</code>, <code>FAIL METADATA RATE_LIMITED</code>, <code>FAIL METADATA KEY_NOT_SET</code>, <code>FAIL METADATA VALUE_INVALID</code></p>
+     <h3>
+          METADATA CLEAR 
+     </h3>
+
+<p>This subcommand removes all metadata from the target, equivalently to using <code>METADATA SET</code> on all currently-set keys with no value.</p>
+<p>If the user cannot clear keys on the given target, the server responds with <code>FAIL METADATA KEY_NO_PERMISSION</code> with an asterisk (<code>*</code>) in the <code>&lt;Key&gt;</code> field and fails the request.</p>
+<p>Servers MAY omit certain keys which are considered not settable by the requesting user, or respond with <code>FAIL METADATA KEY_NO_PERMISSION</code> for each of those keys.</p>
+<p>If the request is successful, the server responds with a <code>metadata</code> batch containing one <code>RPL_KEYNOTSET</code> event per cleared key, and failure messages if any.</p>
+<p><em>Failures</em>: <code>FAIL METADATA KEY_NO_PERMISSION</code></p>
+     <h3>
+          METADATA SUB 
+     </h3>
+
+<p>This subcommand lets clients subscribe to updates for the given keys.</p>
+<p>The server MUST process each key in order, as the client uses this order to determine which keys they were and were not able to subscribe to. Clients SHOULD send keys in order of preference.</p>
+<p>The server processes each key in order, and:</p>
+<blockquote>
+ <p>If the client has subscribed to too many keys, the server does not process any further keys in the subcommand. The <code>&lt;key&gt;</code> parameter of the <code>FAIL METADATA TOO_MANY_SUBS</code> reply MUST be this first key that the client could not subscribe to (so the client knows all keys sent after that one were not processed).</p>
+ <p>If the client successfully subscribes to a key, or is already subscribed to a requested key, that key MUST appear in a <code>RPL_METADATASUBOK</code> reply numeric.</p>
+ <p>If the key’s name is invalid, the server sends a <code>FAIL METADATA KEY_INVALID</code> reply to the client and continues processing keys.</p>
+ <p>If the client does not have permission to view a given key, the server sends a <code>FAIL METADATA KEY_NO_PERMISSION</code> reply to the client and continues processing keys. However, the subscription MUST still be successful, and that key MUST appear in a <code>RPL_METADATASUBOK</code> reply numeric. In this case, the <code>FAIL METADATA KEY_NO_PERMISSION</code> reply serves as a warning indicating that the client will not receive <code>METADATA</code> messages about this key unless it gains the necessary (implementation defined) privileges later.</p>
+</blockquote>
+<p>Once the server is finished processing keys, it responds with:</p>
+<ul>
+ <li>zero or more of this numeric in any order: <code>RPL_METADATASUBOK</code>,</li>
+ <li>zero or more of these standard reply codes: <code>FAIL METADATA KEY_INVALID</code>, <code>FAIL METADATA KEY_NO_PERMISSION</code></li>
+ <li>and MAY respond with one <code>FAIL METADATA TOO_MANY_SUBS</code> reply.</li>
+</ul>
+     <h3>
+          METADATA UNSUB 
+     </h3>
+
+<p>This subcommand lets clients unsubscribe from updates for the given keys.</p>
+<p>Servers process the given keys, and:</p>
+<blockquote>
+ <p>If the client successfully unsubscribes from a key, or is not subscribed to a requested key, that key MUST appear in a <code>RPL_METADATAUNSUBOK</code> reply numeric.</p>
+ <p>If the key’s name is invalid, the server sends a <code>FAIL METADATA KEY_INVALID</code> reply to the client and continues processing keys.</p>
+</blockquote>
+<p>Once the server is finished processing keys, it responds with:</p>
+<ul>
+ <li>zero or more of this numeric in any order: <code>RPL_METADATAUNSUBOK</code></li>
+ <li>zero of more of this standard reply: <code>FAIL METADATA KEY_INVALID</code></li>
+</ul>
+     <h3>
+          METADATA SUBS 
+     </h3>
+
+<p>This subcommand returns which keys the client is currently subscribed to.</p>
+<p>The server responds with a <code>metadata-subs</code> batch containing zero or more <code>RPL_METADATASUBS</code> numerics. The server MAY return the keys in any order. The server MUST NOT list the same key multiple times in a response to this subcommand.</p>
+     <h3>
+          METADATA SYNC 
+     </h3>
+
+<p>Clients use this subcommand to receive all subscribed metadata from the given target. If the target is a channel, it also syncs the metadata for all other users in that channel.</p>
+<p>If the sync cannot be performed at this time (due to load or other implementation-defined details), the server responds with a <code>RPL_METADATASYNCLATER</code>. If the sync can be performed, the server responds with a <code>metadata</code> batch containing zero or more METADATA events.</p>
+<p>For details, please see the <a href="https://modern.ircdocs.horse/#postponed-synchronization">postponed synchronization</a> section.</p>
+     <h2>
+          Standard Replies 
+     </h2>
+<p>The following Standard Replies codes are defined with these parameters:</p>
+<table>
+<thead>
+   <tr>
+     <th>Code</th>
+     <th>Parameters</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>INVALID_TARGET</code></td>
+     <td><code>&lt;Target&gt; :invalid metadata target</code></td>
+   </tr>
+   <tr>
+     <td><code>KEY_INVALID</code></td>
+     <td><code>&lt;InvalidKey&gt; :invalid key</code></td>
+   </tr>
+   <tr>
+     <td><code>SUBCOMMAND_INVALID</code></td>
+     <td><code>&lt;SubCommand&gt; :invalid subcommand</code></td>
+   </tr>
+   <tr>
+     <td><code>KEY_NO_PERMISSION</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; :permission denied</code></td>
+   </tr>
+   <tr>
+     <td><code>KEY_NOT_SET</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; :key not set</code></td>
+   </tr>
+   <tr>
+     <td><code>LIMIT_REACHED</code></td>
+     <td><code>&lt;Target&gt; :metadata limit reached</code></td>
+   </tr>
+   <tr>
+     <td><code>RATE_LIMITED</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; &lt;RetryAfter&gt; :too many changes</code></td>
+   </tr>
+   <tr>
+     <td><code>TOO_MANY_SUBS</code></td>
+     <td><code>&lt;Key&gt; :too many subscriptions</code></td>
+   </tr>
+   <tr>
+     <td><code>VALUE_INVALID</code></td>
+     <td><code>:value is too long or not UTF8</code></td>
+   </tr>
+ </tbody>
+</table>
+<p>Reference table of Standard Replies codes and the <code>METADATA</code> subcommands or any other commands that produce them:</p>
+<table>
+<thead>
+   <tr>
+     <th>Code</th>
+     <th style="text-align: center">GET</th>
+     <th style="text-align: center">LIST</th>
+     <th style="text-align: center">SET</th>
+     <th style="text-align: center">CLEAR</th>
+     <th style="text-align: center">SUB</th>
+     <th style="text-align: center">UNSUB</th>
+     <th style="text-align: center">SUBS</th>
+     <th style="text-align: center">SYNC</th>
+     <th style="text-align: center">Other</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>INVALID_TARGET</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>KEY_INVALID</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>VALUE_INVALID</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>SUBCOMMAND_INVALID</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+   </tr>
+   <tr>
+     <td><code>KEY_NO_PERMISSION</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>KEY_NOT_SET</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>LIMIT_REACHED</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RATE_LIMITED</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>TOO_MANY_SUBS</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+ </tbody>
+</table>
+<p>Each subcommand section describes the reply and error numerics it expects from the server, but here are brief descriptions of numerics that are used for multiple subcommands:</p>
+     <h3>
+          Examples 
+     </h3>
+<ul>
+ <li><code>FAIL METADATA TARGET_INVALID ExampleUser!lol :Invalid target.</code> when a client refers to an invalid target.</li>
+ <li><code>FAIL METADATA KEY_INVALID %key% :That is not a valid key.</code> when a client refers to an invalid key.</li>
+ <li><code>FAIL METADATA KEY_NO_PERMISSION %target% %key% :You do not have permission to set %key% on %target%</code> when a client attempts to access or set a key on a target when they lack sufficient permission.</li>
+ <li><code>FAIL METADATA SUBCOMMAND_INVALID destr0y :Invalid subcommand.</code> when a client calls a <code>METADATA</code> subcommand which is not defined.</li>
+</ul>
+     <h2>
+          Numerics 
+     </h2>
+<p>The following numerics 760 through 775 are reserved for metadata, with these labels and parameters:</p>
+<table>
+<thead>
+   <tr>
+     <th>No.</th>
+     <th>Label</th>
+     <th>Parameters</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td>760</td>
+     <td><code>RPL_WHOISKEYVALUE</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; &lt;Visibility&gt; :&lt;Value&gt;</code></td>
+   </tr>
+   <tr>
+     <td>761</td>
+     <td><code>RPL_KEYVALUE</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; &lt;Visibility&gt; :&lt;Value&gt;</code></td>
+   </tr>
+   <tr>
+     <td>766</td>
+     <td><code>RPL_KEYNOTSET</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; :key not set</code></td>
+   </tr>
+   <tr>
+     <td>770</td>
+     <td><code>RPL_METADATASUBOK</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>771</td>
+     <td><code>RPL_METADATAUNSUBOK</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>772</td>
+     <td><code>RPL_METADATASUBS</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>774</td>
+     <td><code>RPL_METADATASYNCLATER</code></td>
+     <td><code>&lt;Target&gt; [&lt;RetryAfter&gt;]</code></td>
+   </tr>
+ </tbody>
+</table>
+<p>Reference table of numerics and the <code>METADATA</code> subcommands or any other commands that produce them:</p>
+<table>
+<thead>
+   <tr>
+     <th>Label</th>
+     <th style="text-align: center">GET</th>
+     <th style="text-align: center">LIST</th>
+     <th style="text-align: center">SET</th>
+     <th style="text-align: center">CLEAR</th>
+     <th style="text-align: center">SUB</th>
+     <th style="text-align: center">UNSUB</th>
+     <th style="text-align: center">SUBS</th>
+     <th style="text-align: center">SYNC</th>
+     <th style="text-align: center">Other</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>RPL_WHOISKEYVALUE</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"><code>WHOIS</code></td>
+   </tr>
+   <tr>
+     <td><code>RPL_KEYVALUE</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_KEYNOTSET</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASUBOK</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATAUNSUBOK</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASUBS</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASYNCLATER</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"><code>JOIN</code></td>
+   </tr>
+ </tbody>
+</table>
+<p>Replies:</p>
+<ul>
+ <li><code>RPL_KEYVALUE</code> reports the values of metadata keys. The <code>Visibility</code> parameter is defined in the <a href="https://modern.ircdocs.horse/#metadata-server-message">server message</a> section.</li>
+</ul>
+     <h3>
+          <code>RPL_WHOISKEYVALUE</code> numeric 
+     </h3>
+<p>When a user with the capability enabled runs <code>WHOIS</code> on a user with metadata set, a subset of that metadata MAY be sent with <code>RPL_WHOISKEYVALUE</code> numerics.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>All examples begin with the client not being subscribed to any keys.</p>
+     <h3>
+          Capability Examples 
+     </h3>
+     <h4>
+          Capability value in <code>CAP LS</code> 1 
+     </h4>
+
+     <h4>
+          Capability value in <code>CAP LS</code> 2 
+     </h4>
+
+     <h3>
+          METADATA command examples 
+     </h3>
+     <h4>
+          Setting metadata on self 
+     </h4>
+
+     <h4>
+          Setting metadata on self, but the limit has been reached 
+     </h4>
+
+     <h4>
+          Setting metadata on another user, without permission 
+     </h4>
+
+     <h4>
+          Setting metadata on channel 
+     </h4>
+
+     <h4>
+          Setting metadata on an invalid target 
+     </h4>
+
+     <h4>
+          Setting metadata with an invalid key 
+     </h4>
+
+     <h4>
+          Server rate-limits setting metadata and provides a RetryAfter value 
+     </h4>
+
+     <h4>
+          Server rate-limits setting metadata with no RetryAfter value 
+     </h4>
+
+<p>Thought: A non-normative retry value helps against automated spam while still being descriptive for the end-user.</p>
+     <h3>
+          METADATA message examples 
+     </h3>
+     <h4>
+          External server sets metadata on a user 
+     </h4>
+
+     <h4>
+          User sets metadata on a channel 
+     </h4>
+
+     <h3>
+          External server updates metadata on a channel 
+     </h3>
+
+     <h3>
+          Listing and Viewing Metadata Examples 
+     </h3>
+     <h4>
+          Listing metadata, with an implementation-defined visibility field 
+     </h4>
+
+     <h4>
+          Getting several metadata keys from a user 
+     </h4>
+
+     <h4>
+          Client joins a channel and syncs metadata immediately 
+     </h4>
+
+     <h4>
+          Client joins a channel and but needs to sync metadata later 
+     </h4>
+<p>To-do: Think of a better sync-later flow</p>
+<p>Client joins channel:</p>
+
+<p>Client waits 4 seconds:</p>
+
+<p>Client waits 6 more seconds:</p>
+
+     <h3>
+          Subscription Examples 
+     </h3>
+     <h4>
+          Basic subscriping and unsubscribing 
+     </h4>
+
+     <h4>
+          Multiple <code>RPL_METADATASUBOK</code> numerics in reply to <code>METADATA SUB</code> 
+     </h4>
+
+     <h4>
+          Invalid key name in reply to subscription 
+     </h4>
+
+     <h4>
+          “Subscribed to too many keys” error in reply to subscription 1 
+     </h4>
+<p>The client first successfully subscribes to some keys and later it tries to subscribe to some more keys, unsuccessfully.</p>
+
+     <h4>
+          “Subscribed to too many keys” error in reply to subscription 2 
+     </h4>
+<p>This is like the previous case, except when the second METADATA SUB happens the server accepts the first 2 keys (<code>email</code>, <code>city</code>) but not the rest (<code>country</code>, <code>bar</code>, <code>baz</code>).</p>
+
+     <h4>
+          “Subscribed to too many keys” error in reply to subscription 3 
+     </h4>
+<p>In this case, the client is trying to subscribe to a key that it is already subscribed to (<code>website</code>), but the key is not processed because the limit imposed by the server on the number of subscribed keys is reached before the <code>website</code> key is processed by the server.
+The client, however, successfully subscribes to the <code>foo</code> key which was also in the second request, but it appeared before the <code>website</code> key.</p>
+
+     <h4>
+          Querying the list of subscribed keys 1 
+     </h4>
+<p>The server replies with a single <code>RPL_METADATASUBS</code> (<code>772</code>) numeric.</p>
+
+     <h4>
+          Querying the list of subscribed keys 2 
+     </h4>
+<p>The server replies with multiple <code>RPL_METADATASUBS</code> (<code>772</code>) numerics.</p>
+
+     <h4>
+          Empty list of subscribed keys 
+     </h4>
+<p>In this case, there are no <code>RPL_METADATASUB</code> numerics sent.</p>
+
+     <h4>
+          Unsubscribing 
+     </h4>
+
+     <h4>
+          Subscribing to the same key multiple times 1 
+     </h4>
+
+     <h4>
+          Subscribing to the same key multiple times 2 
+     </h4>
+<p>The client (erroneously) subscribes to the same key twice in the same command.
+The server is free to include the key being subscribed to in the <code>RPL_METADATASUBOK</code> (<code>770</code>) numeric once or twice.</p>
+<p>In both cases, the key will only appear once in the reply to a following <code>METADATA SUBS</code> command.</p>
+<p>Once:</p>
+
+<p>Twice:</p>
+
+     <h4>
+          Unsubscribing from a non-subscribed key 1 
+     </h4>
+
+     <h4>
+          Unsubscribing from a non-subscribed key 2 
+     </h4>
+<p>The client (erroneously) unsubscribes from the same key twice in the same command.
+The server is free to include the key being unsubscribed from in the <code>RPL_METADATAUNSUBOK</code> numeric once or twice.</p>
+<p>Once:</p>
+
+<p>Twice:</p>
+
+     <h4>
+          Subscribing to a key which requires privileges but without privileges 
+     </h4>
+
+     <h4>
+          Subscribing to invalid keys and a key which requires privileges but without privileges 
+     </h4>
+
+     <h3>
+          Setting keys and subscribing with <code>before-connect</code> 
+     </h3>
+
+     <h3>
+          Non-normative examples 
+     </h3>
+<p>The following examples describe how an implementation might use certain features.
+Unlike previous examples, they are in no way intended to guide implementations’ behaviour.</p>
+     <h4>
+          Notification for a user becoming an operator: 
+     </h4>
+
+     <h3>
+          Client implementation considerations 
+     </h3>
+<p><em>This section is not normative</em></p>
+<p>While this is true of any batch, clients should take particular care not to pause processing of other messages while a <code>metadata</code> batch is open.
+As these batches can be potentially large, servers are likely to produce them asynchronously in order to avoid freezing delivery of more important messages.</p>
+<p>As servers may rewrite values set by clients with <code>METADATA SET</code>, clients should check the response before storing it in any local cache.</p>
+     <h3>
+          Differences between this specification and <code>metadata-notify</code> 
+     </h3>
+<p><em>This section is not normative</em></p>
+<p>This specification replaces an earlier deprecated <code>metadata-notify</code> specification, by adding the following incompatible changes:</p>
+<ul>
+ <li>The <code>metadata-notify</code> cap subscribed you to all keys. With the addition of explicit <a href="https://modern.ircdocs.horse/#metadata-sub"><code>SUB</code></a> and <a href="https://modern.ircdocs.horse/#metadata-unsub"><code>UNSUB</code></a> subcommands, this is no longer the case.</li>
+ <li>Rate limiting protocol mechanics.</li>
+ <li>Support for delayed synchronization and <code>METADATA SYNC</code>.</li>
+ <li>Moved <code>ERR_*</code> replies to Standard Replies format</li>
+ <li>The <code>RPL_KEYNOTSET(766)</code> numeric replaces the <code>ERR_NOMATCHINGKEY</code> numeric in previous versions. It is no longer an error response and has a different meaning. For the error response see the <code>KEY_NOT_SET</code> standard reply.</li>
+ <li>The numerics <code>RPL_METADATASUBOK(770)</code>, <code>RPL_METADATAUNSUBOK(771)</code>, <code>RPL_METADATASUBS(772)</code> changed from using a space separated final parameter <code>:&lt;Key1&gt; [&lt;Key2&gt; ...]</code> to a list of individual parameters <code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code>.</li>
+ <li>Use of batch instead of <code>RPL_METADATAEND</code> in situations where more than one <code>RPL_KEYVALUE</code> is sent.</li>
+ <li>Non-standard keys should now use a vendor prefix</li>
+</ul>
+     <h2>
+          Errata 
+     </h2>
+<ul>
+ <li>A previous version of this specification sent <code>RPL_KEYVALUE</code> as the response to <code>METADATA CLEAR</code>. This was changed to <code>RPL_KEYNOTSET</code> to simplify client processsing.</li>
+</ul>
+   <p>Software supporting Metadata: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a></p>
+<h2>使用例</h2>
+<pre>METADATA &lt;Target&gt; &lt;Key&gt; &lt;Visibility&gt; &lt;Value&gt;</pre>
+<pre>METADATA &lt;Target&gt; &lt;Subcommand&gt; [&lt;Param 1&gt; ... [&lt;Param n&gt;]]</pre>
+<pre>METADATA &lt;Target&gt; GET key1 key2 ...</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-metadata.html">METADATA コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/num-760-rpl_whoiskeyvalue.html">RPL_WHOISKEYVALUE (760)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-761-rpl_keyvalue.html">RPL_KEYVALUE (761)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-766-rpl_keynotset.html">RPL_KEYNOTSET (766)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-770-rpl_metadatasubok.html">RPL_METADATASUBOK (770)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-771-rpl_metadataunsubok.html">RPL_METADATAUNSUBOK (771)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-772-rpl_metadatasubs.html">RPL_METADATASUBS (772)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-774-rpl_metadatasynclater.html">RPL_METADATASYNCLATER (774)</a> <span class="count">numeric 応答</span></li><li><a href="../item/cap-draft-metadata-2.html">CAP: draft/metadata-2</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-message-tags.html">Message Tags</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-monitor.html">Monitor</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-metadata.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUSERS コマンド | IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC BOT 運用リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ LUSERS コマンド</div></header>
+<h1>LUSERS コマンド <span class="tag">[BOT 運用]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>区別:</strong> 混合（方向は仕様・具体は運用）<br>
+<strong>対応する要素:</strong> <a href="../../irc-reference/item/cmd-lusers.html">IRC リファレンスの項目</a></div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: LUSERS
+  Parameters: None</pre></div>
+<h2>判断</h2>
+<table><tr><th>方向</th><th>扱い</th></tr><tr><td>クライアント発（下流 → BOT → 上流）</td><td>中継する</td></tr><tr><td>サーバー発（上流 → BOT → 下流）</td><td>中継する</td></tr></table>
+<h2>根拠・理由</h2>
+<p>状態変更と照会の意味は上流サーバーが権威を持ち、BOT はクライアントとして上流へ送り、応答・通知を下流へ伝える構造です（modern の Client Messages の前提）。BOT が状態をキャッシュして代替応答する設計も可能であり、その場合は変換になります。</p>
+<h2>変換の内容</h2>
+<p>原則としてそのまま中継する。自分の接続を指すパラメータ（現在の nick 等）は下流の名前と異なる場合に置き換える。</p>
+<h2>原典間の違い（関連）</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>None</code>。RFC 1459 にはコマンド節がありません。RFC 2812: <code>[ &lt;mask&gt; [ &lt;target&gt; ] ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../../irc-reference/item/cmd-lusers.html">LUSERS コマンド</a> <span class="count">IRC リファレンス</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-connect.html">CONNECT コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-time.html">TIME コマンド</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

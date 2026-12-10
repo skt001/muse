@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>internal_jwt | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ internal_jwt</div>
+</header>
+<h1>internal_jwt</h1>
+<p>JWT（RFC 7519）の作成と検証。形式はJWSのコンパクト形式（<code>ヘッダ.ペイロード.署名</code>）だけである。<br>
+algは次のとおり（引数・<code>--alg=</code>では大文字小文字を区別しない）。<code>none</code>を含め、これ以外は400（<code>unsupported algorithm</code>）。</p>
+<ul>
+<li><strong>HS256 / HS384 / HS512</strong>: HMAC（共通鍵）。鍵は<code>--key-in=</code>の形式（既定は<code>text</code>。文字列はUTF-8）で渡す。鍵はハッシュの長さ以上（HS256は32バイト、HS384は48バイト、HS512は64バイト）でなければ400（<code>invalid key</code>。RFC 7518の要求）。</li>
+<li><strong>RS256 / RS384 / RS512 / PS256 / PS384 / PS512 / ES256 / ES384 / ES512 / EdDSA</strong>: 公開鍵暗号。鍵の渡し方と方式の詳細は<a href="../item/spec__saori-ex__internal_crypto__internal_crypto_pkey.html">internal_cryptoの公開鍵暗号</a>と同じ（<code>EdDSA</code>はEd25519だけ。<code>ES256</code> / <code>ES384</code> / <code>ES512</code>の曲線は、それぞれP-256 / P-384 / P-521）。<code>--key-in=</code>は使えない（400 <code>invalid parameter</code>）。[SSP 2.9.27] <code>RS384</code> <code>RS512</code> <code>PS384</code> <code>PS512</code> <code>ES384</code> <code>ES512</code>が加わった。</li>
+</ul>
+<h2>項目一覧</h2>
+<div class="searchbox"><label>このカテゴリ内を絞り込み: <input id="filter" type="search" placeholder="項目名・カテゴリ名など"></label></div>
+<ul class="item-list"><li data-search="Sign spec/saori-ex/internal_jwt/internal_jwt.Sign.md internal_jwt 規格 SSP 2.9.14"><a href="../item/spec__saori-ex__internal_jwt__internal_jwt.Sign.html">Sign</a> <span class="count">対応: SSP 2.9.14</span></li><li data-search="Verify spec/saori-ex/internal_jwt/internal_jwt.Verify.md internal_jwt 規格 SSP 2.9.14"><a href="../item/spec__saori-ex__internal_jwt__internal_jwt.Verify.html">Verify</a> <span class="count">対応: SSP 2.9.14</span></li></ul>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

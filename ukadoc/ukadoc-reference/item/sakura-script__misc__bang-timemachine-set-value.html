@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\![timemachine,set,値] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ \![timemachine,set,値]</div>
+</header>
+<h1><code>\![timemachine,set,値]</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 未分類コマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>対応:</strong> SSP 2.9.39<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-timemachine-set-value.md">list/sakura-script/misc/bang-timemachine-set-value.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\![timemachine,set,値]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>timemachine</code></td></tr><tr><td><code>set</code></td></tr><tr><td><code>値</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>「現在時刻の仮想的変更」（タイムマシン）の差分を、指定した値にする。ゴーストから見える現在時刻（<code>system.year</code> などのプロパティ、<a href="../item/shiori-event__time__OnSecondChange.html">OnSecondChange</a> などの時刻のイベント、カレンダーの予定など）がずれる。日付や時刻に依存するゴーストの試験用。<br>
+SSPを <code>--allow-timemachine-control</code> 付きで起動したときだけ有効。付けていないときは何もせず、エラーログに警告を記録する（ゴーストのスクリプトから、全体の時計を動かされないため）。認可されていないSSTP（外部からのSSTP）からは実行できない。<br>
+差分はその起動中だけのもので、設定には保存されない。いまの差分に足すのではなく、差分をこの値にする（同じ指示を何度実行しても結果は同じ）。</p>
+<ul>
+<li><strong>値</strong>: 差分の指定。次のいずれか。値が省略されたとき、解釈できないときは、エラーログに警告を記録して何もしない。<ul>
+<li><code>+秒</code> / <code>-秒</code>: 差分そのもの（秒数）。符号は必須。例: <code>+86400</code>（1日先）、<code>-3600</code>（1時間前）</li>
+<li><code>0</code>: 差分を0にする（実際の時刻のまま）</li>
+<li>ISO8601形式の日時: その日時になるように、実際の時刻との差を求めて差分にする。ゾーンの指定がなければローカル時刻とみなす。時計は止まらず、その日時から進み続ける。例: <code>2026-12-31T23:59:50</code></li>
+</ul></li>
+</ul>
+<p>差分の大きさは約200年まで。秒未満は切り捨てる。<br>
+時刻を跳ばしたとき、跳んだ先の分や時が跳ぶ前と違えば、次の1秒の処理で<a href="../item/shiori-event__time__OnMinuteChange.html">OnMinuteChange</a> や <a href="../item/shiori-event__time__OnHourTimeSignal.html">OnHourTimeSignal</a> などが発生する（過去へ跳んだときも同じ）。<br>
+自動更新などの間隔の計測、ログ、通信など、実際の時刻で動くものは影響を受けない。</p>
+<div class="admonition admonition-note"><p class="admonition-title">注</p><p>起動オプション <code>--time-shift</code> でも、起動時の差分を指定できる。現在の差分は、プロパティ <code>system.os.timeshift</code> で読める。<br>
+ゴーストのスクリプトを介さず同期で設定したいときは、SSTPのEXECUTEの<a href="../item/spec__sstp__method_execute.html">SetTimeShift</a>を使う(同じ書式の値、同じ起動オプションが要る)。</p></div>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\![timemachine,set,2026-12-31T23:59:50]</code></pre>
+<p>2026年12月31日の23時59分50秒にして、そこから時計を進める。年またぎのイベントを試すときなどに使う。</p>
+<pre><code class="language-sakurascript">\![timemachine,set,+86400]</code></pre>
+<p>実際の時刻の1日先にする。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__time__OnSecondChange.html">OnSecondChange</a> <span class="count">時間イベント</span></li><li><a href="../item/shiori-event__time__OnMinuteChange.html">OnMinuteChange</a> <span class="count">時間イベント</span></li><li><a href="../item/shiori-event__time__OnHourTimeSignal.html">OnHourTimeSignal</a> <span class="count">時間イベント</span></li><li><a href="../item/spec__sstp__method_execute.html">メソッド：EXECUTE</a> <span class="count">規格</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-create-shortcut.html"><code>\![create,shortcut]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-timemachine-reset.html"><code>\![timemachine,reset]</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

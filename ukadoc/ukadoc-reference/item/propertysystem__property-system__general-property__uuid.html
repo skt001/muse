@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uuid | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system__general-property.html">汎用プロパティ名</a> ／ uuid</div>
+</header>
+<h1>uuid <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> プロパティシステム \&gt; 汎用プロパティ名<br>
+<strong>分類:</strong> プロパティシステム ／ 汎用プロパティ名<br>
+<strong>対応:</strong> SSP 2.9.35<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/general-property/uuid.md">list/propertysystem/property-system/general-property/uuid.md</a></div>
+<h2>書式</h2>
+<div class="syntax">uuid</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>対象の UUID。<a href="https://ukatech.shillest.net/metainfo-standard/">metainfo-standard</a> の手順で、SSP が手元の情報だけから計算する。ネットワークアクセスはしない。</p>
+<ol>
+<li><code>uuidvalue</code> を選ぶ。<ul>
+<li>metainfo フォルダがあれば、その URL。descript.txt の <a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo</a> の値、なければ <a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo</a> から導いた URL(既定ブランチは <code>master</code> とみなす)。</li>
+<li>なければ、descript.txt の <a href="../item/descript__ghost__descript-txt__homeurl.html">homeurl</a>(URL の変換はかけない)。<code>homeurl</code> プロパティと違い、var.txt や SHIORI から取った値は使わない。ネットワークや別プロセスを使わず、時間がたっても値が変わらないようにするため。</li>
+<li>それもなければ、名前(<code>name</code>)。</li>
+</ul></li>
+<li>descript.txt に <a href="../item/descript__ghost__descript-txt__uuid_base.html">uuid_base</a> があれば、その内容を <code>uuidvalue</code> の後ろに足す。</li>
+<li><code>uuidvalue</code> を UTF-8(末尾に改行を足さない)にして MD5 をとり、得られたバイナリを base64 にする。</li>
+</ol>
+<p>例えば、<code>https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/</code> から作られる UUID は <code>R5dVNluBvKjtQqjP0dAuoA==</code> である。</p>
+<p>metainfo フォルダは読みに行かないので、<code>jump_to.txt</code> による移転や、過去の UUID は反映されない。<br>
+<code>uuidvalue</code> が空になる(名前もない)ときは、取得に失敗する。</p>
+<p><a href="../item/propertysystem__property-system__ghostlist.html">ghostlist</a>・<a href="../item/propertysystem__property-system__balloonlist.html">balloonlist</a>・<a href="../item/propertysystem__property-system__activeghostlist.html">activeghostlist</a>の括弧の中には、名前の代わりにこのUUIDを書ける。SSTPの宛先指定にも使える(<a href="../item/spec__sstp__req_res.html">ReceiverGhostUUID</a>、<a href="../item/spec__sstp__method_send.html">IfGhost</a>)。</p>
+<p>ゴースト・バルーン・シェル・プラグインの名前を受け取るさくらスクリプト(<code>\![change,ghost,...]</code>、<code>\![call,ghost,...]</code>、<code>\![change,shell,...]</code>、<code>\![change,balloon,...]</code>、<code>\![raiseother,...]</code>、<code>\![notifyother,...]</code>、<code>\![raiseplugin,...]</code>、<code>\![notifyplugin,...]</code>、<code>\![timerraiseother,...]</code>、<code>\![timernotifyother,...]</code>、<code>\![timerraiseplugin,...]</code>、<code>\![timernotifyplugin,...]</code>)と、起動オプションの<code>--ghost</code>でも、名前の代わりにUUIDを書ける。名前などと一致しないときに、UUIDの形(base64の22文字と<code>==</code>)のものだけを照合する。</p>
+<p>プロパティシステムでは、<code>ghostlist</code>・<code>balloonlist</code>・<code>activeghostlist</code>・<code>pluginlist</code>のほか、<code>history.ghost</code>・<code>history.balloon</code>・<code>history.plugin</code>と<code>rateofuselist</code>の括弧の中にも書ける。履歴と利用統計は、内部では名前やパスで記録していて、UUIDで記録しているわけではない(保存の形式は変わらない)。UUIDで指定すると、導入されているゴーストなどからUUIDが一致するものを探し、そのものの記録を取得する。</p>
+<p>ゴーストのdescript.txtの<code>balloon</code>・<code>recommended.balloon</code>と、バルーンのdescript.txtの<code>recommended.ghost</code>にも、名前の代わりにUUIDを書ける。</p>
+<p>プラグインにはdescript.txtの<code>id</code>(プラグイン自身が決めるGUID。これまでどおり、IDとして一致を見る)と、この<code>uuid</code>の両方がある。別のものであり、<code>id</code>は<code>uuid</code>に置き換わらない。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__ghost__descript-txt__metainfo.html">metainfo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__homeurl.html">homeurl,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__ghost__descript-txt__uuid_base.html">uuid_base,文字列</a> <span class="count">descript.txt</span></li><li><a href="../item/propertysystem__property-system__ghostlist.html">ghostlist(ゴースト名/本体側名/パス).汎用プロパティ名</a> <span class="count">プロパティシステム</span></li><li><a href="../item/propertysystem__property-system__balloonlist.html">balloonlist(バルーン名/パス).汎用プロパティ名</a> <span class="count">プロパティシステム</span></li><li><a href="../item/propertysystem__property-system__activeghostlist.html">activeghostlist(ゴースト名/本体側名/パス).汎用プロパティ名</a> <span class="count">プロパティシステム</span></li><li><a href="../item/spec__sstp__req_res.html">request/response</a> <span class="count">規格</span></li><li><a href="../item/spec__sstp__method_send.html">メソッド：SEND</a> <span class="count">規格</span></li><li><a href="../category/propertysystem__property-system__general-property.html">汎用プロパティ名</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__general-property__uuid_base.html">uuid_base</a></span><span><a href="../category/propertysystem__property-system__general-property.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__general-property__username.html">username</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client initiated batch Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Client initiated batch Extension</div></header>
+<h1>Client initiated batch Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/client-batch<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/client-batch">IRCv3: Client initiated batch Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Client initiated batch Extension</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Val Lorentz &lt;progval+ircv3@progval.net&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>All specifications depending on this specification MUST be draft specification
+and use only capability names prefixed by <code>draft/</code></p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification extends the <a href='/specs/extensions/batch'><code>batch</code></a> specification to allow
+client-initiated BATCH commands.</p>
+<p>This specification itself does not introduce any client-to-server
+batch type, but is designed as a framework for other specifications.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>Certain specifications call for clients to be able to send batched messages to
+servers, for instance <a href='/specs/extensions/multiline'><code>draft/multiline</code></a></p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>This specification does not depend on the <a href='/specs/extensions/batch'><code>batch</code></a> capability,
+which is used for server-initiated batches only.</p>
+<p>This specification uses the <a href='/specs/extensions/standard-replies'>standard replies</a> framework.</p>
+     <h3>
+          Capabilities 
+     </h3>
+<p>This specification does not introduce any capability.</p>
+<p>Clients SHOULD NOT send <code>BATCH</code> commands to servers, unless they negotiated
+a capability that allows them to do so.</p>
+     <h3>
+          The client-to-server <code>BATCH</code> verb 
+     </h3>
+<p>This specification introduces client initiated batches.
+These use the same syntax as server initiated batches.</p>
+<p>Once a client has opened a batch, it MUST NOT send any messages
+that are not part of the batch, until it is closed
+(with <code>BATCH -reference-tag</code>).</p>
+<p>Clients MUST NOT send nested batches, i.e. clients may not send <code>BATCH</code>
+commands with a <code>batch</code> tag.</p>
+     <h3>
+          Errors 
+     </h3>
+<p>Servers MUST use <code>FAIL</code> messages from the <a href='/specs/extensions/standard-replies'>standard replies</a> framework
+to notify clients of errors with client-initiated batches.
+The command is <code>BATCH</code> and the following codes are defined:</p>
+<ul>
+ <li><code>INVALID_REFTAG &lt;reference-tag&gt;</code>: the provided reference tag contains
+disallowed characters, all past and future messages in this batch
+will be ignored.</li>
+ <li><code>TIMEOUT &lt;reference-tag&gt;</code>: the batch was left open for too long,
+all past and future messages in this batch will be ignored.</li>
+ <li><code>UNKNOWN_TYPE &lt;reference-tag&gt; &lt;type&gt;</code>: the batch type is not recognized
+by the server, all past and future messages in this batch will be
+ignored.</li>
+</ul>
+     <h2>
+          Implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>While this version of the client-initated batch framework does not allow
+nested batches, future extensions may allow them.
+Client and server implementations may want to take this into account
+while designing their internal APIs.</p>
+   <p>Software supporting client-batch: <a href="https://birc.app">bIRC</a></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-chghost.html">chghost Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-echo-message.html">echo-message Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-client-batch.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

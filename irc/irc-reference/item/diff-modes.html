@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モード文字定義の違い | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/differences.html">原典間の違い</a> ／ モード文字定義の違い</div></header>
+<h1>モード文字定義の違い <span class="tag">[原典間の違い]</span></h1>
+<div class="meta"><strong>分類:</strong> 原典間の違い<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/#modes">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>MODE</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>モード文字の定義の置き場が原典で異なります。</p><ul><li><strong>RFC 1459:</strong> チャンネルモード（o, p, s, i, t, n, m, l, b, v, k）とユーザーモード（i, s, w, o）を本文に列挙します。</li><li><strong>RFC 2812:</strong> ユーザーモード（a, i, w, r, o, O, s）を本文に列挙しますが、チャンネルモードは「Internet Relay Chat: Channel Management [IRC-CHAN]」を参照する形で、文字の一覧を本文に持ちません（本リファレンスの原典範囲外の文書です）。</li><li><strong>modern:</strong> ユーザーモード5件・チャンネルモード10件・プレフィックス5件を節ごとに定義し、利用可能な文字とパラメータ要否は <code>CHANMODES</code>・<code>PREFIX</code> の ISUPPORT パラメータで広告されます。</li></ul><p>このため、RFC 2812 の範囲だけではチャンネルモード文字の完全な一覧は得られません。本リファレンスのモード分類は modern 本体の定義によります。</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/differences.html">原典間の違い</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/isupport-chanmodes.html">CHANMODES パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/isupport-prefix.html">PREFIX パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/diff-isupport.html">ISUPPORT の有無と既定値の違い</a></span><span><a href="../category/differences.html">目次へ</a></span><span>次: <a href="../item/diff-registration.html">接続登録手順の違い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

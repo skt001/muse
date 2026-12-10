@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sakura.defaultx | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-resource__ghost.html">ゴースト情報</a> ／ sakura.defaultx</div>
+</header>
+<h1>sakura.defaultx <span class="tag">[SHIORI Resource]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> ゴースト情報<br>
+<strong>分類:</strong> SHIORI Resource ／ ゴースト情報<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-resource/ghost/sakura.defaultx.md">list/shiori-resource/ghost/sakura.defaultx.md</a></div>
+<h2>書式</h2>
+<div class="syntax">sakura.defaultx</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>本体側(<code>\0</code>)の既定位置のX座標。サーフェスの基準点(通常はサーフェスの中央下)をこの位置に置く。<br>
+既定位置は、表示位置の記憶が無いとき(初回起動時や、表示位置を初期化したときなど)に使われる。どれも指定しなければ、プライマリモニタの作業領域の右下に置かれる。<br>
+値の単位はピクセルで、プライマリモニタの左上を原点とするスクリーン座標(マルチモニタの場合は仮想デスクトップ全体での位置)。<br>
+負の値は、プライマリモニタの作業領域の右端からの距離になる。-0は右端そのもの。[2.9.13]<br>
+プライマリモニタより左にあるモニタを指すなど、負の座標そのものを指定したいときは、--100のように-を2つ重ねる(この例はX座標-100)。[2.9.13]<br>
+同じ軸に<a href="../item/shiori-resource__ghost__sakura.defaultleft.html">sakura.defaultleft</a>も指定されている場合は、こちら(defaultx)が優先される。<br>
+<a href="../item/descript__shell__descript-txt__sakura.defaultx.html">ゴースト</a>・<a href="../item/descript__shell__descript-txt__sakura.defaultx.html">シェル</a>のdescript.txtにも同じ項目を書ける[2.9.13]。SHIORIリソースのほうが優先される。<br>
+デスクトップの左端/右端に沿って表示する設定のときは、X座標はその設定で決まるため無効。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-resource__ghost__sakura.defaultleft.html">sakura.defaultleft</a> <span class="count">ゴースト情報</span></li><li><a href="../item/descript__shell__descript-txt__sakura.defaultx.html">sakura.defaultx,X座標</a> <span class="count">descript.txt</span></li><li><a href="../category/shiori-resource__ghost.html">ゴースト情報</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-resource__ghost__username.html">username</a></span><span><a href="../category/shiori-resource__ghost.html">目次へ</a></span><span>次: <a href="../item/shiori-resource__ghost__kero.defaultx.html">kero.defaultx</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

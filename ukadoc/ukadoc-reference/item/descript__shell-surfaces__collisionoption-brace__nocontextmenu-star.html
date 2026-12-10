@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nocontextmenu\*,当たり判定名 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__collisionoption-brace.html">collisionoptionブレス</a> ／ nocontextmenu\*,当たり判定名</div>
+</header>
+<h1>nocontextmenu\*,当たり判定名 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> collisionoptionブレス<br>
+<strong>分類:</strong> 設定ファイル ／ collisionoptionブレス<br>
+<strong>既定値:</strong> 指定なし（コンテキストメニューを出す）<br>
+<strong>対応:</strong> SSP 2.9.38<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/collisionoption-brace/nocontextmenu-star.md">descript/shell-surfaces/collisionoption-brace/nocontextmenu-star.md</a></div>
+<h2>書式</h2>
+<div class="syntax">nocontextmenu\*,当たり判定名</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>指定した当たり判定の上で右ボタンを押したとき、マウスの右クリックによるコンテキストメニュー（本体のメニュー）を出さないようにする。<br>
+\*部分は同じスコープのnocontextmenu定義で重複しない番号。<br>
+当たり判定名はcollision定義で設定した名前。大文字と小文字は区別しない。</p>
+<p>ユーザーの操作を阻害するので、濫用しないこと。cursorブレスで、操作できないことが利用者に伝わるカーソルを指定すること。</p>
+<ul>
+<li>メニューを出すかどうかは、右ボタンを押した位置の当たり判定で決まる。</li>
+<li>マウスの右クリックだけが対象。キーボードのメニューキー、Shift+F10、タスクトレイのメニューは通常どおり出る。</li>
+<li>右ボタンのOnMouseDown、OnMouseUp、OnMouseClick、マウスジェスチャーは通常どおり発生する。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/descript__shell-surfaces__collisionoption-brace.html">collisionoptionブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__collisionoption-brace__nodrag-star.html">nodrag\*,当たり判定名</a></span><span><a href="../category/descript__shell-surfaces__collisionoption-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfacetable__introduction_surfacetable.txt.html">surfacetable.txt</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

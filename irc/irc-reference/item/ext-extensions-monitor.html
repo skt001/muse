@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monitor | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Monitor</div></header>
+<h1>Monitor <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/monitor<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/monitor">IRCv3: Monitor</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>:&lt;server&gt; 730 &lt;nick&gt; :target[!user@host][,target[!user@host]]*</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2004-2015 Lee Hardy &lt;lee@leeh.co.uk&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2013-2015 Kiyoshi Aman &lt;kiyoshi.aman@gmail.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2015 William Pitcock &lt;nenolod@dereferenced.org&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+<p>A protocol for notification of when clients become online/offline</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>Currently, <code>ISON</code> requests by clients use a large amount of bandwidth.  It is
+expected that it is more efficient for this to be done by the server at the 
+expense of cpu cycles.  This specification deprecates both the <code>ISON</code> and
+legacy <code>WATCH</code> extensions.</p>
+     <h3>
+          <code>WATCH</code> vs. <code>MONITOR</code> 
+     </h3>
+<p>The <code>WATCH</code> implementation suffers from quite a few problems. First, the
+implementation of the <code>WATCH</code> command is non-standard, and differs between
+different vendor implementations of the <code>WATCH</code> command.</p>
+<p>The <code>MONITOR</code> extension enhances the legacy <code>WATCH</code> command by providing
+documented, standardized, <code>ISON</code> style notifications instead of one numeric
+per watch-list entry as with <code>WATCH</code>. Further, the <code>MONITOR</code> implementation
+is allowed to multicast notifications to every client which has a subscription
+to a target whom is subject to a state change. The <code>MONITOR</code> implementation
+also enhances user privacy by disallowing subscription to hostmasks,
+allowing users to avoid nick-change stalking.</p>
+     <h2>
+          <code>MONITOR</code> Command 
+     </h2>
+<p>The command used throughout this specification is <code>MONITOR</code>.</p>
+<p>Each use of the <code>MONITOR</code> command takes a special modifier, indicating
+the operation being performed.  The client MUST NOT attempt to specify
+more than one modifier.  Only one special modifier may be used per <code>MONITOR</code>
+command.</p>
+<p>Thus it is impossible to combine additions to the list with removals from
+the list – these MUST be done with two separate commands.</p>
+<p>In commands and numerics where multiple targets may occur, the length of
+the target list is limited only by the buffer size of 512 chars, as
+defined in RFC1459.</p>
+<p>Support of this specification is indicated by the MONITOR token in
+<code>RPL_ISUPPORT</code> (005).  This token takes an optional parameter, of the maximum
+amount of targets a client may have in their monitor list.  If no parameter
+is specified, there is no limit.  A typical token would be:</p>
+
+<p>For this specification, ‘target’ MUST be a valid nick as determined by
+the IRC daemon.</p>
+     <h3>
+          <code>MONITOR + target[,target2]*</code> 
+     </h3>
+<p>Adds the given list of targets to the list of targets being monitored.
+Targets already in the list MUST NOT be added again.</p>
+<p>If any of the targets being added are online, the server will generate
+<code>RPL_MONONLINE</code> numerics listing those targets that are online.</p>
+<p>If any of the targets being added are offline, the server will generate
+<code>RPL_MONOFFLINE</code> numerics listing those targets that are offline.</p>
+     <h3>
+          <code>MONITOR - target[,target2]*</code> 
+     </h3>
+<p>Removes the given list of targets from the list of targets being
+monitored.  No output will be returned for use of this command.</p>
+     <h3>
+          <code>MONITOR C</code> 
+     </h3>
+<p>Clears the list of targets being monitored.  No output will be returned
+for use of this command.</p>
+     <h3>
+          <code>MONITOR L</code> 
+     </h3>
+<p>Outputs the current list of targets being monitored.  All output will use
+<code>RPL_MONLIST</code>, and the output will be terminated with <code>RPL_ENDOFMONLIST</code>.</p>
+     <h3>
+          <code>MONITOR S</code> 
+     </h3>
+<p>Outputs for each target in the list being monitored, whether the client is
+online or offline.  All targets that are online will be sent using 
+<code>RPL_MONONLINE</code>, all targets that are offline will be sent using
+<code>RPL_MONOFFLINE</code>.</p>
+     <h2>
+          Numeric replies 
+     </h2>
+     <h3>
+          730 - <code>RPL_MONONLINE</code> 
+     </h3>
+
+<p>This numeric is used to indicate to a client that either a target has just
+become online, or that a target they have added to their monitor list is
+online.</p>
+<p>The server MAY send a hostmask with the target.</p>
+<p>The server may send “*” instead of the nick (<code>&lt;nick&gt;</code>). (This makes it
+possible to send the exact same message to all clients monitoring a certain
+target.)</p>
+     <h3>
+          731 - <code>RPL_MONOFFLINE</code> 
+     </h3>
+
+<p>This numeric is used to indicate to a client that either a target has just
+left the irc network, or that a target they have added to their monitor
+list is offline.</p>
+<p>The argument is a chained list of targets that are offline.</p>
+<p>As with 730, the server may send “*” instead of the nick (<code>&lt;nick&gt;</code>).</p>
+     <h3>
+          732 - <code>RPL_MONLIST</code> 
+     </h3>
+
+<p>This numeric is used to indicate to a client the list of targets they have
+in their monitor list.</p>
+     <h3>
+          733 - <code>RPL_ENDOFMONLIST</code> 
+     </h3>
+
+<p>This numeric is used to indicate to a client the end of a monitor list.</p>
+     <h3>
+          734 - <code>ERR_MONLISTFULL</code> 
+     </h3>
+
+<p>This numeric is used to indicate to a client that their monitor list is
+full, so the command failed.  The <code>&lt;limit&gt;</code> parameter is the maximum number of
+targets a client may have in their list, the <code>&lt;targets&gt;</code> parameter is the
+list of targets, as the client sent them, that cannot be added.</p>
+     <h2>
+          Errata 
+     </h2>
+<ul>
+ <li>Earlier version of this spec had RPL_MONONLINE only sending nicknames,
+This did not match existing implementations.</li>
+</ul>
+   <p>Software supporting Monitor: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.thunderbird.net/">Mozilla Thunderbird</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a></p>
+<h2>使用例</h2>
+<pre>MONITOR=100</pre>
+<pre>:&lt;server&gt; 731 &lt;nick&gt; :target[,target2]*</pre>
+<pre>:&lt;server&gt; 732 &lt;nick&gt; :target[,target2]*</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-monitor.html">MONITOR コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/num-730-rpl_mononline.html">RPL_MONONLINE (730)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-731-rpl_monoffline.html">RPL_MONOFFLINE (731)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-732-rpl_monlist.html">RPL_MONLIST (732)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-733-rpl_endofmonlist.html">RPL_ENDOFMONLIST (733)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-734-err_monlistfull.html">ERR_MONLISTFULL (734)</a> <span class="count">numeric 応答</span></li><li><a href="../item/isupport-monitor.html">MONITOR パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-metadata.html">Metadata</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-multi-prefix.html">multi-prefix Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-monitor.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

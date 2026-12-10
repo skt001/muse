@@ -1,0 +1,4 @@
+name: ukadoc-reference
+description: UKADOC仕様（ファイル構成、設定ファイル、さくらスクリプト、SHIORI Event / Resource、PLUGIN Event、プロパティシステム、規格、HowToを含む全範囲）のリファレンス。書式、引数、Reference、既定値、対応ベースウェア、記述例を原稿どおりに確認する。
+activation: さくらスクリプトやイベント、設定ファイル、ファイル構成、規格など伺かの仕様を確認するとき
+trigger: さくらスクリプトやイベント、設定ファイル、ファイル構成、規格など伺かの仕様を確認するとき

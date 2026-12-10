@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>\t | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__wait.html">ウエイトコマンド</a> ／ \t</div>
+</header>
+<h1><code>\t</code> <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> ウエイトコマンド<br>
+<strong>分類:</strong> さくらスクリプト ／ ウエイトコマンド<br>
+<strong>対応:</strong> Materia / SSP / CROW / Ninix<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/wait/t.md">list/sakura-script/wait/t.md</a></div>
+<h2>書式</h2>
+<div class="syntax">\t</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>タイムクリティカルセクション。<br>
+スクリプトブレーク(例:選択肢を選ぶ、バルーンダブルクリックによる中断)か<code>\e</code>までの間、マウス系などのイベント通知を行わない。<br>
+<code>\t</code>を再度記述しても解除されないので注意。<br>
+どうしても途中で解除したい場合は、<code>\![raise,イベント名]</code>を用いて一旦スクリプトを終了させ、別のイベントを発生させる。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">この文章表示中はマウス反応を受け付ける。\tこれ以降スクリプト再生終了まで受け付けない。</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/sakura-script__wait.html">ウエイトコマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__wait__x-noclear.html"><code>\x[noclear]</code></a></span><span><a href="../category/sakura-script__wait.html">目次へ</a></span><span>次: <a href="../item/sakura-script__wait___q.html"><code>\_q</code></a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

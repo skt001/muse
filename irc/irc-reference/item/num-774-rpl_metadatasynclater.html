@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPL_METADATASYNCLATER (774) | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/numerics.html">numeric 応答</a> ／ RPL_METADATASYNCLATER (774)</div></header>
+<h1>RPL_METADATASYNCLATER (774) <span class="tag">[numeric 応答]</span></h1>
+<div class="meta"><strong>分類:</strong> numeric 応答<br>
+<strong>numeric:</strong> 774<br>
+<strong>名前:</strong> RPL_METADATASYNCLATER<br>
+<strong>定義仕様:</strong> Metadata<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/metadata">IRCv3: Metadata</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>774 RPL_METADATASYNCLATER</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The following numerics 760 through 775 are reserved for metadata, with these labels and parameters:</p>
+<table>
+<thead>
+   <tr>
+     <th>No.</th>
+     <th>Label</th>
+     <th>Parameters</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td>760</td>
+     <td><code>RPL_WHOISKEYVALUE</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; &lt;Visibility&gt; :&lt;Value&gt;</code></td>
+   </tr>
+   <tr>
+     <td>761</td>
+     <td><code>RPL_KEYVALUE</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; &lt;Visibility&gt; :&lt;Value&gt;</code></td>
+   </tr>
+   <tr>
+     <td>766</td>
+     <td><code>RPL_KEYNOTSET</code></td>
+     <td><code>&lt;Target&gt; &lt;Key&gt; :key not set</code></td>
+   </tr>
+   <tr>
+     <td>770</td>
+     <td><code>RPL_METADATASUBOK</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>771</td>
+     <td><code>RPL_METADATAUNSUBOK</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>772</td>
+     <td><code>RPL_METADATASUBS</code></td>
+     <td><code>&lt;Key1&gt; [&lt;Key2&gt; ...]</code></td>
+   </tr>
+   <tr>
+     <td>774</td>
+     <td><code>RPL_METADATASYNCLATER</code></td>
+     <td><code>&lt;Target&gt; [&lt;RetryAfter&gt;]</code></td>
+   </tr>
+ </tbody>
+</table>
+<p>Reference table of numerics and the <code>METADATA</code> subcommands or any other commands that produce them:</p>
+<table>
+<thead>
+   <tr>
+     <th>Label</th>
+     <th style="text-align: center">GET</th>
+     <th style="text-align: center">LIST</th>
+     <th style="text-align: center">SET</th>
+     <th style="text-align: center">CLEAR</th>
+     <th style="text-align: center">SUB</th>
+     <th style="text-align: center">UNSUB</th>
+     <th style="text-align: center">SUBS</th>
+     <th style="text-align: center">SYNC</th>
+     <th style="text-align: center">Other</th>
+   </tr>
+ </thead>
+ <tbody>
+   <tr>
+     <td><code>RPL_WHOISKEYVALUE</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"><code>WHOIS</code></td>
+   </tr>
+   <tr>
+     <td><code>RPL_KEYVALUE</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_KEYNOTSET</code></td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASUBOK</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATAUNSUBOK</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASUBS</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+   </tr>
+   <tr>
+     <td><code>RPL_METADATASYNCLATER</code></td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center"> </td>
+     <td style="text-align: center">*</td>
+     <td style="text-align: center"><code>JOIN</code></td>
+   </tr>
+ </tbody>
+</table>
+<p>Replies:</p>
+<ul>
+ <li><code>RPL_KEYVALUE</code> reports the values of metadata keys. The <code>Visibility</code> parameter is defined in the <a href="https://modern.ircdocs.horse/#metadata-server-message">server message</a> section.</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/numerics.html">numeric 応答</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-metadata.html">Metadata</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/num-772-rpl_metadatasubs.html">RPL_METADATASUBS (772)</a></span><span><a href="../category/numerics.html">目次へ</a></span><span>次: なし →</span></div>
+<p><a href="../../irc-bot-reference/item/num-774-rpl_metadatasynclater.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

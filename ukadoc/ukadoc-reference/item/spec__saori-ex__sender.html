@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>送信側の手順 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ 送信側の手順</div>
+</header>
+<h1>送信側の手順 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/sender.md">spec/saori-ex/sender.md</a></div>
+<h2>書式</h2>
+<div class="syntax">送信側の手順</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>SHIORIなどの送信側は次の手順でSAORI over DirectSSTPを使います。</p>
+<ol>
+<li><a href="../category/spec__fmo-mutex.html">FMO</a>などから、自分のゴーストの窓（<code>hwnd</code>）を得ます。</li>
+<li>返事を受ける窓を用意します。</li>
+<li>SAORI/1.0の要求を組み立てて、<code>Module</code>と<code>HWnd</code>（返事を受ける窓）を付けます。</li>
+<li>ゴーストの窓へ<code>WM_COPYDATA</code>（<code>dwData = 9801</code>）をSendMessage系の関数で送ります。</li>
+<li>返事を受ける窓に<code>WM_COPYDATA</code>（<code>dwData = 9801</code>）で届いた、<code>SAORI/</code>で始まるデータを応答として読みます。</li>
+</ol>
+<p>使えるかどうかは最初に<a href="../item/spec__saori-ex__directsstp.html">GET Version</a>で確かめてください。</p>
+<h2>使用例</h2>
+<p>YAYA・里々では、上の手順をSHIORI自身が行います。DLLのSAORIと同じ書き方で、モジュール名を<code>internal_</code>で始まる名前にするだけです。使えない場合（旧SSPなど）の扱いは、各SHIORIの説明を参照してください。</p>
+<ul>
+<li><strong>YAYA（<code>FUNCTIONEX</code>）</strong>:<pre><code>  // 同期
+  _hash = FUNCTIONEX('internal_crypto', 'Digest', 'sha256', 'abc')
+  // 非同期：結果は OnHashDone に届く（reference[0]=識別子、reference[1]=結果）
+  FUNCTIONEX('internal_crypto', 'HashPassword', 'secret', '--async=OnHashDone')
+  OnHashDone
+  {
+  	_phc = reference[1]
+  }</code></pre></li>
+<li><strong>里々（登録は不要で、モジュール名をそのまま<code>（）</code>で呼ぶ）</strong>:<pre><code>  ＊OnBoot
+  　（internal_crypto、Digest、sha256、abc）
+  　（internal_crypto、HashPassword、secret、--async=OnHashDone）
+  ＊OnHashDone
+  　（Ｒ１）</code></pre></li>
+</ul>
+<p>結果が<code>Result</code>、追加の値が<code>Value0</code>以降として扱われるのは、DLLのSAORIと同じです。<code>--async</code>を付けた呼び出しの戻り値は空になります。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__directsstp.html">SAORI over DirectSSTP</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal.html">内蔵モジュールの共通規約</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

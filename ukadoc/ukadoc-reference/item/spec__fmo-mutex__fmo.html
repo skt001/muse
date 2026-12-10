@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMO (File Mapping Object) | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__fmo-mutex.html">FMO/Mutex</a> ／ FMO (File Mapping Object)</div>
+</header>
+<h1>FMO (File Mapping Object) <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ FMO/Mutex<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/fmo-mutex/fmo.md">spec/fmo-mutex/fmo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">FMO (File Mapping Object)</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>すべてのベースウェアは起動中に名前つきファイルマッピングオブジェクト(FMO)を保持しています。<br>
+このプロセス間共有メモリを読み取ることで、起動中のゴーストを比較的低コストで取得できます。<br>
+書き込み中の不完全な情報の読み取りを避けるため、排他制御は<a href="../item/spec__fmo-mutex__fmo-mutex.html">FMO用Mutex</a>で行っています。あわせて確認してください。</p>
+<ul>
+<li><strong>FMOの名前と文字コード</strong>: Sakura : OS依存、日本語OS上はShift JIS<br> SakuraUnicode : UTF-8固定 [SSP 2.5.26以降～]</li>
+<li><strong>FMOのサイズ</strong>: 最初の4バイト(0～3バイト目)は確保されているFMOのサイズを示します。<br> これは書き込まれている情報の長さではなく、あくまでもFMO自体の確保サイズを示す固定値です。<br> 値は現在のところリトルエンディアンで0x00010000、つまり64KB固定になります。<br> 他プログラムとの互換性確保のため、現在のところサイズ変更は考慮されていません。</li>
+<li><strong>データ本体</strong>: 4バイト目以降はFMOのデータ本体になります。これは以下のフォーマットになります。<br> (32バイトの識別ID).(キー名)[<code>\1</code>]値[<code>\r\n</code>]<br> [<code>\1</code>]はバイト値1、[<code>\r\n</code>]はCR+LF(改行)になります。<br> このフォーマットを複数行繰り返す形になります。</li>
+<li><strong>データ終端</strong>: データ終端はC言語文字列と同じバイト値0になります。<br> ゆえに、データ本体で使用可能な最大サイズは65531バイト(65536 - 4 - 1)になります。<br> FMOに書き込む必要がある場合、サイズの限界を超えそうな場合は、不完全な情報の書き込みにならないよう留意してください。<br> サイズを超えそうな場合は1組分のデータを丸々書き込まないようにするのが望ましく、それが無理な場合でも1行の途中で終わらないようにしてください。</li>
+</ul>
+<h3 id="データ本体の例">データ本体の例</h3>
+<pre><code>ssp_fmo_header_00004468_000f0dea.path[\1]D:\ssp\
+ssp_fmo_header_00004468_000f0dea.hwnd[\1]986602
+ssp_fmo_header_00004468_000f0dea.name[\1]ラーシェ
+ssp_fmo_header_00004468_000f0dea.keroname[\1]ティセ
+ssp_fmo_header_00004468_000f0dea.sakura.surface[\1]0
+ssp_fmo_header_00004468_000f0dea.kero.surface[\1]10
+ssp_fmo_header_00004468_000f0dea.kerohwnd[\1]1052114
+ssp_fmo_header_00004468_000f0dea.hwndlist[\1]986602,1052114
+ssp_fmo_header_00004468_000f0dea.ghostpath[\1]D:\ssp\ghost\DE10_3001\
+ssp_fmo_header_00004468_00120da6.path[\1]D:\ssp\
+ssp_fmo_header_00004468_00120da6.hwnd[\1]1183142
+ssp_fmo_header_00004468_00120da6.name[\1]Emily
+ssp_fmo_header_00004468_00120da6.keroname[\1]Teddy
+ssp_fmo_header_00004468_00120da6.sakura.surface[\1]20
+ssp_fmo_header_00004468_00120da6.kero.surface[\1]10
+ssp_fmo_header_00004468_00120da6.kerohwnd[\1]1117626
+ssp_fmo_header_00004468_00120da6.hwndlist[\1]1183142,1117626,921002,2035340,658950
+ssp_fmo_header_00004468_00120da6.ghostpath[\1]D:\ssp\ghost\emily4\</code></pre>
+<ul>
+<li><strong>32バイトの識別ID</strong>: ゴースト1組分を示すユニークな識別IDです。少なくともFMO内では他と重複しない文字列を選ぶ必要があります。<br> 何かユニークな情報を組み合わせてMD5ハッシュを取ったり、HWND(ウインドウハンドル)を組み合わせたりしている場合が多いです。<br> Materiaでの規格上は長さは規定されていませんが、互換性のため32バイト固定長とすべきです。</li>
+<li><strong>キー名・値</strong>: 情報の種類を示すキーと情報本体です。以下の通りです。<ul>
+<li><strong>path</strong>: 起動しているベースウェアのルートフォルダのフルパス。</li>
+<li><strong>hwnd</strong>: メインとなるウインドウのウインドウハンドル。10進表記。</li>
+<li><strong>name</strong>: descript.txtのsakura.nameと同じもの。</li>
+<li><strong>keroname</strong>: descript.txtのkero.nameと同じもの。</li>
+<li><strong>sakura.surface</strong>: <code>\0</code>側で現在表示しているサーフィスID。10進表記。</li>
+<li><strong>kero.surface</strong>: <code>\1</code>側で現在表示しているサーフィスID。10進表記。</li>
+<li><strong>kerohwnd</strong>: <code>\1</code>側ウインドウのウインドウハンドル。10進表記。[SSPのみ]</li>
+<li><strong>hwndlist</strong>: 現在使用しているウインドウハンドルをすべてカンマ区切りで列挙。10進表記。[SSPのみ]</li>
+<li><strong>ghostpath</strong>: 起動中ゴーストのフルパス。[SSPのみ]</li>
+<li><strong>fullname</strong>: 起動中ゴーストのdescript.txtのnameエントリ。[SSP 2.5.58～]</li>
+<li><strong>modulestate</strong>: 起動中のゴーストに読み込まれているモジュール群の状態を示すカンマ区切りの文字列。[SSP 2.5.79～]<br> shiori:running SHIORIがロードされている(ロードされていない場合は文字列自体が存在しない)<br> makoto-ghost:running ゴースト側のMAKOTOがロードされている<br> makoto-shell:running シェル側のMAKOTOがロードされている<br> compatible:running 互換モードに切り替わりscript.txtなどがロードされている<br> SSPと各種モジュール群の間の通信に異常がある場合は、runningの代わりにcriticalが入る<br> 例： ssp_fmo_header_00004468_00120da6.modulestate[<code>\1</code>]shiori:running,makoto-ghost:running\\r\\n</li>
+</ul></li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__fmo-mutex__fmo-mutex.html">FMO用Mutex</a> <span class="count">規格</span></li><li><a href="../category/spec__fmo-mutex.html">FMO/Mutex</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__fmo-mutex__mutex.html">Mutex</a></span><span><a href="../category/spec__fmo-mutex.html">目次へ</a></span><span>次: <a href="../item/spec__fmo-mutex__fmo-mutex.html">FMO用Mutex</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

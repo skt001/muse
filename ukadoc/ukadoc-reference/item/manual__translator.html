@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トランスレータ | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ トランスレータ</div>
+</header>
+<h1>トランスレータ <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/translator.md">manual/translator.md</a></div>
+<h2>書式</h2>
+<div class="syntax">トランスレータ</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>トランスレータのことをゴーストではMAKOTOと称する。</p>
+<p>ゴースト側・シェル側の両方に配置できる（CROWはゴースト側のみ）。</p>
+<p>ゴースト側で使用する場合はmaster直下に<code>makoto.dll</code>がある必要がある。</p>
+<pre><code class="language-filetree">+-(myghost)
+　　+-ghost
+　　　　+-master
+　　　　　　+-makoto.dll
+　　　　　　+-descript.txt
+　　　　　　+-shiori.dll
+　　　　　　:
+　　　　　　:</code></pre>
+<p>シェル側で使用する場合は各シェルのフォルダ直下にmakoto.dllがある必要がある。</p>
+<pre><code class="language-filetree">+-(myghost)
+　　+-shell
+　　　　+-master(またはadditional_shell)
+　　　　　　+-makoto.dll
+　　　　　　+-descript.txt
+　　　　　　+-surface*.png
+　　　　　　+-surface*.pna
+　　　　　　+-surfaces.txt
+　　　　　　:
+　　　　　　:</code></pre>
+<p>SHIORIが作成したスクリプトに対し、フィルタとして働き文字列を置き換えるための仕組み。</p>
+<p>ゴースト側とシェル側療法にある場合、先にゴースト側のトランスレートが行われてから、続けてシェル側のトランスレートが行われる。</p>
+<p>トランスレートのタイミングはバルーンに表示される直前。</p>
+<p>SHIORI同様MAKOTOとして使用できるファイルは多数あり、詳しい使い方はそれぞれのドキュメントを参照する必要がある。</p>
+<p>過去、SHIORIのなかった時代にトークに変化を与えるために使用されていたが、今はそのような役割は主にSHIORIが担う。</p>
+<p>現在では、シェルによって口調を変化させるなどの仕掛けに利用されることがある。</p>
+<p>SHIORI EventのOnTranslateでもトランスレートが可能（＝SHIORIはゴースト側のMAKOTOを兼ねる）。</p>
+<p>もしMAKOTOとSHIORIの両方でトランスレートをする場合の処理順序は、SHIORI→MAKOTO。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__update.html">ネットワーク更新</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__balloon.html">バルーン</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

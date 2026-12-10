@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>metainfo,URL | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__ghost__descript-txt.html">descript.txt</a> ／ metainfo,URL</div>
+</header>
+<h1>metainfo,URL <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> descript.txt<br>
+<strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>既定値:</strong> 値なし<br>
+<strong>対応:</strong> SSP 2.9.35<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/ghost/descript-txt/metainfo.md">descript/ghost/descript-txt/metainfo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">metainfo,URL</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ゴーストの情報を置いた metainfo フォルダの URL。<a href="https://ukatech.shillest.net/metainfo-standard/">metainfo-standard</a> で、ゴースト側の descript.txt にも書くことを推奨されているエントリのひとつ。<br>
+metainfo フォルダを持つゴーストは、アプリケーションがこのゴーストから metainfo フォルダへたどり着けるように、また<a href="../item/propertysystem__property-system__general-property__uuid.html">ネットワークなしで UUID を計算できるように</a>、ここに URL を書いておく。<br>
+UUID は URL の文字列そのものから作られる。末尾の <code>/</code> の有無を含め、URL を書き換えると UUID が変わる。</p>
+<pre><code class="language-txt">metainfo,https://raw.githubusercontent.com/Taromati2/Taromati2/master/.ukagaka/</code></pre>
+<p><a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo</a> と同時に書いてもよい。両方あるときは <code>metainfo</code> を優先する。<br>
+SSP は metainfo フォルダへのアクセスはせず、書かれた値を保持するだけである。値はプロパティシステムの <a href="../item/propertysystem__property-system__general-property__metainfo.html">metainfo</a> で取得できる。</p>
+<p>metainfo-standard では、metainfo フォルダ(<code>.ukagaka</code>)をネット上に置くだけでなく、ゴーストの NAR とネットワーク更新にも含めることを推奨している。ゴーストの中の <code>.ukagaka</code> は、<a href="../item/manual__directory.html">ファイル構成</a>ではゴーストのフォルダの直下に置く。ここに書く URL は、ゴーストの中に <code>.ukagaka</code> を含めた場合も、ネット上のものを指す。<br>
+以前の metainfo-standard にあった、<code>metainfo.tags</code> のように <code>metainfo.</code> を頭に付けて metainfo の項目を書く方法は廃止された。接頭辞のない <code>metainfo</code> は、これまでどおり metainfo フォルダの URL である。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__general-property__uuid.html">uuid</a> <span class="count">プロパティシステム \&gt; 汎用プロパティ名</span></li><li><a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo,URL</a> <span class="count">descript.txt</span></li><li><a href="../item/propertysystem__property-system__general-property__metainfo.html">metainfo</a> <span class="count">プロパティシステム \&gt; 汎用プロパティ名</span></li><li><a href="../item/manual__directory.html">全体の構成</a> <span class="count">ファイル構成</span></li><li><a href="../category/descript__ghost__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__ghost__descript-txt__homeurl.html">homeurl,URL</a></span><span><a href="../category/descript__ghost__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__ghost__descript-txt__githubrepo.html">githubrepo,URL</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

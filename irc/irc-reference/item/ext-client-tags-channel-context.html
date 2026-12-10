@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>channel-context client tag | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ channel-context client tag</div></header>
+<h1>channel-context client tag <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/client-tags/channel-context<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/client-tags/channel-context">IRCv3: channel-context client tag</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>+channel-context=&lt;channel&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022 delthas &lt;delthas@dille.cc&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification defines a client-only message tag to indicate the channel a private PRIVMSG or NOTICE should be displayed in.</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>Responding to PRIVMSG messages in channels with NOTICE messages in private is a widely-used IRC practice for bots, in order to prevent flooding a channel with messages only useful for a single user. Clients have developed heuristics for matching incoming private NOTICE to their channel context, but these heuristics are error-prone and difficult to implement for past messages with CHATHISTORY.</p>
+<p>This tag enables clients to systematically know in which channel a private PRIVMSG or NOTICE should be displayed, because the sender can now communicate that information in the message.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>Clients wishing to use this tag MUST negotiate the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capability with the server.</p>
+     <h3>
+          Format 
+     </h3>
+<p>The channel-context tag is sent by a client with the client-only prefix <code>+</code>. The value MUST be a valid channel name.</p>
+
+<p>This tag MUST be attached to PRIVMSG and NOTICE messages to users only. Clients MUST ignore this tag if it is not attached to a private PRIVMSG or NOTICE message or if its value is not a valid channel name.</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>When clients receive a private PRIVMSG or NOTICE message from a user with this tag, they can display that message in the buffer specified in the tag, as if it was a channel message.</p>
+<p>To prevent abuse, client implementations might allow users to hide these messages when the sender does not belong to the specified channel.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>In this example, user <code>me</code> requests documentation from bots in channel <code>#chan</code>, then gets the response in private, but in the context of that channel, using <code>channel-context</code>.</p>
+
+   <p>Software supporting +channel-context: <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a></p>
+<h2>使用例</h2>
+<pre>C: PRIVMSG #chan :!help
+S: @+channel-context=#chan :bot!bot@bot NOTICE me :I&#x27;m helping.</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/tag-plus-channel-context.html">@+channel-context タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-batches-netsplit.html">netsplit and netjoin Batch Types</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-client-tags-react.html">react client tag</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-client-tags-channel-context.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

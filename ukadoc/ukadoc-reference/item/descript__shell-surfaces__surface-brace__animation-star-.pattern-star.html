@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...) | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</div>
+</header>
+<h1>animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...) <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス<br>
+<strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>既定値:</strong> 挙動なし<br>
+<strong>対応:</strong> Materia / SSP / CROW<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/animation-star-.pattern-star.md">descript/shell-surfaces/surface-brace/animation-star-.pattern-star.md</a></div>
+<h2>書式</h2>
+<div class="syntax">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>アニメーションの各コマの定義。各コマは通常それ以前のコマをリセットして新たにベースサーフェスに合成される形で描画される（厳密には描画メソッドによる）。<br>
+animationに続く\<em>の部分はanimationID（animation\</em>.intervalの\*と同一）。<br>
+patternに次ぐ\<em>の部分（パターンID）は、一連のanimation\</em>.pattern定義において0から始まる通し番号。materiaでは127が上限。番号の小さい方から積み重なる形で描画される。<br>
+描画メソッドは下記の<a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a>参照。<br>
+ウェイトはそのコマを描画する<em>まで</em>の待ち時間。単位はミリ秒。SSPのみ「最小ウェイト-最大ウェイト」とマイナス文字で区切った書き方もでき、その場合は最小～最大間でランダムに選択される。<br>
+X座標、Y座標はそのコマをベース（そのコマまでの描画結果）に対してどれだけずらして表示するかの指定。<br>
+サーフェス番号に-1でそのアニメーションの停止、-2で現在実行中の他の全てのアニメーションを停止する事ができる。いずれの場合も描画メソッドやX座標、Y座標は無視される。<br>
+サーフェス番号にはname定義で指定したID以外の別名も指定できる。 (SSP 2.8.25～)<br>
+<a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">旧定義</a>：\<em>pattern\</em>,サーフェスID,ウェイト,描画メソッド,X座標,Y座標</p>
+<p>オプションは以下の通り。複数指定する場合は「animation0.pattern0,overlay,101,700,0,0,--alpha,128,--option2,...」のように続けて記述できる。</p>
+<ul>
+<li><strong>--alpha,値(0-255)</strong>: [SSP 2.8.37～]描画する際の不透明度を指定する。0で完全透明、255で完全不透明。<br> 例：animation0.pattern0,overlay,101,700,0,0,--alpha,128</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__caption_seriko-redefine.html">SERIKOの旧定義と新定義について</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval,インターバル</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.option.html">animation\*.option,exclusive</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

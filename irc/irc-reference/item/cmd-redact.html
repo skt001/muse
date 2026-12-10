@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REDACT コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ REDACT コマンド</div></header>
+<h1>REDACT コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> REDACT<br>
+<strong>定義仕様:</strong> Message redaction<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/message-redaction">IRCv3: Message redaction</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>REDACT &lt;target&gt; &lt;msgid&gt; [&lt;reason&gt;]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>To redact a message, a client MUST negotiate the <code>draft/message-redaction</code>
+capability and send a <code>REDACT</code> command to a target nickname or channel.
+The command is defined as follows:</p>
+
+<p>Where <code>&lt;msgid&gt;</code> is the id of the message to be redacted, which MUST be a
+<code>PRIVMSG</code>, <code>NOTICE</code>, or <code>TAGMSG</code>.</p>
+<p>An optional <code>&lt;reason&gt;</code> MAY be provided. As the last parameter, it MAY contain spaces.
+If the client is authorised to delete the message, the server:</p>
+<ul>
+ <li>SHOULD forward this <code>REDACT</code>, with an appropriate prefix, to the target
+recipients that have negotiated the <code>draft/message-redaction</code> capability, in the
+same way as PRIVMSG messages.</li>
+ <li>MUST not forward this <code>REDACT</code> to target recipients that have not negotiated
+this capability (see “Fallback” below)</li>
+</ul>
+<h2>使用例</h2>
+<pre>REDACT &lt;target&gt; &lt;msgid&gt; [&lt;reason&gt;]</pre>
+<pre>C: PRIVMSG #channel :an example
+S: @msgid=123 :nick!u@h PRIVMSG #channel :an example
+C: REDACT #channel 123 :bad example
+S: :nick!u@h REDACT #channel 123 :bad example</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-message-redaction.html">Message redaction</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-monitor.html">MONITOR コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-rename.html">RENAME コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-redact.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シェル | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ シェル</div>
+</header>
+<h1>シェル <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/shell.md">manual/shell.md</a></div>
+<h2>書式</h2>
+<div class="syntax">シェル</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>シェルフォルダのファイルは以下の通り。</p>
+<pre><code class="language-filetree">+-(myghost)
+　　+-shell
+　　　　+-master
+　　　　　　+-descript.txt
+　　　　　　+-readme.txt
+　　　　　　+-surface*.png
+　　　　　　+-surface*.pna
+　　　　　　+-(element).png
+　　　　　　+-(element).pna
+　　　　　　+-surfaces.txt
+　　　　　　+-surfaces**.txt （SSPのみ）
+　　　　　　+-alias.txt（旧仕様）
+　　　　　　+-thumbnail.png
+　　　　　　+-makoto.dll
+　　　　　　+-surfacetable.txt (SSPのみ)
+　　　　　　+-menu_background.png
+　　　　　　+-menu_foreground.png
+　　　　　　+-menu_sidebar.png</code></pre>
+<p>※menu_background.png、menu_foreground.png、menu_sidebar.pngについては「<a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a>」のページへ。</p>
+<ul>
+<li><strong><a href="../category/descript__shell.html">descript.txt</a></strong>: シェルを識別し、基本的な設定を行うためのファイル。 テキスト内の記載事項は<a href="../category/descript__shell.html">リンク先</a>を参照。</li>
+<li><strong>readme.txt</strong>: シェル製作者が配布元などを記載するためのもの。 省略可能だが、用意しておくと、インストール時やベースウェアのメニューなどから参照できる。 特にゴースト作者とシェル作者が異なるような場合には、なるべく用意されることが望ましい。</li>
+<li>**surface\*.png**: サーフェスファイル。 デスクトップに表示される絵。 画像サイズ、色数に制限は無い。 ファイル形式はPNG<a href="../item/manual__shell.html#シェル">※</a>。 画像左上の1ドット(座標0,0)と同色の領域は透過色（抜き色）とされ、表示上透過される。 サーフェスの番号は<a href="../item/descript__shell-surfaces__surface-brace__caption_standarddef.html">ある程度の標準的な割り振り</a>があるものの、基本的には自由。 ただし、surface0とsurface10は必須（SSPの場合推奨だが必須ではない）とされる。 そのためたとえキャラクター一人のゴーストであっても、surface10.pngとして単色塗りつぶしの画像を用意するなどの必要がある。 サーフェス番号はベースウェアがMATERIA（embryo、本家の伺か）なら0～8192まで。 その他のベースウェアは制限なし。 SSP 2.7.38以降では、surface\*.pngにアニメGIF/APNG/WebPアニメを指定すると、SERIKO定義を書かなくてもアニメーションする。</li>
+<li>**surface\*.pna**: サーフェスのアルファチャンネル定義ファイル。<p>グレースケール（黒：透明←→不透明：白）のpng画像の拡張子部分pnaにリネームしたもの。
+サーフェス番号と同じ番号のpnaファイルを置くことによってサーフェスの半透明化ができる。</p>
+<table><thead><tr><th><img src="../assets/image/surface0_png1.jpg" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_pna.jpg" alt="" loading="lazy"></th><th>→</th><th><img src="../assets/image/surface0_png2.jpg" alt="" loading="lazy"></th></tr></thead><tbody><tr><td>surface0.png</td><td></td><td>surface0.pna</td><td></td><td>デスクトップの表示</td></tr></tbody></table>
+<p>透過が完全でない場所は当たり判定が発生する。
+またWindows9xや非常に古いグラフィックボードなど、非対応環境ではpnaは無視される。
+なおSSPでは、<a href="../item/descript__shell__descript-txt__seriko.use_self_alpha.html">設定</a>によりpng自体のアルファチャンネル（透明度情報）を使用するようにもできる。</p></li>
+<li><strong>(element).png</strong>: <a href="../item/descript__shell-surfaces__surface-brace__element-star.html">element</a>仕様によって、任意名のPNG画像<a href="../item/manual__shell.html#シェル">※</a>をパーツとして合成し、一つのsurfaceとして扱う事ができる。そのためのパーツ用画像。 ※(element)の部分を好きな名前に読み換えてよい。何枚でも使用可能で、当然なくてもよい。 SSP 2.7.38以降では、surfaces.txtのelement定義にアニメGIF/APNG/WebPアニメを指定すると、SERIKO定義を書かなくてもアニメーションする。 詳しくは後述の「surfaces.txt」も参照。</li>
+<li><strong>(element).pna</strong>: 各element合成用パーツ画像ごとのpna。</li>
+<li><strong><a href="../category/descript__shell-surfaces.html">surfaces.txt</a></strong>: サーフェスのID割り当て、レイヤー合成、アニメーション、当たり判定などを定義するファイル。 定義内容については<a href="../category/descript__shell.html">surfaces.txt</a>参照。 アニメーション、着せ替えについてはアニメーションを参照。</li>
+<li><strong><a href="../category/descript__shell-surfaces.html">surfaces\*\*.txt</a></strong>: SSP専用。 \<em>\</em>には任意の文字列を与えてよい。 2.01系以降でsurfaces2.txtの名前に対応し、任意の文字列がつけられるようになったのは2.2.57以降。 機能は<code>surfaces.txt</code>と同じ。 互換性を維持しつつSSP専用の機能を使うためのもの。 このファイルは省略可能。必要な部分のみを追記する形でも問題ない。</li>
+<li><strong><a href="../item/descript__shell-surfaces__surface-alias-brace__caption_aliastxt.html">alias.txt</a></strong>: 旧仕様。sakura(kero).aliasブレスを記述するためのテキストファイル。 現在はsurfaces.txtに機能が統合されている。</li>
+<li><strong>thumbnail.png</strong>: メニューツリーでシェルの選択時に表示されるサムネイル。 使用可能な画像形式はpngもしくはjpg。 pngをpnrにリネームすると画像左上の1ドット(座標0,0)と同色が透過される。 このファイルは省略可能。</li>
+<li><strong><a href="../item/manual__translator.html">makoto.dll</a></strong>: トランスレート機能を使うためのもの。 <a href="../item/manual__ghost.html">ゴースト側</a>に用意できるものと同じ。詳しくは<a href="../item/manual__translator.html">リンク先</a>を参照。 このファイルは省略可能。</li>
+<li><strong><a href="../category/descript__shell-surfacetable.html">surfacetable.txt</a></strong>: SSP専用。 SSP開発用パレットの「サーフィステスト」機能や、そのほかのシェル作成支援ユーティリティでの利用を目的としたサーフェス内容の定義ファイル。 詳しくは<a href="../category/descript__shell-surfacetable.html">リンク先</a>を参照。 このファイルは省略可能。</li>
+</ul>
+<div class="admonition admonition-tip"><p class="admonition-title">ヒント</p><ul>
+<li><strong><a href="../item/manual__shell.html#シェル">※1</a>,<a href="../item/manual__shell.html#シェル">※2</a></strong>: SSPでは暗号化PNG(DAP/DDP/DFP/DGP)・GIF（非アニメ）・JPEG・BMPも使用可能だが、<em>非推奨</em>。 過去互換の為読み込みは可能だが、今後追加される機能や仕様についてPNG以外の形式がサポートされる保証はない。 また現時点でも、PNG以外の全形式で透明度仕様（pnaおよび<a href="../item/descript__shell__descript-txt__seriko.use_self_alpha.html">seriko.use_self_alpha</a>）が利用不可であるし、JPEGについては圧縮によって色がずれやすいため透過色と相性が悪いという弊害もある。</li>
+</ul></div>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a> <span class="count">ファイル構成</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_standarddef.html">サーフェスIDの割り振り</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__shell__descript-txt__seriko.use_self_alpha.html">seriko.use_self_alpha,値</a> <span class="count">descript.txt</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__element-star.html">element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...)</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-alias-brace__caption_aliastxt.html">alias.txt</a> <span class="count">設定ファイル</span></li><li><a href="../item/manual__translator.html">トランスレータ</a> <span class="count">ファイル構成</span></li><li><a href="../item/manual__ghost.html">ゴースト</a> <span class="count">ファイル構成</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__ghost.html">ゴースト</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__owner-draw-menu.html">オーナードローメニュー</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

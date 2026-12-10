@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Extended Ban | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Account Extended Ban</div></header>
+<h1>Account Extended Ban <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/account-extban<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/account-extban">IRCv3: Account Extended Ban</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>S: :irc.ircv3.net 005 alice EXTBAN=$,ARar ACCOUNTEXTBAN=R :are supported by this server
+...
+S: @account=bob :bob_!~bob1@example.org PRIVMSG #chat :I am bad
+C: MODE #chat +b $R:bob</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021-2022 June McEnroe &lt;june@causal.agency&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>The <a href='/specs/extensions/account-notify'>account-notify</a>, <a href='/specs/extensions/account-tag'>account-tag</a> and <a href='/specs/extensions/extended-join'>extended-join</a> specifications allow clients to much more easily know the account names of logged in users.
+The <a href="../item/isupport-extban.html">EXTBAN</a> ISUPPORT token indicates the types of extended ban masks that the server supports, but not their meanings.
+This specification allows clients to construct ban masks for accounts by indicating which extended ban type matches account names.</p>
+     <h2>
+          The <code>ACCOUNTEXTBAN</code> ISUPPORT token 
+     </h2>
+<p>Servers publishing the <code>ACCOUNTEXTBAN</code> <a href="../item/feature-advertisement.html">ISUPPORT</a> token allow clients to construct ban masks matching account names.
+Servers publishing the <code>ACCOUNTEXTBAN</code> token MUST also publish the <code>EXTBAN</code> token.
+The value of the <code>ACCOUNTEXTBAN</code> token is a comma-separated list of names for the extended ban type which matches account names.
+Servers MUST support matching exact account names.
+Servers MAY support matching account masks and other server-specific extensions.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>Example with the <a href='/specs/extensions/account-tag'>account-tag</a> capability enabled:</p>
+
+<p>Example with long extban names:</p>
+
+   <p>Software supporting account-extban: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://birc.app">bIRC</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a></p>
+<h2>使用例</h2>
+<pre>S: :irc.ircv3.net 005 alice EXTBAN=~,a ACCOUNTEXTBAN=a,account :are supported by this server
+...
+C: MODE #chat +b ~account:bob</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/isupport-extban.html">EXTBAN パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/feature-advertisement.html">Feature Advertisement（機能広告）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/isupport-accountextban.html">ACCOUNTEXTBAN パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-deprecated-tls.html">tls Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-account-notify.html">account-notify Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-account-extban.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

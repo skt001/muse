@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Format（メッセージ書式） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Message Format（メッセージ書式）</div></header>
+<h1>Message Format（メッセージ書式） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#message-format">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  message         ::= [&#x27;@&#x27; &lt;tags&gt; SPACE] [&#x27;:&#x27; &lt;source&gt; SPACE] &lt;command&gt; &lt;parameters&gt; &lt;crlf&gt;
+  SPACE           ::=  %x20 *( %x20 )   ; space character(s)
+  crlf            ::=  %x0D %x0A        ; &quot;carriage return&quot; &quot;linefeed&quot;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>An IRC message is a single line, delimited by a pair of <code>CR</code> <code>('\r', 0x0D)</code> and <code>LF</code> <code>('\n', 0x0A)</code> characters.</p>
+
+<ul>
+  <li>When reading messages from a stream, read the incoming data into a buffer. Only parse and process a message once you encounter the <code>\r\n</code> at the end of it. If you encounter an empty message, silently ignore it.</li>
+  <li>When sending messages, ensure that a pair of <code>\r\n</code> characters follows every single message your software sends out.</li>
+</ul>
+<p>Messages have this format, as rough ABNF:</p>
+<p>The specific parts of an IRC message are:</p>
+
+<ul>
+  <li>
+<strong>tags</strong>: Optional metadata on a message, starting with <code>('@', 0x40)</code>.</li>
+  <li>
+<strong>source</strong>: Optional note of where the message came from, starting with <code>(':', 0x3A)</code>.</li>
+  <li>
+<strong>command</strong>: The specific command this message represents.</li>
+  <li>
+<strong>parameters</strong>: If it exists, data relevant to this specific command.</li>
+</ul>
+
+<p>These message parts, and parameters themselves, are separated by one or more ASCII SPACE characters <code>(' ', 0x20)</code>.</p>
+
+<p>Most IRC servers limit messages to 512 bytes in length, including the trailing <code>CR-LF</code> characters. Implementations which include <a href="https://ircv3.net/specs/extensions/message-tags.html">message tags</a> need to allow additional bytes for the <strong>tags</strong> section of a message; clients must allow 8191 additional bytes and servers must allow 4096 additional bytes.</p>
+<p>The following sections describe how to process each part, but here are a few complete example messages:</p>
+<h2>使用例</h2>
+<pre>  :irc.example.com CAP LS * :multi-prefix extended-join sasl
+
+  @id=234AB :dan!d@localhost PRIVMSG #chan :Hey what&#x27;s up!
+
+  CAP REQ :sasl</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li><li><a href="../item/diff-message-format.html">メッセージ書式の違い</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/core-tags-syntax.html">Tags（メッセージタグの書式）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/message-format.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

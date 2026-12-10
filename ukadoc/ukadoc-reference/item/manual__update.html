@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ネットワーク更新 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ ネットワーク更新</div>
+</header>
+<h1>ネットワーク更新 <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/update.md">manual/update.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ネットワーク更新</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ネットワーク更新のための設定などは「<a href="../item/dev__update.html">ネットワーク更新への対応</a>」のページを参照。</p>
+<p>ネットワーク更新に関係するファイルの配置は以下の通り。</p>
+<ul>
+<li><strong>ゴーストの場合</strong>:<pre><code class="language-filetree">  +-(myghost)
+  　　+-ghost
+  　　+-shell
+  　　+-updates2.dau
+  　　+-updates.txt
+  　　+-delete.txt
+  　　+-delete1.txt (SSPのみ・delete[数字].txtを認識可)
+  　　+-developer_options.txt (SSPのみ)
+  　　+-readme.txt
+  　　+-thumbnail.png</code></pre></li>
+<li><strong>(SSPのみ)追加シェルをネットワーク更新に対応させる場合</strong>:<pre><code class="language-filetree">  +-(myshell)
+  　　+-ghost
+  　　+-shell
+  　　+-updates2.dau
+  　　+-updates.txt
+  　　+-delete.txt
+  　　+-delete1.txt (SSPのみ・delete[数字].txtを認識可)
+  　　+-developer_options.txt
+  　　+-readme.txt
+  　　+-thumbnail.png</code></pre></li>
+<li><strong>(SSPのみ)バルーンをネットワーク更新に対応させる場合</strong>:<pre><code class="language-filetree">  +-(myballoon)
+  　　+-updates2.dau
+  　　+-updates.txt
+  　　+-delete.txt
+  　　+-delete1.txt (SSPのみ・delete[数字].txtを認識可)
+  　　+-developer_options.txt
+  　　+-descript.txt
+  　　+-balloons*s.txt
+  　　+-balloonk*s.txt
+  　　+-readme.txt
+  　　+-balloons*.png
+  　　+-balloonk*.png
+  　　:
+  　　:</code></pre>
+<p>他、プラグイン、ヘッドラインなども同様に、そのフォルダ内に設置すればよい。</p></li>
+<li><strong>updates2.dau</strong>: 更新対象とするファイルのMD5ハッシュ値などが列挙されたファイル。 ネットワーク更新で、サーバにあるファイルと実際にダウンロードされたファイルの間で、ファイルが破損・改竄などされていないかを検出する目的で用いられる。 普通ベースウェアの機能を用いるなどして作成するもので、人が編集する必要はない。 作成手順などは「<a href="../item/dev__update.html">ネットワーク更新への対応</a>」のページを参照</li>
+<li><strong>updates.txt</strong>: updates2.dauとほぼ同じ意味を果たすもの。どちらか一方があればよい（両方あっても問題ない）。 書式が多少異なるほか、拡張子制限でdauがアップロードできない等の問題を回避できる。</li>
+<li><strong><a href="../category/descript__install__delete.txt.html">delete.txt</a></strong>: ファイルの削除設定ファイル。 サーバ上でupdates2.dauと同じ位置に配置する。 不要になったファイルが肥大するのを防ぐなどの目的で使う。 書式など詳しくは<a href="../category/descript__install__delete.txt.html">リンク先</a>を参照。</li>
+<li><strong><a href="../category/descript__install__developer_options.txt.html">developer_options.txt</a></strong>: SSPのみ。 updates2.dauを作成したい位置（一番上のディレクトリ）に配置する。 SSPでupdates2.dau（updates.txt）を作る場合に、対象に含めないファイルなどを指定するためのファイル。 サーバ上にアップロードする必要はない（自身を除外ファイルに指定するなどで可能）が、あっても害はないので、ユーザが再度narにしなおすなどの状況を考えつつ自由に。 書式など詳しくは<a href="../category/descript__install__developer_options.txt.html">リンク先</a>を参照。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/dev__update.html">ネットワーク更新への対応</a> <span class="count">HowTo</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__install.html">インストール</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: <a href="../item/manual__translator.html">トランスレータ</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metadata Query | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ctcp.html">CTCP</a> ／ Metadata Query</div></header>
+<h1>Metadata Query <span class="tag">[CTCP]</span></h1>
+<div class="meta"><strong>分類:</strong> CTCP<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/ctcp">Modern IRC: CTCP</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  :dx PRIVMSG SaberUK :\x01VERSION\x01
+  :SaberUK NOTICE dx :\x01VERSION Your Mother 6.9\x01</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>This type of CTCP is used to provide <em>static</em> information about the target client, user or connection.</p>
+
+<p>This CTCP takes the form of a query and a response (as a <code>PRIVMSG</code> and <code>NOTICE</code>, respectively). Due to how bouncers interact with multiple clients, there may sometimes be multiple responses to queries.</p>
+
+<p>Metadata queries MUST NOT require the recipient to implement any side effects (beyond sending the reply itself); if a CTCP message causes side effects by design, it should be categorized as an <a href="https://modern.ircdocs.horse/#extended-query">extended query</a> instead.</p>
+
+<p><strong>Example:</strong></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/ctcp.html">CTCP</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ctcp-dcc.html">DCC</a></span><span><a href="../category/ctcp.html">目次へ</a></span><span>次: <a href="../item/ctcp-extended-query.html">Extended Query</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ctcp-metadata-query.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

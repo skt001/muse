@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>react client tag | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ react client tag</div></header>
+<h1>react client tag <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/client-tags/react<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/client-tags/react">IRCv3: react client tag</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>+draft/react=&lt;reaction&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2016 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the
+unprefixed <code>+react</code> or <code>+unreact</code> tag names. Instead, implementations SHOULD use the
+<code>+draft/react</code> and <code>+draft/unreact</code> tag names to be interoperable with other software
+implementing a compatible work-in-progress version.</p>
+<p>The final version of the specification will use unprefixed tag names.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification defines client-only message tags to indicate reactions and unreactions to other messages</p>
+     <h2>
+          Motivation 
+     </h2>
+<p>This tag provides a means of communicating with context-sensitive, potentially non-textual reactions. It allows chat participants to respond to each other with text, symbols, emoticons, or emoji that don’t necessarily appear as full messages, but instead as lightweight annotations, displayed adjacent to a parent message.</p>
+<p>While most IRC users do not expect messages to be removable, reactions are meant to be sent quickly, changed based on opinion and removed if sent accidentally. For this reason, it is common for implementations of emoji reactions in other protocols to allow an unreaction feature.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Dependencies 
+     </h3>
+<p>Clients wishing to use this tag MUST negotiate the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capability with the server. Additionally, this tag MUST be used in conjunction with the <a href='/specs/client-tags/reply'><code>+reply</code></a> client tag.</p>
+     <h3>
+          Format 
+     </h3>
+<p>The react tag is sent by a client with the client-only prefix <code>+</code>. The value has no restrictions.</p>
+
+<p>The unreact tag is sent by a client with the client-only prefix <code>+</code>. The value has no restrictions.</p>
+
+<p>These tags MAY be attached to an empty message.</p>
+<p>The <code>+draft/react</code> and <code>+draft/unreact</code> tags MUST NOT both be attached to a single message.</p>
+     <h2>
+          Client implementation considerations 
+     </h2>
+<p>This section is non-normative</p>
+<p>When reactions are sent as empty messages, they may not be visible to clients that don’t support them. This may be the desired outcome, since they’re intended as lightweight responses whose meaning might be lost when detached from their parent context. They may also be numerous and take up more room in the message history than intended by the sender.</p>
+<p>However, reactions might also create their own context, sparking further conversation, so it might make sense to display them as a full message body.</p>
+<p>Clients might wish to enable a preference to allow their users to choose whether they want to send reactions as tag-only or duplicated in the message body.</p>
+<p>Other reasons for users not to see a reaction might include:</p>
+<ul>
+ <li>Server-side filtering or moderation</li>
+ <li>Archived message history being viewed in a client without all subsequent replies</li>
+</ul>
+     <h3>
+          Value restrictions 
+     </h3>
+<p>This specification doesn’t define any restrictions on what can be sent as the reaction value. Clients might wish to apply their own restrictions for which values are allowed to be sent or received. For instance, a byte limit may be appropriate, or white/blacklists.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>In this example, a <code>TAGMSG</code> is sent to a channel with an ID provided by the server. A client sends a reaction reply to this message and the server sends an echo-message back to the client.</p>
+
+<p>An example of an emoticon reaction</p>
+
+<p>An example of an emoji reaction</p>
+
+<p>An example of a reaction sent as a <code>PRIVMSG</code> with an additional message body</p>
+
+<p>An example of a reaction and unreaction sent as a <code>TAGMSG</code>s</p>
+
+   <p>Software supporting +draft/react: <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>+draft/unreact=&lt;reaction&gt;</pre>
+<pre>S: @msgid=123 :nick!user@host PRIVMSG #channel :Hello!
+C: @+reply=123;+draft/react=lol TAGMSG #channel
+S: @msgid=456;+reply=123;+draft/react=lol :nick2!user2@host2 TAGMSG #channel</pre>
+<pre>C: @+reply=123;+draft/react=:) TAGMSG #channel</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/tag-plus-draft-react.html">@+draft/react タグ</a> <span class="count">メッセージタグ</span></li><li><a href="../item/tag-plus-draft-unreact.html">@+draft/unreact タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-client-tags-channel-context.html">channel-context client tag</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-client-tags-reply.html">reply client tag</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-client-tags-react.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

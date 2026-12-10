@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAORI/1.0の概要 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ SAORI/1.0の概要</div>
+</header>
+<h1>SAORI/1.0の概要 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/saori.md">spec/saori-ex/saori.md</a></div>
+<h2>書式</h2>
+<div class="syntax">SAORI/1.0の概要</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>SAORI/1.0の正しい定義は原典（外部サイト）を参照してください。ここではこのページを読むのに必要な部分だけを簡単にまとめます。</p>
+<h3 id="要求">要求</h3>
+<pre><code>EXECUTE SAORI/1.0
+Charset: UTF-8
+Sender: 呼び出し元の名前
+SecurityLevel: Local
+Argument0: 1つ目の引数
+Argument1: 2つ目の引数</code></pre>
+<p>改行はCR+LF、空行で終わります。引数は<code>Argument0</code>から番号順に並べます。値が空の引数も、その位置の引数として数えます。<br>
+<code>Charset</code>は要求の文字コードで、応答も同じ文字コードで返ります。<br>
+機能の有無の確認には<code>GET Version SAORI/1.0</code>を使います。</p>
+<h3 id="応答">応答</h3>
+<pre><code>SAORI/1.0 200 OK
+Charset: UTF-8
+Result: 結果
+Value0: 複数の値を返すときの1つ目</code></pre>
+<ul>
+<li><strong>200 OK</strong>: 成功。<code>Result</code>が結果。複数の値を返すときは<code>Value0</code>、<code>Value1</code>…にも入ります。</li>
+<li><strong>204 No Content</strong>: 成功しましたが、返す値はありません（結果が空文字列です）。</li>
+<li><strong>400 Bad Request</strong>: 呼び出し方の誤り。</li>
+<li><strong>500 Internal Server Error</strong>: 処理の失敗。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__chapter0.html">SAORI over DirectSSTP</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__directsstp.html">SAORI over DirectSSTP</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keep-alive | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__sstp.html">SSTP/1.x</a> ／ keep-alive</div>
+</header>
+<h1>keep-alive <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SSTP/1.x<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/sstp/keepalive.md">spec/sstp/keepalive.md</a></div>
+<h2>書式</h2>
+<div class="syntax">keep-alive</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>SSP 2.9.03以降、(Socket) SSTPでもHTTPと同様のkeep-aliveにより、1本のTCP接続で複数のリクエストを続けて送ることができます [SSP 2.9.03]。<br>
+接続確立の手間を省けるので、短い間隔で何度もSSTPを送るクライアントに向いています。</p>
+<ul>
+<li>requestに <code>Connection: keep-alive</code> ヘッダを付けたときだけ接続が維持されます(HTTP/1.0と同じ明示指定方式)。付けなければ従来どおり応答後に切断され、応答の内容も従来と変わりません。</li>
+<li>SSTP/1.xのみが対象です。それ以外のバージョンではConnectionヘッダは無視され、常に切断されます。</li>
+<li>Direct SSTPは接続の概念が無いため対象外です。SSTP over HTTPはHTTP側のkeep-aliveの規則に従います(<a href="../item/spec__sstp__http.html">SSTP over HTTP</a>参照)。</li>
+<li>requestにConnectionヘッダがあった場合、responseにも必ずConnectionヘッダが付きます。<br> <code>Connection: keep-alive</code> と <code>Keep-Alive: timeout=秒数</code> が返れば接続は維持されています。<br> <code>Connection: close</code> が返った場合は応答後に切断されます(同時に維持できる接続数の上限に達した場合など)。</li>
+<li>接続が維持される応答では、追加データがあれば必ずCharsetとContent-Lengthヘッダが付き、追加データの後ろに空行は付きません。追加データが無ければヘッダ直後の空行で終わります。<br> また、切断される従来の応答の末尾に付いていたゼロ終端(0x00)は送られません。応答の終わりは空行とContent-Lengthだけで判断してください。</li>
+<li>次のrequestは、前のresponseを受け取り終えてから送ってください(パイプライン非対応)。responseより先に次のrequestを送った場合、その応答で切断されることがあります。</li>
+<li>requestの末尾にゼロ終端などの余分なバイトを付けないでください。次のrequestの一部とみなされます。</li>
+<li>responseの後、Keep-Aliveのtimeoutで示された秒数(SSP 2.9.03では5秒)の間に次のrequestが無ければ、SSP側から切断されます。クライアントはいつ切断されても再接続して送り直せるようにしてください。</li>
+</ul>
+<h2>使用例</h2>
+<pre><code>EXECUTE SSTP/1.4
+Charset: UTF-8
+Sender: SSTPクライアント
+Command: GetVersion
+Connection: keep-alive</code></pre>
+<pre><code>SSTP/1.4 200 OK
+Charset: UTF-8
+Connection: keep-alive
+Keep-Alive: timeout=5
+Content-Length: 24
+
+追加データはここ</code></pre>
+<pre><code>SSTP/1.4 204 No Content
+Charset: UTF-8
+Connection: close</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__sstp.html">SSTP/1.x</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__sstp__direct.html">Direct SSTP</a></span><span><a href="../category/spec__sstp.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__req_res.html">request/response</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

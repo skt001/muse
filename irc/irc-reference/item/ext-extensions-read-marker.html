@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read marker | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Read marker</div></header>
+<h1>Read marker <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/read-marker<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/read-marker">IRCv3: Read marker</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>MARKREAD &lt;target&gt; [&lt;timestamp&gt;]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022 delthas &lt;delthas@dille.cc&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2022 Simon Ser &lt;contact@emersion.fr&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the unprefixed <code>read-marker</code> CAP name. Instead, implementations SHOULD use the <code>draft/read-marker</code> CAP name to be interoperable with other software implementing a compatible work-in-progress version. The final version of the specification will use unprefixed CAP names.</p>
+     <h2>
+          Description 
+     </h2>
+<p>This document describes the format of the <code>read-marker</code> extension. This enables several clients of the same user connected to a server or bouncer to tell each other about which messages have been read in each buffer (channel or query).</p>
+<p>This specification is intended for bouncers or servers providing chat history. It lets chat history providers know what messages a user has read, and provide that information to other clients that user has, so that they can adjust their behaviour accordingly (e.g. not send highlight notifications for messages that have already been read by the user). It’s a local read marker, not sent between different users.</p>
+<p>These read markers mean that the actual user has read the message. This specification is <em>not</em> about message delivery at the client socket level.</p>
+<p>The read markers sent by a user MUST NOT be disclosed to other users by the server without an explicit opt-in.</p>
+     <h2>
+          Implementation 
+     </h2>
+<p>The <code>read-marker</code> extension uses the <code>draft/read-marker</code> capability and introduces a new command, <code>MARKREAD</code>.</p>
+<p>The <code>draft/read-marker</code> capability MAY be negotiated, and affects which messages are sent by the server as specified below.</p>
+<p>Clients can know whether a user has already read newly received messages. For clients that display notifications about new messages or highlights, knowing when messages have been read can enable them to clear notifications for messages that were already read on another device.</p>
+<p>Clients never have to actively get the read timestamp because it is provided to them on join and as updated by the server, except for user targets where they have to request the initial read timestamp by sending a <code>MARKREAD</code> client get command.</p>
+     <h3>
+          <code>MARKREAD</code> Command 
+     </h3>
+<p>The <code>MARKREAD</code> command can be sent by both clients and servers.</p>
+<p>This command has the following general syntax:</p>
+
+<p>The <code>target</code> parameter specifies a single buffer (channel or nickname).</p>
+<p>The <code>timestamp</code> parameter, if specified, MUST be a literal <code>*</code>, or have the format <code>timestamp=YYYY-MM-DDThh:mm:ss.sssZ</code>, as in the <a href="https://ircv3.net/specs/extensions/server-time">server-time</a> extension.</p>
+     <h4>
+          <code>MARKREAD</code> client set command 
+     </h4>
+
+<p>When sent from a client, this command signals to the server that the last message read by the user, to the best knowledge of the client, has the specified timestamp. The timestamp MUST correspond to a previous message <code>time</code> tag. The timestamp MUST NOT be a literal <code>*</code>.</p>
+<p>The server MUST reply to a successful <code>MARKREAD</code> client set command using a <code>MARKREAD</code> server command, or using an error message. If the provided timestamp is older than the server’s stored value, the server MUST reply to the client with a <code>MARKREAD</code> command carrying the server’s stored value.</p>
+     <h4>
+          <code>MARKREAD</code> client get command 
+     </h4>
+
+<p>When sent from a client, this <code>MARKREAD</code> command requests the server about the timestamp of the last message read by the user.</p>
+<p>The server MUST reply to a successful <code>MARKREAD</code> get command using a <code>MARKREAD</code> server command, or using an error message.</p>
+     <h4>
+          <code>MARKREAD</code> server command 
+     </h4>
+<p>When sent from a server, the <code>MARKREAD</code> command signals to the client that the last message read by the user, to the best knowledge of the server, has the specified timestamp. In that case, the command has the following syntax:</p>
+
+<p>If there is no known last message read timestamp, the <code>timestamp</code> parameter is a literal <code>*</code>. Otherwise, it is the formatted timestamp of the last read message.</p>
+     <h4>
+          Command flows 
+     </h4>
+<p>The server sends a <code>MARKREAD</code> command to a client in the following cases.</p>
+<p>If the <code>draft/read-marker</code> capability is negotiated, after the server sends a server <code>JOIN</code> command to the client for a corresponding channel, the server MUST send a <code>MARKREAD</code> command for that channel. The command MUST be sent before the <code>RPL_ENDOFNAMES</code> reply for that channel following the <code>JOIN</code>.</p>
+<p>If the <code>draft/read-marker</code> capability is negotiated, after the last read timestamp of a target changes, the server SHOULD send a <code>MARKREAD</code> command for that target to all the clients of the user.</p>
+     <h4>
+          Read timestamp notes 
+     </h4>
+<p>The last read timestamp of a target MUST only ever increase. If a client sends a <code>MARKREAD</code> command with a timestamp that is below or equal to the current known timestamp of the server, the server MUST reply with a <code>MARKREAD</code> command with the newer, previous value that was stored and ignore the client timestamp.</p>
+     <h4>
+          Errors and Warnings 
+     </h4>
+<p>Errors are returned using the standard replies syntax.</p>
+<p>If the server receives a <code>MARKREAD</code> command with missing parameters, the <code>NEED_MORE_PARAMS</code> error code MUST be returned.</p>
+
+<p>If the selectors were invalid, the <code>INVALID_PARAMS</code> error code SHOULD be returned.</p>
+
+<p>If the read timestamp cannot be set or returned due to an error, the <code>INTERNAL_ERROR</code> error code SHOULD be returned.</p>
+
+     <h3>
+          Examples 
+     </h3>
+<p>Updating the read timestamp after the user receives and reads a message</p>
+
+<p>Getting the read timestamp automatically after joining a channel when the capability is negotiated</p>
+
+<p>Getting the read timestamp automatically for a channel without any set timestamp</p>
+
+<p>Asking the server about the read timestamp for a particular user</p>
+
+     <h2>
+          Implementation Considerations 
+     </h2>
+<p>Server implementations can typically store a per-target timestamp variable that stores the timestamp of the last read message. When it receives a new timestamp, it can clamp it between the last read timestamp and the current time, and broadcast the new value to all clients if it was changed.</p>
+<p>Client implementations can know when a user has read messages by using various techniques such as when the focus shifts to their window or activity, when the messages are scrolled, when the user is idle, etc. They should not assume that any message appended to the buffer is being read by the client right now, especially when the window does not have the focus or is not visible. It is indeed a best-effort value.</p>
+<p>Clients should typically only need to use the <code>MARKREAD</code> get client command to get the initial read timestamp of user buffers they open. They will automatically receive initial channels read timestamps and updates, as well as user target timestamp updates.</p>
+     <h2>
+          Security Considerations 
+     </h2>
+<p>Servers MUST NOT leak read markers sent by a user to other users, unless the user has explicitly opted in with an unspecified mechanism (e.g. separate extension or NickServ setting).</p>
+   <p>Software supporting draft/read-marker: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a></p>
+<h2>使用例</h2>
+<pre>MARKREAD &lt;target&gt; &lt;timestamp&gt;</pre>
+<pre>MARKREAD &lt;target&gt;</pre>
+<pre>MARKREAD &lt;target&gt; &lt;timestamp&gt;</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-markread.html">MARKREAD コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-draft-read-marker.html">CAP: draft/read-marker</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-pre-away.html">pre-away Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-sasl-3.1.html">IRCv3.1 SASL Authentication</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-read-marker.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

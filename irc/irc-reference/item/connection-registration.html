@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection Registration（接続登録） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Connection Registration（接続登録）</div></header>
+<h1>Connection Registration（接続登録） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#connection-registration">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Connection Registration（接続登録）</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Immediately upon establishing a connection the client must attempt registration, without waiting for any banner message from the server.</p>
+
+<p>Until registration is complete, only a limited subset of commands SHOULD be accepted by the server. This is because it makes sense to require a registered (fully connected) client connection before allowing commands such as <a href="../item/cmd-join.html"><code>JOIN</code></a>, <a href="../item/cmd-privmsg.html"><code>PRIVMSG</code></a> and others.</p>
+
+<p>The recommended order of commands during registration is as follows:</p>
+
+<ol>
+  <li><code>CAP LS 302</code></li>
+  <li><code>PASS</code></li>
+  <li>
+<code>NICK</code> and <code>USER</code>
+</li>
+  <li><a href="../item/cap-negotiation-concept.html">Capability Negotiation</a></li>
+  <li>
+<code>SASL</code> (if negotiated)</li>
+  <li><code>CAP END</code></li>
+</ol>
+
+<p>The commands specified in steps 1-3 should be sent on connection. If the server supports <a href="../item/cap-negotiation-concept.html">capability negotiation</a> then registration will be suspended and the client can negotiate client capabilities (steps 4-6). If the server does not support capability negotiation then registration will continue immediately without steps 4-6.</p>
+
+<ol>
+  <li>
+    <p>If the server supports capability negotiation, the <a href="../item/cmd-cap.html"><code>CAP</code></a> command suspends the registration process and immediately starts the <a href="../item/cap-negotiation-concept.html">capability negotiation</a> process. <code>CAP LS 302</code> means that the client supports <a href="https://ircv3.net/specs/extensions/capability-negotiation.html#cap-ls-version">version <code>302</code></a> of client capability negotiation. The registration process is resumed when the client sends <code>CAP END</code> to the server.</p>
+  </li>
+  <li>
+    <p>The <a href="../item/cmd-pass.html"><code>PASS</code></a> command is not required for the connection to be registered, but if included it MUST precede the latter of the <a href="../item/cmd-nick.html"><code>NICK</code></a> and <a href="../item/cmd-user.html"><code>USER</code></a> commands.</p>
+  </li>
+  <li>
+    <p>The <a href="../item/cmd-nick.html"><code>NICK</code></a> and <a href="../item/cmd-user.html"><code>USER</code></a> commands are used to set the user’s nickname, username and “real name”. Unless the registration is suspended by a <a href="../item/cmd-cap.html"><code>CAP</code></a> negotiation, these commands will end the registration process.</p>
+  </li>
+  <li>
+    <p>The client should request advertised capabilities it wishes to enable here.</p>
+  </li>
+  <li>
+    <p>If the client supports <a href="../item/cmd-authenticate.html">SASL authentication</a> and wishes to authenticate with the server, it should attempt this after a successful <a href="../item/cmd-cap.html"><code>CAP ACK</code></a> of the <code>sasl</code> capability is received and while registration is suspended.</p>
+  </li>
+  <li>
+    <p>If the server support capability negotiation, <a href="../item/cmd-cap.html"><code>CAP END</code></a> will end the negotiation period and resume the registration.</p>
+  </li>
+</ol>
+
+<p>If the server is waiting to complete a lookup of client information (such as hostname or ident for a username), there may be an arbitrary wait at some point during registration. Servers SHOULD set a reasonable timeout for these lookups.</p>
+
+<p>Additionally, some servers also send a <a href="../item/cmd-ping.html"><code>PING</code></a> and require a matching <a href="../item/cmd-pong.html"><code>PONG</code></a> from the client before continuing. This exchange may happen immediately on connection and at any time during connection registration, so clients MUST respond correctly to it.</p>
+
+<p>Upon successful completion of the registration process, the server MUST send, in this order:</p>
+
+<ol>
+  <li>
+<a href="../item/num-001-rpl_welcome.html"><code>RPL_WELCOME</code></a> <code>(001)</code>,</li>
+  <li>
+<a href="../item/num-002-rpl_yourhost.html"><code>RPL_YOURHOST</code></a> <code>(002)</code>,</li>
+  <li>
+<a href="../item/num-003-rpl_created.html"><code>RPL_CREATED</code></a> <code>(003)</code>,</li>
+  <li>
+<a href="../item/num-004-rpl_myinfo.html"><code>RPL_MYINFO</code></a> <code>(004)</code>,</li>
+  <li>at least one <a href="../item/num-005-rpl_isupport.html"><code>RPL_ISUPPORT</code></a> <code>(005)</code> numeric to the client.</li>
+  <li>The server MAY then send other numerics and messages.</li>
+  <li>The server SHOULD then respond as though the client sent the <a href="../item/cmd-lusers.html"><code>LUSERS</code></a> command and return the appropriate numerics.</li>
+  <li>The server MUST then respond as though the client sent it the <a href="../item/cmd-motd.html"><code>MOTD</code></a> command, i.e. it must send either the successful <a href="../item/cmd-motd.html">Message of the Day</a> numerics or the <a href="../item/num-422-err_nomotd.html"><code>ERR_NOMOTD</code></a> <code>(422)</code> numeric.</li>
+  <li>If the user has client modes set on them automatically upon joining the network, the server SHOULD send the client the <a href="../item/num-221-rpl_umodeis.html"><code>RPL_UMODEIS</code></a> <code>(221)</code> reply or a <a href="../item/cmd-mode.html"><code>MODE</code></a> message with the client as target, preferably the former.</li>
+</ol>
+
+<p>The first parameter of the <a href="../item/num-001-rpl_welcome.html"><code>RPL_WELCOME</code></a> <code>(001)</code> message is the nickname assigned by the network to the client. Since it may differ from the nickname the client requested with the <code>NICK</code> command (due to, e.g. length limits or policy restrictions on nicknames), the client SHOULD use this parameter to determine its actual nickname at the time of connection. Subsequent nickname changes, client-initiated or not, will be communicated by the server sending a <a href="../item/cmd-nick.html"><code>NICK</code></a> message.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li><li><a href="../item/diff-registration.html">接続登録手順の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/cmd-join.html">JOIN コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-privmsg.html">PRIVMSG コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-negotiation-concept.html">Capability Negotiation（能力交渉の概念）</a> <span class="count">基盤・書式・接続登録</span></li><li><a href="../item/cmd-cap.html">CAP コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-pass.html">PASS コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-nick.html">NICK コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-user.html">USER コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-authenticate.html">AUTHENTICATE コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-ping.html">PING コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-pong.html">PONG コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-lusers.html">LUSERS コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-motd.html">MOTD コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cmd-mode.html">MODE コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/s2s-structure.html">Server-to-Server Protocol Structure</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/feature-advertisement.html">Feature Advertisement（機能広告）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/connection-registration.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

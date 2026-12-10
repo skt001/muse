@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補足 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system.html">プロパティシステム</a> ／ 補足</div>
+</header>
+<h1>補足 <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>分類:</strong> プロパティシステム<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/note-1.md">list/propertysystem/property-system/note-1.md</a></div>
+<h2>書式</h2>
+<div class="syntax">補足</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="shiori-statusヘッダ">※SHIORI Statusヘッダ</h3>
+<p>複数がカンマ(,)区切りで返ったり、空が返る場合もある</p>
+<ul>
+<li><strong>talking</strong>: 現在スクリプトを実行中（喋り中）。</li>
+<li><strong>passive</strong>: passiveモード中（<code>\![enter,passivemode]</code>）。</li>
+<li><strong>induction</strong>: inductionモード中（<code>\![enter,inductionmode]</code>）。</li>
+<li><strong>timecritical</strong>: <code>\t</code>タグでロック中。</li>
+<li><strong>nouserbreak</strong>: nouserbreakモード中（<code>\![enter,nouserbreak]</code>）。</li>
+<li><strong>online</strong>: オンライン中（ヘッドラインデータ取得中や時刻あわせ中、自分自身のネットワーク更新中など）。</li>
+<li><strong>choosing</strong>: <code>\q</code>、<code>\__q</code>タグによる選択肢表示中。</li>
+<li><strong>minimizing</strong>: 最小化中（タスクトレイアイコン化中）。</li>
+<li><strong>opening(種類)</strong>: 入力ウィンドウ展開中。<br> 種類の部分にはcommunicate,input,teach,textarea,dialogのうち、開いている物がスラッシュ区切りで入る。<br> 例：opening(input/dialog)<br> ※SSP 2.3.97よりスラッシュ。それ以前はカンマ区切り<br> ※textareaはSSP 2.9.10から</li>
+<li><strong>balloon(情報)</strong>: バルーン表示中。<br> 情報の部分には(キャラID)=(バルーンID)の形式で表示中のバルーンが列挙される。バルーンIDは左右の区別はない(常に偶数)。<br> 例：balloon(0=2/1=0)<br> ※SSP 2.3.97よりスラッシュ。それ以前はカンマ区切り</li>
+</ul>
+<p>※Statusヘッダは、SHIORI毎に以下のようにも取得出来ます。</p>
+<ul>
+<li>華和梨……System.Request.Statusエントリ</li>
+<li>YAYA……status変数内</li>
+<li>里々……情報取得変数（Status）</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/propertysystem__property-system.html">プロパティシステム</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__currentghost.status.html">currentghost.status</a></span><span><a href="../category/propertysystem__property-system.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__currentghost.shelllist.html">currentghost.shelllist(シェル名/パス).汎用プロパティ名</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

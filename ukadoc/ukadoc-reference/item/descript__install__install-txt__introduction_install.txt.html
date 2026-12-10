@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>install.txt | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__install__install-txt.html">install.txt</a> ／ install.txt</div>
+</header>
+<h1>install.txt <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ install.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/install/install-txt/introduction_install.txt.md">descript/install/install-txt/introduction_install.txt.md</a></div>
+<h2>書式</h2>
+<div class="syntax">install.txt</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p><a href="../item/manual__install.html">ファイル構成「インストール」</a>のページも参考に。</p>
+<p>ゴースト、バルーン、シェル他の伺か/SSPコンテンツアーカイブ（.narなど）のインストール設定ファイル。 全てのアーカイブは解凍して手動でインストールする事もできるが、適切に設定されたinstall.txtの存在によって、インストーラ機能が有効になり、アーカイブのD&amp;Dなどの簡易な手段でのインストールが可能となる。</p>
+<h2>使用例</h2>
+<p>ゴーストの場合（バルーンやプラグインもtype部分を変えるだけでほぼ同じ）</p>
+<pre><code>charset,Shift_JIS
+name,凡例さん
+type,ghost
+directory,example</code></pre>
+<p>追加シェルの場合</p>
+<pre><code>charset,Shift_JIS
+name,凡例さんアルティメットフォーム
+type,shell
+directory,ultimate
+accept,凡例さん</code></pre>
+<p>ゴーストのサプリメント（追加ファイル）の場合</p>
+<pre><code>charset,Shift_JIS
+name,凡例さん猫化パッチ
+type,supplement
+accept,凡例さん</code></pre>
+<p>ゴーストにバルーンを同梱する場合</p>
+<pre><code>charset,Shift_JIS
+name,凡例さん
+type,ghost
+directory,example
+balloon.directory,example_balloon
+balloon.source.directory,balloon</code></pre>
+<p>※SSPのみ　複数インストール用パッケージの場合の最上位に置くもの<br>
+（同梱する各内容に置くinstall.txtは普通どおりの記述でよい）</p>
+<pre><code>charset,Shift_JIS
+name,凡例さんファミリー一括入居パッケージ
+type,package</code></pre>
+<p>charset指定は必ず1行目で行う（Shift_JISの場合省略可）。</p>
+<p>name、typeは必須。directoryもtypeがsupplementかpackage以外の場合は必須。<br>
+それ以外の項目は、必要に応じて指定する。</p>
+<p>追加シェルやサプリメントの場合、想定外のゴーストにインストールされる事を避けるためにaccept指定が利用できる。<br>
+特にサプリメントは予期せぬファイルの上書き破損事故の危険性があるためほぼ必須。<br>
+accept指定に用いるのはゴースト名ではなく<em>本体側名</em>であることに注意。</p>
+<p>SSPでは、バルーンやプラグインをゴーストかシェルに同梱させる場合、\*.directoryを利用する。<br>
+詳しくは<a href="../item/descript__install__install-txt__introduction_install_multi.html">「同時インストール」</a>を参照。</p>
+<p>なおnameは主に、<a href="../item/shiori-event__install__OnInstallComplete.html">インストール系SHIORI Event</a>のReferenceでの通知内容に用いられる。<br>
+ゴーストによってはこの情報を利用して、インストールされた直後の対象へ切り替えを実行できるような機能を備えている場合があるが、descript.txtにある実際のゴーストのnameとinstall.txtでの表記が異なると、その切り替えが正常に働かなくなるので注意。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/manual__install.html">インストール</a> <span class="count">ファイル構成</span></li><li><a href="../item/descript__install__install-txt__introduction_install_multi.html">同時インストール</a> <span class="count">設定ファイル</span></li><li><a href="../item/shiori-event__install__OnInstallComplete.html">OnInstallComplete</a> <span class="count">インストールイベント</span></li><li><a href="../category/descript__install__install-txt.html">install.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__headline__descript-txt__alwaysdisplay.html">alwaysdisplay,数値</a></span><span><a href="../category/descript__install__install-txt.html">目次へ</a></span><span>次: <a href="../item/descript__install__install-txt__introduction_install_multi.html">同時インストール</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

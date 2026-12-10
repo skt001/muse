@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnNetworkStatusChange | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__os-state.html">OS状態イベント</a> ／ OnNetworkStatusChange</div>
+</header>
+<h1>OnNetworkStatusChange <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> OS状態イベント<br>
+<strong>分類:</strong> SHIORI Event ／ OS状態イベント<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/os-state/OnNetworkStatusChange.md">list/shiori-event/os-state/OnNetworkStatusChange.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnNetworkStatusChange</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>onlineまたはoffline。</td></tr><tr><td><code>Reference1</code></td><td>現在居るマシンに割り当てられているIPアドレスのバイト値1区切りリスト。</td></tr><tr><td><code>Reference2</code></td><td>接続の種類。 [SSP 2.4.22]<br> cellular : 携帯回線もしくは通常のPPP(PPPoE等除く)<br> ethernet : Ethernet (有線LAN)<br> none : 接続なし<br> wifi : 無線LAN<br> wimax : WiMAX<br> other : その他不明<br> unknown : 検出に失敗</td></tr><tr><td><code>Reference3</code></td><td>接続回線のダウンロード側の最大通信速度を示す数値。単位はMBps。 [SSP 2.4.22]</td></tr><tr><td><code>Reference4</code></td><td>接続回線のダウンロード側の推定有効通信速度を示す数値。単位はMBps。 [SSP 2.5.26]<br> 通信統計が取得できない環境や、統計値が不正確な状態ではReference3と同じ値となる。</td></tr><tr><td><code>Reference5</code></td><td>接続回線が従量課金回線かどうかを通知する。 [SSP 2.6.15]<br> unknown : 未設定/不明<br> unrestricted : 完全使い放題<br> fixed : データ量の上限がある定額制<br> variable : 従量課金<br> Windwos 10/11で「従量制課金接続」を設定するとfixedになる。</td></tr></tbody></table>
+<h2>説明</h2>
+<p>ネットワーク接続状態が変わった際に発生。<br>
+起動直後のみNOTIFYで通知。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/shiori-event__os-state.html">OS状態イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__os-state__OnNetworkHeavy.html">OnNetworkHeavy</a></span><span><a href="../category/shiori-event__os-state.html">目次へ</a></span><span>次: <a href="../item/shiori-event__os-state__OnScreenSaverStart.html">OnScreenSaverStart</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

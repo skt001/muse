@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement） | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ 公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement）</div>
+</header>
+<h1>公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement） <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto_pkey.md">spec/saori-ex/internal_crypto/internal_crypto_pkey.md</a></div>
+<h2>書式</h2>
+<div class="syntax">公開鍵暗号（GenerateKeyPair / Sign / Verify / KeyAgreement）</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>署名の方式は次のとおり（名前のハイフン・アンダースコアの有無と大文字小文字は区別しない）。これ以外は400（<code>unsupported algorithm</code>）。<code>ed25519</code>～<code>ps512</code>は、それぞれJWT（JWS）のalgの<code>EdDSA</code> / <code>ES256</code> / <code>ES384</code> / <code>ES512</code> / <code>RS256</code> / <code>RS384</code> / <code>RS512</code> / <code>PS256</code> / <code>PS384</code> / <code>PS512</code>と同じ署名になる。[SSP 2.9.27] <code>es384</code> <code>es512</code> <code>rs384</code> <code>rs512</code> <code>ps384</code> <code>ps512</code>が加わった。</p>
+<ul>
+<li><strong>ed25519</strong>: Ed25519（RFC 8032）。署名は64バイト。</li>
+<li><strong>es256 / es384 / es512</strong>: ECDSA（es256はP-256 + SHA-256、es384はP-384 + SHA-384、es512はP-521 + SHA-512）。署名はr‖sで、64 / 96 / 132バイト（JWSと同じ形で、DER形式ではない。P-521のrとsは66バイトずつ）。</li>
+<li><strong>rs256 / rs384 / rs512</strong>: RSA（RSASSA-PKCS1-v1_5）+ SHA-256 / SHA-384 / SHA-512。</li>
+<li><strong>ps256 / ps384 / ps512</strong>: RSA（RSASSA-PSS）+ SHA-256 / SHA-384 / SHA-512。MGF1も同じハッシュ、ソルトはそのハッシュの長さ（32 / 48 / 64バイト。JWAのPS256 / PS384 / PS512と同じ）。</li>
+<li><strong>bip340</strong>: secp256k1のSchnorr署名（BIP-340。nostrのイベントの署名と同じ）。署名は64バイト。メッセージはハッシュせずにそのまま署名する（長さは自由。nostrではイベントのID（32バイト）を<code>--data-in=hex</code>で渡す）。鍵の渡し方はほかの方式と違う（下を参照）。</li>
+</ul>
+<p>鍵は1行のDERのbase64か、PEMで渡す。<a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a>は前者（秘密鍵はPKCS#8、公開鍵はSubjectPublicKeyInfo）を出力する。<br>
+PEMは改行を含みSAORIのヘッダに書けないので、改行を空白にしたもの（または改行を除いて1行にしたもの）を渡してください。<code>-----BEGIN</code>で始まればPEMとして、<code>-----BEGIN ...-----</code>と<code>-----END</code>の間をbase64として読む。<br>
+秘密鍵はPKCS#8（<code>PRIVATE KEY</code>）のほか、RSAはPKCS#1（<code>RSA PRIVATE KEY</code>）、ECDSAはSEC1（<code>EC PRIVATE KEY</code>）も読める。パスワードで暗号化された秘密鍵は読めない。公開鍵はSubjectPublicKeyInfo（<code>PUBLIC KEY</code>）である。<br>
+RSAの鍵は2048～4096ビット、ECDSAの鍵は方式の曲線（es256はP-256、es384はP-384、es512はP-521）だけである。読めない鍵・種類や大きさが方式に合わない鍵は400（<code>invalid key</code>）。</p>
+<p><strong><code>bip340</code>は、DER / PEMではなく生の値</strong>である。秘密鍵は32バイト、公開鍵はx座標だけの32バイト（BIP-340の形。nostrの公開鍵と同じ）で、既定の形式は<code>hex</code>である。<code>--key-in=</code>で読み方を変えられる（<code>--key-in=bech32</code>なら<code>nsec1...</code> / <code>npub1...</code>をそのまま渡せる）。<br>
+長さが違う鍵、0や位数以上の秘密鍵は400（<code>invalid key</code>）。<code>--key-in=</code>は<code>bip340</code>でだけ使える（ほかの方式で付けると400 <code>invalid parameter</code>）。</p>
+<p><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.KeyAgreement.html">KeyAgreement</a>の鍵（<code>secp256k1</code> <code>x25519</code> <code>p256</code>）も、同じく生の値である（形は<code>KeyAgreement</code>の説明を参照）。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a> <span class="count">internal_crypto</span></li><li><a href="../item/spec__saori-ex__internal_crypto__internal_crypto.KeyAgreement.html">KeyAgreement</a> <span class="count">internal_crypto</span></li><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.TOTP.html">TOTP</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.GenerateKeyPair.html">GenerateKeyPair</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

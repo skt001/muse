@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE コマンド（RFC のみ） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ TRACE コマンド（RFC のみ）</div></header>
+<h1>TRACE コマンド（RFC のみ） <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>RFC 1459 の節:</strong> 4.3.6 Trace message<br>
+<strong>RFC 2812 の節:</strong> 3.4.8 Trace message<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Command: TRACE
+Parameters: [&lt;server&gt;]
+Command: TRACE
+Parameters: [ &lt;target&gt; ]</pre></div>
+<h2>引数</h2>
+<ul><li><code>[ &lt;target&gt; ]</code></li><li><code>[&lt;server&gt;]</code></li></ul>
+<h2>説明</h2>
+<h4>RFC 1459 の記述</h4><p>TRACE command is used to find the route to specific server. Each server that processes this message must tell the sender about it by sending a reply indicating it is a pass-through link, forming a chain of replies similar to that gained from using &quot;traceroute&quot;. After sending this reply back, it must then send the TRACE message to the next server until given server is reached. If the &lt;server&gt; parameter is omitted, it is recommended that TRACE command send a message to the sender telling which servers the current server has direct connection to.</p>
+<p>If the destination given by &quot;&lt;server&gt;&quot; is an actual server, then the destination server is required to report all servers and users which are connected to it, although only operators are permitted to see users present. If the destination given by &lt;server&gt; is a nickname, they only a reply for that nickname is given.</p>
+<h4>RFC 2812 の記述</h4><p>TRACE command is used to find the route to specific server and information about its peers. Each server that processes this command MUST report to the sender about it. The replies from pass-through links form a chain, which shows route to destination. After sending this reply back, the query MUST be sent to the next server until given &lt;target&gt; server is reached.</p>
+<p>TRACE command is used to find the route to specific server. Each server that processes this message MUST tell the sender about it by sending a reply indicating it is a pass-through link, forming a chain of replies. After sending this reply back, it MUST then send the TRACE message to the next server until given server is reached. If the &lt;target&gt; parameter is omitted, it is RECOMMENDED that TRACE command sends a message to the sender telling which servers the local server has direct connection to.</p>
+<p>If the destination given by &lt;target&gt; is an actual server, the destination server is REQUIRED to report all servers, services and operators which are connected to it; if the command was issued by an operator, the server MAY also report all users which are connected to it. If the destination given by &lt;target&gt; is a nickname, then only a reply for that nickname is given. If the &lt;target&gt; parameter is omitted, it is RECOMMENDED that the TRACE command is parsed as targeted to the processing server.</p>
+<p>Wildcards are allowed in the &lt;target&gt; parameter.</p>
+<h2>使用例</h2>
+<pre>TRACE *.oulu.fi                 ; TRACE to a server matching *.oulu.fi</pre>
+<pre>TRACE *.oulu.fi                 ; TRACE to a server matching
+                                   *.oulu.fi</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/appendix-obsolete-commands.html">Obsolete Commands（付録）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-server.html">SERVER コマンド（RFC のみ）</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-summon.html">SUMMON コマンド（RFC のみ）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-trace.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISON コマンド（RFC のみ） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ ISON コマンド（RFC のみ）</div></header>
+<h1>ISON コマンド（RFC のみ） <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>RFC 1459 の節:</strong> 5.8 Ison message<br>
+<strong>RFC 2812 の節:</strong> 4.9 Ison message<br>
+<strong>出典:</strong> <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Command: ISON
+Parameters: &lt;nickname&gt;{&lt;space&gt;&lt;nickname&gt;}
+Command: ISON
+Parameters: &lt;nickname&gt; *( SPACE &lt;nickname&gt; )</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;nickname&gt; *( SPACE &lt;nickname&gt; )</code></li><li><code>&lt;nickname&gt;{&lt;space&gt;&lt;nickname&gt;}</code></li></ul>
+<h2>説明</h2>
+<h4>RFC 1459 の記述</h4><p>The ISON command was implemented to provide a quick and efficient means to get a response about whether a given nickname was currently on IRC. ISON only takes one (1) parameter: a space-separated list of nicks. For each nickname in the list that is present, the server adds that to its reply string. Thus the reply string may return empty (none of the given nicks are present), an exact copy of the parameter string (all of them present) or as any other subset of the set of nicks given in the parameter. The only limit on the number of nicks that may be checked is that the combined length must not be too large as to cause the server to chop it off so it fits in 512 characters.</p>
+<p>ISON is only be processed by the server local to the client sending the command and thus not passed onto other servers for further processing.</p>
+<h4>RFC 2812 の記述</h4><p>The ISON command was implemented to provide a quick and efficient</p>
+<h2>使用例</h2>
+<pre>ISON phone trillian WiZ jarlek Avalon Angel Monstah</pre>
+<pre>ISON phone trillian WiZ jarlek Avalon Angel Monstah syrk</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/appendix-obsolete-commands.html">Obsolete Commands（付録）</a> <span class="count">基盤・書式・接続登録</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-users.html">USERS コマンド（RFC のみ）</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-service.html">SERVICE コマンド（RFC のみ）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-ison.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

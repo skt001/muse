@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>batch Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ batch Extension</div></header>
+<h1>batch Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/batch<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/batch">IRCv3: batch Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>BATCH +reference-tag type [&lt;parameter 1&gt; [&lt;parameter 2&gt; ... [&lt;parameter n&gt;]]]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2012 William Pitcock &lt;nenolod@dereferenced.org&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 Kythyria Tieran &lt;kythyria@berigora.net&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 Alexey Sokolov &lt;alexey-irc@asokolov.org&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This extension describes a capability which causes a new verb to be sent to
+clients when the IRC server wishes to designate that a series of events are
+related to each other.</p>
+<p>Use-cases include visual suppression of netsplits and netjoins.</p>
+<p>This client capability MUST be named <code>batch</code>.</p>
+     <h2>
+          The <code>BATCH</code> verb 
+     </h2>
+<p>The IRC server will send a <code>BATCH</code> verb when it wants the client to begin
+batching events together, and send another <code>BATCH</code> verb when the transaction
+is concluded.</p>
+<p>The following syntax MUST be used when starting a batch:</p>
+
+<p>The following syntax MUST be used when ending a batch:</p>
+
+<p>The reference tag MUST be treated as an opaque identifier.
+Reference tag MUST contain only ASCII letters, numbers, and/or hyphen, and MUST be case-sensitive.</p>
+<p>The <code>type</code> parameter indicates how messages are associated.
+The meaning of the additional parameters (if any) depend on the type.</p>
+<p>The batched events MUST use <code>batch</code> <a href='/specs/extensions/message-tags'>message tag</a> referring to the batch’s reference tag.
+Messages before start and after end of a batch (including start and end messages of that batch) MUST NOT refer to that batch.</p>
+<p>For every started batch, server MUST end that batch.
+Client MAY delay processing the batched events until they have received and/or processed the end of the batch.</p>
+<p>An empty batch is allowed, and SHOULD be treated as a no-op, unless demanded otherwise
+by the specification for that batch type.</p>
+<p>Start and end messages of one batch MAY refer to another batch.
+If they do, they both MUST have batch tag, and they MUST refer to the same batch.
+This means that one batch is nested to another.
+Client MAY delay processing messages of inner batches to the end of outermost batch.</p>
+     <h2>
+          Specifications for batch types 
+     </h2>
+<p>Batch types are specified by IRCv3 extensions, vendor-specific types MUST be
+prefixed the same way as how vendor-specific capabilities are prefixed.
+See <a href='/specs/core/capability-negotiation'>capability negotiation</a> for the
+exact details.</p>
+<p>The full batch type name MUST be treated as an opaque identifier.</p>
+<p>While batch types are similar to capabilities in this aspect, unlike
+capabilities, batch types are not advertised by servers nor explicitly
+requested by clients.</p>
+<p>Client MAY use the type to change how the messages are presented to the user,
+e.g. by collapsing them into one message.
+Client MAY ignore the type and process messages one by one.
+For example, that happens if the type is unknown to the client.</p>
+<p>To submit a new batch type please follow the extension submission procedure
+<a href='/participation'>found here</a>.</p>
+<ul>
+ <li><a href='/specs/batches/netsplit'><code>netsplit</code> and <code>netjoin</code></a></li>
+ <li><a href='/specs/batches/chathistory'><code>chathistory</code></a></li>
+</ul>
+     <h2>
+          Examples 
+     </h2>
+     <h3>
+          A simple batch 
+     </h3>
+
+     <h3>
+          Interleaving batches 
+     </h3>
+
+<p>Client may show the messages on the channel in order 1,2,3,4,5, or in order 1,4,2,3,5, among others.</p>
+     <h3>
+          Nested batch 
+     </h3>
+
+<p>Notice that PRIVMSG line will be processed when batch <code>outer</code> ends,
+because end of batch <code>inner</code> is tagged by batch <code>outer</code>.
+The order in which these two batches start doesn’t matter.</p>
+     <h2>
+          Errata 
+     </h2>
+<p>Previous versions of this spec did not specify that the full batch type name MUST be parsed as
+an opaque identifier. This was added to improve client resiliency.</p>
+   <p>Software supporting batch: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>BATCH -reference-tag</pre>
+<pre>:irc.host BATCH +yXNAbvnRHTRBv netsplit irc.hub other.host
+@batch=yXNAbvnRHTRBv :aji!a@a QUIT :irc.hub other.host
+@batch=yXNAbvnRHTRBv :nenolod!a@a QUIT :irc.hub other.host
+:nick!user@host PRIVMSG #channel :This is not in batch, so processed immediately
+@batch=yXNAbvnRHTRBv :jilles!a@a QUIT :irc.hub other.host
+:irc.host BATCH -yXNAbvnRHTRBv</pre>
+<pre>:irc.host BATCH +1 example.com/foo
+@batch=1 :nick!user@host PRIVMSG #channel :Message 1
+:irc.host BATCH +2 example.com/foo
+@batch=1 :nick!user@host PRIVMSG #channel :Message 2
+@batch=2 :nick!user@host PRIVMSG #channel :Message 4
+@batch=1 :nick!user@host PRIVMSG #channel :Message 3
+:irc.host BATCH -1
+@batch=2 :nick!user@host PRIVMSG #channel :Message 5
+:irc.host BATCH -2</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-batch.html">BATCH コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-batch.html">CAP: batch</a> <span class="count">CAP 能力</span></li><li><a href="../item/tag-batch.html">@batch タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-away-notify.html">away-notify Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-bot-mode.html">Bot Mode</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-batch.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

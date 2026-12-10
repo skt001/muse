@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message Syntax | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ctcp.html">CTCP</a> ／ Message Syntax</div></header>
+<h1>Message Syntax <span class="tag">[CTCP]</span></h1>
+<div class="meta"><strong>分類:</strong> CTCP<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/ctcp">Modern IRC: CTCP</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  delim   = %x01
+
+  command = 1*( %x02-09 / %x0B-0C / %x0E-1F / %x21-FF )
+                ; any octet except NUL, delim, CR, LF, and &quot; &quot;
+
+  params  = 1*( %x02-09 / %x0B-0C / %x0E-FF )
+                ; any octet except NUL, delim, CR, and LF
+
+  body    = delim command [ SPACE params ] [ delim ]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The <a href='/#privmsg-message'><code>PRIVMSG</code></a> and <a href='/#notice-message'><code>NOTICE</code></a> messages are used to transmit CTCP frames. To create a CTCP message, you simply replace the body (i.e. the <code>&lt;text to be sent&gt;</code>) of a <code>PRIVMSG</code> / <code>NOTICE</code> with the following:</p>
+<p>The final <code>&lt;delim&gt;</code> MUST be sent, but parsers SHOULD accept incoming messages which lack it (particularly for <code>CTCP ACTION</code>). This is due to how some software incorrectly implements message splitting.</p>
+
+<p>CTCP queries are sent with <code>PRIVMSG</code>, and replies are sent with <code>NOTICE</code>. In addition, CTCP queries sent to channels always generate private replies.</p>
+
+<p>Here are two examples of CTCP queries and replies:</p>
+<h2>使用例</h2>
+<pre>  :dx PRIVMSG SaberUK :\x01VERSION\x01
+  :SaberUK NOTICE dx :\x01VERSION Snak for Macintosh 4.13 English\x01
+
+  :mt PRIVMSG #ircv3 :\x01PING 1473523796 918320\x01
+  :Jobe NOTICE mt :\x01PING 1473523796 918320\x01</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/ctcp.html">CTCP</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: なし</span><span><a href="../category/ctcp.html">目次へ</a></span><span>次: <a href="../item/ctcp-message-types.html">Message Types</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ctcp-message-syntax.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

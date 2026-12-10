@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ListModulesCompat | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_system.html">internal_system</a> ／ ListModulesCompat</div>
+</header>
+<h1>ListModulesCompat <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_system<br>
+<strong>分類:</strong> 規格 ／ internal_system<br>
+<strong>対応:</strong> SSP 2.9.40<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_system/internal_system.ListModulesCompat.md">spec/saori-ex/internal_system/internal_system.ListModulesCompat.md</a></div>
+<h2>書式</h2>
+<div class="syntax">ListModulesCompat</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p><a href="../item/spec__saori-ex__compat.html">互換モジュール</a>の名前の一覧を返す。名前は、DLL名から<code>.dll</code>を除いたもの（<code>string</code>など）で、Direct SSTPの<code>Module</code>にそのまま渡せる。<br>
+<a href="../item/spec__saori-ex__internal_system__internal_system.ListModules.html">ListModules</a>が返すのは名前が<code>internal_</code>で始まるモジュールだけなので、互換モジュールの名前は、この関数で調べる。2つの一覧に同じ名前は出ない。<br>
+ゴーストが<code>dsaudio</code>のようにDLLのloadを差し替えない互換モジュールも含む。</p>
+<ul>
+<li><strong>引数</strong>: なし</li>
+</ul>
+<p>互換モジュールの関数（命令）の名前は、<a href="../item/spec__saori-ex__internal_system__internal_system.ListFunctions.html">ListFunctions</a>で調べられる。<a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a>は、互換モジュールには使えない。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: ListModulesCompat
+
+→ Result: houchi,clipcopy,textcopy,saori_ip,saori_cpuid,mciaudio,mciaudior,dsaudio,cpuusage,httpc,string,hanayu,osuwari
+→ Value0: houchi
+→ Value1: clipcopy
+…</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__compat.html">互換モジュール</a> <span class="count">規格</span></li><li><a href="../item/spec__saori-ex__internal_system__internal_system.ListModules.html">ListModules</a> <span class="count">internal_system</span></li><li><a href="../item/spec__saori-ex__internal_system__internal_system.ListFunctions.html">ListFunctions</a> <span class="count">internal_system</span></li><li><a href="../item/spec__saori-ex__internal_system__internal_system.Describe.html">Describe</a> <span class="count">internal_system</span></li><li><a href="../category/spec__saori-ex__internal_system.html">internal_system</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_system__internal_system.ListModules.html">ListModules</a></span><span><a href="../category/spec__saori-ex__internal_system.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_system__internal_system.ListFunctions.html">ListFunctions</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

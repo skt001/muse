@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>extended-monitor Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ extended-monitor Extension</div></header>
+<h1>extended-monitor Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/extended-monitor<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/extended-monitor">IRCv3: extended-monitor Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>extended-monitor Extension</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Simon Ser &lt;contact@emersion.fr&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   <p>
+        <strong>Extends:</strong>
+            <a href='/specs/extensions/monitor'>Monitor</a>,
+            <a href='/specs/extensions/away-notify'>away-notify</a>,
+            <a href='/specs/extensions/account-notify'>account-notify</a>,
+            <a href='/specs/extensions/chghost'>chghost</a>,
+            <a href='/specs/extensions/setname'>setname</a>
+   </p>
+
+     <h2>
+          Description 
+     </h2>
+<p>With the help of extensions such as <a href='/specs/extensions/away-notify'><code>away-notify</code></a>,
+<a href='/specs/extensions/account-notify'><code>account-notify</code></a>, <a href='/specs/extensions/chghost'><code>chghost</code></a> and
+<a href='/specs/extensions/setname'><code>setname</code></a>, clients are able to keep other users’ metadata
+up-to-date with their local state when they share a channel. However, clients
+are not able to do so when they don’t share a channel.</p>
+<p>The <a href='/specs/extensions/monitor'><code>monitor</code></a> extension allows clients to track when another
+user goes offline or comes online. This specification extends MONITOR to also
+include AWAY, ACCOUNT, CHGHOST and SETNAME notifications.</p>
+<p>The <code>extended-monitor</code> capability advertises that the server supports sending
+such extended notifications for monitored nicks. When enabled by the client:</p>
+<ul>
+ <li>If <code>away-notify</code> is also enabled, the client will get AWAY notifications for
+monitored nicks.</li>
+ <li>If <code>account-notify</code> is also enabled, the client will get ACCOUNT
+notifications for monitored nicks.</li>
+ <li>If <code>chghost</code> is also enabled, the client will get CHGHOST notifications for
+monitored nicks.</li>
+ <li>If <code>setname</code> is also enabled, the client will get SETNAME notifications for
+monitored nicks.</li>
+</ul>
+     <h2>
+          Privacy considerations 
+     </h2>
+<p>This extension allows users to monitor personal information of other users.
+Since the IRC protocol doesn’t provide any way to atomically change this
+personal information (nick, host, realname all at the same time), it may be
+possible for an outside observer to track nick changes:</p>
+<ul>
+ <li>Observer monitors nick A and nick B.</li>
+ <li>User with nick A changes their nick to nick B, then changes their host and
+realname.</li>
+ <li>Observer receives <code>RPL_MONOFFLINE</code> for nick A, <code>RPL_MONONLINE</code> for nick B,
+and then receives notifications for host and realname changes.</li>
+</ul>
+<p>In this scenario, it’s possible for the observer to figure out that nick A and
+nick B are owned by the same user by comparing the host and realname.</p>
+<p>For this reason, privacy conscious clients are advised to disconnect and
+re-connect to the IRC server as a way to atomically update personal
+information.</p>
+   <p>Software supporting extended-monitor: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-extended-monitor.html">CAP: extended-monitor</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-extended-join.html">extended-join Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-invite-notify.html">invite-notify Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-extended-monitor.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>標準と推奨の使い分け | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__ghost__recommended-balloon.html">descript.txt - 推奨バルーン</a> ／ 標準と推奨の使い分け</div>
+</header>
+<h1>標準と推奨の使い分け <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ descript.txt - 推奨バルーン<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/ghost/recommended-balloon/caption_recommended.md">descript/ghost/recommended-balloon/caption_recommended.md</a></div>
+<h2>書式</h2>
+<div class="syntax">標準と推奨の使い分け</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<ul>
+<li><strong>標準</strong>: 初回起動時、または設定リセット時に選択すべきもの。<br> 後からユーザーが自由に変えられる。</li>
+<li><strong>推奨</strong>: 「標準」と同じ挙動だが、<em>より強い依存関係を示す</em>もの。<br> 他のバルーンに切り替えようとすると警告が出たりする。<br> 安易に設定するとユーザーの選択肢を奪うことになるため、よほど強い依存関係がない限り、<em>みだりに指定しない</em>こと。<br> 単に一部バルーンの削除を抑制したいだけなら、「標準」指定でも警告は出る。</li>
+<li><strong>シェルの標準</strong>: シェルのdescript.txtの<a href="../item/descript__shell__descript-txt__balloon.html">balloon</a>でも標準を指定できる。<br> シェルを切り替えたときは、そのシェルでユーザーがバルーンを切り替えた履歴があればそのバルーンに、なければ「ゴーストの推奨 ＞ シェルの標準 ＞ ゴーストの標準」の順で決まったバルーンに切り替わる。</li>
+<li><strong>その他</strong>: バルーン側からも「推奨」関係を設定できる。詳しくは<a href="../category/descript__balloon.html">Balloonのdescript.txtの記述</a>を参照。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell__descript-txt__balloon.html">balloon,バルーン名</a> <span class="count">descript.txt</span></li><li><a href="../category/descript__ghost__recommended-balloon.html">descript.txt - 推奨バルーン</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__ghost__recommended-balloon__recommended.balloon.path.html">recommended.balloon.path,パス</a></span><span><a href="../category/descript__ghost__recommended-balloon.html">目次へ</a></span><span>次: <a href="../item/descript__shell__descript-txt__introduction_descript.txt.html">descript.txt（Shellの）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeriveKey | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> ／ DeriveKey</div>
+</header>
+<h1>DeriveKey <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_crypto<br>
+<strong>分類:</strong> 規格 ／ internal_crypto<br>
+<strong>対応:</strong> SSP 2.9.13<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_crypto/internal_crypto.DeriveKey.md">spec/saori-ex/internal_crypto/internal_crypto.DeriveKey.md</a></div>
+<h2>書式</h2>
+<div class="syntax">DeriveKey</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>パスワードなどから、暗号の鍵などに使うバイト列を導出する。方式ごとのパラメータはオプションで指定し、その方式で使わないオプションを書くと400（<code>invalid parameter</code>）。<br>
+時間とメモリを使う処理なので、<a href="../item/spec__saori-ex__async.html"><code>--async</code></a>を推奨。</p>
+<ul>
+<li><strong>Argument1</strong>: 方式：<code>pbkdf2</code> / <code>hkdf</code> / <code>hkdf-extract</code> / <code>hkdf-expand</code> / <code>scrypt</code> / <code>argon2id</code></li>
+<li><strong>Argument2</strong>: password（既定の形式は<code>text</code>）</li>
+<li><strong>Argument3</strong>: salt（既定の形式は<code>text</code>）</li>
+<li><strong>Argument4</strong>: 長さ（バイト。1～1024）</li>
+<li><strong>オプション</strong>: <code>--password-in=</code> / <code>--salt-in=</code> / 下の方式ごとのオプション / <code>--out=</code>（既定は<code>hex</code>） / <code>--charset=</code></li>
+<li><strong>pbkdf2</strong>: <code>--digest=</code>（既定は<code>sha256</code>） / <code>--iterations=</code>（既定は600000。1～10000000）</li>
+<li><strong>hkdf</strong>: <code>--digest=</code>（既定は<code>sha256</code>） / <code>--info=</code>（<code>--info-in=</code>、既定の形式は<code>text</code>）。passwordが入力の鍵（IKM）で、空にはできない（空だと400 <code>invalid parameter</code>）。saltは空でもよい。</li>
+<li><strong>hkdf-extract</strong>: [SSP 2.9.14] HKDFのextractだけ（RFC 5869 §2.2）。<code>--digest=</code>（既定は<code>sha256</code>）。passwordが入力の鍵（IKM。空にはできない。空だと400 <code>invalid parameter</code>）、saltはそのまま。結果はPRKで、長さはハッシュの長さちょうど（sha256なら32）でなければ400（<code>out of range</code>）。</li>
+<li><strong>hkdf-expand</strong>: [SSP 2.9.14] HKDFのexpandだけ（RFC 5869 §2.3）。<code>--digest=</code>（既定は<code>sha256</code>） / <code>--info=</code>。passwordがPRK（空にはできない。空だと400 <code>invalid parameter</code>）。saltは空にする（空でなければ400 <code>invalid parameter</code>）。長さはハッシュの長さ×255まで。</li>
+<li><strong>scrypt</strong>: <code>--n=</code>（既定は8192。2の累乗で、2以上。そうでなければ400 <code>invalid parameter</code>） / <code>--r=</code>（既定は8） / <code>--p=</code>（既定は10。1～16）。N×r×128バイトが12MiBまで。</li>
+<li><strong>argon2id</strong>: <code>--iterations=</code>（既定は3。1～1000） / <code>--memory=</code>（KiB。既定は12288。lanes×8～12288） / <code>--lanes=</code>（既定は1。1～16）。saltは8バイト以上（短いと400 <code>invalid parameter</code>）、長さは4以上（短いと400 <code>out of range</code>）。バージョンは1.3（0x13）。秘密鍵（secret）と関連データ（associated data）は使えない。</li>
+</ul>
+<p>範囲の外は400（<code>out of range</code>）。既定のパラメータはOWASPの推奨のうちメモリの上限（12MiB）に収まる組み合わせである。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: DeriveKey
+Argument1: pbkdf2
+Argument2: password
+Argument3: salt
+Argument4: 20
+Argument5: --digest=sha1
+Argument6: --iterations=4096
+
+→ Result: 4b007901b765489abead49d926f721d065a429c1</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__async.html">非同期の呼び出し</a> <span class="count">規格</span></li><li><a href="../category/spec__saori-ex__internal_crypto.html">internal_crypto</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.Decrypt.html">Decrypt</a></span><span><a href="../category/spec__saori-ex__internal_crypto.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_crypto__internal_crypto.HashPassword.html">HashPassword</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

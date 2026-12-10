@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非同期の呼び出し | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> ／ 非同期の呼び出し</div>
+</header>
+<h1>非同期の呼び出し <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ SAORI over DirectSSTP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/async.md">spec/saori-ex/async.md</a></div>
+<h2>書式</h2>
+<div class="syntax">非同期の呼び出し</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>内蔵モジュール（名前が<code>internal_</code>で始まるもの）の関数は、オプション<code>--async=識別子</code>を付けると非同期で動きます。要求を受け付けると、応答はすぐに204で返り、結果はあとで呼び出し元のゴーストへイベントで届きます。<br>
+ゴーストなしの呼び出しでは使えません（400 <code>ghost required</code>）。識別子が空なら400（<code>invalid parameter</code>）です。<br>
+時間のかかる処理（大きなファイルのハッシュ、パスワードのハッシュ、鍵の導出、RSAの鍵ペアの生成など）には<code>--async</code>を使ってください。<br>
+同時に動く非同期の呼び出しは、SSPではCPUの数ほど（2～4）までです。それを超えた分は、前のものが終わるまで順番を待ちます。</p>
+<h3 id="結果を届けるイベント">結果を届けるイベント</h3>
+<ul>
+<li><strong>イベント名</strong>: 識別子が<code>On</code>で始まれば（大文字小文字を区別する）、成功時はその名前、失敗時は「識別子＋<code>Failure</code>」。既存のイベントの名前（<code>OnBoot</code>など）を識別子にすると、そのイベントとして届いてしまうので避けてください。<br> そうでなければ、成功時は<a href="../item/shiori-event__other__OnInternalSaoriComplete.html">OnInternalSaoriComplete</a>、失敗時は<a href="../item/shiori-event__other__OnInternalSaoriFailure.html">OnInternalSaoriFailure</a>。</li>
+<li><strong>成功時のReference</strong>: Reference0＝識別子、Reference1＝結果（同期の呼び出しの<code>Result</code>）、Reference2＝モジュール名、Reference3＝関数名、Reference4以降＝<code>Value0</code>以降。</li>
+<li><strong>失敗時のReference</strong>: Reference0＝識別子、Reference1＝失敗理由（同期の呼び出しの<code>ErrorDescription</code>と同じ文字列）、Reference2＝モジュール名、Reference3＝関数名。</li>
+</ul>
+<p>引数の数やオプションの名前の誤りは、受付の時点で400になります。引数の中身の誤り（読めない16進など）は、失敗のイベントで届きます。</p>
+<h3 id="結果が届く条件と順序">結果が届く条件と順序</h3>
+<ul>
+<li>呼び出し元のゴーストが終了中でなければ、結果は必ず届きます。ゴーストがタイムクリティカルの間やパッシブモード・誘導モードの間も届きます（キャッシュに退避していても、SHIORIが読み込まれたままなら届きます）。[SSP 2.9.27] それ以前は、これらの状態の間に処理が終わった結果は届かないことがありました。</li>
+<li>SHIORIがほかのリクエストを処理している間は、それが終わるのを待ってから届きます。</li>
+<li>結果が届く前に呼び出し元のゴーストが終了した場合（SHIORIの再読み込みを含む）、結果は届きません。</li>
+<li>複数の非同期の呼び出しの結果が届く順は、呼び出した順とは限りません（処理が終わった順に届き、同時に動く数を超えて待たされたものは、枠が空いた順に始まります）。順序が要るときは、識別子で結果を対応づけるか、前の結果が届いてから次を呼んでください。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other__OnInternalSaoriComplete.html">OnInternalSaoriComplete</a> <span class="count">その他イベント</span></li><li><a href="../item/shiori-event__other__OnInternalSaoriFailure.html">OnInternalSaoriFailure</a> <span class="count">その他イベント</span></li><li><a href="../category/spec__saori-ex.html">SAORI over DirectSSTP</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__directsstp.html">SAORI over DirectSSTP</a></span><span><a href="../category/spec__saori-ex.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__sender.html">送信側の手順</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

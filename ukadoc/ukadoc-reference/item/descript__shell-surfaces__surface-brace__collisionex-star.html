@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collisionex\*,ID,タイプ,座標1,座標2... | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ collisionex\*,ID,タイプ,座標1,座標2...</div>
+</header>
+<h1>collisionex\*,ID,タイプ,座標1,座標2... <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス<br>
+<strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>既定値:</strong> 挙動なし<br>
+<strong>対応:</strong> SSP<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/collisionex-star.md">descript/shell-surfaces/surface-brace/collisionex-star.md</a></div>
+<h2>書式</h2>
+<div class="syntax">collisionex\*,ID,タイプ,座標1,座標2...</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>不定形当たり判定。<br>
+\*の部分（collisionID）は、同じsurface内で重複しない通し番号。<br>
+タイプは以下の通り。</p>
+<ul>
+<li><strong>rect</strong>: 長方形。座標は始点XYと終点XYの4つ。<br> 例：collisionex0,Head,rect,100,100,200,300</li>
+<li><strong>ellipse</strong>: 楕円。座標は楕円を囲む長方形、始点XYと終点XYの4つ。<br> 例：collisionex0,Head,ellipse,100,100,200,300</li>
+<li><strong>circle</strong>: 真円。中心点のXYの値、半径の順で記述する。<br> 例：collisionex0,Head,circle,100,200,20</li>
+<li><strong>polygon</strong>: 多角形。座標は各頂点、交差可。<br> 例：collisionex0,Head,polygon,100,100,200,300,50,200</li>
+<li><strong>region</strong>: [SSP 2.5.19～]指定した画像ファイルの指定色の領域を当たり判定として扱う。<br> 大量に(100～)使用すると全体的に動作が重くなるので注意。<br> 「領域反転」をtrueにすると「指定色でない領域」の意味になる。省略可能。<br> 指定フォーマット：ファイル名,R,G,B,領域反転(falseかtrue)<br> 例1: collisionex0,Head,region,atari.png,255,0,0<br> 例2: collisionex1,Head,region,atari.png,0,255,0,true</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__collision-star.html">collision\*,始点X,始点Y,終点X,終点Y,ID</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__sakura.balloon.offsetx.html">sakura.balloon.offsetx,座標</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

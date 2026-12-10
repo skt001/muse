@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnMoveComplete | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__surface.html">サーフェスイベント</a> ／ OnMoveComplete</div>
+</header>
+<h1>OnMoveComplete <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> サーフェスイベント<br>
+<strong>分類:</strong> SHIORI Event ／ サーフェスイベント<br>
+<strong>対応:</strong> SSP 2.9.45<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/surface/OnMoveComplete.md">list/shiori-event/surface/OnMoveComplete.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnMoveComplete</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td><code>--event=</code>・<code>--async=</code> で指定したID。</td></tr><tr><td><code>Reference1</code></td><td>動かしたキャラクターのスコープ番号。</td></tr><tr><td><code>Reference2</code></td><td>結果。<code>complete</code>（目的地に着いた。動かない移動・即時の移動もこれ）か <code>canceled</code>（<code>\![moveasync,cancel]</code>で止められた、同じ移動に置き換えられた、キャラクターのウインドウが無い、のいずれか）。</td></tr><tr><td><code>Reference3</code></td><td>終了時の位置X。動かしたキャラクターのサーフェス画像の外接枠の左端で、<code>--base=global</code> と同じ座標系。ウインドウが無いときは空。</td></tr><tr><td><code>Reference4</code></td><td>終了時の位置Y（同じく上端）。ウインドウが無いときは空。</td></tr><tr><td><code>Reference5</code></td><td>残り移動量X（ピクセル。符号つき。「元の目標 − 実際の位置」）。<code>complete</code> では0。ウインドウが無いときは空。</td></tr><tr><td><code>Reference6</code></td><td>残り移動量Y。</td></tr><tr><td><code>Reference7</code></td><td>移動を始めてからの経過ミリ秒。</td></tr></tbody></table>
+<h2>説明</h2>
+<p><code>\![move]</code>・<code>\![moveasync]</code>（SSTP の <code>EXECUTE MoveAsync</code> も同じ）に <code>--event=</code> か <code>--async=</code>（同じ意味）でIDを付けたとき、その移動が終わった際に発生。<br>
+IDを付けなければ発生しない。<br>
+移動の終わり（完了・中断）・終了時の位置・残りの移動量・経過時間が届く。<br>
+IDが <code>On</code> で始まらないときは、この <code>OnMoveComplete</code> が発生し、IDはReference0に入る。IDが <code>On</code> で始まるときは、そのIDをイベント名として発生する（Reference0にはIDが入る）。<br>
+着いたときも、途中で止められたときも、イベントは1本で、結果はReference2で区別する。</p>
+<p><code>\![move]</code>（同期）では、このイベントの処理が終わってから、止まっていたスクリプトが再開する。イベントの処理で変数に記録した結果を、再開後のスクリプトが読める。ただし同期のときは通知として送られるので、応答のスクリプトは再生されない。<br>
+<code>\![moveasync]</code> では、通常のイベントと同じに応答のスクリプトが再生される（着いたらしゃべらせられる）。<br>
+ゴーストの終了・シェルの切り替えで移動が捨てられるときは、発生しない。</p>
+<p>続きの移動は <code>--base=me</code>（動かすキャラクター自身との相対座標）で書ける。止まった位置から残りの距離をそのまま進めるなら、Reference5・Reference6を <code>--X=</code>・<code>--Y=</code> に入れる。壁に沿って滑らせるなら <code>--X=0</code> にして縦だけ進める。</p>
+<h2>使用例</h2>
+<pre><code class="language-sakurascript">\0\![moveasync,--X=1000,--Y=300,--base=global,--time=3000,--event=MV1]歩いて行く。</code></pre>
+<pre><code>OnMoveComplete
+{
+	if reference0 == 'MV1' &amp;&amp; reference2 == 'canceled' {
+		'\0\![moveasync,--base=me,--X=' + reference5 + ',--Y=' + reference6 + ',--time=1000,--event=MV1]'
+	}
+}</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/shiori-event__surface.html">サーフェスイベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__surface__OnOtherSurfaceChange.html">OnOtherSurfaceChange</a></span><span><a href="../category/shiori-event__surface.html">目次へ</a></span><span>次: <a href="../item/shiori-event__mouse__OnMouseClick.html">OnMouseClick</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

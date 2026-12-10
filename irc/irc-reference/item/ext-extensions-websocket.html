@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSocket support | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ WebSocket support</div></header>
+<h1>WebSocket support <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/websocket<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/websocket">IRCv3: WebSocket support</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>let socket = new WebSocket(&#x27;wss://ws.example.org&#x27;, [&#x27;text.ircv3.net&#x27;]);
+socket.addEventListener(&#x27;open&#x27;, () =&gt; {
+	socket.send(&#x27;USER 0 0 0 0&#x27;);
+	socket.send(&#x27;NICK bob&#x27;);
+});
+socket.addEventListener(&#x27;message&#x27;, event =&gt; processLine(event.data));</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2021 Shivaram Lingamneni &lt;slingamn@cs.stanford.edu&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification describes a mechanism for WebSocket-based clients (in particular, web-based IRC clients running in the browser) to connect to IRC networks.</p>
+     <h2>
+          WebSocket features and encoding 
+     </h2>
+<p>WebSocket is a message-based protocol, i.e., it handles message fragmentation and termination internally. It offers two message types, binary and text; each has advantages and disadvantages as a transport for IRC. Binary messages can transport arbitrary bytes and therefore any valid IRC line, while text messages must consist entirely of UTF-8 data. Consequently, binary frames are necessary to fully support IRC communities that use encodings other than UTF-8. On the other hand, given that web browsers are pushing increasingly towards UTF-8 as the default encoding for HTML5 documents and scripting languages, text messages make it simpler to achieve a correct implementation on the client side.</p>
+<p>We define two <a href="https://tools.ietf.org/html/rfc6455#section-1.9">WebSocket subprotocols</a>: <code>binary.ircv3.net</code> and <code>text.ircv3.net</code>. Servers implementing this specification MUST support both subprotocols in standard configurations. Clients implementing this specification MUST initially request one or both of these subprotocols, in order of preference (most preferred first). The server MUST accept any subprotocol it supports, respecting the client’s order of preference. If no subprotocol can be agreed on, the server MAY continue connection establishment without sending the <code>Sec-WebSocket-Protocol</code> header.</p>
+<p>If <code>binary.ircv3.net</code> is negotiated, then client and server will exchange binary messages; if <code>text.ircv3.net</code> is negotiated, then they will exchange text messages.  If no subprotocol is successfully negotiated, server and client MAY implement fallbacks designed for compatibility with legacy software; the exact behavior is left implementation-defined.</p>
+<p>In all cases, the message format is the same: each message MUST consist of a single IRC line, except that servers and clients MUST NOT include trailing <code>\r</code> or <code>\n</code> characters in the message.</p>
+<p>Maximum message size is reduced by two bytes accordingly (ie. to 510 bytes by default for the non-tags part of a message), to account for the server automatically inserting <code>\r\n</code>.</p>
+<p>Servers MUST NOT relay non-UTF-8 content to clients using text messages, since this may result in those clients being disconnected by the browser. Servers MAY replace non-UTF-8 bytes with the UTF-8 encoding of the Unicode replacement character <code>�</code> (<code>U+FFFD</code>).</p>
+     <h2>
+          Client example 
+     </h2>
+
+     <h2>
+          Security considerations 
+     </h2>
+<p>Clients and servers SHOULD impose limits on the maximum size of messages they will accept, in order to prevent denial-of-service attacks. The limits SHOULD reflect the increased total line lengths allowed by the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> specification.</p>
+     <h2>
+          Other implementation considerations 
+     </h2>
+<p>This section is non-normative.</p>
+<p>Given the numerous implementations in the wild predating this specification, servers and clients should strive for maximum compatibility.</p>
+<p>Servers may wish to support legacy clients that do not negotiate a subprotocol. For example, when no subprotocol is negotiated, servers could accept either incoming message type, while using a fixed (or operator-configurable) message type for outgoing messages. Alternatively, they could autodetect the outgoing message type based on the type of the first incoming message sent by the client.</p>
+<p>Similarly, clients may wish to support legacy servers that are unaware of subprotocols. The <a href="https://fetch.spec.whatwg.org/#websocket-opening-handshake">standard JavaScript API</a> for WebSockets will <a href="https://tools.ietf.org/html/rfc6455#section-7.1.7">fail the WebSocket connection</a> if none of the client’s desired subprotocols could be negotiated. In this case, the client could attempt another connection without subprotocol negotiation.</p>
+<p>Some servers might support non-standard configurations where only one subprotocol is accepted. Clients can request both subprotocols to ensure compatibility with these server configurations.</p>
+   <p>Software supporting WebSockets: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://mangoirc.chat">Mango</a></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-webirc.html">WebIRC Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-whox.html">WHOX</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-websocket.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

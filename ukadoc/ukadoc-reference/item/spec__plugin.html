@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PLUGIN/2.0 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec.html">規格</a> ／ PLUGIN/2.0</div>
+</header>
+<h1>PLUGIN/2.0 <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/plugin.md">spec/plugin.md</a></div>
+<h2>書式</h2>
+<div class="syntax">PLUGIN/2.0</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>最終変更：2013-08-10</p>
+<p>参考：<a href="http://usada.sakura.vg/contents/plugin.html">PLUGIN/1.0</a>（外部サイト）</p>
+<h3 id="前書">前書</h3>
+<p>PLUGIN/2.0は、旧来仕様（1.0）の改訂版です。SSPで実装。</p>
+<p>整備中の規格であり、大幅な変更の可能性があります。</p>
+<h3 id="バージョンの設計思想と影響評価">バージョンの設計思想と影響評価</h3>
+<h4 id="設計思想">設計思想</h4>
+<p>手軽に本体やゴーストとやりとりできるよう改修し、SAORI群としてゴーストごとに分散してしまったもののうち「便利機能」にあたる部分を統合し、利用者側の利便性を改善する。</p>
+<p>プラグイン開発者から実行環境へ負担を移すほうが良いでしょう……多分。</p>
+<h4 id="処理系">処理系</h4>
+<p>処理系にいろいろ負担を移すことを前提としていますので、覚悟してください（苦笑</p>
+<h4 id="プラグイン作者">プラグイン作者</h4>
+<p>新たにコール用にrequestエクスポートを定義するので、PLUGIN/1.0との衝突は考慮する必要はありません。</p>
+<p>スクリプトやイベント等のゴーストへの通知が非常に楽になる。</p>
+<h4 id="ゴースト作者">ゴースト作者</h4>
+<p>特定のプラグインにたとえ対応していなくてもデフォルトスクリプト仕様（後述）があるので致命的な事にならない。</p>
+<p>どうしてもデフォルトスクリプトで雰囲気を壊されたくない場合は対応しましょう……</p>
+<h4 id="バージョンの影響評価">バージョンの影響評価</h4>
+<p>ゴーストごとにちりぢりになった機能群をまとめて扱えるので便利かつ楽。</p>
+<h3 id="実体">実体</h3>
+<p>設定ファイル「descript.txt」とdllファイルの2つが必要です。</p>
+<h3 id="dll">DLL</h3>
+<p><a href="../item/spec__dll.html">DLLのページ</a>を参照してください。</p>
+<p><em>※YAYA/KAWARI as PLUGIN利用者・モジュール作者は読み飛ばして大丈夫です。</em></p>
+<h3 id="request規定">request規定</h3>
+<p>典型的なリクエスト例は以下の通り。※改行コード＝CR+LF</p>
+<pre><code>GET PLUGIN/2.0
+ID: OnGhostChange
+Charset: UTF-8
+Reference0: 54</code></pre>
+<pre><code>NOTIFY PLUGIN/2.0
+ID: OnMenuExec
+Charset: UTF-8
+Sender: 晶子
+Reference0: 17982</code></pre>
+<p>空行で終了。他のDLL仕様といっしょで、ゼロ終端とは限らないので注意してください。</p>
+<p>PLUGIN/2.0のフォーマットは基本的にSHIORI/3.0仕様に準じています。<br>
+イベント識別子のIDヘッダと、任意の数(8以降あり)の追加情報であるReferenceヘッダから構成されます。<br>
+Referenceの内容はIDによって変わります。</p>
+<p>Reference等の内容に改行等を含めたい場合、また含めなければならないと規定したい場合は、%8f%73のように、回避したい文字のみURLエンコードして渡すよう規定することを \<em>強く推奨\</em> します（仕様ではありませんが）</p>
+<p>Senderの内容は、後述するゴースト側からの呼び出し仕様によって呼び出された場合、ゴースト名となります。<br>
+本体側からコールされた場合はSenderヘッダ自体が消滅するか空文字列が代入されます。<br>
+SHIORIのように「本体の名前（SSPとかCROWとか）」が入るわけではないので注意してください。</p>
+<p>通知されるリクエストの種類（ID）については、<a href="../category/plugin-event.html">PLUGIN Eventのページ</a>を参照してください。</p>
+<h3 id="response規定">response規定</h3>
+<p>レスポンスの例は以下の通り。※改行コード＝CR+LF</p>
+<pre><code>PLUGIN/2.0 200 OK
+Charset: Shift_JIS
+Target: 54
+Event: OnResourceLow
+EventOption: notify
+Reference0: 19
+Reference1: 31
+Reference2: 65
+Script: すくりぷと～
+ScriptOption: nobreak,notranslate</code></pre>
+<p>※複数起動対応の処理系のみ※ 現在起動中のゴーストでTargetに該当するゴーストがいたらそれで処理されます。<br>
+"\_\_SYSTEM_ALL_GHOST\_\_"が指定されている場合は、「起動中の全ゴースト」に通知されます。</p>
+<p>該当しない場合、何も指定しない場合は処理系に応じて適当なゴースト「1体」で処理されます。<br>
+また、後述のゴースト側からの呼び出し仕様で呼ばれた場合は、Targetヘッダで明示的に指定がされない限り、呼んだゴーストに返ります。</p>
+<p>※対応していない処理系ではそもそも1体しかありませんのでそのゴーストが毎度呼び出されます。</p>
+<h4 id="eventreference">Event/Reference</h4>
+<p>EventヘッダとReferenceヘッダはゴースト側に送るイベントです。<br>
+これにゴーストが反応しない場合、デフォルトスクリプトであるScriptヘッダが再生されます。</p>
+<h4 id="scriptoption">ScriptOption</h4>
+<p>ScriptOptionは、Scriptヘッダ内容にのみ適用されるオプション指定です。</p>
+<ul>
+<li><strong>notranslate</strong>: ゴーストのトランスレートを介さない</li>
+<li><strong>nobreak</strong>: 現在喋っているトークを中断せず最後まで喋った後で指定したスクリプトを実行する</li>
+</ul>
+<h4 id="eventoption">EventOption</h4>
+<p>EventOptionは、Eventヘッダ内容にのみ適用されるオプション指定です。</p>
+<ul>
+<li><strong>notify</strong>: 指定したイベントをゴーストにnotifyで通知する</li>
+</ul>
+<p>Event,EventOption,Reference,Target,Script,ScriptOptionはすべて省略可能です。<br>
+例えばイベントだけ送りたい、デフォルトスクリプトは不要な場合はScript/ScriptOptionヘッダを省略してください。<br>
+※スクリプトだけ送りたい場合はその逆です。</p>
+<h3 id="プラグインid">プラグインID</h3>
+<p><a href="../item/descript__plugin__descript-txt__id.html">Plugin設定のIDの項</a>を参照してください。</p>
+<h3 id="descripttxt">descript.txt</h3>
+<p><a href="../category/descript__plugin.html">Plugin設定のページ</a>を参照してください。</p>
+<h3 id="ゴースト側拡張">ゴースト側拡張</h3>
+<h4 id="スクリプト拡張">スクリプト拡張</h4>
+<pre><code>\![raiseplugin,プラグイン名またはID,イベント,Reference0...]
+\![notifyplugin,プラグイン名またはID,イベント,Reference0...]</code></pre>
+<p>指定したプラグインに指定したイベントを送信します。 プラグイン側でTarget指定がない限り(system_any)、プラグインからのレスポンスはraisepluginしたゴーストに優先的に割り振られますので、SAORIもどき的な使い方も可能です。</p>
+<p>送信コマンドは、<a href="../item/sakura-script__event__bang-raiseplugin-ID-r0-r1-r2.html"><code>\![raiseplugin]</code></a>の場合はGET、<a href="../item/sakura-script__event__bang-notifyplugin-ID-r0-r1-r2.html"><code>\![notifyplugin]</code></a>の場合はNOTIFYとなります。</p>
+<h4 id="shioriイベント拡張">SHIORIイベント拡張</h4>
+<p><a href="../item/shiori-event__notify__installedplugin.html">installedpluginの項目</a>を参照してください。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__dll.html">DLL共通仕様</a> <span class="count">規格</span></li><li><a href="../item/descript__plugin__descript-txt__id.html">id,ID</a> <span class="count">descript.txt</span></li><li><a href="../item/sakura-script__event__bang-raiseplugin-ID-r0-r1-r2.html"><code>\![raiseplugin,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../item/sakura-script__event__bang-notifyplugin-ID-r0-r1-r2.html"><code>\![notifyplugin,プラグインのIDまたは名前,イベント名,r0,r1,r2...]</code></a> <span class="count">イベントコマンド</span></li><li><a href="../item/shiori-event__notify__installedplugin.html">installedplugin</a> <span class="count">Notifyイベント</span></li><li><a href="../category/spec.html">規格</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__headline.html">HEADLINE/2.0</a></span><span><a href="../category/spec.html">目次へ</a></span><span>次: <a href="../item/spec__sstp__http.html">SSTP over HTTP</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

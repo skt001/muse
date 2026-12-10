@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Advertisement（機能広告） | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/core.html">基盤・書式・接続登録</a> ／ Feature Advertisement（機能広告）</div></header>
+<h1>Feature Advertisement（機能広告） <span class="tag">[基盤・書式・接続登録]</span></h1>
+<div class="meta"><strong>分類:</strong> 基盤・書式・接続登録<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#feature-advertisement">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>Feature Advertisement（機能広告）</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>IRC servers and networks implement many different IRC features, limits, and protocol options that clients should be aware of. The <a href="../item/num-005-rpl_isupport.html"><code>RPL_ISUPPORT</code></a> <code>(005)</code> numeric is designed to advertise these features to clients on connection registration, providing a simple way for clients to change their behaviour based on what is implemented on the server.</p>
+
+<p>Once client registration is complete, the server MUST send at least one <code>RPL_ISUPPORT</code> numeric to the client. The server MAY send more than one <code>RPL_ISUPPORT</code> numeric and consecutive <code>RPL_ISUPPORT</code> numerics SHOULD be sent adjacent to each other.</p>
+
+<p>Clients SHOULD NOT assume a server supports a feature unless it has been advertised in <code>RPL_ISUPPORT</code>. For <code>RPL_ISUPPORT</code> parameters which specify a ‘default’ value, clients SHOULD assume the default value for these parameters until the server advertises these parameters itself. This is generally done for compatibility reasons with older versions of the IRC protocol that do not specify the <code>RPL_ISUPPORT</code> numeric and servers that do not advertise those specific tokens.</p>
+
+<p>For more information and specific details on tokens, see the <a href="../item/num-005-rpl_isupport.html"><code>RPL_ISUPPORT</code></a> <code>(005)</code> reply.</p>
+
+<p>A list of <code>RPL_ISUPPORT</code> parameters is available in the <a href="https://modern.ircdocs.horse/#rplisupport-parameters"><code>RPL_ISUPPORT</code> Parameters</a> section.</p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/core.html">基盤・書式・接続登録</a> <span class="count">（目次）</span></li><li><a href="../item/diff-isupport.html">ISUPPORT の有無と既定値の違い</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/connection-registration.html">Connection Registration（接続登録）</a></span><span><a href="../category/core.html">目次へ</a></span><span>次: <a href="../item/cap-negotiation-concept.html">Capability Negotiation（能力交渉の概念）</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/feature-advertisement.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サウンドプロパティの書き込みについて \[2.8.72\] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/propertysystem__property-system__sound-property.html">サウンドプロパティ名</a> ／ サウンドプロパティの書き込みについて \[2.8.72\]</div>
+</header>
+<h1>サウンドプロパティの書き込みについて \[2.8.72\] <span class="tag">[プロパティシステム]</span></h1>
+<div class="meta"><strong>分類:</strong> プロパティシステム ／ サウンドプロパティ名<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/property-system/sound-property/sound.pause.note.md">list/propertysystem/property-system/sound-property/sound.pause.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">サウンドプロパティの書き込みについて \[2.8.72\]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>2.8.72\</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p>サウンドプロパティのうち<a href="../item/propertysystem__property-system__sound-property__sound.position.html">position</a>・<a href="../item/propertysystem__property-system__sound-property__sound.playing.html">playing</a>・<a href="../item/propertysystem__property-system__sound-property__sound.pause.html">pause</a>は<a href="../item/sakura-script__property-system-operation__bang-set-property.html"><code>\![set,property,～]</code></a>による書き込みに対応する。それ以外のサウンドプロパティは読み取り専用。</p>
+<p>書き込みは対応するさくらスクリプトのタグと同じ処理に変換して実行される。したがってタグを直接書いた場合とまったく同じ結果になり、指定が無効な場合（既に停止しているメディアにpauseを書き込んだ場合など）もタグと同様に何も起こらない。</p>
+<p>変換されるタグは要素名で対象を指定するため、同じ要素名のメディアが複数ある場合は<a href="../item/propertysystem__property-system__currentghost.sound.index-ID.html">index(ID)</a>で対象を指定しても、書き込みは要素名が一致する最も新しいメディアに対して行われる。読み取りとは対象が異なる場合があることに注意。</p>
+<p>また書き込みは非同期に実行されるため、書き込んだ直後に同じプロパティを読み取っても結果がまだ反映されていない場合がある。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/propertysystem__property-system__sound-property__sound.position.html">position</a> <span class="count">プロパティシステム \&gt; サウンドプロパティ名</span></li><li><a href="../item/propertysystem__property-system__sound-property__sound.playing.html">playing</a> <span class="count">プロパティシステム \&gt; サウンドプロパティ名</span></li><li><a href="../item/propertysystem__property-system__sound-property__sound.pause.html">pause</a> <span class="count">プロパティシステム \&gt; サウンドプロパティ名</span></li><li><a href="../item/sakura-script__property-system-operation__bang-set-property.html"><code>\![set,property,プロパティ名,値]</code></a> <span class="count">プロパティシステム操作コマンド</span></li><li><a href="../item/propertysystem__property-system__currentghost.sound.index-ID.html">currentghost.sound.index(ID).サウンドプロパティ名</a> <span class="count">プロパティシステム</span></li><li><a href="../category/propertysystem__property-system__sound-property.html">サウンドプロパティ名</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/propertysystem__property-system__sound-property__sound.meta.artwork.note.html">サウンドプロパティのメタデータ（meta.～）について \[2.8.73\]</a></span><span><a href="../category/propertysystem__property-system__sound-property.html">目次へ</a></span><span>次: <a href="../item/propertysystem__property-system__system.disk.index.html">system.disk.index(ID).(キー)</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

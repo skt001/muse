@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>account-tag Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ account-tag Extension</div></header>
+<h1>account-tag Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/account-tag<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/account-tag">IRCv3: account-tag Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>&lt;-- :user PRIVMSG #atheme :Hello everyone.
+&lt;-- :user ACCOUNT hax0r
+&lt;-- @account=hax0r :user PRIVMSG #atheme :Now I&#x27;m logged in.
+&lt;-- @account=hax0r :user ACCOUNT bob
+&lt;-- @account=bob :user PRIVMSG #atheme :I switched accounts.</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2013-2015 Mantas Mikulėnas &lt;grawity@gmail.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>The <code>account-tag</code> capability causes the server to add a <a href='/specs/extensions/message-tags'>message tag</a> containing
+the command sender’s services account to commands sent to the client that has
+requested this capability. It supersedes the <code>identify-msg</code> extension.</p>
+<p>The tag MUST be named <code>account</code>, and contain the sender’s current services
+username. (If the user is not identified to any services account, the tag MUST
+NOT be sent.)</p>
+<p>The tag MUST be added by the ircd to all commands sent by a user (e.g. PRIVMSG,
+MODE, NOTICE, and all others). The tag also SHOULD be added by the ircd to all
+numerics directly caused by the sender. For example, if the target user has
+“caller ID” enabled (e.g. user modes +R or +g in Charybdis), the tag SHOULD be
+added to numerics indicating blocked message attempts (numeric 718 aka
+<code>RPL_UMODEGMSG</code>).</p>
+<p>Example (demonstrated using the <code>account-notify</code> capability):</p>
+
+     <h2>
+          Relationship to other extensions 
+     </h2>
+<p>Rationale: This extension was proposed because <code>identify-msg</code> does not always
+provide enough information (e.g. the user may be logged into a different
+account); <code>extended-join</code> and <code>account-notify</code> do not work with private
+messages (unless both participants share at least one channel) or with messages
+sent from outside users to a <code>-n</code> channel; and <code>metadata</code> makes the client
+actively request someone’s account name (i.e. another client may send a private
+message and quickly switch accounts before the local client even has a chance
+to send a metadata query).</p>
+<p>This extension supersedes <code>identify-msg</code>. This extension does not deprecate
+<code>extended-join</code>, as the latter also extends JOIN to send more information than
+just the account name. Similarly, this extension does not deprecate
+<code>account-notify</code>, as the latter provides real-time notifications while this
+extension does not.</p>
+     <h2>
+          Errata 
+     </h2>
+<ul>
+ <li>Earlier version of this specification said that account tags MUST be added to numerics that were directly caused by a specific user. This was relaxed to SHOULD after it was found to be widely not implemented and a problem for existing implementations to implement.</li>
+</ul>
+   <p>Software supporting account-tag: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ircat.xyz">Codename IRCat</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://hackage.haskell.org/package/glirc">glirc</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://www.nifty-networks.net/swirc/">Swirc</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://znc.in/">ZNC (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://github.com/WillowChat/Warren">Warren</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a>, <a href="https://code.overdrivenetworks.com/pylink">PyLink (clientbot mode)</a></p>
+<h2>使用例</h2>
+<p class="none-note">原典に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-account-tag.html">CAP: account-tag</a> <span class="count">CAP 能力</span></li><li><a href="../item/tag-account.html">@account タグ</a> <span class="count">メッセージタグ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-account-registration.html">account-registration Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-away-notify.html">away-notify Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-account-tag.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebIRC Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ WebIRC Extension</div></header>
+<h1>WebIRC Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/webirc<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/webirc">IRCv3: WebIRC Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>WEBIRC password gateway hostname ip [:option1 option2...]</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017 MuffinMedic</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017 Darren Whitlen &lt;prawnsalad@kiwiirc.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Motivation 
+     </h2>
+<p>This specification is intended to document the existing <code>WEBIRC</code> command that is already in use by multiple IRC servers and WebIRC gateways to provide a standard specification for implementation. This specification does not add any new features or changes, although new features, such as use of public-key cryptography instead of password authentication, can be submitted as extensions.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>When a user connects through an indirect connection to the IRC server, the user’s actual IP address and hostname are not visible. The <code>WEBIRC</code> command allows the WebIRC gateway to pass on the user’s actual IP address and hostname to the IRC server. This information can be used by the network as if the user was connecting directly.</p>
+     <h2>
+          Format 
+     </h2>
+<p>The <code>WEBIRC</code> command MUST be the first command sent from the WebIRC gateway to the IRC server and MUST be sent before capability negotiation.</p>
+<p>The <code>WEBIRC</code> command takes four or five parameters: <code>password </code>, <code>gateway</code>, <code>hostname</code>, <code>ip</code>, and <code>options</code>.</p>
+<ul>
+ <li><code>password</code> Password authenticating the WebIRC gateway to the IRC server which must be agreed upon ahead of time</li>
+ <li><code>gateway</code> WebIRC gateway service name</li>
+ <li><code>hostname</code> User’s resolved hostname</li>
+ <li><code>ip</code> IPv4 or IPv6 address of the connecting user. If the IP address cannot be resolved to a DNS name, the IP address MUST be sent as both the <code>hostname</code> and <code>ip</code>. If the IP address is an IPv6 address beginning with a colon, it MUST be sent with a canonically-acceptable preceding zero.</li>
+ <li><code>options</code> is an optional set of space-separated arguments detailing other information about the connection.</li>
+</ul>
+<p>If forward and reverse DNS do not match, the IP address SHOULD be sent as the <code>hostname</code> and the unverified <code>hostname</code> SHOULD NOT be sent (see <a href="https://modern.ircdocs.horse/#security-considerations">Security Considerations</a>). If the connection fails to the IRC server, the WebIRC gateway MUST return an <code>ERROR</code> with an appropriate message and terminate the connection.</p>
+<p>Note: Previous implementations referred to the <code>gateway</code> field as <code>user</code>. This change is for documentation clarity only and maintains compatibility with all existing implementations.</p>
+     <h3>
+          Options 
+     </h3>
+<p>The <code>options</code> parameter is a space-separated set of additional arguments, each argument having the form <code>&lt;name&gt;[=&lt;value&gt;]</code>.</p>
+<p>The option values are escaped using the same escaping method as <a href='/specs/extensions/message-tags#escaping-values'>message tags values</a>. It is acknowledged that some of the escaping rules are not strictly required, but the same escaping method is used for consistency.</p>
+<p>These options are defined and may be sent by clients while connecting:</p>
+<ul>
+ <li><code>secure</code>: This flag indicates that the client has a TLS-secured connection to the gateway. Servers MUST ONLY treat the connection as secure if this flag is sent and the connection from the gateway to the server is also secure with TLS.</li>
+ <li><code>remote-port=&lt;port&gt;</code>: This flag indicates the remote port the client has connected to the gateway from.</li>
+ <li><code>local-port=&lt;port&gt;</code>: This flag indicates the port the gateway accepted the client connection on (e.g. <code>6697</code>, <code>6667</code>).</li>
+ <li><code>certfp-&lt;algo&gt;=&lt;fingerprint&gt;</code>: This flag indicates the TLS client certificate fingerprint supplied to the WebIRC gateway by the user’s actual client application.</li>
+ <li><code>spkifp-&lt;algo&gt;=&lt;fingerprint&gt;</code>: This flag indicates the public key fingerprint for the TLS client certificate supplied to the WebIRC gateway by the user’s actual client application.</li>
+</ul>
+<p><code>&lt;algo&gt;</code> should be the hash algorithm used to produce the fingerprint supplied such as <code>sha-256</code>. Its value should be taken from IANA’s <a href="https://www.iana.org/assignments/hash-function-text-names/hash-function-text-names.xhtml">Hash Function Textual Names</a> registry, or if using an algorithm not listed should use a name consisting of only lower case letters, numbers or hyphens.</p>
+<p><code>&lt;fingerprint&gt;</code> should be the hash of the certificate (certfp) or public key (spkifp) encoded in hexadecimal without colon (:) separators. Servers should accept either upper case or lower case hexadecimal characters.</p>
+<p>Servers MUST be able to handle options that don’t currently have defined values gaining values in the future. For example, they MUST treat the options <code>secure</code> and <code>secure=examplevalue123</code> in exactly the same way.</p>
+     <h3>
+          Examples 
+     </h3>
+<p>Generic format.</p>
+
+<p>IP address resolves to hostname.</p>
+
+<p>IP address does not resolve to hostname.</p>
+
+<p>Secure connection.</p>
+
+<p>Secure connection with ports passed through.</p>
+
+<p>Secure connection including a client certificate fingerprint using the sha-256 hash algorithm.</p>
+
+<p>Error from invalid password.</p>
+
+     <h2>
+          Use Cases 
+     </h2>
+<p>Webchat applications that proxy the connection to the IRC server are the primary intended use case. WebIRC allows network and channel operators to use available moderation and security tools to their full extent by exposing user IP addresses and hosts.</p>
+<p>Other use cases include bouncer services that wish to pass user information to the IRC server.</p>
+     <h2>
+          Limitations 
+     </h2>
+<p>WebIRC requires that the both WebIRC gateway and IRC server be configured to accept the connection in advance. Specific recommendations are outlined below in the <a href="https://modern.ircdocs.horse/#security-considerations">Security Considerations</a> section.</p>
+     <h2>
+          Security Considerations 
+     </h2>
+<p>WebIRC allows anyone with a valid password to successfully connect to the IRC server and spoof any desired hostname. IRC servers SHOULD use secure passwords and SHOULD whitelist the IP addresses for the allowed WebIRC gateway servers. If the <code>WEBIRC</code> command does not originate from a whitelisted IP address or uses an incorrect password, the gateway SHOULD close any connections with an <code>ERROR</code> command.</p>
+<p>Because the possibility for hostname spoofing exists, IRC servers MAY attempt to further validate or resolve hostnames and match them to an IP address. It is the responsibility of IRC servers to verify the authenticity of connecting users and perform additional security checks as they see fit. To assist network operators and prevent abuse, IRC servers SHOULD show when a WebIRC connection is in use and SHOULD provide the original host when possible. This behavior is non-normative and implementation defined.</p>
+     <h2>
+          Errata 
+     </h2>
+<p>A previous version of this specification did not include handling the occurrence of an IPv6 address beginning with a colon, which would break the message argument format.</p>
+   <p>Software supporting WebIRC: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ircat.xyz">Codename IRCat</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://github.com/ircd-hybrid/ircd-hybrid">ircd-hybrid</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/evilnet/nefarious2">Nefarious IRCu</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://biboumi.codeberg.page/">Biboumi</a></p>
+<h2>使用例</h2>
+<pre>WEBIRC hunter2 ExampleGateway 3-100-51-198.location.example-isp.com 198.51.100.3</pre>
+<pre>WEBIRC hunter2 ExampleGateway 198.51.100.3 198.51.100.3</pre>
+<pre>WEBIRC hunter2 ExampleGateway 198.51.100.3 198.51.100.3 secure</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-webirc.html">WEBIRC コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-utf8-only.html">UTF8ONLY ISUPPORT token</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-websocket.html">WebSocket support</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-webirc.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

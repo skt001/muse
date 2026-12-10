@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOIN コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ JOIN コマンド</div></header>
+<h1>JOIN コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> JOIN<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#join-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: JOIN
+  Parameters: &lt;channel&gt;{,&lt;channel&gt;} [&lt;key&gt;{,&lt;key&gt;}]
+  Alt Params: 0</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;channel&gt;{,&lt;channel&gt;} [&lt;key&gt;{,&lt;key&gt;}] Alt Params: 0</code></li></ul>
+<h2>説明</h2>
+<p>The <code>JOIN</code> command indicates that the client wants to join the given channel(s), each channel using the given key for it. The server receiving the command checks whether or not the client can join the given channel, and processes the request. Servers MUST process the parameters of this command as lists on incoming commands from clients, with the first <code>&lt;key&gt;</code> being used for the first <code>&lt;channel&gt;</code>, the second <code>&lt;key&gt;</code> being used for the second <code>&lt;channel&gt;</code>, etc.</p>
+
+<p>While a client is joined to a channel, they receive all relevant information about that channel including the <code>JOIN</code>, <code>PART</code>, <code>KICK</code>, and <code>MODE</code> messages affecting the channel. They receive all <code>PRIVMSG</code> and <code>NOTICE</code> messages sent to the channel, and they also receive <code>QUIT</code> messages from other clients joined to the same channel (to let them know those users have left the channel and the network). This allows them to keep track of other channel members and channel modes.</p>
+
+<p>If a client’s <code>JOIN</code> command to the server is successful, the server MUST send, in this order:</p>
+
+<ol>
+  <li>A <code>JOIN</code> message with the client as the message <code>&lt;source&gt;</code> and the channel they have joined as the first parameter of the message.</li>
+  <li>The channel’s topic (with <a href="../item/num-332-rpl_topic.html"><code>RPL_TOPIC</code></a> <code>(332)</code> and optionally <a href="../item/num-333-rpl_topicwhotime.html"><code>RPL_TOPICWHOTIME</code></a> <code>(333)</code>), and no message if the channel does not have a topic.</li>
+  <li>A list of users currently joined to the channel (with one or more <a href="../item/num-353-rpl_namreply.html"><code>RPL_NAMREPLY</code></a> <code>(353)</code> numerics followed by a single <a href="../item/num-366-rpl_endofnames.html"><code>RPL_ENDOFNAMES</code></a> <code>(366)</code> numeric). These <code>RPL_NAMREPLY</code> messages sent by the server MUST include the requesting client that has just joined the channel.</li>
+</ol>
+
+<p>The <a href="../item/mode-key-channel-mode.html">key</a>, <a href="../item/mode-client-limit-channel-mode.html">client limit</a> , <a href="../item/mode-ban-channel-mode.html">ban</a> - <a href="https://modern.ircdocs.horse/#ban-exception-channel-mode">exception</a>, <a href="../item/mode-invite-only-channel-mode.html">invite-only</a> - <a href="../item/mode-invite-exception-channel-mode.html">exception</a>, and other (depending on server software) channel modes affect whether or not a given client may join a channel. More information on each of these modes and how they affect the <code>JOIN</code> command is available in their respective sections.</p>
+
+<p>Servers MAY restrict the number of channels a client may be joined to at one time. This limit SHOULD be defined in the <a href="../item/isupport-chanlimit.html"><code>CHANLIMIT</code></a> <code>RPL_ISUPPORT</code> parameter. If the client cannot join this channel because they would be over their limit, they will receive an <a href="../item/num-405-err_toomanychannels.html"><code>ERR_TOOMANYCHANNELS</code></a> <code>(405)</code> reply and the command will fail.</p>
+
+<p>Note that this command also accepts the special argument of <code>("0", 0x30)</code> instead of any of the usual parameters, which requests that the sending client leave all channels they are currently connected to. The server will process this command as though the client had sent a <a href="../item/cmd-part.html"><code>PART</code></a> command for each channel they are a member of.</p>
+
+<p>This message may be sent from a server to a client to notify the client that someone has joined a channel. In this case, the message <code>&lt;source&gt;</code> will be the client who is joining, and <code>&lt;channel&gt;</code> will be the channel which that client has joined. Servers SHOULD NOT send multiple channels in this message to clients, and SHOULD distribute these multiple-channel <code>JOIN</code> messages as a series of messages with a single channel name on each.</p>
+<p>Message Examples:</p>
+<p>See also:</p>
+
+<ul>
+  <li>IRCv3 <a href="https://ircv3.net/specs/extensions/extended-join"><code>extended-join</code> Extension</a>
+</li>
+</ul>
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;channel&gt;{,&lt;channel&gt;} [&lt;key&gt;{,&lt;key&gt;}]
+  Alt Params: 0</code>。RFC 1459: <code>&lt;channel&gt;{,&lt;channel&gt;} [&lt;key&gt;{,&lt;key&gt;}]</code>。RFC 2812: <code>( &lt;channel&gt; *( &quot;,&quot; &lt;channel&gt; ) [ &lt;key&gt; *( &quot;,&quot; &lt;key&gt; ) ] ) / &quot;0&quot;</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  JOIN #foobar                    ; join channel #foobar.
+
+  JOIN &amp;foo fubar                 ; join channel &amp;foo using key &quot;fubar&quot;.
+
+  JOIN #foo,&amp;bar fubar            ; join channel #foo using key &quot;fubar&quot;
+                                  and &amp;bar using no key.
+
+  JOIN #foo,#bar fubar,foobar     ; join channel #foo using key &quot;fubar&quot;.
+                                  and channel #bar using key &quot;foobar&quot;.
+
+  JOIN #foo,#bar                  ; join channels #foo and #bar.</pre>
+<pre>  :WiZ JOIN #Twilight_zone        ; WiZ is joining the channel
+                                  #Twilight_zone
+
+  :dan-!d@localhost JOIN #test    ; dan- is joining the channel #test</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-403-err_nosuchchannel.html">ERR_NOSUCHCHANNEL (403)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-405-err_toomanychannels.html">ERR_TOOMANYCHANNELS (405)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-475-err_badchannelkey.html">ERR_BADCHANNELKEY (475)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-474-err_bannedfromchan.html">ERR_BANNEDFROMCHAN (474)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-471-err_channelisfull.html">ERR_CHANNELISFULL (471)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-473-err_inviteonlychan.html">ERR_INVITEONLYCHAN (473)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-476-err_badchanmask.html">ERR_BADCHANMASK (476)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-332-rpl_topic.html">RPL_TOPIC (332)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-333-rpl_topicwhotime.html">RPL_TOPICWHOTIME (333)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-353-rpl_namreply.html">RPL_NAMREPLY (353)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-366-rpl_endofnames.html">RPL_ENDOFNAMES (366)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li><li><a href="../item/mode-key-channel-mode.html">Key Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-client-limit-channel-mode.html">Client Limit Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-ban-channel-mode.html">Ban Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-invite-only-channel-mode.html">Invite-Only Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/mode-invite-exception-channel-mode.html">Invite-Exception Channel Mode</a> <span class="count">モード・プレフィックス</span></li><li><a href="../item/isupport-chanlimit.html">CHANLIMIT パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li><li><a href="../item/cmd-part.html">PART コマンド</a> <span class="count">コマンド</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-error.html">ERROR コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-part.html">PART コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-join.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

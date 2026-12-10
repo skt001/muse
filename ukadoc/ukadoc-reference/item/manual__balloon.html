@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バルーン | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/manual.html">ファイル構成</a> ／ バルーン</div>
+</header>
+<h1>バルーン <span class="tag">[ファイル構成]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル構成<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/manual/balloon.md">manual/balloon.md</a></div>
+<h2>書式</h2>
+<div class="syntax">バルーン</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>バルーンフォルダのファイルは以下の通り。</p>
+<pre><code class="language-filetree">+-(myballoon)
+　　+-descript.txt
+　　+-readme.txt
+　　+-balloons*.png
+　　+-balloons*.pna （MATERIA不可）
+　　+-balloons*s.txt
+　　+-balloonk*.png
+　　+-balloonk*.pna （MATERIA不可）
+　　+-balloonk*s.txt
+　　+-balloonp*def*.png  (SSP 2.5.51～)
+　　+-balloonp*def*.pna  (SSP 2.5.51～)
+　　+-balloonp*def*s.txt
+　　+-balloonc*.png
+　　+-balloonc*.pna  (SSP 2.5.37～)
+　　+-balloonc*s.txt  (SSP 2.5.37～)
+　　+-online*.png
+　　+-sstp.png
+　　+-arrow0.png
+　　+-arrow1.png
+　　+-arrows0.png  (SSP 2.4.78～)
+　　+-arrows1.png  (SSP 2.4.78～)
+　　+-arrowk0.png  (SSP 2.4.78～)
+　　+-arrowk1.png  (SSP 2.4.78～)
+　　+-arrowp*def0.png  (SSP 2.5.51～)
+　　+-arrowp*def1.png  (SSP 2.5.51～)
+　　+-thumbnail.png
+　　+-ok_down.png/ok_up.png （SSPのみ）
+　　+-cancel_down.png/cancel_up.png （SSPのみ）
+　　+-mode_down.png/mode_up.png （SSPのみ）
+　　+-sstp_new.png （SSPのみ）
+　　+-sstp_newk.png  (SSP 2.5.51～)
+　　+-sstp_newp*def.png  (SSP 2.5.51～)
+　　+-marker.png （SSPのみ）
+　　+-markers.png  (SSP 2.4.78～)
+　　+-markerk.png  (SSP 2.4.78～)
+　　+-markerp*def.png  (SSP 2.5.51～)
+　　+-clickwait.png  (SSP 2.5.54～)
+　　+-clickwaits.png  (SSP 2.5.54～)
+　　+-clickwaitk.png  (SSP 2.5.54～)
+　　+-clickwaitp*def.png  (SSP 2.5.54～)</code></pre>
+<ul>
+<li><strong><a href="../category/descript__balloon.html">descript.txt</a></strong>: バルーンを識別するためのファイル。 ゴーストやシェルのdescript.txtと比べても記載項目が多い。 詳細は<a href="../category/descript__balloon.html">リンク先</a>を参照。</li>
+<li><strong><a href="../category/descript__balloon__balloonsoption.html">balloons\*s.txt/balloonk\*s.txt/balloonc\*s.txt</a></strong>: バルーンごとの個別設定用ファイル。 対応するIDのサーフェス（balloons1.pngに対してballoons1s.txt）について用意すると、そのサーフェスに対してdescript.txtの記述を上書きする形で適応される。 特定IDのサーフェスのみ設定を変更したいとき等に使用する。 ※ファイル名のsに注意（balloons\*.txtではなくてballoons\**s<em>.txt） 入力ボックスにも利用できるようになった。balloonc\</em>s.txtで指定すること。 詳細は<a href="../category/descript__balloon__balloonsoption.html">リンク先</a>を参照。</li>
+<li><strong>readme.txt</strong>: バルーン作者が配布元などを記載するためのもの。 省略可能だが、用意しておくと、インストール時やベースウェアのメニューなどから参照できる。</li>
+<li>**balloons\*.png**: 本体側の吹き出し。 \*はバルーンのサーフェスIDになる数字。 偶数番のIDは左向きのバルーン、奇数番のIDは右向きのバルーンとして、二つセットになる。 なお一般的に下記のような割り当てになっているが、自由。4-5、6-7とセットを追加していってもよいし0-1だけでもよい。<ul>
+<li>balloons0.png　および　balloons1.png　……　通常の吹き出し(左・右)</li>
+<li>balloons2.png　および　balloons3.png　……　縦長の吹き出し(左・右)</li>
+</ul></li>
+<li>**balloons\*.pna**: MATERIAでは不可。 グレースケール（黒：透明←→不透明：白）のpng画像の拡張子部分pnaにリネームしたもの。 対応するID（balloons0.pngに対してballoons0.pna）のpngに対応したpnaを用意すると、それを透明度設定として利用できる。 SSPでは<a href="../item/descript__balloon__descript-txt__use_self_alpha.html">設定</a>でpng自体のアルファチャンネルを利用できる点も同じ。 このファイルは省略可。</li>
+<li>**balloonk\*.png**: 相方側（または三人目以降）の吹き出し。 基本的にballoons\*.pngと同じだが縦サイズがやや小さめなのが一般的。 このファイルは省略可。省略時は本体側の対応するIDのものが使われる。</li>
+<li>**balloonk\*.pna**: balloons\<em>.pnaのballoonk\</em>.png版。説明は先述のballoons\*.pna参照。</li>
+<li>**balloonp\<em>def\</em>.png**: 三人目以降の吹き出し。<code>\p[2]</code>に当たるバルーンが balloonp2def0.png / balloonp2def1.png になる。 このファイルは省略可。省略時はballoonk、さらになければballoonsが使われる。</li>
+<li>**balloonp\<em>def\</em>.pna**: balloons\<em>.pnaのballoonp\</em>def\<em>.png版。説明は先述のballoons\</em>.pna参照。</li>
+<li>**balloonc\*.png**: バルーンの入力ウインドウ。 \*には0から3（SSPは4）の数字が入り、各番号のファイルは以下に対応している。<ul>
+<li>balloonc0.png　……　Sendボックス</li>
+<li>balloonc1.png　……　Communicateボックス</li>
+<li>balloonc2.png　……　Teachボックス</li>
+<li>balloonc3.png　……　Inputボックス</li>
+<li>balloonc4.png　……　Address Barボックス(SSP専用)</li>
+<li>balloonc5.png　……　複数行入力(Textarea)ボックス(SSP 2.9.10以降。無い場合はバルーン本体の画像を使う)</li>
+</ul></li>
+<li>**balloonc\*.pna**: balloons\*.pnaの入力ボックス版。</li>
+<li>**online\*.png**: ネットワーク情報受信中に表示される画像。 番号順にアニメーションを繰り返す。</li>
+<li>**arrow\*.png**: 文章をスクロールさせるのに使用する画像。 0が上向き、1が下向き。 SSPでは本体・相方専用のものを定義できる。後述。</li>
+<li><strong>sstp.png</strong>:<ul>
+<li>SSTP受信時に、送信者情報などを表示する際</li>
+<li><code>\![*]</code>タグ（SSPは%\*でも同様）を実行した際 に表示される画像。SSPではそれぞれ専用のものを設定できる。後述。</li>
+</ul></li>
+<li><strong>thumbnail.png</strong>: メニューツリーでバルーンの選択時に表示されるサムネイル。 使用可能な画像形式はpngもしくはjpg。 pngをpnrにリネームすると画像左上の1ドット(座標0,0)と同色が透過される。 このファイルは省略可能。</li>
+</ul>
+<p>以下SSP専用。全て省略可能。</p>
+<ul>
+<li><strong>ok_down.png/ok_up.png</strong>: 入力ボックス系のOKボタンの画像。</li>
+<li><strong>cancel_down.png/cancel_up.png</strong>: 入力ボックス系のキャンセルボタンの画像。</li>
+<li><strong>mode_down.png/mode_up.png</strong>: モード切替ボタンの画像。</li>
+<li>**sstp_new.png / sstp_newk.png / sstp_newp\*def.png**: SSTP受信時に、送信者情報などを表示する際に使用される画像（sstp.pngと異なりこの用途専用）。</li>
+<li>**marker.png / markers.png / markerk.png / markerp\*def.png**: <code>\![*]</code>タグ（SSPは%\*でも同様）で表示される画像（sstp.pngと異なりこの用途専用）。 markersが本体用(旧バージョン対応のためにmarkerで代用を推奨)、markerkが相方用、markerp2def以降が<code>\p[2]</code>以降用。</li>
+<li>**arrows\<em>.png / arrowk\</em>.png / arrowp\*def.png**: 文章をスクロールさせるのに使用する画像。SSP 2.4.78以降専用。 0が上向き、1が下向き。 arrowsが本体用(旧バージョン対応のためにarrowで代用を推奨)、arrowkが相方用、arrowp2def以降が<code>\p[2]</code>以降用。</li>
+<li>**clickwait.png / clickwaits\<em>.png / clickwaitk\</em>.png / clickwaitp\*def.png**: クリック待ち(<code>\x</code>)を表すのに使用する画像。SSP 2.5.54以降専用。 clickwaitsが本体用、clickwaitkが相方用、clickwaitp2def以降が<code>\p[2]</code>以降用。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__balloon__descript-txt__use_self_alpha.html">use_self_alpha,値</a> <span class="count">descript.txt</span></li><li><a href="../category/manual.html">ファイル構成</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/manual__translator.html">トランスレータ</a></span><span><a href="../category/manual.html">目次へ</a></span><span>次: なし →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IsMediaLoadable | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__saori-ex__internal_file.html">internal_file</a> ／ IsMediaLoadable</div>
+</header>
+<h1>IsMediaLoadable <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> internal_file<br>
+<strong>分類:</strong> 規格 ／ internal_file<br>
+<strong>対応:</strong> SSP 2.9.27<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/internal_file/internal_file.IsMediaLoadable.md">spec/saori-ex/internal_file/internal_file.IsMediaLoadable.md</a></div>
+<h2>書式</h2>
+<div class="syntax">IsMediaLoadable</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>音声・動画ファイルを、SSPが扱えるかを調べる。ファイルをロードせずに、拡張子から判定する。<br>
+判定は、音声・動画ファイルをSSPにドラッグ＆ドロップしたときに内蔵のメディアプレーヤで開けるかの判定と同じ部品（OSのDirectShow / Media Foundationが再生し得る拡張子の集合）を使う。ファイルの中身は調べないので、<code>read</code>でも実際に再生できるとは限らない。<br>
+<strong>画像は、どの形式でも<code>none</code></strong>。SSPの内蔵ローダで読める画像（拡張子だけでなく、ファイルの先頭のヘッダで画像と分かる場合を含む）と、OSのWIC（HEICなど）が読める拡張子の画像は、OSのDirectShowの拡張子の表に載っていても、ここでは<code>none</code>になる。つまり、<a href="../item/spec__saori-ex__internal_file__internal_file.IsImageLoadable.html">IsImageLoadable</a>が<code>embed</code> / <code>write</code>を返す画像と、拡張子で<code>read</code>になる画像は、この関数では<code>none</code>。画像が読めるかは<code>IsImageLoadable</code>で調べる。</p>
+<ul>
+<li><strong>Argument1</strong>: ファイルのパス。相対パスはゴーストのフォルダ（ghost/master）が基準。区切りは<code>/</code>も<code>\</code>も書ける。ゴーストなしの呼び出しで相対パスを渡すと400（<code>ghost required</code>）。ファイルが無い（フォルダを含む）ときは400（<code>file not found</code>）。URLは受け付けない。</li>
+</ul>
+<p>応答の<code>Result</code>は取り扱いのレベルで、次のどれか。</p>
+<ul>
+<li><strong>none</strong>: 読めない。音声・動画ではない（画像は必ずここ）、または未対応の形式。</li>
+<li><strong>read</strong>: 読み取りのみ。再生できる見込みのある形式。</li>
+<li><strong>embed</strong>: ゴーストに組み込んで処理できる。<strong>現状は返らない。</strong></li>
+<li><strong>write</strong>: 書き込みも可能。<strong>現状は返らない。</strong></li>
+</ul>
+<p><a href="../item/spec__saori-ex__internal_file__internal_file.IsImageLoadable.html">IsImageLoadable</a>と同じ4段階の語を使う。後のレベルは前のレベルを含む。<code>embed</code>・<code>write</code>は今後、返すようになることがあるので、<code>read</code>と等しいかではなく、<code>none</code>でないかで判断するのが無難。</p>
+<h2>使用例</h2>
+<pre><code>Argument0: IsMediaLoadable
+Argument1: sound/bgm01.mp3
+
+→ 200
+　Result: read</code></pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/spec__saori-ex__internal_file__internal_file.IsImageLoadable.html">IsImageLoadable</a> <span class="count">internal_file</span></li><li><a href="../category/spec__saori-ex__internal_file.html">internal_file</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__saori-ex__internal_file__internal_file.ImageInfo.html">ImageInfo</a></span><span><a href="../category/spec__saori-ex__internal_file.html">目次へ</a></span><span>次: <a href="../item/spec__saori-ex__internal_file__internal_file.IsImageLoadable.html">IsImageLoadable</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

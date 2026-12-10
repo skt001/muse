@@ -1,0 +1,1036 @@
+# IRC リファレンス索引（スキル同梱版）
+
+出典: RFC 1459 https://www.rfc-editor.org/rfc/rfc1459.txt 、RFC 2812 https://www.rfc-editor.org/rfc/rfc2812.txt 、Modern IRC Client Protocol https://modern.ircdocs.horse/ 、IRCv3 仕様群 https://ircv3.net/ 。
+対象: IRC リファレンス 484 項目と BOT 運用リファレンス 475 項目。生成日: 2026-12-10。
+
+探し方: 項目名（例 `PRIVMSG`、`RPL_ISUPPORT (005)`、`sasl`）でこのファイル内を検索し、該当項目の「同梱ファイル」と見出しを確認してから、対応する分類ファイルの該当見出しを開いてください。ファイル名（スラッグ）ではなく本文の見出し（項目名）で検索してください。
+
+## 基盤・書式・接続登録 — 27 項目 — 同梱ファイル: `core.md`
+
+- `Message Format（メッセージ書式）` — core.md （見出し: `## Message Format（メッセージ書式）`）
+- `Tags（メッセージタグの書式）` — core.md （見出し: `## Tags（メッセージタグの書式）`）
+- `Source（送信元）` — core.md （見出し: `## Source（送信元）`）
+- `Command（コマンド要素）` — core.md （見出し: `## Command（コマンド要素）`）
+- `Parameters（引数要素）` — core.md （見出し: `## Parameters（引数要素）`）
+- `Trailing（末尾引数）` — core.md （見出し: `## Trailing（末尾引数）`）
+- `Numeric Replies（numeric 応答の一般形）` — core.md （見出し: `## Numeric Replies（numeric 応答の一般形）`）
+- `Wildcard Expressions（ワイルドカード）` — core.md （見出し: `## Wildcard Expressions（ワイルドカード）`）
+- `Connection Setup（接続）` — core.md （見出し: `## Connection Setup（接続）`）
+- `Server-to-Server Protocol Structure` — core.md （見出し: `## Server-to-Server Protocol Structure`）
+- `Connection Registration（接続登録）` — core.md （見出し: `## Connection Registration（接続登録）`）
+- `Feature Advertisement（機能広告）` — core.md （見出し: `## Feature Advertisement（機能広告）`）
+- `Capability Negotiation（能力交渉の概念）` — core.md （見出し: `## Capability Negotiation（能力交渉の概念）`）
+- `Servers（サーバー）` — core.md （見出し: `## Servers（サーバー）`）
+- `Clients（クライアント）` — core.md （見出し: `## Clients（クライアント）`）
+- `Services（サービス）` — core.md （見出し: `## Services（サービス）`）
+- `Channels（チャンネル）` — core.md （見出し: `## Channels（チャンネル）`）
+- `一対一通信` — core.md （見出し: `## 一対一通信`）
+- `一対多通信` — core.md （見出し: `## 一対多通信`）
+- `一斉通信` — core.md （見出し: `## 一斉通信`）
+- `Regular Channels（#）` — core.md （見出し: `## Regular Channels（#）`）
+- `Local Channels（&）` — core.md （見出し: `## Local Channels（&）`）
+- `Character Encodings（付録）` — core.md （見出し: `## Character Encodings（付録）`）
+- `Message Parsing and Assembly（付録）` — core.md （見出し: `## Message Parsing and Assembly（付録）`）
+- `Casemapping（付録）` — core.md （見出し: `## Casemapping（付録）`）
+- `Obsolete Commands（付録）` — core.md （見出し: `## Obsolete Commands（付録）`）
+- `Obsolete Numerics（付録）` — core.md （見出し: `## Obsolete Numerics（付録）`）
+
+## コマンド — 68 項目 — 同梱ファイル: `commands.md`
+
+- `CAP コマンド` — commands.md （見出し: `## CAP コマンド`）
+- `AUTHENTICATE コマンド` — commands.md （見出し: `## AUTHENTICATE コマンド`）
+- `PASS コマンド` — commands.md （見出し: `## PASS コマンド`）
+- `NICK コマンド` — commands.md （見出し: `## NICK コマンド`）
+- `USER コマンド` — commands.md （見出し: `## USER コマンド`）
+- `PING コマンド` — commands.md （見出し: `## PING コマンド`）
+- `PONG コマンド` — commands.md （見出し: `## PONG コマンド`）
+- `OPER コマンド` — commands.md （見出し: `## OPER コマンド`）
+- `QUIT コマンド` — commands.md （見出し: `## QUIT コマンド`）
+- `ERROR コマンド` — commands.md （見出し: `## ERROR コマンド`）
+- `JOIN コマンド` — commands.md （見出し: `## JOIN コマンド`）
+- `PART コマンド` — commands.md （見出し: `## PART コマンド`）
+- `TOPIC コマンド` — commands.md （見出し: `## TOPIC コマンド`）
+- `NAMES コマンド` — commands.md （見出し: `## NAMES コマンド`）
+- `LIST コマンド` — commands.md （見出し: `## LIST コマンド`）
+- `INVITE コマンド` — commands.md （見出し: `## INVITE コマンド`）
+- `KICK コマンド` — commands.md （見出し: `## KICK コマンド`）
+- `MOTD コマンド` — commands.md （見出し: `## MOTD コマンド`）
+- `VERSION コマンド` — commands.md （見出し: `## VERSION コマンド`）
+- `ADMIN コマンド` — commands.md （見出し: `## ADMIN コマンド`）
+- `CONNECT コマンド` — commands.md （見出し: `## CONNECT コマンド`）
+- `LUSERS コマンド` — commands.md （見出し: `## LUSERS コマンド`）
+- `TIME コマンド` — commands.md （見出し: `## TIME コマンド`）
+- `STATS コマンド` — commands.md （見出し: `## STATS コマンド`）
+- `HELP コマンド` — commands.md （見出し: `## HELP コマンド`）
+- `INFO コマンド` — commands.md （見出し: `## INFO コマンド`）
+- `MODE コマンド` — commands.md （見出し: `## MODE コマンド`）
+- `PRIVMSG コマンド` — commands.md （見出し: `## PRIVMSG コマンド`）
+- `NOTICE コマンド` — commands.md （見出し: `## NOTICE コマンド`）
+- `WHO コマンド` — commands.md （見出し: `## WHO コマンド`）
+- `WHOIS コマンド` — commands.md （見出し: `## WHOIS コマンド`）
+- `WHOWAS コマンド` — commands.md （見出し: `## WHOWAS コマンド`）
+- `KILL コマンド` — commands.md （見出し: `## KILL コマンド`）
+- `REHASH コマンド` — commands.md （見出し: `## REHASH コマンド`）
+- `RESTART コマンド` — commands.md （見出し: `## RESTART コマンド`）
+- `SQUIT コマンド` — commands.md （見出し: `## SQUIT コマンド`）
+- `AWAY コマンド` — commands.md （見出し: `## AWAY コマンド`）
+- `LINKS コマンド` — commands.md （見出し: `## LINKS コマンド`）
+- `USERHOST コマンド` — commands.md （見出し: `## USERHOST コマンド`）
+- `WALLOPS コマンド` — commands.md （見出し: `## WALLOPS コマンド`）
+- `SERVER コマンド（RFC のみ）` — commands.md （見出し: `## SERVER コマンド（RFC のみ）`）
+- `TRACE コマンド（RFC のみ）` — commands.md （見出し: `## TRACE コマンド（RFC のみ）`）
+- `SUMMON コマンド（RFC のみ）` — commands.md （見出し: `## SUMMON コマンド（RFC のみ）`）
+- `USERS コマンド（RFC のみ）` — commands.md （見出し: `## USERS コマンド（RFC のみ）`）
+- `ISON コマンド（RFC のみ）` — commands.md （見出し: `## ISON コマンド（RFC のみ）`）
+- `SERVICE コマンド（RFC のみ）` — commands.md （見出し: `## SERVICE コマンド（RFC のみ）`）
+- `SERVLIST コマンド（RFC のみ）` — commands.md （見出し: `## SERVLIST コマンド（RFC のみ）`）
+- `SQUERY コマンド（RFC のみ）` — commands.md （見出し: `## SQUERY コマンド（RFC のみ）`）
+- `DIE コマンド（RFC のみ）` — commands.md （見出し: `## DIE コマンド（RFC のみ）`）
+- `ACCOUNT コマンド` — commands.md （見出し: `## ACCOUNT コマンド`）
+- `BATCH コマンド` — commands.md （見出し: `## BATCH コマンド`）
+- `CHGHOST コマンド` — commands.md （見出し: `## CHGHOST コマンド`）
+- `CHATHISTORY コマンド` — commands.md （見出し: `## CHATHISTORY コマンド`）
+- `FAIL コマンド` — commands.md （見出し: `## FAIL コマンド`）
+- `WARN コマンド` — commands.md （見出し: `## WARN コマンド`）
+- `NOTE コマンド` — commands.md （見出し: `## NOTE コマンド`）
+- `MARKREAD コマンド` — commands.md （見出し: `## MARKREAD コマンド`）
+- `METADATA コマンド` — commands.md （見出し: `## METADATA コマンド`）
+- `MONITOR コマンド` — commands.md （見出し: `## MONITOR コマンド`）
+- `REDACT コマンド` — commands.md （見出し: `## REDACT コマンド`）
+- `RENAME コマンド` — commands.md （見出し: `## RENAME コマンド`）
+- `SETNAME コマンド` — commands.md （見出し: `## SETNAME コマンド`）
+- `TAGMSG コマンド` — commands.md （見出し: `## TAGMSG コマンド`）
+- `WEBIRC コマンド` — commands.md （見出し: `## WEBIRC コマンド`）
+- `STARTTLS コマンド` — commands.md （見出し: `## STARTTLS コマンド`）
+- `REGISTER コマンド` — commands.md （見出し: `## REGISTER コマンド`）
+- `VERIFY コマンド` — commands.md （見出し: `## VERIFY コマンド`）
+- `ISUPPORT コマンド` — commands.md （見出し: `## ISUPPORT コマンド`）
+
+## モード・プレフィックス — 20 項目 — 同梱ファイル: `modes.md`
+
+- `Invisible User Mode` — modes.md （見出し: `## Invisible User Mode`）
+- `Oper User Mode` — modes.md （見出し: `## Oper User Mode`）
+- `Local Oper User Mode` — modes.md （見出し: `## Local Oper User Mode`）
+- `Registered User Mode` — modes.md （見出し: `## Registered User Mode`）
+- `WALLOPS User Mode` — modes.md （見出し: `## WALLOPS User Mode`）
+- `Ban Channel Mode` — modes.md （見出し: `## Ban Channel Mode`）
+- `Exception Channel Mode` — modes.md （見出し: `## Exception Channel Mode`）
+- `Client Limit Channel Mode` — modes.md （見出し: `## Client Limit Channel Mode`）
+- `Invite-Only Channel Mode` — modes.md （見出し: `## Invite-Only Channel Mode`）
+- `Invite-Exception Channel Mode` — modes.md （見出し: `## Invite-Exception Channel Mode`）
+- `Key Channel Mode` — modes.md （見出し: `## Key Channel Mode`）
+- `Moderated Channel Mode` — modes.md （見出し: `## Moderated Channel Mode`）
+- `Secret Channel Mode` — modes.md （見出し: `## Secret Channel Mode`）
+- `Protected Topic Mode` — modes.md （見出し: `## Protected Topic Mode`）
+- `No External Messages Mode` — modes.md （見出し: `## No External Messages Mode`）
+- `Founder Prefix` — modes.md （見出し: `## Founder Prefix`）
+- `Protected Prefix` — modes.md （見出し: `## Protected Prefix`）
+- `Operator Prefix` — modes.md （見出し: `## Operator Prefix`）
+- `Halfop Prefix` — modes.md （見出し: `## Halfop Prefix`）
+- `Voice Prefix` — modes.md （見出し: `## Voice Prefix`）
+
+## numeric 応答 — 200 項目 — 同梱ファイル: `numerics.md`
+
+- `RPL_WELCOME (001)` — numerics.md （見出し: `## RPL_WELCOME (001)`）
+- `RPL_YOURHOST (002)` — numerics.md （見出し: `## RPL_YOURHOST (002)`）
+- `RPL_CREATED (003)` — numerics.md （見出し: `## RPL_CREATED (003)`）
+- `RPL_MYINFO (004)` — numerics.md （見出し: `## RPL_MYINFO (004)`）
+- `RPL_ISUPPORT (005)` — numerics.md （見出し: `## RPL_ISUPPORT (005)`）
+- `RPL_BOUNCE (010)` — numerics.md （見出し: `## RPL_BOUNCE (010)`）
+- `RPL_STATSCOMMANDS (212)` — numerics.md （見出し: `## RPL_STATSCOMMANDS (212)`）
+- `RPL_ENDOFSTATS (219)` — numerics.md （見出し: `## RPL_ENDOFSTATS (219)`）
+- `RPL_UMODEIS (221)` — numerics.md （見出し: `## RPL_UMODEIS (221)`）
+- `RPL_STATSUPTIME (242)` — numerics.md （見出し: `## RPL_STATSUPTIME (242)`）
+- `RPL_LUSERCLIENT (251)` — numerics.md （見出し: `## RPL_LUSERCLIENT (251)`）
+- `RPL_LUSEROP (252)` — numerics.md （見出し: `## RPL_LUSEROP (252)`）
+- `RPL_LUSERUNKNOWN (253)` — numerics.md （見出し: `## RPL_LUSERUNKNOWN (253)`）
+- `RPL_LUSERCHANNELS (254)` — numerics.md （見出し: `## RPL_LUSERCHANNELS (254)`）
+- `RPL_LUSERME (255)` — numerics.md （見出し: `## RPL_LUSERME (255)`）
+- `RPL_ADMINME (256)` — numerics.md （見出し: `## RPL_ADMINME (256)`）
+- `RPL_ADMINLOC1 (257)` — numerics.md （見出し: `## RPL_ADMINLOC1 (257)`）
+- `RPL_ADMINLOC2 (258)` — numerics.md （見出し: `## RPL_ADMINLOC2 (258)`）
+- `RPL_ADMINEMAIL (259)` — numerics.md （見出し: `## RPL_ADMINEMAIL (259)`）
+- `RPL_TRYAGAIN (263)` — numerics.md （見出し: `## RPL_TRYAGAIN (263)`）
+- `RPL_LOCALUSERS (265)` — numerics.md （見出し: `## RPL_LOCALUSERS (265)`）
+- `RPL_GLOBALUSERS (266)` — numerics.md （見出し: `## RPL_GLOBALUSERS (266)`）
+- `RPL_WHOISCERTFP (276)` — numerics.md （見出し: `## RPL_WHOISCERTFP (276)`）
+- `RPL_NONE (300)` — numerics.md （見出し: `## RPL_NONE (300)`）
+- `RPL_AWAY (301)` — numerics.md （見出し: `## RPL_AWAY (301)`）
+- `RPL_USERHOST (302)` — numerics.md （見出し: `## RPL_USERHOST (302)`）
+- `RPL_UNAWAY (305)` — numerics.md （見出し: `## RPL_UNAWAY (305)`）
+- `RPL_NOWAWAY (306)` — numerics.md （見出し: `## RPL_NOWAWAY (306)`）
+- `RPL_WHOISREGNICK (307)` — numerics.md （見出し: `## RPL_WHOISREGNICK (307)`）
+- `RPL_WHOISUSER (311)` — numerics.md （見出し: `## RPL_WHOISUSER (311)`）
+- `RPL_WHOISSERVER (312)` — numerics.md （見出し: `## RPL_WHOISSERVER (312)`）
+- `RPL_WHOISOPERATOR (313)` — numerics.md （見出し: `## RPL_WHOISOPERATOR (313)`）
+- `RPL_WHOWASUSER (314)` — numerics.md （見出し: `## RPL_WHOWASUSER (314)`）
+- `RPL_ENDOFWHO (315)` — numerics.md （見出し: `## RPL_ENDOFWHO (315)`）
+- `RPL_WHOISIDLE (317)` — numerics.md （見出し: `## RPL_WHOISIDLE (317)`）
+- `RPL_ENDOFWHOIS (318)` — numerics.md （見出し: `## RPL_ENDOFWHOIS (318)`）
+- `RPL_WHOISCHANNELS (319)` — numerics.md （見出し: `## RPL_WHOISCHANNELS (319)`）
+- `RPL_WHOISSPECIAL (320)` — numerics.md （見出し: `## RPL_WHOISSPECIAL (320)`）
+- `RPL_LISTSTART (321)` — numerics.md （見出し: `## RPL_LISTSTART (321)`）
+- `RPL_LIST (322)` — numerics.md （見出し: `## RPL_LIST (322)`）
+- `RPL_LISTEND (323)` — numerics.md （見出し: `## RPL_LISTEND (323)`）
+- `RPL_CHANNELMODEIS (324)` — numerics.md （見出し: `## RPL_CHANNELMODEIS (324)`）
+- `RPL_CREATIONTIME (329)` — numerics.md （見出し: `## RPL_CREATIONTIME (329)`）
+- `RPL_WHOISACCOUNT (330)` — numerics.md （見出し: `## RPL_WHOISACCOUNT (330)`）
+- `RPL_NOTOPIC (331)` — numerics.md （見出し: `## RPL_NOTOPIC (331)`）
+- `RPL_TOPIC (332)` — numerics.md （見出し: `## RPL_TOPIC (332)`）
+- `RPL_TOPICWHOTIME (333)` — numerics.md （見出し: `## RPL_TOPICWHOTIME (333)`）
+- `RPL_INVITELIST (336)` — numerics.md （見出し: `## RPL_INVITELIST (336)`）
+- `RPL_ENDOFINVITELIST (337)` — numerics.md （見出し: `## RPL_ENDOFINVITELIST (337)`）
+- `RPL_WHOISACTUALLY (338)` — numerics.md （見出し: `## RPL_WHOISACTUALLY (338)`）
+- `RPL_INVITING (341)` — numerics.md （見出し: `## RPL_INVITING (341)`）
+- `RPL_INVEXLIST (346)` — numerics.md （見出し: `## RPL_INVEXLIST (346)`）
+- `RPL_ENDOFINVEXLIST (347)` — numerics.md （見出し: `## RPL_ENDOFINVEXLIST (347)`）
+- `RPL_EXCEPTLIST (348)` — numerics.md （見出し: `## RPL_EXCEPTLIST (348)`）
+- `RPL_ENDOFEXCEPTLIST (349)` — numerics.md （見出し: `## RPL_ENDOFEXCEPTLIST (349)`）
+- `RPL_VERSION (351)` — numerics.md （見出し: `## RPL_VERSION (351)`）
+- `RPL_WHOREPLY (352)` — numerics.md （見出し: `## RPL_WHOREPLY (352)`）
+- `RPL_NAMREPLY (353)` — numerics.md （見出し: `## RPL_NAMREPLY (353)`）
+- `RPL_LINKS (364)` — numerics.md （見出し: `## RPL_LINKS (364)`）
+- `RPL_ENDOFLINKS (365)` — numerics.md （見出し: `## RPL_ENDOFLINKS (365)`）
+- `RPL_ENDOFNAMES (366)` — numerics.md （見出し: `## RPL_ENDOFNAMES (366)`）
+- `RPL_BANLIST (367)` — numerics.md （見出し: `## RPL_BANLIST (367)`）
+- `RPL_ENDOFBANLIST (368)` — numerics.md （見出し: `## RPL_ENDOFBANLIST (368)`）
+- `RPL_ENDOFWHOWAS (369)` — numerics.md （見出し: `## RPL_ENDOFWHOWAS (369)`）
+- `RPL_INFO (371)` — numerics.md （見出し: `## RPL_INFO (371)`）
+- `RPL_MOTD (372)` — numerics.md （見出し: `## RPL_MOTD (372)`）
+- `RPL_ENDOFINFO (374)` — numerics.md （見出し: `## RPL_ENDOFINFO (374)`）
+- `RPL_MOTDSTART (375)` — numerics.md （見出し: `## RPL_MOTDSTART (375)`）
+- `RPL_ENDOFMOTD (376)` — numerics.md （見出し: `## RPL_ENDOFMOTD (376)`）
+- `RPL_WHOISHOST (378)` — numerics.md （見出し: `## RPL_WHOISHOST (378)`）
+- `RPL_WHOISMODES (379)` — numerics.md （見出し: `## RPL_WHOISMODES (379)`）
+- `RPL_YOUREOPER (381)` — numerics.md （見出し: `## RPL_YOUREOPER (381)`）
+- `RPL_REHASHING (382)` — numerics.md （見出し: `## RPL_REHASHING (382)`）
+- `RPL_TIME (391)` — numerics.md （見出し: `## RPL_TIME (391)`）
+- `ERR_UNKNOWNERROR (400)` — numerics.md （見出し: `## ERR_UNKNOWNERROR (400)`）
+- `ERR_NOSUCHNICK (401)` — numerics.md （見出し: `## ERR_NOSUCHNICK (401)`）
+- `ERR_NOSUCHSERVER (402)` — numerics.md （見出し: `## ERR_NOSUCHSERVER (402)`）
+- `ERR_NOSUCHCHANNEL (403)` — numerics.md （見出し: `## ERR_NOSUCHCHANNEL (403)`）
+- `ERR_CANNOTSENDTOCHAN (404)` — numerics.md （見出し: `## ERR_CANNOTSENDTOCHAN (404)`）
+- `ERR_TOOMANYCHANNELS (405)` — numerics.md （見出し: `## ERR_TOOMANYCHANNELS (405)`）
+- `ERR_WASNOSUCHNICK (406)` — numerics.md （見出し: `## ERR_WASNOSUCHNICK (406)`）
+- `ERR_NOORIGIN (409)` — numerics.md （見出し: `## ERR_NOORIGIN (409)`）
+- `ERR_NORECIPIENT (411)` — numerics.md （見出し: `## ERR_NORECIPIENT (411)`）
+- `ERR_NOTEXTTOSEND (412)` — numerics.md （見出し: `## ERR_NOTEXTTOSEND (412)`）
+- `ERR_INPUTTOOLONG (417)` — numerics.md （見出し: `## ERR_INPUTTOOLONG (417)`）
+- `ERR_UNKNOWNCOMMAND (421)` — numerics.md （見出し: `## ERR_UNKNOWNCOMMAND (421)`）
+- `ERR_NOMOTD (422)` — numerics.md （見出し: `## ERR_NOMOTD (422)`）
+- `ERR_NONICKNAMEGIVEN (431)` — numerics.md （見出し: `## ERR_NONICKNAMEGIVEN (431)`）
+- `ERR_ERRONEUSNICKNAME (432)` — numerics.md （見出し: `## ERR_ERRONEUSNICKNAME (432)`）
+- `ERR_NICKNAMEINUSE (433)` — numerics.md （見出し: `## ERR_NICKNAMEINUSE (433)`）
+- `ERR_NICKCOLLISION (436)` — numerics.md （見出し: `## ERR_NICKCOLLISION (436)`）
+- `ERR_USERNOTINCHANNEL (441)` — numerics.md （見出し: `## ERR_USERNOTINCHANNEL (441)`）
+- `ERR_NOTONCHANNEL (442)` — numerics.md （見出し: `## ERR_NOTONCHANNEL (442)`）
+- `ERR_USERONCHANNEL (443)` — numerics.md （見出し: `## ERR_USERONCHANNEL (443)`）
+- `ERR_NOTREGISTERED (451)` — numerics.md （見出し: `## ERR_NOTREGISTERED (451)`）
+- `ERR_NEEDMOREPARAMS (461)` — numerics.md （見出し: `## ERR_NEEDMOREPARAMS (461)`）
+- `ERR_ALREADYREGISTERED (462)` — numerics.md （見出し: `## ERR_ALREADYREGISTERED (462)`）
+- `ERR_PASSWDMISMATCH (464)` — numerics.md （見出し: `## ERR_PASSWDMISMATCH (464)`）
+- `ERR_YOUREBANNEDCREEP (465)` — numerics.md （見出し: `## ERR_YOUREBANNEDCREEP (465)`）
+- `ERR_CHANNELISFULL (471)` — numerics.md （見出し: `## ERR_CHANNELISFULL (471)`）
+- `ERR_UNKNOWNMODE (472)` — numerics.md （見出し: `## ERR_UNKNOWNMODE (472)`）
+- `ERR_INVITEONLYCHAN (473)` — numerics.md （見出し: `## ERR_INVITEONLYCHAN (473)`）
+- `ERR_BANNEDFROMCHAN (474)` — numerics.md （見出し: `## ERR_BANNEDFROMCHAN (474)`）
+- `ERR_BADCHANNELKEY (475)` — numerics.md （見出し: `## ERR_BADCHANNELKEY (475)`）
+- `ERR_BADCHANMASK (476)` — numerics.md （見出し: `## ERR_BADCHANMASK (476)`）
+- `ERR_NOPRIVILEGES (481)` — numerics.md （見出し: `## ERR_NOPRIVILEGES (481)`）
+- `ERR_CHANOPRIVSNEEDED (482)` — numerics.md （見出し: `## ERR_CHANOPRIVSNEEDED (482)`）
+- `ERR_CANTKILLSERVER (483)` — numerics.md （見出し: `## ERR_CANTKILLSERVER (483)`）
+- `ERR_NOOPERHOST (491)` — numerics.md （見出し: `## ERR_NOOPERHOST (491)`）
+- `ERR_UMODEUNKNOWNFLAG (501)` — numerics.md （見出し: `## ERR_UMODEUNKNOWNFLAG (501)`）
+- `ERR_USERSDONTMATCH (502)` — numerics.md （見出し: `## ERR_USERSDONTMATCH (502)`）
+- `ERR_HELPNOTFOUND (524)` — numerics.md （見出し: `## ERR_HELPNOTFOUND (524)`）
+- `ERR_INVALIDKEY (525)` — numerics.md （見出し: `## ERR_INVALIDKEY (525)`）
+- `RPL_STARTTLS (670)` — numerics.md （見出し: `## RPL_STARTTLS (670)`）
+- `RPL_WHOISSECURE (671)` — numerics.md （見出し: `## RPL_WHOISSECURE (671)`）
+- `ERR_STARTTLS (691)` — numerics.md （見出し: `## ERR_STARTTLS (691)`）
+- `ERR_INVALIDMODEPARAM (696)` — numerics.md （見出し: `## ERR_INVALIDMODEPARAM (696)`）
+- `RPL_HELPSTART (704)` — numerics.md （見出し: `## RPL_HELPSTART (704)`）
+- `RPL_HELPTXT (705)` — numerics.md （見出し: `## RPL_HELPTXT (705)`）
+- `RPL_ENDOFHELP (706)` — numerics.md （見出し: `## RPL_ENDOFHELP (706)`）
+- `ERR_NOPRIVS (723)` — numerics.md （見出し: `## ERR_NOPRIVS (723)`）
+- `RPL_LOGGEDIN (900)` — numerics.md （見出し: `## RPL_LOGGEDIN (900)`）
+- `RPL_LOGGEDOUT (901)` — numerics.md （見出し: `## RPL_LOGGEDOUT (901)`）
+- `ERR_NICKLOCKED (902)` — numerics.md （見出し: `## ERR_NICKLOCKED (902)`）
+- `RPL_SASLSUCCESS (903)` — numerics.md （見出し: `## RPL_SASLSUCCESS (903)`）
+- `ERR_SASLFAIL (904)` — numerics.md （見出し: `## ERR_SASLFAIL (904)`）
+- `ERR_SASLTOOLONG (905)` — numerics.md （見出し: `## ERR_SASLTOOLONG (905)`）
+- `ERR_SASLABORTED (906)` — numerics.md （見出し: `## ERR_SASLABORTED (906)`）
+- `ERR_SASLALREADY (907)` — numerics.md （見出し: `## ERR_SASLALREADY (907)`）
+- `RPL_SASLMECHS (908)` — numerics.md （見出し: `## RPL_SASLMECHS (908)`）
+- `ERR_ALREADYREGISTRED (462)` — numerics.md （見出し: `## ERR_ALREADYREGISTRED (462)`）
+- `ERR_BADMASK (415)` — numerics.md （見出し: `## ERR_BADMASK (415)`）
+- `ERR_BANLISTFULL (478)` — numerics.md （見出し: `## ERR_BANLISTFULL (478)`）
+- `ERR_FILEERROR (424)` — numerics.md （見出し: `## ERR_FILEERROR (424)`）
+- `ERR_KEYSET (467)` — numerics.md （見出し: `## ERR_KEYSET (467)`）
+- `ERR_NOADMININFO (423)` — numerics.md （見出し: `## ERR_NOADMININFO (423)`）
+- `ERR_NOCHANMODES (477)` — numerics.md （見出し: `## ERR_NOCHANMODES (477)`）
+- `ERR_NOLOGIN (444)` — numerics.md （見出し: `## ERR_NOLOGIN (444)`）
+- `ERR_NOPERMFORHOST (463)` — numerics.md （見出し: `## ERR_NOPERMFORHOST (463)`）
+- `ERR_NOSERVICEHOST (492)` — numerics.md （見出し: `## ERR_NOSERVICEHOST (492)`）
+- `ERR_NOSUCHSERVICE (408)` — numerics.md （見出し: `## ERR_NOSUCHSERVICE (408)`）
+- `ERR_NOTOPLEVEL (413)` — numerics.md （見出し: `## ERR_NOTOPLEVEL (413)`）
+- `ERR_RESTRICTED (484)` — numerics.md （見出し: `## ERR_RESTRICTED (484)`）
+- `ERR_SUMMONDISABLED (445)` — numerics.md （見出し: `## ERR_SUMMONDISABLED (445)`）
+- `ERR_TOOMANYTARGETS (407)` — numerics.md （見出し: `## ERR_TOOMANYTARGETS (407)`）
+- `ERR_UNAVAILRESOURCE (437)` — numerics.md （見出し: `## ERR_UNAVAILRESOURCE (437)`）
+- `ERR_UNIQOPPRIVSNEEDED (485)` — numerics.md （見出し: `## ERR_UNIQOPPRIVSNEEDED (485)`）
+- `ERR_USERSDISABLED (446)` — numerics.md （見出し: `## ERR_USERSDISABLED (446)`）
+- `ERR_WILDTOPLEVEL (414)` — numerics.md （見出し: `## ERR_WILDTOPLEVEL (414)`）
+- `ERR_YOUWILLBEBANNED (466)` — numerics.md （見出し: `## ERR_YOUWILLBEBANNED (466)`）
+- `RPL_ENDOFUSERS (394)` — numerics.md （見出し: `## RPL_ENDOFUSERS (394)`）
+- `RPL_ISON (303)` — numerics.md （見出し: `## RPL_ISON (303)`）
+- `RPL_MYPORTIS (384)` — numerics.md （見出し: `## RPL_MYPORTIS (384)`）
+- `RPL_NOUSERS (395)` — numerics.md （見出し: `## RPL_NOUSERS (395)`）
+- `RPL_SERVICE (233)` — numerics.md （見出し: `## RPL_SERVICE (233)`）
+- `RPL_SERVLIST (234)` — numerics.md （見出し: `## RPL_SERVLIST (234)`）
+- `RPL_SERVLISTEND (235)` — numerics.md （見出し: `## RPL_SERVLISTEND (235)`）
+- `RPL_STATSCLINE (213)` — numerics.md （見出し: `## RPL_STATSCLINE (213)`）
+- `RPL_STATSDLINE (250)` — numerics.md （見出し: `## RPL_STATSDLINE (250)`）
+- `RPL_STATSHLINE (244)` — numerics.md （見出し: `## RPL_STATSHLINE (244)`）
+- `RPL_STATSILINE (215)` — numerics.md （見出し: `## RPL_STATSILINE (215)`）
+- `RPL_STATSKLINE (216)` — numerics.md （見出し: `## RPL_STATSKLINE (216)`）
+- `RPL_STATSLINKINFO (211)` — numerics.md （見出し: `## RPL_STATSLINKINFO (211)`）
+- `RPL_STATSLLINE (241)` — numerics.md （見出し: `## RPL_STATSLLINE (241)`）
+- `RPL_STATSNLINE (214)` — numerics.md （見出し: `## RPL_STATSNLINE (214)`）
+- `RPL_STATSOLINE (243)` — numerics.md （見出し: `## RPL_STATSOLINE (243)`）
+- `RPL_STATSYLINE (218)` — numerics.md （見出し: `## RPL_STATSYLINE (218)`）
+- `RPL_SUMMONING (342)` — numerics.md （見出し: `## RPL_SUMMONING (342)`）
+- `RPL_TRACECLASS (209)` — numerics.md （見出し: `## RPL_TRACECLASS (209)`）
+- `RPL_TRACECONNECTING (201)` — numerics.md （見出し: `## RPL_TRACECONNECTING (201)`）
+- `RPL_TRACEEND (262)` — numerics.md （見出し: `## RPL_TRACEEND (262)`）
+- `RPL_TRACEHANDSHAKE (202)` — numerics.md （見出し: `## RPL_TRACEHANDSHAKE (202)`）
+- `RPL_TRACELINK (200)` — numerics.md （見出し: `## RPL_TRACELINK (200)`）
+- `RPL_TRACELOG (261)` — numerics.md （見出し: `## RPL_TRACELOG (261)`）
+- `RPL_TRACENEWTYPE (208)` — numerics.md （見出し: `## RPL_TRACENEWTYPE (208)`）
+- `RPL_TRACEOPERATOR (204)` — numerics.md （見出し: `## RPL_TRACEOPERATOR (204)`）
+- `RPL_TRACERECONNECT (210)` — numerics.md （見出し: `## RPL_TRACERECONNECT (210)`）
+- `RPL_TRACESERVER (206)` — numerics.md （見出し: `## RPL_TRACESERVER (206)`）
+- `RPL_TRACESERVICE (207)` — numerics.md （見出し: `## RPL_TRACESERVICE (207)`）
+- `RPL_TRACEUNKNOWN (203)` — numerics.md （見出し: `## RPL_TRACEUNKNOWN (203)`）
+- `RPL_TRACEUSER (205)` — numerics.md （見出し: `## RPL_TRACEUSER (205)`）
+- `RPL_UNIQOPIS (325)` — numerics.md （見出し: `## RPL_UNIQOPIS (325)`）
+- `RPL_USERS (393)` — numerics.md （見出し: `## RPL_USERS (393)`）
+- `RPL_USERSSTART (392)` — numerics.md （見出し: `## RPL_USERSSTART (392)`）
+- `RPL_YOURESERVICE (383)` — numerics.md （見出し: `## RPL_YOURESERVICE (383)`）
+- `RPL_WHOISBOT (335)` — numerics.md （見出し: `## RPL_WHOISBOT (335)`）
+- `RPL_WHOSPCRPL (354)` — numerics.md （見出し: `## RPL_WHOSPCRPL (354)`）
+- `ERR_INVALIDCAPCMD (410)` — numerics.md （見出し: `## ERR_INVALIDCAPCMD (410)`）
+- `RPL_MONONLINE (730)` — numerics.md （見出し: `## RPL_MONONLINE (730)`）
+- `RPL_MONOFFLINE (731)` — numerics.md （見出し: `## RPL_MONOFFLINE (731)`）
+- `RPL_MONLIST (732)` — numerics.md （見出し: `## RPL_MONLIST (732)`）
+- `RPL_ENDOFMONLIST (733)` — numerics.md （見出し: `## RPL_ENDOFMONLIST (733)`）
+- `ERR_MONLISTFULL (734)` — numerics.md （見出し: `## ERR_MONLISTFULL (734)`）
+- `RPL_WHOISKEYVALUE (760)` — numerics.md （見出し: `## RPL_WHOISKEYVALUE (760)`）
+- `RPL_KEYVALUE (761)` — numerics.md （見出し: `## RPL_KEYVALUE (761)`）
+- `RPL_KEYNOTSET (766)` — numerics.md （見出し: `## RPL_KEYNOTSET (766)`）
+- `RPL_METADATASUBOK (770)` — numerics.md （見出し: `## RPL_METADATASUBOK (770)`）
+- `RPL_METADATAUNSUBOK (771)` — numerics.md （見出し: `## RPL_METADATAUNSUBOK (771)`）
+- `RPL_METADATASUBS (772)` — numerics.md （見出し: `## RPL_METADATASUBS (772)`）
+- `RPL_METADATASYNCLATER (774)` — numerics.md （見出し: `## RPL_METADATASYNCLATER (774)`）
+
+## ISUPPORT パラメータ — 35 項目 — 同梱ファイル: `isupport.md`
+
+- `AWAYLEN パラメータ` — isupport.md （見出し: `## AWAYLEN パラメータ`）
+- `CASEMAPPING パラメータ` — isupport.md （見出し: `## CASEMAPPING パラメータ`）
+- `CHANLIMIT パラメータ` — isupport.md （見出し: `## CHANLIMIT パラメータ`）
+- `CHANMODES パラメータ` — isupport.md （見出し: `## CHANMODES パラメータ`）
+- `CHANNELLEN パラメータ` — isupport.md （見出し: `## CHANNELLEN パラメータ`）
+- `CHANTYPES パラメータ` — isupport.md （見出し: `## CHANTYPES パラメータ`）
+- `ELIST パラメータ` — isupport.md （見出し: `## ELIST パラメータ`）
+- `EXCEPTS パラメータ` — isupport.md （見出し: `## EXCEPTS パラメータ`）
+- `EXTBAN パラメータ` — isupport.md （見出し: `## EXTBAN パラメータ`）
+- `HOSTLEN パラメータ` — isupport.md （見出し: `## HOSTLEN パラメータ`）
+- `INVEX パラメータ` — isupport.md （見出し: `## INVEX パラメータ`）
+- `KICKLEN パラメータ` — isupport.md （見出し: `## KICKLEN パラメータ`）
+- `MAXLIST パラメータ` — isupport.md （見出し: `## MAXLIST パラメータ`）
+- `MAXTARGETS パラメータ` — isupport.md （見出し: `## MAXTARGETS パラメータ`）
+- `MODES パラメータ` — isupport.md （見出し: `## MODES パラメータ`）
+- `NETWORK パラメータ` — isupport.md （見出し: `## NETWORK パラメータ`）
+- `NICKLEN パラメータ` — isupport.md （見出し: `## NICKLEN パラメータ`）
+- `PREFIX パラメータ` — isupport.md （見出し: `## PREFIX パラメータ`）
+- `SAFELIST パラメータ` — isupport.md （見出し: `## SAFELIST パラメータ`）
+- `SILENCE パラメータ` — isupport.md （見出し: `## SILENCE パラメータ`）
+- `STATUSMSG パラメータ` — isupport.md （見出し: `## STATUSMSG パラメータ`）
+- `TARGMAX パラメータ` — isupport.md （見出し: `## TARGMAX パラメータ`）
+- `TOPICLEN パラメータ` — isupport.md （見出し: `## TOPICLEN パラメータ`）
+- `USERLEN パラメータ` — isupport.md （見出し: `## USERLEN パラメータ`）
+- `ACCOUNTEXTBAN パラメータ` — isupport.md （見出し: `## ACCOUNTEXTBAN パラメータ`）
+- `BOT パラメータ` — isupport.md （見出し: `## BOT パラメータ`）
+- `CHATHISTORY パラメータ` — isupport.md （見出し: `## CHATHISTORY パラメータ`）
+- `MSGREFTYPES パラメータ` — isupport.md （見出し: `## MSGREFTYPES パラメータ`）
+- `CLIENTTAGDENY パラメータ` — isupport.md （見出し: `## CLIENTTAGDENY パラメータ`）
+- `MONITOR パラメータ` — isupport.md （見出し: `## MONITOR パラメータ`）
+- `UHNAMES パラメータ` — isupport.md （見出し: `## UHNAMES パラメータ`）
+- `UTF8ONLY パラメータ` — isupport.md （見出し: `## UTF8ONLY パラメータ`）
+- `WHOX パラメータ` — isupport.md （見出し: `## WHOX パラメータ`）
+- `draft/ACCOUNTREQUIRED パラメータ` — isupport.md （見出し: `## draft/ACCOUNTREQUIRED パラメータ`）
+- `draft/ICON パラメータ` — isupport.md （見出し: `## draft/ICON パラメータ`）
+
+## CAP 能力 — 32 項目 — 同梱ファイル: `capabilities.md`
+
+- `CAP: account-notify` — capabilities.md （見出し: `## CAP: account-notify`）
+- `CAP: account-tag` — capabilities.md （見出し: `## CAP: account-tag`）
+- `CAP: away-notify` — capabilities.md （見出し: `## CAP: away-notify`）
+- `CAP: batch` — capabilities.md （見出し: `## CAP: batch`）
+- `CAP: chghost` — capabilities.md （見出し: `## CAP: chghost`）
+- `CAP: echo-message` — capabilities.md （見出し: `## CAP: echo-message`）
+- `CAP: extended-join` — capabilities.md （見出し: `## CAP: extended-join`）
+- `CAP: invite-notify` — capabilities.md （見出し: `## CAP: invite-notify`）
+- `CAP: labeled-response` — capabilities.md （見出し: `## CAP: labeled-response`）
+- `CAP: message-tags` — capabilities.md （見出し: `## CAP: message-tags`）
+- `CAP: multi-prefix` — capabilities.md （見出し: `## CAP: multi-prefix`）
+- `CAP: sasl` — capabilities.md （見出し: `## CAP: sasl`）
+- `CAP: server-time` — capabilities.md （見出し: `## CAP: server-time`）
+- `CAP: setname` — capabilities.md （見出し: `## CAP: setname`）
+- `CAP: standard-replies` — capabilities.md （見出し: `## CAP: standard-replies`）
+- `CAP: sts` — capabilities.md （見出し: `## CAP: sts`）
+- `CAP: userhost-in-names` — capabilities.md （見出し: `## CAP: userhost-in-names`）
+- `CAP: whox` — capabilities.md （見出し: `## CAP: whox`）
+- `CAP: no-implicit-names` — capabilities.md （見出し: `## CAP: no-implicit-names`）
+- `CAP: extended-monitor` — capabilities.md （見出し: `## CAP: extended-monitor`）
+- `CAP: cap-notify` — capabilities.md （見出し: `## CAP: cap-notify`）
+- `CAP: tls` — capabilities.md （見出し: `## CAP: tls`）
+- `CAP: draft/pre-away` — capabilities.md （見出し: `## CAP: draft/pre-away`）
+- `CAP: draft/account-registration` — capabilities.md （見出し: `## CAP: draft/account-registration`）
+- `CAP: draft/channel-rename` — capabilities.md （見出し: `## CAP: draft/channel-rename`）
+- `CAP: draft/chathistory` — capabilities.md （見出し: `## CAP: draft/chathistory`）
+- `CAP: draft/extended-isupport` — capabilities.md （見出し: `## CAP: draft/extended-isupport`）
+- `CAP: draft/message-redaction` — capabilities.md （見出し: `## CAP: draft/message-redaction`）
+- `CAP: draft/metadata-2` — capabilities.md （見出し: `## CAP: draft/metadata-2`）
+- `CAP: draft/multiline` — capabilities.md （見出し: `## CAP: draft/multiline`）
+- `CAP: draft/oper-tag` — capabilities.md （見出し: `## CAP: draft/oper-tag`）
+- `CAP: draft/read-marker` — capabilities.md （見出し: `## CAP: draft/read-marker`）
+
+## メッセージタグ — 13 項目 — 同梱ファイル: `tags.md`
+
+- `@time タグ` — tags.md （見出し: `## @time タグ`）
+- `@msgid タグ` — tags.md （見出し: `## @msgid タグ`）
+- `@account タグ` — tags.md （見出し: `## @account タグ`）
+- `@bot タグ` — tags.md （見出し: `## @bot タグ`）
+- `@label タグ` — tags.md （見出し: `## @label タグ`）
+- `@batch タグ` — tags.md （見出し: `## @batch タグ`）
+- `@+typing タグ` — tags.md （見出し: `## @+typing タグ`）
+- `@+reply タグ` — tags.md （見出し: `## @+reply タグ`）
+- `@+channel-context タグ` — tags.md （見出し: `## @+channel-context タグ`）
+- `@+draft/react タグ` — tags.md （見出し: `## @+draft/react タグ`）
+- `@+draft/unreact タグ` — tags.md （見出し: `## @+draft/unreact タグ`）
+- `@draft/multiline-concat タグ` — tags.md （見出し: `## @draft/multiline-concat タグ`）
+- `@draft/oper タグ` — tags.md （見出し: `## @draft/oper タグ`）
+
+## IRCv3 拡張仕様 — 48 項目 — 同梱ファイル: `extensions.md`
+
+- `chathistory Batch Type` — extensions.md （見出し: `## chathistory Batch Type`）
+- `netsplit and netjoin Batch Types` — extensions.md （見出し: `## netsplit and netjoin Batch Types`）
+- `channel-context client tag` — extensions.md （見出し: `## channel-context client tag`）
+- `react client tag` — extensions.md （見出し: `## react client tag`）
+- `reply client tag` — extensions.md （見出し: `## reply client tag`）
+- `typing client tag` — extensions.md （見出し: `## typing client tag`）
+- `tls Extension` — extensions.md （見出し: `## tls Extension`）
+- `Account Extended Ban` — extensions.md （見出し: `## Account Extended Ban`）
+- `account-notify Extension` — extensions.md （見出し: `## account-notify Extension`）
+- `account-registration Extension` — extensions.md （見出し: `## account-registration Extension`）
+- `account-tag Extension` — extensions.md （見出し: `## account-tag Extension`）
+- `away-notify Extension` — extensions.md （見出し: `## away-notify Extension`）
+- `batch Extension` — extensions.md （見出し: `## batch Extension`）
+- `Bot Mode` — extensions.md （見出し: `## Bot Mode`）
+- `Client Capability Negotiation` — extensions.md （見出し: `## Client Capability Negotiation`）
+- `Channel Renaming` — extensions.md （見出し: `## Channel Renaming`）
+- `chathistory Extension` — extensions.md （見出し: `## chathistory Extension`）
+- `chghost Extension` — extensions.md （見出し: `## chghost Extension`）
+- `Client initiated batch Extension` — extensions.md （見出し: `## Client initiated batch Extension`）
+- `echo-message Extension` — extensions.md （見出し: `## echo-message Extension`）
+- `extended-isupport Extension` — extensions.md （見出し: `## extended-isupport Extension`）
+- `extended-join Extension` — extensions.md （見出し: `## extended-join Extension`）
+- `extended-monitor Extension` — extensions.md （見出し: `## extended-monitor Extension`）
+- `invite-notify Extension` — extensions.md （見出し: `## invite-notify Extension`）
+- `Labeled Responses` — extensions.md （見出し: `## Labeled Responses`）
+- `Message IDs` — extensions.md （見出し: `## Message IDs`）
+- `Message redaction` — extensions.md （見出し: `## Message redaction`）
+- `Message Tags` — extensions.md （見出し: `## Message Tags`）
+- `Metadata` — extensions.md （見出し: `## Metadata`）
+- `Monitor` — extensions.md （見出し: `## Monitor`）
+- `multi-prefix Extension` — extensions.md （見出し: `## multi-prefix Extension`）
+- `Multiline Messages` — extensions.md （見出し: `## Multiline Messages`）
+- `Network Icon` — extensions.md （見出し: `## Network Icon`）
+- `no-implicit-names Extension` — extensions.md （見出し: `## no-implicit-names Extension`）
+- `oper-tag Extension` — extensions.md （見出し: `## oper-tag Extension`）
+- `pre-away Extension` — extensions.md （見出し: `## pre-away Extension`）
+- `Read marker` — extensions.md （見出し: `## Read marker`）
+- `IRCv3.1 SASL Authentication` — extensions.md （見出し: `## IRCv3.1 SASL Authentication`）
+- `IRCv3.2 SASL Authentication` — extensions.md （見出し: `## IRCv3.2 SASL Authentication`）
+- `server-time Extension` — extensions.md （見出し: `## server-time Extension`）
+- `setname Extension` — extensions.md （見出し: `## setname Extension`）
+- `Standard Replies` — extensions.md （見出し: `## Standard Replies`）
+- `Strict Transport Security` — extensions.md （見出し: `## Strict Transport Security`）
+- `userhost-in-names Extension` — extensions.md （見出し: `## userhost-in-names Extension`）
+- `UTF8ONLY ISUPPORT token` — extensions.md （見出し: `## UTF8ONLY ISUPPORT token`）
+- `WebIRC Extension` — extensions.md （見出し: `## WebIRC Extension`）
+- `WebSocket support` — extensions.md （見出し: `## WebSocket support`）
+- `WHOX` — extensions.md （見出し: `## WHOX`）
+
+## 表示書式 — 11 項目 — 同梱ファイル: `formatting.md`
+
+- `Bold` — formatting.md （見出し: `## Bold`）
+- `Italics` — formatting.md （見出し: `## Italics`）
+- `Underline` — formatting.md （見出し: `## Underline`）
+- `Strikethrough` — formatting.md （見出し: `## Strikethrough`）
+- `Monospace` — formatting.md （見出し: `## Monospace`）
+- `Color` — formatting.md （見出し: `## Color`）
+- `Reverse Color` — formatting.md （見出し: `## Reverse Color`）
+- `Reset` — formatting.md （見出し: `## Reset`）
+- `‘Spoilers’` — formatting.md （見出し: `## ‘Spoilers’`）
+- `Hex Color` — formatting.md （見出し: `## Hex Color`）
+- `Colors 16-98` — formatting.md （見出し: `## Colors 16-98`）
+
+## CTCP — 13 項目 — 同梱ファイル: `ctcp.md`
+
+- `Message Syntax` — ctcp.md （見出し: `## Message Syntax`）
+- `Message Types` — ctcp.md （見出し: `## Message Types`）
+- `ACTION` — ctcp.md （見出し: `## ACTION`）
+- `CLIENTINFO` — ctcp.md （見出し: `## CLIENTINFO`）
+- `FINGER` — ctcp.md （見出し: `## FINGER`）
+- `PING` — ctcp.md （見出し: `## PING`）
+- `SOURCE` — ctcp.md （見出し: `## SOURCE`）
+- `TIME` — ctcp.md （見出し: `## TIME`）
+- `VERSION` — ctcp.md （見出し: `## VERSION`）
+- `USERINFO` — ctcp.md （見出し: `## USERINFO`）
+- `DCC` — ctcp.md （見出し: `## DCC`）
+- `Metadata Query` — ctcp.md （見出し: `## Metadata Query`）
+- `Extended Query` — ctcp.md （見出し: `## Extended Query`）
+
+## DCC — 8 項目 — 同梱ファイル: `dcc.md`
+
+- `Architecture` — dcc.md （見出し: `## Architecture`）
+- `DCC Query Syntax` — dcc.md （見出し: `## DCC Query Syntax`）
+- `Port 0` — dcc.md （見出し: `## Port 0`）
+- `DCC CHAT` — dcc.md （見出し: `## DCC CHAT`）
+- `DCC SEND` — dcc.md （見出し: `## DCC SEND`）
+- `DCC RESUME` — dcc.md （見出し: `## DCC RESUME`）
+- `DCC ACCEPT` — dcc.md （見出し: `## DCC ACCEPT`）
+- `Secure DCC (SDCC)` — dcc.md （見出し: `## Secure DCC (SDCC)`）
+
+## 原典間の違い — 9 項目 — 同梱ファイル: `differences.md`
+
+- `numeric 番号の食い違い` — differences.md （見出し: `## numeric 番号の食い違い`）
+- `005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT）` — differences.md （見出し: `## 005 の意味の違い（RPL_BOUNCE と RPL_ISUPPORT）`）
+- `メッセージ書式の違い` — differences.md （見出し: `## メッセージ書式の違い`）
+- `casemapping 対象文字の違い` — differences.md （見出し: `## casemapping 対象文字の違い`）
+- `コマンド集合の違い（追加・廃止）` — differences.md （見出し: `## コマンド集合の違い（追加・廃止）`）
+- `コマンド引数書式の違い` — differences.md （見出し: `## コマンド引数書式の違い`）
+- `ISUPPORT の有無と既定値の違い` — differences.md （見出し: `## ISUPPORT の有無と既定値の違い`）
+- `モード文字定義の違い` — differences.md （見出し: `## モード文字定義の違い`）
+- `接続登録手順の違い` — differences.md （見出し: `## 接続登録手順の違い`）
+
+## BOT 運用（全項目）
+
+### BOT 運用: 基盤・書式・接続登録 — 27 項目 — 同梱ファイル: `bot-core.md`
+
+- `Message Format（メッセージ書式）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Message Format（メッセージ書式）`）
+- `Tags（メッセージタグの書式）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Tags（メッセージタグの書式）`）
+- `Source（送信元）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Source（送信元）`）
+- `Command（コマンド要素）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Command（コマンド要素）`）
+- `Parameters（引数要素）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Parameters（引数要素）`）
+- `Trailing（末尾引数）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Trailing（末尾引数）`）
+- `Numeric Replies（numeric 応答の一般形）` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## Numeric Replies（numeric 応答の一般形）`）
+- `Wildcard Expressions（ワイルドカード）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Wildcard Expressions（ワイルドカード）`）
+- `Connection Setup（接続）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Connection Setup（接続）`）
+- `Server-to-Server Protocol Structure` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Server-to-Server Protocol Structure`）
+- `Connection Registration（接続登録）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Connection Registration（接続登録）`）
+- `Feature Advertisement（機能広告）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Feature Advertisement（機能広告）`）
+- `Capability Negotiation（能力交渉の概念）` — BOT運用: 仕様から決まる — bot-core.md （見出し: `## Capability Negotiation（能力交渉の概念）`）
+- `Servers（サーバー）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Servers（サーバー）`）
+- `Clients（クライアント）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Clients（クライアント）`）
+- `Services（サービス）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Services（サービス）`）
+- `Channels（チャンネル）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Channels（チャンネル）`）
+- `一対一通信` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## 一対一通信`）
+- `一対多通信` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## 一対多通信`）
+- `一斉通信` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## 一斉通信`）
+- `Regular Channels（#）` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## Regular Channels（#）`）
+- `Local Channels（&）` — BOT運用: 混合（方向は仕様・具体は運用） — bot-core.md （見出し: `## Local Channels（&）`）
+- `Character Encodings（付録）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Character Encodings（付録）`）
+- `Message Parsing and Assembly（付録）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Message Parsing and Assembly（付録）`）
+- `Casemapping（付録）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Casemapping（付録）`）
+- `Obsolete Commands（付録）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Obsolete Commands（付録）`）
+- `Obsolete Numerics（付録）` — BOT運用: 運用判断が要る — bot-core.md （見出し: `## Obsolete Numerics（付録）`）
+
+### BOT 運用: コマンド — 68 項目 — 同梱ファイル: `bot-commands.md`
+
+- `CAP コマンド` — BOT運用: 仕様から決まる — bot-commands.md （見出し: `## CAP コマンド`）
+- `AUTHENTICATE コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## AUTHENTICATE コマンド`）
+- `PASS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## PASS コマンド`）
+- `NICK コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## NICK コマンド`）
+- `USER コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## USER コマンド`）
+- `PING コマンド` — BOT運用: 仕様から決まる — bot-commands.md （見出し: `## PING コマンド`）
+- `PONG コマンド` — BOT運用: 仕様から決まる — bot-commands.md （見出し: `## PONG コマンド`）
+- `OPER コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## OPER コマンド`）
+- `QUIT コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## QUIT コマンド`）
+- `ERROR コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## ERROR コマンド`）
+- `JOIN コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## JOIN コマンド`）
+- `PART コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## PART コマンド`）
+- `TOPIC コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## TOPIC コマンド`）
+- `NAMES コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## NAMES コマンド`）
+- `LIST コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## LIST コマンド`）
+- `INVITE コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## INVITE コマンド`）
+- `KICK コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## KICK コマンド`）
+- `MOTD コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## MOTD コマンド`）
+- `VERSION コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## VERSION コマンド`）
+- `ADMIN コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## ADMIN コマンド`）
+- `CONNECT コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## CONNECT コマンド`）
+- `LUSERS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## LUSERS コマンド`）
+- `TIME コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## TIME コマンド`）
+- `STATS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## STATS コマンド`）
+- `HELP コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## HELP コマンド`）
+- `INFO コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## INFO コマンド`）
+- `MODE コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## MODE コマンド`）
+- `PRIVMSG コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## PRIVMSG コマンド`）
+- `NOTICE コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## NOTICE コマンド`）
+- `WHO コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## WHO コマンド`）
+- `WHOIS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## WHOIS コマンド`）
+- `WHOWAS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## WHOWAS コマンド`）
+- `KILL コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## KILL コマンド`）
+- `REHASH コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## REHASH コマンド`）
+- `RESTART コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## RESTART コマンド`）
+- `SQUIT コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SQUIT コマンド`）
+- `AWAY コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## AWAY コマンド`）
+- `LINKS コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## LINKS コマンド`）
+- `USERHOST コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## USERHOST コマンド`）
+- `WALLOPS コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## WALLOPS コマンド`）
+- `SERVER コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SERVER コマンド（RFC のみ）`）
+- `TRACE コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## TRACE コマンド（RFC のみ）`）
+- `SUMMON コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SUMMON コマンド（RFC のみ）`）
+- `USERS コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## USERS コマンド（RFC のみ）`）
+- `ISON コマンド（RFC のみ）` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## ISON コマンド（RFC のみ）`）
+- `SERVICE コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SERVICE コマンド（RFC のみ）`）
+- `SERVLIST コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SERVLIST コマンド（RFC のみ）`）
+- `SQUERY コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## SQUERY コマンド（RFC のみ）`）
+- `DIE コマンド（RFC のみ）` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## DIE コマンド（RFC のみ）`）
+- `ACCOUNT コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## ACCOUNT コマンド`）
+- `BATCH コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## BATCH コマンド`）
+- `CHGHOST コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## CHGHOST コマンド`）
+- `CHATHISTORY コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## CHATHISTORY コマンド`）
+- `FAIL コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## FAIL コマンド`）
+- `WARN コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## WARN コマンド`）
+- `NOTE コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## NOTE コマンド`）
+- `MARKREAD コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## MARKREAD コマンド`）
+- `METADATA コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## METADATA コマンド`）
+- `MONITOR コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## MONITOR コマンド`）
+- `REDACT コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## REDACT コマンド`）
+- `RENAME コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## RENAME コマンド`）
+- `SETNAME コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## SETNAME コマンド`）
+- `TAGMSG コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## TAGMSG コマンド`）
+- `WEBIRC コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## WEBIRC コマンド`）
+- `STARTTLS コマンド` — BOT運用: 仕様から決まる — bot-commands.md （見出し: `## STARTTLS コマンド`）
+- `REGISTER コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## REGISTER コマンド`）
+- `VERIFY コマンド` — BOT運用: 運用判断が要る — bot-commands.md （見出し: `## VERIFY コマンド`）
+- `ISUPPORT コマンド` — BOT運用: 混合（方向は仕様・具体は運用） — bot-commands.md （見出し: `## ISUPPORT コマンド`）
+
+### BOT 運用: モード・プレフィックス — 20 項目 — 同梱ファイル: `bot-modes.md`
+
+- `Invisible User Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Invisible User Mode`）
+- `Oper User Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Oper User Mode`）
+- `Local Oper User Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Local Oper User Mode`）
+- `Registered User Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Registered User Mode`）
+- `WALLOPS User Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## WALLOPS User Mode`）
+- `Ban Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Ban Channel Mode`）
+- `Exception Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Exception Channel Mode`）
+- `Client Limit Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Client Limit Channel Mode`）
+- `Invite-Only Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Invite-Only Channel Mode`）
+- `Invite-Exception Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Invite-Exception Channel Mode`）
+- `Key Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Key Channel Mode`）
+- `Moderated Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Moderated Channel Mode`）
+- `Secret Channel Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Secret Channel Mode`）
+- `Protected Topic Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Protected Topic Mode`）
+- `No External Messages Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## No External Messages Mode`）
+- `Founder Prefix` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Founder Prefix`）
+- `Protected Prefix` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Protected Prefix`）
+- `Operator Prefix` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Operator Prefix`）
+- `Halfop Prefix` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Halfop Prefix`）
+- `Voice Prefix` — BOT運用: 混合（方向は仕様・具体は運用） — bot-modes.md （見出し: `## Voice Prefix`）
+
+### BOT 運用: numeric 応答 — 200 項目 — 同梱ファイル: `bot-numerics.md`
+
+- `RPL_WELCOME (001)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_WELCOME (001)`）
+- `RPL_YOURHOST (002)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_YOURHOST (002)`）
+- `RPL_CREATED (003)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_CREATED (003)`）
+- `RPL_MYINFO (004)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_MYINFO (004)`）
+- `RPL_ISUPPORT (005)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_ISUPPORT (005)`）
+- `RPL_BOUNCE (010)` — BOT運用: 運用判断が要る — bot-numerics.md （見出し: `## RPL_BOUNCE (010)`）
+- `RPL_STATSCOMMANDS (212)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSCOMMANDS (212)`）
+- `RPL_ENDOFSTATS (219)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFSTATS (219)`）
+- `RPL_UMODEIS (221)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_UMODEIS (221)`）
+- `RPL_STATSUPTIME (242)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSUPTIME (242)`）
+- `RPL_LUSERCLIENT (251)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LUSERCLIENT (251)`）
+- `RPL_LUSEROP (252)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LUSEROP (252)`）
+- `RPL_LUSERUNKNOWN (253)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LUSERUNKNOWN (253)`）
+- `RPL_LUSERCHANNELS (254)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LUSERCHANNELS (254)`）
+- `RPL_LUSERME (255)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LUSERME (255)`）
+- `RPL_ADMINME (256)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ADMINME (256)`）
+- `RPL_ADMINLOC1 (257)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ADMINLOC1 (257)`）
+- `RPL_ADMINLOC2 (258)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ADMINLOC2 (258)`）
+- `RPL_ADMINEMAIL (259)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ADMINEMAIL (259)`）
+- `RPL_TRYAGAIN (263)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRYAGAIN (263)`）
+- `RPL_LOCALUSERS (265)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LOCALUSERS (265)`）
+- `RPL_GLOBALUSERS (266)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_GLOBALUSERS (266)`）
+- `RPL_WHOISCERTFP (276)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISCERTFP (276)`）
+- `RPL_NONE (300)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_NONE (300)`）
+- `RPL_AWAY (301)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_AWAY (301)`）
+- `RPL_USERHOST (302)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_USERHOST (302)`）
+- `RPL_UNAWAY (305)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_UNAWAY (305)`）
+- `RPL_NOWAWAY (306)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_NOWAWAY (306)`）
+- `RPL_WHOISREGNICK (307)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISREGNICK (307)`）
+- `RPL_WHOISUSER (311)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISUSER (311)`）
+- `RPL_WHOISSERVER (312)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISSERVER (312)`）
+- `RPL_WHOISOPERATOR (313)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISOPERATOR (313)`）
+- `RPL_WHOWASUSER (314)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOWASUSER (314)`）
+- `RPL_ENDOFWHO (315)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFWHO (315)`）
+- `RPL_WHOISIDLE (317)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISIDLE (317)`）
+- `RPL_ENDOFWHOIS (318)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFWHOIS (318)`）
+- `RPL_WHOISCHANNELS (319)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISCHANNELS (319)`）
+- `RPL_WHOISSPECIAL (320)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISSPECIAL (320)`）
+- `RPL_LISTSTART (321)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LISTSTART (321)`）
+- `RPL_LIST (322)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LIST (322)`）
+- `RPL_LISTEND (323)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LISTEND (323)`）
+- `RPL_CHANNELMODEIS (324)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_CHANNELMODEIS (324)`）
+- `RPL_CREATIONTIME (329)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_CREATIONTIME (329)`）
+- `RPL_WHOISACCOUNT (330)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISACCOUNT (330)`）
+- `RPL_NOTOPIC (331)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_NOTOPIC (331)`）
+- `RPL_TOPIC (332)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TOPIC (332)`）
+- `RPL_TOPICWHOTIME (333)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TOPICWHOTIME (333)`）
+- `RPL_INVITELIST (336)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_INVITELIST (336)`）
+- `RPL_ENDOFINVITELIST (337)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFINVITELIST (337)`）
+- `RPL_WHOISACTUALLY (338)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISACTUALLY (338)`）
+- `RPL_INVITING (341)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_INVITING (341)`）
+- `RPL_INVEXLIST (346)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_INVEXLIST (346)`）
+- `RPL_ENDOFINVEXLIST (347)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFINVEXLIST (347)`）
+- `RPL_EXCEPTLIST (348)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_EXCEPTLIST (348)`）
+- `RPL_ENDOFEXCEPTLIST (349)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFEXCEPTLIST (349)`）
+- `RPL_VERSION (351)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_VERSION (351)`）
+- `RPL_WHOREPLY (352)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOREPLY (352)`）
+- `RPL_NAMREPLY (353)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_NAMREPLY (353)`）
+- `RPL_LINKS (364)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LINKS (364)`）
+- `RPL_ENDOFLINKS (365)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFLINKS (365)`）
+- `RPL_ENDOFNAMES (366)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFNAMES (366)`）
+- `RPL_BANLIST (367)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_BANLIST (367)`）
+- `RPL_ENDOFBANLIST (368)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFBANLIST (368)`）
+- `RPL_ENDOFWHOWAS (369)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFWHOWAS (369)`）
+- `RPL_INFO (371)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_INFO (371)`）
+- `RPL_MOTD (372)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MOTD (372)`）
+- `RPL_ENDOFINFO (374)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFINFO (374)`）
+- `RPL_MOTDSTART (375)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MOTDSTART (375)`）
+- `RPL_ENDOFMOTD (376)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFMOTD (376)`）
+- `RPL_WHOISHOST (378)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISHOST (378)`）
+- `RPL_WHOISMODES (379)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISMODES (379)`）
+- `RPL_YOUREOPER (381)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_YOUREOPER (381)`）
+- `RPL_REHASHING (382)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_REHASHING (382)`）
+- `RPL_TIME (391)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TIME (391)`）
+- `ERR_UNKNOWNERROR (400)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UNKNOWNERROR (400)`）
+- `ERR_NOSUCHNICK (401)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOSUCHNICK (401)`）
+- `ERR_NOSUCHSERVER (402)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOSUCHSERVER (402)`）
+- `ERR_NOSUCHCHANNEL (403)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOSUCHCHANNEL (403)`）
+- `ERR_CANNOTSENDTOCHAN (404)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_CANNOTSENDTOCHAN (404)`）
+- `ERR_TOOMANYCHANNELS (405)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_TOOMANYCHANNELS (405)`）
+- `ERR_WASNOSUCHNICK (406)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_WASNOSUCHNICK (406)`）
+- `ERR_NOORIGIN (409)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOORIGIN (409)`）
+- `ERR_NORECIPIENT (411)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NORECIPIENT (411)`）
+- `ERR_NOTEXTTOSEND (412)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOTEXTTOSEND (412)`）
+- `ERR_INPUTTOOLONG (417)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_INPUTTOOLONG (417)`）
+- `ERR_UNKNOWNCOMMAND (421)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UNKNOWNCOMMAND (421)`）
+- `ERR_NOMOTD (422)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOMOTD (422)`）
+- `ERR_NONICKNAMEGIVEN (431)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NONICKNAMEGIVEN (431)`）
+- `ERR_ERRONEUSNICKNAME (432)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_ERRONEUSNICKNAME (432)`）
+- `ERR_NICKNAMEINUSE (433)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NICKNAMEINUSE (433)`）
+- `ERR_NICKCOLLISION (436)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NICKCOLLISION (436)`）
+- `ERR_USERNOTINCHANNEL (441)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_USERNOTINCHANNEL (441)`）
+- `ERR_NOTONCHANNEL (442)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOTONCHANNEL (442)`）
+- `ERR_USERONCHANNEL (443)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_USERONCHANNEL (443)`）
+- `ERR_NOTREGISTERED (451)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOTREGISTERED (451)`）
+- `ERR_NEEDMOREPARAMS (461)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NEEDMOREPARAMS (461)`）
+- `ERR_ALREADYREGISTERED (462)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_ALREADYREGISTERED (462)`）
+- `ERR_PASSWDMISMATCH (464)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_PASSWDMISMATCH (464)`）
+- `ERR_YOUREBANNEDCREEP (465)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_YOUREBANNEDCREEP (465)`）
+- `ERR_CHANNELISFULL (471)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_CHANNELISFULL (471)`）
+- `ERR_UNKNOWNMODE (472)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UNKNOWNMODE (472)`）
+- `ERR_INVITEONLYCHAN (473)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_INVITEONLYCHAN (473)`）
+- `ERR_BANNEDFROMCHAN (474)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_BANNEDFROMCHAN (474)`）
+- `ERR_BADCHANNELKEY (475)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_BADCHANNELKEY (475)`）
+- `ERR_BADCHANMASK (476)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_BADCHANMASK (476)`）
+- `ERR_NOPRIVILEGES (481)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOPRIVILEGES (481)`）
+- `ERR_CHANOPRIVSNEEDED (482)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_CHANOPRIVSNEEDED (482)`）
+- `ERR_CANTKILLSERVER (483)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_CANTKILLSERVER (483)`）
+- `ERR_NOOPERHOST (491)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOOPERHOST (491)`）
+- `ERR_UMODEUNKNOWNFLAG (501)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UMODEUNKNOWNFLAG (501)`）
+- `ERR_USERSDONTMATCH (502)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_USERSDONTMATCH (502)`）
+- `ERR_HELPNOTFOUND (524)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_HELPNOTFOUND (524)`）
+- `ERR_INVALIDKEY (525)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_INVALIDKEY (525)`）
+- `RPL_STARTTLS (670)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## RPL_STARTTLS (670)`）
+- `RPL_WHOISSECURE (671)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISSECURE (671)`）
+- `ERR_STARTTLS (691)` — BOT運用: 仕様から決まる — bot-numerics.md （見出し: `## ERR_STARTTLS (691)`）
+- `ERR_INVALIDMODEPARAM (696)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_INVALIDMODEPARAM (696)`）
+- `RPL_HELPSTART (704)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_HELPSTART (704)`）
+- `RPL_HELPTXT (705)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_HELPTXT (705)`）
+- `RPL_ENDOFHELP (706)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFHELP (706)`）
+- `ERR_NOPRIVS (723)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOPRIVS (723)`）
+- `RPL_LOGGEDIN (900)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LOGGEDIN (900)`）
+- `RPL_LOGGEDOUT (901)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_LOGGEDOUT (901)`）
+- `ERR_NICKLOCKED (902)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NICKLOCKED (902)`）
+- `RPL_SASLSUCCESS (903)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SASLSUCCESS (903)`）
+- `ERR_SASLFAIL (904)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_SASLFAIL (904)`）
+- `ERR_SASLTOOLONG (905)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_SASLTOOLONG (905)`）
+- `ERR_SASLABORTED (906)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_SASLABORTED (906)`）
+- `ERR_SASLALREADY (907)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_SASLALREADY (907)`）
+- `RPL_SASLMECHS (908)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SASLMECHS (908)`）
+- `ERR_ALREADYREGISTRED (462)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_ALREADYREGISTRED (462)`）
+- `ERR_BADMASK (415)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_BADMASK (415)`）
+- `ERR_BANLISTFULL (478)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_BANLISTFULL (478)`）
+- `ERR_FILEERROR (424)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_FILEERROR (424)`）
+- `ERR_KEYSET (467)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_KEYSET (467)`）
+- `ERR_NOADMININFO (423)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOADMININFO (423)`）
+- `ERR_NOCHANMODES (477)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOCHANMODES (477)`）
+- `ERR_NOLOGIN (444)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOLOGIN (444)`）
+- `ERR_NOPERMFORHOST (463)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOPERMFORHOST (463)`）
+- `ERR_NOSERVICEHOST (492)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOSERVICEHOST (492)`）
+- `ERR_NOSUCHSERVICE (408)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOSUCHSERVICE (408)`）
+- `ERR_NOTOPLEVEL (413)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_NOTOPLEVEL (413)`）
+- `ERR_RESTRICTED (484)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_RESTRICTED (484)`）
+- `ERR_SUMMONDISABLED (445)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_SUMMONDISABLED (445)`）
+- `ERR_TOOMANYTARGETS (407)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_TOOMANYTARGETS (407)`）
+- `ERR_UNAVAILRESOURCE (437)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UNAVAILRESOURCE (437)`）
+- `ERR_UNIQOPPRIVSNEEDED (485)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_UNIQOPPRIVSNEEDED (485)`）
+- `ERR_USERSDISABLED (446)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_USERSDISABLED (446)`）
+- `ERR_WILDTOPLEVEL (414)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_WILDTOPLEVEL (414)`）
+- `ERR_YOUWILLBEBANNED (466)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_YOUWILLBEBANNED (466)`）
+- `RPL_ENDOFUSERS (394)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFUSERS (394)`）
+- `RPL_ISON (303)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ISON (303)`）
+- `RPL_MYPORTIS (384)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MYPORTIS (384)`）
+- `RPL_NOUSERS (395)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_NOUSERS (395)`）
+- `RPL_SERVICE (233)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SERVICE (233)`）
+- `RPL_SERVLIST (234)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SERVLIST (234)`）
+- `RPL_SERVLISTEND (235)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SERVLISTEND (235)`）
+- `RPL_STATSCLINE (213)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSCLINE (213)`）
+- `RPL_STATSDLINE (250)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSDLINE (250)`）
+- `RPL_STATSHLINE (244)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSHLINE (244)`）
+- `RPL_STATSILINE (215)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSILINE (215)`）
+- `RPL_STATSKLINE (216)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSKLINE (216)`）
+- `RPL_STATSLINKINFO (211)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSLINKINFO (211)`）
+- `RPL_STATSLLINE (241)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSLLINE (241)`）
+- `RPL_STATSNLINE (214)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSNLINE (214)`）
+- `RPL_STATSOLINE (243)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSOLINE (243)`）
+- `RPL_STATSYLINE (218)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_STATSYLINE (218)`）
+- `RPL_SUMMONING (342)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_SUMMONING (342)`）
+- `RPL_TRACECLASS (209)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACECLASS (209)`）
+- `RPL_TRACECONNECTING (201)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACECONNECTING (201)`）
+- `RPL_TRACEEND (262)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACEEND (262)`）
+- `RPL_TRACEHANDSHAKE (202)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACEHANDSHAKE (202)`）
+- `RPL_TRACELINK (200)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACELINK (200)`）
+- `RPL_TRACELOG (261)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACELOG (261)`）
+- `RPL_TRACENEWTYPE (208)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACENEWTYPE (208)`）
+- `RPL_TRACEOPERATOR (204)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACEOPERATOR (204)`）
+- `RPL_TRACERECONNECT (210)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACERECONNECT (210)`）
+- `RPL_TRACESERVER (206)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACESERVER (206)`）
+- `RPL_TRACESERVICE (207)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACESERVICE (207)`）
+- `RPL_TRACEUNKNOWN (203)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACEUNKNOWN (203)`）
+- `RPL_TRACEUSER (205)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_TRACEUSER (205)`）
+- `RPL_UNIQOPIS (325)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_UNIQOPIS (325)`）
+- `RPL_USERS (393)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_USERS (393)`）
+- `RPL_USERSSTART (392)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_USERSSTART (392)`）
+- `RPL_YOURESERVICE (383)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_YOURESERVICE (383)`）
+- `RPL_WHOISBOT (335)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISBOT (335)`）
+- `RPL_WHOSPCRPL (354)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOSPCRPL (354)`）
+- `ERR_INVALIDCAPCMD (410)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_INVALIDCAPCMD (410)`）
+- `RPL_MONONLINE (730)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MONONLINE (730)`）
+- `RPL_MONOFFLINE (731)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MONOFFLINE (731)`）
+- `RPL_MONLIST (732)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_MONLIST (732)`）
+- `RPL_ENDOFMONLIST (733)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_ENDOFMONLIST (733)`）
+- `ERR_MONLISTFULL (734)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## ERR_MONLISTFULL (734)`）
+- `RPL_WHOISKEYVALUE (760)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_WHOISKEYVALUE (760)`）
+- `RPL_KEYVALUE (761)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_KEYVALUE (761)`）
+- `RPL_KEYNOTSET (766)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_KEYNOTSET (766)`）
+- `RPL_METADATASUBOK (770)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_METADATASUBOK (770)`）
+- `RPL_METADATAUNSUBOK (771)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_METADATAUNSUBOK (771)`）
+- `RPL_METADATASUBS (772)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_METADATASUBS (772)`）
+- `RPL_METADATASYNCLATER (774)` — BOT運用: 混合（方向は仕様・具体は運用） — bot-numerics.md （見出し: `## RPL_METADATASYNCLATER (774)`）
+
+### BOT 運用: ISUPPORT パラメータ — 35 項目 — 同梱ファイル: `bot-isupport.md`
+
+- `AWAYLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## AWAYLEN パラメータ`）
+- `CASEMAPPING パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CASEMAPPING パラメータ`）
+- `CHANLIMIT パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CHANLIMIT パラメータ`）
+- `CHANMODES パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CHANMODES パラメータ`）
+- `CHANNELLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CHANNELLEN パラメータ`）
+- `CHANTYPES パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CHANTYPES パラメータ`）
+- `ELIST パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## ELIST パラメータ`）
+- `EXCEPTS パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## EXCEPTS パラメータ`）
+- `EXTBAN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## EXTBAN パラメータ`）
+- `HOSTLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## HOSTLEN パラメータ`）
+- `INVEX パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## INVEX パラメータ`）
+- `KICKLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## KICKLEN パラメータ`）
+- `MAXLIST パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## MAXLIST パラメータ`）
+- `MAXTARGETS パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## MAXTARGETS パラメータ`）
+- `MODES パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## MODES パラメータ`）
+- `NETWORK パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## NETWORK パラメータ`）
+- `NICKLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## NICKLEN パラメータ`）
+- `PREFIX パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## PREFIX パラメータ`）
+- `SAFELIST パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## SAFELIST パラメータ`）
+- `SILENCE パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## SILENCE パラメータ`）
+- `STATUSMSG パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## STATUSMSG パラメータ`）
+- `TARGMAX パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## TARGMAX パラメータ`）
+- `TOPICLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## TOPICLEN パラメータ`）
+- `USERLEN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## USERLEN パラメータ`）
+- `ACCOUNTEXTBAN パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## ACCOUNTEXTBAN パラメータ`）
+- `BOT パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## BOT パラメータ`）
+- `CHATHISTORY パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CHATHISTORY パラメータ`）
+- `MSGREFTYPES パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## MSGREFTYPES パラメータ`）
+- `CLIENTTAGDENY パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## CLIENTTAGDENY パラメータ`）
+- `MONITOR パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## MONITOR パラメータ`）
+- `UHNAMES パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## UHNAMES パラメータ`）
+- `UTF8ONLY パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## UTF8ONLY パラメータ`）
+- `WHOX パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## WHOX パラメータ`）
+- `draft/ACCOUNTREQUIRED パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## draft/ACCOUNTREQUIRED パラメータ`）
+- `draft/ICON パラメータ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-isupport.md （見出し: `## draft/ICON パラメータ`）
+
+### BOT 運用: CAP 能力 — 32 項目 — 同梱ファイル: `bot-capabilities.md`
+
+- `CAP: account-notify` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: account-notify`）
+- `CAP: account-tag` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: account-tag`）
+- `CAP: away-notify` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: away-notify`）
+- `CAP: batch` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: batch`）
+- `CAP: chghost` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: chghost`）
+- `CAP: echo-message` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: echo-message`）
+- `CAP: extended-join` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: extended-join`）
+- `CAP: invite-notify` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: invite-notify`）
+- `CAP: labeled-response` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: labeled-response`）
+- `CAP: message-tags` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: message-tags`）
+- `CAP: multi-prefix` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: multi-prefix`）
+- `CAP: sasl` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: sasl`）
+- `CAP: server-time` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: server-time`）
+- `CAP: setname` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: setname`）
+- `CAP: standard-replies` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: standard-replies`）
+- `CAP: sts` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: sts`）
+- `CAP: userhost-in-names` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: userhost-in-names`）
+- `CAP: whox` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: whox`）
+- `CAP: no-implicit-names` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: no-implicit-names`）
+- `CAP: extended-monitor` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: extended-monitor`）
+- `CAP: cap-notify` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: cap-notify`）
+- `CAP: tls` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: tls`）
+- `CAP: draft/pre-away` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/pre-away`）
+- `CAP: draft/account-registration` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/account-registration`）
+- `CAP: draft/channel-rename` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/channel-rename`）
+- `CAP: draft/chathistory` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/chathistory`）
+- `CAP: draft/extended-isupport` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/extended-isupport`）
+- `CAP: draft/message-redaction` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/message-redaction`）
+- `CAP: draft/metadata-2` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/metadata-2`）
+- `CAP: draft/multiline` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/multiline`）
+- `CAP: draft/oper-tag` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/oper-tag`）
+- `CAP: draft/read-marker` — BOT運用: 仕様から決まる — bot-capabilities.md （見出し: `## CAP: draft/read-marker`）
+
+### BOT 運用: メッセージタグ — 13 項目 — 同梱ファイル: `bot-tags.md`
+
+- `@time タグ` — BOT運用: 運用判断が要る — bot-tags.md （見出し: `## @time タグ`）
+- `@msgid タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @msgid タグ`）
+- `@account タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @account タグ`）
+- `@bot タグ` — BOT運用: 運用判断が要る — bot-tags.md （見出し: `## @bot タグ`）
+- `@label タグ` — BOT運用: 仕様から決まる — bot-tags.md （見出し: `## @label タグ`）
+- `@batch タグ` — BOT運用: 仕様から決まる — bot-tags.md （見出し: `## @batch タグ`）
+- `@+typing タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @+typing タグ`）
+- `@+reply タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @+reply タグ`）
+- `@+channel-context タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @+channel-context タグ`）
+- `@+draft/react タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @+draft/react タグ`）
+- `@+draft/unreact タグ` — BOT運用: 混合（方向は仕様・具体は運用） — bot-tags.md （見出し: `## @+draft/unreact タグ`）
+- `@draft/multiline-concat タグ` — BOT運用: 仕様から決まる — bot-tags.md （見出し: `## @draft/multiline-concat タグ`）
+- `@draft/oper タグ` — BOT運用: 運用判断が要る — bot-tags.md （見出し: `## @draft/oper タグ`）
+
+### BOT 運用: IRCv3 拡張仕様 — 48 項目 — 同梱ファイル: `bot-extensions.md`
+
+- `chathistory Batch Type` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## chathistory Batch Type`）
+- `netsplit and netjoin Batch Types` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## netsplit and netjoin Batch Types`）
+- `channel-context client tag` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## channel-context client tag`）
+- `react client tag` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## react client tag`）
+- `reply client tag` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## reply client tag`）
+- `typing client tag` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## typing client tag`）
+- `tls Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## tls Extension`）
+- `Account Extended Ban` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Account Extended Ban`）
+- `account-notify Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## account-notify Extension`）
+- `account-registration Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## account-registration Extension`）
+- `account-tag Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## account-tag Extension`）
+- `away-notify Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## away-notify Extension`）
+- `batch Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## batch Extension`）
+- `Bot Mode` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Bot Mode`）
+- `Client Capability Negotiation` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Client Capability Negotiation`）
+- `Channel Renaming` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Channel Renaming`）
+- `chathistory Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## chathistory Extension`）
+- `chghost Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## chghost Extension`）
+- `Client initiated batch Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Client initiated batch Extension`）
+- `echo-message Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## echo-message Extension`）
+- `extended-isupport Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## extended-isupport Extension`）
+- `extended-join Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## extended-join Extension`）
+- `extended-monitor Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## extended-monitor Extension`）
+- `invite-notify Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## invite-notify Extension`）
+- `Labeled Responses` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Labeled Responses`）
+- `Message IDs` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Message IDs`）
+- `Message redaction` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Message redaction`）
+- `Message Tags` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Message Tags`）
+- `Metadata` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Metadata`）
+- `Monitor` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Monitor`）
+- `multi-prefix Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## multi-prefix Extension`）
+- `Multiline Messages` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Multiline Messages`）
+- `Network Icon` — BOT運用: 運用判断が要る — bot-extensions.md （見出し: `## Network Icon`）
+- `no-implicit-names Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## no-implicit-names Extension`）
+- `oper-tag Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## oper-tag Extension`）
+- `pre-away Extension` — BOT運用: 運用判断が要る — bot-extensions.md （見出し: `## pre-away Extension`）
+- `Read marker` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Read marker`）
+- `IRCv3.1 SASL Authentication` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## IRCv3.1 SASL Authentication`）
+- `IRCv3.2 SASL Authentication` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## IRCv3.2 SASL Authentication`）
+- `server-time Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## server-time Extension`）
+- `setname Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## setname Extension`）
+- `Standard Replies` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Standard Replies`）
+- `Strict Transport Security` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## Strict Transport Security`）
+- `userhost-in-names Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## userhost-in-names Extension`）
+- `UTF8ONLY ISUPPORT token` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## UTF8ONLY ISUPPORT token`）
+- `WebIRC Extension` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## WebIRC Extension`）
+- `WebSocket support` — BOT運用: 仕様から決まる — bot-extensions.md （見出し: `## WebSocket support`）
+- `WHOX` — BOT運用: 混合（方向は仕様・具体は運用） — bot-extensions.md （見出し: `## WHOX`）
+
+### BOT 運用: 表示書式 — 11 項目 — 同梱ファイル: `bot-formatting.md`
+
+- `Bold` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Bold`）
+- `Italics` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Italics`）
+- `Underline` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Underline`）
+- `Strikethrough` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Strikethrough`）
+- `Monospace` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Monospace`）
+- `Color` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Color`）
+- `Reverse Color` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Reverse Color`）
+- `Reset` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Reset`）
+- `‘Spoilers’` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## ‘Spoilers’`）
+- `Hex Color` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Hex Color`）
+- `Colors 16-98` — BOT運用: 仕様から決まる — bot-formatting.md （見出し: `## Colors 16-98`）
+
+### BOT 運用: CTCP — 13 項目 — 同梱ファイル: `bot-ctcp.md`
+
+- `Message Syntax` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## Message Syntax`）
+- `Message Types` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## Message Types`）
+- `ACTION` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## ACTION`）
+- `CLIENTINFO` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## CLIENTINFO`）
+- `FINGER` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## FINGER`）
+- `PING` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## PING`）
+- `SOURCE` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## SOURCE`）
+- `TIME` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## TIME`）
+- `VERSION` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## VERSION`）
+- `USERINFO` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## USERINFO`）
+- `DCC` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## DCC`）
+- `Metadata Query` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## Metadata Query`）
+- `Extended Query` — BOT運用: 混合（方向は仕様・具体は運用） — bot-ctcp.md （見出し: `## Extended Query`）
+
+### BOT 運用: DCC — 8 項目 — 同梱ファイル: `bot-dcc.md`
+
+- `Architecture` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## Architecture`）
+- `DCC Query Syntax` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## DCC Query Syntax`）
+- `Port 0` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## Port 0`）
+- `DCC CHAT` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## DCC CHAT`）
+- `DCC SEND` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## DCC SEND`）
+- `DCC RESUME` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## DCC RESUME`）
+- `DCC ACCEPT` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## DCC ACCEPT`）
+- `Secure DCC (SDCC)` — BOT運用: 運用判断が要る — bot-dcc.md （見出し: `## Secure DCC (SDCC)`）

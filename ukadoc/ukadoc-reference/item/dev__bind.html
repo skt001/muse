@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>着せ替えの設定 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/dev.html">HowTo</a> ／ 着せ替えの設定</div>
+</header>
+<h1>着せ替えの設定 <span class="tag">[HowTo]</span></h1>
+<div class="meta"><strong>分類:</strong> HowTo<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/dev/bind.md">dev/bind.md</a></div>
+<h2>書式</h2>
+<div class="syntax">着せ替えの設定</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="着せ替え">着せ替え</h3>
+<p>伺かのシェルには<em>着せ替え</em>を持たせることができます（着せ替え自体の説明は「Shell設定 - surfaces.txt」の「<a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え（MAYUNA）</a>」を参照）。</p>
+<p>着せ替えを利用すれば、オーナードローメニューから選択した場合に、単一のシェル内でキャラクターの外見の一部を切り替えたり、オン・オフすることができるようになります。</p>
+<p>SSPの場合は<a href="../item/sakura-script__surface__bang-bind.html">さくらスクリプトの命令</a>からも着せ替えを切り替えることが可能です。</p>
+<p>着せ替えはMATERIA、SSPのみ可能で、CROWでは着せ替え初期配置のみで表示されます。</p>
+<p>ただし、MATERIAはバグにより<code>\0</code>側しか着せ替えメニューが表示されません。</p>
+<p>従って<code>\1</code>以降も含めて完全に実装されているのは実質SSPのみとなっています。</p>
+<p>なおこのページの解説は、アニメーションの設定自体には一定の理解がある事が前提となっています。</p>
+<p>アニメーション設定については、「シェルの作成」のページの「<a href="../item/dev__shell.html#surfacestxtを書く---アニメーション編">surfaces.txtを書く - アニメーション編</a>」の節を参照してください。</p>
+<h3 id="目次">目次</h3>
+<ol>
+<li><a href="../item/dev__bind.html#surfacestxtでの設定">surfaces.txtでの設定</a></li>
+<li><a href="../item/dev__bind.html#descripttxtでの設定">descript.txtでの設定</a></li>
+<li>（準備中）SSPの着せ替えメニュー設定あれこれ</li>
+<li>（準備中）動きのある着せ替え</li>
+<li>（準備中）ある着せ替えが他の着せ替えの前後にまたがる三次元構造の場合</li>
+</ol>
+<h3 id="surfacestxtでの設定">surfaces.txtでの設定</h3>
+<pre><code>surface0
+{
+animation0.interval,bind
+animation0.pattern0,add,100,0,0,0
+animation0.pattern1,add,101,0,20,35
+animation0.pattern2,reduce,102,0,0,0
+animation0.pattern3,add,103,0,0,0
+}</code></pre>
+<p>上記のように、intervalにbindを指定したアニメーションが、着せ替えになります。</p>
+<p>add、reduceといった描画メソッドについては後述します。</p>
+<p>ウェイト指定は0になっていますが、intervalがbindのアニメーションの（つまり着せ替えの）設定の場合、ウェイトに何を指定しても無視されます。</p>
+<p>X座標・Y座標のオフセット位置指定は普通のアニメーションパターンと同様に指定できます。</p>
+<p>また、animation0の「0」と言う数字は、アニメーションのIDですが、着せ替えの場合特にこのIDが重要になります。</p>
+<h4 id="着せ替えの描画メソッドについて">着せ替えの描画メソッドについて</h4>
+<p>本家伺かでは着せ替えは基本的にbind、add、reduce、insertの4つのメソッドを使う事になっていました。</p>
+<p>SSPでは、それに加えてbase、overlay、overlayfast、replace、interpolate、asisなどのメソッドが、通常のアニメーションと共通して使える事になっています。</p>
+<p>ただし、startやstop、moveなどの単純に画像を合成するのでないメソッドは使用できません。</p>
+<h3 id="descripttxtでの設定">descript.txtでの設定</h3>
+<p>descript.txtで行う内容は、一言で言えば着せ替えをオーナードローメニューの着せ替えメニューに表示するための準備です。</p>
+<p>以下のように記述します。</p>
+<pre><code>sakura.bindgroup0.name,服,エプロンドレス,apron.png
+sakura.bindgroup1.name,リボン,白リボン,ribbonwhite.png
+sakura.bindgroup2.name,服,黒服,black.png
+sakura.bindgroup3.name,リボン,黒リボン,ribbonblack.png
+
+sakura.bindgroup0.default,1
+sakura.bindgroup1.default,1
+
+kero.bindgroup0.name,ネクタイ,ネクタイ
+kero.bindgroup1.name,腕章,黒腕章
+kero.bindgroup2.name,腕,ドリル
+
+kero.bindgroup0.default,1
+kero.bindgroup1.default,1
+
+sakura.menuitem0,2
+sakura.menuitem1,3
+sakura.menuitem2,-
+sakura.menuitem3,0
+sakura.menuitem4,1
+
+kero.menuitem0,0
+kero.menuitem1,1
+kero.menuitem2,-
+kero.menuitem3,2</code></pre>
+<p>上記のように記述することで本体側の着せ替えメニューに「エプロンドレス」「黒服」「白リボン」「黒リボン」</p>
+<p>相方側のメニューに「ネクタイ」「腕章」「腕」が出現し、それらを自由に着脱することができるようになります。</p>
+<p>?.bindgroup\*は左から順に、カテゴリ名、パーツ名、サムネイルファイル名をカンマで区切って記述します。</p>
+<p>この時「bindgroup\<em>」の\</em>の数字は、surfaces.txtで設定した着せ替えのアニメーションIDと対応します。</p>
+<p>従って、全サーフェス間で、同じ服（着せ替え）に同じアニメーションIDが与えられていなければならないことに注意してください。</p>
+<p>?.bindgroup\<em>.defaultは、アニメーションIDが「\</em>」の着せ替えを、そのシェルの着せ替えの初期値としてを設定します。</p>
+<p>上例の設定ではデフォルトでエプロンドレス＆白リボン、ネクタイ＆黒腕章になります。</p>
+<p>0を指定もしくは省略すると着せ替えOFF状態となる。</p>
+<p>?.menuitem\<em>,\</em> はメニュー項目の構造を表しています。</p>
+<p>メニュー表示順に番号を割り振り、カンマで区切りbindgroup\<em>の\</em>にあたる番号を指定します（ここでの指定はアニメーションIDではないので注意）。</p>
+<p>bindgroupIDの代わりに「-」と記述すると、メニュー内のその位置にセパレータ（区切り線）が表示されます。</p>
+<p>上例だと本体側着せ替えメニューの表示は、上から順に黒服、黒リボン、（セパレータ）、エプロンドレス、白リボンとなります。</p>
+<p>サムネイルはメニュー選択時のガイドとして表示されます。</p>
+<p>不要な場合省略して構いませんが、着せ替えの数が多い場合や、名前から着せ替え内容を連想し難いような場合には指定してあると便利でしょう。</p>
+<h3 id="sspの着せ替えメニュー設定あれこれ">SSPの着せ替えメニュー設定あれこれ</h3>
+<p>準備中</p>
+<h3 id="動きのある着せ替え">動きのある着せ替え</h3>
+<p>準備中</p>
+<h3 id="ある着せ替えが他の着せ替えの前後にまたがる三次元構造の場合">ある着せ替えが他の着せ替えの前後にまたがる三次元構造の場合</h3>
+<p>準備中</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え（MAYUNA）</a> <span class="count">設定ファイル</span></li><li><a href="../item/sakura-script__surface__bang-bind.html"><code>\![bind,カテゴリ名,パーツ名,数値]</code></a> <span class="count">サーフェスコマンド</span></li><li><a href="../item/dev__shell.html">シェルの作成</a> <span class="count">HowTo</span></li><li><a href="../category/dev.html">HowTo</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/dev__shell.html">シェルの作成</a></span><span><a href="../category/dev.html">目次へ</a></span><span>次: <a href="../item/dev__ownerdraw.html">オーナードローメニューの設定</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

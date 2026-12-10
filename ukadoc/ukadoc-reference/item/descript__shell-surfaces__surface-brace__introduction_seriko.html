@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アニメーション（SERIKO） | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ アニメーション（SERIKO）</div>
+</header>
+<h1>アニメーション（SERIKO） <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/introduction_seriko.md">descript/shell-surfaces/surface-brace/introduction_seriko.md</a></div>
+<h2>書式</h2>
+<div class="syntax">アニメーション（SERIKO）</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="概要">概要</h3>
+<p>伺かのシェルはアニメーション機能を持つ。これは静止画像であるコマを連続的に描画することによって動画的表現を行うものである。</p>
+<p>アニメーションは各サーフェスに対して設定される。そしてアニメーションの各コマとして用いる画像もまた別のサーフェスである。このときコマとして参照された側がまたさらにアニメーション定義を持っていたとしても、普通それは無視される（ただしSSPに限り、多重着せ替えと言う仕組みがある。<a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え</a>の節参照）。</p>
+<p>各サーフェスへの設定では、アニメーション自体をいつ開始するか、各コマにどのサーフェスを使い、どのような方法・時間間隔で描画するかといった内容を定義する必要がある。</p>
+<p>なお、surfaces.txtにおける一連のアニメーションに関する仕様にはSERIKOという名前が与えられている。</p>
+<h3 id="各アニメーションの関係">各アニメーションの関係</h3>
+<p>全てのアニメーションにはIDが与えられる（具体的な指定はanimation\*.intervalの節参照）。</p>
+<p>IDは単一のサーフェス内で重複が許されず、また異なるサーフェス間において同じIDをもつアニメーションは同じ意味を持つことが期待される。例えばキャラクターが正面を向いているsurface0と、横を向いているsurface1があったときに、その両方に「瞬き」のアニメーションを設定するとする。この時、キャラクターの姿勢の違いから実際に瞬きを表現するコマにあたる画像は違うものになるはずであるが、それにもかかわらず両方のサーフェスで同じアニメーションIDが与えられるべきである。特に後述の<a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え</a>においてはこのIDと意味との関連付けは必須となる。</p>
+<p>全ての異なるアニメーションは基本的に独立しており、非同期的に開始・終了する。<br>
+例えば瞬きをするアニメーションと、トークに合わせて口元が動くアニメーションは、互いに他方が動いていようがいまいが気にせず開始・終了すべきであろうし、実際IDの異なるアニメーションとして定義されている限りはそのように動作する。</p>
+<p>しかしその一方で、startやalternativestartなどの、他のアニメーションを実行するための特殊な描画メソッドによって、アニメーション自体を他のアニメーションを実行するトリガとする仕組みも用意されている。<br>
+また、exclusiveオプションの指定により、排他的なアニメーションを実行することも可能である。</p>
+<h2>使用例</h2>
+<pre><code>surface0
+{
+// 瞬き
+animation0.interval,rarely
+animation0.pattern0,overlay,101,700,200,100
+animation0.pattern1,overlay,102,700,200,100
+animation0.pattern2,overlay,101,700,200,100
+animation0.pattern3,overlay,-1,700,0,0
+
+// トークに合わせて口を動かす
+animation10.interval,talk,2
+animation10.pattern0,overlay,200,700,200,120
+animation10.pattern1,overlay,201,700,200,120
+animation10.pattern2,overlay,202,700,200,120
+animation10.pattern3,overlay,-1,700,0,0
+}</code></pre>
+<p>surfaces.txtにおけるアニメーションの定義は、例えば以上のようになる。</p>
+<p>上記では、surface0に対して「瞬き」「トークに合わせて口を動かす」の2つアニメーションを定義している。</p>
+<p>全てのアニメーション定義はinterval定義とpattern定義を含んでいる。他にオプション定義や、SSPの場合はアニメーション専用の触り判定定義もあるが、それらが省略可能なのに対して、interval定義は省略不能であり、また一連のアニメーション定義の先頭に出現する必要がある。pattern定義も少なくとも一つは存在する必要がある。</p>
+<p><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">interval定義</a>はアニメーションがいつ再生されるかの設定である。上例では「rarely」「talk」「never」の三種類の指定が登場している。詳細は<a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバルの節</a>を参照されたいが、大意として「瞬き」アニメーションはときどき再生され、「トークに合わせて口を動かす」アニメーションはキャラクターが2文字喋るごとに再生されるようになっている。</p>
+<p><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">pattern定義</a>はアニメーションの各「コマ」の設定である。そのコマの描画メソッド（<a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__introduction_drawmethod.html">描画メソッド</a>の節参照）、表示するまでの待ち時間、そのコマを下のコマに対してどれだけ位置をずらして描画するかについて設定を行う。pattern定義はコマが必要なだけ用意すればよい。pattern\<em>の\</em>にある数字は、0から始まる連番である。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え（MAYUNA）</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval,インターバル</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-animationinterval__introduction_animationinterval.html">アニメーションインターバル</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__animation-star-.pattern-star.html">animation\*.pattern\*,描画メソッド,サーフェス番号,ウェイト,X座標,Y座標(,オプション...)</a> <span class="count">surfaceブレス</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__h-drowmethod__introduction_drawmethod.html">描画メソッド</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__introduction_surfacebrace.html">surfaceブレス記述例</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__introduction_mayuna.html">着せ替え（MAYUNA）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

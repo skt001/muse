@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>補足 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell__descript-txt.html">descript.txt</a> ／ 補足</div>
+</header>
+<h1>補足 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ descript.txt<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell/descript-txt/note-1.md">descript/shell/descript-txt/note-1.md</a></div>
+<h2>書式</h2>
+<div class="syntax">補足</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<h3 id="サーフェスの位置情報">サーフェスの位置情報</h3>
+<ul>
+<li><strong>top</strong>: 上部に貼り付き表示。</li>
+<li><strong>bottom</strong>: 下部に貼り付き表示。</li>
+<li><strong>free</strong>: 自由移動。</li>
+<li><strong>osuwari,オプション,…</strong>: [SSP 2.9.33] 他のウインドウ・画面の矩形に追尾する（お座り）。オプションは<a href="../item/sakura-script__surface__bang-set-alignmenttodesktop.note.html"><code>\![set,alignmenttodesktop,osuwari,…]</code></a>と同じ<code>--名前=値</code>をカンマで区切って並べる。例：<code>sakura.seriko.alignmenttodesktop,osuwari,--target=active,--origin=tr,--x=-20,--y=-90,--xmove,--area=workarea,--side=bottom</code></li>
+</ul>
+<h3 id="バルーンの位置情報">バルーンの位置情報</h3>
+<ul>
+<li><strong>none</strong>: 自動調整、shellのY座標が画面中央より左なら右、右なら左に表示。</li>
+<li><strong>left</strong>: 常に左に表示。</li>
+<li><strong>right</strong>: 常に右に表示。</li>
+</ul>
+<h3 id="メニュー画像の位置指定">メニュー画像の位置指定</h3>
+<p>寄せる方向のいずれか+繰り返し(タイリング)指定 という形式で指定する。<br>
+例：lefttop<br>
+例：leftbottom+repeat-x+repeat-y</p>
+<ul>
+<li><strong>lefttop</strong>: [background/foreground]左上端に寄せる。</li>
+<li><strong>centertop</strong>: [background/foreground]上端中央に寄せる。 [SSP]</li>
+<li><strong>righttop</strong>: [background/foreground]右上端に寄せる。</li>
+<li><strong>leftbottom</strong>: [background/foreground]左下端に寄せる。 [SSP]</li>
+<li><strong>centerbottom</strong>: [background/foreground]下端中央に寄せる。 [SSP]</li>
+<li><strong>rightbottom</strong>: [background/foreground]右下端に寄せる。 [SSP]</li>
+<li><strong>top</strong>: [sidebar]上端に寄せる。</li>
+<li><strong>bottom</strong>: [sidebar]下端に寄せる。</li>
+<li><strong>+repeat-x</strong>: [background/foreground]横方向に繰り返して（タイリングして）画像を表示する。 [SSP 2.5.39]</li>
+<li><strong>+repeat-y</strong>: [background/foreground/sidebar]縦方向に繰り返して（タイリングして）画像を表示する。 [SSP 2.5.39]</li>
+</ul>
+<h3 id="アイコン枠色の明度調整について">アイコン枠色の明度調整について</h3>
+<p>sakura(kero/char\*).icon.frame.color.(r/g/b)で指定した色は、そのままバックログ(発言履歴)ウィンドウの枠色として使われるわけではない。<br>
+ダークモード/ライトモードなど、ウィンドウのUI配色に合わせて明度を上げ下げする演算が加えられた上で表示される。<br>
+そのため、指定はできるだけ混じりけのない原色に近い値が望ましい。(例：赤にしたい場合はRGB＝255,0,0など)</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__surface__bang-set-alignmenttodesktop.note.html"><code>\![set,alignmenttodesktop,osuwari]について</code></a> <span class="count">さくらスクリプト</span></li><li><a href="../category/descript__shell__descript-txt.html">descript.txt</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell__descript-txt__char-star-.icon.frame.color.b.html">char\*.icon.frame.color.b,数値</a></span><span><a href="../category/descript__shell__descript-txt.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__introduction_surfaces.txt.html">surfaces.txt</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnDressupChanged | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__boot-close-change.html">起動・終了・切り替えイベント</a> ／ OnDressupChanged</div>
+</header>
+<h1>OnDressupChanged <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 起動・終了・切り替えイベント<br>
+<strong>分類:</strong> SHIORI Event ／ 起動・終了・切り替えイベント<br>
+<strong>対応:</strong> SSP / Ninix<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/boot-close-change/OnDressupChanged.md">list/shiori-event/boot-close-change/OnDressupChanged.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnDressupChanged</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>着せ替え対象のキャラクターID。</td></tr><tr><td><code>Reference1</code></td><td>パーツの名称。</td></tr><tr><td><code>Reference2</code></td><td>有効になった時に1、無効になった時に0。</td></tr><tr><td><code>Reference3</code></td><td>パーツのカテゴリ名。</td></tr><tr><td><code>Reference4</code></td><td>スクリプトから実行された時はscript、メニューから実行された時はuser [2.5.90～]</td></tr></tbody></table>
+<h2>説明</h2>
+<p>着せ替えが切替えられた際に発生する。<br>
+複数回通知される場合があり、その場合は一番最後のOnDressupChangedが<em>[GET]</em>、それ以外が<em>[NOTIFY]</em>となる。<br>
+このイベントの後に発生する<a href="../item/shiori-event__notify__OnNotifyDressupInfo.html">OnNotifyDressupInfo</a>も参照すること。</p>
+<p><strong>着せ替えフラグ変更差分が大量になった場合(今のところ100要素)この通知はスキップされる。大量変更の受け取りはOnNotifyDressupInfoを利用すること。</strong></p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__notify__OnNotifyDressupInfo.html">OnNotifyDressupInfo</a> <span class="count">Notifyイベント</span></li><li><a href="../category/shiori-event__boot-close-change.html">起動・終了・切り替えイベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__boot-close-change__OnShellChanging.html">OnShellChanging</a></span><span><a href="../category/shiori-event__boot-close-change.html">目次へ</a></span><span>次: <a href="../item/shiori-event__boot-close-change__OnBalloonChange.html">OnBalloonChange</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

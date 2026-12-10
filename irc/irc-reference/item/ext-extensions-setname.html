@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>setname Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ setname Extension</div></header>
+<h1>setname Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/setname<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/setname">IRCv3: setname Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>SETNAME :realname goes here</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2019 Janne Mareike Koschinski &lt;janne@kuschku.de&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Motivation 
+     </h2>
+<p>Historically, a user’s realname could only be set on the initial connection
+handshake. However, multiple IRC servers have provided independent non-standard
+commands to update the realname without reconnecting. This specification
+describes a standardised behaviour based on these existing implementations.</p>
+     <h2>
+          Description 
+     </h2>
+<p>The <code>setname</code> client capability allows clients to change their realname
+(GECOS) on an active connection. It also allows servers to directly inform
+clients about such a change.
+This avoids a client reconnect when updating this value.</p>
+<p>This capability MUST be referred to as <code>setname</code> at capability
+negotiation time.</p>
+<p>Servers advertising the <code>setname</code> capability MUST support usage of the
+command even while the capability is not negotiated. Clients MUST NOT prevent
+users from manually using the command while the capability is not negotiated.</p>
+<p>If a client sends a <code>SETNAME</code> command without having negotiated the capability,
+the server SHOULD handle it silently (with no response), as historic
+implementations did.</p>
+<p>When enabled, servers MUST provide a <code>NAMELEN</code> token in <code>RPL_ISUPPORT</code> with the
+maximum allowed length for realnames.</p>
+<p>The client-to-server <code>SETNAME</code> command looks as follows:</p>
+
+<p>This command represents the intent to change the realname. The only, trailing
+parameter is the new realname. If the capability is negotiated, the client
+MUST assume that no change has happened until the server confirms this
+change.</p>
+<p>Servers MUST check the realname for validity (taking length limits into
+consideration). If they accept the realname change, they MUST send the
+server-to-client version of the <code>SETNAME</code> message to all clients in common
+channels, as well as to the client from which it originated, to confirm the
+change has occurred.</p>
+<p>The <code>SETNAME</code> message MUST NOT be sent to clients which do not have the
+<code>setname</code> capability negotiated.</p>
+<p>The server-to-client <code>SETNAME</code> message looks as follows:</p>
+
+<p>This message represents that the user identified by nick!user@host has changed
+their realname to another value. The only, trailing parameter is the new
+realname.</p>
+<p>In order to take full advantage of the <code>SETNAME</code> message, clients must be
+modified to support it. The proper way to do so is this:</p>
+<p>1) Enable the <code>setname</code> capability at capability negotiation time during
+   the login handshake.</p>
+<p>2) On receipt of a server-to-client <code>SETNAME</code> message, update the realname
+   portion of data structures and process channel users as appropriate.</p>
+     <h2>
+          Errors 
+     </h2>
+<p>The server MUST use the <a href='/specs/extensions/standard-replies'>standard replies</a> extension to notify the client of
+failed <code>SETNAME</code> commands.</p>
+<p>If the server rejects the realname as a result of a validation failure, it MUST
+send a <code>FAIL</code> message with the <code>INVALID_REALNAME</code> code.</p>
+
+<p>If the server rejects the change for any other reason, it MUST send a <code>FAIL</code>
+message with the <code>CANNOT_CHANGE_REALNAME</code> code and an appropriate description of
+the reason:</p>
+
+     <h2>
+          Examples 
+     </h2>
+<p>Complex realname with spaces</p>
+
+<p>Simple realname</p>
+
+<p>Example with realname rejected by the server</p>
+
+   <p>Software supporting setname: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://git.causal.agency/catgirl/about/">catgirl</a>, <a href="https://github.com/emacs-circe/circe">Circe</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://irssi.org">Irssi</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.quassel-irc.org">Quassel</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://quasseldroid.info/">Quasseldroid</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/jesopo/ircrobots/">ircrobots</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a></p>
+<h2>使用例</h2>
+<pre>:nick!user@host SETNAME :realname goes here</pre>
+<pre>FAIL SETNAME INVALID_REALNAME :Realname is not valid</pre>
+<pre>FAIL SETNAME CANNOT_CHANGE_REALNAME :Slow down your realname changes
+FAIL SETNAME CANNOT_CHANGE_REALNAME :Cannot change realname while banned from a channel</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-setname.html">SETNAME コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-setname.html">CAP: setname</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-server-time.html">server-time Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-standard-replies.html">Standard Replies</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-setname.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

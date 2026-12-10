@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>surfaceブレス記述例 | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ surfaceブレス記述例</div>
+</header>
+<h1>surfaceブレス記述例 <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/introduction_surfacebrace.md">descript/shell-surfaces/surface-brace/introduction_surfacebrace.md</a></div>
+<h2>書式</h2>
+<div class="syntax">surfaceブレス記述例</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<pre><code>surface1
+{
+element0,overlay,body0.png,0,0
+element1,overlay,face0.png,0,0
+
+collision0,188,25,252,63,Head
+collision1,190,92,236,118,Face
+collision2,180,191,220,222,Bust
+collision3,154,311,248,362,Skirt
+
+animation0.interval,sometimes
+animation0.pattern0,overlay,101,100,168,67
+animation0.pattern1,overlay,100,100,168,67
+animation0.pattern2,overlay,101,100,168,67
+animation0.pattern3,overlay,-1,100,168,67
+}</code></pre>
+<p>SSPのみ追加指定（すでに定義済みのものに対してさらに定義を後付けする）用記法surace.appendがある。<br>
+詳細は<a href="../item/descript__shell-surfaces__surface-brace__caption_surface.append.html">後述</a>。</p>
+<pre><code>surface.append1-9,20-29
+{
+// 略（ふつうのsurfaceブレスと同様）
+}</code></pre>
+<p>surface(.append)\<em>の\</em>部分に、サーフェスIDとなる数字を指定。複数指定、範囲指定が可能（<a href="../item/descript__shell-surfaces__surface-brace__caption_surfacebraceid.html">後述</a>）。</p>
+<p>なおそれ以外の各行の数字部分については各定義の説明参照。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/descript__shell-surfaces__surface-brace__caption_surface.append.html">surface\*ブレスとsurface.append\*ブレス</a> <span class="count">設定ファイル</span></li><li><a href="../item/descript__shell-surfaces__surface-brace__caption_surfacebraceid.html">surface\*ブレスで可能なID指定</a> <span class="count">設定ファイル</span></li><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__descript-brace__animation-sort.html">animation-sort,ソート順序</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__introduction_seriko.html">アニメーション（SERIKO）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

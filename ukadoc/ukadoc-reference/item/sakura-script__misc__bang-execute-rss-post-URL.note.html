@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSS絞り込みオプション \[2.8.92\] | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/sakura-script__misc.html">未分類コマンド</a> ／ RSS絞り込みオプション \[2.8.92\]</div>
+</header>
+<h1>RSS絞り込みオプション \[2.8.92\] <span class="tag">[さくらスクリプト]</span></h1>
+<div class="meta"><strong>分類:</strong> さくらスクリプト ／ 未分類コマンド<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/misc/bang-execute-rss-post-URL.note.md">list/sakura-script/misc/bang-execute-rss-post-URL.note.md</a></div>
+<h2>書式</h2>
+<div class="syntax">RSS絞り込みオプション \[2.8.92\]</div>
+<h2>引数・Reference</h2>
+<p>書式に現れる要素（原稿の書式表記の順序どおり）:</p>
+<table><thead><tr><th>要素</th></tr></thead><tbody><tr><td><code>2.8.92\</code></td></tr></tbody></table>
+<p class="none-note">各要素の意味は「説明」を参照してください。この一覧は書式表記からの機械的な抽出であり、意味を補っていません。</p>
+<h2>説明</h2>
+<p><a href="../item/sakura-script__misc__bang-execute-rss-get-URL.html"><code>\![execute,rss-get/rss-post]</code></a>で、取得したフィードからどの項目を返すかを指定するオプション。<br>
+書式は<a href="../item/sakura-script__misc__bang-execute-ical-post-URL.note.html">iCal絞り込みオプション</a>と同じだが、省略時の扱いが違う。--expandは無視される。</p>
+<p>どれも書かなかった場合は全項目を返す。</p>
+<ul>
+<li><strong>期間（--from・--to）</strong>: --from=yyyymmddはその日の0時0分0秒以降、--to=yyyymmddはその日の終わりまで（その日を含む）の更新日時を持つ項目を返す。日付は実行環境のローカル日付で判定する。<br> 省略した側は制限なし（iCalのように当日からにはならない）。存在しない日付を書いた場合は省略と同じ扱い。--toが--fromより前の場合は項目が返らない。<br> --from・--toのどちらかを書いた場合、更新日時を持たない（または解釈できない）項目は返らない。</li>
+<li><strong>件数の上限（--limit）</strong>: 書いた場合だけ、その件数に達した時点で打ち切る。--limit=0は無制限。<br> iCalと違って既定の上限（200件）は無く、--limitだけを書いても期間は絞り込まれない。<br> 項目は更新日時の新しい順に並ぶので、--limit=5なら最新の5件になる（どの項目も更新日時を持たないフィードではフィードに書かれた順の先頭5件）。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/sakura-script__misc__bang-execute-rss-get-URL.html"><code>\![execute,rss-get,URL,オプション,オプション,オプション...]</code></a> <span class="count">未分類コマンド</span></li><li><a href="../item/sakura-script__misc__bang-execute-ical-post-URL.note.html">iCal絞り込みオプション \[2.8.90\]</a> <span class="count">さくらスクリプト</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-execute-ical-post-URL.note.html">iCal絞り込みオプション \[2.8.90\]</a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-leave-inductionmode.note.html">InductionMode</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

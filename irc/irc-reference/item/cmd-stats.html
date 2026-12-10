@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STATS コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ STATS コマンド</div></header>
+<h1>STATS コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> STATS<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#stats-message">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: STATS
+  Parameters: &lt;query&gt; [&lt;server&gt;]</pre></div>
+<h2>引数</h2>
+<ul><li><code>&lt;query&gt; [&lt;server&gt;]</code></li></ul>
+<h2>説明</h2>
+<p>The <code>STATS</code> command is used to query statistics of a certain server. The specific queries supported by this command depend on the server that replies, although the server must be able to supply information as described by the queries below (or similar).</p>
+
+<p>A query may be given by any single letter which is only checked by the destination server and is otherwise passed on by intermediate servers, ignored and unaltered.</p>
+
+<p>The following queries are those found in current IRC implementations and provide a large portion of the setup and runtime information for that server. All servers should be able to supply a valid reply to a <code>STATS</code> query which is consistent with the reply formats currently used and the purpose of the query.</p>
+
+<p>The currently supported queries are:</p>
+
+<ul>
+  <li>
+<code>c</code> - returns a list of servers which the server may connect to or allow connections from;</li>
+  <li>
+<code>h</code> - returns a list of servers which are either forced to be treated as leaves or allowed to act as hubs;</li>
+  <li>
+<code>i</code> - returns a list of hosts which the server allows a client to connect from;</li>
+  <li>
+<code>k</code> - returns a list of banned username/hostname combinations for that server;</li>
+  <li>
+<code>l</code> - returns a list of the server’s connections, showing how long each connection has been established and the traffic over that connection in bytes and messages for each direction;</li>
+  <li>
+<code>m</code> - returns a list of commands supported by the server and the usage count for each if the usage count is non zero;</li>
+  <li>
+<code>o</code> - returns a list of hosts from which normal clients may become operators;</li>
+  <li>
+<code>u</code> - returns a string showing how long the server has been up.</li>
+  <li>
+<code>y</code> - show Y (Class) lines from server’s configuration file;</li>
+</ul>
+    Need to give this a good look-over. It's probably quite incorrect.
+<h2>原典間の違い</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;query&gt; [&lt;server&gt;]</code>。RFC 1459: <code>[&lt;query&gt; [&lt;server&gt;]]</code>。RFC 2812: <code>[ &lt;query&gt; [ &lt;target&gt; ] ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>使用例</h2>
+<pre>  STATS m                         ; check the command usage for the
+                                  server you are connected to
+
+  :Wiz STATS c eff.org            ; request by WiZ for C/N line
+                                  information from server eff.org</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/num-402-err_nosuchserver.html">ERR_NOSUCHSERVER (402)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-461-err_needmoreparams.html">ERR_NEEDMOREPARAMS (461)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-481-err_noprivileges.html">ERR_NOPRIVILEGES (481)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-723-err_noprivs.html">ERR_NOPRIVS (723)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-242-rpl_statsuptime.html">RPL_STATSUPTIME (242)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-212-rpl_statscommands.html">RPL_STATSCOMMANDS (212)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-219-rpl_endofstats.html">RPL_ENDOFSTATS (219)</a> <span class="count">numeric 応答</span></li><li><a href="../item/diff-command-params.html">コマンド引数書式の違い</a> <span class="count">原典間の違い</span></li><li><a href="../item/diff-commands.html">コマンド集合の違い（追加・廃止）</a> <span class="count">原典間の違い</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-time.html">TIME コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-help.html">HELP コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-stats.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

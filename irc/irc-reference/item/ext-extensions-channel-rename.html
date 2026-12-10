@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel Renaming | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ Channel Renaming</div></header>
+<h1>Channel Renaming <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/channel-rename<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/channel-rename">IRCv3: Channel Renaming</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>C: RENAME #boaring #boring :Typo fix
+S: :nick!user@host RENAME #boaring #boring :Typo fix</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2017-2018 Sadie Powell &lt;sadie@sadiepowell.dev&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2020 James Wheare &lt;james@irccloud.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+   
+       <p>This specification is a work-in-progress and may have major incompatible changes without warning.</p>
+       <p>This specification may change at any time and we do not recommend implementing it in a production environment.</p>
+   
+
+     <h2>
+          Notes for implementing work-in-progress version 
+     </h2>
+<p>This is a work-in-progress specification.</p>
+<p>Software implementing this work-in-progress specification MUST NOT use the unprefixed <code>channel-rename</code> capability name. Instead, implementations SHOULD use the <code>draft/channel-rename</code> capability name to be interoperable with other software implementing a compatible work-in-progress version.</p>
+<p>The final version of the specification will use an unprefixed capability name.</p>
+     <h2>
+          Introduction 
+     </h2>
+<p>This specification introduces a method of natively renaming a channel without closing it down and redirecting to a new one. This allows properties such as access and ban lists to be maintained, and avoids issues with client-side logging where history is split across multiple channel names.</p>
+     <h2>
+          Architecture 
+     </h2>
+     <h3>
+          Capabilities 
+     </h3>
+<p>This specification adds the <code>draft/channel-rename</code> capability.</p>
+<p>Clients that negotiate this capability indicate that they are capable of handling the <code>RENAME</code> command.</p>
+     <h3>
+          Messages 
+     </h3>
+<p>This specification adds the <code>RENAME</code> command. This command allows a client to instruct the server to change the name of a channel, and in turn allows a server to inform a client that a channel name has been changed.</p>
+<p>A channel rename preserves all channel state, such as membership, mode and topic.</p>
+<p>The <code>RENAME</code> client to server command has two required parameters: the existing channel name, and the new channel name. An optional third parameter can provide a reason for renaming the channel. The server to client command MUST always include the third parameter, an empty string MAY be used if no reason is provided.</p>
+<p>Server implementations MAY prevent channel renames that change the prefix type, to avoid changing channel properties other than the name.</p>
+<p>Implementations MUST allow channels to be renamed while only changing the casing of a channel name.</p>
+     <h3>
+          Errors 
+     </h3>
+<p>This specification defines <code>FAIL</code> messages using the <a href='/specs/extensions/standard-replies'>standard replies</a> framework for notifying clients of errors with channel renaming. The following codes are defined, with sample plain text descriptions.</p>
+<ul>
+ <li><code>FAIL RENAME CHANNEL_NAME_IN_USE &lt;old-channel&gt; &lt;new-channel&gt; :The channel name is already taken</code></li>
+ <li><code>FAIL RENAME CANNOT_RENAME &lt;old-channel&gt; &lt;new-channel&gt; :The channel cannot be renamed</code></li>
+ <li><code>FAIL JOIN CHANNEL_RENAMED &lt;old-channel&gt; &lt;new-channel&gt; :The channel has been renamed</code></li>
+</ul>
+<p>If existing error numerics (such as <code>ERR_CHANOPRIVSNEEDED</code>, <code>ERR_NOTONCHANNEL</code>, <code>ERR_NEEDMOREPARAMS</code>) are more appropriate, they SHOULD be used instead.</p>
+     <h2>
+          Channel redirection 
+     </h2>
+<p>To help clients that weren’t present in the channel during the name change, server implementations MAY keep track of renames and send a <code>FAIL JOIN CHANNEL_RENAMED</code> message to clients attempting to join the old channel name, for as long as is deemed necessary by the implementation.</p>
+     <h2>
+          Fallback 
+     </h2>
+<p>Server implementations MUST implement a fallback mechanism to inform clients that have not negotiated the <code>draft/channel-rename</code> capability of a channel name change. The mechanism is as follows:</p>
+<ul>
+ <li>Send the client a <code>PART</code> message for the old channel name, with part message matching the rename reason if given</li>
+ <li>Send the client a <code>JOIN</code> message followed by the usual messages that would be sent if the client had joined the new channel normally (<code>RPL_TOPIC</code>, <code>RPL_TOPICWHOTIME</code>, <code>RPL_NAMREPLY</code>, <code>RPL_ENDOFNAMES</code> etc).</li>
+</ul>
+<p>This fallback SHOULD NOT be used if the rename only changes the case of the channel name, as defined by the <a href="https://tools.ietf.org/html/draft-hardy-irc-isupport-00#section-4.1">casemapping</a> in use on the server.</p>
+<p>If a server is using channel redirection, the <code>470</code> numeric (<code>ERR_LINKCHANNEL</code>) MAY be used with descriptive free-form text to redirect clients from the old channel to the new channel. This is a more ambiguous response and SHOULD NOT be used when the capability has been negotiated.</p>
+<p>If a client sends a valid <code>RENAME</code> command without having negotiated the capability, the server SHOULD rename the channel, but use the fallback mechanism to report the name change to that client. The server MAY send <code>FAIL</code> messages to such clients when the <code>RENAME</code> command fails.</p>
+     <h2>
+          Security Considerations 
+     </h2>
+<p>This section is non-normative</p>
+<p>In server implementations that link with other servers, take measures to prevent channel name collisions. One aspect of such a measure might involve using channel identifiers, just as user identifiers are used to prevent nickname collisions in server linking protocols.</p>
+<p>Server implementations might choose to implement a per-channel cooldown system using appropriate error responses, to prevent abuse. For example flooding large channels with the fallback burst.</p>
+<p>Server implementations might choose to limit the renaming of channels to privileged individuals in order to prevent abuse, using appropriate error responses.</p>
+<p>Server implementations that allow channel registration might choose to prevent registering an old channel name while a channel redirection is in place.</p>
+     <h3>
+          Examples 
+     </h3>
+<p>This section is non-normative</p>
+<p>Renaming a channel with a reason:</p>
+
+<p>Renaming a channel without a reason:</p>
+
+<p>Renaming a channel when the <code>draft/channel-rename</code> capability has not been negotiated:</p>
+
+<p>Joining an old channel name that has been renamed with server redirection:</p>
+
+<p>Joining an old channel name that has been renamed with server redirection when the <code>draft/channel-rename</code> capability has not been negotiated:</p>
+
+<p>Failing to rename a channel because the user does not have the appropriate privileges:</p>
+
+<p>Failing to rename a channel because the new channel name already exists:</p>
+
+<p>Failing to rename a channel because you the server disallows changing prefix types:</p>
+
+<p>Failing to rename a channel because it has been renamed recently:</p>
+
+   <p>Software supporting draft/channel-rename: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://birc.app">bIRC</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>C: RENAME #coding #programming
+S: :nick!user@host RENAME #coding #programming :</pre>
+<pre>C: RENAME #foo #bar :Changing the channel name
+S: :nick!user@host PART #foo :Changing the channel name
+S: :nick!user@host JOIN #bar
+S: :irc.example.com 332 nick #bar :Topic of the renamed channel
+S: :irc.example.com 333 nick #bar topic-setter 1487418032
+S: :irc.example.com 353 nick #bar :@nick other-nick and-another
+S: :irc.example.com 366 nick #bar :End of /NAMES list</pre>
+<pre>C: JOIN #foo
+S: FAIL JOIN CHANNEL_RENAMED #foo #bar :The channel has been renamed
+C: JOIN #bar
+S: :nick!user@host JOIN #bar
+S: :irc.example.com 332 nick #bar :Topic of the renamed channel
+S: :irc.example.com 333 nick #bar topic-setter 1487418032
+S: :irc.example.com 353 nick #bar :@nick other-nick and-another
+S: :irc.example.com 366 nick #bar :End of /NAMES list</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cmd-rename.html">RENAME コマンド</a> <span class="count">コマンド</span></li><li><a href="../item/cap-draft-channel-rename.html">CAP: draft/channel-rename</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-capability-negotiation.html">Client Capability Negotiation</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-chathistory.html">chathistory Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-channel-rename.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

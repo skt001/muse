@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASEMAPPING パラメータ | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/isupport.html">ISUPPORT パラメータ</a> ／ CASEMAPPING パラメータ</div></header>
+<h1>CASEMAPPING パラメータ <span class="tag">[ISUPPORT パラメータ]</span></h1>
+<div class="meta"><strong>分類:</strong> ISUPPORT パラメータ<br>
+<strong>トークン:</strong> CASEMAPPING<br>
+<strong>出典:</strong> <a href="https://modern.ircdocs.horse/#casemapping-parameter">Modern IRC Client Protocol</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>  Format: CASEMAPPING=&lt;casemap&gt;</pre></div>
+<h2>引数</h2>
+<ul><li><code>Format: CASEMAPPING=&lt;casemap&gt;</code></li></ul>
+<h2>説明</h2>
+<p>The <code>CASEMAPPING</code> parameter indicates what method the server uses to compare equality of case-insensitive strings (such as channel names and nicks).</p>
+
+<p>The value MUST be specified and MUST be a string representing the method that the server uses.</p>
+
+<p>The specified casemappings are as follows:</p>
+
+<ul>
+  <li>
+<strong><code>ascii</code></strong>: Defines the characters <code>a</code> to <code>z</code> to be considered the lower-case equivalents of the characters <code>A</code> to <code>Z</code> only.</li>
+  <li>
+<strong><code>rfc1459</code></strong>: Same as <code>'ascii'</code>, with the addition of the characters <code>'{'</code>, <code>'}'</code>, <code>'|'</code>, and <code>'^'</code> being considered the lower-case equivalents of the characters <code>'['</code>, <code>']'</code>, <code>'\'</code>, and <code>'~'</code> respectively.</li>
+  <li>
+<strong><code>rfc1459-strict</code></strong>: Same casemapping as <code>'ascii'</code>, with the characters <code>'{'</code>, <code>'}'</code>, and <code>'|'</code> being the lower-case equivalents of <code>'['</code>, <code>']'</code>, and <code>'\'</code>, respectively. Note that the difference between this and <code>rfc1459</code> above is that in rfc1459-strict, <code>'^'</code> and <code>'~'</code> are not casefolded.</li>
+  <li>
+<strong><code>rfc7613</code></strong>: Proposed casemapping which defines a method based on PRECIS, allowing additional Unicode characters to be correctly casemapped <sup><a href="https://github.com/ircv3/ircv3-specifications/pull/272">[link]</a></sup>.</li>
+</ul>
+
+<p>The value MUST be specified and is a string. Servers MAY advertise alternate casemappings to those above, but clients MAY NOT be able to understand or perform them. If the parameter is not published by the server at all, clients SHOULD assume <code>CASEMAPPING=rfc1459</code>.</p>
+
+<p>Servers SHOULD AVOID using the <code>rfc1459</code> casemapping unless explicitly required for compatibility reasons or for linking with servers using it. The equivalency of the extra characters is not necessary nor useful today, and issues such as incorrect implementations and a conflict between matching masks exists.</p>
+<h2>使用例</h2>
+<pre>  CASEMAPPING=ascii
+
+  CASEMAPPING=rfc1459</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/isupport.html">ISUPPORT パラメータ</a> <span class="count">（目次）</span></li><li><a href="../item/num-005-rpl_isupport.html">RPL_ISUPPORT (005)</a> <span class="count">numeric 応答</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/isupport-awaylen.html">AWAYLEN パラメータ</a></span><span><a href="../category/isupport.html">目次へ</a></span><span>次: <a href="../item/isupport-chanlimit.html">CHANLIMIT パラメータ</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/isupport-casemapping.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

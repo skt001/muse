@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOTE コマンド | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ NOTE コマンド</div></header>
+<h1>NOTE コマンド <span class="tag">[コマンド]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>コマンド名:</strong> NOTE<br>
+<strong>定義仕様:</strong> Standard Replies<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/standard-replies">IRCv3: Standard Replies</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>&lt;type&gt; &lt;command&gt; &lt;code&gt; [&lt;context&gt;...] &lt;description&gt;</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>The <code>FAIL</code>, <code>WARN</code>, and <code>NOTE</code> messages have the same format. Here, we describe the basic format (using <code>&lt;type&gt;</code> as a placeholder for the specific message type), before covering some of the differences of each message type.</p>
+
+<p>Some non-normative examples:</p>
+
+<p>Here’s what each parameter means:</p>
+<ul>
+ <li><code>&lt;type&gt;</code>: Either <code>FAIL</code>, <code>WARN</code>, or <code>NOTE</code>, this indicates the message type.</li>
+ <li><code>&lt;command&gt;</code>: Indicates the client command which this reply is related to. If the reply is initiated outside the context of a client command (for example, an on-connect message), or if the client command is not available or cannot be relayed (for example, if the client’s message could not be parsed), <code>*</code> is substituted.</li>
+ <li><code>&lt;code&gt;</code>: Machine-readable reply code representing the meaning of the message to client software.</li>
+ <li><code>&lt;context&gt;</code>: Optional parameters that give humans extra context as to where and why the reply was spawned (for example, a particular subcommand or sub-process).</li>
+ <li><code>&lt;description&gt;</code>: A required plain-text description of the reply which is shown to users.</li>
+</ul>
+<p><code>&lt;type&gt;</code> is the verb of the reply, and is one of <code>FAIL</code> (indicating that a command/function could not be processed, or some significant issue with the current session), <code>WARN</code> (indicating some non-fatal feedback about a command/function or the session), or <code>NOTE</code> (indicating an informational message).</p>
+<p><code>&lt;command&gt;</code> is a case-insensitive, required parameter which is either a command name (e.g. <code>MODE</code>, <code>AUTHENTICATE</code>, <code>NICK</code>, etc), or is <code>*</code> to indicate a message that was not spawned from a particular command. This message SHOULD also be given a <a href='/specs/extensions/labeled-response'>label</a>, if one was provided by the client with the original command that spawned this reply.</p>
+<p><code>&lt;code&gt;</code> is a case-insensitive, required parameter which lets the client software handle the message appropriately. The <a href='http://ircv3.net/registry'>IRCv3 Reply Code Registry</a> lists the reply codes currently in use, and implementers MUST use an existing code if one is already defined.</p>
+<p>Reply codes (especially more widely-applicable ones such as <code>NO_SUCH_NICK</code>) may require different action or mean different things when referring to different commands. Because of this, clients acting on an incoming reply code should also take the <code>&lt;command&gt;</code> into account, or ensure that the given <code>&lt;code&gt;</code> is intended to be globally-unique.</p>
+<p><code>&lt;context&gt;</code> is a set of optional parameters that give extra context to humans debugging and working out why a certain reply was occurred. These parameters are not intended for end users, but for developers gathering more information.</p>
+<p><code>&lt;description&gt;</code> is a required final parameter, containing a plain-text description of the reply message. For example, for a <code>FAIL</code> message, the description should clearly state what error occurred, and how the user should act to resolve it. Implementers should write their descriptions to be easily understood by end users, for example <em>“Passwords must contain lowercase and uppercase letters, and be 8 or more characters”</em> is a more clear description than <em>“Password consistency and strength enumerability (sec/* internal) check failed”</em>.</p>
+<h2>使用例</h2>
+<pre>FAIL * NEED_REGISTRATION :You need to be registered to continue
+NOTE AUTHENTICATE ACCOUNT_PASSPHRASE_UPDATED :Your passphrase hash has been automatically updated to use our new, more secure method</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../item/ext-extensions-standard-replies.html">Standard Replies</a> <span class="count">IRCv3 拡張仕様</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-warn.html">WARN コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-markread.html">MARKREAD コマンド</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/cmd-note.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

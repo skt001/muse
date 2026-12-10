@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NICK コマンド | IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC BOT 運用リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/commands.html">コマンド</a> ／ NICK コマンド</div></header>
+<h1>NICK コマンド <span class="tag">[BOT 運用]</span></h1>
+<div class="meta"><strong>分類:</strong> コマンド<br>
+<strong>区別:</strong> 混合（方向は仕様・具体は運用）<br>
+<strong>対応する要素:</strong> <a href="../../irc-reference/item/cmd-nick.html">IRC リファレンスの項目</a></div>
+<h2>書式</h2>
+<div class="syntax"><pre>     Command: NICK
+  Parameters: &lt;nickname&gt;</pre></div>
+<h2>判断</h2>
+<table><tr><th>方向</th><th>扱い</th></tr><tr><td>クライアント発（下流 → BOT → 上流）</td><td>変換する</td></tr><tr><td>サーバー発（上流 → BOT → 下流）</td><td>中継する</td></tr></table>
+<h2>根拠・理由</h2>
+<p>NICK は登録とニック変更の両方に使われ、サーバー発の NICK は旧 prefix を source として他クライアントへ通知されます。同一 nick を引き継ぐか別名で登録するかは運用です。</p>
+<h2>変換の内容</h2>
+<p>下流の希望 nick は原則として上流登録にも引き継ぐ。衝突等で上流の nick が下流と異なる場合は、サーバー発の NICK 通知は下流の nick に置き換えて伝える。登録時の 431〜436 の扱いは numeric 項目に従います。</p>
+<h2>原典間の違い（関連）</h2>
+<p>引数書式または収録状況が原典間で異なります。modern: <code>&lt;nickname&gt;</code>。RFC 1459: <code>&lt;nickname&gt; [ &lt;hopcount&gt; ]</code>。詳細は「原典間の違い」分類の項目を参照してください。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/commands.html">コマンド</a> <span class="count">（目次）</span></li><li><a href="../../irc-reference/item/cmd-nick.html">NICK コマンド</a> <span class="count">IRC リファレンス</span></li><li><a href="../item/num-431-err_nonicknamegiven.html">ERR_NONICKNAMEGIVEN (431)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-432-err_erroneusnickname.html">ERR_ERRONEUSNICKNAME (432)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-433-err_nicknameinuse.html">ERR_NICKNAMEINUSE (433)</a> <span class="count">numeric 応答</span></li><li><a href="../item/num-436-err_nickcollision.html">ERR_NICKCOLLISION (436)</a> <span class="count">numeric 応答</span></li><li><a href="../item/isupport-chantypes.html">CHANTYPES パラメータ</a> <span class="count">ISUPPORT パラメータ</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/cmd-pass.html">PASS コマンド</a></span><span><a href="../category/commands.html">目次へ</a></span><span>次: <a href="../item/cmd-user.html">USER コマンド</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

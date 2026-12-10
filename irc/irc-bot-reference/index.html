@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRC BOT 運用リファレンス</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs">IRC BOT 運用リファレンス</div></header>
+<h1>IRC BOT 運用リファレンス</h1>
+<p>ローカルの IRC クライアントと上流の IRC サーバーの間に BOT が立つ運用を想定し、プロトコルの要素ごとに「そのまま中継するか、中継しないか、変換するか」をまとめたリファレンスです。判断の根拠は原典（RFC 1459、RFC 2812、modern 本体、IRCv3 仕様群）の規定に求めています。各項目に「仕様から決まる／運用判断が要る／混合」の区別を付けています。</p>
+<h2>想定する接続形態</h2>
+<pre>ローカル IRC クライアント ←→ BOT ←→ 上流 IRC サーバー</pre>
+<ul><li>BOT は上流に対してはクライアントとして振る舞い、下流に対してはサーバーとして振る舞います（終端型）。</li><li>上流接続は1本を想定し、下流クライアント1台と1対1で対応します。</li><li>上流登録の nick・username・realname は、下流クライアントの希望を原則として引き継ぎます。nick が衝突等で異なる場合の変換は各項目の条件として示します。</li><li>BOT 自身の機能（ログ、自動応答、複数クライアントの多重化など）は本リファレンスの対象外であり、ここではプロトコル要素の中継判断だけを扱います。</li></ul>
+<div class="credit">出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。各項目の根拠は、対応する <a href="../irc-reference/index.html">IRC リファレンス</a> の項目（原典本文）に遡れます。</div>
+<p>対象: <strong>475 項目</strong>。区別の内訳は 仕様から決まる 69 項目、運用判断が要る 41 項目、混合 365 項目です。生成日: 2026-12-10。</p>
+<h2>分類一覧</h2>
+<ul class="item-list"><li><a href="category/core.html">基盤・書式・接続登録</a> <span class="count">(27 項目)</span></li><li><a href="category/commands.html">コマンド</a> <span class="count">(68 項目)</span></li><li><a href="category/modes.html">モード・プレフィックス</a> <span class="count">(20 項目)</span></li><li><a href="category/numerics.html">numeric 応答</a> <span class="count">(200 項目)</span></li><li><a href="category/isupport.html">ISUPPORT パラメータ</a> <span class="count">(35 項目)</span></li><li><a href="category/capabilities.html">CAP 能力</a> <span class="count">(32 項目)</span></li><li><a href="category/tags.html">メッセージタグ</a> <span class="count">(13 項目)</span></li><li><a href="category/extensions.html">IRCv3 拡張仕様</a> <span class="count">(48 項目)</span></li><li><a href="category/formatting.html">表示書式</a> <span class="count">(11 項目)</span></li><li><a href="category/ctcp.html">CTCP</a> <span class="count">(13 項目)</span></li><li><a href="category/dcc.html">DCC</a> <span class="count">(8 項目)</span></li></ul>
+<p><a href="all-items.html"><strong>索引（全項目）へ</strong></a> — 項目名から探す場合はこちら。</p>
+<h2>判断の読み方</h2>
+<ul><li><strong>中継する</strong>: 要素をそのまま相手側へ送ります（<code>&lt;client&gt;</code> パラメータの置き換えのような接続依存部だけ変換する「変換を伴う中継」を含む場合は、その旨を変換欄に明記します）。</li><li><strong>中継しない（終端する）</strong>: BOT が要素を受けて消費し、相手側へは BOT 自身の要素を生成します。CAP 交渉・登録・SASL・TLS などが該当します。</li><li><strong>変換する</strong>: 要素の形やパラメータを変えて相手側へ送ります。変換内容は各項目に明記します。</li><li><strong>区別</strong>: 「仕様から決まる」は原典の規定から中継可否が一通りに決まる項目、「運用判断が要る」は原典の範囲では決まらず BOT の運用設計で決まる項目、「混合」は方向（終端するか等）は仕様から決まるが具体的な値や条件は運用で決まる項目です。</li></ul>
+<h2>仕様から決まる判断の主な根拠</h2>
+<ul><li>接続登録と CAP 交渉と SASL と STARTTLS は接続単位の仕組みであり、両接続で別々に終端します。</li><li>登録完了時の 001〜005 と 005（ISUPPORT）はその接続のサーバーの情報を告げるものであり、下流向けに BOT が生成します。</li><li>サーバー発 PING への応答はそのサーバーへ届く必要があり、PING・PONG は終端します。</li><li>@label は依頼した接続への相関を目的とするため終端し、@batch の参照は接続内の識別として再発行します。</li></ul>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

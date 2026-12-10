@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>updates2.dau (Version 2) | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/spec__update-file.html">更新定義ファイル</a> ／ updates2.dau (Version 2)</div>
+</header>
+<h1>updates2.dau (Version 2) <span class="tag">[規格]</span></h1>
+<div class="meta"><strong>分類:</strong> 規格 ／ 更新定義ファイル<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/spec/update-file/updates2dau.md">spec/update-file/updates2dau.md</a></div>
+<h2>書式</h2>
+<div class="syntax">updates2.dau (Version 2)</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>バイト値1をフィールド区切りとし、各行をCRLFで終端する形式である。</p>
+<ul>
+<li><strong>文字コード</strong>: デフォルトはOSデフォルトのcharset。先頭エントリの末尾に <code>charset=文字コード名</code> フィールドを付加することで指定できる。</li>
+<li><strong>行フォーマット</strong>: 各行は以下の形式である。<pre><code>  ファイルパス\x01MD5ハッシュ\x01拡張フィールド1\x01拡張フィールド2\x01...</code></pre>
+<p><code>\x01</code> はバイト値1を示す。改行はCRLF。</p></li>
+</ul>
+<h2>使用例</h2>
+<pre><code>ghost/master/descript.txt\x01a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4\x01size=1234\x01date=2024-01-15T12:34:56\x01charset=Shift_JIS\x01
+ghost/master/shiori.dll\x01f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3\x01size=65536\x01date=2024-01-15T12:34:56\x01
+shell/master/surface0.png\x01deadbeefdeadbeefdeadbeefdeadbeef\x01size=32768\x01date=2024-01-15T12:34:56\x01</code></pre>
+<p>※ <code>\x01</code> は実際にはバイト値1である。<code>charset=</code> は先頭エントリの末尾にのみ付加される。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/spec__update-file.html">更新定義ファイル</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/spec__update-file__overview.html">概要</a></span><span><a href="../category/spec__update-file.html">目次へ</a></span><span>次: <a href="../item/spec__update-file__updatestxt.html">updates.txt (Version 3)</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

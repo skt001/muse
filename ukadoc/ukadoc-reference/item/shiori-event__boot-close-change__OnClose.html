@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnClose | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__boot-close-change.html">起動・終了・切り替えイベント</a> ／ OnClose</div>
+</header>
+<h1>OnClose <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> 起動・終了・切り替えイベント<br>
+<strong>分類:</strong> SHIORI Event ／ 起動・終了・切り替えイベント<br>
+<strong>対応:</strong> Materia / SSP / CROW / Ninix<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/boot-close-change/OnClose.md">list/shiori-event/boot-close-change/OnClose.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnClose</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>※SSPのみ　終了理由。<br> ユーザーが終了した場合、user<br> シャットダウンした場合、systemが返される。</td></tr><tr><td><code>Reference1</code></td><td>※SSPのみ　終了操作したメニューが属するキャラクターのスコープ番号。popupmenu.typeに影響される。(本体側0,相方1...)</td></tr><tr><td><code>Reference2</code></td><td>※SSPのみ　終了操作したウインドウのキャラクターのスコープ番号。popupmenu.typeに影響されない。(本体側0,相方1...)</td></tr></tbody></table>
+<h2>説明</h2>
+<p>終了が指示された際に発生。<br>
+SSPでは、<a href="../item/shiori-event__boot-close-change__OnGhostChanging.html">OnGhostChanging</a>、<a href="../item/shiori-event__boot-close-change__OnCloseAll.html">OnCloseAll</a>に対してスクリプトが返されなかった（204）場合、続けてこのイベントが発生する。</p>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__boot-close-change__OnGhostChanging.html">OnGhostChanging</a> <span class="count">起動・終了・切り替えイベント</span></li><li><a href="../item/shiori-event__boot-close-change__OnCloseAll.html">OnCloseAll</a> <span class="count">起動・終了・切り替えイベント</span></li><li><a href="../category/shiori-event__boot-close-change.html">起動・終了・切り替えイベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__boot-close-change__OnBoot.html">OnBoot</a></span><span><a href="../category/shiori-event__boot-close-change.html">目次へ</a></span><span>次: <a href="../item/shiori-event__boot-close-change__OnCloseAll.html">OnCloseAll</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

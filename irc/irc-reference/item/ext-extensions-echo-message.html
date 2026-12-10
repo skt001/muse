@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>echo-message Extension | IRC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">IRC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/extensions.html">IRCv3 拡張仕様</a> ／ echo-message Extension</div></header>
+<h1>echo-message Extension <span class="tag">[IRCv3 拡張仕様]</span></h1>
+<div class="meta"><strong>分類:</strong> IRCv3 拡張仕様<br>
+<strong>仕様URL:</strong> https://ircv3.net/specs/extensions/echo-message<br>
+<strong>出典:</strong> <a href="https://ircv3.net/specs/extensions/echo-message">IRCv3: echo-message Extension</a>
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>--&gt; PRIVMSG Attila :hi
+:example!ex@example.com PRIVMSG Attila :hi</pre></div>
+<h2>引数</h2>
+<p class="none-note">原典に独立した引数の一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 Attila Molnar &lt;attilamolnar@hush.com&gt;</p>
+   <p>Copyright <span style="font-size: 0.9em; font-family: Arial, Helvetica, sans-serif">&copy;</span> 2014 J-P Nurmi &lt;jpnurmi@gmail.com&gt;</p>
+   <p>Unlimited redistribution and modification of this document is allowed provided that the above copyright notice and this permission notice remains intact.</p>
+   
+
+     <h2>
+          Description 
+     </h2>
+<p>This client capability MUST be named <code>echo-message</code>.</p>
+<p>If enabled, servers MUST send <code>PRIVMSG</code> and <code>NOTICE</code> messages back to
+the client that sent them. If servers apply any modifications to these
+messages, they MUST send the final version of the message back to the
+originating client.</p>
+<p>For clients, receiving a message with themselves as the sender acts as
+an acknowledgement that the message has been delivered to the server.
+Clients that receive self-sent <code>PRIVMSG</code> and <code>NOTICE</code> messages, MUST
+treat them the same way as if the client itself would have sent the
+message to the target. Clients may choose to disable local echoing
+of sent <code>PRIVMSG</code> and <code>NOTICE</code> messages altogether, or present them
+in pending state.</p>
+<p>When the <a href='/specs/extensions/message-tags'><code>message-tags</code></a> capability
+has been enabled, the same rules apply to <code>TAGMSG</code> messages.</p>
+     <h2>
+          Use cases 
+     </h2>
+<p>The capability is useful for clients to get an acknowledgement that a
+message was delivered. It can be also used for measuring lag between
+client and server, that is, the time it takes from sending a message
+to receiving it back.</p>
+<p>Furthermore, the capability is useful for users that have multiple
+clients attached to a bouncer. In this scenario, when users send
+messages from one client, the messages get automatically relayed to
+other attached clients. This allows all attached clients to display
+full conversation.</p>
+<p>Servers MAY send a faked message back to the client instead, in cases
+where the final version is silently blocked, for example when filtering
+spam.</p>
+     <h2>
+          Limitations 
+     </h2>
+<p>To prevent perceived input lag, clients may choose not to wait for an acknowledgment from the server before displaying sent messages to users. Clients may instead choose to display a temporary local message that is replaced once the <code>echo-message</code> acknowledgment is received. However, correlating these is not straightforward, as the server may modify them before acknowledgment. There are also additional complications for self-targeted private messages.</p>
+<p>The <a href='/specs/extensions/labeled-response'><code>labeled-response</code></a> specification addresses this limitation.</p>
+     <h2>
+          Examples 
+     </h2>
+<p>In the following examples, <code>example!ex@example.com</code> presents a client
+that has enabled the <code>echo-message</code> capability.</p>
+
+<p>The client interprets the received message as if it had sent a <code>PRIVMSG</code>
+with contents “hi” to <code>Attila</code>.</p>
+<p>Another example where a server modifies a message by filtering out text
+formatting and sends the final version back:</p>
+
+     <h2>
+          Errata 
+     </h2>
+<p>Previous versions of this specification didn’t include the Limitations section.</p>
+<p>Previous versions of this specification didn’t allow for faked messages when filtering spam.</p>
+   <p>Software supporting echo-message: <a href="https://github.com/egorsmkv/briskd">briskd</a>, <a href="https://ergo.chat/">Ergo</a>, <a href="https://blog.irccloud.com/private-teams-servers/">IRCCloud Teams</a>, <a href="https://www.inspircd.org">InspIRCd</a>, <a href="https://github.com/UndernetIRC/ircu2">ircu2</a>, <a href="https://github.com/cooper/juno">juno</a>, <a href="https://github.com/solanum-ircd/solanum">Solanum</a>, <a href="https://www.unrealircd.org">UnrealIRCd</a>, <a href="https://www.adiirc.com">AdiIRC</a>, <a href="https://birc.app">bIRC</a>, <a href="https://halloy.chat">Halloy</a>, <a href="https://github.com/wodencafe/ircafe">IRCafe</a>, <a href="https://mangoirc.chat">Mango</a>, <a href="https://www.mirc.com">mIRC</a>, <a href="https://www.thunderbird.net/">Mozilla Thunderbird</a>, <a href="https://git.sr.ht/~delthas/senpai">senpai</a>, <a href="https://www.codeux.com/textual">Textual</a>, <a href="https://weechat.org">WeeChat</a>, <a href="https://git.janouch.name/p/xK">xC</a>, <a href="https://zoitechat.org">ZoiteChat</a>, <a href="https://codeberg.org/emersion/gamja">gamja</a>, <a href="https://www.irccloud.com">IRCCloud</a>, <a href="https://kiwiirc.com">Kiwi IRC</a>, <a href="https://thelounge.chat/">The Lounge</a>, <a href="https://tubes.pronounmail.com">Tubes</a>, <a href="https://github.com/pirc-pl/pirc-gateway">PIRC.pl web client</a>, <a href="https://github.com/obbyworld/obby">Obby</a>, <a href="https://github.com/WarPigs1602/jwebirc">jWebIRC</a>, <a href="https://play.google.com/store/apps/details?id=co.aureolin.coreirc">CoreIRC</a>, <a href="https://codeberg.org/emersion/goguma">Goguma</a>, <a href="https://palaverapp.com/">Palaver</a>, <a href="https://blog.irccloud.com/bouncer/">IRCCloud (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Server)</a>, <a href="https://github.com/kiwiirc/kiwibnc">KiwiBNC (as Client)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Server)</a>, <a href="https://git.causal.agency/pounce/about/">pounce (as Client)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Server)</a>, <a href="https://codeberg.org/emersion/soju">soju (as Client)</a>, <a href="https://znc.in/">ZNC (as Server)</a>, <a href="https://github.com/jesopo/bitbot">BitBot</a>, <a href="https://github.com/eggheads/eggdrop">Eggdrop</a>, <a href="https://github.com/progval/Limnoria">Limnoria</a>, <a href="https://sopel.chat">Sopel (ex Willie)</a>, <a href="https://communi.github.io">Communi</a>, <a href="https://github.com/lrstanley/girc">girc</a>, <a href="https://github.com/kiwiirc/irc-framework">irc-framework</a>, <a href="https://github.com/KittehOrg/KittehIRCClientLib">Kitteh IRC Client Library</a>, <a href="https://pypi.python.org/pypi/pydle">pydle</a>, <a href="https://github.com/aatxe/irc">Rust irc</a>, <a href="https://telepath.im/projects/j2i/">j2i</a>, <a href="https://github.com/progval/matrix2051">Matrix2051</a></p>
+<h2>使用例</h2>
+<pre>--&gt; PRIVMSG #ircv3 :back from \02lunch\0F
+:example!ex@example.com PRIVMSG #ircv3 :back from lunch</pre>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/extensions.html">IRCv3 拡張仕様</a> <span class="count">（目次）</span></li><li><a href="../item/cap-echo-message.html">CAP: echo-message</a> <span class="count">CAP 能力</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/ext-extensions-client-batch.html">Client initiated batch Extension</a></span><span><a href="../category/extensions.html">目次へ</a></span><span>次: <a href="../item/ext-extensions-extended-isupport.html">extended-isupport Extension</a> →</span></div>
+<p><a href="../../irc-bot-reference/item/ext-extensions-echo-message.html">BOT 運用リファレンスのこの項目</a>（中継可否の判断）</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc1459.txt">RFC 1459</a>、<a href="https://www.rfc-editor.org/rfc/rfc2812.txt">RFC 2812</a>、<a href="https://modern.ircdocs.horse/">Modern IRC Client Protocol（modern.ircdocs.horse）</a>、<a href="https://ircv3.net/">IRCv3 仕様群（ircv3.net）</a>。このリファレンスは上記原典だけから組み立てたもので、仕様の意味は原典によります。原典に無い細部は補っていません。</p>
+<p>生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>

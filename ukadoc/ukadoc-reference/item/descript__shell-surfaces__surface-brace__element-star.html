@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...) | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> ／ element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...)</div>
+</header>
+<h1>element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...) <span class="tag">[設定ファイル]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> surfaceブレス<br>
+<strong>分類:</strong> 設定ファイル ／ surfaceブレス<br>
+<strong>既定値:</strong> 挙動なし<br>
+<strong>対応:</strong> Materia / SSP / CROW<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/surface-brace/element-star.md">descript/shell-surfaces/surface-brace/element-star.md</a></div>
+<h2>書式</h2>
+<div class="syntax">element\*,描画メソッド,ファイル名,X座標,Y座標(,オプション...)</div>
+<h2>引数・Reference</h2>
+<p class="none-note">原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。</p>
+<h2>説明</h2>
+<p>ベースサーフェスの合成。<br>
+複数の画像を合成し、その合成結果をベースサーフェスとして一枚の画像のように扱う仕組み。<br>
+サーフェスに対応するsurface\<em>.pngという画像がある場合、element0が定義されていると元のsurface\</em>.pngの内容が破棄されて、element0で置き換えられる<br>
+element1以降は、その上に順次合成されていく。<br>
+\*の部分（elementID）は同じsurface内で一貫した、0から始まる通し番号。<br>
+描画メソッドは下記の<a href="../category/descript__shell-surfaces__surface-brace__h-drowmethod.html">描画メソッド</a>参照。<br>
+surface\*.pngまたはelement定義にアニメGIF/APNG/WebPアニメを指定すると、SERIKO定義を書かなくても自動的にアニメーションする(SSP 2.7.38～)。<br>
+element定義されたサーフェスをアニメーションパーツとして用いた場合も、一枚の画像のように振る舞う(SSP 2.3.53～。それ以前は未定義)。</p>
+<p>オプションは以下の通り。複数指定する場合は「element0,overlay,face.png,0,0,--clipping,10,10,50,50,--alpha,128」のように続けて記述できる。</p>
+<ul>
+<li><strong>--clipping,左,上,右,下</strong>: [SSP 2.8.15～]左、上、右、下で指定された矩形部分のみを描画する。これを使用するとアニメーション読み込みは無効となる。<br> 例：element0,overlay,face.png,0,0,--clipping,10,10,50,50</li>
+<li><strong>--alpha,値(0-255)</strong>: [SSP 2.8.37～]描画する際の不透明度を指定する。0で完全透明、255で完全不透明。<br> 例：element0,overlay,face.png,0,0,--alpha,128</li>
+<li><strong>--source,値</strong>: [SSP 2.8.41～]複数の描画候補を持つ画像またはファイルから、実際に描画に用いる対象を指定する。<br> マルチページTIFFの場合は0オリジンのページ番号、DLL/EXE内アイコンの場合は0オリジンのリソース番号、PSDなどの場合はレイヤー名を指定する。<br> レイヤーグループの中にあるレイヤーを指定する場合は、::で区切ってグループ名を書く(グループのネスト対応)。<br> PSDなどのレイヤー情報に描画方法の情報が含まれる仕様がある場合に限り、描画メソッドの指定をautoにすることができる。<br> PSDなどの指定したレイヤーに不透明度設定がある場合、かつalphaオプションが指定されていない場合に、レイヤーの不透明度情報を自動的に使用する。<br> 例：element0,auto,face.png,0,0,--source,顔::頭</li>
+<li><strong>--scaling,横,縦</strong>: [SSP 2.8.73～]画像を指定サイズに拡大縮小して合成する。clippingと併用した場合は切り抜いた範囲に対して拡大縮小する。<br> 横・縦の数値は末尾に%を付けると（clipping後の）元画像に対する百分率、無指定または末尾にpxを付けるとピクセル数として扱われる。<br> 数値を負数にすると、絶対値のサイズで左右または上下を反転して表示する。<br> [SSP 2.8.82～]横・縦の片方に0を指定すると、0でない方のサイズに合わせて、元画像の縦横比を保ったまま拡大縮小する。<br> 指定できるサイズは1～4096pxの範囲に制限される。<br> 例：element0,overlay,face.png,0,0,--scaling,50%,50%<br> 例：element0,overlay,face.png,0,0,--scaling,150,0（元画像が300x200なら150x100になる）</li>
+<li><strong>--scaling,サイズ,基準辺</strong>: [SSP 2.8.82～]元画像の縦横比を保ったまま、基準辺が指定サイズになるよう拡大縮小して合成する。サイズはピクセル数のみで、%は使用できない。<br> 基準辺にはlong（長辺）またはshort（短辺）を指定する。<br> 基準辺の末尾にmaxを付けると縮小のみ（指定サイズより小さい画像は拡大しない）、minを付けると拡大のみ（指定サイズより大きい画像は縮小しない）となる。<br> long・shortを省略してmaxまたはminだけを書いた場合は、longを指定したものとして扱われる。<br> サイズを負数にすると、絶対値のサイズで左右上下とも反転して表示する。<br> 指定できるサイズは1～4096pxの範囲に制限される。<br> 例：element0,overlay,face.png,0,0,--scaling,300,long（元画像が400x300なら300x225になる）<br> 例：element0,overlay,face.png,0,0,--scaling,300,longmax（長辺が300pxを超える場合のみ300pxまで縮小する）<br> 例：element0,overlay,face.png,0,0,--scaling,300,shortmin（短辺が300px未満の場合のみ300pxまで拡大する）</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/descript__shell-surfaces__surface-brace.html">surfaceブレス</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/descript__shell-surfaces__surface-brace__caption_standarddef.html">サーフェスIDの割り振り</a></span><span><a href="../category/descript__shell-surfaces__surface-brace.html">目次へ</a></span><span>次: <a href="../item/descript__shell-surfaces__surface-brace__animation-star-.interval.html">animation\*.interval,インターバル</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+</footer>
+</div>
+</body>
+</html>
