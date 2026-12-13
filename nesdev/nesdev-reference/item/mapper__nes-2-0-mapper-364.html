@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 364 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 364</div>
+</header>
+<h1>NES 2.0 Mapper 364 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_364">NES 2.0 Mapper 364</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-12-18T16:07:37Z（rev 21441）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 364</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 364</b> is used for an early MMC3-based multicart PCB (<b>JY830832C</b>) from J.Y. Company, preceding the <a href="../item/mapper__j-y-company-asic.html" title="J.Y. Company ASIC">J.Y. Company ASIC</a>. A compatible PCB has the code <b>9053</b>.
+</p>
+<ul><li><i>1994 Super HiK 3-in-1 (JY-007)</i></li>
+<li><i>1996 Super HiK Gold Card (LT-953)</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000-$7FFF)"><span id="Outer_Bank_Register_.28.246000-.247FFF.29"></span>Outer Bank Register ($6000-$7FFF)</h2></div>
+<pre>Mask: $E000
+
+D~7654 3210
+  ---------
+  .PSC ....
+   ||+------ CHR A18
+   |+------- PRG/CHR A17 mode
+   |          0: Preserve MMC3's PRG/CHR A17
+   |          1: Force PRG/CHR A17 to 0
+   +-------- PRG A18
+</pre>
+<p>This register is accessible regardless of whether WRAM is enabled in the MMC3 clone's A001 register. It may be possible that there is another bit, unused on the only discovered cartridge using this mapper, that selects the bit value which PRG/CHR A17 is forced to when S=1.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers">MMC3-compatible registers</h2></div>
+<pre>Mask: $E001
+
+See <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<p><a href="../item/mapper__nes-2-0-mapper-361.html" title="NES 2.0 Mapper 361">NES 2.0 Mapper 361</a> describes a simpler variant with a fixed outer bank size.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__j-y-company-asic.html">J.Y. Company ASIC</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-361.html">NES 2.0 Mapper 361</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-362.html">≪ 前: NES 2.0 Mapper 362</a></span><span><a href="../item/mapper__nes-2-0-mapper-365.html">次: NES 2.0 Mapper 365 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

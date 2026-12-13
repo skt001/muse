@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 201 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 201</div>
+</header>
+<h1>INES Mapper 201 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_201">INES Mapper 201</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-25T17:10:31Z（rev 24516）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_overlapping_PRG_and_CHR_registers">Category:Mappers with overlapping PRG and CHR registers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 201</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 201</b> has been assigned to a multicart mapper designed to contain multiple NROM-256 games.
+It acts like <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> and <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> overlaid, where one bank number controls both 32 KiB PRG banks and 8 KiB CHR banks, except it uses the address bus instead of the data bus.
+</p>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 201          =
+ ========================
+ 
+ Example Games:
+ --------------------------
+ 8-in-1
+ 21-in-1 (2006-CA) (Unl)
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ 
+   $8000-$FFFF:  A~[1... ....  RRRR RRRR]
+     R = PRG/CHR Reg
+ 
+ 
+ CHR Setup:
+ ---------------------------
+ 
+       $0000   $0400   $0800   $0C00   $1000   $1400   $1800   $1C00 
+     +---------------------------------------------------------------+
+     |                             $8000                             |
+     +---------------------------------------------------------------+
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+      $8000   $A000   $C000   $E000  
+     +-------------------------------+
+     |             $8000             |
+     +-------------------------------+
+</pre>
+<p>All known games on this mapper use only the two least significant bits (128KiB PRG / 32KiB CHR).
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-200.html">≪ 前: INES Mapper 200</a></span><span><a href="../item/mapper__ines-mapper-202.html">次: INES Mapper 202 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realtime voice (WAV first) | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Realtime voice (WAV first)</div>
+</header>
+<h1>Realtime voice (WAV first) <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Realtime voice (WAV first)</div>
+<h2>説明</h2>
+<p>On an already paired host, run a call against an <strong>exact leased VM ID</strong>:</p>
+<pre><code class="language-sh">musegadget voice-call --vm-id YOUR_VM_ID --in-wav question.wav --out-wav reply.wav</code></pre>
+<p>Input is uncompressed <strong>PCM16LE, mono, 24 kHz</strong>. The client sends up to 960 samples every 40 ms and writes played reply audio to the output WAV. Initial all-zero media keepalives are omitted; once playback starts, silence is kept to preserve pauses without extending call activity. It does not resample. Input EOF continues a quiet microphone stream (one 960-sample zero frame every 40 ms) so automatic speech endpointing can finish; it sends neither a manual commit nor end-call. Quiet input neither renews activity nor bypasses hold/playback gates. The client keeps receiving until remote hang-up, Ctrl-C, or a 45-second inactivity / 300-second overall timeout. Adjust these with <code>--idle-timeout</code> and <code>--overall-timeout</code>. The VM has one active call: a new call can replace a phone or another device's call. These timers are client behavior, not server-enforced limits for a paired device. Treat output WAVs as private recordings.</p>
+<p>Credentials come only from the existing host-local pairing store and the normal VM lookup. <code>--vm-id</code> never changes your account's default VM and never falls back to it. If lookup rejects an expired device token, let the normal <code>musegadget run</code> service refresh it first. Do not copy tokens into command-line arguments. The voice connection uses a <strong>voice-only Noise transport</strong>: it never opens the control stream or sends <code>link.register</code>, so it cannot replace the normal run service's live transport for the same persistent device identity. That identity is used only for call attribution. Use <code>--thread-id</code> when targeting a particular conversation. Every invocation admits a fresh call; resume/session-ID targeting is not supported.</p>
+<p><code>--app-id</code> defaults to the protocol's <code>hatch-web</code> identity; a configured positive signed 64-bit integer is also accepted. It is sent in the <strong>Noise upgrade query</strong>, not a per-request header, and stays fixed for that connection. Other SDK sessions keep their existing behavior. The server must admit paired devices to both <code>/voice/realtime</code> and <code>/voice/end-call</code>; a client cannot bypass server admission.</p>
+<p>For a microphone and speaker, install the optional extra (and the system PortAudio library), then use <code>--live</code> instead of WAV flags:</p>
+<pre><code class="language-sh">python -m pip install 'musegadget[voice]'
+musegadget voice-call --vm-id YOUR_VM_ID --live</code></pre>
+<p>Half duplex is the default: microphone input is gated during audible playback and a short settling tail. Silent media does not mute the mic or extend idle life. <code>--full-duplex</code> disables this echo protection; use headphones or your own AEC. <code>--mic-threshold 500</code> optionally filters quiet microphone input by RMS level (0 disables it; range 0–32767). After a 400 ms speech tail, filtered frames become paced zeros, not missing audio, so speech detection still receives silence. The provider owns turn boundaries: neither threshold muting nor EOF sends a manual commit that could detach the final transcript from its speech-start identity. Quiet frames do not extend inactivity. Live capture buffers only the newest 320 ms; input captured while held/gated is discarded rather than replayed later. WAV input pauses instead. Server input-hold events pause appends. Speech-start and <code>VoiceCall.barge_in()</code> flush playback and fence interrupted provider response IDs for the rest of the call. A new caller input and matching turn admit the next reply; a bounded prefix waits for that confirmation. After interruption, missing provider/input lineage stays muted, with no timer-based unmute. ID or audio-buffer exhaustion ends the call rather than forgetting IDs. <code>barge_in()</code> also best-effort cancels a known open mapper response; new speech, not that cancellation, preempts the server's speech model. A delayed background reply without lineage after a confirmed turn cannot be distinguished from that turn's continuation.</p>
+<p>The client validates HTTP success and call readiness before uploading audio. It handles both continuous audio and legacy audio-delta records, ignores unknown events, and never treats a cancelled response or a settled turn as call EOF. End-call carries the client call ID, start/end timestamps and admitted thread ID, including on cancellation and remote close. Cleanup has a deadline, and cleanup failures never replace the original call error. A broken connection can prevent an end-call acknowledgment; the SDK does not claim otherwise. This one-shot voice client does not reconnect: the VM may retain the call through its grace windows or another client's takeover until the owner ends it or a new call replaces it.</p>
+<p><strong>Limits:</strong> response queue 2 MiB / 256 chunks, NDJSON line 1 MiB, one decoded audio event 4 seconds, playback and unconfirmed-reply queues 5 seconds each, upload chunk 64 KiB. Exceeding a bound fails the Linux call instead of accumulating unbounded latency; ESP32 can instead drop an unconfirmed reply and show REPLY MISSED. File and protocol tests are hardware-free. Live sound-device behavior still needs testing on your audio setup.</p>
+<p><strong>Server compatibility:</strong> this client has no channel for <code>ui.set.voice.end_call</code>. Instead it offers <code>end_call_stop</code> (<code>hatch.voice.capability.offer</code>, right after admission), telling Muse it ends the call on a <code>session_control</code> stop, so Muse can hang up when you say goodbye. A VM that doesn't support that yet ignores the offer, and a spoken goodbye doesn't hang up: use explicit hang-up or the client timers. The SDK honors the existing <code>conversation.item.added</code> / <code>session_control</code> / <code>stop</code> shape on the admitted call's realtime response stream. The item's <code>call_id</code> is a <strong>control ID</strong>, not the voice call ID; the dedicated stream provides the call boundary. Stops are terminal and processed once, and cleanup ignores subsequent records. On a stop or remote EOF the client drains queued speech for at most 5.2 seconds, then explicitly ends the call. Without that server support, use explicit hang-up or the client idle timer. The SDK adds no server events or permissions itself.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__behind-a-proxy.html">Behind a proxy</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__video-calls.html">Video calls</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__optional-hey-muse-wake-word.html">Optional Hey Muse wake word</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__hack-and-extend-it.html">Hack and extend it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__root-cas.html">Root CAs</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__what-muse-can-do.html">≪ 前: What Muse can do</a></span><span><a href="../item/linux-guide__video-calls.html">次: Video calls ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

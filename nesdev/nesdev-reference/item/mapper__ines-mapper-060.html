@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 060 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 060</div>
+</header>
+<h1>INES Mapper 060 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_060">INES Mapper 060</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-12-26T21:29:03Z（rev 22301）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 060</div>
+<h2>説明</h2>
+<p>iNES Mapper 60 is used for a <i>Reset-based NROM-128 4-in-1</i> multicart.
+</p>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 060          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ Reset Based 4-in-1
+ 
+ 
+ Notes:
+ ---------------------------
+ This mapper is very, very unique.
+ 
+ It's a multicart that consists of four NROM games, each with 16k PRG (put at $8000 and $C000) and 8k CHR.
+ The current block that is selected is determined by an internal register that can only be incremented by a
+ soft reset!
+ 
+ I would assume the register is 2 bits wide?  Don't know for sure.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Errata">Errata</h2></div>
+<p>NESten's Mapper DLL v1.0 contained an incorrect implementation of T3H53 as iNES mapper 059 and UNIF mapper BMC-T3H53. The UNIF implementation was improved in NESten's Mapper DLL v1.2 while the iNES implementation was not, causing confusion about what kind of cartridge the unimproved mapper 59 was supposed to be. As Nintendulator's mapper DLL is based on NESten's mapper DLL, this was carried over to Nintendulator. Presumably as a result of this confusion, FCEUX and others put the correct implementation of T3H53 at <a class="mw-selflink selflink">INES Mapper 060</a>, displacing the "Reset-based NROM-128 4-in-1" in the process. Therefore, a .NES ROM file denoting mapper 60 that is not a reset-based multicart is actually for <a href="../item/mapper__ines-mapper-059.html" title="INES Mapper 059">mapper 59</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-059.html">INES Mapper 059</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-059.html">≪ 前: INES Mapper 059</a></span><span><a href="../item/mapper__ines-mapper-061.html">次: INES Mapper 061 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

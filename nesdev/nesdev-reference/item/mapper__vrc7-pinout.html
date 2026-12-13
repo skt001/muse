@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC7 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC7 pinout</div>
+</header>
+<h1>VRC7 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC7_pinout">VRC7 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-25T13:21:09Z（rev 24129）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC7 pinout</div>
+<h2>説明</h2>
+<p>Konami <a href="../item/mapper__vrc7.html" title="VRC7">VRC7</a>: 48-pin 0.6" PDIP marked: "VRC VII 053982" (canonically <b>iNES Mapper 085</b>)
+</p>
+<pre>                  .---\/---.
+(PPU /RD) OR A -&gt; | 01  48 | -&gt; OR Y (NC)
+(PPU A13) OR B -&gt; | 02  47 | &lt;- M2
+           GND -- | 03  46 | -&gt; PRG RAM /CE
+           R/W -&gt; | 04  45 | &lt;- /ROMSEL
+          /IRQ &lt;+ | 05  44 | -&gt; PRG ROM /CE
+     CIRAM A10 &lt;- | 06  43 | -&gt; Audio Out
+        CPU D0 &lt;&gt; | 07  42 | -- +5V
+        CPU D1 &lt;&gt; | 08  41 | -&gt; CHR A17
+        CPU D2 &lt;&gt; | 09  40 | -&gt; CHR A16
+        CPU D3 &lt;&gt; | 10  39 | -&gt; CHR A15
+        CPU D4 &lt;&gt; | 11  38 | -&gt; CHR A14
+        CPU D5 &lt;&gt; | 12  37 | -&gt; CHR A13
+        CPU D6 &lt;&gt; | 13  36 | -&gt; CHR A12
+        CPU D7 &lt;&gt; | 14  35 | -&gt; CHR A11
+        /DEBUG -&gt; | 15  34 | -&gt; CHR A10
+        CPU A5 -&gt; | 16  33 | &lt;- PPU A12
+    Crystal X2 -&gt; | 17  32 | &lt;- PPU A11
+    Crystal X1 &lt;- | 18  31 | &lt;- PPU A10
+        CPU An -&gt; | 19  30 | -- +5V
+       PRG A13 &lt;- | 20  29 | &lt;- CPU A14
+       PRG A14 &lt;- | 21  28 | &lt;- CPU A13
+       PRG A15 &lt;- | 22  27 | &lt;- CPU A12
+       PRG A16 &lt;- | 23  26 | -&gt; PRG A18
+           GND -- | 24  25 | -&gt; PRG A17
+                  `--------'
+ 
+ 01,02: The OR gate on pins 1, 2, and 48 was intended for a 28-pin 
+         128KiB CHR ROM, but TTA2 doesn't use it. Perhaps it's too slow?
+         This can be considered a general-purpose OR gate when not in debug mode.
+ 17,18: missing on TTA2, 3.58MHz <a href="https://en.wikipedia.org/wiki/Ceramic_resonator" class="extiw" title="wikipedia:Ceramic resonator">ceramic resonator</a> on LP
+         Note: LP uses a 3-pin resonator, presumably with built-in loading caps.
+         An equivalent 2-pin quartz resonator will require loading caps approx. 18pF.
+                          _
+                        || || 3.579545 MHz
+         (VRC7.17) --+--|| ||--+-- (VRC7.18)
+                     |  ||_||  |
+                    ---       ---
+               18pF ---       --- 18pF
+                     |         |
+                     +----+----+
+                          |
+                         GND
+         (Your resonator's datasheet may make a suggestion for this value.)
+ 19: A3 on TTA2, A4 on LP
+
+Expansion audio mixing circuit:<a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=41523#p41523">[1]</a>
+   The audio is mixed through a ceramic daughterboard with a 9 pin SIP connector. Pins 4-6 are unconnected,
+    since they were primarily used for laser trimming the resistors during production.
+
+           From 2A03---o--+-----------+
+           (Cart.45)      |           |
+           To RF-------o--|           |
+           (Cart.46)      |           |
+           GND---------o--|           |
+                          |           |
+           NC          o--|           |
+           (Mix.4)        |           |
+           NC          o--|           |
+           (Mix.5)        |           |
+           NC          o--|           |
+           (Mix.6)        |           |
+           GND---------o--|           |
+                          |           |
+           From VRC7---o--|           |
+           (VRC7.43)      |           |
+           VCC---------o--+-----------+
+ 
+Equivalent circuit schematic:
+   The daughterboard uses a dual op-amp for amplification. Only one amplifier is used.
+
+           From 2A03----------------------------------------------------/\/\/---+
+           (Cart.45)                                          _         3.9K    |
+                                                             | \                |
+           From VRC7---+---/\/\/---+--------+----------------|+  \              |
+           (VRC7.43)   /   27K     |        /                |IC.A&gt;-+---/\/\/---+---To RF
+                       \          ---       \             +--|-  /  |   2.2K        (Cart.46)
+                       / 2.2K     --- 4.7n  / 33K         |  |_/    |
+                       |           |        |             |  240K   |
+                       +-----------+--------+     NC------+--/\/\/--+
+                       |                          (Mix.5) /         |
+                       | VCC---+-------+                  \         |
+                       |  |  _ |       |                  / 4.3K    |
+                       |  | | \|       |          NC------+         +---NC
+                       |  +-|+  \     ---         (Mix.6) |         /   (Mix.4)
+                       |  | |IC.B&gt;--x --- 0.1u           ---        \
+                       |  +-|-  /      |                 --- 0.22u  / 910
+                       |    |_/|       |                  |         |
+           GND---------+-------+-------+------------------+---------+
+</pre>
+<p>When the DEBUG pin is tied low, several pins gain function:
+</p>
+<pre>                  .---\/---.
+(PPU /RD) OR A -&gt; | 01  48 | -&gt; OR Y (NC)
+          <b>A(w)</b> -&gt; | 02  47 | &lt;- <b>A(y)</b>
+           GND -- | 03  46 | -&gt; WRAM /CS
+          <b>A(x)</b> -&gt; | 04  45 | &lt;- /ROMSEL
+          /IRQ &lt;+ | 05  44 | -&gt; PRG /CS
+                  :        :
+       PRG A13 &lt;- | 20  29 | &lt;- CPU A14
+       PRG A14 &lt;- | 21  28 | &lt;- <b>A(z)</b>
+       PRG A15 &lt;- | 22  27 | &lt;- <b>/IC</b>
+       PRG A16 &lt;- | 23  26 | -&gt; PRG A18
+           GND -- | 24  25 | -&gt; PRG A17
+                  `--------'
+</pre>
+<p>For more information on debug mode, see <a href="../item/mapper__vrc7-audio.html#Debug_Mode" title="VRC7 audio">VRC7 audio: Debug Mode</a>
+</p><p><br>
+See also:
+</p>
+<ul><li>Decapped VRC7: <a rel="nofollow" class="external free" href="https://siliconprawn.org/map/konami/vrc-vii-053982/mcmaster_mz_mit20x/">https://siliconprawn.org/map/konami/vrc-vii-053982/mcmaster_mz_mit20x/</a></li>
+<li>Quietust's annotations for the above decap: <a rel="nofollow" class="external free" href="https://www.qmtpro.com/~nes/chipimages/#vrc7">https://www.qmtpro.com/~nes/chipimages/#vrc7</a></li>
+<li>More commentary on VRC7 DEBUG mode: <a rel="nofollow" class="external free" href="https://siliconpr0n.org/archive/doku.php?id=vendor:yamaha:opl2#vrc7_debug_mode">https://siliconpr0n.org/archive/doku.php?id=vendor:yamaha:opl2#vrc7_debug_mode</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc7.html">VRC7</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc7-audio.html">≪ 前: VRC7 audio</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

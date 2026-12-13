@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming MMC3 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming MMC3</div>
+</header>
+<h1>Programming MMC3 <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_MMC3">Programming MMC3</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-26T03:27:22Z（rev 24522）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming MMC3</div>
+<h2>説明</h2>
+<table class="metadata plainlinks mbox mbox-caution" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> This is a <b>work-in-progress</b> programming guide. </td>
+</tr>
+</tbody></table>
+<p>The <b><a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a></b> was Nintendo's third ASIC mapper for the NES. It features scanline <a href="../item/misc__irq.html" title="IRQ">IRQs</a>, fine-grained PRG/CHR bankswitching, <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">nametable arrangement</a> switching, and optional PRG-RAM support. The trade-off between its feature set and complexity/cost (especially in comparison to the <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>) made it a popular choice for games released late into the commercial era. It is still a popular choice for modern homebrew development due to abundant documentation and after-market reproductions.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="NES_2.0_header">NES 2.0 header</h2></div>
+<p>TODO:
+</p>
+<ul><li>Example header</li>
+<li>Oversize definition?</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Init_code">Init code</h2></div>
+<p>Appropriate <a href="../item/programming__init-code.html" title="Init code">init code</a> and <a href="../item/cpu__cpu-interrupts.html" class="mw-redirect" title="Interrupt">interrupt</a> vectors/handlers must be located in the MMC3's fixed bank at $E000-$FFFF. The following should be initialized for the MMC3:
+</p>
+<ul><li>Scanline IRQ disable ($E000 write) and counter state (see section below)</li>
+<li>Nametable arrangement ($A000 write), prior to initialising <a href="../item/ppu__ppu-nametables.html" class="mw-redirect" title="Nametables">nametables</a></li>
+<li>PRG-ROM bank mode and CHR A12 inversion ($8000 write)
+<ul><li>This should either be saved to a mirror variable at runtime, or set as a constant at build-time.</li></ul></li>
+<li>PRG-RAM protection ($A001 write) and PRG-RAM contents ($6000-$7FFF)
+<ul><li>Some emulators may ignore the protection state due to an <a href="../item/mapper__mmc3.html#iNES_Mapper_004_and_MMC6" title="MMC3">iNES mapper conflation with MMC6</a>. Set the <a href="../item/mapper__nes-2-0-submappers.html#004:_MMC3" title="NES 2.0 submappers">NES 2.0 submapper</a> to correctly specify MMC3 behavior.</li>
+<li>If the PRG-RAM is battery-backed, verifying data integrity before using it is recommended.</li></ul></li></ul>
+<p>Afterwards, the game can initialize the bank registers and proceed with logic located outside of the fixed bank.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Scanline_counter_init">Scanline counter init</h3></div>
+<p>Commercial <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> games contain code to manually clock the scanline counter in the reset handler (after <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">waiting for the PPU to warm up</a>) and before exiting forced blanking (rendering disabled during bulk PPU transfers) by toggling PPU A12. This prevents undesirable behaviour caused by reloading the counter on consecutive scanlines.
+</p><p>This snippet is present verbatim in most commercial games:
+</p>
+<pre>  bit $2002
+  lda #$10
+  tax
+@loop:
+  sta $2006
+  sta $2006
+  eor #$10
+  dex
+  bne @loop
+</pre>
+<p>The following snippet does the minimum amount of toggles required, and uses a ring counter to reduce the code size and cycle count. A12 is set to 0, 1, 0, 1, 0.
+</p>
+<pre>  bit $2002
+  lda #%00001010
+@loop:
+  sta $2006
+  sta $2006
+  asl a
+  bcc @loop
+</pre>
+<p>This unrolled snippet does the minimum amount of toggles required (similar code appears in <i>Super Mario Bros. 3</i>):
+</p>
+<pre>  bit $2002
+  lda #$00
+  sta $2006
+  sta $2006
+  lda #$10
+  sta $2006
+  sta $2006
+  lda #$00
+  sta $2006
+  sta $2006
+  lda #$10
+  sta $2006
+  sta $2006
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Bankswitch_interface">Bankswitch interface</h2></div>
+<p>Bankswitching on the MMC3 is accomplished by first specifying the desired destination register (and other mapper configurations) with a write to <a href="../item/mapper__mmc3.html#Bank_select_($8000-$9FFE,_even)" title="MMC3">$8000</a>, then writing the desired data to $8001. Because multiple writes are required for each bankswitch operation, thread safety is a concern when <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a> such as <a href="../item/misc__irq.html" title="IRQ">IRQ</a> and <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">NMI</a> occur between the two writes. (see similiar register-latch interfaces in <a href="../item/mapper__sunsoft-fme-7.html" title="Sunsoft FME-7">Sunsoft FME-7</a> and AY-3-8910, or even worse in <a href="../item/programming__programming-mmc1.html#Interrupts" title="Programming MMC1">MMC1</a>) If interrupt handlers need to perform bankswitching (mostly for CHR bankswitching, sometimes for audio routines/data), there should be a way to at the very least <i>restore</i> the $8000 register selection at the end of interrupts. If the interrupt handler also changes registers/banks used by the main thread, then those also need to be saved/restored like with <a href="../item/programming__programming-unrom.html#Bankswitching" title="Programming UNROM">UNROM</a>, though it is often simpler to organize bank usage between threads to guarantee this never occurs.
+</p><p>For far-call interfaces (where a PRG bank is temporarily swapped in to call specific routines), the bankswitch and restore process can be simplified by including the bank number at a known location in each bank (e.g. <code>.bank</code> in CA65), pushing it to the stack before performing the far-call, and restoring the bank once it returns. (Effectively simulating the 65C816's <code>JSL</code>/<code>RTL</code> instructions)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Example_code">Example code</h3></div>
+<p>Example bankswitch routine which tracks $8000 in a mirror variable (<a rel="nofollow" class="external text" href="https://www.sciencedirect.com/topics/computer-science/shadow-register">shadow registers</a>) for thread safety:
+</p>
+<pre>; Build-time constants for PRG &amp; CHR banking modes
+PRG_MODE = 1
+CHR_A12 = 0
+
+; The mapper is write-only; need to track its state separately
+; (add mirror variables for bank numbers and save/restore as needed)
+.segment "ZEROPAGE":
+current_register: .res 1
+
+.segment "CODE"
+; A = bank register, Y = bank number
+bankswitch_ay:
+  ora #((CHR_A12 &lt;&lt; 7) | (PRG_MODE &lt;&lt; 6)) ; preserve the current mapper config (a mirror variable can also be used)
+  sta current_register                    ; interrupt handlers should restore these values before returning
+  sta $8000                               ; set register
+  sty $8001                               ; write data
+  rts
+</pre>
+<p>With this setup, switching banks works as follows:
+</p>
+<pre>  lda #$06 ; set register 6 (PRG)
+  ldy #$0B ; to bank 11
+  jsr bankswitch_ay
+</pre>
+<p>If separate subroutines are desired for switching specific registers/windows, constants can be used for the $8000 write:
+</p>
+<pre>; A = target bank number at $A000
+bankswitch_prg1:
+  pha
+  lda #(7 | ((CHR_A12 &lt;&lt; 7) | (PRG_MODE &lt;&lt; 6)))
+  sta current_register
+  sta $8000
+  pla
+  sta $8001
+  rts
+</pre>
+<p>If you switch banks during interrupt handlers (NMI/IRQ), do not write to <code>current_register</code>. Instead, write to $8000/$8001 directly and restore the main thread's banks along with the $8000 value before pulling registers and returning:
+</p>
+<pre>  lda current_register                    ; restore last written $8000 from main thread
+  sta $8000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Banking_modes">Banking modes</h3></div>
+<p>The MMC3 has 8 internal banking registers (labelled here as R0 through R7), and the banking modes determine how they map PRG and CHR banks.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="PRG_banking">PRG banking</h4></div>
+<p>The PRG ROM bank mode selects between the following:
+</p>
+<ul><li>0 = $8000-$9FFF swappable using R6, $C000-$DFFF fixed to second-last bank. Example use case: <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>-style bankswitching for $8000-$BFFF.</li>
+<li>1 = $C000-$DFFF swappable using R6, $8000-$9FFF fixed to second-last bank. Example use case: bankswitching <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DPCM">DPCM</a> samples in $C000-$DFFF.</li></ul>
+<table class="wikitable">
+
+<tbody><tr>
+<th scope="col">Banks
+</th>
+<th scope="col">PRG Mode 0
+</th>
+<th scope="col">PRG Mode 1
+</th></tr>
+<tr>
+<th scope="row">$8000-$9FFF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Swappable<br>via R6
+</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">Fixed to the<br>second-last bank
+</td></tr>
+<tr>
+<th scope="row">$A000-$BFFF
+</th>
+<td colspan="2" style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Swappable via R7
+</td></tr>
+<tr>
+<th scope="row">$C000-$DFFF
+</th>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">Fixed to the<br>second-last bank
+</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Swappable<br>via R6
+</td></tr>
+<tr>
+<th scope="row">$E000-$FFFF
+</th>
+<td colspan="2" style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">Fixed to the last bank
+</td></tr>
+</tbody></table>
+<p>Or in other terms, flipping the PRG ROM bank mode swaps around the banks mapped to $8000-$9FFF and $C000-$DFFF. The $A000-$BFFF area is always swappable using R7.
+</p><p>With two switchable banks, data managament can be much simplified. In the 16 KiB of fixed bank, frequently used functions and global subroutines can be placed, such as subroutines for waiting NMI, bankswitching, <a href="../item/programming__nmi.html" title="NMI">NMI</a>, <a href="../item/misc__irq.html" title="IRQ">IRQ</a>, <a href="../item/programming__init-code.html" title="Init code">reset code</a>, main player code or sometimes <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM</a> samples. One of the switchable banks can be used as "main code" bank, which stores codes like generic enemy AI handler or main music player subroutine, and the other bank can be used as "temporary or data" bank, which gets switched for "main code" to access larger data such as enemy AI data and music sequence data.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="CHR_banking">CHR banking</h4></div>
+<p>The CHR A12 inversion bit selects between the following:
+</p>
+<ul><li>0 = two 2 KiB banks at $0000-$0FFF controlled by R0..R1, four 1 KiB banks at $1000-$1FFF controlled by R2..R5</li>
+<li>1 = two 2 KiB banks at $1000-$1FFF controlled by R0..R1, four 1 KiB banks at $0000-$0FFF controlled by R2..R5</li></ul>
+<table class="wikitable">
+
+<tbody><tr>
+<th scope="col">Banks
+</th>
+<th scope="col">CHR Mode 0
+</th>
+<th scope="col">CHR Mode 1
+</th></tr>
+<tr>
+<th scope="row">$0000-$03FF
+</th>
+<td rowspan="2" style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">R0
+</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R2
+</td></tr>
+<tr>
+<th scope="row">$0400-$07FF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R3
+</td></tr>
+<tr>
+<th scope="row">$0800-$0BFF
+</th>
+<td rowspan="2" style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">R1
+</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R4
+</td></tr>
+<tr>
+<th scope="row">$0C00-$0FFF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R5
+</td></tr>
+<tr>
+<th scope="row">$1000-$13FF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R2
+</td>
+<td rowspan="2" style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">R0
+</td></tr>
+<tr>
+<th scope="row">$1400-$17FF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R3
+</td></tr>
+<tr>
+<th scope="row">$1800-$1BFF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R4
+</td>
+<td rowspan="2" style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">R1
+</td></tr>
+<tr>
+<th scope="row">$1C00-$1FFF
+</th>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">R5
+</td></tr></tbody></table>
+<p>The 2 KiB banks may only select even numbered CHR banks. (The lowest bit is ignored.) R0 and R1 always control the 2 KiB banks, and R2 through R5 always control the 1 KiB banks.
+</p><p>Keeping in mind the pattern table mapping for safe scanline IRQ operation (explained below), this effectively controls whether the sprites or the nametables get 1 KiB CHR banks respectively.
+</p><p>In terms of tile counts, 2 KiB = 128 tiles and 1 KiB = 64 tiles. Thus, the CHR banking mode is a trade-off between fine-grained banking and bulk tile updates:
+</p>
+<ul><li>Sprites could benefit from fine-grained banking for arbitrary combinations of individual object animations, and nametables could benefit from bulk background animations without updating tiles in an <a href="../item/misc__nmi-thread.html" title="NMI thread">NMI thread</a>.</li>
+<li>On the other hand, nametables could benefit from fine-grained banking for arbitrary combinations of stage elements, and sprites could benefit from bulk object animations without updating an <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAMDMA</a> buffer.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Scanline_IRQ">Scanline IRQ</h2></div>
+<p>The MMC3's scanline IRQ is primarily used for synchronizing raster effects to PPU rendering, such as placing a static status bar near the bottom of the picture (which would otherwise be very inefficient to handle using traditional <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="Sprite-0 hit">sprite-0 hits</a>, and tricky to implement using <a href="../item/apu__apu-dmc.html#Usage_of_DMC_for_syncing_to_video" title="APU DMC">DMC IRQ</a>).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pattern_table_setup">Pattern table setup</h3></div>
+<p>In order to have the MMC3 count scanlines correctly, the <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">PPU pattern tables</a> must be used in a specific way by configuring <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a>:
+</p>
+<ul><li><a href="../item/ppu__ppu-nametables.html" class="mw-redirect" title="Nametable">Nametable</a> tiles must always come from $0000-$0FFF ("left table")</li>
+<li><a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">Sprite</a> tiles must always come from $1000-$1FFF ("right table"), <b>even in 8x16 mode!</b>
+<ul><li>In 8x16 sprite mode, unused sprites should be placed at a Y coordinate of $F0 or greater (not $EF). This is because the PPU still fetches the pattern data on the <a href="../item/ppu__ppu-rendering.html#Pre-render_scanline_(-1_or_261)" title="PPU rendering">pre-render scanline</a> for sprites left in secondary OAM from the previous frame, which may cause extra clocks of the scanline counter.</li></ul></li></ul>
+<p>Deviating from this safe pattern table mapping results in inconsistent or unreliable scanline counting. E.g. <i>Wario's Woods</i> has a flickering scanline on some PPU alignments.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Operation">Operation</h3></div>
+<p>The broad approach for handling scanline IRQs seen in commercial games is as follows (where N and M are latch values for a given scanline split):
+</p>
+<ol><li>Disable IRQ generation beforehand, then CLI. ($E000 write)</li>
+<li>After performing vblank tasks in the NMI handler, <i>enable rendering</i> and set the latch value to N ($C000 write).</li>
+<li>Request a counter reload ($C001 write), then enable IRQ generation ($E001 write). The IRQ will occur at scanline N+1 of the rendered frame (i.e. excluding vblank).</li>
+<li>In the IRQ handler, disable IRQ generation ($E000 write) to ack the IRQ. The counter has already automatically reloaded the same latch value of N at this point, so the next IRQ will occur in N+1 scanlines.</li>
+<li>If further scanline IRQs are desired, re-enable IRQ generation ($E001 write) for the next split (the one that was just reloaded with N) and set the latch value to M ($C000 write) for the split after that.
+<ul><li>Note the lack of a manual reload in this approach. This means the latch value for a given split must be written 2 splits in advance, with the first latch in vblank being applied twice.</li></ul></li>
+<li>Handle the desired raster effect.</li>
+<li>Repeat from step 4 until all desired IRQs have been completed.</li></ol>
+<p>Steps 5-6 are typically implemented using a <a href="../item/misc__jump-table.html" title="Jump table">jump table</a> to select new latch values and handle raster effects based on a "mode" value. The NMI handler can also use this value to determine if IRQs should be set up in the first place.
+</p><p>An alternative approach is to always perform the "latch, manual reload, enable IRQ" sequence in step 5, which simplifies the IRQ handler by avoiding the need to schedule latch values 2 splits in advance.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Notes">Notes</h4></div>
+<ul><li>N = 0 results in version specific behavior (fire once, or fire on every scanline). Even with the <a href="../item/mapper__nes-2-0-submappers.html#004:_MMC3" title="NES 2.0 submappers">NES 2.0 submapper</a> set to denote specific behavior, it should not be relied upon.
+<ul><li>Thus, the earliest scanline an IRQ can be safely fired on for all revisions is scanline 2 (N = 1), which is also the shortest reliable duration between IRQs. Any raster effects requiring changes on an individual scanline basis should be done by manually <a href="../item/programming__cycle-counting.html" title="Cycle counting">counting cycles</a> after the IRQ.</li></ul></li>
+<li>Reloading the counter on consecutive scanlines can result in poorly understood "pathological" behavior. The aforementioned scanline counter init code is presumed to be for avoiding this behavior on reset.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Software-controlled_nametable_arrangement">Software-controlled nametable arrangement</h2></div>
+<p>Unlike other simple mappers, MMC3 provides a register at <a href="../item/mapper__mmc3.html#Nametable_arrangement_($A000-$BFFE,_even)" title="MMC3">$A000</a> whose bit 0 can control the <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">nametable arrangement</a>. Writing even values, such as $00, $02 or $FE immediately set the arrangement to <a href="../item/ppu__mirroring.html#Vertical" title="Mirroring">horizontal arrangement</a>, odd values such as $01, $05, $FF set it to <a href="../item/ppu__mirroring.html#Horizontal" title="Mirroring">vertical arrangement</a>.
+</p><p><b>Horizontal arrangement</b>
+</p>
+<table class="wikitable">
+
+<tbody><tr style="vertical-align:middle;">
+<td style="height:100px; width:100px; text-align:center;background:#FA9;"><big>A</big>
+</td>
+<td style="height:100px; width:100px; text-align:center;background:#8CF"><big>B</big>
+</td></tr>
+<tr style="vertical-align:middle;">
+<td style="height:100px; width:100px; text-align:center;background:#FA9;"><big>A</big>
+</td>
+<td style="height:100px; width:100px; text-align:center;background:#8CF"><big>B</big>
+</td></tr></tbody></table>
+<p><b>Vetical arrangement</b>
+</p>
+<table class="wikitable">
+
+<tbody><tr style="vertical-align:middle;">
+<td style="height:100px; width:100px; text-align:center;background:#FA9;"><big>A</big>
+</td>
+<td style="height:100px; width:100px; text-align:center;background:#FA9;"><big>A</big>
+</td></tr>
+<tr style="vertical-align:middle;">
+<td style="height:100px; width:100px; text-align:center;background:#8CF"><big>B</big>
+</td>
+<td style="height:100px; width:100px; text-align:center;background:#8CF"><big>B</big>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="PRG-RAM">PRG-RAM</h2></div>
+<p>MMC3 includes extra PRG-RAM support with rather sophisticated protection logic, which exists to prevent unintended writes to save data that could occur during power-off or a game crash. The PRG-RAM, if available on the board, is mapped at CPU $6000-$7FFF (8 KiB).
+</p><p>Register <a href="../item/mapper__mmc3.html#PRG_RAM_protect_($A001-$BFFF,_odd)" title="MMC3">$A001</a> controls the protection. Setting bit 7 enables the PRG-RAM (otherwise reads return <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a> and writes go nowhere), and setting bit 6 enables write protection (where writes are ignored). Typical values are: 
+</p>
+<ul><li><b>$80</b>: allow reads/writes</li>
+<li><b>$C0</b>: read-only</li>
+<li><b>$40</b>: disable reads/writes.</li></ul>
+<p>The protection is usually used like this, enabling writes to PRG-RAM during the short period while writing save data, and disabling writes or PRG-RAM access immediately upon completion:
+</p>
+<pre>; Build-time constants
+PRGRAM_ENABLE = $80
+PRGRAM_READ_ONLY = $C0
+PRGRAM_DISABLE = $40
+
+  ...
+
+  lda #PRGRAM_ENABLE
+  sta $A001                               ; protection disabled, PRG RAM access enabled
+
+  lda player_hp_data
+  sta $6000                               ; store game save data into PRG RAM
+  lda player_progress
+  sta $6001
+
+  lda #PRGRAM_DISABLE
+  sta $A001                               ; protection enabled, PRG RAM access disabled
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> technical reference</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+<li><a href="../item/programming__programming-mmc1.html">Programming MMC1</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/misc__nmi-thread.html">NMI thread</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/ppu__ppu-rendering.html">PPU rendering</a></li>
+<li><a href="../item/misc__jump-table.html">Jump table</a></li>
+<li><a href="../item/programming__cycle-counting.html">Cycle counting</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-mmc1.html">≪ 前: Programming MMC1</a></span><span><a href="../item/programming__programming-nrom.html">次: Programming NROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

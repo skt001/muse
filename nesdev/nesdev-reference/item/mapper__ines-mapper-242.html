@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 242 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 242</div>
+</header>
+<h1>INES Mapper 242 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_242">INES Mapper 242</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-09-05T18:56:02Z（rev 19709）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 242</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 242</b> denotes an address-latch-based multicart circuit board mounting 512 KiB of PRG-ROM plus 8 KiB of unbanked CHR-RAM. A variant used by Chinese RPGs from Waixing adds 8 KiB battery-backed WRAM and does not implement the UNROM-like bankswitching modes. Its UNIF MAPR is <b>UNL-43272</b>.
+</p><p>A variant of this PCB (PCB code <b>ET-113</b>) adds provisions for a second PRG-ROM chip that is always 128 KiB in size and that contains a replacement menu plus one or two replacement games for the first 512 KiB PRG-ROM chip that contained a menu of its own, resulting in a non-power-of-two 640 KiB of PRG-ROM. The chip select logic is implemented such that the replacement chip is banked-in on power-on/reset.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_Latch_($8000-$FFFF,_write)"><span id="Address_Latch_.28.248000-.24FFFF.2C_write.29"></span>Address Latch ($8000-$FFFF, write)</h2></div>
+<pre>[A~1... .CLm OQQP PpMS]
+         ||| |||| |||+-0: PRG A14=p
+         ||| |||| |||  1: PRG A14=CPU A14
+         ||| |||| ||+- 0: Vertical mirroring
+         ||| |||| ||   1: Horizontal mirroring
+         ||| |||+-++-- PRG A16..A14 (inner bank)
+         ||| |++------ PRG A18..A17 (outer bank)
+         ||| +-------- 0: When CPU A14=1: PRG A16..14=LLL
+         |||           1: When CPU A14=1: PRG A16..14=PPp
+         ||+---------- 0: PRG A4..A0=CPU A4..A0
+         ||            1: PRG A4..A0=Solder pad 4-0
+         |+----------- Value for PRG A16..14 when CPU A14=1 and O=0
+         +------------ 0: Select 128 KiB PRG-ROM chip (appearing second in .NES file)
+                       1: Select 512 KiB PRG-ROM chip (appearing first in .NES file)                         
+Power-on value: 0
+</pre>
+<p>Effective meaning:
+</p>
+<pre>Bit 9   Bit 7   Bit 0   Meaning
+$200s   $080s   $001s
+ (L)     (O)     (S)
+  0       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with fixed bank 0)
+  0       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with only even banks reachable, pointless)
+  1       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM)
+  1       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM with only even banks reachable, pointless)
+  ?       1       0     Switchable 16 KiB inner bank PPp at CPU $8000-$BFFF, mirrored at CPU $C000-$FFFF (NROM-128)
+  ?       1       1     Switchable 32 KiB inner bank PP at CPU $8000-$FFFF (NROM-256)
+</pre>
+<ul><li>On multicart PCBs (no PRG-RAM/battery), CHR-RAM is write-protected when O=1 and write-enabled when O=0, i.e. write-protected in the NROM-128 and NROM-256 modes.</li>
+<li>When the <i>m</i> bit is set, PRG A4-A0 are replaced with the values of five solder pads, which when the menu code reads particular ROM locations effectively selects one of up to 32 menus with different game counts.</li>
+<li>Because all bits are cleared on reset, both CPU $8000-$BFFF and $C000-$FFFF are set to 16 KiB bank #0 on reset.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=24115">Thread with PCB photos</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_mappers">Similar mappers</h2></div>
+<ul><li><a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">INES Mapper 227</a> is a variant with 1 MIB PRG-ROM that moves the <i>m</i> bit to a different bit location.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html" title="NES 2.0 Mapper 380">NES 2.0 Mapper 380</a> is an incompatible variant with similar functionality.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html" title="NES 2.0 Mapper 449">NES 2.0 Mapper 449</a> is an incompatible variant that adds 32 KiB CHR-RAM bankswitching functionality.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-227.html">INES Mapper 227</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html">NES 2.0 Mapper 380</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html">NES 2.0 Mapper 449</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-241.html">≪ 前: INES Mapper 241</a></span><span><a href="../item/mapper__ines-mapper-243.html">次: INES Mapper 243 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

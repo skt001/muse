@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEGASUS 5 IN 1 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ PEGASUS 5 IN 1</div>
+</header>
+<h1>PEGASUS 5 IN 1 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PEGASUS_5_IN_1">PEGASUS 5 IN 1</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-09-13T00:26:24Z（rev 9567）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 8 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PEGASUS 5 IN 1</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5-in-1_menu.png">File:5-in-1 menu.png</a>]</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_2xROM_components.jpg">File:5in1 2xROM components.jpg</a>] 2xROM version components</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_2xROM_bottom.jpg">File:5in1 2xROM bottom.jpg</a>] 2xROM version bottom side</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_2xROM_sch.png">File:5in1 2xROM sch.png</a>] 2xROM version schematics</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_4xROM_components.jpg">File:5in1 4xROM components.jpg</a>] 4xROM version components side</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_4xROM_top.jpg">File:5in1 4xROM top.jpg</a>] 4xROM version top side</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_4xROM_bottom.jpg">File:5in1 4xROM bottom.jpg</a>] 4xROM version bottom side</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:5in1_4xROM_sch.png">File:5in1 4xROM sch.png</a>] 4xROM version schematics</p>
+<p>PEGASUS 5 IN 1 (known in Poland as Złota Piątka - Golden Five) is an unlicenced Famiclone cartridge (sold in box with manual), which consists of the following 5 Codemasters' games (each of them was also separately available as licensed game):
+</p>
+<ul><li>Big Nose Freaks Out,</li>
+<li>Micro Machines,</li>
+<li>Fantastic Adventures of Dizzy (blue version),</li>
+<li>Ultimate Stuntman,</li>
+<li>Big Nose The Caveman.</li></ul>
+<p>Cartridge menu was encoded into Dizzy and Ultimate Stuntman was slightly modified (Codemaster's title screen was cut off and game was adapted to be playable on Dendy's clones, as the original ROM hangs due to bug in video system detection routine). Other games are the same like licensed version.
+</p><p>The cartridge PCB was available in two versions:
+</p>
+<ul><li>4xROM (3x 2 Mbit mask ROM + 4 Mbit mask KROM with additional 74138 decoder)</li>
+<li>2xROM (2 Mbit mask ROM + 8 Mbit mask ROM)</li></ul>
+<p>First version is probably older due to earlier datamarks on chips. PAL chip is slightly different in both versions, although the ROM's content (after combining) and mapper description is the same
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>OUTER &amp; INNER registers are cleared on startup but not software reset
+</p>
+<pre>$8000-$bfff: OUTER REGISTER
+[.... wPPP]
+      ||||
+      |+++- select 256KB outer PRG bank (one out of 5 games: 0=Dizzy, 1=BNFO, 2=US, 3=BNTC, 4=MM)
+      +---- 1: protect OUTER register from further writes
+</pre>
+<pre>$c000-$ffff: INNER REGISTER
+[.... pppp]
+      ||||
+      ++++- select 16KB inner PRG bank 
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Memory_map">Memory map</h1></div>
+<ul><li>$8000-$bfff - switchable 16 kB PRG-ROM bank</li>
+<li>$c000-$ffff - fixed 16 kB PRG-ROM bank</li></ul>
+<pre>$8000-$bfff | $c000-$ffff
+------------+------------
+PPPpppp     |  PPP1111
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Trivia">Trivia</h1></div>
+<ul><li>PAL's marking on every PCB was removed to make rev-en harder,</li></ul>
+<ul><li>The reset R-C circuit (which clears both registers at startup but does not affect them after console reset) is problematic, causing the cartridge to not start properly on every power-up or make this is a side-effect of the copy-protection descibed bellow,</li></ul>
+<ul><li>This multicart uses something whis acts like copy protection:
+<ul><li>When game is power up, all regs are cleared by R-C circuit, so the menu routine from Dizzy's ROM is started,</li>
+<li>At some moment game check for magic value in RAM if it was run one time or not. At this time it was not but it marks that the first time hast just occured.</li>
+<li>At CPU cycle 101077 (0.06sec after powerup) game writes $0C (0b1100) to $8927, which would normally result in switching to Micro Machines bank and protect outer register from further writes. However, 100n capacitor in RC circuit is charged by very high 39k resistance and at this time it hasn't charged yet so the register is still hold in reset and ignores writes. Then game compares $0C with $08 and because comparison fails, it jumps to reset ($FFFC).</li>
+<li>Now checking for first run fails so the game jumps to display menu routine.</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__pal-video.html">≪ 前: PAL video</a></span><span><a href="../item/misc__palette-change-mid-frame.html">次: Palette change mid frame ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

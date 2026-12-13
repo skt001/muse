@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 375 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 375</div>
+</header>
+<h1>NES 2.0 Mapper 375 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_375">NES 2.0 Mapper 375</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-01T07:25:38Z（rev 23353）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 375</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 375</b> denotes an address-latch-based multicart circuit board mounting 2 MiB of PRG-ROM plus 8 KiB of unbanked CHR-RAM. It is basically an enhancement of <a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">INES Mapper 227</a> that increases the PRG-ROM size to 2 MiB and allows the UNROM-like switchable bank to be changed via a data latch like a normal <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a> board.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Address_Latch_($8000-$FFFF,_write)"><span id="Address_Latch_.28.248000-.24FFFF.2C_write.29"></span>Address Latch ($8000-$FFFF, write)</h2></div>
+<pre>[A~1... UQLQ OQQP PpMS]
+        |||| |||| |||+-0: PRG A14=p
+        |||| |||| |||  1: PRG A14=CPU A14
+        |||| |||| ||+- 0: Vertical mirroring
+        |||| |||| ||   1: Horizontal mirroring
+        |||| |||+-++-- PRG A16..A14 (inner bank)
+        |+|+-|++------ PRG A20..A17 (outer bank)
+        | |  +-------- 0: When CPU A14=1: PRG A16..14=LLL
+        | |            1: When CPU A14=1: PRG A16..14=PPp
+        | +----------- Value for PRG A16..14 when CPU A14=1 and O=0
+        +------------- 0: Address latch writable, PRG A16..A14 normal
+                       1: Address latch locked, PRG A16..A14 from CBA
+Power-on value: 0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="UNROM-like_Data_Latch_($8000-$FFFF,_write)"><span id="UNROM-like_Data_Latch_.28.248000-.24FFFF.2C_write.29"></span>UNROM-like Data Latch ($8000-$FFFF, write)</h2></div>
+<pre>[D~.... .CBA]
+         +++- PRG A16..A14 when U=1 and CPU A14=0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Effective_banking_modes">Effective banking modes</h2></div>
+<pre>Bit 11  Bit 9   Bit 7   Bit 0   Meaning
+$800s   $200s   $080s   $001s
+ (U)     (L)     (O)     (S)
+  0       0       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with fixed bank 0)
+  0       0       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with only even banks reachable, pointless)
+  0       1       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM via address latch)
+  0       1       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM via address latch with only even banks reachable, pointless)
+  0       ?       1       0     Switchable 16 KiB inner bank PPp at CPU $8000-$BFFF, mirrored at CPU $C000-$FFFF (NROM-128)
+  0       ?       1       1     Switchable 32 KiB inner bank PP at CPU $8000-$FFFF (NROM-256)   
+  1       0       0       0     Switchable inner 16 KiB bank CBA at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with fixed bank 0)
+  1       0       0       1     Switchable inner 16 KIB bank CB0 at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with only even banks reachable, pointless)
+  1       1       0       0     Switchable inner 16 KiB bank CBA at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM via data latch)
+  1       1       0       1     Switchable inner 16 KIB bank CB0 at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM via data latch with only even banks reachable, pointless)
+</pre>
+<ul><li>CHR-RAM is write-protected when O=1 and write-enabled when O=0, i.e. write-protected in the NROM-128 and NROM-256 modes.</li>
+<li>Because all bits are cleared on reset, both CPU $8000-$BFFF and $C000-$FFFF are set to 16 KiB bank #0 on reset.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_mappers">Similar mappers</h2></div>
+<ul><li><a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">INES Mapper 227</a> is a variant with only up to 1 MiB PRG-ROM without the data latch.</li>
+<li><a href="../item/mapper__ines-mapper-242.html" title="INES Mapper 242">INES Mapper 242</a> is a variant with only up to 512 KiB PRG-ROM without the data latch that moves the <i>m</i> bit to a different bit location. A variant with two PRG-ROM chips exists as well.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html" title="NES 2.0 Mapper 380">NES 2.0 Mapper 380</a> is an incompatible variant without the data latch.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html" title="NES 2.0 Mapper 449">NES 2.0 Mapper 449</a> is an incompatible variant whose data latch is for 32 KiB CHR-RAM bankswitching functionality instead.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-227.html">INES Mapper 227</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-242.html">INES Mapper 242</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html">NES 2.0 Mapper 380</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html">NES 2.0 Mapper 449</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-374.html">≪ 前: NES 2.0 Mapper 374</a></span><span><a href="../item/mapper__nes-2-0-mapper-376.html">次: NES 2.0 Mapper 376 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

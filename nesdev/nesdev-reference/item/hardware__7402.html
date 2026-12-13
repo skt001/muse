@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7402 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 7402</div>
+</header>
+<h1>7402 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/7402">7402</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-14T22:58:23Z（rev 20124）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">7402</div>
+<h2>説明</h2>
+<p>The <b>7402</b> (variants 74LS02, 74HC02) is a 74-series logic IC with four independent 2-input NOR gates.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="7402_Pinout">7402 Pinout</h2></div>
+<pre>        .--\/--.
+  1Y &lt;- |01  14| -- +5V
+  1A -&gt; |02  13| -&gt; 4Y
+  1B -&gt; |03  12| &lt;- 4A
+  2Y &lt;- |04  11| &lt;- 4B
+  2A -&gt; |05  10| -&gt; 3Y
+  2B -&gt; |06  09| &lt;- 3A
+ Gnd -- |07  08| &lt;- 3B
+        `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>Y is low if either A or B is high, and is high if A and B are both low.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bus_Conflict_Suppression_Implementation">Bus Conflict Suppression Implementation</h2></div>
+<pre>74HC02     -- Connection
+----------------------------
++5V        -- +5V
+02         -- CPU R/W
+03         -- CPU R/W
+01 (02+03) -- 12 = /(CPU R/W)
+11         -- /ROMSEL
+12         -- 12
+13 (11+12) -- 08, 09 = ROMSEL AND CPU R/W
+08         -- 13
+09         -- 13
+10 (08+09) -- PRG /OE = /(ROMSEL AND CPU R/W)
+Others     -- GND
+</pre>
+<p>This is sometimes used in discrete logic mappers to prevent <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a> (e.g. <a href="../item/mapper__axrom.html" class="mw-redirect" title="ANROM">ANROM</a>). By combining <b>/ROMSEL</b> with <b>CPU R/W</b>, the PRG chip can have its output enabled (<b>/OE</b>) only during reads, preventing a conflict with its <a href="../item/hardware__74161.html" title="74161">latch</a> writes.
+</p><p>See: <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">Cartridge connector</a>, <a href="../item/hardware__74161.html" title="74161">74161</a>
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__7400.html">≪ 前: 7400</a></span><span><a href="../item/hardware__7404.html">次: 7404 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

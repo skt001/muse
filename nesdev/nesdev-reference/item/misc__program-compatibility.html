@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program compatibility | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Program compatibility</div>
+</header>
+<h1>Program compatibility <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Program_compatibility">Program compatibility</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-01-24T17:57:21Z（rev 20303）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Program compatibility</div>
+<h2>説明</h2>
+<dl><dd><i>This page describes defects in homebrew games. For defects in games prior to 1996, see <a href="../item/misc__game-bugs.html" title="Game bugs">Game bugs</a>.</i></dd></dl>
+<p>Homebrew development is as subject to bugs as old software was, but many suffer from additional <a href="../item/history__accuracy.html" title="Accuracy">compatibility problems</a> with the NES hardware due to being tested on emulators exclusively. It is often the case that early homebrew ROMs will not run correctly on hardware. Since the release of the <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> in 2008, and general improvement in emulators over time, these problems have become less frequent.
+</p><p>For a partial list of homebrew projects, see: <a href="https://www.nesdev.org/wiki/Projects" title="Projects">Projects</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Common_compatibility_problems">Common compatibility problems</h2></div>
+<p>This is a list of issues that commonly appear due to lack of popular support in emulators, or sometimes even hardware limitations of flash-carts like the <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a>.
+Many emulators are merely trying to be compatible with existing games, rather than accurately reflecting the hardware, making them inadequate for verifying the correctness of new software.
+</p>
+<ul><li>Use of DPCM samples causes a <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DPCM conflict">conflict</a> with controller and PPU reads during sample playback.</li>
+<li>Writes to <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a> outside of <a href="../item/programming__the-frame-and-nmis.html#VBlank,_Rendering_Time,_and_NMIs" title="The frame and NMIs">VBlank</a> with rendering enabled conflicts with internal use of the PPU address, causing graphical corruption.</li>
+<li>Failure to initialize registers not guaranteed by the <a href="../item/cpu__cpu-power-up-state.html" title="CPU power up state">CPU power up state</a> or the <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">PPU power up state</a>.</li>
+<li>Failure to initialize RAM, nametables, or <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> registers. (Few mappers have guaranteed power up states.)</li>
+<li>Failure to delay use of the PPU after power/reset to avoid conflicts with its <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">warm up state</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__game-bugs.html">Game bugs</a></li>
+<li><a href="../item/history__accuracy.html">Accuracy</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html">CPU power up state</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__powerpak.html">≪ 前: PowerPak</a></span><span><a href="../item/misc__publishers-and-boardmakers.html">次: Publishers and boardmakers ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

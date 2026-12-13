@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito X1-017 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Taito X1-017 pinout</div>
+</header>
+<h1>Taito X1-017 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_X1-017_pinout">Taito X1-017 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-04T13:17:40Z（rev 11701）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito X1-017 pinout</div>
+<h2>説明</h2>
+<p>Taito X1-017: 64-pin 0.6" shrink DIP (Canonically <a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="INES Mapper 082">mapper 82</a>)
+</p>
+<pre>                   .---\/---.
+$7EFA.5 (PRG A) &lt;- |01    64| -- VCC
+   (fw) CPU A13 -&gt; |02    63| &lt;- M2 (f)
+   (frw) CPU A8 -&gt; |03    62| -&gt; $7EFA.0 (PRG A)
+   (frw) CPU A7 -&gt; |04    61| -&gt; $7EFA.2 (PRG A)
+   (frw) CPU A9 -&gt; |05    60| -&gt; $7EFA.1 (PRG A)
+   (fw) CPU A14 -&gt; |06    59| -&gt; $7EFA.3 (PRG A)
+  (frw) CPU A11 -&gt; |07    58| -&gt; $7EFA.4 (PRG A)
+   (frw) CPU A6 -&gt; |08    57| &lt;- CPU A12 (frw)
+   (frw) CPU A5 -&gt; |09    56| -&gt; delayed M2 by ~80ns, open collector
+  (frw) CPU A10 -&gt; |10    55| -&gt; delayed M2 by ~80ns 
+   (frw) CPU A4 -&gt; |11    54| -&gt; delayed M2 by ~40ns
+   (frw) CPU A3 -&gt; |12    53| &lt;- PRG RAM +CE (jumpered to pin 55 by default)
+   (frw) CPU D7 &lt;&gt; |13    52| -- VCC
+   (frw) CPU A2 -&gt; |14    51| -- GND
+   (frw) CPU D6 &lt;&gt; |15    50| -- PAD2 (NC)
+   (frw) CPU A1 -&gt; |16    49| -- VBAT (direct connect to positive battery terminal)
+   (frw) CPU D5 &lt;&gt; |17    48| -- RAM VCC 
+   (frw) CPU A0 -&gt; |18    47| -- GND
+   (frw) CPU D4 &lt;&gt; |19    46| &lt;- PRG RAM +WE (jumpered to pin 56 with C3+R2)
+   (frw) CPU D0 &lt;&gt; |20    45| -&gt; CHR0 /CE (lower 128KB ROM if two 128KB CHR ROMs)
+   (frw) CPU D3 &lt;&gt; |21    44| -&gt; CHR1 /CE (upper 128KB ROM if two 128KB CHR ROMs)
+   (frw) CPU D1 &lt;&gt; |22    43| -- GND
+   (frw) CPU D2 &lt;&gt; |23    42| -&gt; CHR A11 (r)
+    (f) CPU R/W -&gt; |24    41| -&gt; CIRAM A10 (f)
+   (fr) /ROMSEL -&gt; |25    40| -&gt; CHR A17 (r) 
+       (f) /IRQ &lt;- |26    39| &lt;- PPU A10 (f)
+            GND -- |27    38| -&gt; CHR A16 (r)
+ (PPU /RD) OR A -&gt; |28    37| &lt;- PPU A11 (f)
+    (r) CHR A15 &lt;- |29    36| -&gt; CHR A10 (r)
+    (r) CHR A14 &lt;- |30    35| &lt;- PPU A12 (f)
+    (r) CHR A13 &lt;- |31    34| -&gt; OR Y (CHR /CE)
+    (r) CHR A12 &lt;- |32    33| &lt;- OR B (PPU A13)
+                   '--------'
+</pre>
+<p>Wiring of PRG address pins:
+</p>
+<ul><li>OEM PCBs wires: $7EFA.5 as PRG-A13, $7EFA.4 as PRG-A14, $7EFA.3 as PRG-A15, $7EFA.2 as PRG-A16 and skips $7EFA.1 and $7EFA.0. Mapper 552 should be used to descibe it.</li></ul>
+<ul><li>The inaccurate definition of mapper 82 and all ROM dumps that are assigned to it assumes: $7EFA.5 as PRG-A16, $7EFA.4 as PRG-A15, $7EFA.3 as PRG-A14 and $7EFA.2 as PRG-A13 <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=246418#p246418">[1]</a></li></ul>
+<p>Sources:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=246369#p246369">Ice Man's forum post</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=19724">Krzysiobal's forum post</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__taito-x1-017.html">Taito X1-017</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__taito-x1-005-pinout.html">≪ 前: Taito X1-005 pinout</a></span><span><a href="../item/hardware__tengen-rambo-1-pinout.html">次: Tengen RAMBO-1 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

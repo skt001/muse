@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandai FCG board | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Bandai FCG board</div>
+</header>
+<h1>Bandai FCG board <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Bandai_FCG_board">Bandai FCG board</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-09-26T07:40:57Z（rev 963）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Bandai FCG board</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">Bandai FCG boards</a> are used largely by Bandai for <i>Dragon Ball</i> and <i>Gundam</i> games, as well as a few others. One Irem title uses it as well.
+</p><p>All of these games were originally assigned to <a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a> before the subtle differences, that are nonetheless relevant for fully functional emulation, became known. Please refer to the <a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a> page for a general description of all registers, and to the <a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a>, <a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> and <a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a> pages for information on the differences of those particular mappers compared to mapper 16.
+</p>
+<ul><li><a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a> submapper 4: FCG-1/2 ASIC, no serial EEPROM, banked CHR-ROM</li>
+<li><a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a> submapper 5: LZ93D50 ASIC and no or 256-byte serial EEPROM, banked CHR-ROM</li>
+<li><a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a>: LZ93D50 ASIC and 128-byte serial EEPROM, banked CHR-ROM</li>
+<li><a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a>: LZ93D50 ASIC and 8 KiB battery-backed WRAM, unbanked CHR-RAM</li>
+<li><a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> (Datach Joint ROM System): LZ93D50 ASIC and 256-byte serial EEPROM on Datach Main Unit, optional additional 128-byte serial EEPROM on game cartridge, unbanked CHR-RAM, barcode reader</li></ul>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Name</th>
+<th>ASIC</th>
+<th>CHR Memory</th>
+<th>Save Data</th>
+<th>Mapper.Submapper</th>
+<th><a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0 Byte 10</a>
+</th></tr>
+<tr>
+<td><i>Akuma-kun: Makai no Wana</i></td>
+<td>FCG-2</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Crayon Shin-chan: Ora to Poi Poi</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.5</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball: Daimaou Fukkatsu</i></td>
+<td>FCG-1</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball 3: Gokuu Den</i></td>
+<td>FCG-2</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z II: Gekishin Freezer!!</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z III: Ressen Jinzou Ningen</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z Gaiden: Saiya-jin Zetsumetsu Keikaku</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Famicom Jump: Hero Retsuden</i></td>
+<td>FCG-2</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Meimon! Dai-3 Yakyuu-bu</i></td>
+<td>FCG-1</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Nishimura Kyoutarou Mystery: Blue Train Satsujin Jiken </i></td>
+<td>FCG-1</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Rokudenashi Blues</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Sakigake!! Otoko Juku: Shippu 1-gou Sei</i></td>
+<td>FCG-1</td>
+<td>CHR-ROM</td>
+<td>-</td>
+<td>16.4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>SD Gundam Gaiden - Knight Gundam Monogatari 2: Hikari no Kishi</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>SD Gundam Gaiden - Knight Gundam Monogatari 3: Densetsu no Kishidan</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C02</td>
+<td>16.5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z: Kyoushuu! Saiya-jin</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C01</td>
+<td>159</td>
+<td>$10
+</td></tr>
+<tr>
+<td><i>Magical Taruruuto-kun: Fantastic World!!</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C01</td>
+<td>159</td>
+<td>$10
+</td></tr>
+<tr>
+<td><i>Magical Taruruuto-kun 2: Mahou Daibouken</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C01</td>
+<td>159</td>
+<td>$10
+</td></tr>
+<tr>
+<td><i>SD Gundam Gaiden - Knight Gundam Monogatari</i></td>
+<td>LZ93D50</td>
+<td>CHR-ROM</td>
+<td>24C01</td>
+<td>159</td>
+<td>$10
+</td></tr>
+<tr>
+<td><i>Famicom Jump II: Saikyou no 7-nin</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>8 KiB WRAM</td>
+<td>153</td>
+<td>$70
+</td></tr>
+<tr>
+<td><i>Datach Crayon Shin-chan: Ora to Poi Poi</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z: Gekitou Tenkaichi Budoukai</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>J-League Super Top Players</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>SD Gundam Wars</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Ultraman Club: Spokon Fight!!</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Yuu Yuu Hakusho - Bakutou Ankoku Bujutsu-kai</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02</td>
+<td>157</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Battle Rush: Build up Robot Tournament</i></td>
+<td>LZ93D50</td>
+<td>CHR-RAM</td>
+<td>Datach Main Unit's 24C02+24C01 on cartridge</td>
+<td>157</td>
+<td>$10
+</td></tr>
+</tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-016.html">INES Mapper 016</a></li>
+<li><a href="../item/mapper__ines-mapper-153.html">INES Mapper 153</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+<li><a href="../item/mapper__ines-mapper-159.html">INES Mapper 159</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__axrom.html">≪ 前: AxROM</a></span><span><a href="../item/mapper__cnrom.html">次: CNROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

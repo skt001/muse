@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 256 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 256</div>
+</header>
+<h1>NES 2.0 Mapper 256 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_256">NES 2.0 Mapper 256</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-25T14:07:44Z（rev 23934）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:VTxx_mappers">Category:VTxx mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 256</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 256</b> is used for games using the bankswitching behavior of the <a href="../item/misc__vtxx.html" class="mw-redirect" title="VT03">OneBus</a> Famiclones. The UNIF board names are <b>UNL-OneBus</b>, <b>BMC-OneBus</b> and <b>UNL-DANCE</b>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>To emulate ROM images using mapper 256, one must support bankswitching, nametable mirroring selection and IRQs using both the VTxx native registers (see the <a href="../item/misc__vt02-prg-rom-bankswitching.html" title="VT02+ PRG-ROM Bankswitching">VT02+ PRG-ROM Bankswitching</a> and <a href="../item/misc__vt02-chr-rom-bankswitching.html" title="VT02+ CHR-ROM Bankswitching">VT02+ CHR-ROM Bankswitching</a> articles for details) as well as the <a href="../item/misc__vt02-mmc3-compatibility-registers.html" title="VT02+ MMC3 Compatibility Registers">MMC3 compatible registers</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Single_and_split_PRG/CHR_address_space"><span id="Single_and_split_PRG.2FCHR_address_space"></span>Single and split PRG/CHR address space</h2></div>
+<p>On physical hardware, bankswitching by the VTxx console itself can only be used if the cartridge uses OneBus addressing, signalled by connecting certain pins on the cartridge connector to Vcc/GND, because only in OneBus mode are the CHR address lines repurposed as higher-order address lines for the single address space. Therefore, regular OneBus ROM images will only contain PRG ROM and no CHR ROM, and PRG ROM ($41xx) and CHR ROM ($201x) bankswitch registers apply to the same address space.
+</p><p>However, ROM images converted from Waixing's WXN format will have both PRG and CHR ROM, yet use the VTxx-native bankswitch registers and/or <a href="#Bank_register_address_and_CPU_opcode_scrambling">register address scrambling</a>. These images cannot be run unchanged on physical hardware, and were intended to be run by Waixing's proprietary VTxx emulator found on several 32-bit plug-and-play consoles. For simplicity, mapper 256 is also used for such ROM images; to emulate them, simply apply the PRG ROM ($41xx) and CHR ROM ($201x) bankswitch registers to the respective separate address space.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bank_register_address_and_CPU_opcode_scrambling">Bank register address and CPU opcode scrambling</h2></div>
+<p>Several plug-and-play consoles use a simple protection scheme intended to prevent interchanging the ROM data between different consoles. The protection scheme works by simply swapping the addresses of the bankswitch registers. Some patterns only change the VTxx-native register addresses, others apply to the MMC3 compatibility registers as well. 
+</p><p>Other plug-and-play consoles, in particular those by Jungletac, scramble CPU opcode bytes (and only those) by swapping bits. These consoles power-on with opcode scrambling enabled, but allow it to be disabled --- for example, to run a pirated licensed NES game without modifying it --- by writing to register <b>411C</b> (submappers 11, 12 and 14):
+</p>
+<pre>D~7654 3210
+  ---------
+  .E.. ..F.
+   |     +-- Select primary CPU opcode encryption (submapper 11 only)
+   |          0: disabled
+   |          1: enabled (default at power-on)
+   +-------- Select CPU opcode encryption (submapper 12+14 only)
+              0: disabled
+              1: enabled (default at power-on)
+             Select secondary CPU opcode encryption (submapper 11 only)
+              0: disabled (default at power-on)
+              1: enabled
+</pre>
+<p>or <b>$4169</b> (submappers 13 and 15):
+</p>
+<pre>D~7654 3210
+  ---------
+  .... ...E
+          +- Select CPU opcode encryption (submappers 13+15 only)
+              0: enabled (default at power-on)
+              1: disabled
+</pre>
+<p><a href="../item/mapper__nes-2-0-submappers.html#NES_2.0_Mapper_256" title="NES 2.0 submappers">Submappers</a> have been allocated to denote the type of protection scheme:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th rowspan="2">Submapper #</th>
+<th rowspan="2">Name</th>
+<th colspan="12">PPU bank affected by ...</th>
+<th colspan="4">CPU bank affected by ...</th>
+<th rowspan="2">CPU opcode bytes
+</th></tr>
+<tr>
+<th>$2012</th>
+<th>$2013</th>
+<th>$2014</th>
+<th>$2015</th>
+<th>$2016</th>
+<th>$2017</th>
+<th>$8000.0</th>
+<th>$8000.1</th>
+<th>$8000.2</th>
+<th>$8000.3</th>
+<th>$8000.4</th>
+<th>$8000.5</th>
+<th>$4107</th>
+<th>$4108</th>
+<th>$8000.6</th>
+<th>$8000.7
+</th></tr>
+<tr>
+<td>0</td>
+<td>Normal</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>1</td>
+<td>Waixing VT03</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>2</td>
+<td>Power Joy Supermax</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>none
+</td></tr>
+<tr>
+<td>3</td>
+<td>Zechess/Hummer Team</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>4</td>
+<td>Qishenglong</td>
+<td>$1800</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1400</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>5</td>
+<td>Waixing VT02</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>11</td>
+<td>Vibes</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D7&lt;-&gt;D6, D1&lt;-&gt;D2 swapped, switched via $411C.6; D5&lt;-&gt;D4 swapped, switched via $411C.1
+</td></tr>
+<tr>
+<td>12</td>
+<td>Cheertone</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D7&lt;-&gt;D6, D1&lt;-&gt;D2 swapped, switched via $411C.6
+</td></tr>
+<tr>
+<td>13</td>
+<td>Taikee</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D1 and D4 swapped, switched via $4169
+</td></tr>
+<tr>
+<td>14</td>
+<td>Karaoto</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D6 and D7 swapped, switched via $411C
+</td></tr>
+<tr>
+<td>15</td>
+<td>Jungletac</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D5 and D6 swapped, switched via $4169
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Embedded_VT369_ROM">Embedded VT369 ROM</h2></div>
+<p>The VT369 variant of the OneBus famiclones has 4 KiB of ROM embedded into the NoaC glob itself. These 4 KiB are mapped to $1000-$1FFF of the main CPU's address space and to $4000-$4FFF of the sound CPU's address space, and contain initialization code and a sound CPU program. They are included as NES 2.0 Misc ROM.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__vtxx.html">VTxx</a></li>
+<li><a href="../item/misc__vt02-prg-rom-bankswitching.html">VT02+ PRG-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-chr-rom-bankswitching.html">VT02+ CHR-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-mmc3-compatibility-registers.html">VT02+ MMC3 Compatibility Registers</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__multicart.html">≪ 前: Multicart</a></span><span><a href="../item/mapper__nes-2-0-mapper-256-submapper-table.html">次: NES 2.0 Mapper 256/Submapper table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

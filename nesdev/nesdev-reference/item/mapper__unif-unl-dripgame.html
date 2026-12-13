@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIF/UNL-DripGame | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ UNIF/UNL-DripGame</div>
+</header>
+<h1>UNIF/UNL-DripGame <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UNIF/UNL-DripGame">UNIF/UNL-DripGame</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-05-19T14:21:26Z（rev 12188）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UNIF/UNL-DripGame</div>
+<h2>説明</h2>
+<p>UNL-DripGame is an FPGA mapper comparable in capability to ASIC mappers, invented by Quietust for a <a rel="nofollow" class="external text" href="https://www.qmtpro.com/~nes/drip/">port of a game</a>.
+</p><p><a href="../item/mapper__nes-2-0-mapper-284.html" title="NES 2.0 Mapper 284">NES 2.0 Mapper 284</a> is assigned to this game, as was <a href="../item/mapper__ines-mapper-102.html" title="INES Mapper 102">iNES Mapper 102</a>. The UNIF name is "UNL-DripGame".
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Memory_map">Memory map</h2></div>
+<p>CPU:
+</p>
+<ul><li>$4800-$5FFF = Readable registers</li>
+<li>$6000-$7FFF = PRG RAM</li>
+<li>$8000-$BFFF = Switchable bank</li>
+<li>$C000-$FFFF = Fixed to the last bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Readable_registers">Readable registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="$4800-$4FFF_(Status)"><span id=".244800-.244FFF_.28Status.29"></span>$4800-$4FFF (Status)</h3></div>
+<pre>[DSSS SSSS]
+ |||| ||||
+ |+++-++++---- Ready flag; $64 if ready
+ +------------ DIP switch
+</pre>
+<p>Other registers must not be read or written until the mapper is ready.
+The reference implementation of the mapper is an FPGA that loads its fusemap from another on-board memory, and until the FPGA signals that it is ready, its behavior is undefined other than that the fixed PRG bank is fixed.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$5000-$57FF_(Sound_channel_0_status)"><span id=".245000-.2457FF_.28Sound_channel_0_status.29"></span>$5000-$57FF (Sound channel 0 status)</h3></div>
+<pre>[FE.. ....]
+ ||
+ |+----------- Buffer is empty
+ +------------ Buffer is full
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$5800-$5FFF_(Sound_channel_1_status)"><span id=".245800-.245FFF_.28Sound_channel_1_status.29"></span>$5800-$5FFF (Sound channel 1 status)</h3></div>
+<p>Similar to $5000 but for the second channel.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Writable_registers">Writable registers</h2></div>
+<p>All of these registers are mirrored at $8000-$BFFF; the low four bits select the register number.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8000_(Sound_channel_0_silence_register)"><span id=".248000_.28Sound_channel_0_silence_register.29"></span>$8000 (Sound channel 0 silence register)</h3></div>
+<p>Writing anything silences channel 0 and clears the buffer.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8001_(Sound_channel_0_data)"><span id=".248001_.28Sound_channel_0_data.29"></span>$8001 (Sound channel 0 data)</h3></div>
+<p>Writing data inserts it into the buffer.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8002_(Sound_channel_0_low_period)"><span id=".248002_.28Sound_channel_0_low_period.29"></span>$8002 (Sound channel 0 low period)</h3></div>
+<pre>[PPPP PPPP]
+</pre>
+<p>Specify low 8-bits of period of channel 0.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8003_(Sound_channel_0_high_period)"><span id=".248003_.28Sound_channel_0_high_period.29"></span>$8003 (Sound channel 0 high period)</h3></div>
+<pre>[VVVV PPPP]
+ |||| ||||
+ |||| ++++---- High 4-bits of period
+ ++++--------- Volume control
+</pre>
+<p>Specify high 4-bits of period of channel 0, and volume control.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8004_(Sound_channel_1_silence_register)"><span id=".248004_.28Sound_channel_1_silence_register.29"></span>$8004 (Sound channel 1 silence register)</h3></div>
+<p>Writing anything silences channel 1 and clears the buffer.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8005_(Sound_channel_1_data)"><span id=".248005_.28Sound_channel_1_data.29"></span>$8005 (Sound channel 1 data)</h3></div>
+<p>Writing data inserts it into the buffer.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8006_(Sound_channel_1_low_period)"><span id=".248006_.28Sound_channel_1_low_period.29"></span>$8006 (Sound channel 1 low period)</h3></div>
+<pre>[PPPP PPPP]
+</pre>
+<p>Specify low 8-bits of period of channel 1.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8007_(Sound_channel_1_high_period)"><span id=".248007_.28Sound_channel_1_high_period.29"></span>$8007 (Sound channel 1 high period)</h3></div>
+<pre>[VVVV PPPP]
+ |||| ||||
+ |||| ++++---- High 4-bits of period
+ ++++--------- Volume control
+</pre>
+<p>Specify high 4-bits of period of channel 1, and volume control.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$8008_(Low_IRQ_register)"><span id=".248008_.28Low_IRQ_register.29"></span>$8008 (Low IRQ register)</h3></div>
+<pre>[XXXX XXXX]
+ |||| ||||
+ ++++-++++---- Low 8-bits of IRQ value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$8009_(High_IRQ_register)"><span id=".248009_.28High_IRQ_register.29"></span>$8009 (High IRQ register)</h3></div>
+<pre>[EXXX XXXX]
+ |||| ||||
+ |+++-++++---- High 7-bits of IRQ value
+ +------------ Enable flag
+</pre>
+<p>IRQ is automatically disabled when it is overflows. Writes to this register additionally acknowledge the interrupt.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$800A_(Control)"><span id=".24800A_.28Control.29"></span>$800A (Control)</h3></div>
+<pre>[.... SAMM]
+      ||||
+      ||++---- Nametable mirroring (00=V, 01=H, 10=1sc-A, 11=1sc-B)
+      |+------ Enable extended attribute table
+      +------- Enable writing to SRAM
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$800B_(PRG_bank)"><span id=".24800B_.28PRG_bank.29"></span>$800B (PRG bank)</h3></div>
+<pre>[.... PPPP]
+      ||||
+      ++++---- Select 16K PRG bank at $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$800C_(CHR_bank_0)"><span id=".24800C_.28CHR_bank_0.29"></span>$800C (CHR bank 0)</h3></div>
+<pre>[.... CCCC]
+      ||||
+      ++++---- Select 2K CHR bank at $0000-$07FF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$800D_(CHR_bank_1)"><span id=".24800D_.28CHR_bank_1.29"></span>$800D (CHR bank 1)</h3></div>
+<pre>[.... CCCC]
+      ||||
+      ++++---- Select 2K CHR bank at $0800-$0FFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$800E_(CHR_bank_2)"><span id=".24800E_.28CHR_bank_2.29"></span>$800E (CHR bank 2)</h3></div>
+<pre>[.... CCCC]
+      ||||
+      ++++---- Select 2K CHR bank at $1000-$17FF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$800F_(CHR_bank_3)"><span id=".24800F_.28CHR_bank_3.29"></span>$800F (CHR bank 3)</h3></div>
+<pre>[.... CCCC]
+      ||||
+      ++++---- Select 2K CHR bank at $1800-$1FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Extended_attribute_tables">Extended attribute tables</h2></div>
+<p>This memory is write-only and is mapped at $C000-$C3FF for first nametable, and $C400-$C7FF for last nametable. It is mirrored across $C000-$FFFF.
+</p><p>Only the two LSB of data are used, and they control the palette of the corresponding tile position in a nametable. (i.e. the bits written to CPU $C523 correspond to the tile at CIRAM $523, which if mirrored horizontally would correspond to the tile at PPU $2923 and $2D23)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ">IRQ</h2></div>
+<p>Data written to the low IRQ register is stored in a buffer but won't reload the counter until the high IRQ register is programmed.
+</p><p>IRQ is count down per cycle, and then trigger the IRQ and stop the timer when it expires.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Audio">Audio</h2></div>
+<p>There are two channels, both of which function in the same way.
+</p><p>The buffers are "first in first out" buffers which store unsigned sample data with a bias of -$80.
+</p><p>Each buffer stores 256 bytes which can be written in sequence. If a channel is inactive, filling the buffer with even one byte activates that channel immediately.
+</p><p>Changes to the period are delayed until the sample is finished playing. However, the volume control can be changed at any time.
+</p><p>The channel becomes inactive as soon as the buffer becomes empty.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.qmtpro.com/~nes/drip/dripmap.txt">Quietust's mapper document</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-284.html">NES 2.0 Mapper 284</a></li>
+<li><a href="../item/mapper__ines-mapper-102.html">INES Mapper 102</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__unif-900218.html">≪ 前: UNIF/900218</a></span><span><a href="../item/mapper__unrom-512.html">次: UNROM 512 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

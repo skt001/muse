@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus conflict | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Bus conflict</div>
+</header>
+<h1>Bus conflict <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Bus_conflict">Bus conflict</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-07-04T17:50:48Z（rev 24010）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Bus conflict</div>
+<h2>説明</h2>
+<p>A <b>bus conflict</b> occurs when two logic devices output different values on the same <a href="https://en.wikipedia.org/wiki/Bus_(computing)" class="extiw" title="wikipedia:Bus (computing)">bus</a> line. When two signals are asserted at the same voltage, the one with less impedance generally wins. In the NES, this generally happens when a program writes to a <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a> whose registers overlap ROM but the ROM does not shut off its output, causing a potential conflict on the PRG data bus. Most ASIC based mappers include logic to disable the ROM's output enable during writes, putting the ROM's outputs into a high-impedance state and preventing the bus conflict. But many mappers, especially <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers" title="Category:Discrete logic mappers">discrete logic mappers</a>, do not.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Programming_around_bus_conflicts">Programming around bus conflicts</h2></div>
+<p>If you are using a mapper with bus conflicts, make sure that all devices on the bus are asserting the same value by writing to a ROM location that already contains the value that you are writing. For instance, to switch to bank 5 in <a href="../item/mapper__uxrom.html" title="UxROM">UNROM or UOROM</a>, write a 5 to a ROM location that already contains a 5.
+</p><p>One common way to do this is to perform an immediate load and then store over the opcode:
+</p>
+<pre>@loadInstruction:
+  ldy #5
+  sty @loadInstruction+1
+</pre>
+<p>To switch to a bank based on the value of a variable, put it in an indexed register and then perform an absolute indexed store:
+</p>
+<pre>  lda curMapBank
+  tax
+  sta bankBytes,x
+; ...
+bankBytes:
+  .byt $00, $01, $02, $03, $04, $05, $06, $07
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Emulating_bus_conflicts">Emulating bus conflicts</h2></div>
+<p>Many emulators have incorrectly assumed that the CPU "wins" all bus conflicts; that is, that the mapper circuitry sees the signals from the CPU more strongly than the signals from the PRG ROM and acts solely on the CPU. Quite a few early programs in <a href="../item/fileformat__ines.html" title="INES">iNES</a> format were developed without taking bus conflicts into account and do not work correctly when run on real hardware. In general, the authors of these programs did not know at the time that bus conflicts existed. These programs can, however, be made to run by adding ROM-disabling circuitry like that of <a href="../item/mapper__axrom.html" class="mw-redirect" title="ANROM">ANROM</a> or the positive chip enable of the PRG ROM chips used with <a href="../item/mapper__axrom.html" class="mw-redirect" title="AOROM">AOROM</a>. <a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a> can be used to specify that these programs must be run without bus conflicts.
+</p><p>The following classes of iNES files will often contain bugs causing bus conflicts:
+</p>
+<ul><li>Old homebrew ROMs: Old documents did not mention the possibility of bus conflicts.</li>
+<li>Mapper hacks: Early RAM cartridges, such as those by Front Fareast, implement <a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">mapper 2</a> and <a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 003">mapper 3</a> without bus conflicts. Several games on the FFE CD are ports of <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> games to this mapper 2 variant; GoodNES lists these with <code>[hM02]</code>. For this and other reasons (the code to operate an MMC1 was slightly larger than that for mapper 2), early English translations of the Famicom game <i>Final Fantasy II</i> were likewise made to run on this mapper 2 variant.</li>
+<li>Buggy games, homebrew, or hacks: Code or tables to avoid bus conflicts may have been written incorrectly, or a jump may have sent the program counter to somewhere that isn't code.</li></ul>
+<p>It has been confirmed through <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=109708#p109708">testing</a> that both the CPU and the mask ROMs used in the NES era drive a 0 more strongly than a 1, as one would expect based on the logic's implementation. Sunsoft UNROM games <i>Shanghai II</i> and <i>Pescatore</i> attempt to work around AND-type bus conflict this way by writing the bankswitch register at $C000 that contains the value $07. 
+This implies that an emulator should use the bitwise AND of the value from the CPU and the value from the ROM. However, programmers must not rely on this undefined behavior. Logging a warning when emulating a bus conflict can help modern developers identify bugs in their games and potentially help debug issues in an emulator's PRG ROM bank switching.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts" title="Category:Mappers with bus conflicts">Mappers with bus conflicts</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">Open bus</a> - The opposite condition where nothing is currently trying to output to the bus.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__battle-box.html">≪ 前: Battle Box</a></span><span><a href="../item/hardware__c5052-13-pinout.html">次: C5052-13 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

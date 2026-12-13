@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 241 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 241</div>
+</header>
+<h1>INES Mapper 241 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_241">INES Mapper 241</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-07T16:58:40Z（rev 23728）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 241</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 241</b> denotes a <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BxROM">BxROM</a>-like circuit board with the addition of 8 KiB of WRAM at CPU $6000-$7FFF that can be battery-backed. <a href="../item/mapper__ines-mapper-034.html" title="INES Mapper 034">INES Mapper 034</a> is not commonly used for BNROM with WRAM, because the WRAM's address space is partially overlaid by registers from the NINA-001 part of the mapper specification (although that could be alleviated by disabling the NINA-001 registers in the absence of CHR-ROM).
+</p><p>BxROM with WRAM is typically used natively by games from Hengge Technology (Hénggé Diàn​zǐ, a.k.a. "Henggedianzi") with hard-wired mirroring and a few educational computer cartridges, but is more commonly used as a target for mapper hacks of games that originally used mappers <a href="../item/mapper__ines-mapper-164.html" title="INES Mapper 164">164</a>, <a href="../item/mapper__ines-mapper-178.html" title="INES Mapper 178">178</a> and <a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">227</a>. Because those mapper hacks rarely take bus conflicts into consideration, mapper 241 should be emulated without bus conflicts. As a result of being mapper hacks, such games may also access registers in the $4800-$5FFF range.
+</p><p>Mirroring is hard-wired to horizontal or vertical; <a href="../item/mapper__ines-mapper-177.html" title="INES Mapper 177">INES Mapper 177</a> denotes a variant with mapper-controlled two-screen mirroring.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="LPC_Speech_Chip">LPC Speech Chip</h1></div>
+<p>A number of educational computer cartridges, English- as well as Chinese-language, additionally mount a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Texas_Instruments_LPC_Speech_Chips">TMS5220C-data-compatible LPC speech chip</a>. The bitstream data is in the TMS5220C-PE LPC format and is sent four bits at a time. Refer to the <a rel="nofollow" class="external text" href="https://www.sprow.co.uk/bbc/hardware/speech/tms5220.pdf">TMS5220 data sheet</a>, U.S. Patents <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4829573A/en">4,209,844</a>, <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4331836/en">4,331,836</a> and <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4335277/en">4,335,277</a> as well as <a rel="nofollow" class="external text" href="https://github.com/mamedev/mame/blob/master/src/devices/sound/tms5220.cpp">MAME's source code</a> for details on the LPC data format and LPC decoding. Note that the hardware interface is different from that of a regular TMS5220.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="LPC_Chip_Status_($5000-5FFF,_read)"><span id="LPC_Chip_Status_.28.245000-5FFF.2C_read.29"></span>LPC Chip Status ($5000-5FFF, read)</h2></div>
+<pre>D~[.R.. ....]
+    +--------- 1=Ready to receive data
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="LPC_Data_($5000-5FFF,_write)"><span id="LPC_Data_.28.245000-5FFF.2C_write.29"></span>LPC Data ($5000-5FFF, write)</h2></div>
+<pre>D~[.R.R DDDD]
+    | | ++++-- LPC data
+    +-+------- Both set: normal operation
+               Both clear: reset chip
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Errata">Errata</h1></div>
+<p>FCEUX implements this mapper in an idiosyncratic fashion by OR'ing the 32 KiB bank number with 8 when bit 7 of the latch register is set. This serves to run an overdump of the Subor cartridge <i>小霸王 2合1꞉ 仓库世家 &amp; 动脑筋</i>. Its proper dump runs as <a href="../item/mapper__nes-2-0-mapper-481.html" title="NES 2.0 Mapper 481">NES 2.0 Mapper 481</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__ines-mapper-164.html">INES Mapper 164</a></li>
+<li><a href="../item/mapper__ines-mapper-178.html">INES Mapper 178</a></li>
+<li><a href="../item/mapper__ines-mapper-227.html">INES Mapper 227</a></li>
+<li><a href="../item/mapper__ines-mapper-177.html">INES Mapper 177</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-481.html">NES 2.0 Mapper 481</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-240.html">≪ 前: INES Mapper 240</a></span><span><a href="../item/mapper__ines-mapper-242.html">次: INES Mapper 242 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

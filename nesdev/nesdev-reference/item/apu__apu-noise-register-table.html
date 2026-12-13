@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Noise/Register table | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Noise/Register table</div>
+</header>
+<h1>APU Noise/Register table <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Noise/Register_table">APU Noise/Register table</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-10T12:02:56Z（rev 24401）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Noise/Register table</div>
+<h2>説明</h2>
+<div class="mw-heading mw-heading3"><h3 id="Noise_envelope_settings_($400C,_write)"><span id="Noise_envelope_settings_.28.24400C.2C_write.29"></span>Noise envelope settings ($400C, write)</h3></div>
+<pre>7  bit  0
+---- ----
+..LC VVVV
+  || ||||
+  || ++++- When C is set: channel volume value
+  ||       When C is clear: <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> divider reload value
+  |+------ Constant volume flag (override <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> with V)
+  +------- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> halt flag <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> loop flag
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Noise_mode_and_period_($400E,_write)"><span id="Noise_mode_and_period_.28.24400E.2C_write.29"></span>Noise mode and period ($400E, write)</h3></div>
+<pre>7  bit  0
+---- ----
+M... PPPP
+|    ||||
+|    ++++- Noise period
++--------- Periodic noise mode
+</pre>
+<p>The timer period is set to entry <tt>P</tt> of the following:
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th data-sort-type="number">Period (<tt>P</tt>)</th>
+<th>NTSC</th>
+<th>PAL
+</th></tr>
+<tr>
+<td><span data-sort-value="0">$0</span></td>
+<td>4</td>
+<td>4
+</td></tr>
+<tr>
+<td><span data-sort-value="1">$1</span></td>
+<td>8</td>
+<td>8
+</td></tr>
+<tr>
+<td><span data-sort-value="2">$2</span></td>
+<td>16</td>
+<td>14
+</td></tr>
+<tr>
+<td><span data-sort-value="3">$3</span></td>
+<td>32</td>
+<td>30
+</td></tr>
+<tr>
+<td><span data-sort-value="4">$4</span></td>
+<td>64</td>
+<td>60
+</td></tr>
+<tr>
+<td><span data-sort-value="5">$5</span></td>
+<td>96</td>
+<td>88
+</td></tr>
+<tr>
+<td><span data-sort-value="6">$6</span></td>
+<td>128</td>
+<td>118
+</td></tr>
+<tr>
+<td><span data-sort-value="7">$7</span></td>
+<td>160</td>
+<td>148
+</td></tr>
+<tr>
+<td><span data-sort-value="8">$8</span></td>
+<td>202</td>
+<td>188
+</td></tr>
+<tr>
+<td><span data-sort-value="9">$9</span></td>
+<td>254</td>
+<td>236
+</td></tr>
+<tr>
+<td><span data-sort-value="10">$A</span></td>
+<td>380</td>
+<td>354
+</td></tr>
+<tr>
+<td><span data-sort-value="11">$B</span></td>
+<td>508</td>
+<td>472
+</td></tr>
+<tr>
+<td><span data-sort-value="12">$C</span></td>
+<td>762</td>
+<td>708
+</td></tr>
+<tr>
+<td><span data-sort-value="13">$D</span></td>
+<td>1016</td>
+<td>944
+</td></tr>
+<tr>
+<td><span data-sort-value="14">$E</span></td>
+<td>2034</td>
+<td>1890
+</td></tr>
+<tr>
+<td><span data-sort-value="15">$F</span></td>
+<td><span data-sort-value="4068">4068 (2046 in <a href="../item/cpu__cpu-variants.html#Official_(NTSC)" title="CPU variants">early RP2A03 revisions</a>)</span></td>
+<td>3778
+</td></tr></tbody></table>
+<p>The period determines how many CPU cycles happen between shift register clocks. These periods are all even numbers because there are 2 CPU cycles in an APU cycle.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Length_counter_load_value_($400F,_write)"><span id="Length_counter_load_value_.28.24400F.2C_write.29"></span>Length counter load value ($400F, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL L...
+|||| |
+++++-+---- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> load value
+</pre>
+<p>Writing to this register also restarts <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a>.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/cpu__cpu-variants.html">CPU variants</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-noise.html">≪ 前: APU Noise</a></span><span><a href="../item/apu__apu-pulse.html">次: APU Pulse ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

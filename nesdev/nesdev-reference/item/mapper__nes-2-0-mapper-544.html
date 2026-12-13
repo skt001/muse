@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 544 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 544</div>
+</header>
+<h1>NES 2.0 Mapper 544 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_544">NES 2.0 Mapper 544</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-14T19:23:26Z（rev 24263）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_ROM_and_CHR_RAM">Category:Mappers with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 544</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 544 denotes the Waixing FS306 board, used for <i>覇王的大陸 (Bàwáng de Dàlù)</i>, which is their Chinese translation of Namco's <i>三国志 II: 覇王の大陸 (Sangokushi II: Haō no Tairiku)</i>. It is similar to <a href="../item/mapper__ines-mapper-253.html" title="INES Mapper 253">INES Mapper 253</a> in combining a <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> clone with a GAL chip that replaces a selectable two or four CHR banks with 2 KiB of CHR-RAM. It differs in the address lines to which the VRC4 responds, in adding a third selectable 8 KiB PRG-ROM bank, and in selecting the CIRAM bank for all four nametables independently.
+</p><p>A later re-release of the game uses <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">INES Mapper 176</a>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB fixed PRG-RAM bank (battery-backed)</li>
+<li>CPU $8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG-ROM bank, fixed to last bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR-ROM/RAM bank</li>
+<li>PPU $2000-$23FF: 1 KiB switchable CIRAM bank</li>
+<li>PPU $2400-$27FF: 1 KiB switchable CIRAM bank</li>
+<li>PPU $2800-$2BFF: 1 KiB switchable CIRAM bank</li>
+<li>PPU $2C00-$2FFF: 1 KiB switchable CIRAM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>The VRC4 clone's A0 and A1 inputs are connected to CPU A10 and A11, respectively. Subaddresses $000/$001/$002/$003 therefore become $000/$400/$800/$C00. The VRC4's External Select at $9C00 (pin 18) is used to select the third PRG-ROM bank and the CIRAM bank for all four nametables.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="VRC4_registers">VRC4 registers</h2></div>
+<ul><li>PRG-ROM select #0 ($8000, write)</li>
+<li>PRG-ROM select #1 ($A000, write)</li>
+<li>CHR Select Low/High ($B000-$EFFF, write)</li>
+<li>IRQ Control ($F000-$FFFF, write)</li></ul>
+<p>These registers function identically to a normal <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>. Note that the game uses 512 KiB of CHR-ROM, which even the original VRC4 supported. The IRQ seems to occur one M2 cycle later than on an original VRC4.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_select_#2_($9C00,_write)"><span id="PRG-ROM_select_.232_.28.249C00.2C_write.29"></span>PRG-ROM select #2 ($9C00, write)</h2></div>
+<pre>Mask: $9C04
+
+D~7654 3210
+  ---------
+  ...P PPPP
+     | ||||
+     +-++++- Select 8 KiB PRG bank at $C000-$DFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CIRAM_select_($9C0C-$9C0F,_write)"><span id="CIRAM_select_.28.249C0C-.249C0F.2C_write.29"></span>CIRAM select ($9C0C-$9C0F, write)</h2></div>
+<pre>Mask: $9C07
+
+D~7654 3210
+  ---------
+  .... ...N
+          +- Select 1 KiB CIRAM bank
+
+$9C0C: Select 1 KiB CIRAM bank at PPU $2000-$23FF
+$9C0D: Select 1 KiB CIRAM bank at PPU $2400-$27FF
+$9C0E: Select 1 KiB CIRAM bank at PPU $2800-$2BFF
+$9C0F: Select 1 KiB CIRAM bank at PPU $2C00-$2FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-RAM_Bank_Selection">CHR-RAM Bank Selection</h2></div>
+<p>The game writes, via the PPU, to specific CHR banks in order to select both which and how many CHR banks are mapped to RAM instead of ROM. Writes to CHR ROM in multiples of 1 KiB:
+</p>
+<pre>CHRB~[. 1Z.D L.L.]
+        || | | |
+        |+-|-+-+---------------- Select first bank and size of CHR RAM:
+        || |                      $80 = $028-$02B, $128-$12B
+        || |                      $82 = $000-$003, $100-$103
+        || |                      $88 = $04C-$04F, $14C-$14F
+        || |                      $8A = $064-$067, $164-$167
+        || |                      $C0 = $046-$047, $146-$147
+        || |                      $C2 = $07C-$07D, $17C-$17D
+        || |                      $C8 = $004-$005, $104-$105
+        || |                      $CA = only CHR ROM
+        || +-------------------- If 1, ignore above and always enable CHR ROM / disable CHR RAM
+        |+---------------------- Number of adjacent banks of CHR RAM, 0=four, 1=two
+        +----------------------- Must be 1 
+Power-on value: $80
+</pre>
+<p>The meanings are identical to <a href="../item/mapper__ines-mapper-195.html" title="INES Mapper 195">INES Mapper 195</a> except for value $C8. The game uses different banks as CHR-RAM for different game situations, so the CHR-RAM Bank Selection feature must be emulated. Unlike Mapper 195, since there are only 2 KiB of CHR-RAM mounted on the circuit board, the 4 KiB settings cause CHR-RAM to be mirrored once, and all settings mapping the same 2 KiB of CHR-RAM.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19041">Discussion with PCB pictures</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-253.html">INES Mapper 253</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/mapper__ines-mapper-195.html">INES Mapper 195</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-543.html">≪ 前: NES 2.0 Mapper 543</a></span><span><a href="../item/mapper__nes-2-0-mapper-545.html">次: NES 2.0 Mapper 545 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

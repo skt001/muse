@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>French NES RGB output pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ French NES RGB output pinout</div>
+</header>
+<h1>French NES RGB output pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/French_NES_RGB_output_pinout">French NES RGB output pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-13T13:52:12Z（rev 23125）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">French NES RGB output pinout</div>
+<h2>説明</h2>
+<p>Uniquely, the French NES contained a PAL-to-RGB conversion chip in the metal box and no RF nor composite output.
+</p><p>This is the view of the back of the console:
+</p>
+<pre>            UP                DOWN
+                  +-----\
+Composite Sync &lt;- | F  A | -&gt; Mono audio
+          Blue &lt;- | G  B | -- Ground
+         Green &lt;- | H  C | -- Ground
+           Red &lt;- | I  D | -- Ground
+SCART "SELECT" &lt;- | J  E | -&gt; SCART "STATUS"
+                  +-----/
+</pre>
+<p>SCART pin 16 "Select" means the video is encoded as RGB. Here it's 5V via a 100Ω resistor.
+</p><p>SCART pin 8 "Status" high requests displaying the video from this connector. Here it's 12V via a half-wave rectifier, 1kΩ resistor, and shunt zener.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__family-noraebang-karaoke-pinout.html">≪ 前: Family Noraebang Karaoke pinout</a></span><span><a href="../item/hardware__fukutake-study-box.html">次: Fukutake Study Box ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

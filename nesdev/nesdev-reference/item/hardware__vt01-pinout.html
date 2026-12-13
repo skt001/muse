@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VT01 Pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ VT01 Pinout</div>
+</header>
+<h1>VT01 Pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VT01_Pinout">VT01 Pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-27T19:07:31Z（rev 22157）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VT01 Pinout</div>
+<h2>説明</h2>
+<pre>                                        _____
+                                       / 103 \ -&gt; CPU A6
+                               GND -- / 1 102 \ &lt;&gt; CPU D7
+                                     /     101 \ -&gt; CPU A7
+                          CPU D6 &lt;&gt; / 2     100 \ -&gt; CPU A11
+                         CPU A5 &lt;- / 3        99 \ -&gt; CPU A8
+                        CPU D5 &lt;&gt; / 4          98 \ -&gt; CPU A13
+                       CPU A4 &lt;- / 5            97 \ -&gt; CPU A9
+                      CPU D4 &lt;&gt; / 6              96 \ -&gt; CPU A12
+                     CPU A3 &lt;- / 7                95 \ -&gt; CPU A10
+                    CPU D3 &lt;&gt; / 8                  94 \ &lt;- CPU Clock (1.8MHz)
+                   CPU A2 &lt;- / 9                    93 \ -&gt; CPU A11
+                  CPU D2 &lt;&gt; / 10                     92 \ ?? DIVF
+                    GND -- / 11                       91 \ -- VCC
+                   VCC -- / 12                         90 \ -&gt; Audio
+                  VCC -- / 13                           89 \ &lt;- TFT LCD Select
+              CPU A1 &lt;- / 14                             88 \ -&gt; Toggle Enable for LCD source driver
+             CPU D1 &lt;&gt; / 15                               87 \ -&gt; LCD Blue
+            CPU A0 &lt;- / 16                                 86 \ -&gt; LCD Green
+           CPU D0 &lt;&gt; / 17                                   85 \ -&gt; LCD Vertical Start Pulse
+         CPU R/W &lt;- / 18                                     84 \ -&gt; LCD /OE
+        /ROMSEL &lt;- / 19                                       83 \ -&gt; LCD Red
+          /IRQ -&gt; / 20                                         82 \ -&gt; STH
+      PPU R/W &lt;- / 21                                           81 \ -&gt; CPH1
+                /                                                80 \ -&gt; CPH2
+        GND -- / 22                                               79 \ -&gt; CPH3
+              /                                                    78 \ -- VCC
+ Video /OE -&gt; \ 23                                                  77 \ -- GND
+    CPU A15 &lt;- \ 24                                                  76 \ -- GND
+    IVAB A10 -&gt; \ 25                                                     \
+        Power &lt;- \ 26                                                 75 / &lt;- JOYAM
+        PPU A6 &lt;- \ 27                                               74 / ?? CPU47 
+         PPU A7 &lt;- \ 28                                             73 / &lt;- JOYRTA
+          PPU A5 &lt;- \ 29                                           72 / -&gt; IO1
+           PPU A8 &lt;- \ 30                                         71 / &lt;- JOYDNA
+               GND -- \ 31                                       70 / &lt;- JOYLFA
+             PPU A4 &lt;- \ 32                                     69 / &lt;- JOYUPA
+              PPU A9 &lt;- \ 33                                   68 / &lt;- $4016.1
+               PPU A3 &lt;- \ 34                                 67 / &lt;- JOYST
+               PPU A10 &lt;- \ 35                               66 / ?? CUP46
+                 PPU A2 &lt;- \ 36                             65 / &lt;- JOYSE
+                 PPU A11 &lt;- \ 37                           64 / &lt;- JOYBM
+                   PPU A1 &lt;- \ 38                         63 / -&gt; Clock Crystal Output
+                   PPU A12 &lt;- \ 39                       62 / &lt;- Clock Crystal Input
+                     PPU A0 &lt;- \ 40                     61 / &lt;- /RST
+                         VCC -- \ 41                   60 / &lt;- TEST
+                    EXROM /CS -&gt; \ 42                 59 / -- VCC
+                        PPU D0 &lt;&gt; \ 43               58 / -&gt; Video
+                         PPU D7 &lt;&gt; \ 44             57 / &lt;- REG1
+                          PPU D1 &lt;&gt; \ 45           56 / &lt;- REG0
+                           PPU D6 &lt;&gt; \ 46         55 / &lt;&gt; PPU D4
+                            JOYSEL -&gt; \ 47       54 / &lt;&gt; PPU D3
+                              LCDGD -&gt; \ 48     53 / &lt;&gt; PPU D5
+                                VCOM -&gt; \ 49   52 / &lt;&gt; PPU D2
+                                  Q2H -&gt; \ 50 51 / -- GND
+                                          -------
+</pre>
+<ul><li>IVAB A10: Internal Video Address A10</li>
+<li>Power: Power On signal, default high, low if $2001(D6)=1 or no any pushed for 5 minutes</li>
+<li>LCDGD: Clock input for gate driver of TFT LCD Driver.</li>
+<li>VCOM: Common electrode voltage control of TFT LCD Driver</li>
+<li>Q2H: Video input rotation control of TFT LCD Driver</li>
+<li>REGx: Region Selector. All 0 = NTSC; All 1 = PAL</li>
+<li>CPHx: Sampling and shift clock for source driver of TFT LCD Driver</li>
+<li>STH: Start pulse for source driver of TFT LCD Driver</li></ul>
+<p>Based on <a rel="nofollow" class="external free" href="http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT01%20Data%20Sheet%20RevisionA2_ENG_.pdf">http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT01%20Data%20Sheet%20RevisionA2_ENG_.pdf</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__v7021-pinout.html">≪ 前: V7021 pinout</a></span><span><a href="../item/hardware__vt02-vt03-pinout.html">次: VT02 / VT03 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

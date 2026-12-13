@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC1 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC1</div>
+</header>
+<h1>VRC1 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC1">VRC1</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-01-26T16:29:22Z（rev 12313）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC1</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>VRC1</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Konami
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=75">6 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>JF-20, JF-22, 4036, 302114A, 350459
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__vrc1-pinout.html" title="VRC1 pinout">VRC1 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>none
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>4K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__vrc1.html" class="mw-redirect" title="INES Mapper 075">075</a>
+</td></tr></tbody></table>
+</div>
+<p>The Konami VRC1 is an <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a>. The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format assigns <b>mapper 75</b> to VRC1.
+</p><p>The VRC1 was used in several Famicom games released by Konami and Jaleco:
+</p>
+<ul><li><i>Exciting Boxing</i></li>
+<li><i>Ganbare Goemon! Karakuri Douchuu</i></li>
+<li><i>Jajamaru Ninpouchou</i></li>
+<li><i>King Kong 2: Ikari no Megaton Punch</i></li>
+<li><i>Moero!! Junior Basket: Two on Two</i></li>
+<li><i>Tetsuwan Atom</i></li></ul>
+
+
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$0FFF: 4 KiB switchable CHR bank</li>
+<li>PPU $1000-$1FFF: 4 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_0_($8000-$8FFF)"><span id="PRG_Select_0_.28.248000-.248FFF.29"></span>PRG Select 0 ($8000-$8FFF)</h3></div>
+<pre>7  bit  0
+---------
+.... PPPP
+     ||||
+     ++++- Select 8 KB PRG ROM at $8000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_1_($A000-$AFFF)"><span id="PRG_Select_1_.28.24A000-.24AFFF.29"></span>PRG Select 1 ($A000-$AFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... PPPP
+     ||||
+     ++++- Select 8 KB PRG ROM at $A000
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_2_($C000-$CFFF)"><span id="PRG_Select_2_.28.24C000-.24CFFF.29"></span>PRG Select 2 ($C000-$CFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... PPPP
+     ||||
+     ++++- Select 8 KB PRG ROM at $C000
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_Control,_CHR_bits_($9000-$9FFF)"><span id="Mirroring_Control.2C_CHR_bits_.28.249000-.249FFF.29"></span>Mirroring Control, CHR bits ($9000-$9FFF)</h3></div>
+<pre>7  bit  0
+---------
+.... .BAM
+      |||
+      ||+- <a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a>  (0: Vertical; 1: Horizontal)
+      |+-- High Bit of 4 KB CHR bank at PPU $0000
+      +--- High Bit of 4 KB CHR bank at PPU $1000
+</pre>
+<p>The mirroring bit is ignored if the cartridge is wired for 4-screen VRAM, as is typical for <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a> games using the VRC1.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_0_($E000-$EFFF)"><span id="CHR_Select_0_.28.24E000-.24EFFF.29"></span>CHR Select 0 ($E000-$EFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... CCCC
+     ||||
+     ++++- Low 4 bits of 4 KB CHR bank at PPU $0000
+</pre>
+<p>These bits combined with bit 1 of $9000 make a 5-bit CHR selection.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_1_($F000-$FFFF)"><span id="CHR_Select_1_.28.24F000-.24FFFF.29"></span>CHR Select 1 ($F000-$FFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... CCCC
+     ||||
+     ++++- Low 4 bits of 4 KB CHR bank at PPU $1000
+</pre>
+<p>These bits combined with bit 2 of $9000 make a 5-bit CHR selection.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">Disch's Mapper Notes</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc1-pinout.html">VRC1 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__uxrom.html">≪ 前: UxROM</a></span><span><a href="../item/mapper__vrc1-pinout.html">次: VRC1 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

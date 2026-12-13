@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 332 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 332</div>
+</header>
+<h1>NES 2.0 Mapper 332 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_332">NES 2.0 Mapper 332</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-01-09T14:43:03Z（rev 7853）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 332</div>
+<h2>説明</h2>
+<p><b>NES 2.0 mapper 332</b> is used for the <i>Super 40-in-1</i> and <i>Super 500-in-1</i> multicarts. Its UNIF board name is <b>BMC-WS</b>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG/Mirroring_Register_($6000)"><span id="PRG.2FMirroring_Register_.28.246000.29"></span>PRG/Mirroring Register ($6000)</h2></div>
+<pre>Mask: probably $E001
+
+D~7654 3210
+  ---------
+  .H.M BPPp
+   | | |+++- PRG A14..A16 for CPU $8000-$BFFF and $C000-$FFFF
+   | | +---- Select PRG A14 Mode
+   | |        0: PRG A14=CPU A14 (NROM-256)
+   | |        1: PRG A14=p (NROM-128)
+   | +------ Select nametable mirroring mode
+   |          0: Vertical
+   |          1: Horizontal
+   +-------- Select PRG A17 and CHR A16
+Reset value: $00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR/Solder_Pad_Register_($6001)"><span id="CHR.2FSolder_Pad_Register_.28.246001.29"></span>CHR/Solder Pad Register ($6001)</h2></div>
+<pre>Mask: probably $E001
+
+D~7654 3210
+  ---------
+  DDMM .Cdc
+  ||||  |++- CHR A13..A14 for PPU $0000-$1FFF if MM=11
+  ||||  +--- CHR A15
+  ||++------ 00: CNROM-256 mode: CHR A13..A14 from CNROM latch
+  ||         10: CNROM-128 mode: CHR A13 from CNROM latch, CHR A14 from d
+  ||         11: NROM mode: CHR A13..A14 from dc
+  ++-------- Solder pad check
+Reset value: $00
+</pre>
+<p>The solder pads connect the latch output directly to PRG-ROM /CE. The menu code, executing from RAM, sets either bit to check whether CPU $8000-$FFFF now returns open bus, and selects a menu with different game counts depending on the result.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CNROM_latch_($8000-$FFFF)"><span id="CNROM_latch_.28.248000-.24FFFF.29"></span>CNROM latch ($8000-$FFFF)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... ..CC
+         ++- CHR A13..A14 for PPU $0000-$1FFF if MM=00
+Reset value: $00
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-331.html">≪ 前: NES 2.0 Mapper 331</a></span><span><a href="../item/mapper__nes-2-0-mapper-333.html">次: NES 2.0 Mapper 333 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

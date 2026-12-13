@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 165 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 165</div>
+</header>
+<h1>INES Mapper 165 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_165">INES Mapper 165</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2012-08-29T04:43:00Z（rev 5217）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 165</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 165          =
+ ========================
+ 
+ 
+ Example Games:
+ --------------------------
+ Fire Emblem (Unl)  (some weird ?Chinese? pirate version)
+ 
+ 
+ Notes:
+ ---------------------------
+ This mapper is a strange MMC2+MMC3 hybrid.  Register style, PRG, mirroring, ?and even IRQs? of MMC3, with the
+ CHR swapping and CHR latch functionality of MMC2.
+ 
+ There is 4k CHR-RAM in addition to any CHR-ROM present.
+ 
+ For details on <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, see <a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">mapper 004</a>.  For details on <a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a>, see <a href="../item/mapper__mmc2.html" class="mw-redirect" title="INES Mapper 009">mapper 009</a>.  Both will be referenced heavily
+ in this doc.
+ 
+ 
+ Operation:
+ ---------------------------
+ Register layout, PRG Setup, SRAM enabling, Mirroring, all function as they do on your vanilla MMC3.
+ 
+ The CHR Regs (R:0 - R:5) are used in MMC2 style:
+ 
+ 
+ CHR Setup:
+       $0000   $0400   $0800   $0C00   $1000   $1400   $1800   $1C00 
+     +-------------------------------+-------------------------------+
+     |      &lt;&lt;R:0&gt;&gt; or &lt;&lt;R:1&gt;&gt;       |      &lt;&lt;R:2&gt;&gt; or &lt;&lt;R:4&gt;&gt;       |
+     +-------------------------------+-------------------------------+
+ 
+ The same latches that exist on MMC2 exist on this mapper as well, and determine the appropriate reg.
+ 
+ CHR page 0 is CHR-RAM, other pages are CHR-ROM.
+ 
+ 
+ Notes:
+ ---------------------------
+ 
+ This game specifically will read ppu$xFD0 or ppu$xFE0 via $2007 to manually toggle the latch (specifically,
+ to swap in the CHR-RAM page).  Failure to emulate this method of MMC2 latch toggling will result in garbled
+ graphics.
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-164.html">≪ 前: INES Mapper 164</a></span><span><a href="../item/mapper__ines-mapper-167.html">次: INES Mapper 167 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

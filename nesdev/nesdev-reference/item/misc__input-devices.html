@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input devices | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Input devices</div>
+</header>
+<h1>Input devices <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Input_devices">Input devices</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-23T22:32:59Z（rev 24498）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Input devices</div>
+<h2>説明</h2>
+<p>The NES has two <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">general-purpose controller ports</a> on the front of the console, as well as a (rarely used) <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="NES expansion port pinout">48-pin expansion port</a> underneath.
+</p><p>The Famicom's standard controllers are hardwired to the front of the unit, and a special <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="Famicom expansion port pinout">15-pin expansion port</a> is commonly used for third-party controllers. The AV Famicom, however, features detachable controllers using the same ports as the NES.
+</p><p>The NES and Famicom have a set of I/O ports used for controllers and other peripherals, consisting of the following:
+</p>
+<ul><li>One output port, 3 bits wide, accessible by writing the bottom 3 bits of $4016.
+<ul><li>The values latched by $4016/write appear on the <a href="../item/cpu__cpu-pinout.html" class="mw-redirect" title="CPU pin out and signal description">OUT0-OUT2</a> output pins of the 2A03/07, where OUT0 is routed to the controller ports and OUT0-OUT2 to the expansion port on the NES.</li></ul></li>
+<li>Two input ports, each 5 bits wide, accessible by reading the bottom 5 bits of $4016 and $4017. Reading $4016 and $4017 activates the <a href="../item/cpu__cpu-pinout.html" class="mw-redirect" title="CPU pin out and signal description">/OE1 and /OE2</a> signals, respectively, which are routed to the controller ports and the expansion port.
+<ul><li>On the NES, only D0, D3, and D4 are connected to both controller ports, while all of D0-D4 are connected to the expansion port.</li>
+<li>On the original Famicom, the two ports differ: $4016 D0 and D2 and $4017 D0 are permanently connected to both controllers, while $4016 D1 and all of $4017's D0-D4 are connected to the expansion port.</li>
+<li>On the AV Famicom, only D0 is connected to the controller ports. The expansion port is unchanged.</li></ul></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Programmer&#x27;s_reference"><span id="Programmer.27s_reference"></span>Programmer's reference</h2></div>
+<ul><li><a href="../item/controller__controller-reading.html" title="Controller reading">Controller reading</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<ul><li><a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">Controller port pinout</a></li>
+<li>Controllers
+<ul><li><b>NES <a href="../item/controller__standard-controller.html" title="Standard controller">Standard controller</a></b></li>
+<li><a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a> (also see <a href="../item/controller__arkanoid-ii-prototype-controller.html" title="Arkanoid II prototype controller">prototype version</a>)</li>
+<li><a href="../item/controller__bandai-hyper-shot.html" title="Bandai Hyper Shot">Bandai Hyper Shot</a></li>
+<li><a href="../item/controller__coconuts-japan-pachinko-controller.html" class="mw-redirect" title="Coconuts Pachinko">Coconuts Pachinko</a></li>
+<li><a href="../item/controller__doremikko-keyboard.html" title="Doremikko Keyboard">Doremikko Keyboard</a></li>
+<li><a href="../item/controller__exciting-boxing-punching-bag.html" title="Exciting Boxing Punching Bag">Exciting Boxing Punching Bag</a></li>
+<li><a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a></li>
+<li><a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score, NES Satellite</a> 4-player adapters</li>
+<li><a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Hori 4 Players Adapter">Hori 4 Players Adapter</a> for Famicom</li>
+<li><a href="../item/controller__jissen-mahjong-controller.html" title="Jissen Mahjong controller">Jissen Mahjong controller</a></li>
+<li><a href="../item/controller__konami-hyper-shot.html" title="Konami Hyper Shot">Konami Hyper Shot</a></li>
+<li><a href="../item/controller__miracle-piano.html" title="Miracle Piano">Miracle Piano</a></li>
+<li><a href="../item/controller__mouse.html" title="Mouse">Mouse</a> (SNES Mouse, Subor Mouse, Hori Track, etc.)</li>
+<li><a href="../item/controller__oeka-kids-tablet.html" title="Oeka Kids tablet">Oeka Kids tablet</a></li>
+<li><a href="../item/controller__partytap.html" title="Partytap">Partytap</a></li>
+<li><a href="https://www.nesdev.org/w/index.php?title=Power_Glove&amp;action=edit&amp;redlink=1" class="new" title="Power Glove (page does not exist)">Power Glove</a></li>
+<li><a href="../item/controller__power-pad.html" title="Power Pad">Power Pad, Family Trainer, Pokkun Moguraa Tap-tap</a> mats</li>
+<li><a href="https://www.nesdev.org/w/index.php?title=RacerMate_Bicycle&amp;action=edit&amp;redlink=1" class="new" title="RacerMate Bicycle (page does not exist)">RacerMate Bicycle</a></li>
+<li><a href="../item/controller__snes-controller.html" title="SNES controller">SNES controller</a></li>
+<li><a href="../item/controller__top-rider-bike.html" title="Top Rider Bike">Top Rider Bike</a></li>
+<li><a href="https://www.nesdev.org/w/index.php?title=U-Force&amp;action=edit&amp;redlink=1" class="new" title="U-Force (page does not exist)">U-Force</a></li>
+<li><a href="../item/controller__virtual-boy-controller.html" title="Virtual Boy controller">Virtual Boy controller</a></li>
+<li><a href="../item/controller__zapper.html" title="Zapper">Zapper</a> lightgun</li></ul></li>
+<li><a href="../item/controller__infrared-controllers.html" title="Infrared controllers">Infrared controllers</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Other_I/O_devices"><span id="Other_I.2FO_devices"></span>Other I/O devices</h2></div>
+<ul><li><a href="../item/misc__famicom-3d-system.html" class="mw-redirect" title="Famicom 3D glasses">Famicom 3D glasses</a></li>
+<li><a href="../item/fileformat__family-basic-data-recorder.html" title="Family BASIC Data Recorder">Family BASIC Data Recorder</a></li>
+<li><a href="../item/controller__r-o-b.html" title="R.O.B.">R.O.B.</a></li>
+<li><a href="../item/hardware__battle-box.html" title="Battle Box">Battle Box</a></li>
+<li><a href="../item/fileformat__turbo-file.html" title="Turbo File">Turbo File</a></li>
+<li><a href="../item/controller__barcode-battler.html" title="Barcode Battler">Barcode Battler</a></li>
+<li><a href="../item/controller__tv-net-controller.html" title="TV-NET controller">TV-NET controller</a></li>
+<li><a href="../item/controller__tv-net-rank-2-controller.html" title="TV-NET Rank 2 controller">TV-NET Rank 2 controller</a></li>
+<li><a href="../item/controller__fam-net-keyboard.html" title="FAM-NET Keyboard">FAM-NET Keyboard</a></li>
+<li><a href="../item/misc__family-computer-network-adapter.html" title="Family Computer Network Adapter">Family Computer Network Adapter</a></li>
+<li><a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network System controller</a></li>
+<li><a href="../item/controller__super-famicom-ntt-data-keypad.html" title="Super Famicom NTT Data Keypad">Super Famicom NTT Data Keypad</a></li>
+<li><a href="../item/misc__namco-serial-checker-interface.html" title="Namco Serial Checker Interface">Namco Serial Checker Interface</a></li>
+<li><a href="../item/misc__namco-ipl-interface.html" title="Namco IPL Interface">Namco IPL Interface</a></li>
+<li><a href="../item/misc__sunsoft-disk-control-interface.html" title="Sunsoft Disk Control Interface">Sunsoft Disk Control Interface</a></li>
+<li><a href="../item/controller__port-test-controller.html" title="Port test controller">Port test controller</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Usage_of_port_pins_by_hardware_type">Usage of port pins by hardware type</h2></div>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="text-align: left;">type
+</td>
+<th colspan="3" style="border-left: 2px solid black;">output
+</th>
+<th colspan="6" style="border-left: 2px solid black;">Joypad 1
+</th>
+<th colspan="6" style="border-left: 2px solid black;">Joypad 2
+</th>
+<th style="border-left: 2px solid black;">audio output
+</th></tr>
+<tr>
+<td style="text-align: left;">signal
+</td>
+<th style="border-left: 2px solid black;">OUT2
+</th>
+<th>OUT1
+</th>
+<th>OUT0
+</th>
+<th style="border-left: 2px solid black;">/OE1
+</th>
+<th style="border-left: 2px solid gray;">D4
+</th>
+<th>D3
+</th>
+<th>D2
+</th>
+<th>D1
+</th>
+<th>D0
+</th>
+<th style="border-left: 2px solid black;">/OE2
+</th>
+<th style="border-left: 2px solid gray;">D4
+</th>
+<th>D3
+</th>
+<th>D2
+</th>
+<th>D1
+</th>
+<th>D0
+</th>
+<th style="border-left: 2px solid black;">AUDIO
+</th></tr>
+<tr>
+<td>access method
+</td>
+<td colspan="3" style="text-align: center; border-left: 2px solid black;">write $4016
+</td>
+<td style="border-left: 2px solid black;"><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</td>
+<td colspan="5" style="text-align: center; border-left: 2px solid gray;">read $4016
+</td>
+<td style="border-left: 2px solid black;"><sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</td>
+<td colspan="5" style="text-align: center; border-left: 2px solid gray;">read $4017
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<th style="text-align: left; border-top: 2px solid black;">available on these ports
+</th>
+<th colspan="3" style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th colspan="5" style="border-left: 2px solid gray; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th colspan="5" style="border-left: 2px solid gray; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th></tr>
+<tr>
+<td>Controller port 1 (AV Famicom)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td>Controller port 1 (Famicom (internal))
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">Controller port</a> 1 (NES)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td>Controller port 2 (AV Famicom)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td>Controller port 2 (Famicom (internal))
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>D2
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">Controller port</a> 2 (NES)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/hardware__expansion-port.html#Famicom" title="Expansion port">Expansion port</a> (Famicom)
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black; text-align: center;">AUDIO
+</td></tr>
+<tr>
+<td><a href="../item/hardware__expansion-port.html#NES" title="Expansion port">Expansion port</a> (NES)
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black; text-align: center;">AUDIO
+</td></tr>
+<tr>
+<th style="text-align: left; border-top: 2px solid black;">used by these devices
+</th>
+<th colspan="3" style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th colspan="5" style="border-left: 2px solid gray; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th>
+<th colspan="5" style="border-left: 2px solid gray; border-top: 2px solid black;">
+</th>
+<th style="border-left: 2px solid black; border-top: 2px solid black;">
+</th></tr>
+<tr>
+<td><a href="../item/controller__standard-controller.html" title="Standard controller">Controller</a> (port 1)<sup id="cite_ref-port_3-0" class="reference"><a href="#cite_note-port-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__standard-controller.html" title="Standard controller">Controller</a> (port 2)<sup id="cite_ref-port_3-1" class="reference"><a href="#cite_note-port-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__standard-controller.html" title="Standard controller">Controller</a> (Famicom controller 2)<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>D2
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__standard-controller.html" title="Standard controller">Controller</a> (expansion port)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black; text-align: center;">AUDIO<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a> (port 2)<sup id="cite_ref-port_3-2" class="reference"><a href="#cite_note-port-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a> (expansion port)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__arkanoid-controller.html#Arkanoid_II_expansion_port" title="Arkanoid controller">Arkanoid II controller</a> (2 controllers)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__bandai-hyper-shot.html" title="Bandai Hyper Shot">Bandai Hyper Shot</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black; text-align: center;">AUDIO
+</td></tr>
+<tr>
+<td><a href="../item/controller__exciting-boxing-punching-bag.html" title="Exciting Boxing Punching Bag">Exciting Boxing Punching Bag</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>OUT1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__fam-net-keyboard.html" title="FAM-NET Keyboard">FAM-NET Keyboard</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__power-pad.html#Family_Trainer_Mat" title="Power Pad">Family Trainer Mat</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/misc__famicom-3d-system.html" title="Famicom 3D System">Famicom 3D System</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>OUT1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network System controller</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td>Four player adapter (<a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a>)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td>Four player adapter (<a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Hori 4 Players Adapter</a>)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__hori-track.html" title="Hori Track">Hori Track</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__jissen-mahjong-controller.html" title="Jissen Mahjong controller">Jissen Mahjong controller</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__konami-hyper-shot.html" title="Konami Hyper Shot">Konami Hyper Shot</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__oeka-kids-tablet.html" title="Oeka Kids tablet">Oeka Kids tablet</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__coconuts-japan-pachinko-controller.html" title="Coconuts Japan Pachinko Controller">Pachinko controller</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__partytap.html" class="mw-redirect" title="Party Tap">Party Tap</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__power-pad.html#Family_Trainer_Mat" title="Power Pad">Pokkun Moguraa Tap-tap Mat</a>
+</td>
+<td style="border-left: 2px solid black;">OUT2
+</td>
+<td>OUT1
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>D2
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__power-pad.html" title="Power Pad">Power Pad</a> (port 2)<sup id="cite_ref-port_3-3" class="reference"><a href="#cite_note-port-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__port-test-controller.html" title="Port test controller">Port test controller</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">/OE2
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__tv-net-controller.html" title="TV-NET controller">TV-NET controller</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__tv-net-rank-2-controller.html" title="TV-NET Rank 2 controller">TV-NET Rank 2 controller</a>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D1
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__zapper.html" title="Zapper">Zapper</a> (port 2)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr>
+<tr>
+<td><a href="../item/controller__zapper.html" title="Zapper">Zapper</a> (expansion port)
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">D4
+</td>
+<td>D3
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black; text-align: center;"><sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><a href="../item/controller__zapper.html" title="Zapper">Zapper</a> (Vs. System) (port 1)<sup id="cite_ref-port_3-4" class="reference"><a href="#cite_note-port-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td>
+</td>
+<td>OUT0
+</td>
+<td style="border-left: 2px solid black;">/OE1
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>D0
+</td>
+<td style="border-left: 2px solid black;">
+</td>
+<td style="border-left: 2px solid gray;">
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="border-left: 2px solid black;">
+</td></tr></tbody></table>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">/OE1 is activated by reading $4016.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text">/OE2 is activated by reading $4017.</span>
+</li>
+<li id="cite_note-port-3"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-port_3-0">3.0</a></sup> <sup><a href="#cite_ref-port_3-1">3.1</a></sup> <sup><a href="#cite_ref-port_3-2">3.2</a></sup> <sup><a href="#cite_ref-port_3-3">3.3</a></sup> <sup><a href="#cite_ref-port_3-4">3.4</a></sup></span> <span class="reference-text">Controllers using NES ports can be plugged into either port, using that port's /OE and data lines. However, games may expect a controller to only be in a specific port.</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text">The Famicom controller 2 has a microphone that sends audio input over $4016 D2. This is not affected by OUT0 nor /OE2.</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text">A Famicom expansion controller may connect the audio output signal to a headphone jack (for example: IQ502 joypad).</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text">The Casel Zapper plays audio when the trigger is pulled, but this is done entirely by the controller independent of the console's audio out.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/cpu__cpu-pinout.html">CPU pinout</a></li>
+<li><a href="../item/controller__controller-reading.html">Controller reading</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+<li><a href="../item/controller__arkanoid-ii-prototype-controller.html">Arkanoid II prototype controller</a></li>
+<li><a href="../item/controller__bandai-hyper-shot.html">Bandai Hyper Shot</a></li>
+<li><a href="../item/controller__coconuts-japan-pachinko-controller.html">Coconuts Japan Pachinko Controller</a></li>
+<li><a href="../item/controller__doremikko-keyboard.html">Doremikko Keyboard</a></li>
+<li><a href="../item/controller__exciting-boxing-punching-bag.html">Exciting Boxing Punching Bag</a></li>
+<li><a href="../item/controller__family-basic-keyboard.html">Family BASIC Keyboard</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/controller__jissen-mahjong-controller.html">Jissen Mahjong controller</a></li>
+<li><a href="../item/controller__konami-hyper-shot.html">Konami Hyper Shot</a></li>
+<li><a href="../item/controller__miracle-piano.html">Miracle Piano</a></li>
+<li><a href="../item/controller__mouse.html">Mouse</a></li>
+<li><a href="../item/controller__oeka-kids-tablet.html">Oeka Kids tablet</a></li>
+<li><a href="../item/controller__partytap.html">Partytap</a></li>
+<li><a href="../item/controller__power-pad.html">Power Pad</a></li>
+<li><a href="../item/controller__snes-controller.html">SNES controller</a></li>
+<li><a href="../item/controller__top-rider-bike.html">Top Rider Bike</a></li>
+<li><a href="../item/controller__virtual-boy-controller.html">Virtual Boy controller</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__infrared-controllers.html">Infrared controllers</a></li>
+<li><a href="../item/misc__famicom-3d-system.html">Famicom 3D System</a></li>
+<li><a href="../item/fileformat__family-basic-data-recorder.html">Family BASIC Data Recorder</a></li>
+<li><a href="../item/controller__r-o-b.html">R.O.B.</a></li>
+<li><a href="../item/hardware__battle-box.html">Battle Box</a></li>
+<li><a href="../item/fileformat__turbo-file.html">Turbo File</a></li>
+<li><a href="../item/controller__barcode-battler.html">Barcode Battler</a></li>
+<li><a href="../item/controller__tv-net-controller.html">TV-NET controller</a></li>
+<li><a href="../item/controller__tv-net-rank-2-controller.html">TV-NET Rank 2 controller</a></li>
+<li><a href="../item/controller__fam-net-keyboard.html">FAM-NET Keyboard</a></li>
+<li><a href="../item/misc__family-computer-network-adapter.html">Family Computer Network Adapter</a></li>
+<li><a href="../item/controller__famicom-network-controller.html">Famicom Network Controller</a></li>
+<li><a href="../item/controller__super-famicom-ntt-data-keypad.html">Super Famicom NTT Data Keypad</a></li>
+<li><a href="../item/misc__namco-serial-checker-interface.html">Namco Serial Checker Interface</a></li>
+<li><a href="../item/misc__namco-ipl-interface.html">Namco IPL Interface</a></li>
+<li><a href="../item/misc__sunsoft-disk-control-interface.html">Sunsoft Disk Control Interface</a></li>
+<li><a href="../item/controller__port-test-controller.html">Port test controller</a></li>
+<li><a href="../item/controller__hori-track.html">Hori Track</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__identity-table.html">≪ 前: Identity table</a></span><span><a href="../item/misc__installing-cc65.html">次: Installing CC65 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

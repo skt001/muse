@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDS expansion port pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ FDS expansion port pinout</div>
+</header>
+<h1>FDS expansion port pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FDS_expansion_port_pinout">FDS expansion port pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-09T08:41:12Z（rev 24778）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FDS expansion port pinout</div>
+<h2>説明</h2>
+<p>The <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> has an expansion port located at the rear of the RAM adapter, covered by a shutter. (Labelled as <i>Expansion Port B</i> on the Twin Famicom) The unreleased <a href="../item/misc__family-computer-network-adapter.html" title="Family Computer Network Adapter">Famicom Network Adapter</a> was designed to use this port.
+</p><p>A few unlicensed devices are also known to use the port:
+</p>
+<ul><li><i><a href="../item/hardware__iline-pc.html" title="ILine-PC">ILine-PC</a></i> (<i>Iライン-PC</i>) - to connect the FDS to a PC's printer port.</li>
+<li><i>Super Copy System: Hacker Pro Digital</i> - for use with disk copier software of the same name.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Diagram">Diagram</h2></div>
+<p>Open end view of the external connector.
+</p>
+<pre>         -------
+         |  --  \
+  +5V -- | 1||2  | &lt;&gt; EXT6
+ EXT5 &lt;&gt; | 3||4  | &lt;&gt; EXT4
+ EXT3 &lt;&gt; | 5||6  | &lt;&gt; EXT2
+ EXT1 &lt;&gt; | 7||8  | &lt;&gt; EXT0
+SOUND &lt;- | 9||10 | -- GND
+         |  --  /
+         -------
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<ul><li><b>+5V</b> : 5V Power supply from the main voltage regulator.</li>
+<li><b>GND</b> : 0V Power supply.</li>
+<li><b>EXT0..6</b> : Bidirectional - outputs from $4026.D0..D6 and inputs to $4033.D0..D6. (open-collector with 4.7K ohm pull-ups)
+<ul><li>EXT1..2 are altered when $4025.D5 = 0 but its purpose is unknown.</li></ul></li>
+<li><b>SOUND</b> : Analog audio output, after the <a href="../item/apu__fds-audio.html" title="FDS audio">FDS audio</a> is mixed in.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="https://web.archive.org/web/20140920224500/green.ap.teacup.com/junker/119.html">https://web.archive.org/web/20140920224500/green.ap.teacup.com/junker/119.html</a> (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25219">PDF rehosted on forum</a>)</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25882">Forum thread</a>: I2 ILine-PC</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/misc__family-computer-network-adapter.html">Family Computer Network Adapter</a></li>
+<li><a href="../item/hardware__iline-pc.html">ILine-PC</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__fds-ram-adaptor-cable-pinout.html">≪ 前: FDS RAM adaptor cable pinout</a></span><span><a href="../item/hardware__fpa-pal-s01-pinout.html">次: FPA-PAL-S01 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

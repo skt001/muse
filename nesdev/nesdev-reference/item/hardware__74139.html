@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74139 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74139</div>
+</header>
+<h1>74139 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74139">74139</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-22T15:56:52Z（rev 24302）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74139</div>
+<h2>説明</h2>
+<p>The <b>74139</b> (common variants 74LS139, 74HC139) is a dual 2-to-4-line decoder/demultiplexer in the 7400 series.
+Each side of the chip is a decoder with one active low enable from a 2-bit address to four active low signals.
+The two decoders can be wired independently, or a <tt>/Y</tt> from one decoder can be wired to the <tt>/EN</tt> on the other to calculate more complex combinational logic functions.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74139_Pinout">74139 Pinout</h2></div>
+<pre>        .---v---.
+A /EN -o|1    16|-- VCC
+ A S0 --|2    15|o- B /EN
+ A S1 --|3    14|-- B S0
+A /Y0 -o|4    13|-- B S1
+A /Y1 -o|5    12|o- B /Y0
+A /Y2 -o|6    11|o- B /Y1
+A /Y3 -o|7    10|o- B /Y2
+  GND --|8     9|o- B /Y3
+        `-------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>The chip includes two independent decoders.
+</p>
+<ul><li>VCC, GND : power supply</li>
+<li>S0, S1 : select which /Yx line to pull low</li>
+<li>/EN : force all /Yx outputs to be high when this pin is high</li>
+<li>/Y0-/Y3 : output signals</li></ul>
+<table class="tabular" style="text-align:center;">
+<tbody><tr>
+<th colspan="7">Truth Table
+</th></tr>
+<tr>
+<th>/EN</th>
+<th>S1</th>
+<th>S0</th>
+<th>/Y0</th>
+<th>/Y1</th>
+<th>/Y2</th>
+<th>/Y3
+</th></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0
+</td></tr>
+<tr>
+<td>1</td>
+<td>x</td>
+<td>x</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr></tbody></table>
+<p>The NES contains a 74LS139 to produce the <tt>/ROMSEL</tt> signal from <tt>M2</tt> and <tt>A15</tt>, as well as the <tt>/CS</tt> signals for the internal CPU RAM and PPU memory-mapped registers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.datasheetcatalog.com/datasheets_pdf/7/4/H/C/74HC139.shtml">Philips 74HC139 datasheet</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74138.html">≪ 前: 74138</a></span><span><a href="../item/hardware__74153.html">次: 74153 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

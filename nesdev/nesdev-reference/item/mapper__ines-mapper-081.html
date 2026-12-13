@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 081 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 081</div>
+</header>
+<h1>INES Mapper 081 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_081">INES Mapper 081</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-04-27T18:28:53Z（rev 4583）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 081</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>N715021</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>NTDEC
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>N715021
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>64K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">081</a>
+</td></tr></tbody></table>
+</div>
+<p>This mapper is used on exactly one known game: Super Gun from NTDEC. Although the game's bankswitching code seems to suggest two separate data latches at $6000 and $8000-$FFFF (the latter with bus conflicts), the board actually latches the four lowest address bits, and ignores the write to $6000.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$BFFF: 16 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG/CHR_Bank_Select_($8000-$FFFF)"><span id="PRG.2FCHR_Bank_Select_.28.248000-.24FFFF.29"></span>PRG/CHR Bank Select ($8000-$FFFF)</h3></div>
+<pre> CPU address bit#
+1111 1100 0000 0000
+5432 1098 7654 3210
+---- ---- ---- ----
+1... .... .... PPCC
+               ||||
+               ||++------ Select 8 KB CHR ROM bank for PPU $0000-$1FFF
+               ++-------- Select 16 KB PRG ROM bank for CPU $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Related">Related</h2></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=16412">Discussion with PCB images and analysis as well as Kazzo dumping script</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-078.html">≪ 前: INES Mapper 078</a></span><span><a href="../item/mapper__ines-mapper-083.html">次: INES Mapper 083 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mg_setting_parameter_t | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ble-commands.html">BLE コマンド (mgcommands.h)</a> ／ mg_setting_parameter_t</div>
+</header>
+<h1>mg_setting_parameter_t <span class="tag">[BLE コマンド (mgcommands.h)]</span></h1>
+<div class="meta"><strong>分類:</strong> BLE コマンド (mgcommands.h)<br>
+<strong>出典ファイル:</strong> <code>protocols/mgcommands.h</code></div>
+<h2>書式</h2>
+<pre><code>MG_ENUM(uint8_t, mg_setting_parameter_t) {
+  // value: uint8_t MG_SPEC_VERSION (read-only)
+  mg_setting_parameter_spec_version = 0,
+  // Per connection, not persisted: 0 at every new connection.
+  // value: uint8_t bool (0=disabled, 1=enabled)
+  mg_setting_parameter_push_to_talk_enabled = 2,
+  // Enables the device's vibration: the push-to-talk activation buzz, its
+  // other cues and haptic_play (only a bench test skips it; see Haptics).
+  // Only devices with a vibration motor list this; the ptt_buzz_* settings are
+  // listed only where the device honors them.
+  // Per connection, not persisted: 0 at every new connection.
+  // value: uint8_t bool (0=disabled, 1=enabled)
+  mg_setting_parameter_haptics_enabled = 3,
+  // Push-to-talk activation buzz frequency. Persisted on device.
+  // value: uint16_t freq_hz (20-20000 Hz). Default 210.
+  mg_setting_parameter_ptt_buzz_freq_hz = 4,
+  // Push-to-talk activation buzz duration, played for at most
+  // MG_HAPTIC_MAX_ON_MS. Persisted on device.
+  // value: uint16_t duration_ms (1-5000 ms). Default 100.
+  mg_setting_parameter_ptt_buzz_duration_ms = 5,
+  // Push-to-talk activation buzz volume: on an actuator with
+  // mg_haptic_actuator_flag_strength, the strength of every cue the device
+  // plays on its own and of haptic_play's strength 0 (0 = its weakest);
+  // ignored otherwise. Persisted on device.
+  // value: uint8_t volume percent (0-100). Default 80.
+  mg_setting_parameter_ptt_buzz_volume_percent = 6,
+  // Codec for device-initiated capture (push-to-talk turns). Persisted on
+  // device: remembered across connections and reboots; SBC on a fresh device
+  // or after a factory reset (the ESP32's, after any unpair too). Clients still
+  // send their chosen codec at every connect, and get_settings answers the
+  // remembered value.
+  // value: uint8_t mg_data_type_t. Default mg_data_type_audio_sbc.
+  mg_setting_parameter_audio_codec = 7,
+  // Record push-to-talk utterances to the offline queue while no client is
+  // connected. Persisted on device.
+  // value: uint8_t bool (0=disabled, 1=enabled)
+  mg_setting_parameter_audio_queue_enabled = 8,
+  // 9 reserved
+  // Speaker volume for playback (see Audio playback) and device sounds.
+  // Persisted on device. 0 turns the speaker off; any other value turns it on
+  // at that volume. Only devices with a speaker accept it.
+  // value: uint8_t volume percent (0-100)
+  mg_setting_parameter_speaker_volume = 10,
+  // Brightness of the device's status light. Persisted on device. Only
+  // devices with a dimmable status light list it. 0 turns the light off
+  // except for what needs the user's attention (mic capture, setup
+  // confirmation, errors).
+  // value: uint8_t percent (0-100)
+  mg_setting_parameter_led_brightness = 11,
+  // Capture with a lower-power microphone path (e.g. one microphone instead
+  // of a beamformed array) at some cost in quality. Persisted on device.
+  // Only devices with such a path list it.
+  // value: uint8_t bool (0=best quality, 1=low power)
+  mg_setting_parameter_mic_low_power = 12,
+  // Sample rate for device-initiated capture (push-to-talk turns), where the
+  // capture's codec takes it, else 16000.
+  // Talk holds in a call are device-initiated capture too.
+  // Persisted on device: remembered across connections and reboots; 16000 on
+  // a fresh device or after a factory reset (the ESP32's, after any unpair too).
+  // Clients still send their chosen rate at every connect, and get_settings
+  // answers the remembered value. Only
+  // devices that capture at more than one rate list it; a rate the device
+  // doesn't list for any codec gets invalid_value and changes nothing. See
+  // Capture formats.
+  // value: uint16_t sample rate in Hz. Default 16000.
+  mg_setting_parameter_capture_sample_rate = 13,
+  // Bitrate for device-initiated capture where the capture's codec takes a
+  // choice of bitrates (LC3), clamped into the device's range for its codec
+  // and rate. Persisted on device: remembered across connections and
+  // reboots; MG_CAPTURE_DEFAULT_BITRATE_KBPS on a fresh device or after a
+  // factory reset (the ESP32's, after any unpair too). Clients still send their
+  // chosen bitrate at every connect,
+  // and get_settings answers the remembered value. Only devices that
+  // capture at a choice of bitrates list it; a value outside every listed
+  // range gets invalid_value and changes nothing. See Capture formats.
+  // value: uint16_t kb/s. Default 32.
+  mg_setting_parameter_capture_bitrate_kbps = 14,
+  // The vibration actuator (read-only: set_settings refuses it with
+  // invalid_value). Listed with haptics_enabled by devices that implement
+  // haptic_play and haptic_stop (see Haptics).
+  // value: 4 bytes: uint8_t mg_haptic_actuator_t kind, uint8_t
+  // mg_haptic_actuator_flag_t flags, uint8_t min_on_ms (the shortest on step
+  // it renders as a felt pulse; shorter on steps are lengthened to it),
+  // uint8_t strength steps (how many strengths it renders; 0 without the
+  // strength flag).
+  mg_setting_parameter_haptics_actuator = 15,
+  // The link mode (see Link modes). Per connection, ready (1) at every
+  // connect. A client write is the mode it wants for this gadget; a read
+  // returns the effective mode, and the device notifies the setting whenever
+  // its effective mode changes (its own activity starting or ending).
+  // value: uint8_t mg_link_mode_t.
+  mg_setting_parameter_link_mode = 16,
+  // The connection parameters the controller last reported (read-only:
+  // set_settings refuses it with invalid_value). value: 6 bytes: uint16_t
+  // interval (1.25 ms units), uint16_t latency (events), uint16_t
+  // supervision timeout (10 ms units), little-endian; all 0 when the
+  // controller hasn't reported any yet.
+  mg_setting_parameter_link_params = 17,
+  // Who is connected, for the gadget's status page. The
+  // device shows the connected device's name as it reads it itself: the
+  // central's GAP Device Name (0x2A00) over GATT, or a classic link's remote
+  // name. The name is the user's: a device never prints it on a console the
+  // app relays into its logs (NUS); its screen and a USB console may show it.
+  // client_name: reserved; clients don't write it.
+  // A device need not list it; one that does sees nothing written.
+  // value: uint8_t length (0-MG_CLIENT_NAME_MAX), then UTF-8.
+  mg_setting_parameter_client_name = 18,
+  // client_app: per connection, not persisted, empty at every new
+  // connection. A device that takes it lists it in its set_settings typed
+  // list (clients send only listed settings); a client writes it once per
+  // connection after a matching token proof (after request_status if the
+  // device lists no token_proof; a device may refuse it before the proof)
+  // and ignores unsupported. value: uint8_t length, UTF-8 app name
+  // ("Muse app"), uint8_t length, UTF-8 version ("16.0.0.86"), each
+  // 0-MG_CLIENT_APP_FIELD_MAX bytes. Shown as "&lt;app name&gt;: &lt;version&gt;" when
+  // the status row is tapped. client_name and client_app are the owner's
+  // content for get_settings (see mg_command_get_settings).
+  mg_setting_parameter_client_app = 19,
+};</code></pre>
+<h2>説明</h2>
+<p>Other values reserved.</p>
+<h2>値の一覧</h2>
+<table><thead><tr><th>名前</th><th>値</th><th>出典コメント</th></tr></thead><tbody><tr><td><code>mg_setting_parameter_spec_version</code></td><td><code>0</code></td><td><p>value: uint8_t MG_SPEC_VERSION (read-only)</p></td></tr>
+<tr><td><code>mg_setting_parameter_push_to_talk_enabled</code></td><td><code>2</code></td><td><p>Per connection, not persisted: 0 at every new connection. value: uint8_t bool (0=disabled, 1=enabled)</p></td></tr>
+<tr><td><code>mg_setting_parameter_haptics_enabled</code></td><td><code>3</code></td><td><p>Enables the device's vibration: the push-to-talk activation buzz, its other cues and haptic_play (only a bench test skips it; see Haptics). Only devices with a vibration motor list this; the ptt_buzz_* settings are listed only where the device honors them. Per connection, not persisted: 0 at every new connection. value: uint8_t bool (0=disabled, 1=enabled)</p></td></tr>
+<tr><td><code>mg_setting_parameter_ptt_buzz_freq_hz</code></td><td><code>4</code></td><td><p>Push-to-talk activation buzz frequency. Persisted on device. value: uint16_t freq_hz (20-20000 Hz). Default 210.</p></td></tr>
+<tr><td><code>mg_setting_parameter_ptt_buzz_duration_ms</code></td><td><code>5</code></td><td><p>Push-to-talk activation buzz duration, played for at most MG_HAPTIC_MAX_ON_MS. Persisted on device. value: uint16_t duration_ms (1-5000 ms). Default 100.</p></td></tr>
+<tr><td><code>mg_setting_parameter_ptt_buzz_volume_percent</code></td><td><code>6</code></td><td><p>Push-to-talk activation buzz volume: on an actuator with mg_haptic_actuator_flag_strength, the strength of every cue the device plays on its own and of haptic_play's strength 0 (0 = its weakest); ignored otherwise. Persisted on device. value: uint8_t volume percent (0-100). Default 80.</p></td></tr>
+<tr><td><code>mg_setting_parameter_audio_codec</code></td><td><code>7</code></td><td><p>Codec for device-initiated capture (push-to-talk turns). Persisted on device: remembered across connections and reboots; SBC on a fresh device or after a factory reset (the ESP32's, after any unpair too). Clients still send their chosen codec at every connect, and get_settings answers the remembered value. value: uint8_t mg_data_type_t. Default mg_data_type_audio_sbc.</p></td></tr>
+<tr><td><code>mg_setting_parameter_audio_queue_enabled</code></td><td><code>8</code></td><td><p>Record push-to-talk utterances to the offline queue while no client is connected. Persisted on device. value: uint8_t bool (0=disabled, 1=enabled)</p></td></tr>
+<tr><td><code>mg_setting_parameter_speaker_volume</code></td><td><code>10</code></td><td><p>9 reserved Speaker volume for playback (see Audio playback) and device sounds. Persisted on device. 0 turns the speaker off; any other value turns it on at that volume. Only devices with a speaker accept it. value: uint8_t volume percent (0-100)</p></td></tr>
+<tr><td><code>mg_setting_parameter_led_brightness</code></td><td><code>11</code></td><td><p>Brightness of the device's status light. Persisted on device. Only devices with a dimmable status light list it. 0 turns the light off except for what needs the user's attention (mic capture, setup confirmation, errors). value: uint8_t percent (0-100)</p></td></tr>
+<tr><td><code>mg_setting_parameter_mic_low_power</code></td><td><code>12</code></td><td><p>Capture with a lower-power microphone path (e.g. one microphone instead of a beamformed array) at some cost in quality. Persisted on device. Only devices with such a path list it. value: uint8_t bool (0=best quality, 1=low power)</p></td></tr>
+<tr><td><code>mg_setting_parameter_capture_sample_rate</code></td><td><code>13</code></td><td><p>Sample rate for device-initiated capture (push-to-talk turns), where the capture's codec takes it, else 16000. Talk holds in a call are device-initiated capture too. Persisted on device: remembered across connections and reboots; 16000 on a fresh device or after a factory reset (the ESP32's, after any unpair too). Clients still send their chosen rate at every connect, and get_settings answers the remembered value. Only devices that capture at more than one rate list it; a rate the device doesn't list for any codec gets invalid_value and changes nothing. See Capture formats. value: uint16_t sample rate in Hz. Default 16000.</p></td></tr>
+<tr><td><code>mg_setting_parameter_capture_bitrate_kbps</code></td><td><code>14</code></td><td><p>Bitrate for device-initiated capture where the capture's codec takes a choice of bitrates (LC3), clamped into the device's range for its codec and rate. Persisted on device: remembered across connections and reboots; MG_CAPTURE_DEFAULT_BITRATE_KBPS on a fresh device or after a factory reset (the ESP32's, after any unpair too). Clients still send their chosen bitrate at every connect, and get_settings answers the remembered value. Only devices that capture at a choice of bitrates list it; a value outside every listed range gets invalid_value and changes nothing. See Capture formats. value: uint16_t kb/s. Default 32.</p></td></tr>
+<tr><td><code>mg_setting_parameter_haptics_actuator</code></td><td><code>15</code></td><td><p>The vibration actuator (read-only: set_settings refuses it with invalid_value). Listed with haptics_enabled by devices that implement haptic_play and haptic_stop (see Haptics). value: 4 bytes: uint8_t mg_haptic_actuator_t kind, uint8_t mg_haptic_actuator_flag_t flags, uint8_t min_on_ms (the shortest on step it renders as a felt pulse; shorter on steps are lengthened to it), uint8_t strength steps (how many strengths it renders; 0 without the strength flag).</p></td></tr>
+<tr><td><code>mg_setting_parameter_link_mode</code></td><td><code>16</code></td><td><p>The link mode (see Link modes). Per connection, ready (1) at every connect. A client write is the mode it wants for this gadget; a read returns the effective mode, and the device notifies the setting whenever its effective mode changes (its own activity starting or ending). value: uint8_t mg_link_mode_t.</p></td></tr>
+<tr><td><code>mg_setting_parameter_link_params</code></td><td><code>17</code></td><td><p>The connection parameters the controller last reported (read-only: set_settings refuses it with invalid_value). value: 6 bytes: uint16_t interval (1.25 ms units), uint16_t latency (events), uint16_t supervision timeout (10 ms units), little-endian; all 0 when the controller hasn't reported any yet.</p></td></tr>
+<tr><td><code>mg_setting_parameter_client_name</code></td><td><code>18</code></td><td><p>Who is connected, for the gadget's status page. The device shows the connected device's name as it reads it itself: the central's GAP Device Name (0x2A00) over GATT, or a classic link's remote name. The name is the user's: a device never prints it on a console the app relays into its logs (NUS); its screen and a USB console may show it. client_name: reserved; clients don't write it. A device need not list it; one that does sees nothing written. value: uint8_t length (0-MG_CLIENT_NAME_MAX), then UTF-8.</p></td></tr>
+<tr><td><code>mg_setting_parameter_client_app</code></td><td><code>19</code></td><td><p>client_app: per connection, not persisted, empty at every new connection. A device that takes it lists it in its set_settings typed list (clients send only listed settings); a client writes it once per connection after a matching token proof (after request_status if the device lists no token_proof; a device may refuse it before the proof) and ignores unsupported. value: uint8_t length, UTF-8 app name ("Muse app"), uint8_t length, UTF-8 version ("16.0.0.86"), each 0-MG_CLIENT_APP_FIELD_MAX bytes. Shown as "&lt;app name&gt;: &lt;version&gt;" when the status row is tapped. client_name and client_app are the owner's content for get_settings (see mg_command_get_settings).</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ble-commands.html">分類ページ: BLE コマンド (mgcommands.h)</a></li>
+<li><a href="../item/ble-commands__MG_SPEC_VERSION.html">MG_SPEC_VERSION</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SERVICE_UUID.html">MG_SERVICE_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_CONTROL_UUID.html">MG_CONTROL_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DATA_UUID.html">MG_DATA_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SERVICE_UUID_LE_BYTES.html">MG_SERVICE_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_CONTROL_UUID_LE_BYTES.html">MG_CONTROL_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DATA_UUID_LE_BYTES.html">MG_DATA_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_BAS_SERVICE_UUID16.html">MG_BAS_SERVICE_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_BAS_BATTERY_LEVEL_UUID16.html">MG_BAS_BATTERY_LEVEL_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_SERVICE_UUID16.html">MG_DIS_SERVICE_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_MANUFACTURER_NAME_UUID16.html">MG_DIS_MANUFACTURER_NAME_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_MODEL_NUMBER_UUID16.html">MG_DIS_MODEL_NUMBER_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_SERIAL_NUMBER_UUID16.html">MG_DIS_SERIAL_NUMBER_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_HARDWARE_REVISION_UUID16.html">MG_DIS_HARDWARE_REVISION_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_FIRMWARE_REVISION_UUID16.html">MG_DIS_FIRMWARE_REVISION_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DIS_SOFTWARE_REVISION_UUID16.html">MG_DIS_SOFTWARE_REVISION_UUID16</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_SERVICE_UUID.html">MG_NUS_SERVICE_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_RX_UUID.html">MG_NUS_RX_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_TX_UUID.html">MG_NUS_TX_UUID</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_SERVICE_UUID_LE_BYTES.html">MG_NUS_SERVICE_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_RX_UUID_LE_BYTES.html">MG_NUS_RX_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_NUS_TX_UUID_LE_BYTES.html">MG_NUS_TX_UUID_LE_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_MIN_ATT_MTU.html">MG_MIN_ATT_MTU</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_MAX_ATT_VALUE.html">MG_MAX_ATT_VALUE</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_DEVICE_NAME_PREFIX.html">MG_DEVICE_NAME_PREFIX</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_AUDIO_DEFAULT_SAMPLE_RATE_HZ.html">MG_AUDIO_DEFAULT_SAMPLE_RATE_HZ</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_AUDIO_DEFAULT_CHANNELS.html">MG_AUDIO_DEFAULT_CHANNELS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_LC3_DEFAULT_FRAME_US.html">MG_LC3_DEFAULT_FRAME_US</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_LC3_DEFAULT_FRAME_BYTES.html">MG_LC3_DEFAULT_FRAME_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_LC3_HIGH_SAMPLE_RATE_HZ.html">MG_LC3_HIGH_SAMPLE_RATE_HZ</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_LC3_MIN_FRAME_BYTES.html">MG_LC3_MIN_FRAME_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_LC3_MAX_FRAME_BYTES.html">MG_LC3_MAX_FRAME_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_CAPTURE_DEFAULT_BITRATE_KBPS.html">MG_CAPTURE_DEFAULT_BITRATE_KBPS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-musegadgets-ble-protocol.html">musegadgets BLE Protocol</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-advertising.html">Advertising</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-gatt-service-definition.html">GATT Service Definition</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-protocol-overview.html">Protocol Overview</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-connection-flow.html">Connection flow</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-push-to-talk.html">Push-to-talk</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-settings-reports.html">Settings reports</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-assistant-state.html">Assistant state</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-audio-formats-data-payloads-for-each-mg-data-type-t.html">Audio formats (Data payloads for each mg_data_type_t)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-capture-formats.html">Capture formats</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-audio-playback-client-device.html">Audio playback (client -&gt; device)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-video-streaming-client-device.html">Video streaming (client -&gt; device)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-live-call.html">Live call</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-live-call-subtitles-live-calls-only-test-vectors-mg-subtitle-v1-json-and-mg-subtitle-ref-py-are-the-reference.html">Live call subtitles (live calls only; test-vectors/ mg-subtitle-v1.json and mg_subtitle_ref.py are the reference)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-ui-streaming-client-device.html">UI streaming (client -&gt; device)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-still-images-client-device.html">Still images (client -&gt; device)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-ui-input-device-client.html">UI input (device -&gt; client)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-token-proof.html">Token proof</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-recovery-mode.html">Recovery mode</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-throughput-test-a-bench-command.html">Throughput test (a bench command)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-device-session-the-device-s-own-vm-session-over-ble.html">Device session (the device's own VM session over BLE)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-skills-superseded-by-the-device-session.html">Skills (superseded by the device session)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-clock-device-actions-numbered-as-in-the-legacy-protocol.html">Clock (device actions, numbered as in the legacy protocol)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-haptics-device-actions-numbered-as-in-the-legacy-protocol.html">Haptics (device actions, numbered as in the legacy protocol)</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-link-modes.html">Link modes</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__header-offline-clips.html">Offline clips</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_command_t.html">mg_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_data_type_t.html">mg_data_type_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_gesture_t.html">mg_gesture_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_error_data_t.html">mg_error_data_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_error_code_t.html">mg_error_code_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_CLIENT_NAME_MAX.html">MG_CLIENT_NAME_MAX</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_CLIENT_APP_FIELD_MAX.html">MG_CLIENT_APP_FIELD_MAX</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_link_mode_t.html">mg_link_mode_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_assistant_state_t.html">mg_assistant_state_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_battery_status_flag_t.html">mg_battery_status_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_device_action_t.html">mg_device_action_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_live_call_feature_t.html">mg_live_call_feature_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_clock_flags_t.html">mg_clock_flags_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_throughput_test_t.html">mg_throughput_test_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MOTOR_ALL.html">MG_HAPTIC_MOTOR_ALL</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MAX_STEPS.html">MG_HAPTIC_MAX_STEPS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MAX_ON_MS.html">MG_HAPTIC_MAX_ON_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MAX_PATTERN_MS.html">MG_HAPTIC_MAX_PATTERN_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MAX_REQUEST_MS.html">MG_HAPTIC_MAX_REQUEST_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_REPEAT_GAP_MS.html">MG_HAPTIC_REPEAT_GAP_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_DUTY_WINDOW_MS.html">MG_HAPTIC_DUTY_WINDOW_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_DUTY_MAX_ON_MS.html">MG_HAPTIC_DUTY_MAX_ON_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_HAPTIC_MINUTE_MAX_ON_MS.html">MG_HAPTIC_MINUTE_MAX_ON_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_actuator_t.html">mg_haptic_actuator_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_actuator_flag_t.html">mg_haptic_actuator_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_flag_t.html">mg_haptic_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_kind_t.html">mg_haptic_kind_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_preset_t.html">mg_haptic_preset_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_status_t.html">mg_haptic_status_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_haptic_reason_t.html">mg_haptic_reason_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_device_mode_t.html">mg_device_mode_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_recovery_reason_t.html">mg_recovery_reason_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_recovery_flag_t.html">mg_recovery_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_TOKEN_PROOF_NONCE_LEN.html">MG_TOKEN_PROOF_NONCE_LEN</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_TOKEN_PROOF_MAC_LEN.html">MG_TOKEN_PROOF_MAC_LEN</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_token_proof_command_t.html">mg_token_proof_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_MAX_REQUEST.html">MG_SKILL_MAX_REQUEST</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_MAX_RESULT.html">MG_SKILL_MAX_RESULT</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_NAME_MAX.html">MG_SKILL_NAME_MAX</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_DESCRIPTION_MAX.html">MG_SKILL_DESCRIPTION_MAX</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_DEFAULT_TIMEOUT_MS.html">MG_SKILL_DEFAULT_TIMEOUT_MS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_LIST_CHUNK_HEADER.html">MG_SKILL_LIST_CHUNK_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SKILL_INVOKE_HEADER.html">MG_SKILL_INVOKE_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_skill_command_t.html">mg_skill_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_VERSION.html">MG_SESSION_VERSION</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_MIN_MESSAGE.html">MG_SESSION_MIN_MESSAGE</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_MAX_MESSAGE.html">MG_SESSION_MAX_MESSAGE</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_MAX_CREDENTIALS.html">MG_SESSION_MAX_CREDENTIALS</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_SAVED_HASH_LEN.html">MG_SESSION_SAVED_HASH_LEN</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_FIRST_HEADER.html">MG_SESSION_FIRST_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SESSION_DATA_HEADER.html">MG_SESSION_DATA_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_session_command_t.html">mg_session_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_session_state_t.html">mg_session_state_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_session_data_flag_t.html">mg_session_data_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_session_cap_t.html">mg_session_cap_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_session_hello_flag_t.html">mg_session_hello_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_audio_command_t.html">mg_stream_audio_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_audio_capability_t.html">mg_stream_audio_capability_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_audio_parameter_t.html">mg_stream_audio_parameter_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_audio_buffer_action_t.html">mg_stream_audio_buffer_action_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_live_call_request_t.html">mg_live_call_request_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_live_call_state_t.html">mg_live_call_state_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_live_call_failure_reason_t.html">mg_live_call_failure_reason_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SUBTITLE_CAPS_VERSION.html">MG_SUBTITLE_CAPS_VERSION</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_subtitle_command_t.html">mg_subtitle_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_subtitle_capability_flag_t.html">mg_subtitle_capability_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_subtitle_timing_t.html">mg_subtitle_timing_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_subtitle_words_flag_t.html">mg_subtitle_words_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_subtitle_clear_reason_t.html">mg_subtitle_clear_reason_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SUBTITLE_SHOW_NOW.html">MG_SUBTITLE_SHOW_NOW</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SUBTITLE_WORDS_HEADER.html">MG_SUBTITLE_WORDS_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SUBTITLE_WORD_HEADER.html">MG_SUBTITLE_WORD_HEADER</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_SUBTITLE_MAX_WORD_BYTES.html">MG_SUBTITLE_MAX_WORD_BYTES</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_video_command_t.html">mg_stream_video_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_image_status_t.html">mg_image_status_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_image_report_flag_t.html">mg_image_report_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_video_capability_t.html">mg_stream_video_capability_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_video_capability_flag_t.html">mg_stream_video_capability_flag_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_video_still_format_t.html">mg_video_still_format_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_video_content_t.html">mg_video_content_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_stream_video_parameter_t.html">mg_stream_video_parameter_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_ui_input_command_t.html">mg_ui_input_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_TOUCH_ID_PAN.html">MG_TOUCH_ID_PAN</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_ui_control_t.html">mg_ui_control_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_ui_input_feature_t.html">mg_ui_input_feature_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_touch_action_t.html">mg_touch_action_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_hid_mode_t.html">mg_hid_mode_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_hid_map_flags_t.html">mg_hid_map_flags_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_hid_status_flags_t.html">mg_hid_status_flags_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_VIDEO_FRAME_MAGIC.html">MG_VIDEO_FRAME_MAGIC</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__MG_VIDEO_FRAME_HEADER_LEN.html">MG_VIDEO_FRAME_HEADER_LEN</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_video_frame_flags_t.html">mg_video_frame_flags_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+<li><a href="../item/ble-commands__mg_audio_queue_command_t.html">mg_audio_queue_command_t</a> <span class="count">(protocols/mgcommands.h)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ble-commands__mg_error_code_t.html">≪ 前: mg_error_code_t</a></span><span><a href="../item/ble-commands__MG_CLIENT_NAME_MAX.html">次: MG_CLIENT_NAME_MAX ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 529 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 529</div>
+</header>
+<h1>NES 2.0 Mapper 529 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_529">NES 2.0 Mapper 529</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:45:36Z（rev 24755）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 529</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 529</b> denotes the <b>YY0807</b>, <b>J-2148</b> and <b>T-230</b> PCBs, used for particular bootlegs version of <i>Datach Dragon Ball Z</i> (<b>T-230</b> PCB, with CHR-RAM) and <i>Dragon Ball Z Gaiden</i> (<b>YY0807</b>/<b>J-2148</b> PCBs, with CHR-ROM). It's a <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> clone (A2/A3, VRC4e) connected such that the $800x register has no effect, and the $A00x register selects a 16 KiB PRG-ROM bank, similar to the games' original Bandai mappers. Its UNIF board name is <b>UNL-T-230</b>.
+</p><p>Similarly to the Bandai mappers, it also supports saving data to serial EEPROM. The presence of EEPROM is denoted via the NES 2.0 header's PRG-NVRAM field indicating 256 byte of non-volatile save data. Unlike the original Bandai FCG boards that used an I²C interface, the bootleg variants use a 93C56 EEPROM via a Microwire interface, operated using the following registers:
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Read_Microwire_Interface_($5000,_read)"><span id="Read_Microwire_Interface_.28.245000.2C_read.29"></span>Read Microwire Interface ($5000, read)</h2></div>
+<pre>Mask: $F000
+
+D~[.... ...D]
+           +- Serial Data Output from the 93C56 EEPROM
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Write_Microwrite_Interface_($8800,_write)"><span id="Write_Microwrite_Interface_.28.248800.2C_write.29"></span>Write Microwrite Interface ($8800, write)</h2></div>
+<pre>Mask: $8800
+
+D~[.... .ECD]
+         ||+- Serial Data Input to 93C56 EEPROM
+         |+-- Serial Clock to 93C56 EEPROM
+         +--- Chip Select to 93C56 EEPROM
+</pre>
+<p>This register's address range overlaps with the VRC4's. The game writes to the $FFFx address range to operate this register. 
+</p><p>The 93C56's EEPROM's "ORG" pin is unconnected, indicating a 16-bit word length.
+</p><p>See also: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=243032">Board pictures and circuit diagrams</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-528.html">≪ 前: NES 2.0 Mapper 528</a></span><span><a href="../item/mapper__nes-2-0-mapper-530.html">次: NES 2.0 Mapper 530 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

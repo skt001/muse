@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC1 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC1 pinout</div>
+</header>
+<h1>VRC1 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC1_pinout">VRC1 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-22T22:02:52Z（rev 24303）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC1 pinout</div>
+<h2>説明</h2>
+<p>There isn't a consistent pinout for the <a href="../item/mapper__vrc1.html" title="VRC1">VRC1</a> and its clones; here are two.
+The pins are <i>mostly</i> in the same order, but power and ground definitely move.
+</p><p>Anything with a ? next to it is uncertain; these pinouts were deduced solely based on images of the PCB.
+</p><p>VRC-1: 28-pin 0.6" DIP (canonically <b>mapper 75</b>)
+</p><p>Labeled "Konami 8626K7 007422 VRC 075" on PCB labeled "Konami 302114A":
+</p>
+<pre>                .--\/--.
+ (r) PRG A15 &lt;- |01  28| -- +5V
+ (r) PRG A14 &lt;- |02  27| &lt;- CPU A14 (f)
+(fr) CPU A12 -&gt; |03  26| &lt;- CPU A13 (f)
+ (r) PRG A13 &lt;- |04  25| &lt;- PPU A12 (f)
+ (r) PRG A16 &lt;- |05  24| &lt;- PPU A11 (fr)
+ (fr) CPU D0 -&gt; |06  23| &lt;- PPU A10 (fr)
+ (fr) CPU D1 -&gt; |07  22| -&gt; PRG ROM /CE (r)
+ (fr) CPU D2 -&gt; |08  21| &lt;- R/W (f)
+ (fr) CPU D3 -&gt; |09  20| -&gt; CHR /CE (r)
+ (r) CHR A12 &lt;- |10  19| &lt;- PPU A13 (f)
+ (r) CHR A14 &lt;- |11  18| &lt;- PPU /RD (f)
+ (r) CHR A13 &lt;- |12  17| -&gt; CIRAM A10?
+ (r) CHR A15 &lt;- |13  16| &lt;- /ROMSEL (f)
+         GND -- |14  15| -&gt; CHR A16 (r)
+                `------'
+</pre>
+<p>Labeled "VRC 007421 8805 Z04" on PCB labeled "JALECO-20":
+</p>
+<pre>               .--\/--.
+(r) PRG A15 &lt;- |01  28| &lt;- CPU A14 (f)
+   ?PRG A14 &lt;- |02  27| &lt;- CPU A13 (f)
+   ?CPU A12 -&gt; |03  26| &lt;- /ROMSEL? 
+   ?PRG A13 &lt;- |04  25| &lt;- PPU A12?		 
+(r) PRG A16 &lt;- |05  24| &lt;- PPU A11?		 
+(fr) CPU D0 -&gt; |06  23| &lt;- R/W (f)
+        GND -- |07  22| -&gt; PRG ROM /CE (r)
+(fr) CPU D1 -&gt; |08  21| -- +5V
+(fr) CPU D2 -&gt; |09  20| -&gt; CHR /CE?
+(fr) CPU D3 -&gt; |10  19| &lt;- PPU A10?
+   ?CHR A12 &lt;- |11  18| &lt;- PPU /RD (f)
+(r) CHR A14 &lt;- |12  17| -&gt; CIRAM A10 (f)
+   ?CHR A13 &lt;- |13  16| &lt;- (CPU /ROMSEL OR R/W)?
+(r) CHR A15 &lt;- |14  15| -&gt; CHR A16 (r)
+               `------'
+</pre>
+<p>Other part numbers seen include:
+</p>
+<ul><li>Konami 007506</li>
+<li>(NEC µP)D65005C075 (D65xxx = CMOS gate array; 005 = 1.5µ 320 gates; C = DIP28; 75 = 75th order)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc1.html">VRC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc1.html">≪ 前: VRC1</a></span><span><a href="../item/mapper__vrc2-and-vrc4.html">次: VRC2 and VRC4 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

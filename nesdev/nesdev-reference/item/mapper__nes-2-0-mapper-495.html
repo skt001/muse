@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 495 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 495</div>
+</header>
+<h1>NES 2.0 Mapper 495 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_495">NES 2.0 Mapper 495</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-18T09:55:24Z（rev 24690）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 495</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 495</b> denotes the <b>N-46</b> PCB, used by one bootleg of <i>Mike Tyson's Punch-Out!!</i> containing a discrete implementation of <a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a>-like functionality. In contrast to other known discrete bootlegs which maintain near-complete compatibility, this mapper is not directly compatible with MMC2.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$0FFF: Two 4 KiB switchable CHR ROM banks</li>
+<li>PPU $1000-$1FFF: Two 4 KiB switchable CHR ROM banks</li></ul>
+<p>The two 4 KiB PPU banks each have two 4 KiB banks, which can be switched during rendering by using the special tiles $FD or $FE in either a sprite or the background. See <a class="mw-selflink-fragment" href="#CHR_banking">CHR banking</a> below for behavioral differences. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_ROM_bank_select_($8000-$9FFF,_$A000-$BFFF,_$C000-$DFFF)"><span id="PRG_ROM_bank_select_.28.248000-.249FFF.2C_.24A000-.24BFFF.2C_.24C000-.24DFFF.29"></span>PRG ROM bank select ($8000-$9FFF, $A000-$BFFF, $C000-$DFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx PPPP
+     ||||
+     ++++- Select 8 KiB PRG ROM bank
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_ROM_$FD/0000_bank_select/Nametable_Arrangement_($E000-$F3FF)"><span id="CHR_ROM_.24FD.2F0000_bank_select.2FNametable_Arrangement_.28.24E000-.24F3FF.29"></span>CHR ROM $FD/0000 bank select/Nametable Arrangement ($E000-$F3FF)</h3></div>
+<pre>Mask: $E000
+
+7  bit  0
+---- ----
+MMxC CCCC
+|| | ||||
+|| +-++++- Select 4 KiB CHR ROM bank for PPU $0000-$0FFF
+||         used when latch 0 = $FD
+++-------- Nametable Arrangement, see below
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_ROM_$FE/0000_bank_select/Nametable_Arrangement_($E400-$F7FF)"><span id="CHR_ROM_.24FE.2F0000_bank_select.2FNametable_Arrangement_.28.24E400-.24F7FF.29"></span>CHR ROM $FE/0000 bank select/Nametable Arrangement ($E400-$F7FF)</h3></div>
+<pre>Mask: $E400
+
+7  bit  0
+---- ----
+MMxC CCCC
+|| | ||||
+|| +-++++- Select 4 KiB CHR ROM bank for PPU $0000-$0FFF
+||         used when latch 0 = $FE
+++-------- Nametable Arrangement, see below
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_ROM_$FD/1000_bank_select_($E800-$FBFF)"><span id="CHR_ROM_.24FD.2F1000_bank_select_.28.24E800-.24FBFF.29"></span>CHR ROM $FD/1000 bank select ($E800-$FBFF)</h3></div>
+<pre>Mask: $E800
+
+7  bit  0
+---- ----
+MMxC CCCC
+|| | ||||
+|| +-++++- Select 4 KiB CHR ROM bank for PPU $1000-$1FFF
+||         used when latch 1 = $FD
+++-------- $3000-$3FFF Mirrored Nametable Arrangement, see below
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_ROM_$FE/1000_bank_select_($EC00-$FFFF)"><span id="CHR_ROM_.24FE.2F1000_bank_select_.28.24EC00-.24FFFF.29"></span>CHR ROM $FE/1000 bank select ($EC00-$FFFF)</h3></div>
+<pre>Mask: $EC00
+
+7  bit  0
+---- ----
+MMxC CCCC
+|| | ||||
+|| +-++++- Select 4 KiB CHR ROM bank for PPU $1000-$1FFF
+||         used when latch 1 = $FE
+++-------- $3000-$3FFF Mirrored Nametable Arrangement, see below
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_banking">CHR banking</h2></div>
+<p>CHR banking functions similarly to MMC2. However, PPU A13, A3, A2, A1, and A0 are ignored. Therefore the latches will react to $2FDx, $2FEx, $3FDx, and $3FEx in addition to $0FDx, $0FEx, $1FDx, and $1FEx. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_Arrangement">Nametable Arrangement</h2></div>
+<p>The upper 2 bits of $E000/$E400 are separate and yield the following nametable arrangements:
+</p>
+<pre>MM
+00 = S0-S0-S0-S1 (lower right unique, or vertically-flipped L mirroring)
+01 = Vertical arrangement ("Horizontal mirroring")
+10 = Horizontal arrangement ("Vertical mirroring")
+11 = Single-screen, page 1 (1scB mirroring)
+</pre>
+<p>Note that which arrangement is used depends on which trigger tile was fetched most recently. 
+</p><p>The upper 2 bits of $E800/$EC00 operate in the same way, except they affect the mirrored nametables in the normally unused $3000-$3FFF PPU region instead. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=301488#p301488">Forum post:</a> board analysis</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-493.html">≪ 前: NES 2.0 Mapper 493</a></span><span><a href="../item/mapper__nes-2-0-mapper-497.html">次: NES 2.0 Mapper 497 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

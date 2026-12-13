@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.doctor | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.doctor</div>
+</header>
+<h1>musegadget.doctor <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/doctor.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.doctor</div>
+<h2>説明</h2>
+<p>Read-only local diagnostics; never pair, rotate tokens, or start services.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>クラス</td><td><code>CheckResult</code></td><td><code>class CheckResult(TypedDict)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>check_pairing</code></td><td><code>check_pairingdirectory: Path -&gt; CheckResult</code></td><td><p>Check saved credential structure without displaying or validating secrets online.</p></td></tr>
+<tr><td>関数</td><td><code>check_sdk_token</code></td><td><code>check_sdk_tokendirectory: Path -&gt; CheckResult</code></td><td><p>Reuse SDK token validation, checking file access before its optional-file reader.</p></td></tr>
+<tr><td>定数</td><td><code>OPENRC_SOFTLEVEL</code></td><td><code>OPENRC_SOFTLEVEL = Path('/run/openrc/softlevel')</code></td><td><p>OpenRC keeps this file while it runs the system; the installer checks it too.</p></td></tr>
+<tr><td>定数</td><td><code>DINIT_SOCKET</code></td><td><code>DINIT_SOCKET = Path('/run/dinitctl')</code></td><td><p>dinit's control socket, present while the system instance runs; the installer checks for it too.</p></td></tr>
+<tr><td>関数</td><td><code>check_service</code></td><td><code>check_service -&gt; CheckResult</code></td><td><p>Inspect the installed service without starting or restarting it.</p></td></tr>
+<tr><td>関数</td><td><code>check_openrc_service</code></td><td><code>check_openrc_service -&gt; CheckResult</code></td><td><p>Inspect the installed OpenRC service without starting or restarting it.</p></td></tr>
+<tr><td>関数</td><td><code>check_dinit_service</code></td><td><code>check_dinit_service -&gt; CheckResult</code></td><td><p>Inspect the installed dinit service without starting or restarting it.</p></td></tr>
+<tr><td>関数</td><td><code>check_bluetooth</code></td><td><code>check_bluetooth -&gt; CheckResult</code></td><td><p>Check BlueZ's default controller; Bluetooth is needed for pairing, not normal operation.</p></td></tr>
+<tr><td>関数</td><td><code>check_network</code></td><td><code>check_network -&gt; CheckResult</code></td><td><p>Use the setup TCP probe; this does not test TLS, credentials, or a VM session.</p></td></tr>
+<tr><td>関数</td><td><code>check_trust_store</code></td><td><code>check_trust_store -&gt; CheckResult</code></td><td><p>Check the system trust store, which musegadget won't use while it holds a compromised root.</p></td></tr>
+<tr><td>関数</td><td><code>run_checks</code></td><td><code>run_checks -&gt; tuple[CheckResult, ...]</code></td><td><p>Collect independent checks, leaving device files and services unchanged.</p></td></tr>
+<tr><td>関数</td><td><code>format_check</code></td><td><code>format_checkresult: CheckResult -&gt; str</code></td><td><p>Render one check using only diagnostic details, never raw command output or tokens.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__device_guide.html">≪ 前: musegadget.device_guide</a></span><span><a href="../item/musegadget__error_report.html">次: musegadget.error_report ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

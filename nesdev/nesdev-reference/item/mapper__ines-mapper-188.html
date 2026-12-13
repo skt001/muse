@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 188 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 188</div>
+</header>
+<h1>INES Mapper 188 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_188">INES Mapper 188</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-01-21T01:46:18Z（rev 22386）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 188</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 188</a> describes the board used for Bandai's Karaoke Studio. This game, like <a href="../item/mapper__ines-mapper-068.html" title="INES Mapper 068">Nantettatte!! Baseball</a> additionally supports an external ROM that allows augmenting the original game.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM: Up to 256 KiB + Up to 256 KiB expansion cartridge</li>
+<li>PRG ROM bank size: 16 KiB</li>
+<li>PRG RAM: None</li>
+<li>CHR capacity: 8 KiB RAM</li>
+<li>CHR bank size: Not bankswitched</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Controlled by mapper</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: Yes</li></ul>
+<p>The <a href="../item/hardware__bandai-m60001-0115p-pinout.html" title="Bandai M60001-0115P pinout">mapper IC</a> used here has Mitsubishi's part number for custom orders: M60001.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="$6000-$7FFF:_Microphone_input"><span id=".246000-.247FFF:_Microphone_input"></span>$6000-$7FFF: Microphone input</h3></div>
+<p>The microphone for this game is permanently tethered to the cartridge, and contains two buttons labeled "A" (closer to the microphone itself) and "B" (closer to the cord).
+</p><p>Reads from this address provide the status of the microphone and its buttons:
+</p>
+<pre>7  bit  0
+.... .MBA
+---- ----
+|||| ||||
+|||| |||+- 0: A button is pressed
+|||| ||+-- 0: B button is pressed
+|||| |+--- 1-bit ADC microphone input
+++++-+---- open bus
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$8000-$FFFF:_Banking_control"><span id=".248000-.24FFFF:_Banking_control"></span>$8000-$FFFF: Banking control</h3></div>
+<pre>7  bit  0
+.LXR BBBB
+---- ----
+ ||| ||||
+ ||| ++++- Select ROM bank mapped from $8000-$BFFF.
+ ||+------ 0: Select external ROM, 1: Select internal ROM
+ |+------- CIRAM A10 is connected to  0: PPU A10 ("vertical mirroring"), 1: PPU A11 ("horizontal mirroring")
+ +-------- 1 bit latch, present but unused
+</pre>
+<p>The bank from $C000-$FFFF is fixed to the last bank of the internal ROM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Warning">Warning</h2></div>
+<p>The 256 KiB iNES dumps under this mapper are actually the 128KiB internal ROM followed by a 128KiB expansion ROM.
+</p><p>For the 128 KiB iNES dump (solely the internal ROM), several emulators implement logic that selects the last bank of the internal ROM when the game tries to select the first of the external ROM. There may be a fingerprint the game requires on being absent. Properly implementing open bus is more accurate.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>Enri's schematic: <a rel="nofollow" class="external free" href="http://cmpslv3.stars.ne.jp/Famic/Famic.htm">http://cmpslv3.stars.ne.jp/Famic/Famic.htm</a> (scroll down to " カラオケスタジオの回路図 ")</li>
+<li>Naruko's wiki: <a rel="nofollow" class="external text" href="http://seesaawiki.jp/famicomcartridge/d/%a5%ab%a5%e9%a5%aa%a5%b1%a5%b9%a5%bf%a5%b8%a5%aa">カラオケスタジオ</a></li>
+<li>Nestopia and FCEUX source</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-068.html">INES Mapper 068</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__bandai-m60001-0115p-pinout.html">Bandai M60001-0115P pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-187.html">≪ 前: INES Mapper 187</a></span><span><a href="../item/mapper__ines-mapper-189.html">次: INES Mapper 189 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

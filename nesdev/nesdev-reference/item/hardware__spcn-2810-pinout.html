@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPCN 2810 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ SPCN 2810 pinout</div>
+</header>
+<h1>SPCN 2810 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/SPCN_2810_pinout">SPCN 2810 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-09T18:41:10Z（rev 11101）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">SPCN 2810 pinout</div>
+<h2>説明</h2>
+<pre>SPCN 2810 (from 8752, DIL28-600)
+          .---v--.
+ !RESET-&gt; |01  28| +5V
+CPU A12-&gt; |02  27| &lt;- CPU A14
+CPU A7 -&gt; |03  26| &lt;- CPU A13
+CPU A6 -&gt; |04  25| &lt;- CPU A8
+CPU A5 -&gt; |05  24| &lt;- CPU R/!W
+CPU A4 -&gt; |06  23| -&gt; !IRQ
+CPU A3 -&gt; |07  22| &lt;- !ROMSEL
+CPU A2 -&gt; |08  21| &lt;- MODE
+CPU A1 -&gt; |09  20| -&gt; ROM !CE
+CPU A0 -&gt; |10  19| &lt;- M2
+CPU D0 -&gt; |11  18| -&gt; PRG A16
+CPU D1 -&gt; |12  17| -&gt; PRG A15
+CPU D2 -&gt; |13  16| -&gt; PRG A14
+   GND    |14  15| -&gt; PRG A13
+          '------'
+		  
+Registers:
+                                               mask   power-up
+$4022 [.... .BBB] - bank select (for mode 0)  $71ff   3 (when 4120.0 = 0) / 1 (when 4120.0 = 1)
+$4120 [.... ...S] - bank swapping             $71ff   0
+$4122 [.... ...I] - IRQ off/on                $f1ff   0
+$8000 [.... .BBB] - bank select (for mode 1)  $8000   0
+		  
+MODE - sets the chip to two different modes:
+
+WHen MODE = 0:
+| $6000 | $8000 | $a000 | $c000 | $e000 |
+    $2      $1     $0    {$4022}    $a      (when $4120.0 = 0)
+    $0      $0     $0    {$4022}    $8      (when $4120.0 = 1)
+Bank at $c000 is switchable and can be changed by writing to $4022
+written value                           : 0 1 2 3 4 5 6 7
+bank will be switched to when $4120.0=0 : 4 3 5 3 6 3 7 3
+bank will be switched to when $4120.0=1 : 1 1 5 1 4 1 5 1
+
+$4122.0: when 0, irqs are disabled (any pending irq is acknowledged), when 1 - irqs are enabled
+When IRQs are enabled, after 4096 rising edges of M2, IRQ is triggered
+(if it is not acknowledged, after another 4096 rising edges of M2,
+it will be automatically acknowledged)
+
+---------------
+When MODE = 1
+       
+| $6000 |     $8000     |     $c000     |
+   OPEN      {$8000}            $7       
+
+Value written at $8000 is directly stored in the register (without any scrabling)
+</pre>
+<p>References: <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=17399">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sp-80-pinout.html">≪ 前: SP-80 pinout</a></span><span><a href="../item/hardware__sachen-74ls374n-pinout.html">次: Sachen 74LS374N pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

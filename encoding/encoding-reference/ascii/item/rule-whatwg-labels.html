@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHATWG における ASCII ラベルの扱い | ASCII リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">ASCII リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ WHATWG における ASCII ラベルの扱い</div></header>
+<h1>WHATWG における ASCII ラベルの扱い <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 第4.2節（名前とラベル）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>ascii、us-ascii 等のラベル → windows-1252</pre></div>
+<h2>説明</h2>
+<p>WHATWG Encoding Standard 第4.2節の名前とラベルの表では、<code>ascii</code>、<code>us-ascii</code>、<code>iso-8859-1</code>、<code>latin1</code> などのラベルは encoding 名 windows-1252 に対応します。</p>
+<p>したがって WHATWG の名前解決で ASCII 系ラベルを使うと、0x00–0x7F の範囲だけでなく 0x80–0xFF を含む windows-1252 全体の復号器が選ばれます。本リファレンスの ASCII リファレンスの正本は RFC 20 であり、取り込み範囲は 0x00–0x7F のみに限ります。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-7bit.html">7ビット符号と8ビットバイトへの埋め込み</a></span><span><a href="../category/rules.html">目次へ</a></span><span></span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII format for Network Interchange、本文の表と第3節）。このリファレンスの対応表の正本は RFC 20 です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

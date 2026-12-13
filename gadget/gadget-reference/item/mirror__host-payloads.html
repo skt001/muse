@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host payloads | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ Host payloads</div>
+</header>
+<h1>Host payloads <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Host payloads</div>
+<h2>説明</h2>
+<table><thead><tr><th>Bytes</th><th>Action</th></tr></thead><tbody><tr><td><code>00 x:u16 y:u16</code></td><td>Pointer release</td></tr><tr><td><code>01 x:u16 y:u16</code></td><td>Pointer press or move</td></tr><tr><td><code>02</code></td><td>Keepalive</td></tr><tr><td><code>03 key:u8</code></td><td>Tap, released after about 150 ms</td></tr><tr><td><code>06 key:u8 down:u8</code></td><td>Hold/release, down is 0 or 1</td></tr><tr><td><code>R</code></td><td>Refresh the full screen</td></tr><tr><td><code>O</code></td><td>Opt into text-field state reports</td></tr><tr><td><code>I utf8:1..63 bytes</code></td><td>Insert UTF-8 text into the focused field</td></tr><tr><td><code>K edit:u8</code></td><td>1 Backspace, 2 Delete, 3 Left, 4 Right, 5 Enter</td></tr><tr><td><code>Z</code></td><td>Opt into deflated screen messages</td></tr><tr><td><code>07 source:u8</code></td><td>Listen: 0 stop, 1 the microphone, 2 the speaker</td></tr><tr><td><code>09 mode:u8</code></td><td>Speaker: 0 plays on the board, 1 for the viewer only</td></tr><tr><td><code>0A mode:u8</code></td><td>Microphone: 0 the board's, 1 the board's and the viewer's, 2 the viewer's</td></tr><tr><td><code>S 02 pcm</code></td><td>The viewer's microphone, 20 ms of PCM16 in 640 bytes, on the chip's own USB</td></tr><tr><td><code>S 03 adpcm</code></td><td>The viewer's microphone as one 164-byte IMA ADPCM chunk, on a UART</td></tr></tbody></table>
+<p>Out-of-range coordinates, unknown roles and unknown payloads do nothing. Pointer press, first movement and release are separate LVGL samples; later movements may coalesce. A held key remains down while either the held-key bit or its pending tap is active.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__top.html">Cable mirror protocol</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__session.html">Session</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-payloads.html">Board payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__sound.html">Sound</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__esp-iris.html">ESP-Iris</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__board-payloads.html">≪ 前: Board payloads</a></span><span><a href="../item/mirror__sound.html">次: Sound ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

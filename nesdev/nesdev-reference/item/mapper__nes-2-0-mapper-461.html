@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 461 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 461</div>
+</header>
+<h1>NES 2.0 Mapper 461 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_461">NES 2.0 Mapper 461</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-06-23T21:50:35Z（rev 21169）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 461</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 461</b> denotes the <b>CM-9309</b> PCB, used for the <i>6-in-1 Wuzi Gun</i> <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>-based multicart, consisting of the two MMC1 games <i>Operation Wolf</i> and <i>Mechanized Attack</i> plus four NROM-128 games. There is one 256 KiB CHR ROM chip and one 32 KiB CHR ROM chip, with the 256 KiB one being stored first in the .NES file.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000-$7FFF,_write)"><span id="Outer_Bank_Register_.28.246000-.247FFF.2C_write.29"></span>Outer Bank Register ($6000-$7FFF, write)</h2></div>
+<pre>A~[011. .... .... pMPP]
+                  ||++-- PRG A15..A14 in NROM-128 mode
+                  |+---- PRG Mode and CHR ROM chip select
+                  ||      0: NROM-128 mode PRG, second (32 KiB) CHR chip
+                  ||      1: MMC1 mode PRG mode, first (256 KiB) CHR chip
+                  ++---- PRG A17..A16
+                  +----- CHR A17
+                  +----- 0: 128 KiB inner PRG bank in MMC1 mode (for Operation Wolf)
+                         1: 64 KiB inner PRG bank in MMC1 mode (for Mechanized Attack)
+</pre>
+<p>This register connects to the MMC1's WRAM interface. The MMC1 clone mimics an MMC1A, so the WRAM interface cannot be disabled. The MMC1's registers select mirroring as well as 128 KiB PRG and 128 KiB CHR banks
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-460.html">≪ 前: NES 2.0 Mapper 460</a></span><span><a href="../item/mapper__nes-2-0-mapper-462.html">次: NES 2.0 Mapper 462 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 226 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 226</div>
+</header>
+<h1>INES Mapper 226 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_226">INES Mapper 226</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-12-01T05:19:09Z（rev 22261）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+<strong>画像:</strong> 12 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 226</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 226          =
+ ========================
+ 
+ Example Games:
+ --------------------------
+ 76-in-1
+ Super 42-in-1
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ Range, Mask:  $8000-FFFF, $8001
+ 
+   $8000:  [PMOP PPPP]
+      P = Low 6 bits of PRG Reg
+      M = Mirroring (0=Horz, 1=Vert)
+      O = PRG Mode
+ 
+   $8001:  [.... ...H]
+      H = high bit of PRG
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+ Low 6 bits of the PRG Reg come from $8000, high bit comes from $8001
+ 
+ 
+                $8000   $A000   $C000   $E000  
+              +-------------------------------+
+ PRG Mode 0:  |             &lt;Reg&gt;             |
+              +-------------------------------+
+ PRG Mode 1:  |      Reg      |      Reg      |
+              +---------------+---------------+
+</pre>
+<p>The <a rel="nofollow" class="external text" href="http://nesdev.org/226.txt">original describing document</a> states the 2s bit of the register at $8001 disables CHRRAM writes. No games seem to rely on it, though. It also says that the mapper hardware is made of a 74LS74A, 74LS273, <a href="../item/hardware__74139.html" title="74139">74LS139</a>, <a href="../item/hardware__7402.html" title="7402">74LS02</a>, and <a href="../item/hardware__74153.html" title="74153">74LS153</a>.
+</p><p>The multicart <a rel="nofollow" class="external text" href="http://web.archive.org/web/20030602133825/http://www.nesplayer.com/pirates/76in1.htm">reportedly relies</a> on the value of uninitialized memory to determine exactly how many games are available.
+</p><p>The multicart clears both registers on soft reset.
+</p><p>See also: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=5642">Repair of one such cartridge</a>
+</p><p><br>
+At least three different games using this mapper exists:
+</p>
+<ul><li><i>42 in 1 (1 MB)</i></li>
+<li><i>63 in 1 (1.5 MB)</i></li>
+<li><i>76 in 1 (2 MB)</i></li></ul>
+<p><br>
+They appear in different ROM package and count configurations:
+</p>
+<ul class="gallery mw-gallery-traditional">
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:42in1_1x1MB_chip">File:42in1 1x1MB chip</a>]</p></span></div>
+			<div class="gallerytext">42in1 1x1MB chip</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:42in1_2x512kB_chip_v1">File:42in1 2x512kB chip v1</a>]</p></span></div>
+			<div class="gallerytext">42in1 2x512kB chip v1</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:42in1_2x512kB_chip_v2">File:42in1 2x512kB chip v2</a>]</p></span></div>
+			<div class="gallerytext">42in1 2x512kB chip v2</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:42in1_2x512kB_chip_v3">File:42in1 2x512kB chip v3</a>]</p></span></div>
+			<div class="gallerytext">42in1 2x512kB chip v3</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:63in1_3x512kb_chip">File:63in1 3x512kb chip</a>]</p></span></div>
+			<div class="gallerytext">63in1 3x512kb chip</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_1x2MB_chip">File:76in1 1x2MB chip</a>]</p></span></div>
+			<div class="gallerytext">76in1 1x2MB chip</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_1x2MB_epoxy_or_chip">File:76in1 1x2MB epoxy or chip</a>]</p></span></div>
+			<div class="gallerytext">76in1 1x2MB epoxy or chip</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_1x2MB_epoxy">File:76in1 1x2MB epoxy</a>]</p></span></div>
+			<div class="gallerytext">76in1 1x2MB epoxy</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_2x1MB_chip_v1">File:76in1 2x1MB chip v1</a>]</p></span></div>
+			<div class="gallerytext">76in1 2x1MB chip v1</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_2x1MB_chip_v2">File:76in1 2x1MB chip v2</a>]</p></span></div>
+			<div class="gallerytext">76in1 2x1MB chip v2</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_2x1MB_epoxy">File:76in1 2x1MB epoxy</a>]</p></span></div>
+			<div class="gallerytext">76in1 2x1MB epoxy</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:76in1_4x512kB_chip">File:76in1 4x512kB chip</a>]</p></span></div>
+			<div class="gallerytext">76in1 4x512kB chip</div>
+		</li>
+</ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/hardware__7402.html">7402</a></li>
+<li><a href="../item/hardware__74153.html">74153</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-225.html">≪ 前: INES Mapper 225</a></span><span><a href="../item/mapper__ines-mapper-227.html">次: INES Mapper 227 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nantettatte!! Baseball pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Nantettatte!! Baseball pinout</div>
+</header>
+<h1>Nantettatte!! Baseball pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Nantettatte%21%21_Baseball_pinout">Nantettatte!! Baseball pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-08-16T17:31:57Z（rev 19684）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Nantettatte!! Baseball pinout</div>
+<h2>説明</h2>
+<pre>                        Deck | CART | Deck
+                             /------.
+                       M2 -&gt; |02  01| -- GND
+SS4 PRG /CE | SS4 PRG A17 -&gt; |04  03| &lt;- SS4 WRAM /CE | CPU R/W | $F000.4
+                   CPU D3 &lt;&gt; |06  05| &lt;&gt; CPU D2
+                   CPU D4 &lt;&gt; |08  07| &lt;&gt; CPU D1
+                   CPU D5 &lt;&gt; |10  09| &lt;&gt; CPU D0
+                   CPU D6 &lt;&gt; |12  11| &lt;- CPU A0
+                   CPU D7 &lt;&gt; |14  13| &lt;- CPU A1
+                  CPU A10 -&gt; |16  15| &lt;- CPU A2
+              SS4 PRG A16 -&gt; |18  17| &lt;- CPU A3
+                  CPU A11 -&gt; |20  19| &lt;- CPU A4
+                   CPU A9 -&gt; |22  21| &lt;- CPU A5
+                   CPU A8 -&gt; |24  23| &lt;- CPU A6
+                  CPU A13 -&gt; |26  25| &lt;- CPU A7
+              SS4 PRG A14 -&gt; |28  27| &lt;- CPU A12 
+                      +5V -- |30  29| &lt;- SS4 PRG A15 
+                             \------' 
+                      2x15 pin 0.1" edge connector
+              
+</pre>
+<ul><li>Pin numbers correspond to the markings on edge connctor</li>
+<li>Even pins are on the label side of external cartridge (02=leftmost)</li></ul>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/2265/nantettatte-baseball">[1]</a>, <a rel="nofollow" class="external autonumber" href="https://na6ko.hatenadiary.jp/entry/20130123/p1">[2]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__namcot-163-family-pinout.html">≪ 前: Namcot 163 family pinout</a></span><span><a href="../item/hardware__open-source-cartridge-reader.html">次: Open Source Cartridge Reader ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the wire | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ On the wire</div>
+</header>
+<h1>On the wire <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">On the wire</div>
+<h2>説明</h2>
+<ul><li><strong>Frames:</strong> an 8-byte frame header (<code>MG_VIDEO_FRAME_HEADER_LEN</code>) then one Annex B access unit (or one VP8 frame), split anywhere into Write Without Response on Data.</li><li><strong>VP8:</strong> a gadget that decodes it lists <code>mg_data_type_video_vp8</code> (25) beside H.264 (24) in <code>capability_codecs</code>; the client names it as the start's codec, and the stream's Data is then type 25 (change_data_type 25 to come back to it from audio).</li><li><strong>Write size: min(495, ATT_MTU - 3).</strong> At the ATT MTU of 247 a stream asks for (Link, below) that is 244 bytes, one full 251-byte link packet. On a link with a larger MTU, 495 + 3 (ATT) + 4 (L2CAP) = 502 = two full 251-byte link packets, and a 512-byte write needs a third, 17-byte packet, which costs nearly a whole packet's airtime: measured on such a link, ~20% less throughput on an S22 (509 vs 418 kb/s raw; 341 vs 275 kb/s of video with two-way audio). Muse Gadgets Test writes up to 495 (<code>--ei wmax</code> overrides).</li><li><strong>Credits:</strong> the client keeps bytes in flight under the gadget's free buffer (buffer_update) and under about 120 ms of video (<code>air</code>, 3 KB at a 15 ms interval): Android completes a Write Without Response once its own stack has queued it, so writing further ahead only adds latency.</li><li><strong>Link:</strong> a stream asks for 2M PHY, 251-byte packets (DLE), ATT MTU exactly 247 (a full 244 B write in one link-layer packet at DLE 251), a 15 ms interval and <strong>latency 0</strong>. Gadgets idle at latency 10 or more for power; a stream (video, audio playback or a throughput test) must drop it or the gadget listens to only a few events a second (one at latency 10 measured 14 kb/s phone-to-gadget).</li><li><strong>Audio beside video</strong> shares Data, switched with change_data_type on Control (in order with the Data writes). SBC (60 B per 8 ms) and LC3 (40 B per 10 ms at 32 kb/s) both fit beside 30 fps video.</li><li>An LE L2CAP channel is offered (<code>l2cap_psm</code>) but measured slower than GATT on an S22 (~680 vs ~870 kb/s).</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__the-budget-2.html">≪ 前: The budget</a></span><span><a href="../item/video__latency-and-quality.html">次: Latency and quality ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

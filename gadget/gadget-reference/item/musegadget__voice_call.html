@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.voice_call | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.voice_call</div>
+</header>
+<h1>musegadget.voice_call <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/voice_call.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.voice_call</div>
+<h2>説明</h2>
+<p>One bounded, half-duplex-by-default MCU voice call over Noise.</p>
+<p>Input is an async iterator of PCM16LE mono 24 kHz frames (up to 960 samples). Output implements write(pcm) and flush(), both nonblocking. Buffered outputs can return queued bytes from write() and discarded bytes from flush() for exact flush events; None assumes immediate playback. The WAV and optional sounddevice adapters are in voice_audio. No device commands are advertised. An optional on_event callback receives the reply's lifecycle, transcript and accepted audio as VoiceEvent values.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SAMPLE_RATE</code></td><td><code>SAMPLE_RATE = 24000</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>FRAME_SAMPLES</code></td><td><code>FRAME_SAMPLES = 960</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>FRAME_BYTES</code></td><td><code>FRAME_BYTES = FRAME_SAMPLES * 2</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>FRAME_SECONDS</code></td><td><code>FRAME_SECONDS = FRAME_SAMPLES / SAMPLE_RATE</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CATCH_UP_RATE</code></td><td><code>CATCH_UP_RATE = 3.0</code></td><td><p>A source that queues capture before the call can take it (wake-word admission) reports <code>backlog_bytes</code>; queued audio is sent this much faster than real time until the queue is down to one frame.</p></td></tr>
+<tr><td>定数</td><td><code>TRANSPORT_READY_TIMEOUT_S</code></td><td><code>TRANSPORT_READY_TIMEOUT_S = 35</code></td><td><p>How long a call start may take, stage by stage after the VM lookup: the Noise transport, then the call's own readiness. Wake word capture is queued for the whole start (wakeword_input sizes its queue from these).</p></td></tr>
+<tr><td>定数</td><td><code>READY_TIMEOUT_S</code></td><td><code>READY_TIMEOUT_S = 35</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_AUDIO_BYTES</code></td><td><code>MAX_AUDIO_BYTES = SAMPLE_RATE * 2 * 4</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_PLAYBACK_BYTES</code></td><td><code>MAX_PLAYBACK_BYTES = SAMPLE_RATE * 2 * 5</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_HELD_TEXT_BYTES</code></td><td><code>MAX_HELD_TEXT_BYTES = 64 * 1024</code></td><td><p>Words held with an unconfirmed reply have their own budget, so observing a call never shrinks its held audio, and a count bound covers tiny entries.</p></td></tr>
+<tr><td>定数</td><td><code>MAX_HELD_ITEMS</code></td><td><code>MAX_HELD_ITEMS = 4096</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SETTLE_SECONDS</code></td><td><code>SETTLE_SECONDS = 0.2</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_TRACKED_TURNS</code></td><td><code>MAX_TRACKED_TURNS = 64</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_SETTLED_TURNS</code></td><td><code>MAX_SETTLED_TURNS = 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>END_CALL_STOP_OFFER</code></td><td><code>END_CALL_STOP_OFFER = {'type': 'hatch.voice.capability.offer', 'end_call_stop': 1}</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>positive_seconds</code></td><td><code>positive_secondsvalue -&gt; float</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>audio_from_event</code></td><td><code>audio_from_eventevent: dict -&gt; bytes | None</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>pcm_rms</code></td><td><code>pcm_rmspcm: bytes -&gt; float</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ResponseStarted</code></td><td><code>class ResponseStarted</code></td><td><p>Muse opened a response (<code>response.created</code>).</p></td></tr>
+<tr><td>クラス</td><td><code>TranscriptDelta</code></td><td><code>class TranscriptDelta</code></td><td><p>More of the words Muse speaks.</p>
+<p><code>response_id</code> is that of the latest <code>ResponseStarted</code> when Muse sent the words. Held words keep that ID. Words are dropped with the reply's audio, or held with it until its caller's turn confirms it.</p></td></tr>
+<tr><td>クラス</td><td><code>TranscriptDone</code></td><td><code>class TranscriptDone</code></td><td><p>The whole transcript of Muse's speech.</p>
+<p><code>response_id</code> is that of the latest <code>ResponseStarted</code> when Muse sent the words. Held words keep that ID.</p></td></tr>
+<tr><td>クラス</td><td><code>ResponseDone</code></td><td><code>class ResponseDone</code></td><td><p>Muse closed a response. <code>status</code> is as reported, such as <code>"completed"</code> or <code>"cancelled"</code>, or None. Audio and held words of the response can still follow.</p></td></tr>
+<tr><td>クラス</td><td><code>AudioChunk</code></td><td><code>class AudioChunk</code></td><td><p>Reply PCM accepted for playback, delivered before the output writes it.</p>
+<p><code>response_id</code> is the latest response when the chunk's provider audio stream was first heard, so a reply still playing when the next response opens keeps its own. <code>offset</code> is the number of samples delivered for <code>response_id</code> before this chunk, so <code>offset / SAMPLE_RATE</code> is where the chunk starts in that response's speech.</p></td></tr>
+<tr><td>クラス</td><td><code>Working</code></td><td><code>class Working</code></td><td><p>Whether Muse is working on a caller turn: one has not settled, and Muse is not waiting on the caller at a conversational boundary.</p></td></tr>
+<tr><td>クラス</td><td><code>PlaybackFlushed</code></td><td><code>class PlaybackFlushed</code></td><td><p>Delivered audio that was still queued or playing was discarded. <code>response_ids</code> names the responses it belonged to, in playback order.</p></td></tr>
+<tr><td>定数</td><td><code>VoiceEvent</code></td><td><code>VoiceEvent = Union[ResponseStarted, TranscriptDelta, TranscriptDone, ResponseDone, AudioChunk, Working, PlaybackFlushed]</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>VoiceCall</code></td><td><code>class VoiceCall</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__voice_audio.html">≪ 前: musegadget.voice_audio</a></span><span><a href="../item/musegadget__voice_gate.html">次: musegadget.voice_gate ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

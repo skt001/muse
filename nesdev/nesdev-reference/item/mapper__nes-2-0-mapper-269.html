@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 269 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 269</div>
+</header>
+<h1>NES 2.0 Mapper 269 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_269">NES 2.0 Mapper 269</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:47:08Z（rev 24758）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 269</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 269 is used for at least one plug-and-play console and two multicarts with an MMC3 clone and four additional outer bank registers:
+</p>
+<ul><li><i>Games Xplosion 121-in-1</i></li>
+<li><i>15000-in-1</i></li>
+<li><i>18000-in-1</i></li></ul>
+<p>PRG and CHR fetches are mapped to different areas of a single address space, similar to the <a href="../item/misc__vtxx.html" title="VTxx">VTxx</a> consoles in OneBus mode. <a rel="nofollow" class="external text" href="https://youtu.be/CFZ9yeS6984?t=31s">As the plug-and-play console's square wave duty cycles are not reversed</a> however, the actual hardware cannot be VTxx.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers">MMC3-compatible registers</h2></div>
+<p>Mask: probably $E001
+</p>
+<pre>$8000, $8001, $A000, $A001, $C000, $C001, $E000, $E001: As normal MMC3.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Outer_bank_registers_($5000)"><span id="Outer_bank_registers_.28.245000.29"></span>Outer bank registers ($5000)</h2></div>
+<p>There are four outer bank registers, all of which are accessed at address $5000. The first write goes to the first register, the second write to the second, and so on; the fifth write goes to the first register again.
+</p><p>Mask: unknown, but probably $F008, as a few games' writes to $5008 must be ignored
+</p><p>Register 0:
+</p>
+<pre>7654 3210
+---------
+CCCC CCCC
+++++-++++- Bits 0-7 of the 1 KiB Outer CHR Bank number
+</pre>
+<p>Register 1:
+</p>
+<pre>7654 3210
+---------
+PPPP PPPP
+++++-++++- Bits 0-7 of the 8 KiB Outer PRG Bank number
+</pre>
+<p>Register 2:
+</p>
+<pre>7654 3210
+---------
+CCCC MMMM
+|||| ++++- Outer CHR Bank mask in number of most significant bits,
+||||       e.g. 0=0x00, 1=0x80, 2=0xC0, 3=0xE0, 4=0xF0
+++++------ Bits 8-11 of the 1 KiB Outer CHR Bank number
+</pre>
+<p>Register 3:
+</p>
+<pre>7654 3210
+---------
+OOMM MMMM
+||++-++++- Outer PRG Bank mask (bit mask, not number of bits)
+++-------- Bits 8/9 of the 8 KiB Outer PRG Bank number, also
+           Bits 12/13 of the 1 KiB Outer CHR Bank number
+</pre>
+<p>The final 8 KiB PRG and 1 KiB CHR bank number are therefore:
+</p>
+<pre>PRGBank := (MMC3PRGBank &amp;~OuterPRGBankMask) | (OuterPRGBank &amp;OuterPRGBankMask);
+CHRBank := (MMC3CHRBank &amp;~OuterCHRBankMask) | (OuterCHRBank &amp;OuterCHRBankMask);
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="CHR_Scrambling">CHR Scrambling</h1></div>
+<p>The CHR data is scrambled by changing the bit order.
+</p>
+<pre>Stored bit  76543210
+            --------
+Actual bit  70615243
+</pre>
+<p>Which means that to get from the stored data to the actual data, the following operation must be performed: 
+</p>
+<pre>Val =((Val &amp;1) &lt;&lt;6) | ((Val &amp;2) &lt;&lt;3) | ((Val &amp;4) &lt;&lt;0) | ((Val &amp;8) &gt;&gt;3) | ((Val &amp;16) &gt;&gt;3) | ((Val &amp;32) &gt;&gt;2) | ((Val &amp;64) &gt;&gt;1) | ((Val &amp;128) &lt;&lt;0);
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Initial register values must be 0x00 for registers 0, 1 and 3, and 0x0F for register 2.</li>
+<li>This mapper seems to be an enhanced version of <a href="../item/mapper__ines-mapper-045.html" title="INES Mapper 045">Mapper 45</a>.</li>
+<li>This mapper supports WRAM at CPU $6000-$7FFF, which is necessary for <i>18000-in-1'</i>s <i>Super Mario Bros. 3</i>.</li>
+<li>On the <i>Games Xplosion 121-in-1</i> plug-and-play, game #48 (First Defender) enables interrupts but fails to disable the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">frame IRQ</a>, freezing on emulators that accurately <a href="../item/cpu__cpu-power-up-state.html" title="CPU power up state">power-on with the frame IRQ enabled</a> for a normal NES. On real hardware, the game runs properly.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__vtxx.html">VTxx</a></li>
+<li><a href="../item/mapper__ines-mapper-045.html">INES Mapper 045</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html">CPU power up state</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-268.html">≪ 前: NES 2.0 Mapper 268</a></span><span><a href="../item/mapper__nes-2-0-mapper-270.html">次: NES 2.0 Mapper 270 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

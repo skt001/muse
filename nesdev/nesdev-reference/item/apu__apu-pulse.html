@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Pulse | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Pulse</div>
+</header>
+<h1>APU Pulse <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Pulse">APU Pulse</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-01T10:21:36Z（rev 24596）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Pulse</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/apu__apu.html" title="APU">NES APU</a> pulse (square) channels</b> generate a pulse wave with variable pulse width.
+</p>
+<pre>              <a href="#Sweep_control_($4001_/_$4005,_write)">Sweep Unit</a> ---&gt; <a href="../item/apu__apu.html#Glossary" title="APU">Timer</a>
+                   |            |
+                   |            |
+                   |            v 
+                   |        <a href="../item/apu__apu.html#Glossary" title="APU">Sequencer</a>   <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a>
+                   |            |             |
+                   |            |             |
+                   v            v             v
+<a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> -------&gt; Gate -----&gt; Gate -------&gt; Gate ---&gt; (to <a href="#Mixer_output">mixer</a>)
+</pre>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Register <a href="#Pulse_settings_($4000_/_$4004,_write)">$4000</a>, <a href="#Sweep_control_($4001_/_$4005,_write)">$4001</a>, <a href="#Timer_period_lower_8_bits_($4002_/_$4006,_write)">$4002</a> and <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)">$4003</a> correspond to the first Pulse channel, <a href="#Pulse_settings_($4000_/_$4004,_write)">$4004</a>, <a href="#Sweep_control_($4001_/_$4005,_write)">$4005</a>, <a href="#Timer_period_lower_8_bits_($4002_/_$4006,_write)">$4006</a>, <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)">$4007</a> correspond to the second Pulse channel.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pulse_settings_($4000_/_$4004,_write)"><span id="Pulse_settings_.28.244000_.2F_.244004.2C_write.29"></span>Pulse settings ($4000 / $4004, write)</h3></div>
+<pre>7  bit  0
+---- ----
+DDLC VVVV
+|||| ||||
+|||| ++++- Channel volume value <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> divider reload value
+|||+------ Constant volume flag (override <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> output with V)
+||+------- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> halt flag <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> loop flag
+++-------- Pulse width
+               0 = 12.5%
+               1 = 25.0%
+               2 = 50.0%
+               3 = 75.0%
+</pre>
+<p>The <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> always runs regardless of the current state of constant volume flag (<tt>C</tt> bit) and the bit only controls if <tt>V</tt> bits override the <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> output.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sweep_control_($4001_/_$4005,_write)"><span id="Sweep_control_.28.244001_.2F_.244005.2C_write.29"></span>Sweep control ($4001 / $4005, write)</h3></div>
+<pre>7  bit  0
+---- ----
+EPPP NSSS
+|||| ||||
+|||| |+++- Bit shift count
+|||| +---- Negate flag
+||||           0: <i>add</i> to period, sweeping toward <i>lower</i> frequencies
+||||           1: <i>subtract</i> from period, sweeping toward <i>higher</i> frequencies
+|+++------ Clock rate
++--------- Sweep enable flag
+</pre>
+<p>Writing to this register also sets sweep reload flag (the write does not have immediate effect, see below).
+</p><p>Each of the two pulse channels contain <b>sweep units</b>, which can automatically change the period by up or down without needing CPU's help to calculate it.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Sweep_unit_operation">Sweep unit operation</h4></div>
+<p>Whenever the current period changes (either from the period register writes or update from the sweep unit), the <b>target period</b> is also calculated immediately, in this way:
+</p>
+<ol><li>The <b>change amount</b> is calculated by shifting the current period's bits right by the shift count (<a href="#Sweep_control_($4001_/_$4005,_write)"><tt>S</tt> bits</a>). Becomes negative if the negate flag (<a href="#Sweep_control_($4001_/_$4005,_write)"><tt>N</tt> bit</a>) is set.</li>
+<li>The <b>target period</b> is the <i>sum of the current period and the change amount</i>, clamped to zero if this sum is negative.
+<ul><li>The two pulse channels have their adders' carry inputs wired differently, which produces different results when each channel's change amount is made negative:
+<ul><li>Pulse 1 adds the <a href="https://en.wikipedia.org/wiki/Ones%27_complement" class="extiw" title="wikipedia:Ones&#x27; complement">ones' complement</a> (<i>−c − 1</i>). Making 20 negative produces a change amount of −21.</li>
+<li>Pulse 2 adds the <a href="https://en.wikipedia.org/wiki/Two%27s_complement" class="extiw" title="wikipedia:Two&#x27;s complement">two's complement</a> (<i>−c</i>). Making 20 negative produces a change amount of −20.</li></ul></li></ul></li></ol>
+<ul><li>If the <b>target period</b> is larger than $7FF, it <b>silences the channel</b>.
+<ul><li>This muting happens regardless of the state of the sweep unit. Meaning, <b>even if sweep unit isn't enabled and the current period itself does't exceed $7FF</b>, the sweep unit mutes the channel if the calculated result overflows $7FF. Thus to fully disable the sweep unit, a program must additionally turn on the negate flag (<a href="#Sweep_control_($4001_/_$4005,_write)"><tt>N</tt> bit</a>), such as by writing $08. This ensures that the target period is not greater than the current period and therefore not greater than $7FF.</li></ul></li></ul>
+<p>When the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">frame counter</a> generates a half-frame clock (at ≈120 (NTSC) or ≈96Hz (PAL)), following occur:
+</p>
+<ol><li>If-
+<ul><li>the sweep clock counter <i>is</i> zero,</li>
+<li>the sweep is enabled (via <a href="#Sweep_control_($4001_/_$4005,_write)"><tt>E</tt> flag</a>),</li>
+<li>the shift count (<a href="#Sweep_control_($4001_/_$4005,_write)"><tt>S</tt> bits</a>) is nonzero</li>
+<li><i>and</i> the sweep unit is <i>not</i> muting the channel, the pulse's current period is updated (set) to the <b>target period</b>. (see above)</li></ul></li>
+<li>If the sweep clock counter <i>is</i> zero <i>or</i> if the sweep reload flag is set, the counter is reloaded to <a href="#Sweep_control_($4001_/_$4005,_write)"><tt>P</tt></a> and the sweep reload flag is cleared. Otherwise, the counter is decremented.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Timer_period_lower_8_bits_($4002_/_$4006,_write)"><span id="Timer_period_lower_8_bits_.28.244002_.2F_.244006.2C_write.29"></span>Timer period lower 8 bits ($4002 / $4006, write)</h3></div>
+<pre>7  bit  0
+---- ----
+TTTT TTTT
+|||| ||||
+++++-++++- Lower 8 bits of timer period value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)"><span id="Length_counter_load_value_and_timer_period_upper_3_bits_.28.244003_.2F_.244007.2C_write.29"></span>Length counter load value and timer period upper 3 bits ($4003 / $4007, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL LTTT
+|||| ||||
+|||| |+++- Upper 3 bits of timer period value
+++++-+---- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> load value
+</pre>
+<p>Writing to this register also resets the sequencer index (i.e., the pulse phase) to the first value, restart <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sequencer_operation">Sequencer operation</h2></div>
+<p>The sequencer is clocked by a <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> where the period is the current 11-bit period value <i>plus one</i>. Given "<tt>t</tt>" as the timer value, this timer is updated every APU cycles (i.e., every second CPU cycles), and counts <tt>t, t-1, ..., 0, t, t-1, ...</tt>, clocking the waveform generator when it goes <i>from 0 to t</i>.
+</p><p>Since the period of the timer is <i>t+1</i> APU cycles and the sequencer has 8 steps, the period of the waveform is
+<i>8*(t+1)</i> APU cycles, or equivalently <i>16*(t+1)</i> CPU cycles.
+</p><p>With:
+</p>
+<ul><li>f<sub>CPU</sub> = the <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">clock rate</a> of the CPU</li>
+<li>tval = the current period value</li>
+<li>f<sub>pulse</sub> = the frequency of the wave generated by this channel</li></ul>
+<p>Resulting:
+</p>
+<ul><li>f<sub>pulse</sub> = f<sub>CPU</sub>/(16*(tval+1))</li>
+<li>tval = f<sub>CPU</sub>/(16*f<sub>pulse</sub>) - 1</li></ul>
+<p><b>Note:</b> A period of <i>t &lt; 8</i>, either set explicitly or via a <a href="#Sweep_control_($4001_/_$4005,_write)">sweep</a> period update, <b>silences the corresponding pulse channel</b>.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Duty_Cycle_Sequences">Duty Cycle Sequences</h4></div>
+<table class="wikitable">
+<tbody><tr>
+<th>Duty</th>
+<th>Output waveform
+</th></tr>
+<tr>
+<td>0</td>
+<td><samp>0 1 0 0 0 0 0 0</samp> (12.5%)
+</td></tr>
+<tr>
+<td>1</td>
+<td><samp>0 1 1 0 0 0 0 0</samp> (25%)
+</td></tr>
+<tr>
+<td>2</td>
+<td><samp>0 1 1 1 1 0 0 0</samp> (50%)
+</td></tr>
+<tr>
+<td>3</td>
+<td><samp>1 0 0 1 1 1 1 1</samp> (25% negated)
+</td></tr></tbody></table>
+<p>Notice that a few <a href="../item/cpu__cpu-variants.html" title="CPU variants">Famiclone</a> units have swapped APU duty cycles, works as if the meaning of the two <a href="#Pulse_settings_($4000_/_$4004,_write)"><tt>V</tt> bits</a> are swapped each other.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Implementation_details">Implementation details</h4></div>
+<p>The reason for the odd output from the sequencer is that the counter is initialized to zero but counts <i>downward</i> rather than upward. Thus it reads the sequence lookup table in the order 0, 7, 6, 5, 4, 3, 2, 1.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Duty</th>
+<th>Sequence lookup table</th>
+<th>Output waveform
+</th></tr>
+<tr>
+<td>0</td>
+<td><code>0 0 0 0 0 0 0 1</code></td>
+<td><samp>0 1 0 0 0 0 0 0</samp> (12.5%)
+</td></tr>
+<tr>
+<td>1</td>
+<td><code>0 0 0 0 0 0 1 1</code></td>
+<td><samp>0 1 1 0 0 0 0 0</samp> (25%)
+</td></tr>
+<tr>
+<td>2</td>
+<td><code>0 0 0 0 1 1 1 1</code></td>
+<td><samp>0 1 1 1 1 0 0 0</samp> (50%)
+</td></tr>
+<tr>
+<td>3</td>
+<td><code>1 1 1 1 1 1 0 0</code></td>
+<td><samp>1 0 0 1 1 1 1 1</samp> (25% negated)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Mixer_output">Mixer output</h2></div>
+<p>The <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a> receives the pulse channel's current <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope volume</a> (lower 4 bits from <a href="#Pulse_settings_($4000_/_$4004,_write)">$4000 / $4004</a>) except when
+</p>
+<ul><li>the sequencer output is zero, or</li>
+<li>overflow from the <a href="#Sweep_unit_operation">sweep unit's adder</a> is silencing the channel, or</li>
+<li>the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> <i>is</i> zero, or</li>
+<li>the timer value is less than eight (<i>t&lt;8</i>, noted <a href="#Sequencer_operation">above</a>).</li></ul>
+<p>If any of the above are true, then the pulse channel sends zero (silence) to the mixer.
+</p><p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a class="mw-selflink selflink">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/cpu__cpu-variants.html">CPU variants</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-noise-register-table.html">≪ 前: APU Noise/Register table</a></span><span><a href="../item/apu__apu-pulse-register-table.html">次: APU Pulse/Register table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour-emphasis games | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Colour-emphasis games</div>
+</header>
+<h1>Colour-emphasis games <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Colour-emphasis_games">Colour-emphasis games</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-12-26T03:03:29Z（rev 23342）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Colour-emphasis games</div>
+<h2>説明</h2>
+<p>The following is a list of games which make use of <a href="../item/ppu__ppu-registers.html#Mask_($2001)_&gt;_write" title="PPU registers">PPU register $2001</a>'s colour emphasis bits (D7 to D5):
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Commercial">Commercial</h2></div>
+<ul><li><i>Bubble Bobble</i> for the Famicom Disk System uses red emphasis to tint the screen throughout the game, which is absent in the cartridge releases.</li>
+<li><i>Family BASIC</i> allows the user to set PPU emphasis bits through the POKE command. V3 adds the "FILTER" command for this purpose.</li>
+<li><i> The Fantastic Adventures of Dizzy</i> uses it in the beginning when the scroll is unfurled.</li>
+<li><i>Final Fantasy</i> and <i>Final Fantasy II</i> rapidly sets and clears all 3 emphasis bits to flash the screen when going into a battle screen, also rotates colors when entering the status screen.</li>
+<li><i><a href="http://community.fandom.com/wiki/c:bootleggames:Aladdin_(Super_Game)" class="extiw" title="wikia:c:bootleggames:Aladdin (Super Game)">Super Game's Aladdin</a></i> uses red emphasis to tint the screen during gameplay, and all 3 emphasis bits to dim when paused.  The official version of <i>Aladdin</i>, released only in Europe, also uses the emphasis bits to tint the screen green during gameplay (as the PAL console flips the red and green emphasis bits), but does not dim the screen when paused.</li></ul>
+<p>The following games set all 3 emphasis bits at once to dim the screen. Contrary to what some older documentation claims, this is fairly well tolerated by TVs of the era and not cause for a game to fail certification.
+</p>
+<ul><li><i>Cliffhanger</i></li>
+<li><i>Cybernoid - The Fighting Machine</i> on the top part of the difficulty select and better luck next time screens.  Also uses red emphasis when the screen changes in-game.</li>
+<li><i>Dragon's Lair</i></li>
+<li><i>Felix the Cat</i></li>
+<li><i>Fun House</i> for fading out</li>
+<li><i>The Immortal</i></li>
+<li><i>Indiana Jones and the Last Crusade (Taito)</i>, story scenes and some action scenes.</li>
+<li><i>James Bond Jr</i></li>
+<li><i>The Jungle Book</i></li>
+<li><i>Just Breed</i>, whose box has a notice about incompatibility with the Sharp C-1 TV</li>
+<li><i>Lagrange Point</i> uses colour emphasis, in some frames combined with grayscale bit to do a very cheap fade-out effect when switching to and from the menu on the playfield, and also when entering into battle</li>
+<li><i>Legend of Prince Valiant, The (E)</i> uses full emphasis on the title screen, green emphasis for gameplay and red emphasis for status bar</li>
+<li><i>Lethal Weapon</i></li>
+<li><i>The Lion King (E)</i></li>
+<li><i>Magician</i></li>
+<li><i>Mickey's Adventures in Numberland</i></li>
+<li><i>Muppet Adventure: Chaos at the Carnival</i></li>
+<li><i>Noah's Ark (E)</i> uses blue emphasis combined with grayscale mode to put part of the level underwater and all 3 emphasis bits in other cases</li>
+<li><i>Qix</i></li>
+<li><i>Rampart</i> uses color emphasis on the player select screen, the options screen and some of the scrolling text.  Blue emphasis is used for the score tally bar.</li>
+<li><i>R.B.I. Baseball 3</i></li>
+<li><i>Space Shuttle Project</i></li>
+<li><i>Super Spy Hunter</i>, when paused. The Japanese version <i>Battle Formula</i> doesn't do this.</li>
+<li><i>Xiao Ma Li</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Homebrew">Homebrew</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/wall.zip">Wall</a> by Chris Covell uses a blue emphasis to simulate the water flooding the wall.</li>
+<li><a rel="nofollow" class="external text" href="http://pineight.com/nes/#editor">Graphics editor</a> by Damian Yerrick allows applying a <samp>SCREEN TINT</samp> to the picture.</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/Munchie_Attack.zip">Munchie Attack</a> by Memblers dims the screen upon Game Over.</li>
+<li><a rel="nofollow" class="external text" href="http://morphcat.de/superbatpuncher/">Super Bat Puncher Demo</a> dims the screen during pause.</li>
+<li>Battle Kid and Battle Kid 2 dim the screen during pause.</li>
+<li><a rel="nofollow" class="external text" href="https://cpprograms.net/classic-gaming/waddles-the-duck/">Waddles the Duck</a> dims the screen when on a warp, and RG-emphasis when in ice-dimension, among others.</li>
+<li><a rel="nofollow" class="external text" href="https://8bitslasher.itch.io/ahu">All Hell Unleased</a> by 8-Bit Slasher dims the screen during pause</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Commercial_homebrew">Commercial homebrew</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.retrotainmentgames.com/collections/video-games/products/copy-of-full-quiet-regular-edition-nes-game-green-glow-cartridge-complete-in-box-cib">Full Quiet</a> applies various tints over the course of its day/night cycle.</li>
+<li><a rel="nofollow" class="external text" href="https://toggleswitch.itch.io/projectblue">Project Blue</a> sets R and G emphasis bits together on the ending screen, to achieve a warmer tan-like tint.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Multicarts&#x27;_menus"><span id="Multicarts.27_menus"></span>Multicarts' menus</h2></div>
+<ul><li><i><a rel="nofollow" class="external text" href="https://bootleggames.fandom.com/wiki/400-in-1_Multicart">400 in 1</a> sets all 3 bits </i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Romhacks">Romhacks</h2></div>
+<ul><li><i><a rel="nofollow" class="external text" href="https://sites.google.com/site/rockman4mi/">Rockman 4 Minus Infinity</a></i> (during Brightman's stage) darkens areas farther away from Mega Man.</li>
+<li><i><a rel="nofollow" class="external text" href="http://bisqwit.iki.fi/cv2fin/">Bisqwit's Castlevania II retranslation</a></i> uses the de-emphasis bits to highlight a section of a screen when scrolling the list of savegame slots.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=8623">BBS topic</a></li>
+<li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=16&amp;t=11995">BBS topic #2</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__color-0d-games.html">≪ 前: Color $0D games</a></span><span><a href="../item/misc__commissioning.html">次: Commissioning ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

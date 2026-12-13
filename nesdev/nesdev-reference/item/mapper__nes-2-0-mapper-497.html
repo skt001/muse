@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 497 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 497</div>
+</header>
+<h1>NES 2.0 Mapper 497 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_497">NES 2.0 Mapper 497</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-08-09T20:27:18Z（rev 22873）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 497</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 497</b> denotes the 小霸王 (Xiǎobàwáng, a.k.a. Subor) LOGO cartridge's circuit board.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB unbanked PRG-ROM</li>
+<li>PPU $0000-$0FFF: 4 KiB PRG-RAM window into 32 KiB of CHR-RAM, fixed at bank #0</li>
+<li>PPU $1000-$1FFF: 4 KiB PRG-RAM window into 32 KiB of CHR-RAM, switchable</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Register">Register</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="CHR-RAM_Bankswitching_Mode">CHR-RAM Bankswitching Mode</h2></div>
+<pre>D~[.... ..BA] A~[1... .... .... ....] ($8000-$FFFF, no bus conflicts)
+          ++- PPU $1000-$1FFF bank
+               0,1: set to bank #1
+               2:   automatically switch to PPU A9..8 latched at rising edge of PPU A13, +2
+               3:   like 2, but when PPU A9..8 is 3, set to bank #1
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Effective_CHR-RAM_banks">Effective CHR-RAM banks</h1></div>
+<table class="wikitable">
+<tbody><tr>
+<th>PPU $1000-$1FFF switching mode</th>
+<th>Last nametable fetch address (excluding attribute table fetches)</th>
+<th>4 KiB CHR-RAM bank at PPU $0000</th>
+<th>4 KiB CHR-RAM bank at PPU $1000
+</th></tr>
+<tr>
+<td>0</td>
+<td>-</td>
+<td>0</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>-</td>
+<td>0</td>
+<td>1
+</td></tr>
+<tr>
+<td>2</td>
+<td>0xx</td>
+<td>0</td>
+<td>2
+</td></tr>
+<tr>
+<td>2</td>
+<td>1xx</td>
+<td>0</td>
+<td>3
+</td></tr>
+<tr>
+<td>2</td>
+<td>2xx</td>
+<td>0</td>
+<td>4
+</td></tr>
+<tr>
+<td>2</td>
+<td>3xx</td>
+<td>0</td>
+<td>5
+</td></tr>
+<tr>
+<td>3</td>
+<td>0xx</td>
+<td>0</td>
+<td>2
+</td></tr>
+<tr>
+<td>3</td>
+<td>1xx</td>
+<td>0</td>
+<td>3
+</td></tr>
+<tr>
+<td>3</td>
+<td>2xx</td>
+<td>0</td>
+<td>4
+</td></tr>
+<tr>
+<td>3</td>
+<td>3xx</td>
+<td>0</td>
+<td>1
+</td></tr>
+</tbody></table>
+<p>Mode 3 is used to facilitate a split screen with graphics on top and text in the bottom six character rows.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-495.html">≪ 前: NES 2.0 Mapper 495</a></span><span><a href="../item/mapper__nes-2-0-mapper-512.html">次: NES 2.0 Mapper 512 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

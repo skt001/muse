@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 381 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 381</div>
+</header>
+<h1>NES 2.0 Mapper 381 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_381">NES 2.0 Mapper 381</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:40:54Z（rev 24543）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 381</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 381</b> denotes the <b>KN-42</b> PCB, used by the <i>2-in-1 High Standard Game (BC-019)</i> reset-based multicart containing two (modified) <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UOROM">UOROM</a> games, in this case, the two Codemasters "Bignose" titles.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Data_Latch_($8000-$FFFF,_write)"><span id="Data_Latch_.28.248000-.24FFFF.2C_write.29"></span>Data Latch ($8000-$FFFF, write)</h2></div>
+<pre>Mask: $8000
+
+D~7654 3210
+  ---------
+  ...b .aaa
+     |  +++- PRG A15..A17
+     +------ PRG A14
+</pre>
+<p>The actual 16 KiB bank number is therefore <i>aaab</i>. PRG A14..A17 are forced to $F if CPU A14=1, just like UOROM. PRG A18 is flipped on each reset cycle, which is detected through interruption of the M2 signal. The data latch exhibits bus conflicts.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-380.html">≪ 前: NES 2.0 Mapper 380</a></span><span><a href="../item/mapper__nes-2-0-mapper-382.html">次: NES 2.0 Mapper 382 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

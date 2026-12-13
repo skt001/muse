@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Computer Disk System | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Family Computer Disk System</div>
+</header>
+<h1>Family Computer Disk System <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Family_Computer_Disk_System">Family Computer Disk System</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-08T01:37:08Z（rev 24640）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Family Computer Disk System</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nintendo-Famicom-Disk-System.jpg">File:Nintendo-Famicom-Disk-System.jpg</a>] Famicom, FDS RAM adapter, and FDS disk drive</p>
+<div class="infobox">
+<div style="text-align: center"><b>FDS</b></div>
+<table class="oddf0 floatright">
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/hardware__rp2c33-pinout.html" title="RP2C33 pinout">RP2C33 pinout</a>
+</td></tr>
+<tr>
+<td><b>BIOS PRG ROM size</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>Disk capacity</b>
+</td>
+<td>~64K per side
+</td></tr>
+<tr>
+<td><b>Mirroring</b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b>Bus conflicts</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>Yes
+</td></tr></tbody></table></div>
+<p>The <b>Family Computer Disk System</b> (<b>Famicom Disk System</b>, <b>FDS</b> for short) is a video game add-on made by Nintendo for the Famicom and sold in Japan and Hong Kong. It was designed to reduce the cost of making copies of software by switching from mask <a href="../item/misc__rom.html" title="ROM">ROM</a> chips to Nintendo's proprietary Disk Card, a storage medium based on Mitsumi's Quick Disk (QD). 
+</p><p>Unfortunately for Nintendo, it also reduced the pirates' cost of making copies of software. Software is stored on one or multiple disk sides. The <a href="../item/misc__fds-bios.html" title="FDS BIOS">FDS BIOS</a> is responsible for controlling the disk drive to load data from disks to PRG RAM or VRAM before giving control to the software. Additional hardware features include a timer <a href="../item/misc__irq.html" title="IRQ">IRQ</a> and a <a href="../item/apu__fds-audio.html" title="FDS audio">wavetable channel</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The FDS comes in two parts: The disk drive (HVC-022) and the RAM adapter (HVC-023).
+</p><p>The RAM adapter is a special shaped cartridge that contains the RAM chips and an ASIC with DRAM controller, IRQ hardware, sound generation hardware, serial interface for the disk drive, and parallel port. The disk drive has to be powered separately and is only connected to the console via a <a href="../item/hardware__fds-ram-adaptor-cable-pinout.html" title="FDS RAM adaptor cable pinout">serial cable</a> to the RAM adapter.
+</p><p>The disk drive is a modified version of the Mistumi Quick Disk (QD) drive. Conventional floppy disk drives contain two motors: a spindle motor that spins the disk at a specific speed, and a stepper motor which moves the read/write head between each circular data track. By comparison, QD drives only contain a single motor which does both at once, so it instead stores the data in a single spiral-shaped track. There is a mechanism that detects when the head reaches the end of the disk and makes it return to the start (making an audible click). Because of this limitation, random access to the disk is impossible, making QD drive data access behave similarly to a reel of tape (but <i>much</i> faster). Data can only be accessed by spinning the disk, waiting for the head to reach the inner edge, then waiting again until the desired data file is reached. A complete cycle through an entire disk side takes about 7 seconds. A red LED is located at the front of the drive and turns on while the drive motor is active.
+</p><p>The QD drive only contains basic electronics, there is no "intelligence" in it; therefore, the serial interface almost directly represents what is stored on the disk.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Protections">Protections</h3></div>
+<p>Some protections were added to the FDS drive in an attempt to thwart unlicensed software (primarily disk copiers):
+</p>
+<ul><li>The FDS disk drive contains a physical lockout in the form of molds which only fit disks with recesses spelling "NINTENDO", in order to prevent regular QDs from being used (also a similar trademark protection as the <a href="../item/misc__fds-bios.html#Approval_check" title="FDS BIOS">license screen</a>). This can be bypassed by using disks with custom recesses, including adapters which can be fitted onto regular QDs.</li>
+<li>Later revisions of the drive controller power board/IC contain protections against long data write operations performed by disk copiers. This can be bypassed through hardware modifications.
+<ul><li>TODO: Measure/determine how much data can be written on protected drives.</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Disks">Disks</h3></div>
+<p>The FDS Disk Card (HVC-021) is a modified version of the Mitsumi Quick Disk. The recesses spelling "NINTENDO" is designed to fit with molds on the FDS disk drive (see protections above).
+</p><p>See:
+</p>
+<ul><li><a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">FDS disk format</a> - the disk data format and file structure.</li>
+<li><a href="../item/fileformat__fds-file-format.html" title="FDS file format">FDS file format</a> (<b>.FDS</b>) - an archival file format for storing and emulating FDS disks.</li>
+<li><a href="../item/fileformat__qd.html" class="mw-redirect" title="QD file format">QD file format</a> (<b>.QD</b>) - an archival file format used in emulators by Nintendo.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<p>All Banks are fixed
+</p>
+<ul><li>PPU $0000-$1FFF: 8k CHR RAM</li>
+<li>CPU $6000-$DFFF: 32k PRG RAM</li>
+<li>CPU $E000-$FFFF: 8k BIOS PRG ROM</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<table class="metadata plainlinks mbox mbox-caution" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> This article section is pending updates to include <a href="https://www.nesdev.org/wiki/User:TakuikaNinja/FDS_Registers" title="User:TakuikaNinja/FDS Registers">new research</a> and to verify existing documentation. </td>
+</tr>
+</tbody></table>
+<p>$402x registers are write-only,
+$403x registers are read-only
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Timer_IRQ_reload_value_low_($4020)"><span id="Timer_IRQ_reload_value_low_.28.244020.29"></span>Timer IRQ reload value low ($4020)</h3></div>
+<pre>7  bit  0
+---------
+LLLL LLLL
+|||| ||||
+++++-++++- 8 LSB of timer IRQ reload value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Timer_IRQ_reload_value_high_($4021)"><span id="Timer_IRQ_reload_value_high_.28.244021.29"></span>Timer IRQ reload value high ($4021)</h3></div>
+<pre>7  bit  0
+---------
+LLLL LLLL
+|||| ||||
+++++-++++- 8 MSB of timer IRQ reload value
+</pre>
+<p>Unlike $4022, $4020 and $4021 are not affected by the $4023.0 (disk registers enabled) flag - the reload value can be altered even when disk registers are disabled.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Timer_IRQ_control_($4022)"><span id="Timer_IRQ_control_.28.244022.29"></span>Timer IRQ control ($4022)</h3></div>
+<pre>7  bit  0
+---------
+xxxx xxER
+       ||
+       |-- Timer IRQ Repeat Flag
+       +-- Timer IRQ Enabled
+</pre>
+<p>When $4022 is written to with bit 1 (IRQ enabled) set, the reload value is copied into the IRQ's counter.
+Each CPU clock cycle the counter is decremented by one if the enable flag is set.
+</p><p>When the counter's value is 0 and the IRQ enable flag is on, the following happens on every CPU cycle:
+</p>
+<ul><li>An IRQ is generated.</li>
+<li>The IRQ counter is reset to its reload value (contained in $4020+$4021)</li>
+<li>If the IRQ repeat flag is NOT set, the IRQ enabled flag is cleared and the counter stops.</li></ul>
+<p>Notes:
+</p>
+<ul><li>This register is affected by the $4023.0 (Enable disk I/O registers) flag - if disk registers are disabled, it is impossible to start the IRQ counter (writing to $4022 has no effect).</li>
+<li>Clearing $4023.0 will immediately stop the IRQ counter and acknowledge any pending timer IRQs.</li>
+<li>Writing to $4022 with bit 1 (IRQ enabled) cleared will stop the IRQ counter and acknowledge any pending timer IRQs.</li>
+<li>Enabling timer IRQs when the reload value is set to 0 will cause an IRQ immediately. Doing this with the repeat flag enabled will cause an infinite loop of IRQs on every CPU cycle.</li>
+<li>Since the disk transfer routine also uses IRQs, it's very important to disable timer IRQs before doing any access to the disk.</li></ul>
+<p>There are only 3 known ways to acknowledge the timer IRQ:
+</p>
+<ul><li>Read $4030</li>
+<li>Disable timer IRQs by writing to $4022</li>
+<li>Disable disk registers by writing to $4023</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Master_I/O_enable_($4023)"><span id="Master_I.2FO_enable_.28.244023.29"></span>Master I/O enable ($4023)</h3></div>
+<pre>7  bit  0
+---------
+Wxxx xxSD
+|      ||
+|      |+- Enable disk I/O registers (1: enable, 0: reset &amp; disable writes)
+|      +-- Enable sound I/O registers (1: enable, 0: reset audio)
++--------- Enable DRAM Refresh Watchdog Interrupts (1: enable)
+</pre>
+<p>Clearing bit 7 will acknowledge pending IRQs from the DRAM refresh watchdog and disable further interrupts from this source, but does not affect the watchdog state itself. The BIOS writes $00, then $83 to this register during reset, so programs should preserve this state at all times.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Audio_reset">Audio reset</h4></div>
+<p>The audio register toggle merely triggers a reset for the wavetable audio generation. See the section in the <a href="../item/apu__fds-audio.html#Audio_reset" title="FDS audio">audio page</a> for details.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Disk_I/O_reset"><span id="Disk_I.2FO_reset"></span>Disk I/O reset</h4></div>
+<p>The disk I/O register toggle only affects its <i>write-only</i> registers. <b>Read-only registers are always mapped/active, regardless of the state of this register.</b>
+</p><p>The following things occur while disk registers are reset/disabled:
+</p>
+<ul><li>$4025 is set to $06 (%00000110). Note that bit 3 is reflected in $4030.D3 when this occurs.</li>
+<li>The byte transfer flag, timer, and DRAM refresh watchdog IRQ sources are all disabled. (i.e. also acknowledges said IRQs)
+<ul><li>TODO: Disk/byte transfer flag state?</li>
+<li>TODO: $4022 is probably set to $00, but the reload value is still writeable? Confirm on die scan.</li>
+<li>The DRAM refresh watchdog's CPU cycle timer is set to all 1s = 4095, and the refresh counter is set to 0. The watchdog only resumes normal operation once disk registers are re-enabled.</li></ul></li>
+<li>$4026 is set to $7F (%01111111) and the <a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">external connector</a> output is disabled (note external pull-ups on EXT0..EXT6). The drive power/battery status in bit 7 is still observable in $4033.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Write_data_register_($4024)"><span id="Write_data_register_.28.244024.29"></span>Write data register ($4024)</h3></div>
+<p>The data that this register is programmed with will be the next 8-bit quantity to load into the shift register (next time the byte transfer flag raises), and to be shifted out and appear on pin 5 of the RAM adapter cable (2C33 pin 52).
+</p><p>Writing to this register clears the byte transfer flag and acknowledges its IRQs.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="FDS_Control_($4025)"><span id="FDS_Control_.28.244025.29"></span>FDS Control ($4025)</h3></div>
+<pre>7  bit  0
+---------
+IE1C MTDS
+|||| ||||
+|||| |||+- Scan Disk (0: reset, 1: scan)
+|||| ||+-- Drive Motor Control (0: start, 1: stop)
+|||| |+--- Transfer Mode (0: write; 1: read)
+|||| +---- Nametable Arrangement
+||||         0: Horizontal ("Vertical Mirroring")
+||||         1: Vertical ("Horizontal Mirroring")
+|||+------ CRC Transfer Control (1: transfer CRC value)
+||+------- Unknown, always set to '1'
+|+-------- CRC Enabled (0: disable/reset, 1: enable)
++--------- Interrupt Enabled
+             1: Generate an IRQ every time the byte transfer flag is raised.
+</pre>
+<p>Notes:
+</p>
+<ul><li>The BIOS and commercial software are known to always write 1 to bit 5. Writing 0 to it alters bits 1 and 2 of the external connector ($4026/$4033) but its purpose is currently unknown. (TODO: this supposedly also affects byte transfer IRQs?)</li>
+<li>CRC values are <a href="../item/fileformat__fds-disk-format.html#CRCs" title="FDS disk format">stored on the disk</a> and verified when reading/writing a given file.</li>
+<li>Disabling the CRC resets its state. The FDS BIOS disables the CRC between file blocks, then enables it before accessing each file block to calculate/verify their CRC values.</li>
+<li>To change the nametable arrangement on the fly, a read-modify-write of its <a href="../item/misc__fds-bios.html#Zero-page_variables" title="FDS BIOS">mirror variable</a> should be done to prevent altering unrelated bits.</li></ul>
+<p>TODO: Does writing to this register acknowledge disk IRQs? Would it be based on which bits are toggled? 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="External_connector_($4026)"><span id="External_connector_.28.244026.29"></span>External connector ($4026)</h3></div>
+<p>Output of <a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">expansion terminal</a> where there's a shutter on the back of the RAM adapter. The outputs of $4026 (open-collector with 4.7K ohm pull-ups (except on bit 7)), are shared with the inputs on $4033.
+</p><p>TODO: Setting $4025.D5 to 0 alters bits 1 and 2 of the output, which are also reflected in $4033. Its purpose is currently unknown.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Disk_Status_register_($4030)"><span id="Disk_Status_register_.28.244030.29"></span>Disk Status register ($4030)</h3></div>
+<pre>7  bit  0
+---------
+BExC MxWT
+|| | | ||
+|| | | |+- Timer Interrupt (1: an IRQ occurred)
+|| | | +-- DRAM Refresh Watchdog (1: an IRQ occurred)
+|| | +---- Nametable Arrangement (from $4025.D3)
+|| +------ CRC control (0: CRC passed; 1: CRC error)
+|+-------- End of Head (1 when disk head is on the most inner track)
++--------- Byte Transfer Flag
+</pre>
+<p>Reading this register acknowledges all IRQs from the FDS <i>except for the byte transfer flag</i>, so interrupt handlers must save the value read in order to check for each source. 
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Byte_Transfer_Flag">Byte Transfer Flag</h4></div>
+<p>The byte transfer flag is set once 8 bits <i>would</i> have been transferred between the RAM adaptor &amp; disk drive (i.e. it does <i>not</i> depend on the shift register contents corresponding to $4024/$4031). This occurs every 1792 cycles of the 21.4772 MHz master clock, or after every 149+1/3 CPU cycles.
+</p><p>The following conditions must be met for the byte transfer flag to be updated at all, otherwise it will always return 0:
+</p>
+<ul><li>Write mode ($4025.D2 = 0): CRC Enabled ($4025.D6 = 1), $4025.D5 = 1 (TODO: otherwise it only gets set once?), motor state is irrelevant. Some games for the <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a> and other  <a href="../item/misc__ram-cartridge.html#Unlicensed_RAM_cartridges" title="RAM cartridge">unlicensed RAM cartridges</a> use this with $4025.D7 set in order to use the byte transfer flag as an IRQ source for frame timing.</li>
+<li>Read mode ($4025.D2 = 1): CRC Enabled ($4025.D6 = 1), $4025.D5 = 1 (TODO: what happens when this is cleared?), motor on ($4025.D1 = 0). TODO: Read mode also appears to be dependant on the disk inserted/ready flags?</li></ul>
+<p><br>
+The byte transfer flag can be polled regardless of if interrupts are enabled:
+</p>
+<ul><li><i>Tonkachi Editor</i> forgoes the Interrupt Enabled flag in $4025.D7 and manually polls $4030.D7 during disk accesses.</li>
+<li><i>FMC Disk Card Checker</i> briefly performs a manual poll of $4030.D7 before reading/writing data, with a timeout loop present for unknown reasons. (TODO: is this a replacement for polling $4032.D1?)</li></ul>
+<p><br>
+If interrupts are enabled in $4025.D7, then an IRQ is asserted when the byte transfer flag is set. The flag, and thus the IRQ it generates, is cleared/acknowledged when $4024/$4031 has been serviced. Contrary to previous documentation, reading $4030 does <i>not</i> clear the byte transfer flag nor acknowledge its IRQs (if enabled).
+</p><p><br>
+The byte transfer flag and IRQ can still be set/asserted past the end of a disk side:
+</p>
+<ul><li>The FDS BIOS relies on this for detecting truncated disk files (i.e. when a disk side is full?), as it reads the full file data block before checking bit 6.</li>
+<li><i>Kosodate Gokko</i> (unlicensed disk copier) appears to rely on this for detecting the end of a disk side, as it unconditionally seeks for file header/data blocks until the number of read files is &gt;= the value in the file amount block.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="DRAM_Refresh_Watchdog">DRAM Refresh Watchdog</h4></div>
+<p>The 2C33 refreshes DRAM rows on CPU cycles spent accessing areas outside of PRG-RAM in order to account for DRAM chips which lack hidden refreshes (such as the Hitachi HM48416). The DRAM Refresh Watchdog tracks these refresh cycles (/RAS-only refreshes) along with CPU cycles. If interrupts are enabled in $4023.D7, the watchdog will assert an interrupt after a certain number of CPU cycles without enough refresh cycles. This is primarily triggered by small infinite loops (e.g. "everything in NMI") and long stretches of code which only access PRG-RAM.
+</p><p>The currently known low-level implementation is as follows:
+</p>
+<ul><li>7-bit refresh counter - reset to 0 while $4023.D0 = 0, increment on every CPU cycle spent accessing memory outside of PRG-RAM, pause on CPU cycles accessing PRG-RAM. This counter determines the DRAM row to refresh, much like how the Z80's R register is typically used.</li>
+<li>12-bit CPU cycle timer - reset to all 1s (4095) while $4023.D0 = 0, reload with 3245 when refresh counter overflows, otherwise decrement on every CPU cycle. IRQ is asserted when the cycle timer underflows while $4023.D7 = 1.</li></ul>
+<p>Note that both counters will continue to run while the IRQ is asserted.
+</p><p>Ignoring the watchdog (by using SEI instructions, or disabling it via $4023) appears to result in DRAM decaying during the aforementioned scenarios. The decay behavior is analog and varies between RAM adapters and DRAM manufacturers. In particular, RAM adapters containing 4 DRAM chips may behave differently from RAM adapters containing only 1 DRAM chip. 
+</p><p>The safest known approach for handling the watchdog is to preserve $4023 = $83 from the BIOS reset handler, then check for $4030.D1 in the IRQ handler and call Delay131 ($E149) if the bit is set. The BIOS' <a href="../item/misc__fds-bios.html#Interrupt/Reset_vector_controls" title="FDS BIOS">default IRQ handler</a> performs a similar operation, thus it is suitable for programs which do not use other IRQ sources.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Read_data_register_($4031)"><span id="Read_data_register_.28.244031.29"></span>Read data register ($4031)</h3></div>
+<p>This register is loaded with the contents of an internal shift register every time the byte transfer flag raises. The shift register receives its serial data via pin 9 of the RAM adapter cable (2C33 pin 51).
+</p><p>Reading this register clears the byte transfer flag and acknowledges its IRQs.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Disk_drive_status_register_($4032)"><span id="Disk_drive_status_register_.28.244032.29"></span>Disk drive status register ($4032)</h3></div>
+<pre>7  bit  0
+---------
+xxxx xPRD
+      |||
+      ||+- Disk flag  (0: Disk inserted; 1: Disk not inserted)
+      |+-- Ready flag (0: Disk readу; 1: Disk not ready)
+      +--- Protect flag (0: Not write protected; 1: Write protected or disk ejected)
+</pre>
+<p>Notes:
+</p>
+<ul><li>The Ready flag corresponds to the drive head's position. It is set to 1 when the head reaches the end of the disk, and cleared once it returns to the beginning of the disk.</li>
+<li>The Protect flag corresponds to the write protect tab present on the upper-left corner of the inserted disk side. It is set to 1 if the tab is broken.</li></ul>
+<p>Contrary to previous documentation, reading this register does not clear the byte transfer flag nor acknowledge its IRQs. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="External_connector_read_($4033)"><span id="External_connector_read_.28.244033.29"></span>External connector read ($4033)</h3></div>
+<pre>7  bit  0
+---------
+BIII IIII
+|||| ||||
+|+++-++++- Input from <a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">expansion terminal</a> where there's a shutter on the back of the RAM adapter.
++--------- Drive power/battery status (0: Voltage is low; 1: Good).
+</pre>
+<p>When a bit is clear in $4026 port it will read back as '0' here (excluding battery bit) because of how open collector input works. The drive power/battery bit must be checked while the motor is on ($4025.D1 = 0), otherwise it will always be read as 0.
+</p><p>TODO: The drive power/battery bit seems to be related to the LED present on disk drives. Determine the drive-side logic which controls this. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sound_($4040-$4097)"><span id="Sound_.28.244040-.244097.29"></span>Sound ($4040-$4097)</h3></div>
+<p>For details on sound information, see <a href="../item/apu__fds-audio.html" title="FDS audio">FDS audio</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="BIOS">BIOS</h2></div>
+<p>The FDS contains a fixed 8KB BIOS at $E000-FFFF. This controls the Famicom at power-on and reset, dispatches the NMI and IRQ, and offers an API for accessing the <a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">data on disk</a>. Routines for common tasks including controller reading and PPU handling are also provided for programmer convenience.
+</p><p>See: <a href="../item/misc__fds-bios.html" title="FDS BIOS">FDS BIOS</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/misc__fds-bios.html" title="FDS BIOS">FDS BIOS</a></li>
+<li><a href="../item/programming__programming-the-fds.html" title="Programming the FDS">Programming the FDS</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">FDS disk format</a></li>
+<li><a href="../item/fileformat__fds-file-format.html" title="FDS file format">FDS file format</a> (<b>.FDS</b>)</li>
+<li><a href="../item/fileformat__qd.html" class="mw-redirect" title="QD file format">QD file format</a> (<b>.QD</b>)</li>
+<li><a href="../item/apu__fds-audio.html" title="FDS audio">FDS audio</a></li>
+<li><a href="../item/hardware__fds-ram-adaptor-cable-pinout.html" title="FDS RAM adaptor cable pinout">FDS RAM adaptor cable pinout</a></li>
+<li><a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">FDS expansion port pinout</a></li>
+<li><a href="../item/hardware__rp2c33-pinout.html" title="RP2C33 pinout">RP2C33 pinout</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/download/file.php?id=10240">FdsIrqTests(v7)</a> by Sour - Test program for various elements of the FDS' IRQ</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/download/file.php?id=28216">FDS-Mirroring-Test</a> by TakuikaNinja - Test program for the FDS' nametable arrangement/mirroring switching functionality</li>
+<li><a href="../item/mapper__ines-mapper-020.html" title="INES Mapper 020">iNES mapper 20</a> - Reserved for FDS dumps, but not widely used for it.</li>
+<li><a href="../item/fileformat__tnes.html" title="TNES">TNES</a> - Nintendo 3DS Virtual Console ROM format with support for .QD images.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/bbbradsmith/NES-ca65-example/tree/fds">GitHub repository:</a> Simple FDS example for ca65</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/TakuikaNinja/asm6f-fds-example">GitHub repository:</a> Simple FDS example for asm6f</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=194826#p194826">Forum post:</a> Skipping the FDS license screen</li>
+<li><a rel="nofollow" class="external text" href="https://www.chrismcovell.com/software.html">FDS List</a> by ccovell - command line utility to inspect FDS disk image contents.</li>
+<li><a rel="nofollow" class="external text" href="https://www.chrismcovell.com/fds-lister.html">FDS Lister</a> by ccovell - utility to inspect FDS disk contents that runs on an FDS.</li>
+<li><a href="https://en.wikipedia.org/wiki/Triton_Quick_Disk_Drive" class="extiw" title="wikipedia:Triton Quick Disk Drive">Triton Quick Disk Drive</a> - a QD drive peripheral which was sold for various home computers.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="https://www.nintendo.com/jp/famicom/hardware/disksystem.html">https://www.nintendo.com/jp/famicom/hardware/disksystem.html</a> (Japanese)</li>
+<li><a rel="nofollow" class="external text" href="https://nesdev.org/FDS%20technical%20reference.txt">FDS technical reference.txt</a> by Brad Taylor (old/outdated)</li>
+<li><a rel="nofollow" class="external text" href="http://cmpslv3.stars.ne.jp/Famic/Famdis.htm">Enri's Famicom Disk System page</a> (Japanese) - Descriptions for $4025 and $4030 are inaccurate.</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20091023182159/http://www2.odn.ne.jp/~haf09260/Famic/Famdis.htm">Enri's Famicom Disk System page</a> (Japanese) (old/outdated)</li>
+<li><a rel="nofollow" class="external text" href="https://nesdev.org/fds-nori.txt">fds-nori.txt</a> - FDS reference in Japanese by Nori (old/outdated)</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=194867#p194867">Forum post</a>: .fds format: Can checksums be heuristically detected? - Includes a CRC implementation in C.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=16507">Forum post</a>: FDS IRQ reload flag/value</li></ul>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=26313">Forum thread</a>: FDS $4023 Testing</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=26359">Forum thread</a>: FDS DRAM Refresh Watchdog</li>
+<li><a rel="nofollow" class="external free" href="https://www.famicomdisksystem.com/disks/">https://www.famicomdisksystem.com/disks/</a></li>
+<li><a rel="nofollow" class="external free" href="https://famicomworld.com/workshop/tech/famicom-disk-system-fd3206-write-mod/">https://famicomworld.com/workshop/tech/famicom-disk-system-fd3206-write-mod/</a></li>
+<li><a rel="nofollow" class="external free" href="https://famicomworld.com/workshop/tech/fds-power-board-modifications/">https://famicomworld.com/workshop/tech/fds-power-board-modifications/</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__rp2c33-pinout.html">RP2C33 pinout</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/misc__fds-bios.html">FDS BIOS</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/hardware__fds-ram-adaptor-cable-pinout.html">FDS RAM adaptor cable pinout</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html">FDS disk format</a></li>
+<li><a href="../item/fileformat__fds-file-format.html">FDS file format</a></li>
+<li><a href="../item/fileformat__qd.html">QD</a></li>
+<li><a href="../item/hardware__fds-expansion-port-pinout.html">FDS expansion port pinout</a></li>
+<li><a href="../item/misc__super-magic-card.html">Super Magic Card</a></li>
+<li><a href="../item/misc__ram-cartridge.html">RAM cartridge</a></li>
+<li><a href="../item/programming__programming-the-fds.html">Programming the FDS</a></li>
+<li><a href="../item/mapper__ines-mapper-020.html">INES Mapper 020</a></li>
+<li><a href="../item/fileformat__tnes.html">TNES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__famicombox.html">≪ 前: FamicomBox</a></span><span><a href="../item/mapper__family-computer-network-system.html">次: Family Computer Network System ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

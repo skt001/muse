@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 319 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 319</div>
+</header>
+<h1>NES 2.0 Mapper 319 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_319">NES 2.0 Mapper 319</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-05T03:30:28Z（rev 22946）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 319</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 319 denotes the <b>HP-898F</b> and <b>KD-7/9-E</b> circuit boards. Its UNIF board name is <b>BMC-HP898F</b> (<a href="#UNIF_bank_order">with a different bank order</a>). Used for:
+</p>
+<ul><li><i>Prima Soft 9999999-in-1</i></li>
+<li><i>Olympic 2000 1000000-in-1</i></li>
+<li><i>4-in-1 (0207)</i></li>
+<li><i>4-in-1 (0210)</i></li>
+<li><i>4-in-1 (KG-443)</i></li>
+<li><i>9999999-in-1 (KD-6037-B)</i></li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$BFFF: 16 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB switchable PRG-ROM bank</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR-ROM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_and_Mirroring_($6004)"><span id="PRG-ROM_Bank_and_Mirroring_.28.246004.29"></span>PRG-ROM Bank and Mirroring ($6004)</h2></div>
+<pre>Mask: $6004
+
+D~7654 3210
+  ---------   
+  MDaB C...
+  |||| +---- PRG A15
+  |||+------ PRG A16
+  ||+------- PRG A14 if D=0
+  |+-------- PRG A14 mode
+  |           0: PRG A14=p (NROM-128)
+  |           1: PRG A14=CPU A14 (NROM-256)
+  +--------- Select nametable mirroring type
+              0: Horizontal
+              1: Vertical
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-ROM_Bank_($6000)"><span id="CHR-ROM_Bank_.28.246000.29"></span>CHR-ROM Bank ($6000)</h2></div>
+<pre>Mask: $6004
+
+D~7654 3210
+  ---------
+  CCCC ....
+  ||||
+  ||||
+  ++++------ Select 8 KiB CHR-ROM bank at PPU $0000-$1FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_Register_($5FF0)"><span id="Solder_Pad_Register_.28.245FF0.29"></span>Solder Pad Register ($5FF0)</h2></div>
+<pre>Mask: probably $F000
+
+D~7654 3210
+  ---------
+  .P.. ....
+   +-------- Solder pad value
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="UNIF_bank_order">UNIF bank order</h1></div>
+<p>The publicly-available UNIF ROM file of <i>Prima Soft 9999999-in-1</i> has the order of the 16 KiB PRG-ROM banks slightly mixed up, so that the PRG A14 mode bit operates on A16 instead of A14. To obtain the correct bank order, use UNIF 16 KiB PRG banks 0, 4, 1, 5, 2, 6, 3, 7.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-318.html">≪ 前: NES 2.0 Mapper 318</a></span><span><a href="../item/mapper__nes-2-0-mapper-320.html">次: NES 2.0 Mapper 320 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

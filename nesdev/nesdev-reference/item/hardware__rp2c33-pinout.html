@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP2C33 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ RP2C33 pinout</div>
+</header>
+<h1>RP2C33 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/RP2C33_pinout">RP2C33 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-19T00:39:08Z（rev 24691）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">RP2C33 pinout</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__family-computer-disk-system.html" title="Family Computer Disk System">Family Computer Disk System</a> ASIC RP2C33 or RP2C33A: 64-pin shrink DIP (FDS files)
+</p>
+<pre>                 .---\/---.
+ (Rf) /ROMSEL -&gt; | 01  64 | -- +5V
+ (Rf) CPU A14 -&gt; | 02  63 | &lt;- XTAL2
+ (Rf) CPU A13 -&gt; | 03  62 | -&gt; XTAL1
+  (f) CPU A12 -&gt; | 04  61 | &lt;- /EnableRAS (gnd)
+  (f) CPU A11 -&gt; | 05  60 | -&gt; /RAS (r)
+  (f) CPU A10 -&gt; | 06  59 | -&gt; /CAS1 (r)
+   (f) CPU A9 -&gt; | 07  58 | -&gt; /CAS0 (r)
+   (f) CPU A8 -&gt; | 08  57 | &lt;- R/W (rf)
+(r) PRG A6/13 &lt;- | 09  56 | &lt;- M2 (Rf)
+(r) PRG A5/12 &lt;- | 10  55 | +&gt; /IRQ (f)
+(r) PRG A4/11 &lt;- | 11  54 | -&gt; Audio (f)
+(r) PRG A3/10 &lt;- | 12  53 | &lt;- +TestMode (gnd)
+ (r) PRG A2/9 &lt;- | 13  52 | +&gt; SER OUT
+ (r) PRG A1/8 &lt;- | 14  51 | &lt;- SER IN
+   (r) PRG A0 &lt;- | 15  50 | +&gt; $4025W.2 (Disk 0=Write, 1=Read)
+  (rf) CPU A7 -&gt; | 16  49 | +&gt; $4025W.1 (Motor 0=Start, 1=Stop)
+   (f) CPU A6 -&gt; | 17  48 | +&gt; $4025W.0 (1=Reset transfer timing)
+   (f) CPU A5 -&gt; | 18  47 | &lt;- $4032R.2 (1=Write protected)
+   (f) CPU A4 -&gt; | 19  46 | &lt;- $4032R.1 (1=Disk not ready)
+   (f) CPU A3 -&gt; | 20  45 | &lt;- $4032R.0 (1=Disk missing)
+   (f) CPU A2 -&gt; | 21  44 | &lt;+&gt; EXT0
+   (f) CPU A1 -&gt; | 22  43 | &lt;+&gt; EXT1
+   (f) CPU A0 -&gt; | 23  42 | &lt;+&gt; EXT2
+      /CE4100 &lt;- | 24  41 | &lt;+&gt; EXT3
+  (rf) CPU D0 &lt;&gt; | 25  40 | &lt;+&gt; EXT4
+  (rf) CPU D1 &lt;&gt; | 26  39 | &lt;+&gt; EXT5
+  (rf) CPU D2 &lt;&gt; | 27  38 | &lt;+&gt; EXT6
+  (rf) CPU D3 &lt;&gt; | 28  37 | &lt;+&gt; EXT7/BATT
+  (rf) CPU D4 &lt;&gt; | 29  36 | &lt;- PPU A10 (f)
+  (rf) CPU D5 &lt;&gt; | 30  35 | &lt;- PPU A11 (f)
+  (rf) CPU D6 &lt;&gt; | 31  34 | -&gt; CIRAM A10 (f)
+          GND -- | 32  33 | &lt;&gt; CPU D7 (rf)
+                 '--------'
+R - connects to LH2833 DRAM in later PCB revisions
+r - connects to DRAM (all revisions)
+f - connects to Famicom
++ - output is open-drain, requires an external pull-up resistor
+
+Expansion audio mixing circuit schematic:
+                             1.2M
+                         +---/\/---+
+                +        |         |       56K
+From RP2C33---||---/\/---+---|&gt;o---+---+---/\/---+
+(RP2C33.54)   1u    2M                 |         |
+                                 0.1u ---        |
+                                      ---        |
+                                       |         |            100K
+                                      GND        |        +---/\/---+
+                                                 |     +  |         |
+From 2A03----------------------------------/\/---+---||---+---|&gt;o---+---To RF
+(Cart.45)                                  56K      1u              (Cart.46)
+</pre>
+<p>Notes:
+</p>
+<ul><li>PRG address bus is multiplexed, as is typical for DRAMs.</li>
+<li>EXT port can be written via $4026 and read via $4033</li></ul>
+<p><br>
+Setting pin 53 high appears to enable a test mode:
+</p>
+<ul><li>The clock divided signals of /7 and /12 are replaced with the master clock signal (TODO: M2 or XTAL?)</li>
+<li>Audio is muted (TODO: is this related to $4023.D1?)</li>
+<li>Timer IRQ decrements the upper 8 bits of the counter (i.e. high byte reloaded from $4021 is also decremented on each CPU cycle)</li>
+<li><a href="../item/mapper__family-computer-disk-system.html#DRAM_Refresh_Watchdog" class="mw-redirect" title="FDS">DRAM refresh watchdog</a> decrements the upper 6 bits of the 12-bit cycle timer<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> (i.e. decrement by 65 instead of 1 on each CPU cycle)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<p>Originally transcribed from <a rel="nofollow" class="external free" href="https://web.archive.org/web/20140920224500/green.ap.teacup.com/junker/119.html">https://web.archive.org/web/20140920224500/green.ap.teacup.com/junker/119.html</a> (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25219">PDF rehosted on forum</a>)
+</p>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=303790#p303790">https://forums.nesdev.org/viewtopic.php?p=303790#p303790</a> (note: "increment" description is inaccurate for the 12-bit timer)</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__pt8159-pinout.html">≪ 前: PT8159 Pinout</a></span><span><a href="../item/hardware__sharp-ix0043ae-pinout.html">次: SHARP IX0043AE pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

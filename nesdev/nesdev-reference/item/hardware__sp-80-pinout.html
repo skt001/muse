@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SP-80 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ SP-80 pinout</div>
+</header>
+<h1>SP-80 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/SP-80_pinout">SP-80 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-10-14T21:05:12Z（rev 11100）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">SP-80 pinout</div>
+<h2>説明</h2>
+<pre>                                     _____________
+                                    /             \
+          PPU A0 &lt;-     PPU A13 &lt;- / 79 80   02 01 \ &lt;&gt; PPU D0      -- GND
+         PPU A1 &lt;-     PPU A12 &lt;- / 77 78     04 03 \ &lt;&gt; PPU D1      &lt;&gt; PPU D7
+        PPU A2 &lt;-     PPU A11 &lt;- / 75 76       06 05 \ &lt;&gt; PPU D2      &lt;&gt; PPU D6
+       PPU A3 &lt;-     PPU A10 &lt;- / 73 74         08 07 \ &lt;&gt; PPU D3      &lt;&gt; PPU D5
+         GND --      PPU A9 &lt;- / 71 72           10 09 \ &lt;- CLK         &lt;&gt; PPU D4
+     PPU A8 &lt;-      PPU A4 &lt;- / 69 70             12 11 \ -&gt; VIDEO       ?? ?
+    PPU A7 &lt;-      PPU A5 &lt;- / 67 68               14 13 \ &lt;- /RESET      -- VCC
+ PPU /A13 &lt;-      PPU A6 &lt;- / 65 66                 16 15 \ &lt;- $4017 D0    &lt;- $4016 D2
+ PPU /WE &lt;-     PPU /RD &lt;- / 63 64                   18 17 \ &lt;- $4016 D0    &lt;- AMP IN
+   /IRQ &lt;-          NC -- / 61 62                     20 19 \ -&gt; $4016 CLK   &lt;- $4017 D1
+CPU R/W &lt;-    CPU /RMS &lt;- \ 59 60                     22 21 / -&gt; AUDIO OUT   &lt;- $4017 D2
+  CPU A0 &lt;-      CPU D0 &lt;&gt; \ 57 58                   24 23 / &lt;- $4017 D3    &lt;- $4016 D1
+   CPU A1 &lt;-      CPU D1 &lt;&gt; \ 55 56                 26 25 / &lt;- $4017 D4    -&gt; OUT0
+    CPU A2 &lt;-      CPU D2 &lt;&gt; \ 53 54               28 27 / -&gt; OUT2        -&gt; OUT1
+     CPU D3 &lt;&gt;         VCC -- \ 51 52             30 29 / -- GND         -&gt; AMP OUT
+      CPU D4 &lt;&gt;      CPU A3 &lt;- \ 49 50           32 31 / -- NC          -&gt; $4017 CLK
+       CPU D5 &lt;&gt;      CPU A4 &lt;- \ 47 48         34 32 / -&gt; CPU A11     -&gt; CPU /RAM
+        CPU D6 &lt;&gt;      CPU A5 &lt;- \ 45 46       36 35 / -&gt; CPU A10     -&gt; CPU M2
+         CPU D7 &lt;&gt;      CPU A6 &lt;- \ 43 44     38 37 / -&gt; CPU A9      -&gt; CPU A12
+         CPU A14 &lt;-      CPU A7 &lt;- \ 41 42   40 39 / -&gt; CPU A8      -&gt; CPU A13
+                                    \_____________/
+</pre>
+<p>Applies also to TQFP80 version named 1818P <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19805&amp;p=256437#p256507">[1]</a>
+</p><p>Source: <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19805">[2]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__smd133-aa6023-pinout.html">≪ 前: SMD133 (AA6023) pinout</a></span><span><a href="../item/hardware__spcn-2810-pinout.html">次: SPCN 2810 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

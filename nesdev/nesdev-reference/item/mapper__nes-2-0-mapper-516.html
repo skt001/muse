@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 516 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 516</div>
+</header>
+<h1>NES 2.0 Mapper 516 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_516">NES 2.0 Mapper 516</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-12-24T08:10:31Z（rev 8088）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 516</div>
+<h2>説明</h2>
+<p>INES 2.0 Mapper 516 is used for the two <i>Brilliant Com Cocoma Pack</i> cartridges from <i>EduBank</i>. They consist of an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone (AX5202P) with an additional PAL.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mask: $E011
+</p>
+<ul><li>$8000, $8001, $A000, $A001, $C000, $C001, $E000, $E001; addresses where CPU A4 is low: As normal <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>. Note that the PRG and CHR banks are limited to a 128 KiB inner bank.</li></ul>
+<p>Mask: $8010
+</p>
+<pre>$8010: A~[1xxx xxxx xxx1 CCPP]
+                         ||||
+                         ||++-- Select 128 KiB outer PRG bank (i.e. PRG A18 and A17)
+                         ++---- Select 128 KiB outer CHR bank (i.e. CHR A18 and A17)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<p><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=16660">http://forums.nesdev.org/viewtopic.php?f=3&amp;t=16660</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-515.html">≪ 前: NES 2.0 Mapper 515</a></span><span><a href="../item/mapper__nes-2-0-mapper-517.html">次: NES 2.0 Mapper 517 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

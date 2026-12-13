@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity table | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Identity table</div>
+</header>
+<h1>Identity table <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Identity_table">Identity table</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-07T00:57:20Z（rev 20348）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Identity table</div>
+<h2>説明</h2>
+<p>An identity table is simply a table with bytes 0 to 255 in ascending order, usually in PRG ROM. The value at any index is equal to the index:
+</p>
+<pre>identity_table:
+    .byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09,$0a,$0b,$0c,$0d,$0e,$0f
+    .byte $10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$1a,$1b,$1c,$1d,$1e,$1f
+    .byte $20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2a,$2b,$2c,$2d,$2e,$2f
+    .byte $30,$31,$32,$33,$34,$35,$36,$37,$38,$39,$3a,$3b,$3c,$3d,$3e,$3f
+    .byte $40,$41,$42,$43,$44,$45,$46,$47,$48,$49,$4a,$4b,$4c,$4d,$4e,$4f
+    .byte $50,$51,$52,$53,$54,$55,$56,$57,$58,$59,$5a,$5b,$5c,$5d,$5e,$5f
+    .byte $60,$61,$62,$63,$64,$65,$66,$67,$68,$69,$6a,$6b,$6c,$6d,$6e,$6f
+    .byte $70,$71,$72,$73,$74,$75,$76,$77,$78,$79,$7a,$7b,$7c,$7d,$7e,$7f
+    .byte $80,$81,$82,$83,$84,$85,$86,$87,$88,$89,$8a,$8b,$8c,$8d,$8e,$8f
+    .byte $90,$91,$92,$93,$94,$95,$96,$97,$98,$99,$9a,$9b,$9c,$9d,$9e,$9f
+    .byte $a0,$a1,$a2,$a3,$a4,$a5,$a6,$a7,$a8,$a9,$aa,$ab,$ac,$ad,$ae,$af
+    .byte $b0,$b1,$b2,$b3,$b4,$b5,$b6,$b7,$b8,$b9,$ba,$bb,$bc,$bd,$be,$bf
+    .byte $c0,$c1,$c2,$c3,$c4,$c5,$c6,$c7,$c8,$c9,$ca,$cb,$cc,$cd,$ce,$cf
+    .byte $d0,$d1,$d2,$d3,$d4,$d5,$d6,$d7,$d8,$d9,$da,$db,$dc,$dd,$de,$df
+    .byte $e0,$e1,$e2,$e3,$e4,$e5,$e6,$e7,$e8,$e9,$ea,$eb,$ec,$ed,$ee,$ef
+    .byte $f0,$f1,$f2,$f3,$f4,$f5,$f6,$f7,$f8,$f9,$fa,$fb,$fc,$fd,$fe,$ff
+</pre>
+<p>Using the identity table, new assembly instructions can be synthesized as follows:
+</p>
+<table>
+
+<tbody><tr>
+<td><tt>ldx identity_table,y</tt>
+</td>
+<td><tt>tyx</tt>
+</td></tr>
+<tr>
+<td><tt>ldy identity_table,x</tt>
+</td>
+<td><tt>txy</tt>
+</td></tr>
+<tr>
+<td><tt>and identity_table,x</tt>
+</td>
+<td><tt>and X</tt>
+</td></tr>
+<tr>
+<td><tt>and identity_table,y</tt>
+</td>
+<td><tt>and Y</tt>
+</td></tr>
+<tr>
+<td><tt>ora identity_table,x</tt>
+</td>
+<td><tt>ora X</tt>
+</td></tr>
+<tr>
+<td><tt>ora identity_table,y</tt>
+</td>
+<td><tt>ora Y</tt>
+</td></tr>
+<tr>
+<td><tt>eor identity_table,x</tt>
+</td>
+<td><tt>eor X</tt>
+</td></tr>
+<tr>
+<td><tt>eor identity_table,y</tt>
+</td>
+<td><tt>eor Y</tt>
+</td></tr>
+<tr>
+<td><tt>adc identity_table,x</tt>
+</td>
+<td><tt>adc X</tt>
+</td></tr>
+<tr>
+<td><tt>adc identity_table,y</tt>
+</td>
+<td><tt>adc Y</tt>
+</td></tr>
+<tr>
+<td><tt>sbc identity_table,x</tt>
+</td>
+<td><tt>sbc X</tt>
+</td></tr>
+<tr>
+<td><tt>sbc identity_table,y</tt>
+</td>
+<td><tt>sbc Y</tt>
+</td></tr>
+<tr>
+<td><tt>cmp identity_table,x</tt>
+</td>
+<td><tt>cmp X</tt>
+</td></tr>
+<tr>
+<td><tt>cmp identity_table,y</tt>
+</td>
+<td><tt>cmp Y</tt>
+</td></tr>
+<tr>
+<td><tt>bit identity_table+<i>constant</i></tt>
+</td>
+<td><tt>bit #<i>constant</i></tt>
+</td></tr></tbody></table>
+<p>All the instructions above take 3 bytes and 4 CPU cycles, assuming the table is page-aligned (starts at <tt>$xx00</tt>) and not on zero page. (Crossing a page boundary causes slowdown with indexed addressing modes.)
+</p><p><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Constant_offsets_with_two_identity_tables">Constant offsets with two identity tables</h2></div>
+<p>By defining another identity table immediately after the first one, the values of X and Y can be offset by a constant, at the cost of 255 more ROM bytes:
+</p>
+<pre>identity_table1:
+    .byte $00, $01, ..., $ff  ; as above
+identity_table2:
+    .byte $00, $01, ..., $fe  ; $ff not needed
+</pre>
+<p>For example:
+</p>
+<ul><li><tt>adc identity_table1+<i>constant</i>,x</tt> is equivalent to <tt>adc x+<i>constant</i></tt> where <i>constant</i> = 0-255</li>
+<li><tt>adc identity_table2-<i>constant</i>,x</tt> is equivalent to <tt>adc x-<i>constant</i></tt> where <i>constant</i> = 1-255</li></ul>
+<p><sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/cpu__6502-assembly-optimisations.html" title="6502 assembly optimisations">6502 assembly optimisations</a></li>
+<li><a href="../item/misc__synthetic-instructions.html" title="Synthetic instructions">Synthetic instructions</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=3682">NESDev forum - "6502 ASM trick" - post by tokumaru</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=127081#p127081">NESDev forum - "6502 ASM trick" - post by Jarhmander</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__6502-assembly-optimisations.html">6502 assembly optimisations</a></li>
+<li><a href="../item/misc__synthetic-instructions.html">Synthetic instructions</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__irq.html">≪ 前: IRQ</a></span><span><a href="../item/misc__input-devices.html">次: Input devices ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

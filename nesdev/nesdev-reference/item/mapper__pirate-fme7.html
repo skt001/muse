@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirate FME7 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Pirate FME7</div>
+</header>
+<h1>Pirate FME7 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Pirate_FME7">Pirate FME7</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-12-07T18:24:49Z（rev 23307）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers">Category:Mappers</a><br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Pirate FME7</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pirate_FME7_components.jpg">File:Pirate FME7 components.jpg</a>] Front with components</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pirate_FME7_front.jpg">File:Pirate FME7 front.jpg</a>] Front without components</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pirate_FME7_back.jpg">File:Pirate FME7 back.jpg</a>] Back</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pirate_FME7_scheme.png">File:Pirate FME7 scheme.png</a>]</p> 
+<p>This Pirate FME7 (used at least for game Batman, which has identical PRG &amp; CHR compared to licensed version) is built entirely using discrete chips with addition of one PAL16L8 for generating clocks and enable signals. It is almost the same like original <a href="../item/mapper__sunsoft-fme-7.html" title="Sunsoft FME-7">FME7</a> with the following exceptions:
+</p>
+<ul><li>max PRG-ROM 128 kB (but can be increased up to 4MBit by adding one 74*670),</li>
+<li>hardwired vertical mirroring,</li>
+<li>no WRAM at $6000-$7fff but PRG-ROM,</li>
+<li>IRQ enable &amp; IRQ counter enable combined into one bit.</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Capabilities">Capabilities</h1></div>
+<ul><li>PRG-ROM: 128 kB</li>
+<li>CHR-ROM: 256 kB</li>
+<li>Bus conflicts: no</li>
+<li>Mirroring: vertical (hardwired)</li>
+<li>One presettable 16 bit counter which decreases at beginning of cpu cycle (rising edge of M2) and triggers interrupt when decreasing from $0000 to $ffff</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Memory_map">Memory map</h1></div>
+<ul><li>CPU $6000-$7fff: 8kB switchable PRG bank</li>
+<li>CPU $8000-$9fff: 8kB switchable PRG bank</li>
+<li>CPU $a000-$bfff: 8kB switchable PRG bank</li>
+<li>CPU $c000-$dfff: 8kB switchable PRG bank</li>
+<li>CPU $e000-$ffff: 8kB PRG bank, fixed to the last bank</li>
+<li>PPU $0000-$03ff: 1kB switchable CHR bank</li>
+<li>PPU $0400-$07ff: 1kB switchable CHR bank</li>
+<li>PPU $0800-$0bff: 1kB switchable CHR bank</li>
+<li>PPU $0c00-$0fff: 1kB switchable CHR bank</li>
+<li>PPU $1000-$13ff: 1kB switchable CHR bank</li>
+<li>PPU $1400-$17ff: 1kB switchable CHR bank</li>
+<li>PPU $1800-$1bff: 1kB switchable CHR bank</li>
+<li>PPU $1c00-$1fff: 1kB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Register_select">Register select</h2></div>
+<pre>[.... RRRR] $8000-$9fff: register select
+      ||||
+      ++++- select register to update at next write to $a000-$bfff (0-15)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_registers">CHR registers</h2></div>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$00)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $0000-$03ff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$01)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $0400-$07ff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$02)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $0800-$0bff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$03)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $0c00-$0fff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$04)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $1000-$13ff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$05)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $1400-$17ff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$06)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $1800-$1bff
+</pre>
+<pre>[CCCC CCCC] $a000-$bfff (when RRRR=$07)
+ |||| ||||
+ ++++-++++- select 1kb CHR-ROM bank at $1d00-$1fff
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG_registers">PRG registers</h2></div>
+<pre>[.... PPPP] $a000-$bfff (when RRRR=$08)
+      ||||
+      ++++- select 8kb PRG-ROM bank at $6000-$7fff
+</pre>
+<pre>[.... PPPP] $a000-$bfff (when RRRR=$09)
+      ||||
+      ++++- select 8kb PRG-ROM bank at $8000-$9fff
+</pre>
+<pre>[.... PPPP] $a000-$bfff (when RRRR=$0a)
+      ||||
+      ++++- select 8kb PRG-ROM bank at $a000-$bfff
+</pre>
+<pre>[.... PPPP] $a000-$bfff (when RRRR=$0b)
+      ||||
+      ++++- select 8kb PRG-ROM bank at $c000-$dfff
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_and_counter">IRQ and counter</h2></div>
+<pre>[.... ....] $a000-$bfff (when RRRR=$0c) - nothing
+</pre>
+<pre>[E... ....] $a000-$bfff (when RRRR=$0d)
+ |        
+ +--------- counter decrements at each CPU cycle (1:enabled, 0:disabled)
+ +--------- irq acknowledgement (0: acknowledge)
+</pre>
+<pre>[LLLL LLLL] $a000-$bfff (when RRRR=$0e)
+ |||| ||||
+ ++++-++++- set low 8 bits of counter value
+</pre>
+<pre>[HHHH HHHH] $a000-$bfff (when RRRR=$0f)
+ |||| ||||
+ ++++-++++- set high 8 bits of counter value
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Trivia">Trivia</h1></div>
+<p>On bottom PCB layer there was one patch cable connecting IC3 pin3 (top third left) and IC4 pin 11 (fourth top left) which is desoldered on the photo.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nrom-368.html">≪ 前: NROM-368</a></span><span><a href="../item/mapper__powerpak-menu.html">次: PowerPak Menu ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming the FDS | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming the FDS</div>
+</header>
+<h1>Programming the FDS <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_the_FDS">Programming the FDS</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-21T00:43:23Z（rev 24698）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming the FDS</div>
+<h2>説明</h2>
+<table class="metadata plainlinks mbox mbox-caution" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> This is a <b>work-in-progress</b> programming guide based on <a href="https://www.nesdev.org/wiki/User:TakuikaNinja/FDS_Registers" title="User:TakuikaNinja/FDS Registers">ongoing research</a> of the FDS. It is yet to be used/tested extensively by developers other than the article author. </td>
+</tr>
+</tbody></table>
+<p>The <b><a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="Famicom Disk System">Famicom Disk System</a></b> (<b>FDS</b>) is a disk drive add-on for the Famicom. It provides 32KiB PRG-RAM, 8KiB CHR-RAM, and an 8KiB BIOS ROM containing routines for disk I/O and other common tasks. It also adds nametable arrangement switching, timer IRQs, and a wavetable channel.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Terminology">Terminology</h2></div>
+<p>This page uses the following terms in addition to what is defined on the <a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">FDS disk format</a> article:
+</p>
+<ul><li>Boot file: A file with the file ID in the file header block set to be less than or equal to the boot read file code. These files will be loaded during the initial load process. Example files: Primary PRG/CHR data, title screen, license screen message</li>
+<li>Non-boot file: A file with the file ID in the file header block set to be greater the boot read file code. These files will not be loaded during the initial load process and thus can only be loaded using the LoadFiles routine. Example files: Save data, PRG/CHR overlays</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="General_advice">General advice</h2></div>
+<ul><li>The CC65 suite (CA65/LD65) is recommended for FDS development as it has features to automatically define constants for file load addresses and file sizes to use in file header blocks. Linker segments also provide better separation between the disk image and the file data it contains.</li>
+<li>Bypassing the license screen is recommended. See license screen bypass section below.</li>
+<li>$0100-$0103 controls the interrupt vectors, and therefore must contain appropriate values at all times:
+<ul><li>The license screen bypass code sets $0102-$0103, then jumps to the BIOS reset handler which sets $0100-$0101, so a game can technically get away with not initialising that part of the stack on reset.</li>
+<li>Game variables located in the stack must be accounted for. Example: If using popslide, configure the build-time constants to prevent overwriting this area.</li></ul></li>
+<li>Nametable arrangement/mirroring is set using $4025.D3. For hard-wired nametable arrangements, set this once on reset. Otherwise, use the mirror variable at $FA to prevent clobbering other bits.</li>
+<li>If using <a href="../item/misc__fds-bios.html" title="FDS BIOS">FDS BIOS</a> routines to conserve PRG/disk space, the program must adhere to the RAM layout/usage expected by the routines.</li>
+<li>Cycle-timed NMI handlers need to be adapted to account for cycles spent by the BIOS NMI handler.</li>
+<li>Custom IRQ handlers (selected when $0101 = $C0) need to be adapted for the timer IRQ + cycles spent by the BIOS IRQ handler, and also must account for the <a href="../item/mapper__family-computer-disk-system.html#DRAM_Refresh_Watchdog" class="mw-redirect" title="FDS">DRAM refresh watchdog</a>.
+<ul><li>Reading $4030 to ack/check IRQ sources conflicts with <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DPCM">DPCM</a> channel usage, so these can't reliably be used at the same time. (This is presumed to be why <i>Akumajou Dracula</i> uses <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="Sprite-0 hit">sprite-0 hit</a> instead)</li></ul></li>
+<li>Infrequent PRG/CHR banking can usually be replaced with disk loads. (e.g. between levels)
+<ul><li>Mid-frame bankswitch operations cannot be ported for this reason.</li>
+<li>It is recommended to minimise the number of loads/disk swaps before actual gameplay.</li>
+<li>If loading multiple files at once, check the number of loaded files (value in Y after a LoadFiles call) against an expected value to detect missing files. (Commercial games tend to use error code 40 for this purpose)</li></ul></li>
+<li>Battery-backed SRAM saves can sometimes be replaced with disk saving.</li>
+<li>If additional disk files/sides have been loaded during gameplay, ensure the correct ones are reloaded after a reset.
+<ul><li>For double-sided or multi-disk games, it may be preferable to always clear $0102-$0103 in order to force a complete reload from side A of the first disk on reset. The player should be warned of losing unsaved data in these scenarios.</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="RAM_usage">RAM usage</h2></div>
+<p>The BIOS reserves variables in <a href="../item/misc__fds-bios.html#Zero-page_variables" title="FDS BIOS">zero-page</a> and the <a href="../item/misc__fds-bios.html#Interrupt/Reset_vector_controls" title="FDS BIOS">stack page</a>. Most of these are modified on reset, so disk programs must avoid conflicting with these variables:
+</p>
+<ul><li>$00-$0F: Temporary variables for BIOS routines.</li>
+<li>$F1-$F8: Used by BIOS controller reading routines.</li>
+<li>$F9-$FF: Mirrors for write-only registers.</li>
+<li>$0100: NMI flag</li>
+<li>$0101: IRQ flag</li>
+<li>$0102: RESET flag</li>
+<li>$0103: RESET type</li></ul>
+<p>The following system RAM pages are also used by certain BIOS routines:
+</p>
+<ul><li>$0200-$02FF: <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAMDMA</a> buffer</li>
+<li>$0300-$03FF: <a href="../item/misc__fds-bios.html#VRAM_buffer_notes" title="FDS BIOS">PPU VRAM buffer</a></li>
+<li>$0400-$07FF: <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">PPU pattern table</a> transfer buffer (LoadTileset calls before the initial load)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Reset_handler_tasks">Reset handler tasks</h2></div>
+<p>At power-on and reset, the FDS BIOS does some <a href="../item/misc__fds-bios.html#Power-on_and_reset" title="FDS BIOS">init tasks</a> (including the initial load) before handing control over to the disk game's reset vector at $DFFC. Ensure the game's reset handler does the following once it gains control:
+</p>
+<ul><li><i>Clear</i> the <a href="../item/misc__status-flags.html#I:_Interrupt_Disable" title="Status flags">Interrupt Disable flag</a>. See <a class="mw-selflink-fragment" href="#DRAM_Refresh_Watchdog">DRAM Refresh Watchdog</a> section below for why.
+<ul><li>The BIOS does a CLI before handing over control, so simply omitting instructions which modify the I flag will also work.</li></ul></li>
+<li>Init the timer IRQ if desired. Remember to set $0101 = $C0 when using a custom IRQ handler.
+<ul><li>The BIOS sets $4022 = 0 on reset to disable timer IRQs. It does not alter the reload value in $4020/$4021.</li></ul></li>
+<li>Set the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a> ($4017) to $40 (4-step mode, no IRQs) if the <a href="../item/apu__audio-drivers.html" title="Audio drivers">sound driver</a> expects 4-step mode.
+<ul><li>The BIOS sets $C0 (5-step mode, no IRQs) on reset.</li></ul></li>
+<li>Set the nametable arrangement in $4025.D3:
+<ul><li>$26 = horizontal arrangement ("vertical mirroring")</li>
+<li>$2E = vertical arrangement ("horizontal mirroring"), the BIOS sets this mode on reset.</li></ul></li>
+<li>Init system RAM without conflicting with the RAM usage section above.
+<ul><li>Init $0100-$0103 if they have been cleared by RAM init code, or changed during gameplay: $0100 = $C0, $0101 = $80, $0102 = $35, $0103 = $AC or $53.</li></ul></li>
+<li>Init PPU registers (and their mirror variables), palettes, and nametables.
+<ul><li>The BIOS sets <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> = $10, <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> = $06, and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSCROLL">PPUSCROLL</a> = (0,0) on reset.</li>
+<li>The BIOS does a <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">PPU warm-up loop</a> on reset.</li></ul></li>
+<li>Init unused areas of the <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">PPU pattern tables</a> if desired.
+<ul><li>The initial loading process will result in unused PPU VRAM containing whatever the BIOS loaded beforehand.</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>There are many registers available on the FDS. However, disk programs using the BIOS routines generally do not need to access all of them. The following registers are the most relevant for disk programs:
+</p>
+<ul><li>$4025 write: Bit 3 controls the nametable arrangement, use the mirror variable at $FA to avoid clobbering bits.</li>
+<li>$4020/$4021, $4022 write: Controls the timer IRQ.</li>
+<li>$4030 read: Acknowledge IRQs.
+<ul><li>Bit 0 = 1 if the timer IRQ was the source.</li>
+<li>Bit 1 = 1 if the DRAM Refresh Watchdog was the source.</li></ul></li>
+<li>$4032 read: Bit 0 = 0 if a disk is inserted, 1 if ejected.</li>
+<li>$4040-$408A: <a href="../item/apu__fds-audio.html" title="FDS audio">FDS audio</a>. (audio debug registers at $4090-$4097 can be ignored)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="DRAM_Refresh_Watchdog">DRAM Refresh Watchdog</h2></div>
+<p>There is a <a href="../item/mapper__family-computer-disk-system.html#DRAM_Refresh_Watchdog" class="mw-redirect" title="FDS">DRAM refresh watchdog</a> reported by $4030.D1 which is unimplemented in emulators predating its discovery. It triggers IRQs based on CPU cycles spent accessing DRAM and cycles spent refreshing DRAM rows. Single-instruction infinite loops (e.g. "everything in NMI") and long stretches of PRG-RAM code without enough external memory accesses (i.e. system RAM &amp; MMIO registers) are particularly susceptible to triggering this IRQ, since they starve the watchdog of DRAM row refreshes. 
+</p><p>Ignoring this watchdog (by SEIing or disabling it entirely) results in analog DRAM decay behaviour. The safest known approach for handling this watchdog is to preserve $4023 = $83 from the BIOS reset handler, then check for $4030.D1 in the IRQ handler and call Delay131 if the bit is set. For games with no IRQ usage, CLIing during the reset handler (and possibly upon NMI entry) and keeping the BIOS' default IRQ handler selection of $80 (ack + delay) is also safe.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Avoiding_watchdog_IRQs_while_waiting_for_NMIs">Avoiding watchdog IRQs while waiting for NMIs</h3></div>
+<p>DRAM refresh watchdog IRQs can cause the IRQ handler to eat into vblank if the NMI handler executes a CLI instruction after starving the watchdog.
+</p><p>Commercial <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> games which do "everything in NMI" tend to contain the following code verbatim to wait for NMIs while avoiding IRQs from the DRAM refresh watchdog:
+</p>
+<pre>Endless:
+  lda $00 ; value/address doesn't matter, just need a memory access outside of PRG-RAM
+  jmp Endless
+</pre>
+<p>This works because the system RAM read cycle increments the 7-bit refresh counter used for DRAM row refreshes. 6 cycles per loop * 128 loops = 768 cycles guarantees a refresh for all DRAM rows, overflowing the refresh counter and reloading the 12-bit CPU cycle timer well before it expires.
+</p><p><br>
+Games which do "everything in Main" tend to use a subroutine wrapping the BIOS VINTWait routine with extra code to work around a few footguns:
+</p>
+<pre>VINTWait_Safe:
+  bit $2002 ; clear vblank flag to avoid the vblank NMI bug
+  jsr VINTWait ; executing from BIOS ROM refreshes DRAM
+  cli ; VINTWait returns with the I flag set, so clear it
+  rts
+</pre>
+<p><br>
+A better approach would be to split the work between a Main thread and an <a href="../item/misc__nmi-thread.html" title="NMI thread">NMI thread</a> instead, since the NMI wait loop in this approach should already be reading system RAM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Example_IRQ_handler">Example IRQ handler</h3></div>
+<p>Below is example code for a custom IRQ handler which handles both the Timer IRQ and the DRAM Refresh Watchdog. Ensure that the IRQ flag at $0101 is set to $C0, all other IRQ sources are disabled, and <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DPCM">DPCM</a> playback is not active (conflicts with $4030 read) when using this handler. 
+</p>
+<pre>IRQHandler:
+  pha ; back up A/X/Y
+  txa
+  pha
+  tya
+  pha
+  
+  lda $4030 ; ack all FDS IRQs
+  and #%00000011 ; keep bits for DRAM Refresh Watchdog (D1) and Timer IRQ (D0)
+  lsr a ; shift D0 into carry
+  bne @Watchdog
+  bcc @Exit
+  
+@TimerIRQ:
+  lda #$00
+  sta $4022 ; disable Timer IRQs
+  
+  ; &lt;scroll split and/or further Timer IRQ handling goes here&gt;
+  
+  jmp @Exit
+  
+@Watchdog:
+  jsr Delay131 ; call $E149 to safely refresh DRAM rows
+
+@Exit:
+  pla ; restore Y/X/A and exit
+  tay
+  pla
+  tax
+  pla
+  rti
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Disk_I/O"><span id="Disk_I.2FO"></span>Disk I/O</h2></div>
+<p>The LoadFiles routine is used to load additional files after the initial load process. Due to the relatively slow nature of disk I/O compared to mapper bankswitching (especially when changing disk sides), it is best to lay out files as overlays that are loaded infrequently. For example, <i>Super Mario Bros. 2</i> (J) allocates PRG-RAM for 4 worlds' worth of level data and loads the appropriate overlay for worlds 1 to 4, 5 to 8, and A to D based on player progress. 
+</p><p>The WriteFile routine is used to overwrite a specific file number (not ID) with data from a specified CPU/PPU address. The AppendFile routine adds a new file to the disk instead. Both routines update the file amount block to mark the written file as the final file of the disk side. 
+</p><p>As a result, game saves must be contained in the final file on a disk side and is the only file that can be safely modified using the BIOS routines. Because a single file corresponds to a single contiguous byte stream in memory, games with multiple save slots must allocate enough memory to contain concatenated save data. It is recommended to implement save data verification in addition to checking <a href="../item/misc__fds-bios.html#Error_list" title="FDS BIOS">error codes</a> returned by the BIOS. 
+</p><p>The FDS BIOS article has example code for <a href="../item/misc__fds-bios.html#Example_code_to_load_files" title="FDS BIOS">loading</a> and <a href="../item/misc__fds-bios.html#Example_code_to_save_a_file" title="FDS BIOS">saving</a> files. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Example_disk_file_layouts">Example disk file layouts</h3></div>
+<p>Single-sided games:
+</p>
+<ul><li>Main game data</li>
+<li>Overlays</li>
+<li>Save data</li></ul>
+<p>Double-sided games:
+</p>
+<ul><li>Side A
+<ul><li>Title screen and save data management</li>
+<li>Additional overlays</li>
+<li>Save data</li></ul></li>
+<li>Side B
+<ul><li>Main game data</li>
+<li>Overlays</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="License_screen_bypass">License screen bypass</h2></div>
+<p>Bypassing the license screen is recommended as it avoids the need to include the license screen message in source code repositories and assembled disk images.
+</p><p>The following code stub (pointed to by the NMI #3 vector at $DFFA) should be placed in a boot file and loaded before NMIs are enabled by a boot file:
+</p>
+<pre>; The NMI #3 vector at $DFFA must point to this bypass stub.
+; This can either be part of the main PRG code, 
+; or loaded into system RAM at $0200-$07FF as a separate file.
+bypass_stub:
+  lda #$00
+  sta $2000 ; disable NMIs
+  
+  ; put real NMI handler in NMI #3 vector
+  lda #&lt;nmi_handler
+  sta $DFFA
+  lda #&gt;nmi_handler
+  sta $DFFB
+  
+  lda #$35
+  sta $0102 ; set reset flag ("boot files loaded")
+  lda #$AC
+  sta $0103 ; set reset type ($AC or $53), BIOS reset will change this to $53
+  jmp ($FFFC) ; invoke the BIOS reset handler
+</pre>
+<p>The final boot file must then <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=194826#p194826">enable NMIs by loading data into PPUCTRL</a>. After that, one of two methods can be used to stall the initial load process until an NMI is triggered:
+</p>
+<ul><li>A. Append large non-boot files and update the value in the file amount block accordingly. This preserves disk I/O functionality and can therefore load/save files after booting, or be transferred onto a disk using copier software. (Note: The default BIOS used by the <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> may seek through files too quickly for this method to work with smaller files)</li>
+<li>B. Increase the value in the file amount block by 1 without adding new files. This avoids the need to add extra files (good for programs which "load everything at once") but has the downside of breaking further disk I/O functionality.</li></ul>
+<p>There is also an alternate bypass method which <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=302973#p302973">hijacks the disk drive IRQ</a> instead.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Porting_cartridge_games_to_FDS">Porting cartridge games to FDS</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="NROM">NROM</h3></div>
+<p>The <a href="../item/mapper__nrom.html" title="NROM">NROM</a> layout of 16/32KiB PRG-ROM + 8KiB CHR-ROM is mostly compatible with the FDS layout of 32KiB PRG-RAM + 8KiB CHR-RAM, hence the many cartridge-to-disk ports (both licensed and unlicensed) released during its commercial life. The following is an overview on how to port an existing NROM project to the FDS.
+</p><p>First, adjust the PRG code:
+</p>
+<ol><li>Ensure the PRG code can be assembled into the $6000-$DFFF area ($E000-$FFFF is mapped to the BIOS), and that variable conflicts are avoided. $DFFA-$DFFF must contain the interrupt vectors. ($DFF6 &amp; $DFF8 can contain alternate NMI vectors)</li>
+<li>Adjust the game's reset handler and main code as described in the above sections.</li></ol>
+<p>Once done, a disk image can then be assembled:
+</p>
+<ol><li>Start with the disk info block and file amount block.</li>
+<li>Insert the PRG data as a new boot file. Its file type must be 0 (CPU RAM).</li>
+<li>Insert the CHR data as a new boot file. Its file type must be 1 (PPU CHR).</li>
+<li>Set up the license screen bypass as explained above.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Other_mappers">Other mappers</h3></div>
+<p>The following is a list of other mappers/board configurations which can be made compatible with the FDS' memory layout &amp; disk format.
+</p><p>Load once on boot:
+</p>
+<ul><li><a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 185">iNES Mapper 185</a>, with the Chip Select value check removed.</li>
+<li><a href="../item/mapper__ines-mapper-218.html" title="INES Mapper 218">iNES Mapper 218</a>, if reads/writes to mirrored addresses are avoided.</li></ul>
+<p>With infrequent disk loading:
+</p>
+<ul><li><a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a>-like mappers</li>
+<li><a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a>-like mappers</li>
+<li><a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a></li>
+<li><a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>
+<ul><li>SEROM/SHROM/SH1ROM is the most compatible. (especially with 32KiB PRG)</li>
+<li>SNROM &amp; SKROM were common targets for disk-to-cart ports. (<i>Metroid</i>, <i>Kid Icarus</i>, <i>The Legend of Zelda</i>, etc.)</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Notes">Notes</h3></div>
+<ul><li>If the PRG size is 16KiB or smaller and code execution is confined to CPU $8000-$BFFF, it can fit into PRG-RAM as-is - just add duplicate interrupt vectors at $DFFA-$DFFF. The remaining space can be used for FDS-specific code/data.</li>
+<li>Writes targeting the PRG-ROM/CHR-ROM areas must be accounted for, whether they be mapper register writes, writes intended to be harmless (e.g. <i>Door Door</i>), or writes caused by game bugs.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Example_programs">Example programs</h2></div>
+<p>CA65:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="https://github.com/bbbradsmith/NES-ca65-example/tree/fds">https://github.com/bbbradsmith/NES-ca65-example/tree/fds</a></li>
+<li><a rel="nofollow" class="external free" href="https://github.com/TakuikaNinja/FDS-BIOS-Dumper">https://github.com/TakuikaNinja/FDS-BIOS-Dumper</a></li>
+<li><a rel="nofollow" class="external free" href="https://github.com/TakuikaNinja/FDS-Mirroring-Test">https://github.com/TakuikaNinja/FDS-Mirroring-Test</a></li></ul>
+<p>ASM6f:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="https://github.com/TakuikaNinja/asm6f-fds-example">https://github.com/TakuikaNinja/asm6f-fds-example</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html">FDS disk format</a></li>
+<li><a href="../item/misc__fds-bios.html">FDS BIOS</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__audio-drivers.html">Audio drivers</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/misc__nmi-thread.html">NMI thread</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__ines-mapper-218.html">INES Mapper 218</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-guide.html">≪ 前: Programming guide</a></span><span><a href="../item/programming__programming-with-32k-prg-banking.html">次: Programming with 32K PRG banking ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

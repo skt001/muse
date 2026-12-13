@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 376 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 376</div>
+</header>
+<h1>NES 2.0 Mapper 376 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_376">NES 2.0 Mapper 376</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-08-26T21:09:07Z（rev 7986）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 376</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 376</b> denotes J.Y. Company's <b>YY841155C</b> circuit board, used for one one known multicart:
+</p>
+<ul><li><i>1996 大金鋼專輯 8-in-1</i> (JY-041)</li></ul>
+<p>Similarly to <a href="../item/mapper__nes-2-0-mapper-361.html" title="NES 2.0 Mapper 361">NES 2.0 Mapper 361</a>, it uses an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone with two outer bank registers at $7000/$7001. This variant adds an NROM PRG mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_register_#0_($7000,_write)"><span id="Outer_Bank_register_.230_.28.247000.2C_write.29"></span>Outer Bank register #0 ($7000, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  UaV. .bbb
+  |||   +++- In NROM mode: PRG A14..16
+  |+|------- PRG/CHR A17
+  +-+------- UV  PRG banking mode
+             --------------------
+             10  NROM-128
+             11  NROM-256
+             0x  MMC3
+</pre>
+<p>Regardless of the PRG banking mode, CHR-ROM A10..A16 will come from the MMC3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_register_#1_($7001,_write)"><span id="Outer_Bank_register_.231_.28.247001.2C_write.29"></span>Outer Bank register #1 ($7001, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  .... ...B
+          +- PRG/CHR A18
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-361.html">NES 2.0 Mapper 361</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-375.html">≪ 前: NES 2.0 Mapper 375</a></span><span><a href="../item/mapper__nes-2-0-mapper-377.html">次: NES 2.0 Mapper 377 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

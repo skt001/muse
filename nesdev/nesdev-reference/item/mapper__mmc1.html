@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC1 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC1</div>
+</header>
+<h1>MMC1 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC1">MMC1</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T05:09:27Z（rev 24550）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_large_PRG_RAM">Category:Mappers with large PRG RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a>, <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC1</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>MMC1</b>
+<br><b>SxROM</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo, others
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=1">390 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>SKROM, SLROM,<br>SNROM, others
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__mmc1-pinout.html" title="MMC1 pinout">MMC1 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256 KiB (512 KiB)
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16 KiB + 16 KiB fixed or 32 KiB
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>32 KiB
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8 KiB
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>128 KiB
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>4 KiB + 4 KiB or 8 KiB
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, or 1, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">001</a>, <a href="../item/mapper__nes-event.html" class="mw-redirect" title="INES Mapper 105">105</a>, <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 155">155</a>
+</td></tr></tbody></table>
+</div>
+<p>The <b>Nintendo MMC1</b> is a <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> used in Nintendo's <b><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SxROM</a></b>, <b><a href="../item/mapper__nes-event.html" title="NES-EVENT">NES-EVENT</a></b> and <b>2ME</b> circuit boards. It first appeared in April of 1987.
+</p><p><b>iNES Mapper 1</b> and <b>155</b> denote the <b>SxROM</b> and <b>2ME</b> circuit boards mounting the MMC1B (iNES Mapper 1) or MMC1A (iNES Mapper 155) <a href="#ASIC_Revisions">revision</a> of the ASIC; Mapper 1 is used if the revision is not known or irrelevant. Three submappers of mapper 1/155 are valid:
+</p>
+<ul><li><b>Submapper 5</b> denotes the <b><a href="#SEROM,_SHROM_and_SH1ROM">SEROM/SHROM/SH1ROM</a></b> circuit boards with 32 KiB of unbanked PRG-ROM.</li>
+<li><b>Submapper 6</b> denotes the Famicom Network System's <b>2ME</b> circuit board.</li>
+<li><b>Submapper 7</b> denotes the Kaiser <b>KS-7058</b> that mounts the <b>KS 203</b> MMC1 clone, but with hard-wired nametable arrangement.</li></ul>
+<p>All other <a href="#SxROM_board_types"><b>SxROM</b> variants</a> are denoted by their functional PRG/CHR-ROM/RAM sizes in the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header. Without NES 2.0, the PRG-RAM size has to be assumed; 32 KiB are sufficient for compatibility with all known titles.
+</p><p><a href="../item/mapper__nes-event.html" class="mw-redirect" title="INES Mapper 105">INES Mapper 105</a> denotes the NES-EVENT circuit board.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB PRG-RAM bank, (optional)</li>
+<li>CPU $8000-$BFFF: 16 KiB PRG-ROM bank, either switchable or fixed to the first bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG-ROM bank, either fixed to the last bank or switchable</li>
+<li>PPU $0000-$0FFF: 4 KiB switchable CHR bank</li>
+<li>PPU $1000-$1FFF: 4 KiB switchable CHR bank</li></ul>
+<p>Through writes to the MMC1 control register, it is possible for the program to swap the fixed and switchable PRG-ROM banks or to set up 32 KiB PRG bankswitching (like <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a>), but most games use the default setup, which is similar to that of <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<p>Unlike almost all other mappers, the MMC1 is configured through a serial port in order to reduce its pin count. CPU $8000-$FFFF is connected to a common shift register.
+Writing a value with bit 7 set ($80 through $FF) to any address in $8000-$FFFF clears the shift register to its initial state.
+To change a register's value, the CPU writes five times with bit 7 clear and one bit of the desired value in bit 0 (starting with the low bit of the value).
+On the first four writes, the MMC1 shifts bit 0 into a shift register.
+On the fifth write, the MMC1 copies bit 0 and the shift register contents into an internal register selected by bits 14 and 13 of the address, and then it clears the shift register.
+Only on the fifth write does the address matter, and even then, only bits 14 and 13 of the address matter because the mapper doesn't see the lower address bits (similar to the mirroring seen with <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a>). After the fifth write, the shift register is cleared automatically, so writing again with bit 7 set to clear the shift register is not needed.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Examples">Examples</h3></div>
+<div class="mw-heading mw-heading4"><h4 id="Shift_register">Shift register</h4></div>
+<p>To switch a bank, a program will execute code similar to the following:
+</p>
+<pre>;
+; Sets the switchable PRG-ROM bank to the value of A.
+;
+              ;  A          MMC1_SR  MMC1_PB
+setPRGBank:   ;  000edcba    10000             Start with an empty shift register (SR).  The 1 is used
+  sta $E000   ;  000edcba -&gt; a1000             to detect when the SR has become full.
+  lsr a       ; &gt;0000edcb    a1000
+  sta $E000   ;  0000edcb -&gt; ba100
+  lsr a       ; &gt;00000edc    ba100
+  sta $E000   ;  00000edc -&gt; cba10
+  lsr a       ; &gt;000000ed    cba10
+  sta $E000   ;  000000ed -&gt; dcba1             Once a 1 is shifted into the last position, the SR is full.
+  lsr a       ; &gt;0000000e    dcba1             
+  sta $E000   ;  0000000e    dcba1 -&gt; edcba    A write with the SR full copies D0 and the SR to a bank register
+              ;              10000             ($E000-$FFFF means PRG bank number) and then clears the SR.
+  rts
+</pre>
+<p>But because only the fifth write sets the destination register, the following equivalent (if <a href="../item/misc__watermarking.html#Instruction_encoding" title="Watermarking">obfuscated</a>) subroutine changes the PRG-ROM bank in the same manner:
+</p>
+<pre>setPRGBank:
+  sta $8765
+  lsr a
+  sta $FACE
+  lsr a
+  sta $BA11
+  lsr a
+  sta $AD2E
+  lsr a
+  sta $EAD5
+  rts
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Reset">Reset</h4></div>
+<p>To reset the mapper, which clears the shift register and sets the PRG-ROM bank mode to 3 (fixing the last bank at $C000 and allowing the 16 KB bank at $8000 to be switched), one need only do a single write to any ROM address with a 1 in bit 7:
+</p>
+<pre>resetMapper:
+  lda #$80                                ; bit 7 set
+  sta $8000
+  rts
+</pre>
+<p>The CHR bank mode and nametable arrangement are not altered.
+</p><p>Commonly, reset is done with an increment on a negative value to save 2 bytes. Because increment performs two writes, first writing the old value before the incremented one, it is recommended (such as for wider emulator compatibility) that the increment target a value that is negative on both writes, such as the INC opcode ($EE) itself:
+</p>
+<pre>resetMapper:
+  inc resetMapper
+  rts
+</pre>
+<p>Note that some games do a reset write to each of the 4 registers, even though it is only necessary to do 1 reset write to any register. It is suspected these games do this because of discrete logic implementations of MMC1 on development boards such as the MMC MULTI CHECKER-02, which uses separate shift registers for each MMC1 register.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Consecutive-cycle_writes">Consecutive-cycle writes</h3></div>
+<p>When the serial port is written to on consecutive cycles, it ignores every write after the first. In practice, this only happens when the CPU executes read-modify-write instructions, which first write the original value before writing the modified one on the next cycle.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup> This restriction only applies to the data being written on bit 0; the bit 7 reset is never ignored. <i>Bill &amp; Ted's Excellent Adventure</i> does a reset by using INC on a ROM location containing $FF and requires that the $00 write on the next cycle is ignored. <i>Shinsenden</i>, however, uses illegal instruction $7F (RRA abs,X) to set bit 7 on the second write and will crash after selecting the みる (look) option if this reset is ignored.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> This write-ignore behavior appears to be intentional and is believed to ignore all consecutive write cycles after the first even if that first write does not target the serial port.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The following description generally applies to all boards mounting an MMC1 ASIC; refer to the <a href="#SxROM_connection_variants">connection variants</a> section on how some registers bits have different meanings on particular circuit boards.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Load_register_($8000-$FFFF)"><span id="Load_register_.28.248000-.24FFFF.29"></span>Load register ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+Rxxx xxxD
+|       |
+|       +- Data bit to be shifted into shift register, LSB first
++--------- A write with bit set will reset shift register
+            and write Control with (Control OR $0C), 
+            locking PRG-ROM at $C000-$FFFF to the last bank.
+</pre>
+<p>On consecutive-cycle writes, writes to the shift register (D0) after the first are ignored. See <a href="#Consecutive-cycle_writes">Consecutive-cycle writes</a> for more details.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Control_(internal,_$8000-$9FFF)"><span id="Control_.28internal.2C_.248000-.249FFF.29"></span>Control (internal, $8000-$9FFF)</h3></div>
+<pre>4bit0
+-----
+CPPMM
+|||||
+|||++- <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a>
+|||        0: one-screen, screen A
+|||        1: one-screen, screen B
+|||        2: horizontal arrangement ("vertical mirroring", PPU A10)
+|||        3: vertical arrangement ("horizontal mirroring", PPU A11)
+|++--- PRG-ROM bank mode
+|          0, 1: switch 32 KiB at $8000, ignoring low bit of bank number
+|          2: fix first bank at $8000 and switch 16 KiB bank at $C000
+|          3: fix last bank at $C000 and switch 16 KiB bank at $8000
++----- CHR bank mode
+           0: switch 8 KiB at a time
+           1: switch two separate 4 KiB banks
+</pre>
+<p>Although <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=6766">some tests have found that all versions of the MMC1 seems to reliably power on in the last bank</a> (by setting the "PRG-ROM bank mode" to 3); <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=14958">other tests have found that this is fragile</a>. Several commercial games have reset vectors every 32 KiB, but not every 16, so evidently PRG-ROM bank mode 2 doesn't seem to occur randomly on power-up.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_bank_0_(internal,_$A000-$BFFF)"><span id="CHR_bank_0_.28internal.2C_.24A000-.24BFFF.29"></span>CHR bank 0 (internal, $A000-$BFFF)</h3></div>
+<pre>4bit0
+-----
+CCCCC
+|||||
++++++- Select 4 KiB or 8 KiB CHR bank at PPU $0000 (low bit ignored in 8 KiB mode)
+</pre>
+<p>MMC1 can do CHR banking in 4 KiB chunks. Known carts with CHR-RAM have 8 KiB, so that makes 2 banks. RAM vs ROM doesn't make any difference for address lines. For carts with 8 KiB of CHR (be it ROM or RAM), MMC1 follows the common behavior of using only the low-order bits: the bank number is in effect ANDed with 1.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_bank_1_(internal,_$C000-$DFFF)"><span id="CHR_bank_1_.28internal.2C_.24C000-.24DFFF.29"></span>CHR bank 1 (internal, $C000-$DFFF)</h3></div>
+<pre>4bit0
+-----
+CCCCC
+|||||
++++++- Select 4 KiB CHR bank at PPU $1000 (ignored in 8 KiB mode)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_bank_(internal,_$E000-$FFFF)"><span id="PRG_bank_.28internal.2C_.24E000-.24FFFF.29"></span>PRG bank (internal, $E000-$FFFF)</h3></div>
+<pre>4bit0
+-----
+RPPPP
+|||||
+|++++- Select 16 KiB PRG-ROM bank (low bit ignored in 32 KiB mode)
++----- MMC1A:
+           0: fixed bank affects A17..A14
+           1: fixed bank only affects A16..A14, bit 3 directly controls A17 across the entire $8000-$FFFF address range
+       MMC1B:
+           0: PRG-RAM enabled
+           1: PRG-RAM disabled
+</pre>
+<p>Note that the high bit does not select a PRG-ROM bank, so only 256 KiB of PRG-ROM data can be addressed with this register. MMC1 with 512 KiB was supported by re-using a line from the CHR banking controls. (See <a href="#SOROM,_SUROM_and_SXROM">below</a>.)
+</p><p>MMC1A's 'R' bit logic was originally designed to support a hypothetical circuit board that connects the MMC1's A17 output to PRG-RAM A13, meaning a circuit board with 128 KiB of PRG-ROM and 16 KiB of PRG-RAM. Such a circuit board was never produced; games needing 16 KiB of PRG-RAM ended up using the <a href="#SOROM,_SUROM_and_SXROM">SOROM</a> or <a href="#SZROM">SZROM</a> circuit boards that support more than 128 KiB of PRG-ROM and bank-switch PRG-RAM using other means.
+</p><p>Note that the SNROM board <a href="#CHR_bank_0_(internal,_$A000-$BFFF)_2">additionally uses a CHR register bit as a further PRG-RAM enable bit</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="SxROM_connection_variants">SxROM connection variants</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="SEROM,_SHROM_and_SH1ROM"><span id="SEROM.2C_SHROM_and_SH1ROM"></span>SEROM, SHROM and SH1ROM</h3></div>
+<p>Boards designed for 32 KiB PRG-ROM (SEROM, SHROM, and SH1ROM), such as <i>Dr. Mario</i>, do not connect PRG A14 to the MMC1; instead A14 is connected directly to the NES. As a result, register $E000 is completely without function, and the entire 32 KiB of PRG-ROM appear unbanked from CPU $8000-$FFFF. For compatibility with these, an emulator may switch to PRG bank 0 at power-on.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SNROM">SNROM</h3></div>
+<p>SNROM, which only supports 8 KiB of CHR-ROM/-RAM, uses the upper CHR bank select line coming out of the mapper (CHR A16; bit 4 of bank number) as an additional chip enable for the PRG-RAM.<a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?t=7045">[1]</a>
+</p>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_0_(internal,_$A000-$BFFF)_2"><span id="CHR_bank_0_.28internal.2C_.24A000-.24BFFF.29_2"></span>CHR bank 0 (internal, $A000-$BFFF)</h4></div>
+<pre>4bit0
+-----
+ExxxC
+|   |
+|   +- Select 4 KiB CHR-RAM bank at PPU $0000 (ignored in 8 KiB mode)
++----- PRG-RAM disable (0: enable, 1: <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a>)
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_1_(internal,_$C000-$DFFF)_2"><span id="CHR_bank_1_.28internal.2C_.24C000-.24DFFF.29_2"></span>CHR bank 1 (internal, $C000-$DFFF)</h4></div>
+<pre>4bit0
+-----
+ExxxC
+|   |
+|   +- Select 4 KiB CHR-RAM bank at PPU $1000 (ignored in 8 KiB mode)
++----- PRG-RAM disable (0: enable, 1: open bus) (ignored in 8 KiB mode)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="SOROM,_SUROM_and_SXROM"><span id="SOROM.2C_SUROM_and_SXROM"></span>SOROM, SUROM and SXROM</h3></div>
+<p>All three address only 8 KiB of CHR-ROM/-RAM. They repurpose the upper CHR lines to increase the PRG-RAM size from 8 to 16 KiB (SOROM) or 32 KiB (SXROM), and to increase the addressable PRG-ROM size from 256 to 512 KiB (SUROM and SXROM).
+</p>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_0_(internal,_$A000-$BFFF)_3"><span id="CHR_bank_0_.28internal.2C_.24A000-.24BFFF.29_3"></span>CHR bank 0 (internal, $A000-$BFFF)</h4></div>
+<pre>4bit0
+-----
+PSSxC
+||| |
+||| +- Select 4 KiB CHR-RAM bank at PPU $0000 (ignored in 8 KiB mode)
+|++--- Select 8 KiB PRG-RAM bank
++----- Select 256 KiB PRG-ROM bank
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_1_(internal,_$C000-$DFFF)_3"><span id="CHR_bank_1_.28internal.2C_.24C000-.24DFFF.29_3"></span>CHR bank 1 (internal, $C000-$DFFF)</h4></div>
+<pre>4bit0
+-----
+PSSxC
+||| |
+||| +- Select 4 KiB CHR-RAM bank at PPU $1000 (ignored in 8 KiB mode)
+|++--- Select 8 KiB PRG-RAM bank (ignored in 8 KiB mode)
++----- Select 256 KiB outer PRG-ROM bank (ignored in 8 KiB mode)
+</pre>
+<p>The SOROM board only implements the upper <code>S</code> bit, while the SUROM board only implements the <code>P</code> bit. For SXROM, the upper <code>S</code> (bit 3) selects the SRAM's A14, and the lower <code>S</code> (bit 2) selects A13<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>.
+</p><p>The 256 KiB outer PRG bank selection applies to all the PRG area, <i>including the normally "fixed" bank</i>.
+</p><p>In 4 KiB CHR bank mode, SNROM's <code>E</code> bit and SO/U/XROM's <code>P</code> and <code>S</code> bits in both CHR bank registers must be set to the same values, or the PRG-ROM and/or RAM will be bankswitched/enabled as the PPU renders. As there is not much of a reason to use 4 KiB bankswitching with CHR-RAM, it is wise for programs to just set 8 KiB bankswitching mode in the <a class="mw-selflink-fragment" href="#Control_(internal,_$8000-$9FFF)">Control register</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SZROM">SZROM</h3></div>
+<p>SZROM addresses only 64 KiB of CHR-ROM/-RAM and uses the remaining CHR line to increase the PRG-RAM size from 8 to 16 KiB.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_0_(internal,_$A000-$BFFF)_4"><span id="CHR_bank_0_.28internal.2C_.24A000-.24BFFF.29_4"></span>CHR bank 0 (internal, $A000-$BFFF)</h4></div>
+<pre>4bit0
+-----
+RCCCC
+|||||
+|++++- Select 4 KiB CHR-ROM bank at PPU $0000 (low bit ignored in 8 KiB mode)
++----- Select 8 KiB PRG-RAM bank
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_1_(internal,_$C000-$DFFF)_4"><span id="CHR_bank_1_.28internal.2C_.24C000-.24DFFF.29_4"></span>CHR bank 1 (internal, $C000-$DFFF)</h4></div>
+<pre>4bit0
+-----
+RCCCC
+|||||
+|++++- Select 4 KiB CHR-ROM bank at PPU $1000 (ignored in 8 KiB mode)
++----- Select 8 KiB PRG-RAM bank (ignored in 8 KiB mode)
+</pre>
+<p>SZROM behaves similarly to SOROM, except that the PRG-RAM bank is a controlled by a different bit, and enough CHR is present that 4K bankswitching is desirable. The only currently-known game on SZROM is <i>A Ressha de Ikou</i>.
+</p><p>SZROM can be detected by a NES2.0 header specifying 8 KiB of PRG-RAM, 8 KiB of PRG-NVRAM, and 16 KiB or more of CHR.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Summary">Summary</h3></div>
+<p>The connection variants of SxROM that apply to registers $A000 and $C000 can be amalgamated as follows:
+</p>
+<pre>4bit0
+-----
+EDCBA
+|||||
+||||+- CHR A12
+|||+-- CHR A13 if CHR &gt;= 16 KiB
+||+--- CHR A14 if CHR &gt;= 32 KiB; and PRG-RAM A13 if PRG-RAM size is 32 KiB
+|+---- CHR A15 if CHR &gt;= 64 KiB; and PRG-RAM A13 if PRG-RAM size is 16 KiB
+|                                or PRG-RAM A14 if PRG-RAM size is 32 KiB
++----- CHR A16 if CHR = 128 KiB; and PRG-ROM A18 if PRG-ROM size is 512 KiB
+</pre>
+<p>The <code>E</code> bit also acts as a PRG-RAM disable for SNROM (PRG-ROM size &lt;= 256 KiB, CHR-RAM size = 8 KiB, PRG-RAM size = 8 KiB), though this is merely for write protection and not strictly required for compatible emulation.
+</p><p>The <code>D</code> bit used by SOROM (16k PRG-RAM) and SXROM (32 KiB PRG-RAM) controls a different address line depending on the board type. Using A13 for <code>D</code> with both boards and A14 for <code>C</code> will work, but will break SXROM battery save file compatibility with standard implementations.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="2ME">2ME</h2></div>
+<p>This board, used with the <a href="../item/mapper__family-computer-network-system.html" class="mw-redirect" title="Famicom Network System">Famicom Network System</a> (FCNS), features 64 big-endian 16-bit words of EEPROM in addition to up to 32 KiB of battery-backed PRG-RAM. Because FCNS cartridges are not on the PPU bus, all PPU-related MMC1 outputs are repurposed for EEPROM and PRG-RAM storage. The EEPROM's data output is mapped to $6000-7FFF bit 0 when enabled, and its command and data interface can be found in the 93LC46 datasheet. Note that open bus for this board is card open bus, which is open bus on the card side of the FCNS, not the console side.
+</p><p>2ME is assigned <a href="../item/mapper__nes-2-0-submappers.html#001:_MMC1" title="NES 2.0 submappers">NES 2.0 MMC1 submapper 6</a> and uses an MMC1B.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Control_(internal,_$8000-9FFF)"><span id="Control_.28internal.2C_.248000-9FFF.29"></span>Control (internal, $8000-9FFF)</h4></div>
+<pre>7  bit  0
+---- ----
+...I PPEE
+   | ||||
+   | ||++- EEPROM CS (01 = enabled, otherwise disabled)
+   | ++--- PRG-ROM bank mode (see <a class="mw-selflink-fragment" href="#Control_(internal,_$8000-$9FFF)">standard register definition</a>)
+   +------ EEPROM DI enable (0 = DI forced to 0, 1 = DI output enabled)
+</pre>
+<p>The graphics-related bits here are repurposed for EEPROM enables. Because the MMC1's PPU A12-10 inputs are grounded on the 2ME board, settings that would normally vary based on PPU fetches such as the nametable arrangement and active CHR register are instead fixed.
+</p>
+<ul><li>The CIRAM A10 output is used as the EEPROM's CS input and will be always true in upper-bank single screen arrangement and always false otherwise.</li>
+<li>The lowest CHR register bit is used for the EEPROM's DI input, but can only be non-zero in 4 KiB banking mode. The second CHR register ($C000-DFFF) is unused in this mode because the PPU inputs are fixed such that they'll never point into the upper half of the pattern table space.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="CHR_bank_0_(internal,_$A000-BFFF)"><span id="CHR_bank_0_.28internal.2C_.24A000-BFFF.29"></span>CHR bank 0 (internal, $A000-BFFF)</h4></div>
+<pre>7  bit  0
+---- ----
+...O RRCI
+   | ||||
+   | |||+- EEPROM DI
+   | ||+-- EEPROM CLK
+   | |+--- PRG-RAM A13
+   | +---- PRG-RAM A14
+   +------ PRG-RAM /CE, and EEPROM DO +OE (0 = PRG-RAM enabled, 1 = EEPROM DO enabled)
+</pre>
+<ul><li>EEPROM DI allows sending commands or data to the EEPROM. It is forced to 0 if 4 KiB banking is not enabled via $8000 bit 4.</li>
+<li>EEPROM CLK is used to transition to the next bit when reading from or writing to the EEPROM.</li>
+<li>PRG-RAM banking uses the same bit order as SXROM.</li>
+<li>The PRG-RAM /CE and EEPROM DO +OE bit acts as a selector for $6000-7FFF between PRG-RAM access and EEPROM read. The PRG-RAM enable matches the behavior of SNROM. While EEPROM is selected, bits 7-1 always return card open bus and bit 0 returns any data currently outputted by the EEPROM or card open bus otherwise.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="PRG_bank_(internal,_$E000-FFFF)"><span id="PRG_bank_.28internal.2C_.24E000-FFFF.29"></span>PRG bank (internal, $E000-FFFF)</h4></div>
+<pre>7  bit  0
+---- ----
+...D PPPP
+   | ||||
+   | ++++- PRG-ROM bank (see <a class="mw-selflink-fragment" href="#PRG_bank_(internal,_$E000-$FFFF)">standard register definition</a>)
+   +------ $6000-7FFF disable (0 = enabled, 1 = disabled)
+</pre>
+<p>If $6000-7FFF is disabled, then neither PRG-RAM nor EEPROM can be accessed through this region and reads return card open bus. EEPROM can still be written, however, because the DI input does not use this region.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="SxROM_board_types">SxROM board types</h2></div>
+<p>The following SxROM boards are known to exist:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Board</th>
+<th>PRG-ROM</th>
+<th>PRG-RAM</th>
+<th>CHR</th>
+<th>Comments
+</th></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SAROM">SAROM</a></td>
+<td>64 KB</td>
+<td>8 KB</td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>NES only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SBROM">SBROM</a></td>
+<td>64 KB</td>
+<td></td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>NES only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SCROM">SCROM</a></td>
+<td>64 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>NES only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SC1ROM">SC1ROM</a></td>
+<td>64 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>Uses <a href="../item/hardware__7432.html" title="7432">7432</a> for 28-pin CHR-ROM
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SEROM">SEROM</a></td>
+<td>32 KB</td>
+<td></td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SFROM">SFROM</a></td>
+<td>128 / 256 KB</td>
+<td></td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SF1ROM">SF1ROM</a></td>
+<td>256 KB</td>
+<td></td>
+<td>64 KB ROM</td>
+<td><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=139126#p139126">PRG uses standard 32-pin EPROM pinout</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/745">SFEXPROM</a></td>
+<td>256 KB</td>
+<td></td>
+<td>64 KB ROM</td>
+<td><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=1371">Patches PRG at runtime</a> to fix a late-breaking bug.
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SGROM">SGROM</a></td>
+<td>128 / 256 KB</td>
+<td></td>
+<td>8 KB RAM/ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SHROM">SHROM</a></td>
+<td>32 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>NES only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SH1ROM">SH1ROM</a></td>
+<td>32 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>Uses <a href="../item/hardware__7432.html" title="7432">7432</a> for 28-pin CHR-ROM
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SIROM">SIROM</a></td>
+<td>32 KB</td>
+<td>8 KB</td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>Japan Only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SIEPROM">SIEPROM</a></td>
+<td>32 KB</td>
+<td>8 KB</td>
+<td>64 KB ROM</td>
+<td>Prototyping board
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SJROM">SJROM</a></td>
+<td>128 / 256 KB</td>
+<td>8 KB</td>
+<td>16 / 32 / 64 KB ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SKROM">SKROM</a></td>
+<td>128 / 256 KB</td>
+<td>8 KB</td>
+<td>128 KB ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SKEPROM">SKEPROM</a></td>
+<td>256 KB</td>
+<td>8 KB</td>
+<td>128 KB ROM</td>
+<td>Prototyping board
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SLROM">SLROM</a></td>
+<td>128 / 256 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SL1ROM">SL1ROM</a></td>
+<td>64 / 128 / 256 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>Uses <a href="../item/hardware__7432.html" title="7432">7432</a> for 28-pin CHR-ROM
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SL2ROM">SL2ROM</a></td>
+<td>128 / 256 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=12657">CHR uses standard 32-pin EPROM pinout</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SL3ROM">SL3ROM</a></td>
+<td>256 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>Uses <a href="../item/hardware__7432.html" title="7432">7432</a> for 28-pin CHR-ROM
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SLRROM">SLRROM</a></td>
+<td>128 / 256 KB</td>
+<td></td>
+<td>128 KB ROM</td>
+<td>Difference from SLROM unknown
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SMROM">SMROM</a></td>
+<td>256 KB</td>
+<td></td>
+<td>8 KB RAM</td>
+<td>Japan Only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SNROM">SNROM</a></td>
+<td>128 / 256 KB</td>
+<td>8 KB</td>
+<td>8 KB RAM/ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SNWEPROM">SNWEPROM</a></td>
+<td>512 KB</td>
+<td>8 KB</td>
+<td>8 KB RAM/ROM</td>
+<td>Prototyping board
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SOROM">SOROM</a></td>
+<td>128 / 256 KB</td>
+<td>16 KB</td>
+<td>8 KB RAM/ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=STROM">STROM</a></td>
+<td colspan="4">Not MMC1, actually <a href="../item/mapper__nrom.html" title="NROM">NROM</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SUROM">SUROM</a></td>
+<td>512 KB</td>
+<td>8 KB</td>
+<td>8 KB RAM/ROM</td>
+<td>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=SXROM">SXROM</a></td>
+<td>128 / 256 / 512 KB</td>
+<td>32 KB</td>
+<td>8 KB RAM/ROM</td>
+<td>Japan Only
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://www.crazysmart.net.au/phpBB3/viewtopic.php?f=10&amp;t=8&amp;p=9#p9">SZROM</a></td>
+<td>128 / 256 KB</td>
+<td>16 KB</td>
+<td>16-64 KB ROM</td>
+<td>Japan Only
+</td></tr></tbody></table>
+<ul><li>SLxROM boards are functionally identical to SLROM, but with different chip pinouts. Some of them have an additional <a href="../item/hardware__7432.html" title="7432">74HC32</a> chip to combine PPU /RD and PPU /A13 into a single enable signal for the CHR-ROM chip that has only 28 pins.</li>
+<li>SMROM is functionally identical to SGROM, but features two 128 KiB PRG-ROM chips instead of one 256 KiB. Only a very early MMC1 game in Japan, <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3777">Hokkaidou Rensa Satsujin: Ohoutsuku ni Shouyu</a></i>, is known to have used this board, and one of very few Nintendo-made boards which combine smaller ROM chips to get a bigger ROM.</li>
+<li>One SNROM game for Famicom, <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3479">Morita Shogi</a></i>, uses an 8 KiB CHR-ROM instead of CHR-RAM. The <a href="../item/hardware__6264-static-ram.html" title="6264 static RAM">6264</a> pinout is nearly identical to the pinout of an 8 KiB <a href="../item/hardware__mask-rom-pinout.html" title="Mask ROM pinout">mask ROM</a>, except for pins 26 and 27. On the 6264, these are a positive chip enable (CS2) and negative write enable (/WE) respectively; on the mask ROM, they may be additional positive chip enables. Either way, they're high during reads.</li></ul>
+<dl><dt>Solder pad config (SAROM, SJROM, SKROM, SNROM, SUROM, and SXROM only)</dt>
+<dd></dd></dl>
+<ul><li>PRG-RAM retaining data : 'SL' disconnected, Battery, D1, D2, R1 R2 and R3 present.</li>
+<li>PRG-RAM not retaining data : 'SL' connected, leave slots for Battery, D1, D2, R1, R2 and R3 free.</li></ul>
+<p>Even if the SOROM and SZROM boards utilizes a battery, it is connected to only one PRG-RAM chip. The first RAM chip will not retain its data, but the second one will.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="ASIC_Revisions">ASIC Revisions</h2></div>
+<p>At least seven different versions of the MMC1 are known to exist: MMC1, MMC1A, MMC1B1, MMC1B1-H, MMC1B2, MMC1B2F, MMC1B3. The known differences relate to bit 4 of $E000.
+</p>
+<dl><dt>MMC1A</dt>
+<dd>PRG-RAM is always enabled at $6000-$7FFF. Bit 4 of $E000 causes bit 3 to directly control PRG-ROM A17 instead of going through the fixed bank logic.</dd>
+<dt>MMC1B</dt>
+<dd>PRG-RAM is enabled by default but can by disabled by bit 4 of $E000. $E000 bit 3 never bypasses the fixed bank.</dd></dl>
+<p>The MMC1 most commonly exists in a <a href="../item/mapper__mmc1-pinout.html" title="MMC1 pinout">24-pin shrink-DIP package</a>.  An SOIC-24 incarnation MMC1B2F has been observed inside of a JRA-PAT Famicom Network System card.
+</p><p>Boards using an MMC1 may contain a battery connected to the PRG-RAM's power line to preserve the data. Boards doing so will allow extra circuitry to be used, with 2 diodes and 2 resistors. A diode is needed from both voltage sources: The battery and the NES 5V, so that one cannot supply current to the other, and there is a resistor in series with the battery as part of UL compliance. A pull-down resistor is needed on the CE line so that the SRAM is disabled when the MMC1 isn't powered. Finally, the battery powered SRAMs have an additional larger decoupling capacitor to make sure voltage transitions are smooth. Very early NES-SNROM-03 and lower revisions lacks that capacity, and saves are lost much more easily on those boards.
+</p><p>Nintendo transitioned from the original MMC1 (manufactured by ROHM) to the MMC1A (manufactured probably by Ricoh) around the 39th week of 1988. (Based on comparison of otherwise identical SMB/DH/WCTM carts from 38th and 39th weeks of '88). Two games (<a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3736">1</a>, <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3458">2</a>) are known to rely on MMC1A behavior, writing values between $10 and $1F to the PRG bank register, write to WRAM at $6000-$7FFF, and expect the write to succeed.
+</p><p>AX5904 is a third-party clone of the MMC1A.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25065">Forum thread:</a> MMC MULTI CHECKER-02 development board</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://nesdev.org/6502_cpu.txt">6502_cpu.txt</a>. See the section labelled Instruction Timing, subsections Absolute addressing, Read-Modify-Write instructions</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=23730">Forum thread:</a> <i>Shinsenden</i> crash and MMC1 reset findings</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=91562#p91562">Forum post:</a> MMC1 write investigation</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=4596">Forum post:</a> Tracing the SXROM PCB</span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__programming-mmc1.html" title="Programming MMC1">Programming MMC1</a></li>
+<li><a href="../item/mapper__mmc1-pinout.html" title="MMC1 pinout">MMC1 pinout</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mmc1.txt">"Nintendo MMC1 info for 8-bit NES carts" by Matthew J. Richey</a></li>
+<li><a rel="nofollow" class="external text" href="http://kevtris.org/mappers/mmc1/index.html">MMC1 doc by Kevin Horton</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information on SUROM/SXROM carts (512 KiB carts, 1024 KiB carts) is inaccurate</li>
+<li><a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4949298A/en">US Patent 4,949,298</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=23619">Forum topic "MMC1A fixed bank behavior difference" with test ROM, January 2022</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc1-pinout.html">MMC1 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__nes-event.html">NES-EVENT</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__watermarking.html">Watermarking</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/mapper__family-computer-network-system.html">Family Computer Network System</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/hardware__6264-static-ram.html">6264 static RAM</a></li>
+<li><a href="../item/hardware__mask-rom-pinout.html">Mask ROM pinout</a></li>
+<li><a href="../item/programming__programming-mmc1.html">Programming MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__list-of-mappers-by-release-date.html">≪ 前: List of mappers by Release Date</a></span><span><a href="../item/mapper__mmc1-pinout.html">次: MMC1 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

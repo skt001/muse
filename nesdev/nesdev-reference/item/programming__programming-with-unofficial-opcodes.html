@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming with unofficial opcodes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming with unofficial opcodes</div>
+</header>
+<h1>Programming with unofficial opcodes <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_with_unofficial_opcodes">Programming with unofficial opcodes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-07-02T03:16:59Z（rev 22809）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming with unofficial opcodes</div>
+<h2>説明</h2>
+<p>The NES CPU has <a href="../item/cpu__cpu-unofficial-opcodes.html" title="CPU unofficial opcodes">unofficial opcodes</a> that were officially discouraged, but nevertheless had specific function that can be made useful. This article covers practical ways to make use of them.
+</p>
+<ul><li><b>See: <a href="../item/cpu__cpu-unofficial-opcodes.html" title="CPU unofficial opcodes">CPU unofficial opcodes</a></b></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Disadvantages">Disadvantages</h2></div>
+<p>Code written with unofficial opcodes is not portable to other variations of the CPU such as the 65C02, HuC6280, 65C816, SPC700, and the like.
+If sharing code between an NES program and version for another platform with a 6502 family CPU, such as Commodore 64, Atari computers, TurboGrafx-16, or Super NES, consider using unofficial opcodes only in platform-specific code, not shared code.
+</p><p>Because of their rarity of use, some emulators fail to implement unofficial instructions properly and will fail on games that require them.
+</p><p>There are no official mnemonics for unofficial instructions, so the names of various opcodes will vary between documents and implementations. Hex values are used in this document to disambiguate.
+</p><p>Assemblers may have poor support for unofficial mnemonics. ca65 has a <a rel="nofollow" class="external text" href="http://cc65.github.io/doc/ca65.html#ss4.3">6502X mode</a> that enables some of them.
+</p><p>Some unofficial opcodes have unpredictable behaviour, such as <a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html" title="Visual6502wiki/6502 Opcode 8B (XAA, ANE)">opcode $8B (XAA)</a> which depends on analog effects.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Combined_operations">Combined operations</h2></div>
+<p>Because of how the 6502's microcode is compressed, some opcodes that share bits with two other opcodes will end up performing operations from both opcodes.
+A lot of these involve a bitwise AND operation, which is a side effect of the <a href="https://en.wikipedia.org/wiki/Open_collector" class="extiw" title="wikipedia:Open collector">open-drain</a> behavior of NMOS logic.
+When two instructions put a value into a temporary register inside the 6502 core called "special bus", this creates a <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a>, and the lower voltage wins because transistors can pull down stronger than resistors can pull up.
+</p>
+<dl><dt>ALR #i ($4B ii; 2 cycles)</dt>
+<dd>Equivalent to AND #i then LSR A. Some sources call this "ASR"; we do not follow this out of confusion with the mnemonic for <a href="../item/misc__synthetic-instructions.html#Arithmetic_shift_right" title="Synthetic instructions">a pseudoinstruction</a> that combines CMP #$80 (or ANC #$FF) then ROR. Note that ALR #$FE acts like LSR followed by CLC.</dd></dl>
+<dl><dd>Unfortunately, this instruction doesn't work reliably on at least the UM6561AF-2 famiclone chip, and possibly others.</dd></dl>
+<dl><dt>ANC #i ($0B ii, $2B ii; 2 cycles)</dt>
+<dd>Does AND #i, setting N and Z flags based on the result. Then it copies N (bit 7) to C. ANC #$FF could be useful for sign-extending, much like CMP #$80. ANC #$00 acts like LDA #$00 followed by CLC.</dd></dl>
+<dl><dt>ARR #i ($6B ii; 2 cycles)</dt>
+<dd>Similar to AND #i then ROR A, except sets the flags differently. N and Z are normal, but C is bit 6 and V is bit 6 xor bit 5. A fast way to perform signed division by 4 is: CMP #$80; ARR #$FF; ROR. This can be extended to larger powers of two.</dd></dl>
+<dl><dt>AXS #i ($CB ii, 2 cycles)</dt>
+<dd>Sets X to {(A AND X) - #value without borrow}, and updates NZC. One might use TXA AXS #-element_size to iterate through an array of structures or other elements larger than a byte, where the 6502 architecture usually prefers a structure of arrays. For example, TXA AXS #$FC could step to the next <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">OAM</a> entry or to the next <a href="../item/apu__apu.html" title="APU">APU</a> channel, saving one byte and four cycles over four INXs. Also called <b>SBX</b>.</dd></dl>
+<dl><dt>LAX (d,X) ($A3 dd; 6 cycles)</dt>
+<dt>LAX d ($A7 dd; 3 cycles)</dt>
+<dt>LAX a ($AF aa aa; 4 cycles)</dt>
+<dt>LAX (d),Y ($B3 dd; 5 or 6 cycles)</dt>
+<dt>LAX d,Y ($B7 dd; 4 cycles)</dt>
+<dt>LAX a,Y ($BF aa aa; 4 or 5 cycles)</dt>
+<dd>Shortcut for LDA value then TAX. Saves a byte and two cycles and allows use of the X register with the (d),Y addressing mode. Notice that the immediate is missing; the opcode that <i>would</i> have been LAX is affected by line noise on the data bus. MOS 6502: even the bugs have bugs.</dd></dl>
+<dl><dt>SAX (d,X) ($83 dd; 6 cycles)</dt>
+<dt>SAX d ($87 dd; 3 cycles)</dt>
+<dt>SAX a ($8F aa aa; 4 cycles)</dt>
+<dt>SAX d,Y ($97 dd; 4 cycles)</dt>
+<dd>Stores the bitwise AND of A and X. As with STA and STX, no flags are affected.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="RMW_instructions">RMW instructions</h2></div>
+<p>The read-modify-write instructions (INC, DEC, ASL, LSR, ROL, ROR) have few valid addressing modes.
+These instructions have three more: (d,X), (d),Y, and a,Y.
+Like store instructions, RMW instructions with a,X, a,Y, and (d),Y addressing modes always have a page crossing penalty even if not crossing a page.
+And like other RMW instructions, they take two cycles longer than a non-RMW write instruction with the same addressing modes.
+In some cases, it could be worth it to use these and ignore the side effect on the accumulator.
+</p>
+<dl><dt>DCP (d,X) ($C3 dd; 8 cycles)</dt>
+<dt>DCP d ($C7 dd; 5 cycles)</dt>
+<dt>DCP a ($CF aa aa; 6 cycles)</dt>
+<dt>DCP (d),Y ($D3 dd; 8 cycles)</dt>
+<dt>DCP d,X ($D7 dd; 6 cycles)</dt>
+<dt>DCP a,Y ($DB aa aa; 7 cycles)</dt>
+<dt>DCP a,X ($DF aa aa; 7 cycles)</dt>
+<dd>Equivalent to DEC value then CMP value, except supporting more addressing modes. LDA #$FF followed by DCP can be used to check if the decrement underflows, which is useful for multi-byte decrements.</dd></dl>
+<dl><dt>ISC (d,X) ($E3 dd; 8 cycles)</dt>
+<dt>ISC d ($E7 dd; 5 cycles)</dt>
+<dt>ISC a ($EF aa aa; 6 cycles)</dt>
+<dt>ISC (d),Y ($F3 dd; 8 cycles)</dt>
+<dt>ISC d,X ($F7 dd; 6 cycles)</dt>
+<dt>ISC a,Y ($FB aa aa; 7 cycles)</dt>
+<dt>ISC a,X ($FF aa aa; 7 cycles)</dt>
+<dd>Equivalent to INC value then SBC value, except supporting more addressing modes.</dd></dl>
+<dl><dt>RLA (d,X) ($23 dd; 8 cycles)</dt>
+<dt>RLA d ($27 dd; 5 cycles)</dt>
+<dt>RLA a ($2F aa aa; 6 cycles)</dt>
+<dt>RLA (d),Y ($33 dd; 8 cycles)</dt>
+<dt>RLA d,X ($37 dd; 6 cycles)</dt>
+<dt>RLA a,Y ($3B aa aa; 7 cycles)</dt>
+<dt>RLA a,X ($3F aa aa; 7 cycles)</dt>
+<dd>Equivalent to ROL value then AND value, except supporting more addressing modes. LDA #$FF followed by RLA is an efficient way to rotate a variable while also loading it in A.</dd></dl>
+<dl><dt>RRA (d,X) ($63 dd; 8 cycles)</dt>
+<dt>RRA d ($67 dd; 5 cycles)</dt>
+<dt>RRA a ($6F aa aa; 6 cycles)</dt>
+<dt>RRA (d),Y ($73 dd; 8 cycles)</dt>
+<dt>RRA d,X ($77 dd; 6 cycles)</dt>
+<dt>RRA a,Y ($7B aa aa; 7 cycles)</dt>
+<dt>RRA a,X ($7F aa aa; 7 cycles)</dt>
+<dd>Equivalent to ROR value then ADC value, except supporting more addressing modes. Essentially this computes A + value / 2, where value is 9-bit and the division is rounded up.</dd></dl>
+<dl><dt>SLO (d,X) ($03 dd; 8 cycles)</dt>
+<dt>SLO d ($07 dd; 5 cycles)</dt>
+<dt>SLO a ($0F aa aa; 6 cycles)</dt>
+<dt>SLO (d),Y ($13 dd; 8 cycles)</dt>
+<dt>SLO d,X ($17 dd; 6 cycles)</dt>
+<dt>SLO a,Y ($1B aa aa; 7 cycles)</dt>
+<dt>SLO a,X ($1F aa aa; 7 cycles)</dt>
+<dd>Equivalent to ASL value then ORA value, except supporting more addressing modes. LDA #0 followed by SLO is an efficient way to shift a variable while also loading it in A.</dd></dl>
+<dl><dt>SRE (d,X) ($43 dd; 8 cycles)</dt>
+<dt>SRE d ($47 dd; 5 cycles)</dt>
+<dt>SRE a ($4F aa aa; 6 cycles)</dt>
+<dt>SRE (d),Y ($53 dd; 8 cycles)</dt>
+<dt>SRE d,X ($57 dd; 6 cycles)</dt>
+<dt>SRE a,Y ($5B aa aa; 7 cycles)</dt>
+<dt>SRE a,X ($5F aa aa; 7 cycles)</dt>
+<dd>Equivalent to LSR value then EOR value, except supporting more addressing modes. LDA #0 followed by SRE is an efficient way to shift a variable while also loading it in A.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Duplicated_instructions">Duplicated instructions</h2></div>
+<p>Some instructions are equivalent to others. One possible use of these is for <a href="../item/misc__watermarking.html" title="Watermarking">watermarking</a> your binary if you want to make leaked executables traceable, such as copies of the ROM sent to testers or even individual cartridges sent to end users.
+</p>
+<dl><dt>ADC #i ($69 ii, $E9 ii^$FF, $EB ii^$FF; 2 cycles)</dt>
+<dt>SBC #i ($69 ii^$FF, $E9 ii, $EB ii; 2 cycles)</dt>
+<dd>$69 and $E9 are official; $EB is not. These three opcodes are nearly equivalent, except that $E9 and $EB add 255-i instead of i.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Unimplemented_addressing_modes">Unimplemented addressing modes</h2></div>
+<dl><dt>SHX a, Y ($9E aa aa; 5 cycles)</dt>
+<dd>An incorrectly-implemented version of STX a,Y. Unless interrupted by DMC DMA on the 4th clock (i.e. RDY goes low between fetching the high byte of the address and the dummy read), data written is ANDed with (high byte of literal address +1). In case there's a page crossing, the high byte of the computed address is ANDed with X regardless of what RDY does.</dd></dl>
+<dl><dt>SHY a, X ($9C aa aa; 5 cycles)</dt>
+<dd>An incorrectly-implemented version of STY a,X. Exact same as SHX a, Y but swap X and Y.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="NOPs">NOPs</h2></div>
+<p>No-operation instructions do nothing at all. These can be useful for wasting a small number of cycles, or for skipping past bytes to change the program's control flow, or for adding an in-ROM breakpoint that a specially configured debugging emulator recognizes. They can also be useful for padding or watermarking.
+</p>
+<dl><dt>NOP ($1A, $3A, $5A, $7A, $DA, $EA, $FA; 2 cycles)</dt>
+<dd>The official NOP ($EA) and six unofficial NOPs do nothing.</dd></dl>
+<dl><dt>SKB #i ($80 ii, $82 ii, $89 ii, $C2 ii, $E2 ii; 2 cycles)</dt>
+<dd>These unofficial opcodes just read an immediate byte and skip it, like a different address mode of NOP. One of these even works almost the same way on 65C02, HuC6280, and 65C816: BIT #i ($89 ii), whose only difference from the 6502 is that it affects the NVZ flags like the other BIT instructions. Use this SKB if you want your code to be portable to Lynx, TG16, or Super NES. <a rel="nofollow" class="external text" href="http://tasvideos.org/forum/viewtopic.php?p=306520#306520"><i>Puzznic</i> uses $89</a>, and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=79142#p79142"><i>Beauty and the Beast</i> uses $80</a>. Also called <b>DOP</b>, <b>NOP</b> (distinguished from the 1-byte encoding by the addressing mode).</dd></dl>
+<dl><dt>IGN a ($0C aa aa; 4 cycles)</dt>
+<dt>IGN a,X ($1C aa aa, $3C aa aa, $5C aa aa, $7C aa aa, $DC aa aa, $FC aa aa; 4 or 5 cycles)</dt>
+<dt>IGN d ($04 dd, $44 dd, $64 dd; 3 cycles)</dt>
+<dt>IGN d,X ($14 dd, $34 dd, $54 dd, $74 dd, $D4 dd, $F4 dd; 4 cycles)</dt>
+<dd>Reads from memory at the specified address and ignores the value. Affects no register nor flags. The absolute version can be used to increment PPUADDR or reset the PPUSTATUS latch as an alternative to BIT. The zero page version has no side effects.</dd>
+<dd>IGN d,X reads from both <tt>d</tt> and <tt>(d+X)&amp;255</tt>. IGN a,X has the same penalty behavior as other a,X reads, reading from <tt>a+X-256</tt> it crosses a page boundary (i.e. if <tt>((a &amp; 255) + X) &gt; 255</tt>)</dd>
+<dd>Sometimes called TOP (triple-byte no-op), SKW (skip word), DOP (double-byte no-op), or SKB (skip byte).</dd></dl>
+<dl><dt>CLD ($D8; 2 cycles)</dt>
+<dt>CLV ($B8; 2 cycles)</dt>
+<dt>SED ($F8; 2 cycles)</dt>
+<dd>These are official. CLD and SED control decimal mode, but on second-source 6502 CPUs without decimal mode such as the 2A03, they do almost nothing; their effect is visible only after a PHP or BRK. You can use them like NOP. And the V flag that CLV clears is rarely used; only ADC, BIT, SBC, the stack ops PLP and RTI, and the unofficial instructions ARR, ISC, and RRA affect it; the BVC and BVS instructions will check it.</dd></dl>
+<p>The <a href="../item/programming__cycle-counting.html" class="mw-redirect" title="Clockslide">clockslide</a> (technique for delaying a variable number of cycles) can make use of some of these alternate NOP instructions to perform the slide without affecting the status flags.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/318/">65xx Processor Data</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/cpu__cpu-unofficial-opcodes.html">CPU unofficial opcodes</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html">Visual6502wiki/6502 Opcode 8B (XAA, ANE)</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/misc__synthetic-instructions.html">Synthetic instructions</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/misc__watermarking.html">Watermarking</a></li>
+<li><a href="../item/programming__cycle-counting.html">Cycle counting</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-with-32k-prg-banking.html">≪ 前: Programming with 32K PRG banking</a></span><span><a href="../item/programming__text-compression.html">次: Text compression ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

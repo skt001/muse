@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encoding the camera (live) | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Encoding the camera (live)</div>
+</header>
+<h1>Encoding the camera (live) <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Encoding the camera (live)</div>
+<h2>説明</h2>
+<p><code>CameraStreamer.java</code>, per frame:</p>
+<ol><li><strong>Camera2 frame, center-cropped and scaled for the panel</strong> to the size the gadget suggests. A gadget that upscales the picture to its panel blurs it, so <code>PanelScaler</code> downscales with the least-squares best filter for what the panel ends up showing (a 6-tap sharpening filter), rather than a box: +0.2-0.7 dB at the panel for the same bits (<code>--ei pf 0</code>: the 2x2 box).</li><li><strong>Round-display mask.</strong> On a round display the corners are never seen. The phone blacks out only the 4x4 luma blocks wholly outside the circle plus 3 px (an upscale reads past the edge, and black there showed as dark specks along the rim), not the pixel-exact circle: a mask edge on the encoder's 4x4 transform grid costs ~10% fewer bits for the same picture inside the circle. Flat black blocks cost almost nothing.</li><li><strong>x264 on the phone when the build has it, else the phone's hardware encoder.</strong> x264 (<code>X264.java</code>, <code>jni/</code>; GPL, so it is not in this repository: the app's README says how to add it) runs <code>fast</code>, zerolatency, constrained baseline, one reference, no B frames, no lookahead, deblocking off (the gadget's decoder runs ~30% fewer instructions; at the panel within 0.1-0.3 dB of deblocked), VBV of 200 ms: 0.4-2 dB better than the phone's hardware encoder at the same bitrate, ~4 ms a frame on a Galaxy S22. The hardware path (<code>MediaCodec</code>): constrained baseline, CBR, <code>KEY_LATENCY</code> 1, no B frames, SPS/PPS before every sync frame.</li><li><strong>Intra refresh, not periodic keyframes.</strong> A keyframe is 5-8 times a P frame. <code>KEY_INTRA_REFRESH_PERIOD</code> spreads a stripe of intra macroblocks over every frame, refreshing the whole picture every 3 s. A real keyframe comes only when the gadget asks for one.</li><li><strong>Adaptive bitrate.</strong> Once a second: back off when the link or the decoder falls behind (camera frames skipped, the send gate holding frames, decode time near the frame period); creep up after calm seconds, to at most 5/4 of the gadget's suggestion. 30 fps and low latency first, quality second.</li><li><strong>Live buffering: frames are skipped, not queued.</strong> Every frame's worth of video waiting anywhere is a frame period of latency. The phone keeps what the gadget hasn't decoded within ~3.5 frames and what waits on the phone within ~2 frames; past that it skips a camera frame, never an encoded one, so the encoder's reference chain never breaks. The gadget helps from its side by not drawing a frame that a newer, already decoded one replaces.</li></ol>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__measured-over-ble.html">≪ 前: Measured over BLE</a></span><span><a href="../item/video__encoding-clips-pre-recorded-video.html">次: Encoding clips (pre-recorded video) ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

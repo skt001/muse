@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game bugs | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Game bugs</div>
+</header>
+<h1>Game bugs <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Game_bugs">Game bugs</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-30T10:26:17Z（rev 24721）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 3 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Game bugs</div>
+<h2>説明</h2>
+
+
+<p>Listed are games that have been tested on NES or Famicom hardware and verified to look wrong or odd. This can be caused by NES hardware limitations, programming errors, or even intentional effects within the game. Refer to this if you're developing an emulator and find a game that looks wrong, before you look for a problem in your emulator. If you are attempting to give your emulator <a href="../item/history__accuracy.html" title="Accuracy">"bug for bug" compatibility</a>, you'll want to make sure that these glitches (or unusual behaviors) appear the same in your emulator as they do on the NES.
+</p><p>This is an incomplete list that concentrates on commercial games. For an overview of common compatibility problems in homebrew games, see <a href="../item/misc__program-compatibility.html" class="mw-redirect" title="Program Compatibility">Program Compatibility</a>.
+Sometimes, a bug slips into a game to make it rely on less-than-intentional features of the hardware; for those, see <a href="https://www.nesdev.org/wiki/Tricky-to-emulate_games" title="Tricky-to-emulate games">Tricky-to-emulate games</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="General_bugs">General bugs</h2></div>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Smb3-attribute-glitch.png">File:Smb3-attribute-glitch.png</a>] Attribute glitch in Super Mario Bros. 3</p>
+<table class="wikitable">
+<tbody><tr>
+<th style="width: 18%">Game
+</th>
+<th>Problem
+</th></tr>
+<tr>
+<td><i>The Addams Family</i></td>
+<td>The in-game status bar occasionally bumps vertically by 1 pixel, caused by non-solid background pixels overlapping the sprite zero that is used for the status bar split.
+</td></tr>
+<tr>
+<td><i>Ai Senshi Nicol</i></td>
+<td>Loading CHR-RAM can fail due to a race condition, causing level graphics to be incorrect. This occurs if an NMI lands between the two <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUADDR">PPUADDR</a> writes for the graphics copy, because the NMI handler reads <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSTATUS">PPUSTATUS</a>, clearing the address write latch. Whether this happens depends on FDS disk access timing, which does not take a well-defined, fixed amount of time. It is not clear if this can happen with real-world timing variance on real hardware, but it is a concern for emulators.
+</td></tr>
+<tr>
+<td><i>Akumajou Densetsu</i></td>
+<td>
+<ul><li>When a door is opened/shut when the player goes through them, the screen shakes by one pixel.</li>
+<li>During Stages 6-4 and 6-5, the game uses horizontal scrolling with <a href="../item/ppu__mirroring.html" title="Mirroring">vertical arrangement</a> (with one nametable reserved for the rising water) and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">masks the leftmost column</a>, causing tile/attribute glitches at the left edge and clipping part of the status bar. <i>Castlevania III</i> instead uses a third nametable from the <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>'s ExRAM for the rising water, preventing these issues.</li></ul>
+</td></tr>
+<tr>
+<td><i>Akumajou Special</i></td>
+<td>The game over screen is sometimes glitched when it occurs in bidirectional scroll stages. (Validated in Game Center CX.)
+</td></tr>
+<tr>
+<td><i>Armadillo</i></td>
+<td>
+<ul><li>The in-game status bar occasionally bumps vertically by 1 pixel.</li>
+<li>Slowdowns occur frequently.</li>
+<li>Crashes on Dendy consoles - fix: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=270654#p270654">[1]</a></li></ul>
+</td></tr>
+<tr>
+<td><i>Asmik-kun Land</i></td>
+<td>Sets the triangle period to $0003 at the end of snare/tom pitch bends, causing high-pitched (but not ultrasonic) beeps in some music tracks.
+</td></tr>
+<tr>
+<td><i>Aspic: Majaou no Noroi</i></td>
+<td>Disk flip detection is unreliable due to a poorly structured loop for $4023 polls.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> This is especially problematic on emulators (including physical drive emulators) which can swap disk sides instantly. (TODO: Determine real disk drive behaviour)
+</td></tr>
+<tr>
+<td><i>Atari R.B.I. Baseball</i>, <i>The Quest of Ki</i>, <i>Valkyrieの冒険</i> (all Vs.)</td>
+<td>These Vs. Unisystem ports of Namco cartridge games can run on any of the RP2C03 and RP2C04-0001...RP2C04-0004 PPUs by setting the DIP switch appropriately. The look-up table they use for the RP2C04-0001 setting selects the wrong colors for white and light gray however, causing white to be displayed as light gray instead.
+</td></tr>
+<tr>
+<td><i>Battletoads</i></td>
+<td>Clinger Winger (Level 11) is impossible with 2 players as player 1 and the Buzzball start moving before player 2 does. Fixed in the Japanese and European versions.
+</td></tr>
+<tr>
+<td><i>Balloon Fight</i></td>
+<td>
+<ul><li>The game over theme writes garbage data to the noise channel on the final note, which happens to enable the <a href="../item/apu__apu-noise.html#Noise_mode_and_period_($400E,_write)" title="APU Noise">periodic mode</a> only present on lettered CPU revisions. Fixed in the unreleased FDS version.</li>
+<li>The Japanese version fails to reset on frontloaders due to an inadequate <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">wait before enabling NMIs</a>. Fixed in the NES versions and the unreleased FDS version.</li>
+<li>The North American and European NES versions have bugs stemming from sound driver variables overlapping the Balloon Trip leaderboard and the warm-start detection string:
+<ul><li>The lowest attainable rank in Balloon Trip is 47 instead of the original 50.</li>
+<li>High scores are lost between resets. (warm start check always fails)</li>
+<li>Resetting the game anywhere outside of the title or demo screens causes the triangle channel to play a portion of the Balloon Trip theme on the title screen.</li></ul></li></ul>
+</td></tr>
+<tr>
+<td><i>Castlevania</i></td>
+<td>
+<ul><li>Revision 0 of the US version is prone to crashing when too many sprites are active (for example, when fighting Death), due to the game loading the wrong ROM bank after jumping to the NMI routine.</li>
+<li>In the US versions, due to <a href="../item/apu__apu-dmc.html#Conflict_with_controller_and_PPU_read" title="APU DMC">DMC DMA controller corruption</a>, holding Up when Simon is hit can occasionally cause the game to pause. <i>Castlevania</i> only uses DPCM for a short grunt sample when Simon is hit, and the US versions do not have any controller re-read code, instead seemingly relying on inputs being ignored while the sample plays; Start is still processed to allow pausing, however, and if DMC DMA causes a controller bit deletion before Start is read, an Up input will be read as Start instead. The Japanese versions (FDS and Famicom) use controller re-read code, so they are exempt from this issue.</li></ul>
+</td></tr>
+<tr>
+<td><i>Castlevania II - Simon's Quest</i></td>
+<td>Sometimes incorrect tiles are shown on the playfield.
+</td></tr>
+<tr>
+<td><i>Castlevania III - Dracula's Curse</i></td>
+<td>
+<ul><li>The <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC channel</a> in music sometimes mutes.</li>
+<li>When pressing the B button at the exact time that Trevor falls off a block, the whip sound plays, but Trevor doesn't attack.</li>
+<li>When Death reveals his second form, the floor jumps up two scanlines and the upper two lines of the floor tiles disappear. In <i>Akumajou Densetsu</i> the third line of the floor tiles also mostly disappears. This is caused by the programmer not fully understanding <a href="../item/ppu__ppu-scrolling.html#Split_X/Y_scroll" title="PPU scrolling">$2006 writes during rendering</a>, and resetting the fine Y scroll to 2 rather than the presumably intended 0.</li></ul>
+</td></tr>
+<tr>
+<td><i>Chip 'n Dale Rescue Rangers</i></td>
+<td>As the intro sequence is fading out, the game displays sprites with incorrect tiles in the positions for the player initials and life indicators at the top of the screen. When the screen fades back in, the same positions have the correct graphics.
+</td></tr>
+<tr>
+<td><i>Commando</i></td>
+<td>
+<p>Graphical issues primarily stemming from slow PPU updates:<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<ul><li>"Uninitialized" nametable and sprite tiles are frequently visible due to staggered <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">CHR-RAM</a> updates.</li>
+<li>Vertical scrolling is very jerky due to slow PPU VRAM updates sometimes pushing <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAM DMA</a> and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSCROLL">PPUSCROLL</a> updates outside of vblank, effectively offsetting the scroll.</li>
+<li>The screen may briefly display garbage after a player death due to a <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> write (intended to toggle NMIs) which alters the pattern table mapping and sprite size during rendering.</li></ul>
+</td></tr>
+<tr>
+<td><i>Crystalis</i></td>
+<td>The scanline above the status bar and above text boxes looks wrong.
+</td></tr>
+<tr>
+<td><i>Cybernoid: The Fighting Machine</i></td>
+<td>Relies on AND <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a> behaviour when enabling music (pause, then press A) due to a leftover $D418 = $0F write (C64 SID volume register).<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> The location in PRG-ROM contains $50 and thus should yield a switch to CHR bank 0.
+</td></tr>
+<tr>
+<td><i>Devil World</i></td>
+<td>JP revision 0 fails to boot if an NMI fires during the first frame, due to the game only initializing <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> (to disable NMIs on toploaders) after waiting for one vblank. Fixed in JP revision 1 and the PAL version.
+</td></tr>
+<tr>
+<td><i>Dizzy The Adventurer</i></td>
+<td>Resets the sound phase every frame, causing a nasty 60Hz buzz.
+</td></tr>
+<tr>
+<td><i>Donald Land</i></td>
+<td>When the player progresses too quickly by boosting off of apples, the background loads fall behind and the scroll seam becomes visible.
+</td></tr>
+<tr>
+<td><i>Donkey Kong</i></td>
+<td>Lag frames can cause glitched tiles to appear. (E.g. by using the ladder glitch to stall on 50m) This is because the <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> write to re-enable NMIs can occur while the vblank flag is set, triggering an <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">NMI late into vblank</a> and causing PPU nametable tiles to be written during rendering. The <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> version fixes this by waiting until the vblank flag in <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSTATUS">PPUSTATUS</a> is clear before toggling NMIs.
+</td></tr>
+<tr>
+<td><i>Door Door</i></td>
+<td><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">Palette RAM</a> is not initialized correctly if the VBL flag (<a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSTATUS">PPUSTATUS</a> bit 7) is set on power-up/reset due to the PPU's <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">power-up state</a>.
+</td></tr>
+<tr>
+<td><i>Double Dragon</i></td>
+<td>
+<ul><li>"Garbage sprites" (sprite 0 (for <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="Sprite-0 hit">sprite-0 hit</a>) and sprite 1) can be seen in the lower right of the game screen.
+<ul><li>Sprite 0 consists of tile $FF (a black tile with 2x2 non-background pixels (i.e. a tile with a 2x2 "dot" in it, visually similar to ▣ or ⚀)), and the priority bit set.</li>
+<li>Sprite 1 consists of tile $FE (a tile consisting entirely of a single non-transparent colour, often palette entry $0F but varies per stage).</li></ul></li>
+<li>The screen will sometimes shake vertically on heavy sprite usage.</li></ul>
+</td></tr>
+<tr>
+<td><i>Double Dragon II</i></td>
+<td>The status bar may suddenly change colors: sometimes when scrolling vertically it shows incorrectly for a couple of frames.
+</td></tr>
+<tr>
+<td><i>Double Dragon III</i></td>
+<td>Same status bar issue as <i>Double Dragon II</i>.
+</td></tr>
+<tr>
+<td><i>Dr. Mario</i></td>
+<td>Controller inputs can be corrupted while music is playing, due to a faulty handling of <a href="../item/apu__apu-dmc.html#Conflict_with_controller_and_PPU_read" title="APU DMC">DMC DMA controller corruption</a>.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup> This can be easily seen by moving a pill around while holding a rotation button. The PAL 2A07 CPU does not have this conflict to begin with, so the glitch is avoided entirely in the European release.
+</td></tr>
+<tr>
+<td><i>DuckTales</i></td>
+<td>The scroll split between the status bar and playfield is placed in the middle of the status bar's bottom-most scanline, causing it to jitter when scrolling horizontally. Additionally, the game uses different sprites for the status bar and playfield that are swapped mid-frame via a <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> write, and hides the status bar's sprites whenever the player's metasprite overlaps it, further complicating sprite 0 hit behavior and causing the bottom-most scanline to scroll across the entire screen instead.
+</td></tr>
+<tr>
+<td><i>Duck Maze</i></td>
+<td>The original 60-pin release for famiclones relies on decimal mode working as it does in a 6502. Without decimal mode, score counting works wrong, and the game may never finish counting down at the end of a level. (Fixed for HES's 72-pin rerelease.)
+</td></tr>
+<tr>
+<td><i>Eliminator Boat Duel</i></td>
+<td>
+<ul><li>Audible buzzing due to the <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC channel</a> being enabled in its <a href="../item/cpu__cpu-power-up-state.html" title="CPU power up state">power-on state</a> every frame.<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup></li></ul>
+</td></tr>
+<tr>
+<td><i>Exed Exes</i></td>
+<td>When pausing, the immediate next note of the music will play after the pause jingle completes.
+</td></tr>
+<tr>
+<td><i>Famicom Grand Prix - F-1 Race</i></td>
+<td>The screen flickers on lag frames during races. This is because the game performs extra PPU transfers during forced blanking (blank area beneath the status bar), which can occur late enough into the frame to push a <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSTATUS">PPUSTATUS</a> read and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> write (to enable NMIs) into vblank without actually triggering an NMI for that frame.
+</td></tr>
+<tr>
+<td><i>F-1 Race</i></td>
+<td>
+<ul><li>The game displays garbled graphics and/or freezes if the Start button is held during power-up/reset.</li>
+<li>Will not boot on NES-001 (frontloader) due to its <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">PPU warm-up loop</a> being too short.</li></ul>
+</td></tr>
+<tr>
+<td><i>F-15 City War</i></td>
+<td>The last boss is glitched when playing through the game from start to finish in its original <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">INES Mapper 173</a> and AVE "1.x" version. It is not glitched when jumping to the last boss through cheating in those versions, and never glitched in the later AVE "1.1" and Gluk Video versions.
+</td></tr>
+<tr>
+<td><i>Ghostbusters (J)</i></td>
+<td>Loads the ending text from the wrong CHR bank, causing it to display a blank screen that eventually scrolls "りり" (hiragana "riri") on the screen.
+</td></tr>
+<tr>
+<td><i>Ghosts 'n Goblins</i></td>
+<td>
+<ul><li>Relies on the VBL flag (<a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSTATUS">PPUSTATUS</a> bit 7) being clear to <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">wait before enabling NMIs</a> during the reset handler. If it is set, the write to <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> occurs too early and the game fails to boot.</li>
+<li>Garbage sprites sometimes appear on-screen due to incomplete display lists being uploaded to OAM. (see <i>Strider</i>)</li></ul>
+</td></tr>
+<tr>
+<td><i>Gimmick!</i></td>
+<td>The game's controller polling routine relies on extra <a href="../item/apu__apu-dmc.html#Conflict_with_controller_and_PPU_read" title="APU DMC">DMC DMA controller corruption</a> only present on select hardware revisions (original RF, Twin, and Titler Famicoms) to detect if a controller read was corrupted. On NES consoles and the New/AV Famicom, DMC DMA glitches are not as pronounced, causing the routine to accept a corrupted read. This results in occasional spurious inputs such as pausing when holding up, or turning/inching rightwards while idle. The PAL 2A07 CPU does not have this conflict, so the glitch is avoided entirely in the European release.
+</td></tr>
+<tr>
+<td><i>Hebereke</i></td>
+<td>
+<ul><li>The triangle channel in the title screen music is silent, except after exiting from the password screen.</li>
+<li>The HUD disappears when the player overlaps its vertical position, due to both using the same CHR ROM sprite bank that is swapped mid-frame.</li></ul>
+</td></tr>
+<tr>
+<td><i>Hottarman no Chitei Tanken</i></td>
+<td>If gameplay slows down due to excessive on-screen objects, scrolling may glitch and display garbage values.
+</td></tr>
+<tr>
+<td><i>The Immortal</i></td>
+<td>Uses color $0D (blacker than black) as black and color $0E (normal black) as a darker gray than color $2D while setting all three deemphasis bits, causing picture instability on many television sets and TV capture cards. (see <a href="../item/misc__color-0d-games.html" title="Color $0D games">Color $0D games</a> for more)
+</td></tr>
+<tr>
+<td><i>Ironsword: Wizards and Warriors II</i></td>
+<td>Noise channel doesn't work properly, sometimes plays longer notes and sometimes mutes.
+</td></tr>
+<tr>
+<td><i>Jackal</i></td>
+<td>Would rely on power-up state were it not for <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a> behavior. The identity table at $8000 is in banks 0-6 but filled with $AA in bank 7. If the '161 powers up with value $07, the game relies on AND behavior to get out of bank 7 for the first time. The instructions are <code>lda $8000,Y :: sta $8000,Y :: sta $8000,Y</code>. With Y=0 (as when trying to switch to bank 0), this would read $AA, then write $AA over $AA to switch to bank 2, then write $AA over $00 (a bus conflict) that switches to bank 0.
+</td></tr>
+<tr>
+<td><i>Kirby's Adventure</i></td>
+<td>
+<ul><li>When Kirby copies a new ability, the status bar icon may flicker or display incorrect attributes. (?)</li>
+<li>Slowdowns occur frequently.</li>
+<li>Jump and attack inputs are sometimes ignored.</li></ul>
+</td></tr>
+<tr>
+<td><i>Kujaku Ou II</i></td>
+<td>The music plays incorrect <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DPCM">DPCM</a> drum sounds due to the $C000-$FFFF bank (<a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> PRG mode 2) being swapped out with unrelated data during <a href="../item/programming__dma.html#DMC_DMA" title="DMA">DMC DMA</a>.<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup> (Note that <a href="../item/apu__nsf.html" title="NSF">NSF</a> rips inadvertently fix this by stripping out unrelated banks)
+</td></tr>
+<tr>
+<td><i>The Legend of Zelda</i></td>
+<td>Vertical scrolling between screens is very messy, jumping by 3-4 scanlines because of an incorrect fine y from the $2006 writes, two reads from $2007, and imprecise timing on these accesses that can cause a $2007 read's y increment to be lost.<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup> Vertical scrolling while DPCM is playing can cause the vertical scroll to momentarily jump due to conflicts between 2nd $2006 writes and automatic fine y increments. See <a href="../item/ppu__ppu-scrolling.html" title="PPU scrolling">PPU scrolling</a> for details on how these registers interact with scrolling.
+</td></tr>
+<tr>
+<td><i>Linus Spacehead's Cosmic Crusade</i></td>
+<td>The music lacks noise channel instruments due to a sound driver bug.
+</td></tr>
+<tr>
+<td><i>The Lord of King</i></td>
+<td>Will not boot on NES-001 (frontloader) due to an inadequate <a href="../item/ppu__ppu-power-up-state.html#Best_practice" title="PPU power up state">wait before enabling NMIs</a>. Fixed in <i>Astyanax</i>.
+</td></tr>
+<tr>
+<td><i>Magic John</i></td>
+<td>Same as <i>The Lord of King</i>. Fixed in <i>Totally Rad</i>.
+</td></tr>
+<tr>
+<td><i>Mega Man</i></td>
+<td>
+<ul><li>When pausing and unpausing the game with the Select button, the high bits of the triangle channel's period are not rewritten until Mega Man's teleporting animation finishes, causing distorted, high-pitched noise due to them being left at 0 until then.</li>
+<li>If Fire Man is defeated and the stage clear orb is obtained while his ground flame remains active, it will incorrectly use tiles loaded for the stage clear text before being deleted, due to them occupying the same space in CHR RAM.</li></ul>
+</td></tr>
+<tr>
+<td><i>Mega Man 3</i></td>
+<td>
+<ul><li>The first scanline of the weapon menu and the scanline above Shadow Man in the stage select screen are glitched due to improperly timed scroll splits.</li>
+<li>In revision 0 of the PAL version, when the Wily Machine is fought, the floor heavily jitters up and down across the screen. This is because two <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> scanline counter IRQs are used for the Machine and the floor, but after the first IRQ, the new reload value (116) is written to $C000 without a write to $C001, which can sometimes happen at the same time the counter is clocked from 0 by PPU A12, overwriting it with the old reload value (58) and causing the split to happen much earlier. This was fixed in later revisions by changing the timing of the $C000 write.</li></ul>
+</td></tr>
+<tr>
+<td><i>Mega Man 5</i></td>
+<td>In Gyro Man's stage, inside the two elevators, the floor jumps up two scanlines when the elevator starts moving, and jumps back down when the screen starts scrolling horizontally as you leave the elevator area. This bug has the same cause as the one with Death in Castlevania III.
+</td></tr>
+<tr>
+<td><i>Metroid</i></td>
+<td>The ending song of the FDS version is <a rel="nofollow" class="external text" href="https://youtu.be/NXlgXfI-6eQ?t=859">supposed to use volume envelopes</a> on the <a href="../item/apu__fds-audio.html" title="FDS audio">wavetable channel</a>, yet in-game playback plays <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=YpLP8aGXcWs&amp;t=3208s">without them</a>. The reason is that the memory location that holds the value that will be written to $4080 on the next start of a note is re-used for some other purpose (routine at PC $6779 in revision 3).
+</td></tr>
+<tr>
+<td><i>Micro Machines</i></td>
+<td>Graphical problems on PPU revisions prior to 2C02G due to <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDATA">OAMDATA</a> unreadability. Resetting on Famicom and NES-101 (toploader) doesn't always work because the game fails to clear <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> on reset.
+</td></tr>
+<tr>
+<td><i>Mitsume ga Tooru</i></td>
+<td>Garbage data is visible in the upper side of the status bar by when shaken by an earthquake, due to the status bar and playfield both sharing the nametables.
+</td></tr>
+<tr>
+<td><i>Monopoly</i></td>
+<td>Holding any direction on the Control Pad while landing on a property owned by another player when you don't have enough cash will skip paying the rent.
+</td></tr>
+<tr>
+<td><i>Neunzehn - 19</i></td>
+<td>Disk flip detection is sluggish due to the game waiting ~512ms between $4023 reads. This is especially problematic on emulators (including physical drive emulators) which can swap disk sides instantly.
+</td></tr>
+<tr>
+<td><i>Othello</i></td>
+<td>The FDS DV 2 and Famicom versions can crash and show garbled graphics<sup id="cite_ref-8" class="reference"><a href="#cite_note-8"><span class="cite-bracket">[</span>8<span class="cite-bracket">]</span></a></sup> during CPU matches, due to a stack overflow caused by nested subroutine calls in the CPU player logic. Seemingly fixed in FDS DV 3,5(?), leaked Rev 1 FC, and NES versions.
+</td></tr>
+<tr>
+<td><i>Othello</i> (Famiclone)</td>
+<td>The original 60-pin release for Famiclones relies on decimal mode working as it does in a 6502. Without decimal mode, spots are counted wrong. (Fixed for HES's 72-pin rerelease.)
+</td></tr>
+<tr>
+<td><i>Panic Restaurant</i></td>
+<td>The in-game status bar is bumped up by 1 pixel.
+</td></tr>
+<tr>
+<td><i>Rad Racer</i></td>
+<td>Steer to the far left, and a background scanline will be seen on the road.
+</td></tr>
+<tr>
+<td><i>Rambo</i></td>
+<td>One scanline is occasionally glitched, for the same reason as in <i>Super Mario Bros.</i><sup id="cite_ref-9" class="reference"><a href="#cite_note-9"><span class="cite-bracket">[</span>9<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Rampart</i> (Jaleco)</td>
+<td>During build phase, the drums (on the noise channel) drop out fairly early.
+</td></tr>
+<tr>
+<td><i>Romancia</i></td>
+<td>PRG1 version has a slightly shaky status bar due to a very imprecise wait-for-sprite-0-hit loop. PRG0 version is fine.
+</td></tr>
+<tr>
+<td><i>Sailor Fuku Bishoujo Zukan Vol. 1~6</i></td>
+<td>This series of unlicensed <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> disks will often hang or crash on startup if a disk loading error occurs, as they fail to account for IRQs triggered by the <a href="../item/mapper__family-computer-disk-system.html#DRAM_Refresh_Watchdog" class="mw-redirect" title="FDS">DRAM refresh watchdog</a>.<sup id="cite_ref-10" class="reference"><a href="#cite_note-10"><span class="cite-bracket">[</span>10<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Snow Bros.</i></td>
+<td>When you clear the stage and rise to the next floor, incorrect CHR bank switching results in glitches in the new floor's graphics.
+</td></tr>
+<tr>
+<td><i>Solar Jetman</i> (NTSC version)</td>
+<td>Some songs use the sweep registers heavily, which are not restored after a sound effect plays that uses the sweep registers as well. The PAL version seems to have corrected this error.
+</td></tr>
+<tr>
+<td><i>StarTropics</i></td>
+<td>
+<ul><li>The music data for two songs were not set up correctly:<sup id="cite_ref-11" class="reference"><a href="#cite_note-11"><span class="cite-bracket">[</span>11<span class="cite-bracket">]</span></a></sup>
+<ul><li>The island map music (NSF track 1) has a problem with the second pulse channel: it is intermittently silent or playing the wrong notes after the first minute or two, because the music data was not made to fit/repeat properly.</li>
+<li>The music for one of the ending cutscenes has a silent triangle channel except for a single glitched note due to an error in the music data.</li></ul></li>
+<li>Defeating the final boss without making it spawn extra enemies can cause the game to skip to a section late into the ending/credits sequence.<sup id="cite_ref-12" class="reference"><a href="#cite_note-12"><span class="cite-bracket">[</span>12<span class="cite-bracket">]</span></a></sup> This is due to writes for sprite object updates overflowing into <a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">RAM mirrors</a> in this scenario. (One of said mirrors is $0800, which mirrors the variable at $00 responsible for controlling state transitions)</li></ul>
+</td></tr>
+<tr>
+<td><i>Strider</i></td>
+<td>The NMI handler pushes an incomplete display list to OAM during lag frames, leading to visible garbage sprites.<sup id="cite_ref-13" class="reference"><a href="#cite_note-13"><span class="cite-bracket">[</span>13<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Super Cars</i></td>
+<td>The top of the screen flickers on PPU revisions prior to 2C02G due to <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDATA">OAMDATA</a> unreadability.
+</td></tr>
+<tr>
+<td><i>Super Mario Bros.</i></td>
+<td>
+<ul><li>The status bar shakes horizontally on heavy sprite usage and the music slows down. This can be seen especially in worlds 6-4, 7-4 and 8-4, where the large number of hammer objects created by Bowser's code causes the processing time to overshoot a frame. NMIs are disabled on entry to the NMI code and only reenabled when the CPU is "idle", thus when the overshoot occurs, the CPU "misses" a frame, causing general slowdown and status bar shakiness.</li>
+<li>At various parts of 1-2, in certain CPU/PPU alignments, a single scanline gets glitched. This is caused by writing to <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> to reenable NMI at the exact end of the previous scanline, causing the PPU to begin that scanline from the first nametable instead of the second.<sup id="cite_ref-14" class="reference"><a href="#cite_note-14"><span class="cite-bracket">[</span>14<span class="cite-bracket">]</span></a></sup></li>
+<li>When hitting a <code>?</code> block while maintaining a run at top speed, after the bounce animation finishes, the block disappears for up to two frames before settling in the background. (Updating the nametable at the <a href="../item/ppu__ppu-scrolling.html" title="PPU scrolling">scroll seam</a> has priority.)</li></ul>
+</td></tr>
+<tr>
+<td><i>Super Mario Bros. 3</i></td>
+<td>
+<ul><li>The first scanline after a scroll split is glitched. This shows up as garbage above the left side of the status bar and as incorrectly scrolled lines in the "spade" (not N-spade) bonus game.</li>
+<li>Note blocks containing items become squarer for a second while the item is popping out. (This is an artifact of the <a href="../item/ppu__ppu-sprite-priority.html" class="mw-redirect" title="Sprite priority">sprite priority</a> exploit that it uses.)</li>
+<li>If a Hammer Bros. battle ends precisely when a note is starting, the note will freeze on an incorrect duty cycle.</li>
+<li>Big fat attribute glitch on the right side of most levels, because this game uses horizontal scrolling with <a href="../item/ppu__mirroring.html" title="Mirroring">vertical arrangement</a>. Discussed heavily.<sup id="cite_ref-15" class="reference"><a href="#cite_note-15"><span class="cite-bracket">[</span>15<span class="cite-bracket">]</span></a></sup></li></ul>
+</td></tr>
+<tr>
+<td><i>Teenage Mutant Ninja Turtles</i></td>
+<td>
+<ul><li>Sprite overflow (due to large numbers of enemies) causes the status bar to flicker.</li>
+<li>Uses <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUSCROLL">Y scroll values</a> greater than 239, causing the PPU to read the attribute table as nametable data before looping back to the same nametable instead of rolling to the next nametable down.</li></ul>
+</td></tr>
+<tr>
+<td><i>Tetris</i> (Bullet-Proof Software)<i></i></td>
+<td>Sets <a href="../item/apu__apu-triangle.html" title="APU Triangle">APU Triangle</a> period to longest value instead of actually muting it.
+</td></tr>
+<tr>
+<td><i>Tetris 2 + Bombliss</i></td>
+<td>The 2-player mode will become softlocked (requiring a reset) if the second player presses the start button to pause the game, as the game does not properly account for the start/select buttons being present on the second controller in this scenario. This is possible if expansion port controllers are connected, or if the game is being played on the NES or the New/AV Famicom.
+</td></tr>
+<tr>
+<td><i>Titanic Mystery: Ao no Senritsu</i></td>
+<td>Same disk flip/swap detection problems as <i>Aspic: Majaou no Noroi</i>.
+</td></tr>
+<tr>
+<td><i>Topple Zip</i></td>
+<td>On PPU revisions 2C02G and onwards, garbage sprites may be visible at the start of a level after power-on/reset. This is because the game accidentally reads from a mirror of <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDATA">OAMDATA</a> during rendering to fetch an index to a sprite object pointer in this scenario, seemingly relying on <a href="../item/hardware__open-bus-behavior.html#PPU_open_bus" title="Open bus behavior">PPU open bus</a> from unreadable OAMDATA. If OAMDATA is readable instead, then further fetches for the sprite object use more <a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">PPU register mirror</a> reads during rendering, resulting in the creation of garbage sprites.<sup id="cite_ref-16" class="reference"><a href="#cite_note-16"><span class="cite-bracket">[</span>16<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Zelda II: The Adventure of Link</i></td>
+<td>
+<p>Reads from <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUDATA">PPUDATA</a> during the title screen twice, moving the background upward by 2 scanlines after the split point.
+</p>
+</td></tr>
+<tr>
+<td><i>Zombie Nation</i></td>
+<td>Same as <i>Tetris</i> (Bullet-Proof Software), above
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Reliance_on_power-on_mapper_state">Reliance on power-on mapper state</h2></div>
+<table class="wikitable">
+<tbody><tr>
+<th style="width: 18%">Game
+</th>
+<th>Problem
+</th></tr>
+<tr>
+<td><i>Bad News Baseball</i> and <i>Gekitou Stadium!!</i></td>
+<td>The intro sequence is started 1 frame before the <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> CHR bank registers are initialized. Depending on the initial CHR bank values, the <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="Sprite-0 hit">sprite 0 hit</a> detection can fail and cause the sequence to hang (with the music still playing).
+</td></tr>
+<tr>
+<td><i>Digital Devil Story: Megami Tensei II</i></td>
+<td>
+<p>When powered-on with uninitialized SRAM, a "DDS II" logo is flashed from left to right before proceeding with the normal introduction. The logo's background looks garbled because the game has not fully initialized the <a href="../item/mapper__ines-mapper-019.html" title="INES Mapper 019">CHR bank select registers</a> at that point.
+</p>
+</td></tr>
+<tr>
+<td><i>Mega Man 5</i></td>
+<td>Neglects to <a href="../item/mapper__mmc3.html#IRQ_disable_($E000-$FFFE,_even)" title="MMC3">disable MMC3 IRQs</a> on reset and executes a CLI instruction before the game has fully initialized, causing the game to not boot if an <a href="../item/misc__irq.html" title="IRQ">IRQ</a> was pending at that point.
+</td></tr>
+<tr>
+<td><i>Police Academy: The Video Game</i> (1990, 1991 Prototypes)</td>
+<td>Neglects to initialize the <a href="../item/mapper__rambo-1.html" title="RAMBO-1">RAMBO-1</a>'s banking registers before calling sound driver routines in the $C000 area.
+</td></tr>
+<tr>
+<td><i>Populous</i> (Prototype)</td>
+<td>Neglects to initialize the <a href="../item/mapper__mmc1.html#Control_(internal,_$8000-$9FFF)" title="MMC1">MMC1 control</a> and <a href="../item/mapper__mmc1.html#CHR_bank_0_(internal,_$A000-$BFFF)" title="MMC1">CHR bank 0</a> registers. CHR-RAM contents will be filled with incorrect data at power-on if CHR bank mode = 1 (switch two separate 4 KB banks) and CHR bank 0 = 0.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Reliance_on_RAM_values">Reliance on RAM values</h2></div>
+<p>Several games erroneously rely on RAM areas being pre-populated with certain values at power-on, despite RAM contents not being in a consistent state on power-on. Other games rely on similar values, but in PRG-RAM (WRAM), or CHR-RAM.
+</p><p>Note that using power-on RAM content as a seed for <i>random</i> number generation (such as in Final Fantasy) is not a game bug, even if it makes speedruns harder to verify on console.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th style="width: 18%">Game
+</th>
+<th>Problem
+</th></tr>
+<tr>
+<td><i>Cheetahmen II</i></td>
+<td>Suspected that certain RAM values may affect being able to reach the final two levels of the game (levels 5 and 6).<sup id="cite_ref-17" class="reference"><a href="#cite_note-17"><span class="cite-bracket">[</span>17<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Chinese Kungfu: 少林武者</i></td>
+<td>The game will not display the first self-running demo correctly if $0707 contains the value $FF at startup. Values $00-$09 will cause one of nine self-running demo sequences to play first, while values above that will cause the game to always begin with the first demo sequence. For the Western localization (<i>Challenge of the Dragon</i>, not to be confused with the Color Dreams game of the same name), the developers seemed to have noticed this problem and went out of their way to initialize this memory location with $00.
+</td></tr>
+<tr>
+<td><i>Cybernoid</i></td>
+<td>On the title screen, the default selection for the difficulty level changes based on the contents of RAM at power on. Also, the music may not start when starting a game (depending on uninitialized RAM values).<sup id="cite_ref-18" class="reference"><a href="#cite_note-18"><span class="cite-bracket">[</span>18<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Dancing Blocks</i> (Sachen)</td>
+<td>Game will not boot when addresses $EC and $ED are both set to $FF.<sup id="cite_ref-19" class="reference"><a href="#cite_note-19"><span class="cite-bracket">[</span>19<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Erika to Satoru no Yume Bouken</i></td>
+<td>Plays uninitialized sound RAM as a waveform on the title screen, resulting in a buzzy tone on some power-ons<sup id="cite_ref-20" class="reference"><a href="#cite_note-20"><span class="cite-bracket">[</span>20<span class="cite-bracket">]</span></a></sup>.
+</td></tr>
+<tr>
+<td><i>F-1 Race</i> (Beta Version only)</td>
+<td>Title screen will be skipped if $6B and $70 contain non-zero values.<sup id="cite_ref-21" class="reference"><a href="#cite_note-21"><span class="cite-bracket">[</span>21<span class="cite-bracket">]</span></a></sup> Game blindly reads and uses values from $51, $55, $70, $A4, and $0200-02FF (via sprite DMA).<sup id="cite_ref-22" class="reference"><a href="#cite_note-22"><span class="cite-bracket">[</span>22<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Famicom Jump II: 最強の7人</i></td>
+<td>If save RAM is initialized to all 00s, the game will freeze at the very first power-on with a black screen. It will work normally after a soft reset as well as subsequent power-ons.
+</td></tr>
+<tr>
+<td><i>Famicom Wars</i></td>
+<td>Blindly uses many uninitialized zeropage variables during startup. In particular, the value in $FF can potentially enable <a href="../item/ppu__ppu-registers.html#Master/slave_mode_and_the_EXT_pins" title="PPU registers">PPU EXT out mode</a> (PPUCTRL bit 6 set).
+</td></tr>
+<tr>
+<td><i>Gun.Smoke</i> (FDS version only)</td>
+<td>The music player's RAM is not cleared before starting the title screen song, resulting in a garbage first noise channel note, with random properties, if that RAM is not zero.
+</td></tr>
+<tr>
+<td><i>Huang Di</i></td>
+<td>Uses uninitialized RAM at $0100 to determine if Cheat Mode is enabled or not.  When it's zero, cheat mode is enabled, allowing infinite jumps in midair.
+</td></tr>
+<tr>
+<td><i>Keroppi to Keroriinu no Splash Bomb!</i></td>
+<td>Can crash during the final boss if any of $0680-$069F contain any value between $30-$33. This is because the game's playfield data begins 2 rows down from the top of the screen, so when checking for playfield collision, the position of the falling fire is adjusted by $20 and underflows at the top of the screen, using uninitialized RAM after the playfield for these non-existent rows. If the value indicates the fire can land there, the game uses an invalid jump table index and crashes.
+</td></tr>
+<tr>
+<td><i>Layla</i></td>
+<td>The music player's RAM is not cleared before starting the title screen song, resulting in a flubbed first note, sometimes with a frequency sweep, depending on power-on RAM content.
+</td></tr>
+<tr>
+<td><i>Minna no Taabou no Nakayoshi Daisakusen</i></td>
+<td>Requires that address $11 be initialized to a value other than $00, otherwise the game will not start.<sup id="cite_ref-23" class="reference"><a href="#cite_note-23"><span class="cite-bracket">[</span>23<span class="cite-bracket">]</span></a></sup> A PRG1 version corrects the issue.
+</td></tr>
+<tr>
+<td><i>Silva Saga</i></td>
+<td>When save RAM is initialized with all 0s, the game incorrectly creates 3 blank saved games which do not work properly.<sup id="cite_ref-24" class="reference"><a href="#cite_note-24"><span class="cite-bracket">[</span>24<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Super Mario Bros.</i></td>
+<td>Blindly reads and uses variables used for the continue feature's starting world number (accessed by pressing A+Start on the title screen) and the hard mode/second quest toggle on warm starts. A cartridge swap involving <i>Tennis</i> is often used to access "glitch worlds" beyond world 8 as a result of this.<sup id="cite_ref-25" class="reference"><a href="#cite_note-25"><span class="cite-bracket">[</span>25<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Super Mario Bros.</i> (bootleg versions)</td>
+<td>Relies on portions of RAM containing $00, otherwise player starts at world 0-1.<sup id="cite_ref-26" class="reference"><a href="#cite_note-26"><span class="cite-bracket">[</span>26<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Terminator 2: Judgment Day</i></td>
+<td>The copyright screen is skipped if RAM is filled with $00 (more generally, if a high score table checksum happens to be valid).<sup id="cite_ref-27" class="reference"><a href="#cite_note-27"><span class="cite-bracket">[</span>27<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Ultima: Exodus</i></td>
+<td>Relies on PRG-RAM contents before they're initialised; a fresh/new game may see artifacts such as shaking/wobbly text during the initial text intro screens, corruption of text intro screen fonts, and possibly audio anomalies.<sup id="cite_ref-28" class="reference"><a href="#cite_note-28"><span class="cite-bracket">[</span>28<span class="cite-bracket">]</span></a></sup>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="&quot;Impossible&quot;_controller_input"><span id=".22Impossible.22_controller_input"></span>"Impossible" controller input</h2></div>
+<p>Many games behave oddly when button combinations that would be impossible (or at least very hard) to input on a <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> are pressed. This comprises pressing left+right and up+down simultaneously. Such impossible controller input should probably be prevented by default in an emulator, but they can be optionally allowed for experimental purposes.
+</p><p>Alternatively, <a href="../item/controller__controller-reading-code.html" title="Controller reading code">controller reading routines</a> in most games combine inputs from both the standard ports and the Famicom's <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> (even in international versions) to support <a href="../item/controller__four-player-adapters.html#Adapters" title="Four player adapters">replacement controllers</a>, so it is possible to press one direction in a standard controller and simultaneously the opposing direction in the replacement controller to achieve the same effect.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Game</th>
+<th>Problem
+</th></tr>
+<tr>
+<td><i>Battletoads</i></td>
+<td>Pressing up+down in the vertical tunnel level kills the player instantly. Additionally, pressing left+right causes the player to walk up/back even when in pure 2D stages, which can result in certain areas becoming impossible to complete.
+</td></tr>
+<tr>
+<td><i>Clu Clu Land</i></td>
+<td>Holding up+down+right or up+down+left+right when starting a game can cause the player to get stuck in the top left corner outside of the playfield, sometimes with broken sprite tile arrangements after respawning. (Not applicable to the FDS version, which is a port of Vs. Clu Clu Land)
+</td></tr>
+<tr>
+<td><i>Mega Man 1</i> and <i>2</i></td>
+<td>
+<ul><li>By pressing up+down at the top of a ladder, one may enter the "climbing ladder" state briefly above the top of the ladder. This allows "zipping" through walls.</li>
+<li>In <i>Mega Man 2</i>, holding up+down or left+right when firing a Metal Blade will spawn it with no movement, causing it to remain in place until it hits something or is scrolled offscreen.</li></ul>
+</td></tr>
+<tr>
+<td><i>Panic Restaurant</i></td>
+<td>Pressing up while crouching (by pressing down, thus pressing up+down simultaneously) the player character's sprite uses garbage data including the damage sprite. This does not occur if up is pressed before down; the player chef merely stands still.
+</td></tr>
+<tr>
+<td><i>Spy vs. Spy</i></td>
+<td>The character turns into an airplane and other garbage sprites when pressing left+right or up+down.
+</td></tr>
+<tr>
+<td><i>Super Mario Bros. 2</i></td>
+<td>Ladders can be climbed very fast by pressing up+down.
+</td></tr>
+<tr>
+<td><i>Teenage Mutant Ninja Turtles</i></td>
+<td>If you press the attack button while you jump while pressing up+down, the player character uses a garbage sprite, and attacks will use unusual (i.e. garbage data) hitboxes.
+</td></tr>
+<tr>
+<td><i>Teenage Mutant Ninja Turtles II: The Arcade Game</i></td>
+<td>When you jump with a left or right move while pressing up+down, the player character will move in unusual directions and speeds, possibly screen-wrapping.
+</td></tr>
+<tr>
+<td><i>Tetris</i> (Nintendo)</td>
+<td>Holding left+down+right will cause the current and next piece sprites to flicker, slowing the game down in the process.
+</td></tr>
+<tr>
+<td><i>Tiny Toon Adventures</i></td>
+<td>The player can gain unusual speed when pressing left+right.
+</td></tr>
+<tr>
+<td><i>Zelda II: The Adventure of Link</i></td>
+<td>Link can gain tremendous speed when pressing left+right.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Games_with_intentional_&quot;impossible&quot;_controller_input"><span id="Games_with_intentional_.22impossible.22_controller_input"></span>Games with intentional "impossible" controller input</h3></div>
+<p>These games are intentionally programmed with special effects on "impossible" controller inputs, usually as a debug or cheat code. 
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Game</th>
+<th>Effects
+</th></tr>
+<tr>
+<td><i>Bad Street Brawler</i></td>
+<td>A <a href="https://www.nesdev.org/w/index.php?title=Power_Glove&amp;action=edit&amp;redlink=1" class="new" title="Power Glove (page does not exist)">Power Glove</a> Gaming Series game which maps a unique attack to left+right. It instantly kills one enemy per stage.
+</td></tr>
+<tr>
+<td><i>Predator</i></td>
+<td>Pressing left+right+A/B in normal levels, or up+down+A/B in the level number screen before 'big mode' levels, activates a level skip.
+</td></tr>
+<tr>
+<td><i>Star Soldier</i></td>
+<td>Cheat code button combinations include left+right and left+right+up+down inputs, which rely on the fact that both controller inputs are ORed bitwise when polling.<sup id="cite_ref-29" class="reference"><a href="#cite_note-29"><span class="cite-bracket">[</span>29<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<td><i>Star Wars</i> (Namco)</td>
+<td>Level select code requires pressing up+down on the title screen.
+</td></tr>
+<tr>
+<td>Codemasters games</td>
+<td>Up+down+left+right+A+B+Select+Start activates a checksum check.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Overscan_ugliness">Overscan ugliness</h2></div>
+<p>Some games display junk tiles in the <a href="../item/misc__overscan.html" title="Overscan">overscan</a> area, which is usually not seen (or is at least partially obstructed) on real TV sets. Examples include the NTSC versions of <i>Metal Gear</i> (e.g. in the jungle area when gameplay starts) and <i>Solstice</i> (on the title screen).
+</p>
+<ul class="gallery mw-gallery-packed">
+		<li class="gallerybox" style="width: 130px">
+			<div class="thumb" style="width: 128px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Metal_Gear">File:Metal Gear</a>]</p></span></div>
+			<div class="gallerytext"><i>Metal Gear</i></div>
+		</li>
+		<li class="gallerybox" style="width: 130px">
+			<div class="thumb" style="width: 128px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Solstice_%E2%80%93_The_Quest_for_the_Staff_of_Demnos">File:Solstice – The Quest for the Staff of Demnos</a>]</p></span></div>
+			<div class="gallerytext"><i>Solstice – The Quest for the Staff of Demnos</i></div>
+		</li>
+</ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap mw-references-columns"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=16923">https://forums.nesdev.org/viewtopic.php?t=16923</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=OauZmS0Klxw">"The Jumpy Scrolling and Graphical Glitches of NES Commando - Behind the Code" by Displaced Gamers</a> (30 minutes)</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=7273">https://forums.nesdev.org/viewtopic.php?t=7273</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=296408#p296408">https://forums.nesdev.org/viewtopic.php?p=296408#p296408</a></span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=18278">Eliminator Boat Duel</a></span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=307745#p307745">https://forums.nesdev.org/viewtopic.php?p=307745#p307745</a></span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.gridbugs.org/zelda-screen-transitions-are-undefined-behaviour/">Zelda Screen Transitions are Undefined Behaviour</a>: A deep dive into Zelda scrolling that is largely good until the "Scroll Down to Scroll Up" section, which has significant factual errors.</span>
+</li>
+<li id="cite_note-8"><span class="mw-cite-backlink"><a href="#cite_ref-8">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://youtu.be/28QRWfkvN7E">"オセロ　LEVEL３がバグる　ファミコン" ("Othello level 3 CPU bugged on Famicom") by Hiroshi Tsuchiya</a> (Japanese, 8 minutes)</span>
+</li>
+<li id="cite_note-9"><span class="mw-cite-backlink"><a href="#cite_ref-9">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=154894#p154894">http://forums.nesdev.org/viewtopic.php?p=154894#p154894</a></span>
+</li>
+<li id="cite_note-10"><span class="mw-cite-backlink"><a href="#cite_ref-10">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=311571#p311571">https://forums.nesdev.org/viewtopic.php?p=311571#p311571</a></span>
+</li>
+<li id="cite_note-11"><span class="mw-cite-backlink"><a href="#cite_ref-11">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=EmUvGH2HMuc">"Fixing StarTropics" by Brad Smith</a> (5 minutes)</span>
+</li>
+<li id="cite_note-12"><span class="mw-cite-backlink"><a href="#cite_ref-12">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://speeddemosarchive.com/Startropics.html">https://speeddemosarchive.com/Startropics.html</a></span>
+</li>
+<li id="cite_note-13"><span class="mw-cite-backlink"><a href="#cite_ref-13">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=01aBYq91KnA">"The Garbage Sprites in Strider (NES) - Behind the Code" by Displaced Gamers</a> (15 minutes)</span>
+</li>
+<li id="cite_note-14"><span class="mw-cite-backlink"><a href="#cite_ref-14">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=112424#p112424">https://forums.nesdev.org/viewtopic.php?p=112424#p112424</a></span>
+</li>
+<li id="cite_note-15"><span class="mw-cite-backlink"><a href="#cite_ref-15">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?f=10&amp;t=7844">http://forums.nesdev.org/viewtopic.php?f=10&amp;t=7844</a></span>
+</li>
+<li id="cite_note-16"><span class="mw-cite-backlink"><a href="#cite_ref-16">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=304797#p304797">Topple Zip accidentally relies on unreadable OAMDATA</a></span>
+</li>
+<li id="cite_note-17"><span class="mw-cite-backlink"><a href="#cite_ref-17">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=178154#p178154">http://forums.nesdev.org/viewtopic.php?p=178154#p178154</a></span>
+</li>
+<li id="cite_note-18"><span class="mw-cite-backlink"><a href="#cite_ref-18">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://tasvideos.org/forum/viewtopic.php?p=463659&amp;sid=7cfe55942ee3420275d8f16b2a59770a#463659">http://tasvideos.org/forum/viewtopic.php?p=463659&amp;sid=7cfe55942ee3420275d8f16b2a59770a#463659</a></span>
+</li>
+<li id="cite_note-19"><span class="mw-cite-backlink"><a href="#cite_ref-19">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://tasvideos.org/forum/viewtopic.php?p=463659&amp;sid=7cfe55942ee3420275d8f16b2a59770a#463659">http://tasvideos.org/forum/viewtopic.php?p=463659&amp;sid=7cfe55942ee3420275d8f16b2a59770a#463659</a></span>
+</li>
+<li id="cite_note-20"><span class="mw-cite-backlink"><a href="#cite_ref-20">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=285135">N163 Sound RAM Initialisation Behaviour</a></span>
+</li>
+<li id="cite_note-21"><span class="mw-cite-backlink"><a href="#cite_ref-21">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=178168#p178168">http://forums.nesdev.org/viewtopic.php?p=178168#p178168</a></span>
+</li>
+<li id="cite_note-22"><span class="mw-cite-backlink"><a href="#cite_ref-22">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=178015#p178015">http://forums.nesdev.org/viewtopic.php?p=178015#p178015</a></span>
+</li>
+<li id="cite_note-23"><span class="mw-cite-backlink"><a href="#cite_ref-23">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=185663#p185663">http://forums.nesdev.org/viewtopic.php?p=185663#p185663</a></span>
+</li>
+<li id="cite_note-24"><span class="mw-cite-backlink"><a href="#cite_ref-24">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?f=11&amp;t=11045">https://forums.nesdev.org/viewtopic.php?f=11&amp;t=11045</a></span>
+</li>
+<li id="cite_note-25"><span class="mw-cite-backlink"><a href="#cite_ref-25">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=hrFHNgJlJSg">"Access Glitch Worlds in Super Mario Bros. via NES Tennis" by Retro Game Mechanics Explained</a> (13 minutes)</span>
+</li>
+<li id="cite_note-26"><span class="mw-cite-backlink"><a href="#cite_ref-26">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=178163#p178163">http://forums.nesdev.org/viewtopic.php?p=178163#p178163</a></span>
+</li>
+<li id="cite_note-27"><span class="mw-cite-backlink"><a href="#cite_ref-27">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=180752#p180752">http://forums.nesdev.org/viewtopic.php?p=180752#p180752</a></span>
+</li>
+<li id="cite_note-28"><span class="mw-cite-backlink"><a href="#cite_ref-28">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=185163#p185163">http://forums.nesdev.org/viewtopic.php?p=185163#p185163</a></span>
+</li>
+<li id="cite_note-29"><span class="mw-cite-backlink"><a href="#cite_ref-29">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://taotao54321.github.io/StarSoldierResource/cheat/">Star Soldier cheat codes</a> (Japanese)</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/history__accuracy.html">Accuracy</a></li>
+<li><a href="../item/misc__program-compatibility.html">Program compatibility</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/ppu__ppu-scrolling.html">PPU scrolling</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html">CPU power up state</a></li>
+<li><a href="../item/mapper__ines-mapper-173.html">INES Mapper 173</a></li>
+<li><a href="../item/misc__color-0d-games.html">Color $0D games</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__nsf.html">NSF</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/ppu__ppu-sprite-priority.html">PPU sprite priority</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/mapper__ines-mapper-019.html">INES Mapper 019</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/mapper__rambo-1.html">RAMBO-1</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/misc__overscan.html">Overscan</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__game-genie.html">≪ 前: Game Genie</a></span><span><a href="../item/misc__hyper-shot.html">次: Hyper Shot ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

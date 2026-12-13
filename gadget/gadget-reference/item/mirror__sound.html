@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ Sound</div>
+</header>
+<h1>Sound <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Sound</div>
+<h2>説明</h2>
+<p>Sound is PCM16 mono at 16 kHz, little endian, the format of <code>muse_audio</code>. A board with a microphone or a speaker offers it (<code>audio</code> true) when its console is the chip's own USB, or a UART in a session at 460800 baud or more. A slower session reports it false and ignores <code>07</code>, <code>09</code> and <code>0A</code>.</p>
+<p>A UART session sends the board's sound as IMA ADPCM, 8 KB/s instead of 32: <code>a source:u8</code>, then <code>predictor:i16, index:u8, 0</code>, then 160 bytes with two 4-bit codes each, the first sample in the low half. The predictor and step index at the head of every message are the encoder's state before its first sample, so a message decodes without the ones before it.</p>
+<p><code>07</code> picks what the viewer hears. The board then sends <code>A source:u8</code>, the current <code>07</code> source, followed by 640 bytes, 20 ms (on a UART the <code>a</code> message above), up to 16 messages between two screen passes. Samples wait in a 16 KiB ring; a viewer more than the ring behind continues from its newest half. The speaker source is what Muse plays, before the speaker-off setting and <code>09</code> silence it on the board. The microphone source is what Muse records, after its high-pass filter and after <code>0A</code> mixing. The board captures only while Muse records, so the microphone source is silent between recordings.</p>
+<p><code>09 01</code> keeps the board's speaker silent while playback continues at its normal pace. <code>0A</code> feeds the viewer's microphone to Muse: mode 1 adds it to the board's samples with clipping, mode 2 replaces them, with silence where the viewer sent nothing. On the chip's own USB the viewer sends <code>S 02</code> and 20 ms of PCM, 640 bytes; on a UART <code>S 03</code> and one ADPCM chunk in the layout above, 20 ms in 164 bytes. The samples wait in a 128 ms ring that keeps the newest 100 ms when full, and are dropped while the mode is</p>
+<ol><li><code>S</code> goes from the console's task straight to that ring, not through the</li></ol>
+<p>message queue. Other formats and <code>S</code> payloads of another length are ignored.</p>
+<p>Changing the source or the microphone mode discards what the ring held. Disconnect stops listening and restores the board's speaker and microphone.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__top.html">Cable mirror protocol</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__session.html">Session</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-payloads.html">Board payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__host-payloads.html">Host payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__esp-iris.html">ESP-Iris</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__host-payloads.html">≪ 前: Host payloads</a></span><span><a href="../item/mirror__text-input.html">次: Text input ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

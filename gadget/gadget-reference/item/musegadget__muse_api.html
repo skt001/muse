@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.muse_api | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.muse_api</div>
+</header>
+<h1>musegadget.muse_api <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/muse_api.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.muse_api</div>
+<h2>説明</h2>
+<p>Client for the Muse device API: leased VM lookup.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>API_BASE</code></td><td><code>API_BASE = 'https://api.muse.ai'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>FETCH_PATH</code></td><td><code>FETCH_PATH = '/fetch_vms'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>REFRESH_PATH</code></td><td><code>REFRESH_PATH = '/device_token/refresh'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>FETCH_TIMEOUT_S</code></td><td><code>FETCH_TIMEOUT_S = 15</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_REDIRECTS</code></td><td><code>MAX_REDIRECTS = 5</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>api_root</code></td><td><code>api_rootapi_url_v2: str='' -&gt; str</code></td><td><p>The URL that API paths are appended to: <code>api_url_v2</code>, or the Muse API.</p>
+<p><code>api_url</code> is ignored. Only older firmware reads it, adding <code>/hatch</code>. A base this client doesn't allow (<code>server_hosts</code>) gives the Muse API.</p></td></tr>
+<tr><td>関数</td><td><code>same_origin</code></td><td><code>same_originurl: str, target: str -&gt; bool</code></td><td><p>True when <code>target</code> has <code>url</code>'s scheme, host and port.</p>
+<p>Every request that carries a token follows a redirect only this far, as the ESP32 does (<code>vm_api.c</code>): never to another host or port, nor from https to http.</p></td></tr>
+<tr><td>関数</td><td><code>user_agent</code></td><td><code>user_agent -&gt; str</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>vm_session_id</code></td><td><code>vm_session_idvm: dict -&gt; str</code></td><td><p>The VM id a session names for this fetch_vms entry: its vm_id, else the first host label of its vm_url (wss://&lt;id&gt;.&lt;domain&gt;/: letters, digits and dashes only), as the ESP32 derives it (esp32/main/vm_connect.h). A VM's name is never an id. "": none to take, so no session can name it.</p></td></tr>
+<tr><td>関数</td><td><code>fetch_vms_with_status</code></td><td><code>fetch_vms_with_statusaccess_token: str, root: str=api_root() -&gt; tuple[list[dict], int | None]</code></td><td><p>Leased VMs for the device token, plus the HTTP status if one arrived.</p>
+<p>Returns <code>(vms, status)</code>; <code>status</code> is <code>None</code> when no HTTP response was obtained. A 401 means the device token was rejected, which a retry won't fix; a <code>None</code> status is a transport failure worth retrying.</p></td></tr>
+<tr><td>関数</td><td><code>refresh_device_token</code></td><td><code>refresh_device_tokenrefresh_token: str, device_id: str, root: str=api_root(), sdk_token: str | None=None -&gt; tuple[dict | None, int | None]</code></td><td><p>Rotate the device token pair with the refresh token.</p>
+<p>Returns <code>(tokens, status)</code>: <code>tokens</code> is None on failure, and <code>status</code> is the HTTP status that ended the attempt, or None for a transport failure. A 401 means the pairing is gone and the device must be paired again.</p>
+<p>The access token is never presented, as on the ESP32: the server can accept it and answer 200 with replacement tokens that every endpoint then rejects, which would overwrite working credentials.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__link_client.html">≪ 前: musegadget.link_client</a></span><span><a href="../item/musegadget__muse_turn.html">次: musegadget.muse_turn ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

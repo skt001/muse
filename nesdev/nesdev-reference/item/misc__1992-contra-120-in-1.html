@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1992 Contra 120 in 1 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ 1992 Contra 120 in 1</div>
+</header>
+<h1>1992 Contra 120 in 1 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/1992_Contra_120_in_1">1992 Contra 120 in 1</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-27T16:22:09Z（rev 20945）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">1992 Contra 120 in 1</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Description">Description</h2></div>
+<p>The cartridge is a multigames cartridge dated from 1992.
+</p><p>Versions known :
+</p>
+<ul><li>1992 Contra Super 120 in 1 : NES version (72-pin)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<table class="wikitable" align="center" style="margin: auto;">
+
+<tbody><tr>
+<th colspan="1">NES PCB (Front mirrored picture)</th>
+<th>NES PCB (Bottom picture)
+</th></tr>
+<tr>
+<td><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pcb120in1-top-reverse.jpg">File:Pcb120in1-top-reverse.jpg</a>] 120 in 1 NES PCB (Front mirrored picture)</p></td>
+<td><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pcb120in1-bottom.jpg">File:Pcb120in1-bottom.jpg</a>] 120 in 1 NES PCB (Bottom picture)</p>
+</td></tr></tbody></table>
+<p><br>
+</p>
+<table class="wikitable" align="center" style="margin: auto;">
+
+<tbody><tr>
+<th colspan="2">Datas chips
+</th></tr>
+<tr>
+<th colspan="1">Chips</th>
+<th>Description
+</th></tr>
+<tr>
+<td>8M12 - 5003AJ213-PA20C - S22431 - H9208</td>
+<td>Probably 1 MB chip (need confirmation)
+</td></tr>
+<tr>
+<td>Hyundai HY6264LP-10 - 9040D</td>
+<td>8K x 8-bit CMOS SRAM, 150ns
+</td></tr>
+<tr>
+<th colspan="2">Usual fonctionnal chips
+</th></tr>
+<tr>
+<th colspan="1">Chips</th>
+<th>Description
+</th></tr>
+<tr>
+<td>GD74LS161A - 9204 - GoldStar</td>
+<td>Binary Counter, LS Series, Synchronous, Positive Edge Triggered, 4-Bit, Up Direction, TTL, PDIP16
+</td></tr>
+<tr>
+<td>GD74LS32 - 9211 - GoldStar</td>
+<td>OR Gate, LS Series, 4-Func, 2-Input, TTL, PDIP14
+</td></tr>
+<tr>
+<td>GD74LS157 - 9220 - GoldStar</td>
+<td>Multiplexer, LS Series, 4-Func, 2 Line Input, 1 Line Output, True Output, TTL, PDIP16
+</td></tr>
+<tr>
+<td>HD74HC02P - 1K45</td>
+<td>NOR Gate, HC/UH Series, 4-Func, 2-Input, CMOS, PDIP14
+</td></tr>
+<tr>
+<td>GD74LS273 - 9209 - GoldStar</td>
+<td>D Flip-Flop, LS Series, 1-Func, Positive Edge Triggered, 8-Bit, True Output, TTL, PDIP20
+</td></tr>
+<tr>
+<td>GD74LS02 - 9215 - GoldStar</td>
+<td>NOR Gate, LS Series, 4-Func, 2-Input, TTL, PDIP14
+</td></tr>
+<tr>
+<td>GD74LS153 - 9217 - GoldStar</td>
+<td>Multiplexer, LS Series, 2-Func, 4 Line Input, 1 Line Output, True Output, TTL, PDIP16
+</td></tr></tbody></table>
+<p><br>
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:CART500_120_in_1_schematic_0.png">File:CART500 120 in 1 schematic 0.png</a>] 120 in 1 Schematic</p>
+<pre> 111111
+ 5432109876543210
+[1.....bPxPPPPpmv]
+       | |     |+- 0=16K,1=32K
+       | |     +-- 0=V, 1=H
+       | +-------- 1=NROM, 0=UNROM
+       +---------- UNROM bank
+</pre>
+<p>The CHR part is a RAM chip, so it doesn't contain any datas to dump.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Software">Software</h2></div>
+<p>The 120 in 1 rom contains 512 KB of PRG and no CHR.
+</p><p>The rom has been dumped and assigned to the submapper 1 of the <a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">INES Mapper 227</a> on the 25 march 2023.
+</p><p>It contains 13 different games that can be beginned at different levels.
+</p><p>The rom is fully supported from FCEUX 2.6.6.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Dumping_method">Dumping method</h2></div>
+<p>For dumping this cartridge, it's necessary to short-circuit this capacitor (by putting an electric wire between its two pins) :
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Pcb120in1-capacitor.jpg">File:Pcb120in1-capacitor.jpg</a>] Capacitor to short</p>
+<p>This short-circuit in place, this script can dump the cartridge with the INLretro-prog dumper (Device firmware version: 2.3.x) : 
+</p>
+<table class="wikitable" align="center" style="margin: auto;">
+
+<tbody><tr>
+<th colspan="1">dumpN120_72.lua
+</th></tr>
+<tr>
+<td><a href="https://www.nesdev.org/wiki/File:DumpN120_72.lua.txt" title="File:DumpN120 72.lua.txt">File:DumpN120 72.lua.txt</a>
+</td></tr>
+<tr>
+<td><pre>-- create the module's table
+local dumpn120_72 = {}
+
+-- import required modules
+local dict = require "scripts.app.dict"
+local nes = require "scripts.app.nes"
+local dump = require "scripts.app.dump"
+local flash = require "scripts.app.flash"
+local time = require "scripts.app.time"
+local files = require "scripts.app.files"
+local swim = require "scripts.app.swim"
+local buffers = require "scripts.app.buffers"
+
+
+-- local functions
+local function create_header( file, prgKB, chrKB )
+	-- Mapper : 227 ; Mirroring : 0 (Horizontal)
+
+	nes.write_header( file, prgKB, chrKB, 227, 0)
+end
+
+--dump the PRG ROM
+local function dump_prgrom( file, rom_size_KB, debug )
+
+	--PRG-ROM dump 16KB at a time
+	local KB_per_read = 16
+	local num_reads = rom_size_KB / KB_per_read
+	local read_count = 0
+	local addr_base = 0x80	-- $8000
+
+print("CPU dump :")
+
+	while ( read_count &lt; num_reads )
+	do
+		if debug then print( "dump PRG part ", read_count, " of ", num_reads) end
+
+		-- pause of 1 second to take care about the chips
+		local time=os.clock()+1
+		while time&gt;os.clock()
+			do
+			end
+
+		dict.nes("NES_CPU_WR", 0x8000 | ((read_count &amp; 0x1f) &lt;&lt; 2) | ((read_count &lt;&lt; 3) &amp; (1 &lt;&lt; 8)) , read_count)
+
+		dump.dumptofile( file, KB_per_read, addr_base, "NESCPU_PAGE", false )
+
+		read_count = read_count + 1
+	end
+end
+
+--Cart should be in reset state upon calling this function
+--this function processes all user requests for this specific board/mapper
+--local function process( test, read, erase, program, verify, dumpfile, flashfile, verifyfile)
+local function process(process_opts, console_opts)
+	local test = process_opts["test"]
+	local read = process_opts["read"]
+	local erase = process_opts["erase"]
+	local program = process_opts["program"]
+	local verify = process_opts["verify"]
+	local dumpfile = process_opts["dump_filename"]
+	local flashfile = process_opts["flash_filename"]
+	local verifyfile = process_opts["verify_filename"]
+
+	local rv = nil
+	local file
+	local prg_size = console_opts["prg_rom_size_kb"]
+	local chr_size = console_opts["chr_rom_size_kb"]
+	local wram_size = console_opts["wram_size_kb"]
+
+--initialize device i/o for NES
+	dict.io("IO_RESET")
+	dict.io("NES_INIT")
+
+print("\nRunning dumpN120_72.lua")
+
+--dump the cart to dumpfile
+	if read then
+		print("\nDumping ROM...")
+
+		file = assert(io.open(dumpfile, "wb"))
+
+		--create header: pass open &amp; empty file &amp; rom sizes
+		create_header(file, prg_size, chr_size)
+
+		--TODO find bank table to avoid bus conflicts!
+		--dump cart into file
+		time.start()
+
+		--dump cart into file
+		dump_prgrom(file, prg_size, false)
+
+		time.report(prg_size)
+
+		--close file
+		assert(file:close())
+		print("DONE Dumping ROM")
+	end
+
+	dict.io("IO_RESET")
+end
+
+-- functions other modules are able to call
+dumpn120_72.process = process
+
+-- return the module's table
+return dumpn120_72</pre>
+</td></tr></tbody></table>
+<p>Under UNIX, the commands to run are :
+</p>
+<pre>./inlretro -s scripts/inlretro3.lua -c NES -m dumpn120_72 -x 512 -d 120in1-contra-1992.nes
+</pre>
+<p><br>
+The NES header of the rom is to set to :
+</p>
+<pre>4E 45 53 1A 20 00 30 E8 10 00 00 00 00 00 00 00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Games_Menu">Games Menu</h2></div>
+<p>There are 13 unique games and the same games at different levels :
+</p>
+<ul><li>1942</li>
+<li>Arkanoid</li>
+<li>B-Wings</li>
+<li>Battle City</li>
+<li>Bomber Man 1</li>
+<li>Contra</li>
+<li>Dig Dug</li>
+<li>Field Combat</li>
+<li>Galaxian</li>
+<li>Ninja-Kun</li>
+<li>Super Mario Bros 1 (Platforms / 1986)</li>
+<li>Tetris (Tengen)</li>
+<li>TwinBee</li></ul>
+<table class="wikitable" align="center" style="margin: auto;">
+
+<tbody><tr>
+<th colspan="4">Cartridge Menu
+</th></tr>
+<tr>
+<th colspan="1">N°</th>
+<th>Game Name</th>
+<th>Original Game Name</th>
+<th>Level
+</th></tr>
+<tr>
+<td>001</td>
+<td>CONTRA</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>002</td>
+<td>TETRIS 2</td>
+<td>Tetris (Tengen)</td>
+<td>
+</td></tr>
+<tr>
+<td>003</td>
+<td>SUPER MARIO</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 1-1
+</td></tr>
+<tr>
+<td>004</td>
+<td>ARKANOID</td>
+<td>Arkanoid</td>
+<td>Round 1
+</td></tr>
+<tr>
+<td>005</td>
+<td>ASUIT CONTRA</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>006</td>
+<td>TANK</td>
+<td>Battle City</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>007</td>
+<td>GALAXIAN</td>
+<td>Galaxian</td>
+<td>Flag 1
+</td></tr>
+<tr>
+<td>008</td>
+<td>FIAME CONTRA</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>009</td>
+<td>DIG DUG</td>
+<td>Dig Dug</td>
+<td>Round 1
+</td></tr>
+<tr>
+<td>010</td>
+<td>TWIN BEE</td>
+<td>TwinBee</td>
+<td>
+</td></tr>
+<tr>
+<td>011</td>
+<td>SHOTE CONTRA</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>012</td>
+<td>1942</td>
+<td>1942</td>
+<td>
+</td></tr>
+<tr>
+<td>013</td>
+<td>BOMBER MAN</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>014</td>
+<td>CONTRA 30</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>015</td>
+<td>TANK USA</td>
+<td>Battle City</td>
+<td>Stage 4
+</td></tr>
+<tr>
+<td>016</td>
+<td>B-WINGS</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>017</td>
+<td>ASUIT CONTRA 30</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>018</td>
+<td>SPEED MARIO</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 1-1
+</td></tr>
+<tr>
+<td>019</td>
+<td>NINJA</td>
+<td>Ninja-Kun</td>
+<td>Scene 1
+</td></tr>
+<tr>
+<td>020</td>
+<td>FIAME CONTRA 30</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>021</td>
+<td>ARKANOID 2</td>
+<td>Arkanoid</td>
+<td>Round 4
+</td></tr>
+<tr>
+<td>022</td>
+<td>DIG DUG 2</td>
+<td>Dig Dug</td>
+<td>Round 2
+</td></tr>
+<tr>
+<td>023</td>
+<td>SHOTE CONTRA 30</td>
+<td>Contra</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>024</td>
+<td>TANK CHN</td>
+<td>Battle City</td>
+<td>Stage 7
+</td></tr>
+<tr>
+<td>025</td>
+<td>B-WINGS WID</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>026</td>
+<td>BASE1</td>
+<td>Contra</td>
+<td>Stage 2 – Base 1
+</td></tr>
+<tr>
+<td>027</td>
+<td>NINJA 2</td>
+<td>Ninja-Kun</td>
+<td>Scene 2
+</td></tr>
+<tr>
+<td>028</td>
+<td>BOMBER MAN OT</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>029</td>
+<td>WATERFALL</td>
+<td>Contra</td>
+<td>Stage 3
+</td></tr>
+<tr>
+<td>030</td>
+<td>GALAXIAN 2</td>
+<td>Galaxian</td>
+<td>Flag 2
+</td></tr>
+<tr>
+<td>031</td>
+<td>COMBAT</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>032</td>
+<td>BASE2</td>
+<td>Contra</td>
+<td>Stage 4 – Base 2
+</td></tr>
+<tr>
+<td>033</td>
+<td>SUPER MARIO 2</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 2-1
+</td></tr>
+<tr>
+<td>034</td>
+<td>TANK JPN</td>
+<td>Battle City</td>
+<td>Stage 10
+</td></tr>
+<tr>
+<td>035</td>
+<td>SNOW FIELD</td>
+<td>Contra</td>
+<td>Stage 5
+</td></tr>
+<tr>
+<td>036</td>
+<td>DIG DUG 3</td>
+<td>Dig Dug</td>
+<td>Round 3
+</td></tr>
+<tr>
+<td>037</td>
+<td>ARKANOID 3</td>
+<td>Arkanoid</td>
+<td>Round 7
+</td></tr>
+<tr>
+<td>038</td>
+<td>ENERGY ZONE</td>
+<td>Contra</td>
+<td>Stage 6
+</td></tr>
+<tr>
+<td>039</td>
+<td>NINJA 3</td>
+<td>Ninja-Kun</td>
+<td>Scene 3
+</td></tr>
+<tr>
+<td>040</td>
+<td>B-WINGS MT</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>041</td>
+<td>HENGAR</td>
+<td>Contra</td>
+<td>Stage 7
+</td></tr>
+<tr>
+<td>042</td>
+<td>TANK IRN</td>
+<td>Battle City</td>
+<td>Stage 13
+</td></tr>
+<tr>
+<td>043</td>
+<td>NINJA 4</td>
+<td>Ninja-Kun</td>
+<td>Scene 4
+</td></tr>
+<tr>
+<td>044</td>
+<td>ALIEN LAIR</td>
+<td>Contra</td>
+<td>Stage 8
+</td></tr>
+<tr>
+<td>045</td>
+<td>DIG DUG 4</td>
+<td>Dig Dug</td>
+<td>Round 4
+</td></tr>
+<tr>
+<td>046</td>
+<td>GALAXIAN 3</td>
+<td>Galaxian</td>
+<td>Flag 3
+</td></tr>
+<tr>
+<td>047</td>
+<td>BASE1 ASU</td>
+<td>Contra</td>
+<td>Stage 2 – Base 1
+</td></tr>
+<tr>
+<td>048</td>
+<td>SUPER MARIO 3</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 3-1
+</td></tr>
+<tr>
+<td>049</td>
+<td>TANK ISR</td>
+<td>Battle City</td>
+<td>Stage 16
+</td></tr>
+<tr>
+<td>050</td>
+<td>WATERFALL ASU</td>
+<td>Contra</td>
+<td>Stage 3
+</td></tr>
+<tr>
+<td>051</td>
+<td>B-WINGS VAN</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>052</td>
+<td>ARKANOID 4</td>
+<td>Arkanoid</td>
+<td>Round A
+</td></tr>
+<tr>
+<td>053</td>
+<td>BASE2 ASU</td>
+<td>Contra</td>
+<td>Stage 4 – Base 2
+</td></tr>
+<tr>
+<td>054</td>
+<td>COMBAT AX</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>055</td>
+<td>BOMBER MAN NS</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>056</td>
+<td>SNOW FIELD ASU</td>
+<td>Contra</td>
+<td>Stage 5
+</td></tr>
+<tr>
+<td>057</td>
+<td>TANK-I</td>
+<td>Battle City</td>
+<td>Stage 19
+</td></tr>
+<tr>
+<td>058</td>
+<td>NINJA 5</td>
+<td>Ninja-Kun</td>
+<td>Scene 5
+</td></tr>
+<tr>
+<td>059</td>
+<td>ENERGY ZONE ASU</td>
+<td>Contra</td>
+<td>Stage 6
+</td></tr>
+<tr>
+<td>060</td>
+<td>BOMBER MAN RP</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>061</td>
+<td>DIG DUG 5</td>
+<td>Dig Dug</td>
+<td>Round 5
+</td></tr>
+<tr>
+<td>062</td>
+<td>HENGAR ASU</td>
+<td>Contra</td>
+<td>Stage 7
+</td></tr>
+<tr>
+<td>063</td>
+<td>SUPER MARIO 4</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 4-1
+</td></tr>
+<tr>
+<td>064</td>
+<td>TANK JOR</td>
+<td>Battle City</td>
+<td>Stage 22
+</td></tr>
+<tr>
+<td>065</td>
+<td>ALIEN LAIR ASU</td>
+<td>Contra</td>
+<td>Stage 8
+</td></tr>
+<tr>
+<td>066</td>
+<td>B-WINGS SID</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>067</td>
+<td>ARKANOID 5</td>
+<td>Arkanoid</td>
+<td>Round D
+</td></tr>
+<tr>
+<td>068</td>
+<td>BASE1 FIA</td>
+<td>Contra</td>
+<td>Stage 2 – Base 1
+</td></tr>
+<tr>
+<td>069</td>
+<td>NINJA 6</td>
+<td>Ninja-Kun</td>
+<td>Scene 6
+</td></tr>
+<tr>
+<td>070</td>
+<td>COMBAT BX</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>071</td>
+<td>WATERFALL FIA</td>
+<td>Contra</td>
+<td>Stage 3
+</td></tr>
+<tr>
+<td>072</td>
+<td>TANK 2C</td>
+<td>Battle City</td>
+<td>Stage 25
+</td></tr>
+<tr>
+<td>073</td>
+<td>GALAXIAN 4</td>
+<td>Galaxian</td>
+<td>Flag 4
+</td></tr>
+<tr>
+<td>074</td>
+<td>BASE2 FIA</td>
+<td>Contra</td>
+<td>Stage 4 – Base 2
+</td></tr>
+<tr>
+<td>075</td>
+<td>BOMBER MAN TW</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>076</td>
+<td>DIG DUG 6</td>
+<td>Dig Dug</td>
+<td>Round 6
+</td></tr>
+<tr>
+<td>077</td>
+<td>SNOW FIELD FIA</td>
+<td>Contra</td>
+<td>Stage 5
+</td></tr>
+<tr>
+<td>078</td>
+<td>SUPER MARIO 5</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 5-1
+</td></tr>
+<tr>
+<td>079</td>
+<td>B-WINGS AT</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>080</td>
+<td>ENERGY ZONE FIA</td>
+<td>Contra</td>
+<td>Stage 6
+</td></tr>
+<tr>
+<td>081</td>
+<td>TANK LEB</td>
+<td>Battle City</td>
+<td>Stage 28
+</td></tr>
+<tr>
+<td>082</td>
+<td>ARKANOID 6</td>
+<td>Arkanoid</td>
+<td>Round G
+</td></tr>
+<tr>
+<td>083</td>
+<td>HENGAR FIA</td>
+<td>Contra</td>
+<td>Stage 7
+</td></tr>
+<tr>
+<td>084</td>
+<td>B-WINGS HAM</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>085</td>
+<td>NINJA 7</td>
+<td>Ninja-Kun</td>
+<td>Scene 7
+</td></tr>
+<tr>
+<td>086</td>
+<td>ALIAN LAIR FIA</td>
+<td>Contra</td>
+<td>Stage 8
+</td></tr>
+<tr>
+<td>087</td>
+<td>BOMBER MAN DF</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>088</td>
+<td>DIG DUG 7</td>
+<td>Dig Dug</td>
+<td>Round 7
+</td></tr>
+<tr>
+<td>089</td>
+<td>BASE1 SHO</td>
+<td>Contra</td>
+<td>Stage 2 – Base 1
+</td></tr>
+<tr>
+<td>090</td>
+<td>TANK USR</td>
+<td>Battle City</td>
+<td>Stage 31
+</td></tr>
+<tr>
+<td>091</td>
+<td>COMBAT CX</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>092</td>
+<td>WATERFALL SHO</td>
+<td>Contra</td>
+<td>Stage 3
+</td></tr>
+<tr>
+<td>093</td>
+<td>SUPER MARIO 6</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 6-1
+</td></tr>
+<tr>
+<td>094</td>
+<td>B-WINGS JMP</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>095</td>
+<td>BASE2 SHO</td>
+<td>Contra</td>
+<td>Stage 4 – Base 2
+</td></tr>
+<tr>
+<td>096</td>
+<td>NINJA 8</td>
+<td>Ninja-Kun</td>
+<td>Scene 8
+</td></tr>
+<tr>
+<td>097</td>
+<td>ARKANOID 7</td>
+<td>Arkanoid</td>
+<td>Round J
+</td></tr>
+<tr>
+<td>098</td>
+<td>SNOW FIELD SHO</td>
+<td>Contra</td>
+<td>Stage 5
+</td></tr>
+<tr>
+<td>099</td>
+<td>DIG DUG 8</td>
+<td>Dig Dug</td>
+<td>Round 8
+</td></tr>
+<tr>
+<td>100</td>
+<td>GALAXIAN 5</td>
+<td>Galaxian</td>
+<td>Flag 5
+</td></tr>
+<tr>
+<td>101</td>
+<td>COMBAT DX</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>102</td>
+<td>DIG DUG 9</td>
+<td>Dig Dug</td>
+<td>Round 9
+</td></tr>
+<tr>
+<td>103</td>
+<td>TANK IRI</td>
+<td>Battle City</td>
+<td>Stage 34
+</td></tr>
+<tr>
+<td>104</td>
+<td>ENERGY ZONE SHO</td>
+<td>Contra</td>
+<td>Stage 6
+</td></tr>
+<tr>
+<td>105</td>
+<td>B-WINGS DY</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>106</td>
+<td>NINJA 9</td>
+<td>Ninja-Kun</td>
+<td>Scene 9
+</td></tr>
+<tr>
+<td>107</td>
+<td>HENGAR SHO</td>
+<td>Contra</td>
+<td>Stage 7
+</td></tr>
+<tr>
+<td>108</td>
+<td>SUPER MARIO 7</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 7-1
+</td></tr>
+<tr>
+<td>109</td>
+<td>SUPER 1942</td>
+<td>1942</td>
+<td>
+</td></tr>
+<tr>
+<td>110</td>
+<td>BOMBER MAN AN</td>
+<td>Bomber Man 1</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>111</td>
+<td>TANK-II</td>
+<td>Battle City</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>112</td>
+<td>ARKANOID 8</td>
+<td>Arkanoid</td>
+<td>Round L
+</td></tr>
+<tr>
+<td>113</td>
+<td>ALIEN LAIR SHO</td>
+<td>Contra</td>
+<td>Stage 8
+</td></tr>
+<tr>
+<td>114</td>
+<td>GALAXIAN 6</td>
+<td>Galaxian</td>
+<td>Flag 6
+</td></tr>
+<tr>
+<td>115</td>
+<td>SUPER TWIN BEE</td>
+<td>TwinBee</td>
+<td>
+</td></tr>
+<tr>
+<td>116</td>
+<td>COMBAT EX</td>
+<td>Field Combat</td>
+<td>
+</td></tr>
+<tr>
+<td>117</td>
+<td>TANK FRE</td>
+<td>Battle City</td>
+<td>Stage 18
+</td></tr>
+<tr>
+<td>118</td>
+<td>B-WINGS FIR</td>
+<td>B-Wings</td>
+<td>Stage 1
+</td></tr>
+<tr>
+<td>119</td>
+<td>DIG DUG 10</td>
+<td>Dig Dug</td>
+<td>Round 10
+</td></tr>
+<tr>
+<td>120</td>
+<td>SUPER MARIO 8</td>
+<td>Super Mario Bros 1 (Platforms / 1986)</td>
+<td>World 8-1
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__ines-mapper-227.html">INES Mapper 227</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__1992-%E5%8A%83%E9%9D%A2%E9%81%B8%E9%97%9C-1050-in-1.html">次: 1992 劃面選關 1050-in-1 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

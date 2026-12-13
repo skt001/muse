@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watermarking | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Watermarking</div>
+</header>
+<h1>Watermarking <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Watermarking">Watermarking</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-18T00:25:52Z（rev 20775）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Watermarking</div>
+<h2>説明</h2>
+<p><b>Watermarking</b> is <a href="https://en.wikipedia.org/wiki/Digital_watermarking" class="extiw" title="wikipedia:Digital watermarking">defined by Wikipedia</a> as "the process of embedding information into a digital signal in a way that is difficult to remove."
+In some cases, the developer of an unreleased NES program wants to distribute copies to beta testers but still <a href="https://en.wikipedia.org/wiki/Traitor_tracing" class="extiw" title="wikipedia:Traitor tracing">trace</a> any <a href="https://en.wikipedia.org/wiki/Internet_leak" class="extiw" title="wikipedia:Internet leak">leaked</a> copies of the program to the tester who broke the non-disclosure agreement.
+There are several ways to produce binaries that can be traced back to a particular recipient.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Shuffling">Shuffling</h2></div>
+<p>One way to make each copy unique is to shuffle, or randomly rearrange, pieces of a program at compile time.
+</p><p>A code preprocessor can randomize the order of statically allocated variables in a program.
+This causes the addresses embedded in the code to change every time the program is compiled.
+It has benefits beyond watermarking: as the program is shuffled, a randomly chosen variable acts as a <a href="https://en.wikipedia.org/wiki/Buffer_overflow_protection" class="extiw" title="wikipedia:Buffer overflow protection">canary</a> for the variable before it, and the effects of a <a href="https://en.wikipedia.org/wiki/buffer_overflow" class="extiw" title="wikipedia:buffer overflow">buffer overflow</a> may become more apparent.
+</p><p>A code preprocessor can shuffle the order of subroutines or lookup tables in a program.
+Watch out: A common technique on the NES is the "<a href="https://en.wikipedia.org/wiki/Inline_expansion" class="extiw" title="wikipedia:Inline expansion">inline</a> <a href="https://en.wikipedia.org/wiki/tail_call" class="extiw" title="wikipedia:tail call">tail call</a>", in which a subroutine doesn't return but instead falls off the end into the following subroutine.
+You'll need to take this into account when adding markup to control the preprocessor.
+</p><p>A code preprocessor can shuffle the order of instructions in a subroutine.
+In a lot of cases, the order of instructions doesn't matter, such as <code>LDA</code> vs. <code>CLC</code>, or <code>LDX</code> vs. <code>LDY</code> where neither is indexed, or <code>STA (d),Y</code> vs. <code>DEX</code>, or STA of the same value to several different variables.
+Writes to some <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a> act similarly: when setting up <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> ($2000) and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> ($2001) at the end of vertical blanking, it doesn't matter which is written first.
+The markup for such "bundles of instructions" resembles the markup for stop bits in <a href="https://en.wikipedia.org/wiki/explicitly_parallel_instruction_computing" class="extiw" title="wikipedia:explicitly parallel instruction computing">explicitly parallel instruction computing</a>.
+Adding the required markup also has a benefit beyond watermarking: thinking about what instructions affect others forces a code review, which allows a programmer to refamiliarize himself with a code base and possibly discover defects.
+</p><p>A common method to cope with bus conflicts on discrete <a href="../item/mapper__mapper.html" title="Mapper">mappers</a> brings in another trick.
+For example, a game using UNROM might load from a table and write back to that table to make sure that the written bits match the bits in ROM.
+(See the <code>banktable</code> example at <a href="../item/programming__programming-unrom.html" title="Programming UNROM">Programming UNROM</a>.)
+But if you shuffle the data in banks 0 through 6 and shuffle the bank numbers in the table, you can make 7! = 5040 different binaries from this alone.
+</p><p>Even in a game no bigger than <a href="../item/mapper__nrom.html" title="NROM">NROM</a>-128, shuffling alone allows for more distinct binaries than the number of atoms in the known universe squared.
+With the size of NES games and with modern solid archiving tools such as 7-Zip, you can save each binary that you send out to each tester and still not fill a 4 GB USB flash drive.
+As long as the binary doesn't get leaked to someone with the knowledge to disassemble and reassemble a binary (as in <a rel="nofollow" class="external text" href="http://www.romhacking.net/docs/344/">SMBDis</a>), computing the <a href="https://en.wikipedia.org/wiki/Hamming_distance" class="extiw" title="wikipedia:Hamming distance">Hamming distance</a> between the leaked copy and your saved copies is likely to result in a high-confidence match to the leaker.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Instruction_encoding">Instruction encoding</h2></div>
+<p>A few instructions have <a href="../item/programming__programming-with-unofficial-opcodes.html#Duplicated_instructions" title="Programming with unofficial opcodes">multiple encodings</a>.
+A code preprocessor can introduce any of several <a href="../item/programming__programming-with-unofficial-opcodes.html#NOPs" title="Programming with unofficial opcodes">NOP instructions</a> at random points in a non-time-critical subroutine. 
+</p><p>One may also add official do-(near)-nothing instructions such as EOR #0, ORA #0, AND #$FF, an INX/DEX pair, etc. Another watermarking padding stratagem would be, before a load instruction for a register (LDA, LDX, LDY, PLA, TAX, TAY, TSX, TXA, or TYA), to introduce instructions affecting that register; the load makes irrelevant all changes to the register's contents. One should, of course, take care to ensure that such new instructions do not have undesired flag changes altering execution flow.
+</p><p>The addresses of the PPU's ports, almost every mapper without <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>, and the internal WRAM are all <a href="../item/ppu__mirroring.html" title="Mirroring">incompletely decoded</a>.
+Because the NES PPU is configured to ignore A12 through A3, each PPU port appears 1024 times in the range $2000-$3FFF. 
+Likewise, the <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> ignores A12 through A1, and each port appears 4096 times.
+The <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> ignores A14 through A0 for the first four writes and A12 through A0 for the last, or 73 bits in all, but many games use only one subroutine to handle all writes to each of its four ports.
+The internal RAM appears only 4 times in $0000-$1FFF, but any non-zero-page instruction could be changed to use one of the mirrors. 
+A code preprocessor could randomize these address bits in any instruction that reads or writes these ports. 
+This would also serve to hinder a cracker's use of an in-emulator debugger that doesn't take mirroring into account.
+</p><p>Use of multiple instruction encoding and multiple address decoding might also be used if you want to store the program and data in the same place (although this is difficult), or to use the mirrored registers for some purpose in a mapper that you might make up or in a debugger.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Graphics_changes">Graphics changes</h2></div>
+<p>Graphics can depend on the build:
+</p>
+<ul><li>Choose one of several alternatives for <a rel="nofollow" class="external text" href="http://www.petesqbsite.com/sections/tutorials/tuts/tsugumo/chapter1.htm">grass</a> and other <a rel="nofollow" class="external text" href="http://www.petesqbsite.com/sections/tutorials/tuts/tsugumo/chapter3.htm">noisy tiles</a></li>
+<li>Rearrange the order in which sets of tiles appear in the CHR ROM</li>
+<li>Tester's name or something derived from tester's name on the title screen. This is easy to remove, but it acts as a deterrent.</li>
+<li>Tester's name or something derived from tester's name on a sign in a building in the game</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Compression">Compression</h2></div>
+<p>If your program includes compressed data, you can change the interpretation of bits in the data format.
+For example, in RLE <a href="../item/programming__tile-compression.html" title="Tile compression">tile compression</a>, the sense of bits denoting a run of repeated pixels vs. bits denoting a run of several literal pixels can be inverted.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="https://www.nesdev.org/wiki/User:Tepples/Concentration_Room" title="User:Tepples/Concentration Room">Concentration Room</a>: Version 0.02 includes a Python program to shuffle source code, and an example of how to work it into a makefile.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li>Based on BBS topics <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=6046">6046</a> and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=6197">6197</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/programming__programming-with-unofficial-opcodes.html">Programming with unofficial opcodes</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/programming__tile-compression.html">Tile compression</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__visual-circuit-tutorial.html">≪ 前: Visual circuit tutorial</a></span><span><a href="../item/misc__yy-chr.html">次: YY-CHR ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

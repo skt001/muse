@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 457 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 457</div>
+</header>
+<h1>NES 2.0 Mapper 457 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_457">NES 2.0 Mapper 457</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-04-11T18:19:52Z（rev 21023）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 457</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 457</b> denotes the <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-based <b>810431C</b> multicart PCB, used for the <i>92 年超高K 黄金卡 35-in-1 刺激大驚險旅風侠</i> multicart. It is basically an oversized version of <a href="../item/mapper__ines-mapper-047.html" title="INES Mapper 047">INES Mapper 047</a> with a selectable outer PRG and CHR bank size. Alternatively, it can be thought of as a simplified version of <a href="../item/mapper__ines-mapper-052.html" title="INES Mapper 052">INES Mapper 052</a> without independent PRG/CHR control.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extra_Register_($6000-$7FFF,_write)"><span id="Extra_Register_.28.246000-.247FFF.2C_write.29"></span>Extra Register ($6000-$7FFF, write)</h2></div>
+<pre>Mask: $E000
+
+D~[.... SBBB]
+        |+++- PRG/CHR A19..A17
+        +---- 0: 128 KiB outer PRG and CHR bank size
+              1: 256 KiB outer PRG and CHR bank size
+Value on reset: $00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>WRAM must be enabled in $A001.7 before writing to the extra register.</li>
+<li>Nestopia Plus! has assigned mapper number <b>2786</b> for this circuit board.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-047.html">INES Mapper 047</a></li>
+<li><a href="../item/mapper__ines-mapper-052.html">INES Mapper 052</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-456.html">≪ 前: NES 2.0 Mapper 456</a></span><span><a href="../item/mapper__nes-2-0-mapper-458.html">次: NES 2.0 Mapper 458 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

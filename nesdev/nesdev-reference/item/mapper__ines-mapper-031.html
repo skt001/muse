@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 031 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 031</div>
+</header>
+<h1>INES Mapper 031 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_031">INES Mapper 031</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-05-03T04:15:31Z（rev 19421）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:CPLD_mappers">Category:CPLD mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 031</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>NSF subset</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>varies (homebrew)
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>CPLD
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>unknown (homebrew)
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>1024K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>4K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>Not applicable
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">031</a>
+</td></tr></tbody></table>
+</div>
+<p><b>iNES Mapper 031</b> represents a mapper created to facilitate cartridge compilations of <a href="../item/apu__nsf.html" title="NSF">NSF</a> music. It implements a common subset of the features used by NSFs.
+</p><p>PRG-ROM is bankswitched in 8 x 4 kB banks from $8000-FFFF. These are controlled by registers at $5FF8-$5FFF like the NSF mapper. The high bank at $F000-FFFF is initialized to the last bank at power-on.
+</p><p>There is no CHR banking, so it is recommended to use 8 kB CHR-RAM with this mapper.
+</p><p>As with <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> and <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>, there is no mirroring, CHR bank, or IRQ control; this mapper has hardwired H or V mirroring.
+</p><p>Examples:
+</p>
+<ul><li><i>2A03 Puritans</i> (<a rel="nofollow" class="external text" href="http://rainwarrior.ca/projects/nes/2a03puritans.html">ROM</a>)</li>
+<li><i>Famicompo Pico</i> (<a rel="nofollow" class="external text" href="http://rainwarrior.ca/projects/nes/pico.html">ROMs</a>)</li>
+<li><i>RNDM</i> (<a rel="nofollow" class="external text" href="http://megaranmusic.com/album/rndm">info</a>)</li>
+<li><i>EZNSF</i> (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=15204">forum post</a>)</li>
+<li><i>ZENSF</i> (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=6&amp;t=17698">forum post</a>)</li>
+<li><i>Test ROMs</i> (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=13120">forum post</a>)</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_bank_select_$5000-$5FFF"><span id="PRG_bank_select_.245000-.245FFF"></span>PRG bank select $5000-$5FFF</h3></div>
+<pre>address              data
+15      bit       0  7  bit  0
+-------------------  ---------
+0101 .... .... .AAA  PPPP PPPP
+                |||  |||| ||||
+                |||  ++++-++++- Select 4 kB PRG ROM bank at slot specified by write address.
+                +++------------ Specify 4 kB bank slot at: $8000 + (AAA * $1000)
+</pre>
+<p>The canonical write position for these registers is $5FF8-$5FFF, as used in <a href="../item/apu__nsf.html" title="NSF">NSFs</a>.
+</p><p>At power on, the register at $5FFF is set to $FF. Startup code should be placed in the last bank. There is no change to this register on reset.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=128137#p128137">Excerpt from readme.txt describing the mapper</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Emulator_support">Emulator support</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://tasvideos.org/BizHawk.html">BizHawk</a> 1.11.2</li>
+<li><a rel="nofollow" class="external text" href="http://www.fceux.com">FCEUX</a> 2.2.3</li>
+<li><a rel="nofollow" class="external text" href="http://mamedev.org/">MAME</a> 0.162</li>
+<li><a rel="nofollow" class="external text" href="https://www.mesen.ca/">Mesen</a> 0.9.0</li>
+<li><a rel="nofollow" class="external text" href="https://www.qmtpro.com/~nes/nintendulator/">Nintendulator</a> 0.975</li>
+<li><a rel="nofollow" class="external text" href="https://openemu.org/">OpenEmu</a> (FCEUX core) 2.0.3</li>
+<li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=6928">puNES</a> 0.84</li></ul>
+<p>Cartridges:
+</p>
+<ul><li><a href="../item/misc__everdrive-n8.html" title="Everdrive N8">Everdrive N8</a> OS V14</li>
+<li><a rel="nofollow" class="external text" href="http://www.infiniteneslives.com/nessupplies.php">InfiniteNESLives</a> Mapper 31 board</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/apu__nsf.html">NSF</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/misc__everdrive-n8.html">Everdrive N8</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-029.html">≪ 前: INES Mapper 029</a></span><span><a href="../item/mapper__ines-mapper-032.html">次: INES Mapper 032 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

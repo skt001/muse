@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito X1-005 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Taito X1-005 pinout</div>
+</header>
+<h1>Taito X1-005 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_X1-005_pinout">Taito X1-005 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-05T13:53:07Z（rev 24771）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito X1-005 pinout</div>
+<h2>説明</h2>
+<p>Taito X1-005: 48-pin 0.6" PDIP (Canonically <a href="../item/mapper__taito-x1-005.html" class="mw-redirect" title="INES Mapper 080">mapper 80</a>).
+</p>
+<pre>                .---\/---.
+ (r) PRG A18 &lt;- |01    48| -- VCC
+ (f)      M2 -&gt; |02    47| -&gt; PRG A17 (r)
+(fr) CPU A12 -&gt; |03    46| -&gt; PRG A15 (r)
+ (f) CPU A13 -&gt; |04    45| -&gt; PRG A14 (r)
+ (f) CPU A14 -&gt; |05    44| -&gt; PRG A13 (r)
+ (fr) CPU A6 -&gt; |06    43| &lt;- CPU A8 (fr)
+ (fr) CPU A5 -&gt; |07    42| &lt;- CPU A9 (fr)
+ (fr) CPU A4 -&gt; |08    41| &lt;- CPU A11 (fr)
+ (fr) CPU A3 -&gt; |09    40| -&gt; PRG A16 (r)
+ (fr) CPU A2 -&gt; |10    39| &lt;- CPU A10 (fr)
+ (fr) CPU A1 -&gt; |11    38| &lt;- /ROMSEL (fr)
+ (fr) CPU A0 -&gt; |12    37| &lt;&gt; CPU D7 (fr)
+ (fr) CPU D0 &lt;&gt; |13    36| &lt;&gt; CPU D6 (fr)
+ (fr) CPU D1 &lt;&gt; |14    35| &lt;&gt; CPU D5 (fr)
+ (fr) CPU D2 &lt;&gt; |15    34| &lt;&gt; CPU D4 (fr)
+ (f) CPU R/W -&gt; |16    33| &lt;&gt; CPU D3 (fr)
+ (r) CHR A17 &lt;- |17    32| -&gt; /RAMREGION
+         GND -- |18    31| -&gt; CIRAM A10 (f)
+ (r) CHR A15 &lt;- |19    30| -&gt; CHR A14 (r)
+ (r) CHR A12 &lt;- |20    29| -&gt; CHR A13 (r)
+ (f) PPU A10 -&gt; |21    28| -&gt; CHR A11 (r)
+ (f) PPU A11 -&gt; |22    27| -&gt; CHR A16 (r)
+ (f) PPU A12 -&gt; |23    26| -&gt; CHR A10 (r)
+        Vbat -- |24    25| -- internal RAM Vcc
+                `--------'
+</pre>
+<p>Games with a battery add a diode from pin 24 to pin 25. It's not clear what pin 24 is for.
+Games never connect pin 25 straight to 5V.
+</p><p>Variant pinout for <a href="../item/mapper__ines-mapper-207.html" title="INES Mapper 207">mapper 207</a>:
+</p>
+<pre><b>(f) CIRAM A10</b> &lt;- |17    32| -- NC
+          GND -- |18    31| -&gt; <b>NC</b>
+</pre>
+<p>pin 32 "goes low for the whole duration of read/write cycle when address in 0x6000 .. 0x7FFF", or if the X1-005's internal RAM is enabled, only the region of 0x6000-0x7EFF.
+</p><p>Sources:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=3834">BootGod</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19760">Krzysiobal</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__taito-x1-005.html">Taito X1-005</a></li>
+<li><a href="../item/mapper__ines-mapper-207.html">INES Mapper 207</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__taito-tc0690-pinout.html">≪ 前: Taito TC0690 pinout</a></span><span><a href="../item/hardware__taito-x1-017-pinout.html">次: Taito X1-017 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

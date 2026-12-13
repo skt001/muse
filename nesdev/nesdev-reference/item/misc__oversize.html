@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oversize | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Oversize</div>
+</header>
+<h1>Oversize <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Oversize">Oversize</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-12-29T20:27:28Z（rev 9545）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Oversize</div>
+<h2>説明</h2>
+<dl><dd><i>This article is about ROM images with more unique data than the original versions of a cartridge board allowed. For ROM images that contain redundant copies of data, see <a href="https://www.nesdev.org/w/index.php?title=Overdump&amp;action=edit&amp;redlink=1" class="new" title="Overdump (page does not exist)">Overdump</a>.</i></dd></dl>
+<p><b>Oversize</b> refers to a <a href="../item/misc__rom.html" title="ROM">ROM</a> image that is larger than the largest image used for the licensed boards associated with the same mapper.
+</p><p>As mask ROM capacities increased, Nintendo produced official oversize versions of some cartridge boards: <a href="../item/mapper__uxrom.html" title="UxROM">UNROM (mapper 2) became UOROM</a> and <a href="../item/mapper__axrom.html" title="AxROM">ANROM (mapper 7) became AOROM</a>. This was done in cases where Nintendo could get away with simply routing more pins of the <a href="../item/hardware__74161.html" title="74161">74HC161</a> already on the board to the ROM's address inputs. Third parties also produced clones of existing boards with more capabilities.
+Panesian used an oversize clone of <a href="../item/mapper__cnrom.html" title="CNROM">CNROM (mapper 3)</a> for its erotic games <i>Bubble Bath Babes</i>, <i>Peek-a-Boo Poker</i>, and <i>Hot Slots</i>.
+Likewise, it is believed that the second <i>Battle Kid</i> game uses an oversize clone of UxROM.
+</p><p><br>
+The iNES mapper corresponding to a particular <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper chip</a> may support larger ROMs than the actual ASIC did.
+Extra address lines might have been left out of the mapper to cut costs.
+Pins are one of the most expensive parts of an ASIC, and manufacturers left off extra pins to save money.
+Each pin for an extra address line costs money, as does the die area occupied by each bit of each register, and upper address lines unlikely to ever see use within the mapper's life would have been a waste of money.
+For example, mapper 4 theoretically supports up to 2048 KiB of PRG ROM with 8 bank bits, while the actual <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> has only 6-bit bank registers, hence a 512 KiB limit.
+This affects discrete mappers as well, as Nintendo was using 74HC161s as 4-bit registers rather than <a href="../item/hardware__74377.html" title="74377">74HC377s for 8-bit registers</a>.
+AOROM was limited to 256 KiB because three bank bits and one nametable selection bit ate up the whole '161.
+</p><p>Sometimes the existing uses for a mapper's bank bits may get in the way of going too far oversize.
+<a href="../item/mapper__ines-mapper-119.html" title="INES Mapper 119">TQROM (mapper 119)</a> can't go past 64 KiB of CHR ROM because CHR bank bit 6 is the ROM/RAM selection bit.
+Mapper 7 can't go past 512 KiB of PRG ROM because PRG bank bit 4 is the nametable selection bit.
+</p><p>Some emulators and copiers refuse to correctly load oversize ROMs.
+For example, early versions of <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> mappers supported only the two least significant bits for CNROM and <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BxROM (mapper 34)</a> and couldn't play larger unlicensed ROMs such as the Panesian games, <a href="../item/misc__action-53.html" title="Action 53">Action 53</a> multicart builds using BNROM, or <i>Lizard</i>.
+<a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=79826#p79826">BNTest</a> tests support for oversize mappers 7 and 34.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/hardware__74377.html">74377</a></li>
+<li><a href="../item/mapper__ines-mapper-119.html">INES Mapper 119</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__overscan.html">≪ 前: Overscan</a></span><span><a href="../item/misc__pal-video.html">次: PAL video ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

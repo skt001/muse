@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 270 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 270</div>
+</header>
+<h1>NES 2.0 Mapper 270 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_270">NES 2.0 Mapper 270</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-02T00:26:19Z（rev 23373）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a>, <a href="https://www.nesdev.org/wiki/Category:VTxx_mappers">Category:VTxx mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 270</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 270</b> denotes <a href="../item/mapper__nes-2-0-mapper-256.html" title="NES 2.0 Mapper 256">OneBus</a> console multicarts that use the consoles' universal input/output (UIO) register $412C to bankswitch higher-order PRG address lines or several PRG chips, and select CHR-RAM via $4242.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Submapper_0:_Combination">Submapper 0: Combination</h1></div>
+<p>Responds to all bank bits of submappers 1-3 at the same time. This is permissible, since the only bit that is used by several submappers has the same function in each of them.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_1:_Game_Prince_RS-16">Submapper 1: Game Prince RS-16</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Outer_PRG_Bank_($412C,_write)"><span id="Outer_PRG_Bank_.28.24412C.2C_write.29"></span>Outer PRG Bank ($412C, write)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... ..A.
+         +-- PRG/CHR A24
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_2:_Family_Pocket_638-in-1">Submapper 2: Family Pocket 638-in-1</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Outer_PRG_Bank_($412C,_write)_2"><span id="Outer_PRG_Bank_.28.24412C.2C_write.29_2"></span>Outer PRG Bank ($412C, write)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... ..AB
+         |+- PRG/CHR A25
+         +-- PRG/CHR A24
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Jumper_Cartridge_Detection_($412C,_read)"><span id="Jumper_Cartridge_Detection_.28.24412C.2C_read.29"></span>Jumper Cartridge Detection ($412C, read)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... B...
+       +---- 0: Jumper cartridge not inserted
+             1: Jumper cartridge inserted
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-RAM_enable_($4242,_write)"><span id="CHR-RAM_enable_.28.244242.2C_write.29"></span>CHR-RAM enable ($4242, write)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... ...C
+          +- 0: Use normal <a href="../item/misc__vt02-chr-rom-bankswitching.html" title="VT02+ CHR-ROM Bankswitching">OneBus CHR banking</a>
+             1: Use 8 KiB of unbanked CHR-RAM
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_3:_Bittboy_300-in-1">Submapper 3: Bittboy 300-in-1</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Outer_PRG_Bank_($412C,_write)_3"><span id="Outer_PRG_Bank_.28.24412C.2C_write.29_3"></span>Outer PRG Bank ($412C, write)</h2></div>
+<pre>D~7654 3210
+  ---------
+  .... .A..
+        +--- PRG/CHR A24
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Any $412C bit can only be read from if the corresponding bit in register $412B (UIO input/output selector) is set to "0" (input).</li>
+<li>Any $412C bit can only be written to if the corresponding bit in register $412B (UIO input/output selector) is set to "1" (output).</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-256.html">NES 2.0 Mapper 256</a></li>
+<li><a href="../item/misc__vt02-chr-rom-bankswitching.html">VT02+ CHR-ROM Bankswitching</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-269.html">≪ 前: NES 2.0 Mapper 269</a></span><span><a href="../item/mapper__nes-2-0-mapper-271.html">次: NES 2.0 Mapper 271 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAM cartridge | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ RAM cartridge</div>
+</header>
+<h1>RAM cartridge <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/RAM_cartridge">RAM cartridge</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-22T10:20:54Z（rev 23519）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">RAM cartridge</div>
+<h2>説明</h2>
+<p>Although the NES/Famicom was originally designed to only accept cartridges containing game code and data in read-only memory chips (<a href="../item/misc__rom.html" title="ROM">ROM</a>), both Nintendo and unlicensed third parties released cartridges that allowed games to be played from RAM chips, with data loaded from floppy disks or solid-state flash cards controlled by a small ROM-based BIOS.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Licensed_RAM_cartridges">Licensed RAM cartridges</h1></div>
+<p>The <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="Famicom Disk System">Famicom Disk System</a>'s RAM Adapter provides 32 KiB of PRG-RAM and 8 KiB of CHR-RAM. Data is loaded from Mitsumi QuickDisk-format 2.8 inch floppy disks. Games have to be specifically written for the FDS RAM Adapter's memory map, for saving game progress to floppy disk, and if more than 32 KiB of PRG or 8 KiB of CHR data are to be used, for loading additional data from disk.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Unlicensed_RAM_cartridges">Unlicensed RAM cartridges</h1></div>
+<p>All unlicensed RAM cartridges are primarily designed to run games that originally were released on ROM cartridges. As a consequence, they closely mimic the memory map of ROM cartridges, load the entire game code and data at boot and do not load any data afterwards.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="First_generation">First generation</h2></div>
+<p>Early unlicensed RAM cartridges had 128 or 256 KiB of PRG-RAM and 32 KiB of CHR-RAM. They could directly mimic discrete mappers such as <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>, <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> and <a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a>. Games that originally ran on ASIC mappers such as the Nintendo <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> or <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> had to be modified to run on these RAM cartridges. If the games used more than 32 KiB of CHR-ROM, or banked it in amounts smaller than 8 KiB, then further modification was necessary, using a technique of <i>caching</i> the most recently-used 32 KiB of CHR-ROM.
+</p><p>These devices have been called "copiers" in the early NES emulation scene, even though none of them actually have the capability to copy a ROM cartridge game to floppy disk.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>. Instead, users had to purchase (or copy) suitable disks from the manufacturer of the RAM cartridge or some other company close to it. Disks were usually specific to a particular RAM cartridge manufacturer and model, with later devices being backwards-compatible only to models by the same manufacturer and the original <i>Bung Game Doctor</i>, often containing detection code to specifically lock-out competing RAM cartridges.
+</p><p>All of these devices are connected <i>between</i> the Famicom main unit and the FDS RAM adapter. The loading process is based on the process of loading a normal FDS game: the original FDS BIOS starts loading a game once a disk has been inserted. <a href="../item/fileformat__game-doctor-magic-card-fds-format.html" title="Game Doctor/Magic Card FDS Format">Disks targeting these devices</a> will contain a file that is loaded by the FDS BIOS to a CPU address unused by the FDS RAM adapter, but that when written to switches in the RAM cartridges's own BIOS and memory map.
+</p>
+<ul><li><i>Bung Game Doctor</i> (in 128 KiB and 256 KiB PRG-RAM versions)</li>
+<li><i>Venus Game Converter</i></li>
+<li><i>Front Fareast Magicard</i> (adds 8 KiB PRG-"ROM" banking mode)</li>
+<li><i>Bung Super Game Doctor</i> (in 256 KiB and 512 KiB versions; adds 8 KiB PRG-"ROM" banking mode and cycle-based IRQ counter)</li>
+<li><i>Venus Turbo Game Doctor 4M</i> (512 KiB PRG-RAM, adds 8 KiB PRG-ROM banking mode, cycle-based IRQ counter, and real-time saving capability)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Second_generation">Second generation</h2></div>
+<p>Later unlicensed RAM cartridges increase the PRG-RAM size to 512 KiB, and the CHR-RAM size to 256 KiB bankable in amounts smaller than 8 KiB. Games still had to be modified to run on these devices.
+</p>
+<ul><li><i>Venus Turbo Game Doctor 6M/6+</i></li>
+<li><i>Front Fareast <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a></i>. Adds PA12-based IRQ counter. Can also load games from a 3.5 inch MS-DOS-format floppy disk drive (720 KiB or 1.44 MiB), or from a parallel interface connected to a PC with CD-ROM drive.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Third_generation">Third generation</h2></div>
+<p>The <i>Bung Game Master</i> has a Xilinx XC3042 FPGA to mimic most ASIC-based mappers, no longer requiring modifications to the games themselves. The mapper-specific fusemap is loaded from floppy disk (called "preboot disk"), just like the games themselves. It can load games from 2.8 inch QuickDisks like earlier models, or from a 3.5 inch MS-DOS-format floppy disk drive.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Fourth_generation">Fourth generation</h2></div>
+<p>Modern RAM cartridges such as the <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> or <a href="../item/misc__everdrive-n8.html" title="Everdrive N8">Everdrive N8</a> are similar to the <i>Bung Game Master</i> in using an FPGA to mimic almost any mapper hardware, but load games and fusemaps from solid state flash cards exclusively. For this reason, they are called "flashcarts".
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<ul><li><i><a href="../item/misc__venus-mini-doctor.html" title="Venus Mini Doctor">Venus Mini Doctor</a></i> - a simple plug-through cartridge for loading <a href="../item/mapper__nrom.html" title="NROM">NROM</a>/CNROM games.</li>
+<li><i>I2 <a href="../item/mapper__souseiki-fammy.html" title="Souseiki Fammy">Souseiki Fammy</a></i> - capable of dumping NROM cartridges to a disk format playable on the device.</li>
+<li><a rel="nofollow" class="external text" href="http://www.famicomdisksystem.com/game-doctor-copiers/">Info on various Famicom "copiers"</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">The contemporary term in their East Asian target markets was "RAM disk", while actual copiers were called "wild card".</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">Game Doctor/Magic Card FDS Format</a></li>
+<li><a href="../item/misc__super-magic-card.html">Super Magic Card</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/misc__everdrive-n8.html">Everdrive N8</a></li>
+<li><a href="../item/misc__venus-mini-doctor.html">Venus Mini Doctor</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__souseiki-fammy.html">Souseiki Fammy</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__pulse-channel-frequency-chart.html">≪ 前: Pulse Channel frequency chart</a></span><span><a href="../item/misc__rom.html">次: ROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

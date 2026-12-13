@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Registers</div>
+</header>
+<h1>Registers <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Registers">Registers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-05-22T23:23:34Z（rev 19444）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Registers</div>
+<h2>説明</h2>
+<p>Registers provide internal state storage for a device.
+</p><p>These may store a number, like the accumulator register in the <a href="../item/cpu__cpu.html" title="CPU">CPU</a>,
+or they may store other behaviour states, like the colour output of the <a href="../item/ppu__ppu.html" title="PPU">PPU</a>.
+The various cartridge <a href="../item/mapper__mapper.html" title="Mapper">mappers</a> have registers that control <a href="https://www.nesdev.org/w/index.php?title=Banking&amp;action=edit&amp;redlink=1" class="new" title="Banking (page does not exist)">banking</a>,
+as well as other devices (e.g. <a href="../item/misc__irq.html" title="IRQ">IRQ</a> timer).
+</p><p>A register might be entirely internal, or it might have a memory mapped address
+to provide external access via the CPU.
+Such registers are often referred to by this write address.
+</p><p>See:
+</p>
+<ul><li><a href="../item/cpu__cpu-registers.html" title="CPU registers">CPU registers</a></li>
+<li><a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a></li>
+<li><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">APU registers</a></li>
+<li><a href="../item/cpu__2a03.html" title="2A03">2A03 register map</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__cpu.html">CPU</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/cpu__cpu-registers.html">CPU registers</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/cpu__2a03.html">2A03</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__rare.html">≪ 前: Rare</a></span><span><a href="../item/misc__releasing-on-modern-platforms.html">次: Releasing on modern platforms ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

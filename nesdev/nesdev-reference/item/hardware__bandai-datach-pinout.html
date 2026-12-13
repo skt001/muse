@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandai Datach pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Bandai Datach pinout</div>
+</header>
+<h1>Bandai Datach pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Bandai_Datach_pinout">Bandai Datach pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-05-08T15:22:45Z（rev 21112）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Bandai Datach pinout</div>
+<h2>説明</h2>
+<p>Bandai Datach: 32-pin 0.1" card edge (<a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">iNES Mapper 157</a>)
+</p>
+<pre>  **CHR A13 &lt;- |  1 32 | -- +5V
+    PRG A16 &lt;- |  2 31 | -&gt; ??CHR A12??
+    PRG A15 &lt;- |  3 30 | -&gt; PRG A17
+    CPU A12 &lt;- |  4 29 | -&gt; PRG A14
+     CPU A7 &lt;- |  5 28 | -&gt; CPU A13
+     CPU A6 &lt;- |  6 27 | -&gt; CPU A8
+     CPU A5 &lt;- |  7 26 | -&gt; CPU A9
+     CPU A4 &lt;- |  8 25 | -&gt; CPU A11
+     CPU A3 &lt;- |  9 24 | -&gt; /ExternalROMRead
+     CPU A2 &lt;- | 10 23 | -&gt; CPU A10
+     CPU A1 &lt;- | 11 22 | &lt;&gt; I2C SDA
+     CPU A0 &lt;- | 12 21 | &lt;&gt; CPU D7
+     CPU D0 &lt;&gt; | 13 20 | &lt;&gt; CPU D6
+     CPU D1 &lt;&gt; | 14 19 | &lt;&gt; CPU D5
+     CPU D2 &lt;&gt; | 15 18 | &lt;&gt; CPU D4
+     GND    -- | 16 17 | &lt;&gt; CPU D3
+</pre>
+<p>Notes:
+</p>
+<ul><li>Pin 1 is used for the external I²C EEPROM clock.</li>
+<li>Pin 31 is Naruko's educated guess</li></ul>
+<p>This is almost the standard JEDEC ROM pin order.
+</p><p>Source: <a rel="nofollow" class="external text" href="https://seesaawiki.jp/famicomcartridge/d/Bandai%20Datach">Naruko</a>
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__bu3266-bu3270-pinout.html">≪ 前: BU3266 / BU3270 pinout</a></span><span><a href="../item/hardware__bandai-fcg-pinout.html">次: Bandai FCG pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

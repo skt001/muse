@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 106 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 106</div>
+</header>
+<h1>INES Mapper 106 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_106">INES Mapper 106</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-09-07T16:38:08Z（rev 4815）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 106</div>
+<h2>説明</h2>
+<p><br>
+This board, made entirely from discrete chips, is used by Super Mario Bros 3 bootleg. The game was modified (with copyright information cut out) and ported from MMC3.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SMB3_m106_components.jpg">File:SMB3 m106 components.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SMB3_m106_top.jpg">File:SMB3 m106 top.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SMB3_m106_bottom.jpg">File:SMB3 m106 bottom.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SMB3_m106_schematics.png">File:SMB3 m106 schematics.png</a>]</p> 
+
+
+<div class="mw-heading mw-heading2"><h2 id="Memory_map">Memory map</h2></div>
+<ul><li>PRG-ROM: 2x128 KiB</li>
+<li>CHR-ROM: 128 KiB</li>
+<li>PRG-RAM: 8 KiB</li></ul>
+<p><br>
+</p>
+<ul><li>CPU $6000-$7FFF: 8 KB PRG RAM bank</li>
+<li>CPU $8000-$9FFF: 8 KB switchable PRG ROM bank0</li>
+<li>CPU $A000-$BFFF: 8 KB switchable PRG ROM bank1</li>
+<li>CPU $C000-$DFFF: 8 KB switchable PRG ROM bank2</li>
+<li>CPU $E000-$FFFF: 8 KB switchable PRG ROM bank3</li></ul>
+<p><br>
+</p>
+<ul><li>PPU $0000-$03FF  1 KB switchable CHR bank</li>
+<li>PPU $0400-$07FF  1 KB switchable CHR bank</li>
+<li>PPU $0800-$0BFF  1 KB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF  1 KB switchable CHR bank</li>
+<li>PPU $1000-$13FF  1 KB switchable CHR bank</li>
+<li>PPU $1400-$17FF  1 KB switchable CHR bank</li>
+<li>PPU $1800-$1BFF  1 KB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF  1 KB switchable CHR bank</li></ul>
+<p>Subject to bus conflicts: no
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>There are 16 registers at $8000-$800f. Only A3-A0 is taken into account (mask $800F)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_banking_($8000-$8007)"><span id="CHR_banking_.28.248000-.248007.29"></span>CHR banking ($8000-$8007)</h3></div>
+<pre>[.CCC CCC0] $8000
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $0000-$03ff
+</pre>
+<pre>[.CCC CCC1] $8001
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $0400-$07ff
+</pre>
+<pre>[.CCC CCC0] $8002
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $0800-$0bff
+</pre>
+<pre>[.CCC CCC1] $8003
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $0c00-$0fff
+</pre>
+<pre>[.CCC CCCC] $8004
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $1000-$13ff
+</pre>
+<pre>[.CCC CCCC] $8005
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $1400-$17ff
+</pre>
+<pre>[.CCC CCCC] $8006
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $1800-$1bff
+</pre>
+<pre>[.CCC CCCC] $8007
+  ||| ||||
+  +++-++++- 1 kB CHR ROM bank at $1c00-$1fff
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_banking_($8008-$800b)"><span id="PRG_banking_.28.248008-.24800b.29"></span>PRG banking ($8008-$800b)</h3></div>
+<pre>[.... PPPP] $8008
+      ||||
+      ++++- 8 kB PRG ROM bank at $8000-$9fff (from ROM 5602)
+</pre>
+<pre>[...R PPPP] $8009
+    | ||||
+    | ++++- 8 kB PRG ROM bank at $a000-$bfff
+    +------ ROM select at $a000-$bfff (0: 5601, 1: 5602)
+</pre>
+<pre>[...R PPPP] $800a
+    | ||||
+    | ++++- 8 kB PRG ROM bank at $c000-$dfff
+    +------ ROM select at $c000-$dfff (0: 5601, 1: 5602)
+</pre>
+<pre>[.... PPPP] $800b
+      ||||
+      ++++- 8 kB PRG ROM bank at $e000-$ffff (from ROM 5602)
+</pre>
+<p>Note: if you combine 128K ROM 5601 with 128K ROM 5602 into one 256K ROM, add 16 to $8008/$800b and treat RPPPP from $8009/$800a as 5-bit bank number.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_($800c)"><span id="Mirroring_.28.24800c.29"></span>Mirroring ($800c)</h3></div>
+<pre>[.... ...M] $800c
+         |
+         +- mirroring (0: V, 1: H)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Counter_and_interrupts_($800d-$800f)"><span id="Counter_and_interrupts_.28.24800d-.24800f.29"></span>Counter and interrupts ($800d-$800f)</h3></div>
+<p>There is one 16 bit counter, which increments at end of each CPU cycle (on falling edges of M2). The counter will count every cycle that it's not equal to $FFFF: it cannot be stopped otherwise. While the counter is $FFFF, if the IRQ is enabled, /IRQ is asserted.
+</p>
+<pre>[.... ....] $800d - writing any value resets counter to 0 and disables interrupts.
+                    This necessarily acknowledges a pending interrupt.
+</pre>
+<pre>[DDDD DDDD] $800e
+ |||| ||||
+ ++++-++++- set low byte of counter to this value
+</pre>
+<pre>[DDDD DDDD] $800f
+ |||| ||||
+ ++++-++++- set high byte of counter to this value and enable interrupts.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Trivia">Trivia</h2></div>
+<ul><li>FCEUX implementation is not 100% accurate with hardware. Here are differences:
+<ul><li>none of the registers are cleared or initialized to a known value at startup,
+<ul><li>The 74LS670, used in this mapper and <a href="../item/mapper__ines-mapper-246.html" title="INES Mapper 246">iNES Mapper 246</a>, seems to reliably power up containing all "$F". m<a href="../item/mapper__ines-mapper-246.html" title="INES Mapper 246">246</a> relies on this; this game does not expect registers to be at any known state (tested on FCEUX).</li></ul></li>
+<li>CHR registers does not take into account bit 7,</li>
+<li>writing to $800d does not stop counter, but starts it and interrupt firing is disabled.</li></ul></li>
+<li>This bootleg was created for NTSC console. FCEUX implementation of this mapper causes the game to crash immediatelly on title screen in PAL mode (where interrupt comes too early). Improving mapper in the way that real hardware works makes the game work in NTSC/PAL mode, but the game in PAL is almost unplayable, because second nametable, containing status bar, is switched too early, causing half of screen to display garbage.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-246.html">INES Mapper 246</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-103.html">≪ 前: INES Mapper 103</a></span><span><a href="../item/mapper__ines-mapper-107.html">次: INES Mapper 107 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

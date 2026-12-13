@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMD133 (AA6023) pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ SMD133 (AA6023) pinout</div>
+</header>
+<h1>SMD133 (AA6023) pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/SMD133_(AA6023)_pinout">SMD133 (AA6023) pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-21T19:07:27Z（rev 24703）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">SMD133 (AA6023) pinout</div>
+<h2>説明</h2>
+<p>SMD133 (AA6023B): LQFP-48 0.5mm pitch (canonically <a href="../item/mapper__nes-2-0-mapper-268.html" title="NES 2.0 Mapper 268">NES 2.0 Mapper 268</a> submapper 2/3)
+</p>
+<pre>                                            ________
+                                PPU A11 -&gt; / 1   48 \ &lt;- PPU A12
+                               PPU A10 -&gt; / 2     47 \ &lt;- CPU A12
+                                  VCC -- / 3       46 \ -&gt; CHR A10
+                                 GND -- / 4         45 \ -&gt; CHR A16
+                             CPU A1 -&gt; / 5           44 \ -&gt; CHR A11
+(PRG A22, may vary) "PX0" $xxx1.1  &lt;- / 6             43 \ -&gt; $xxx0.5 (CHR A19 in submappers 2/3, varies in others)
+                          CHR A13 &lt;- / 7               42 \ -&gt; $xxx0.4 (CHR A18, varies)
+                         CHR A14 &lt;- / 8                 41 \ &lt;- CPU D3
+                        CHR A12 &lt;- / 9     SMD133        40 \ &lt;- CPU D2
+              ("HV") CIRAM A10 &lt;- / 10     (AA6023)       39 \ &lt;- CPU D4
+                      CHR A15 &lt;- / 11                      38 \ &lt;- CPU D1
+                     CHR A17 &lt;- / 12                        37 \ &lt;- CPU D5
+                     PRG A20 &lt;- \ 13                        36 / &lt;- CPU D0
+                         /IRQ &lt;- \ 14                      35 / -&gt; $xxx1.2 "PX1" (PRG A21, may vary)
+                       /ROMSEL -&gt; \ 15                    34 / &lt;- CPU D6
+                        CPU R/W -&gt; \ 16                  33 / &lt;- CPU A0
+                         PRG A15 &lt;- \ 17                32 / &lt;- CPU D7
+                          PRG A13 &lt;- \ 18              31 / -&gt; PRG RAM /CE ("EXT CSB")
+                           CPU A14 -&gt; \ 19            30 / &lt;- M2 ("CK18")
+                       K5K7 or K5K6 -&gt; \ 20          29 / -&gt; VFL
+                             PRG A16 &lt;- \ 21        28 / -- VDD
+                              PRG A14 &lt;- \ 22      27 / -&gt; PRG A19
+                               PRG A18 &lt;- \ 23    26 / -&gt; PRG /CE ("POEB")
+                                CPU A13 -&gt; \ 24  25 / -&gt; PRG A17
+                                            --------
+Legend:
+-&gt;[SMD]&lt;- Input
+&lt;-[SMD]-&gt; Output
+--[SMD]-- Power<br>
+pin 20: 
+    low / floating: supervisor registers at $7xxx or $6xxx depending on silicon revision
+    high: supervisor registers at $5xxx
+</pre>
+<p><br>
+"VFL" is reportedly a diode from VDD, originally intended for powering 3V flash. (Don't do that, it's not a good enough voltage regulator).
+</p><p>Names in "" are from Mindkids's original documentation.
+</p><p>Source: <a rel="nofollow" class="external autonumber" href="https://aliexpress.com/item/1005004245220736.html">[1]</a> 
+</p><p>The AA6023 is also provided as in <a rel="nofollow" class="external text" href="https://ko.aliexpress.com/item/1005007598009710.html?">DIP-40 package</a>, mostly compatible with original AX5202P but a few pins got different purpose.
+</p>
+<pre>               .--\/--.            
+         M2 -&gt; |01  40| -- VCC
+PRG RAM /CE &lt;- |02  39| &lt;- <b>CPU A1</b>
+     CPU D7 -&gt; |03  38| -&gt; PRG /CE
+     CPU A0 -&gt; |04  37| -&gt; PRG A17
+     CPU D6 -&gt; |05  36| &lt;- CPU A13
+     CPU D0 -&gt; |06  35| -&gt; PRG A18
+     CPU D5 -&gt; |07  34| -&gt; PRG A14
+     CPU D1 -&gt; |08  33| -&gt; PRG A16
+     CPU D4 -&gt; |09  32| &lt;- CPU A14
+     CPU D2 -&gt; |10  31| -&gt; PRG A13
+     CPU D3 -&gt; |11  30| -&gt; PRG A15
+    <b>CHR A18</b> &lt;- |12  29| &lt;- CPU R/W
+    <b>CHR A19</b> &lt;- |13  28| &lt;- /ROMSEL
+    CHR A11 &lt;- |14  27| -&gt; /IRQ
+    CHR A16 &lt;- |15  26| -&gt; CHR A17
+    CHR A10 &lt;- |16  25| -&gt; CHR A15
+    PPU A12 -&gt; |17  24| -&gt; CIRAM A10
+    PPU A11 -&gt; |18  23| -&gt; CHR A12
+    PPU A10 -&gt; |19  22| -&gt; CHR A14
+        GND -- |20  21| -&gt; CHR A13
+               `------'
+            AX5202P-AA6023<br><br>pin 39 has internal pull-down
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-268.html">NES 2.0 Mapper 268</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sharp-ix0043ae-pinout.html">≪ 前: SHARP IX0043AE pinout</a></span><span><a href="../item/hardware__sp-80-pinout.html">次: SP-80 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

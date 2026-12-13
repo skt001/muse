@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 062 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 062</div>
+</header>
+<h1>INES Mapper 062 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_062">INES Mapper 062</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2015-04-06T22:53:40Z（rev 4357）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 062</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 062          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ Super 700-in-1
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+   $8000-FFFF:  A~[..pp pppp MPOC CCCC]
+                  [.... ..cc]
+     p = Low bits of PRG Reg
+     P = High bit of PRG Reg
+     c = Low bits of CHR Reg
+     C = High bits of CHR Reg
+     O = PRG Mode
+     M = Mirroring (0=Vert, 1=Horz)
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+ 
+                $8000   $A000   $C000   $E000  
+              +-------------------------------+
+ PRG Mode 0:  |            &lt;$8000&gt;            |
+              +-------------------------------+
+ PRG Mode 1:  |     $8000     |     $8000     |
+              +---------------+---------------+
+ 
+ 
+ CHR Setup:
+ ----------------------------
+   'C' and 'c' select an 8k page @ $0000
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-061.html">≪ 前: INES Mapper 061</a></span><span><a href="../item/mapper__ines-mapper-063.html">次: INES Mapper 063 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

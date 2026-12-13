@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito X1-017 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Taito X1-017</div>
+</header>
+<h1>Taito X1-017 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_X1-017">Taito X1-017</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-23T19:51:43Z（rev 24125）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito X1-017</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>X1-017</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Taito
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=82">5 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>J9100231A, P3-044B, etc
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/hardware__taito-x1-017-pinout.html" title="Taito X1-017 pinout">Taito X1-017 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8Kx3 + 8K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>5K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>2K + 2K + 1K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>2Kx2 + 1Kx4
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="INES Mapper 082">082</a>, <a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="NES 2.0 Mapper 552">552</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=TAITO-X1-017">Taito X1-017</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><br>
+The <b>Taito X1-017</b> is a <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> used in a few of their games. It contains 5 KiB of internal WRAM, which can be battery backed-up.
+</p><p>Comparatively strong pull-downs inside the ASIC mean that there is no functional open bus in games that use this hardware: all reads from locations that would be open bus read back as 0, including disabled RAM and both ASIC and 2A03 registers.
+</p><p>The <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">cartridge connector</a>'s /IRQ line <i>is</i> connected to the mapper IC, but no commercial games used it. It's only recently been reverse-engineered.
+</p><p><a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="NES 2.0 Mapper 552">NES 2.0 Mapper 552</a> represents the actual way the mask ROM is connected and is thus the correct bank order, while <a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="INES Mapper 082">iNES Mapper 082</a> represents the bank order as it was understood before January 2020, when the mapper was reverse-engineered.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$73FF: 5 KiB PRG RAM divided into 3 protection regions</li>
+<li>CPU $8000-$9FFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$07FF (or $1000-$17FF): 2 KB switchable CHR bank</li>
+<li>PPU $0800-$0FFF (or $1800-$1FFF): 2 KB switchable CHR bank</li>
+<li>PPU $1000-$13FF (or $0000-$03FF): 1 KB switchable CHR bank</li>
+<li>PPU $1400-$17FF (or $0400-$07FF): 1 KB switchable CHR bank</li>
+<li>PPU $1800-$1BFF (or $0800-$0BFF): 1 KB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF (or $0C00-$0FFF): 1 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="CHR_bankings_($7EF0-$7EF5)"><span id="CHR_bankings_.28.247EF0-.247EF5.29"></span>CHR bankings ($7EF0-$7EF5)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC CCCc
+|||| ||||
+++++-++++- Set CHR bank
+</pre>
+<p>Each 6 registers affect on:
+</p>
+<ul><li>$7EF0: Switch PPU $0000-$07FF or $1000-$17FF</li>
+<li>$7EF1: Switch PPU $0800-$0FFF or $1800-$1FFF</li>
+<li>$7EF2: Switch PPU $1000-$13FF or $0000-$03FF</li>
+<li>$7EF3: Switch PPU $1400-$17FF or $0400-$07FF</li>
+<li>$7EF4: Switch PPU $1800-$1BFF or $0800-$0BFF</li>
+<li>$7EF5: Switch PPU $1C00-$1FFF or $0C00-$0FFF</li></ul>
+<p>Bit 0 of written bank number is ignored when switching 2K banks ($7EF0, $7EF1), just like other common mappers like <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> and/or <a href="../item/mapper__taito-x1-005.html" title="Taito X1-005">Taito X1-005</a>, for example.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_mode_/_Nametable_arrangement_($7EF6)"><span id="CHR_mode_.2F_Nametable_arrangement_.28.247EF6.29"></span>CHR mode / Nametable arrangement ($7EF6)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxCM
+       ||
+       |+- Nametable arrangement (0: vertical (A11); 1: horizontal (A10))
+       +-- CHR A12 inversion (0: two 2 KiB banks at $0000-$0FFF,
+                                 four 1 KiB banks at $1000-$1FFF;
+                              1: two 2 KiB banks at $1000-$1FFF,
+                                 four 1 KiB banks at $0000-$0FFF)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_RAM_enable_0_($7EF7)"><span id="PRG_RAM_enable_0_.28.247EF7.29"></span>PRG RAM enable 0 ($7EF7)</h3></div>
+<pre>7  bit  0
+---- ----
+RRRR RRRR
+|||| ||||
+++++-++++- Write $CA to enable 2 KiB internal RAM from $6000 to $67FF, write anything else to disable
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_RAM_enable_1_($7EF8)"><span id="PRG_RAM_enable_1_.28.247EF8.29"></span>PRG RAM enable 1 ($7EF8)</h3></div>
+<pre>7  bit  0
+---- ----
+RRRR RRRR
+|||| ||||
+++++-++++- Write $69 to enable 2 KiB internal RAM from $6800 to $6FFF, write anything else to disable
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_RAM_enable_2_($7EF9)"><span id="PRG_RAM_enable_2_.28.247EF9.29"></span>PRG RAM enable 2 ($7EF9)</h3></div>
+<pre>7  bit  0
+---- ----
+RRRR RRRR
+|||| ||||
+++++-++++- Write $84 to enable 1 KiB RAM from $7000 to $73FF, write anything else to disable
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_0/1/2_($7EFA,_$7EFB,_$7EFC)"><span id="PRG_Select_0.2F1.2F2_.28.247EFA.2C_.247EFB.2C_.247EFC.29"></span>PRG Select 0/1/2 ($7EFA, $7EFB, $7EFC)</h3></div>
+<p>Selects the 8 KiB PRG-ROM bank at CPU $8000 ($7EFA), $A000 ($7EFB) or $C000 ($7EFC).
+</p><p><a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="INES Mapper 082">iNES Mapper 082</a>:
+</p>
+<pre>7  bit  0
+---- ----
+xxDC BAxx
+  || |+--- PRG A13
+  || +---- PRG A14
+  |+------ PRG A15
+  +------- PRG A16
+</pre>
+<p><a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="INES Mapper 082">iNES Mapper 082</a> does not support more than 128 KiB of PRG, due to its interpretation of the order of bits in the register. One translation assumes that bit 6 denotes PRG A17, but that bit is not connected to any ASIC pin, and therefore that translation cannot work on real hardware regardless of how the ASIC is connected to ROM.
+</p><p><a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="NES 2.0 Mapper 552">NES 2.0 Mapper 552</a>:
+</p>
+<pre>7  bit  0
+---- ----
+xxAB CDxx
+  || |||+- PRG A18
+  || ||+-- PRG A17
+  || |+--- PRG A16
+  || +---- PRG A15
+  |+------ PRG A14
+  +------- PRG A13
+</pre>
+<p>In other words, <a href="../item/mapper__taito-x1-017.html" class="mw-redirect" title="NES 2.0 Mapper 552">NES 2.0 Mapper 552</a> reflects the fact that the PRG mask ROM address lines A13-A18 are connected in reverse order.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch_($7EFD)"><span id="IRQ_Latch_.28.247EFD.29"></span>IRQ Latch ($7EFD)</h3></div>
+<p>The X1-017's IRQ functionality <b>was not used by the commercial games</b> and only reverse-engineered in January 2020. No emulators support the IRQ as of January 2020.
+</p><p>It effectively only provides the ability to schedule an IRQ up to 4112 cycles in the future, short enough that even a top status bar will require a "spacing" IRQ, and its 16x prescaler is too coarse for close raster effects.
+</p><p>$7EFD is an eight-bit wide register, specifying the reload value for the IRQ. (see below)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Control_($7EFE)"><span id="IRQ_Control_.28.247EFE.29"></span>IRQ Control ($7EFE)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xMIC
+      |||
+      ||+- 1: Enable counting
+      ||   0: Disable counting and reload counter, ([$7EFD]+2)*16 if [$7EFD] is nonzero; 17 if it's zero.
+      |+-- 1: Enable asserting /IRQ, 0: don't.
+      +--- Unknown. Counting only works if this bit is 0.
+</pre>
+<p>The IRQ will count down while counting is enabled. It's possible to generate multiple IRQs in a row by toggling the "I" bit above before acknowledging the interrupt.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Acknowledge_and_reload_($7EFF)"><span id="IRQ_Acknowledge_and_reload_.28.247EFF.29"></span>IRQ Acknowledge and reload ($7EFF)</h3></div>
+<p>Any write to this register will de-assert IRQ and reload the counter.
+</p>
+<ul><li>if [$7EFD] is nonzero, the value reloaded is ([$7EFD]+1)*16.</li>
+<li>if [$7EFD] is zero, the value reloaded is 1.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/mapper__taito-x1-005.html" title="Taito X1-005">Taito X1-005</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>BootGod mentions the RAM protect registers: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=30165#p30165">[1]</a></li>
+<li>Krzysiobal reverse-engineered the IRQ: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=246602#p246602">[2]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__taito-x1-017-pinout.html">Taito X1-017 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__taito-x1-005.html">Taito X1-005</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__taito-x1-005.html">≪ 前: Taito X1-005</a></span><span><a href="../item/mapper__txrom.html">次: TxROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

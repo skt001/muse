@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRQ | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ IRQ</div>
+</header>
+<h1>IRQ <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/IRQ">IRQ</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-06-04T17:00:31Z（rev 21856）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">IRQ</div>
+<h2>説明</h2>
+<p><b>IRQ</b> (interrupt request) is a signal on the NES CPU. It is used to trigger a <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupt</a>.
+</p><p>If the CPU's /IRQ input is 0 at the end of an instruction, then the CPU pushes the program counter and the processor status register, sets the I flag to ignore further IRQs, and the Program Counter takes the value read at $fffe and $ffff.
+</p><p>This behaviour is masked by the CPU's interrupt-disable <a href="../item/misc__status-flags.html" class="mw-redirect" title="Status flag">status flag</a>. The SEI instruction disables IRQs, and the CLI instruction enables them.
+</p><p>/IRQ functions as an open collector input: it is normally 1, but any device on the CPU bus can pull it down to 0.
+An IRQ handler is expected to push any registers it uses, acknowledge the interrupt by writing to a port so that the source no longer forces /IRQ to 0, pull the registers back, and return with RTI.
+</p><p>Therefore if a program uses more than one source of IRQ, the priority between the conflicting interrupts should be handled in software.
+</p><p>Sources of IRQ on a Famicom or NES include
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Source</th>
+<th>Enable</th>
+<th>Disable</th>
+<th>Acknowledge
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">APU DMC</a> finish</td>
+<td>$4010 write with bit 7 = 1</td>
+<td>$4010 write otherwise</td>
+<td>Disable then reenable, or <a href="../item/apu__apu.html" class="mw-redirect" title="APU Status">APU Status</a> ($4015) write
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a></td>
+<td>$4017 write with bits 7-6 = 00</td>
+<td>$4017 write otherwise</td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU Status">APU Status</a> ($4015) read
+</td></tr>
+<tr>
+<td><a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a></td>
+<td>Write to $E001</td>
+<td>Write to $E000</td>
+<td>Disable then reenable
+</td></tr>
+<tr>
+<td><a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a></td>
+<td>Write $80 to $5204</td>
+<td>Write $00 to $5204</td>
+<td>Read $5204
+</td></tr>
+<tr>
+<td><a href="../item/misc__vrc-irq.html" title="VRC IRQ">VRC4/6/7</a></td>
+<td colspan="3">depends on specific IC
+</td></tr>
+<tr>
+<td><a href="../item/mapper__sunsoft-fme-7.html" title="Sunsoft FME-7">FME-7</a></td>
+<td>write $81 to register $D</td>
+<td>write even number to register $D</td>
+<td>write anything to register $D
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-019.html" title="INES Mapper 019">Namco 163</a></td>
+<td>write to $5000 and $5800</td>
+<td>$5800 write with bit 7 = 0</td>
+<td>write to $5000 or $5800
+</td></tr>
+<tr>
+<td><a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a></td>
+<td>Write $02 to $4022</td>
+<td>Write $00 to $4022</td>
+<td>Read $4030
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a></li>
+<li><a href="../item/misc__status-flags.html" title="Status flags">Status flags</a> used to enable/disable IRQs.</li>
+<li><a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">MMC</a>, common source of cartridge IRQs</li>
+<li><a href="../item/programming__nmi.html" title="NMI">NMI</a>, the other interrupt signal on the CPU</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/misc__vrc-irq.html">VRC IRQ</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+<li><a href="../item/mapper__ines-mapper-019.html">INES Mapper 019</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__hyper-shot.html">≪ 前: Hyper Shot</a></span><span><a href="../item/misc__identity-table.html">次: Identity table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

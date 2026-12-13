@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 195 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 195</div>
+</header>
+<h1>INES Mapper 195 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_195">INES Mapper 195</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-26T06:38:14Z（rev 23952）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3_with_CHR_ROM_and_CHR_RAM">Category:MMC3 with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 195</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 195</a> describes Waixing's <b>FS303</b> PCB, which has an MMC3 clone and a GAL that can dynamically change which CHR banks are mapped to RAM. Used by the following games:
+</p>
+<ul><li><i>哥伦布传 - 黄金中文版</i>: Waixing's Chinese translation of Tomy's <i>Columbus - Ougon no Yoake</i>, original release only (PRG-ROM CRC32 0xE4E842D0)</li>
+<li><i>天使之翼 2</i>, <i>足球小将</i>: Waixing's Chinese translation of Tecmo's <i>Captain Tsubasa Vol. II: Super Strike</i></li>
+<li><i>赌神 - Numen Wager</i>, <i>赌王 - Moses Wager</i>, <i>洛克人 X</i>: Waixing's re-release of the Chinese translation of Technos' <i>Sugoro Quest: Dice no Senshi-tachi</i>, originally mapper <a href="../item/mapper__ines-mapper-191.html" title="INES Mapper 191">191</a>.</li></ul>
+<p>A compatible circuit board (with unknown PCB code) adds 4 KiB of non-battery-backed PRG-RAM (recognizable as such in the NES 2.0 header) mapped to CPU $5000-$5FFF:
+</p>
+<ul><li><i>天神之剑</i>: Waixing's Chinese translation of SNK's <i>God Slayer</i>/<i>Crystalis</i>.</li></ul>
+<p><br>
+The games write, via the PPU, to specific CHR banks in order to select both which and how many CHR banks are mapped to RAM instead of ROM. Writes to CHR ROM in multiples of 1 KiB:
+</p>
+<pre>CHRB~[1Z.D L.L.]
+      || | | |
+      |+-|-+-+---------------- Select first bank and size of CHR RAM:
+      || |                      $80 = $28-$2B
+      || |                      $82 = $00-$03
+      || |                      $88 = $4C-$4F
+      || |                      $8A = $64-$67
+      || |                      $C0 = $46-$47
+      || |                      $C2 = $7C-$7D
+      || |                      $C8 = $0A-$0B
+      || |                      $CA = only CHR ROM
+      || +-------------------- If 1, ignore above and always enable CHR ROM / disable CHR RAM
+      |+---------------------- Number of banks of CHR RAM, 0=4KiB, 1=2KiB
+      +----------------------- Must be 1 
+Power-on value: $80
+</pre>
+<p>The PCB mounts 32 KiB of CHR-RAM, although address lines for only 8 KiB are connected. Since CHR A10-A12 are connected to CHR-RAM just as they are connected to CHR-ROM, setting $80 ($28-$2B) will select different 4 KiB of CHR-RAM from setting $88 ($4C-$4F), but the same 4 KiB as setting $82 ($00-$03), because CHR A13 is not connected to CHR-RAM.
+</p><p>Notes:
+</p>
+<ul><li>The more common ROM image of the Chinese translation of <i>Columbus</i> (PRG-ROM CRC32 0xBFF2E9EC) is actually from a 2006 re-release of the game that uses <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">INES Mapper 176</a> instead, recognizable by the values it writes to $A001.</li>
+<li>The common ROM images of the Chinese translation of <i>Captain Tsubasa II</i> have been hacked to work with a fixed setting of $82 ($00-$03) and can be identified by having the bytes at 60 EA EA EA at .NES file offset $41CC.</li>
+<li>The game <i>風雲 - Traitor Legend</i> is commonly set to mapper 195. The ROM images to which this applies (PRG-ROM CRC32 0xA9B36A7D/0xC7E3F93A) are actually from 2005/2006 re-releases of the game that use <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">INES Mapper 176</a>, recognizable by the values they write to $A001. The original 1997 release of the game used <a href="../item/mapper__ines-mapper-074.html" title="INES Mapper 074">INES Mapper 074</a> instead.</li></ul>
+<p>Mappers <a href="../item/mapper__ines-mapper-252.html" title="INES Mapper 252">252</a> and <a href="../item/mapper__ines-mapper-253.html" title="INES Mapper 253">253</a>, also used for Waixing's localizations, are similar but use a VRC4.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html" title="MMC3 with CHR ROM and CHR RAM">MMC3 with CHR ROM and CHR RAM</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=240335#p240335">NewRisingSun's findings</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-191.html">INES Mapper 191</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/mapper__ines-mapper-074.html">INES Mapper 074</a></li>
+<li><a href="../item/mapper__ines-mapper-252.html">INES Mapper 252</a></li>
+<li><a href="../item/mapper__ines-mapper-253.html">INES Mapper 253</a></li>
+<li><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html">MMC3 with CHR ROM and CHR RAM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-194.html">≪ 前: INES Mapper 194</a></span><span><a href="../item/mapper__ines-mapper-196.html">次: INES Mapper 196 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

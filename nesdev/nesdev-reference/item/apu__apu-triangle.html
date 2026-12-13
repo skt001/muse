@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Triangle | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Triangle</div>
+</header>
+<h1>APU Triangle <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Triangle">APU Triangle</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-16T12:57:14Z（rev 24457）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Triangle</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/apu__apu.html" title="APU">NES APU</a> triangle channel</b> generates a pseudo-triangle wave. It has no volume control; the waveform is only either cycling or suspended.
+</p>
+<pre>      <a href="#Linear_counter_control_($4008,_write)">Linear Counter</a>   <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a>
+            |                |
+            v                v
+Timer ---&gt; Gate ----------&gt; Gate ---&gt; <a href="../item/apu__apu.html#Glossary" title="APU">Sequencer</a> ---&gt; (to <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a>)
+</pre>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Linear_counter_control_($4008,_write)"><span id="Linear_counter_control_.28.244008.2C_write.29"></span>Linear counter control ($4008, write)</h3></div>
+<pre>7  bit  0
+---- ----
+CRRR RRRR
+|||| ||||
+|+++-++++- Linear counter reload value
++--------- Linear counter control flag <i>and</i> <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> halt flag
+</pre>
+<p>The <b>linear counter</b> is an extra hardware duration timer that provides higher accuracy than the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a>. It works completely seperately from <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a>.
+</p><p>When the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a> generates the quarter frame clock, these actions occur in order:
+</p>
+<ol><li>If the <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($400B,_write)">linear counter reload flag</a> is set, the counter is reloaded with the counter reload value, otherwise, if the counter is non-zero, it is decremented.</li>
+<li>If the counter control flag (<tt>C</tt> bit) is clear, the reload flag is cleared.</li></ol>
+<p>Note that the counter reload flag is not cleared unless the control flag (<tt>C</tt> bit) is also clear, so when both are already set a value written to $4008 will be reloaded at the next linear counter clock. It's impossible to disable the linear counter alone and clearing the control flag (<tt>C</tt> bit) resumes both <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> <i>and</i> linear counter at the same time. Consequently this means longer <a href="../item/apu__apu-length-counter.html#Length_table" title="APU Length Counter">length counter values</a> are unusable in practice because the maximum duration that the linear counter allows is shorter.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Timer_period_lower_8_bits_($400A,_write)"><span id="Timer_period_lower_8_bits_.28.24400A.2C_write.29"></span>Timer period lower 8 bits ($400A, write)</h3></div>
+<pre>7  bit  0
+---- ----
+TTTT TTTT
+|||| ||||
+++++-++++- Lower 8 bits of timer period value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Length_counter_load_value_and_timer_period_upper_3_bits_($400B,_write)"><span id="Length_counter_load_value_and_timer_period_upper_3_bits_.28.24400B.2C_write.29"></span>Length counter load value and timer period upper 3 bits ($400B, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL LTTT
+|||| ||||
+|||| |+++- Upper 3 bits of timer period value
+++++-+---- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> load value
+</pre>
+<p>Writing to this register sets <a href="#Linear_counter_control_($4008,_write)">linear counter reload flag</a> too.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sequencer_operation">Sequencer operation</h2></div>
+<p>The <a href="../item/apu__apu.html#Glossary" title="APU">sequencer</a> is clocked by a <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> where the period is the 11-bit value (from <a href="#Timer_period_lower_8_bits_($400A,_write)">$400A</a> and <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($400B,_write)">$400B</a>) <i>plus one</i>. Given "<tt>t</tt>" as the timer value, the timer counts <tt>t, t-1, ..., 0, t, t-1, ...</tt>, clocking the waveform generator when it goes <i>from 0 to t</i>.
+</p><p>Unlike the <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse</a> channels, the timer of the triangle channel ticks at the rate of the <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">CPU clock</a> rather than the APU (CPU/2) clock. So given the following:
+</p>
+<ul><li>f<sub>CPU</sub> = the <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">clock rate</a> of the CPU</li>
+<li>tval = the value written to the timer high and low registers</li>
+<li>f = the frequency of the wave generated by this channel</li></ul>
+<p>The following relationships hold:
+</p>
+<ul><li>f = f<sub>CPU</sub> ÷ (32 × (tval + 1))</li>
+<li>tval = f<sub>CPU</sub> ÷ (32 × f) - 1</li></ul>
+<p>Unlike the <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse</a> channels, the triangle channel supports frequencies up to the maximum frequency the <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> will allow and <b>can generate ultrasonic frequency</b> (f<sub>CPU</sub>/32 = 55.9 kHz in NTSC). Due to <a href="../item/apu__apu-mixer.html" title="APU Mixer">external filtering</a>, ultrasonic frequencies are averaged into constant output at roughly half amplitude. A few games "silence" the channel by setting the triangle period to 0, creating a sharp <i>audible pop</i> over the transition.
+</p><p>The sequencer is clocked by the timer as long as <b>both</b> the <a href="#Linear_counter_control_($4008,_write)">linear counter</a> and the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> are <b>nonzero</b>.
+</p><p>The sequencer sends the following looping 32-step sequence of 4-bit values to the <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a>:
+</p>
+<pre>                       
+15, 14, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1,  0
+ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Halting_triangle">Halting triangle</h2></div>
+<p>The triangle channel stops the sequencer <i>only</i> when either the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> or the <a href="#Linear_counter_control_($4008,_write)">linear counter</a> is zero.
+</p>
+<ol><li><b>Write $80 to <a href="#Linear_counter_control_($4008,_write)">$4008</a></b>, which will halt and reload the <a href="#Linear_counter_control_($4008,_write)">linear counter</a> with 0 (which will halt the <a href="../item/apu__apu.html#Glossary" title="APU">sequencer</a> because the counter is 0) at the next frame sequence tick. It can be simply resumed by writing $FF to $4008. Note that when using this method, the linear counter control flag and reload flag should be permanently set.
+<ul><li>Optionally: a write to <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">$4017</a> after the write to <a href="#Linear_counter_control_($4008,_write)">$4008</a> can trigger an immediate frame sequence tick, if the 1/4 frame delay of the frame sequence is undesirable. This has all the other consequences of the frame sequence tick, however.</li></ul></li>
+<li><b>Use <a href="../item/apu__apu.html#Status" title="APU">$4015</a></b> to turn off the channel, which will clear its <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a>. To resume, turn it back on via <a href="../item/apu__apu.html#Status" title="APU">$4015</a>, then write to <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($400B,_write)">$400B</a> to reload the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a>.
+<ul><li>When playing <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM</a> sample, it may be difficult to manipulate a single bit in <a href="../item/apu__apu.html#Status" title="APU">$4015</a> without risking conflict with the <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM</a> control.</li></ul></li>
+<li>Either the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> or <a href="#Linear_counter_control_($4008,_write)">linear counter</a> can be used to automatically halt the triangle after a period of time.
+<ul><li>Unfortunately this is limited to very short durations because the <a href="#Linear_counter_control_($4008,_write)">linear counter</a> can only go as high as 127 <i>quarter</i> frames.</li></ul></li></ol>
+<p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a class="mw-selflink selflink">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-pulse-register-table.html">≪ 前: APU Pulse/Register table</a></span><span><a href="../item/apu__apu-triangle-register-table.html">次: APU Triangle/Register table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

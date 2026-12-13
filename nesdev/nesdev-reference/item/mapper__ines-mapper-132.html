@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 132 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 132</div>
+</header>
+<h1>INES Mapper 132 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_132">INES Mapper 132</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-09-07T01:06:11Z（rev 4967）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 132</div>
+<h2>説明</h2>
+<p>INES Mapper 132 is used to denote three compatible boards used by games from TXC Corporation:
+</p>
+<ul><li>TXC 01-22003-400 PCB: 72 pins with <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a> stun circuit, <a href="../item/hardware__txc-05-00002-010-pinout.html" title="TXC 05-00002-010 pinout">TXC 05-00002-010</a> ASIC, max. 64 KiB PRG-ROM, max. 32 KiB CHR-ROM</li>
+<li>TXC 01-22111-100 PCB: 60 pins, TXC 05-00002-010 ASIC, max. 64 KiB PRG-ROM, max. 32 KiB CHR-ROM</li>
+<li>TXC 01-22270-000 PCB: 60 pins, TXC 05-00002-010 ASIC or 74LS161 latch, max. 64 KiB PRG-ROM, max. 32 KiB CHR-ROM</li></ul>
+<table class="tabular">
+<tbody><tr>
+<th>Title</th>
+<th>Cartridge code</th>
+<th>PRG-ROM</th>
+<th>CHR-ROM</th>
+<th>Notes
+</th></tr>
+<tr>
+<td>棋王 (Qíwáng, Chinese Chess)</td>
+<td>MGC-001</td>
+<td>64 KiB</td>
+<td>32 KiB</td>
+<td>
+</td></tr>
+<tr>
+<td>Creatom</td>
+<td>MGC-003</td>
+<td>64 KiB</td>
+<td>32 KiB</td>
+<td>
+</td></tr>
+<tr>
+<td>小瑪琍 (Xiǎo Mǎlí)</td>
+<td>MGC-005</td>
+<td>16 KiB</td>
+<td>8 KiB</td>
+<td>TXC re-release, no bankswitching or copy-protection. Cartridge label titles it <i>Bingo</i>.
+</td></tr>
+<tr>
+<td>麻将方块 (Mahjong Block)</td>
+<td>MGC-008</td>
+<td>32 KiB</td>
+<td>32 KiB</td>
+<td>TXC re-release
+</td></tr>
+<tr>
+<td>Venice Beach Volley</td>
+<td>MGC-010</td>
+<td>32 KiB</td>
+<td>32 KiB</td>
+<td>TXC re-release
+</td></tr>
+<tr>
+<td>Rad Racket - Deluxe Tennis II</td>
+<td>MGC-011</td>
+<td>32 KiB</td>
+<td>32 KiB</td>
+<td>TXC re-release
+</td></tr></tbody></table>
+<p>Its UNIF board name is <b>UNL-22211</b>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB switchable PRG ROM bank</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mapper 132 uses a custom IC (real number 05-00002-010, often with fake markings) serving as a latch, adder and inverter. There are six registers: "P", "R", and Output (three bits each); "S", inCrement, and and inVert (one bit each).
+</p>
+<pre>Mask: $E100
+ read $4100: [xxxx SRRR]
+              |||| ||||
+              |||| ++++- Copy internal registers 'RRR' and<b> 'S' XOR 'V' </b>to data bus.
+              ++++------ open bus
+Mask: $E103
+ write $4100: If Increment is set, internal register 'RRR' &lt;- 'RRR'+1
+              Otherwise, if Invert is clear, copy internal register 'PPP' to 'RRR'
+                         if Invert is set, copy '~PPP' to 'RRR'
+              'S' is not changed at all.
+ write $4101: [.... ...V] - Invert Mode
+ write $4102: [.... SPPP] - Copy data bus to internal registers 'S' and 'PPP'.
+                            'S' can be read back immediately; 'PPP' must be copied using $4100 first.
+ write $4103: [.... ...C] - Increment Mode
+Mask: $8000
+ write $8000: copy internal register 'RRR' to PRG A15, CHR A14, and CHR A13 banking pins, in order.
+</pre>
+<p>Games will also check the lower three or four bits of $4100 for the correct value after several increment and inversion operations as a copy-protection measure.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="TXC_01-22270-000_PCB_with_74LS161_latch">TXC 01-22270-000 PCB with 74LS161 latch</h2></div>
+<p>Instead of the 05-00002-010 ASIC, the 01-22270-000 PCB variant can also use a simple 74LS161 latch, which would make the board function as <a href="../item/mapper__gxrom.html" class="mw-redirect" title="MHROM">MHROM</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li><i>戰國四川省</i> (Zhànguó Sìchuān Shěng, original version of AVE's <i>Tiles of Fate</i>) is set to Mapper 132 in GoodNES 3.23b. That ROM image is actually a mapper hack with the PRG-ROM code unmodified but the CHR-ROM banks rearranged to work as Mapper 132; the correct mapper is <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">INES Mapper 173</a>. That mapper hack only works on certain emulators' implementation of Mapper 132, not on the above implementation based on studying the circuit board.</li>
+<li>The TXC re-release of <i>小瑪琍</i> (Xiǎo Mǎlí), with cartridge code MGC-005, uses the 01-22111-100 board as well, but since it does not use any bankswitching whatsoever, it can be emulated as mapper 0.</li>
+<li><i>麻将方块 (Mahjong Block)</i> (TXC re-release, headerless CRC32 0ACFC3CD) is commonly set to <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">INES Mapper 173</a>, but since it expects Output bit 1 to select CHR A14, it actually uses INES Mapper 132. Note that the original <i>Super Mega</i> release of the game uses <a href="../item/mapper__ines-mapper-172.html" title="INES Mapper 172">INES Mapper 172</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_Mappers">Similar Mappers</h2></div>
+<ul><li>On games with only 32 KiB PRG-ROM, Mapper 132 is almost identical to <a href="../item/mapper__ines-mapper-136.html" title="INES Mapper 136">INES Mapper 136</a> except in the value read from $4100 due to Mapper 136 having four (28-pin JV001 ASIC) versus Mapper 132 having three adder bits (24-pin 05-00002-010 ASIC).</li>
+<li>On games with only 32 KiB PRG-ROM, <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">INES Mapper 173</a> is similar to Mapper 132 except that CHR A14 is taken from the inverse of the Invert bit rather than Output bit 1.</li>
+<li><a href="../item/mapper__ines-mapper-036.html" title="INES Mapper 036">INES Mapper 036</a> is somewhat similar, using the same 05-00002-010 ASIC. It utilizes CPU bits 4 and 5 instead of 2 for PRG-ROM banking and moves CHR-ROM banking to a separate data latch.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=15961&amp;p=213362#p213362">PCB images </a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/hardware__txc-05-00002-010-pinout.html">TXC 05-00002-010 pinout</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-173.html">INES Mapper 173</a></li>
+<li><a href="../item/mapper__ines-mapper-172.html">INES Mapper 172</a></li>
+<li><a href="../item/mapper__ines-mapper-136.html">INES Mapper 136</a></li>
+<li><a href="../item/mapper__ines-mapper-036.html">INES Mapper 036</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-131.html">≪ 前: INES Mapper 131</a></span><span><a href="../item/mapper__ines-mapper-133.html">次: INES Mapper 133 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 409 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 409</div>
+</header>
+<h1>NES 2.0 Mapper 409 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_409">NES 2.0 Mapper 409</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-01-17T21:27:53Z（rev 20235）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 409</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 409</b> denotes the <b>retroUSB DPCMcart</b> circuit board, used for the <a rel="nofollow" class="external text" href="https://sergioelisondo.bandcamp.com/album/a-winner-is-you">homebrew music cartridge "A Winner is You"</a> released by <a rel="nofollow" class="external text" href="https://retrousb.com/product_info.php?cPath=36&amp;products_id=143">retroUSB.</a>. It is basically an extremely oversized version of <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a> that latches twelve bits of the address, rather than the data, bus for selecting banks from a 64 MiB PRG address space.
+</p><p>Despite being called "DPCMcart", it cannot actually bank DPCM samples because of its fixed bank. Instead, <i>A Winner is You</i> uses the large ROM for PCM sample storage, played back with timed CPU code.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$BFFF: 16 KiB PRG bank, switchable</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG bank, fixed to last bank</li>
+<li>PPU $0000-$1FFF. 8 KiB CHR RAM, unbanked</li>
+<li>Mirroring: Hard-wired</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Address_Latch_($C000-$CFFF,_write)"><span id="Address_Latch_.28.24C000-.24CFFF.2C_write.29"></span>Address Latch ($C000-$CFFF, write)</h2></div>
+<pre>Register Mask: $8000 ?
+   Value Mask: $0FFF
+</pre>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  1... BBBB BBBB BBBB
+       ++++-++++-++++- Selects bank via PRG A25..A14 at CPU $8000-BFFF (CPU A14=0)
+</pre>
+<p>This register may respond to all of $8000-FFFF, but it is unknown whether it does. <i>A Winner is You</i> only uses the $C000-CFFF range.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<ul><li><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=15188">https://forums.nesdev.org/viewtopic.php?t=15188</a></li>
+<li><a rel="nofollow" class="external free" href="https://web.archive.org/web/20191024003230/nintendoage.com/forum/messageview.cfm?catid=34&amp;threadid=160050">https://web.archive.org/web/20191024003230/nintendoage.com/forum/messageview.cfm?catid=34&amp;threadid=160050</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-408.html">≪ 前: NES 2.0 Mapper 408</a></span><span><a href="../item/mapper__nes-2-0-mapper-410.html">次: NES 2.0 Mapper 410 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

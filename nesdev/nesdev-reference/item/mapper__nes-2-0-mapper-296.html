@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 296 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 296</div>
+</header>
+<h1>NES 2.0 Mapper 296 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_296">NES 2.0 Mapper 296</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-05-18T08:55:16Z（rev 23820）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multi-ASIC_mappers">Category:Multi-ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:VTxx_mappers">Category:VTxx mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 296</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper is used for consoles using VT3x hardware, which is mostly compatible hardware to the earlier <a href="../item/misc__vtxx.html" title="VTxx">VT0x and VT1x</a> consoles, but adds an outer bank register and extended support for legacy mappers. While the original OneBus hardware only has MMC3-compatible registers, this type can directly emulate CNROM, UNROM and MMC1 behavior as well.
+</p><p>A non-exhaustive list of notable consoles using this mapper:
+</p>
+<ul><li><i>FC Pocket RS-20</i></li>
+<li><i>dreamGEAR My Arcade Gamer V</i></li>
+<li><i>Retro Station NX-85</i></li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banking_registers">Banking registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mapper_Configuration_Register_($411D,_write)"><span id="Mapper_Configuration_Register_.28.24411D.2C_write.29"></span>Mapper Configuration Register ($411D, write)</h2></div>
+<pre>7654 3210
+---------
+.... .CMM
+      |++- Select legacy mapper to emulate in the $8000-$FFFF range
+      |     0: MMC3
+      |     1: MMC1
+      |     2: UNROM
+      |     3: CNROM
+      +--- Select CHR memory type
+            0: CHR-ROM (banked)
+            1: CHR-RAM (unbanked)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Encryption_Control_($411E,_write)"><span id="Encryption_Control_.28.24411E.2C_write.29"></span>Encryption Control ($411E, write)</h2></div>
+<pre>7654 3210
+---------
+cc.. .C.C
+||    +-+- 00: Disable CPU opcode encryption after the next JMP instruction
+||         11: Enable CPU opcode encryption after the next JMP instruction
+++-------- 00: Disable CHR data encryption
+           11: Enable CHR data encryption
+</pre>
+<ul><li>When CPU encryption is active, CPU opcode bytes only are XORed with $A1.</li>
+<li>When CHR data encryption is active, CHR data bytes' bits 0 and 4, 1 and 2, 3 and 7, and 5 and 6 are swapped.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($412C)"><span id="Outer_Bank_Register_.28.24412C.29"></span>Outer Bank Register ($412C)</h2></div>
+<pre>7654 3210
+---------
+.... cpCP
+     |||+- PRG A25 (32 MiB)
+     ||+-- CHR A25 (32 MiB)
+     |+--- PRG A26 (64 MiB)
+     +---- CHR A26 (64 MiB)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_2_($412E)"><span id="Outer_Bank_Register_2_.28.24412E.29"></span>Outer Bank Register 2 ($412E)</h2></div>
+<pre>7654 3210
+---------
+.... ...B
+        +- PRG/CHR A27 (128 MiB)
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Two-channel_PCM_expansion_sound">Two-channel PCM expansion sound</h1></div>
+<p>Expansion sound involves two simultaneous linear 8 bit unsigned PCM channels which just keep playing from their current address until byte $FF is encountered. Note that the address (excluding bits 0-5) is programmed directly and not relative to other bankswitching registers except the 32 MiB outer bank. The playback rate is set using the normal <a href="../item/apu__apu-dmc.html" title="APU DMC">$4010 register</a> bits 0-3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Select_channel_0_and_set_volume_($4031,_write),_Select_channel_1_and_set_volume_($4032,_write)"><span id="Select_channel_0_and_set_volume_.28.244031.2C_write.29.2C_Select_channel_1_and_set_volume_.28.244032.2C_write.29"></span>Select channel 0 and set volume ($4031, write), Select channel 1 and set volume ($4032, write)</h2></div>
+<p>Selects the channel to which the next writes to $4012, $4035 and $4036 will apply, and sets its linear volume (0-255).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Expansion_sound_and_channel_enable_($4033,_write)"><span id="Expansion_sound_and_channel_enable_.28.244033.2C_write.29"></span>Expansion sound and channel enable ($4033, write)</h2></div>
+<pre>7654 3210
+---------
+E..0 1...
+|  | +---- 1=Enable channel 1
+|  +------ 1=Enable channel 0
++--------- 1=Enable expansion sound
+</pre>
+<p>Note that the order of the channel bits is reversed from $4014 (see below).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Select_playback_address_bits_6-13_($4012),_bits_14-20_($4035),_bits_21-28_($4036)"><span id="Select_playback_address_bits_6-13_.28.244012.29.2C_bits_14-20_.28.244035.29.2C_bits_21-28_.28.244036.29"></span>Select playback address bits 6-13 ($4012), bits 14-20 ($4035), bits 21-28 ($4036)</h2></div>
+<p>These registers can only be accessed if expansion sound is enabled (via $4033 bit 7, otherwise it $4012 will go to the regular DPCM channel register), and if the selected channel has been <i>disabled</i> via the respective bit in $4033, otherwise the write will be ignored.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Channel_status_($4014,_read)"><span id="Channel_status_.28.244014.2C_read.29"></span>Channel status ($4014, read)</h2></div>
+<pre>7654 3210
+---------
+.... ..10
+       |+- 1=Channel 0 still playing
+       +-- 1=Channel 1 still playing
+</pre>
+<p>These bits can be used to detect when a sample has finished playing (having encountered byte $FF) in order to restart it. Once a sample has finished playing, these bits return zero, and the channels are no longer enabled. Note that the <i>FC Pocket RS-20</i> menu apparently confuses the two channel bits and continuously writes to restart the background music, which however does not actually occur because the hardware blocks accesss to the playback address registers while the sample is still playing.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Palette">Palette</h1></div>
+<p>While the original <a href="../item/misc__vt03-enhanced-palette.html" title="VT03+ Enhanced Palette">VT03+ Enhanced Palette</a> uses four bits each for hue, saturation and luminance, the VT3x 12-bit palette simply directly encodes 4-bit RGB values:
+</p>
+<pre>BA98 7654 3210
+--------------
+BBBB GGGG RRRR
+|||| |||| ++++- Red level (0-15)
+|||| ++++------ Green level (0-15)
+++++----------- Blue level (0-15)
+</pre>
+<p>The <i>dreamGEAR My Arcade Gamer V</i> ROM contains a few games that were previously published on VT03 ROMs. When converting these games to VT3x, the developers apparently forgot to change a few colors to the new format, resulting in some elements using strange color combinations even on real hardware (e.g. the waterfall in Curly Monkey).
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__vtxx.html">VTxx</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/misc__vt03-enhanced-palette.html">VT03+ Enhanced Palette</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-295.html">≪ 前: NES 2.0 Mapper 295</a></span><span><a href="../item/mapper__nes-2-0-mapper-297.html">次: NES 2.0 Mapper 297 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

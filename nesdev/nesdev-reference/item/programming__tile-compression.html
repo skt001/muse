@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile compression | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Tile compression</div>
+</header>
+<h1>Tile compression <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Tile_compression">Tile compression</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-28T18:06:51Z（rev 24324）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Tile compression</div>
+<h2>説明</h2>
+<p><b>Tile compression</b> refers to techniques that allow fitting more graphics data into a smaller space.
+Programs using <a href="../item/misc__chr-rom-vs-chr-ram.html" title="CHR ROM vs. CHR RAM">CHR ROM</a> cannot use compressed tiles, as their tile data must be stored in the PPU's native format.
+But programs using CHR RAM can process tile data while copying it from PRG ROM to CHR RAM, and this processing allows storing more tiles in the same space.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Run-length_encoding"><span id="RLE">Run-length encoding</span></h2></div>
+<p><a href="https://en.wikipedia.org/wiki/Run-length_encoding" class="extiw" title="wikipedia:Run-length encoding">Run-length encoding</a> transforms runs of identical bytes into a shorter sequence of bytes that specifies the length of the run.
+</p><p>In NES tile data, byte-level run-length encoding works well when a row of 8 pixels in a tile is identical to the row above it.
+It also works well for <a href="../item/ppu__ppu-nametables.html" class="mw-redirect" title="Nametable">nametable</a> data because a horizontal run of blank tiles becomes a single tile.
+</p><p>Pixel-level run-length encoding is much slower but can achieve impressive results within a tile.
+</p><p>There are several different RLE data formats.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PCX">PCX</h3></div>
+<p>The <a href="https://en.wikipedia.org/wiki/PCX" class="extiw" title="wikipedia:PCX">PCX</a> image format became popular on PC.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-BF</td>
+<td>Write this byte to the output.
+</td></tr>
+<tr>
+<td>C0-FF</td>
+<td>Read another byte, and write it to the output <i>n</i> - 192 times.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="PackBits">PackBits</h3></div>
+<p>The <a href="https://en.wikipedia.org/wiki/PackBits" class="extiw" title="wikipedia:PackBits">PackBits</a> format was invented by Apple for MacPaint.
+It is also used in TIFF files and a few homebrew releases by <a href="https://www.nesdev.org/wiki/User:Tepples" title="User:Tepples">Damian Yerrick</a>.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-7F</td>
+<td>Copy <i>n</i> + 1 bytes from input to output.
+</td></tr>
+<tr>
+<td>80</td>
+<td>No operation
+</td></tr>
+<tr>
+<td>81-FF</td>
+<td>Read another byte, and write it to the output 257 - <i>n</i> times.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Konami_RLE">Konami RLE</h3></div>
+<p>This format is used in the U.S. version of <i>Contra</i>, and the Japanese version of <i>Simon's Quest</i>.
+It can be decoded and encoded with the Python program <a rel="nofollow" class="external text" href="https://www.romhacking.net/utilities/554/">GraveyardDuck</a>.
+Compression ratio is more or less identical to PackBits.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-80</td>
+<td>Read another byte, and write it to the output <i>n</i> times.
+</td></tr>
+<tr>
+<td>81-FE</td>
+<td>Copy <i>n</i> - 128 bytes from input to output.
+</td></tr>
+<tr>
+<td>FF</td>
+<td>End of compressed data.
+</td></tr></tbody></table>
+<p><i>Blades of Steel</i> uses a subset of this format reserving a special value for jumping to a new PPU address. See: <a rel="nofollow" class="external text" href="https://datacrystal.romhacking.net/wiki/Blades_of_Steel:ROM_map">Blades of Steel DataCrystal reference</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bakutoushi_Patton-kun_RLE">Bakutoushi Patton-kun RLE</h3></div>
+<p>This format is used in <i>Bakutoushi Patton-kun</i> for CHR and PRG files loaded from disk. It can be decoded with the C and Python programs found <a rel="nofollow" class="external text" href="https://www.romhacking.net/forum/index.php?msg=466349">here</a>.
+</p><p>The bit-fields and terminator value were likely chosen based on frequency analysis of the source data. 
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>000nnnnn</td>
+<td>Copy <i>n</i> + 1 bytes to the output.
+</td></tr>
+<tr>
+<td>CCCnnnnn</td>
+<td>If <i>C</i> &gt;= 3, copy <i>C</i> + 1 bytes to the output <i>n</i> + 1 times. Otherwise, copy <i>C</i> bytes to the output <i>n</i> + 1 times.
+</td></tr>
+<tr>
+<td>101xxxxx</td>
+<td>End of compressed data.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="GBA_RLUnComp">GBA RLUnComp</h3></div>
+<p>The BIOS of the Game Boy Advance and Nintendo DS contains a decompressor for an RLE format very similar to PackBits and Konami.
+As described in <a rel="nofollow" class="external text" href="http://problemkaputt.de/gbatek.htm#biosdecompressionfunctions">GBATEK</a>, it has a 4-byte size header followed by this:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-7F</td>
+<td>Copy <i>n</i> + 1 bytes from input to output.
+</td></tr>
+<tr>
+<td>80-FF</td>
+<td>Read one byte from input and write it to output <i>n</i> - 125 times.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="PB53">PB53</h3></div>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:PB53_illustrated.png">File:PB53 illustrated.png</a>] Example of a tile encoded with PB53</p>
+<p>This codec was conceived by Damian Yerrick as an alternative to PackBits for the <a href="../item/misc__action-53.html" title="Action 53">Action 53</a> multicart, and a Python packer and 6502 unpacker are included in the Action 53 menu distribution.
+Unlike freeform RLE formats such as Konami and PackBits, PB53 operates on 16-byte units, making it easy to divide the decompressed data into fixed-size packets to be sent to the PPU during vblank while rendering is turned on.
+Like <a href="https://en.wikipedia.org/wiki/LZSS" class="extiw" title="wikipedia:LZSS">LZSS</a>, PB53 uses <a href="https://en.wikipedia.org/wiki/unary_coding" class="extiw" title="wikipedia:unary coding">unary coding</a> on the lengths of literal runs to save on overhead from switching between literal and run modes.
+This means that like LZSS, it has a worst case expansion of 12.5%, but it works fairly well on real tile data and OK on nametable data, which have shorter runs than the high-resolution files for which PackBits was designed.
+It also has a special mode to accommodate the layout of Shiru's NROM games <i>LAN Master</i>, <i>Lawn Mower</i>, and <i>Chase</i>, which have many identical tiles between the two pattern tables to allow tile animation.
+</p><p>Each tile consists of several 8-byte planes, two planes in the NES implementation.
+For the first plane in a tile:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-7F</td>
+<td>PB8: After this control byte, copy the following byte from input to output. Then, for each bit in the control byte from 6 to 0, if the bit is 1, repeat the previous byte; otherwise, copy another byte from the input. This is somewhat similar to how control bytes are formatted in LZSS.
+</td></tr>
+<tr>
+<td>80</td>
+<td>Write eight $00 bytes.
+</td></tr>
+<tr>
+<td>81</td>
+<td>Write eight $FF bytes.
+</td></tr>
+<tr>
+<td>82</td>
+<td>Copy one tile (16 bytes) starting one tile back. (Used for a repeated tile, such as the unused tiles in many games.)
+</td></tr>
+<tr>
+<td>83</td>
+<td>Copy one tile starting one segment back, usually 4096 bytes. (Used for pattern tables that share tiles, as seen in several Shiru games. The decoder switches between two instances one segment apart, each with its own input stream and output buffer.)
+</td></tr>
+<tr>
+<td>84</td>
+<td>Write sixteen $00 bytes. (Solid color 0)
+</td></tr>
+<tr>
+<td>85</td>
+<td>Write eight $FF bytes then eight $00 bytes. (Solid color 1)
+</td></tr>
+<tr>
+<td>86</td>
+<td>Write eight $00 bytes then eight $FF bytes. (Solid color 2)
+</td></tr>
+<tr>
+<td>87</td>
+<td>Write sixteen $FF bytes. (Solid color 3)
+</td></tr></tbody></table>
+<p>For other planes:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-81</td>
+<td>Same as first plane
+</td></tr>
+<tr>
+<td>82</td>
+<td>Copy previous 8 bytes. (Used for 1-bit tiles with colors 0 and 3.)
+</td></tr>
+<tr>
+<td>83</td>
+<td>Copy previous 8 bytes, bit-inverted. (Used for 1-bit tiles with colors 1 and 2.)
+</td></tr></tbody></table>
+<p>PB8 is the same as PB53 except that bit 7 of the control byte is not special: it still means repeat the previous byte.
+It is used in all three of Retrotainment's <i>Haunted</i> games, as well as <i>Full Quiet</i>, <i>Garbage Pail Kids: Mad Mike and the Quest for Stale Gum</i>, the <i>Cease &amp; Desist</i> demo, and the title screen of <i>Xcavator</i>.
+From <a rel="nofollow" class="external text" href="https://github.com/LIJI32/SameBoy/commit/4504de828a188b520a324687a1181af6c45a7e3a">July 2019</a> to <a rel="nofollow" class="external text" href="https://github.com/LIJI32/SameBoy/commit/cb738190be6abca03d1cd3265440908107168a47">May 2020</a>, the workalike boot ROM included with the Game Boy Color emulator SameBoy used PB8 for the emulator's logo.
+</p><p>PB16 is similar to PB8 with one change: each 1 bit means a repeat of the value two bytes back. (Bit 7 is not special, unlike in PB53.)
+This distance of two bytes is better for Game Boy and Super NES tile data and Super NES tile maps.
+It is used in the Game Boy ports of 240p Test Suite and <i>Magic Floor</i>.
+</p><p>PB8 and PB16 inspired the creation of PB12 for the SameBoy emulator's boot ROM.
+So-called "PB12" by NieDzejkob (Jakub Kądziołka) is tuned to the statistics of the 3-color antialiased version of the SameBoy logo.
+Control bytes are interleaved with literal bytes.
+Control byte 00000001 is a terminator and thus must not occur in the byte stream.
+Otherwise, each 2 or 4 bits of the control correspond to a 4-bit word.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00</td>
+<td>copy next byte from input
+</td></tr>
+<tr>
+<td>0100</td>
+<td>Copy 1 byte back, ORed with the same byte shifted left 1
+</td></tr>
+<tr>
+<td>0101</td>
+<td>Copy 1 byte back, ANDed with the same byte shifted left 1
+</td></tr>
+<tr>
+<td>0110</td>
+<td>Copy 1 byte back, ORed with the same byte shifted right 1
+</td></tr>
+<tr>
+<td>0111</td>
+<td>Copy 1 byte back, ANDed with the same byte shifted left 1
+</td></tr>
+<tr>
+<td>10</td>
+<td>Copy 2 bytes back
+</td></tr>
+<tr>
+<td>11</td>
+<td>Copy 1 byte back
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="RLEINC">RLEINC</h3></div>
+<p>This RLE variant was used by Joel Yliluoma in the Simon's Quest retranslation project.
+It is very efficient when compressing nametables, which often contain redundancy in more complex forms than simple runs of repeating bytes.
+Examples include brick walls, which repeat two tiles, and complex graphics that is formed from an ascending series of successive tiles.
+For bitmap compression, it is slightly inferior to simpler RLE methods.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00–3F</td>
+<td>LIT: Copy (n+1) bytes from input to output <i>backwards</i>
+</td></tr>
+<tr>
+<td>40</td>
+<td>END: End of stream
+</td></tr>
+<tr>
+<td>41–7F</td>
+<td>SEQ: Read next byte b. Put b, (n−0x3F) times; add 1 to b after each iteration
+</td></tr>
+<tr>
+<td>80–9F</td>
+<td>DBL: Read next byte b1, and next byte b2. Put b1, (n−0x7D) times; swap b2 and b1 after each iteration
+</td></tr>
+<tr>
+<td>A0–FF</td>
+<td>RUN: Read byte b. Put b, (0x101−n) times.
+</td></tr></tbody></table>
+<p>A compressor for this scheme can be found at <a rel="nofollow" class="external free" href="http://bisqwit.iki.fi/src/nes-ppu_rleinc_compress.php.txt">http://bisqwit.iki.fi/src/nes-ppu_rleinc_compress.php.txt</a> (PHP),
+and a decompressor at <a rel="nofollow" class="external free" href="http://bisqwit.iki.fi/src/nes-ppu_rleinc_v2b.inc">http://bisqwit.iki.fi/src/nes-ppu_rleinc_v2b.inc</a> (CA65).
+</p><p>JRoatch made <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=161617#p161617">PBJ</a>, which adds the PB8 mode from PB53 and a common-byte mode to a modified RLEINC.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bit-based_RLE">Bit-based RLE</h3></div>
+<p>Most RLE schemes deal with whole bytes. There are also schemes where the compressed data forms a bitstream, that contains integers of different bit widths.
+</p><p>When compressing the combined tile graphics of Super Mario Bros. and Kirby's Adventure, a simple reference RLE algorithm (PackBits) gets a 12% reduction in data size.
+However, if the algorithm is modified as indicated below, a 21% reduction is achieved. For comparison, the graphics specialized algorithm in PB53 achieves 25% for that data set. Tokumaru compression manages to reduce the data by 41%.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Bit sequence</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>0000</td>
+<td>End of stream.
+</td></tr>
+<tr>
+<td>0nnn</td>
+<td>Copy the next n×8 bits, i.e. <i>n</i> bytes, to the output.
+</td></tr>
+<tr>
+<td>1nnn</td>
+<td>Read the next 8 bits, and output this byte n+2 times.
+</td></tr></tbody></table>
+<p>A possible reason why bit-based compression methods are not popular on the NES is that bit-shifts are cumbersome and slow with the 6502 CPU, as it can only shift one bit at a time.
+The above algorithm is still relatively simple to implement, as it operates on units of 4 bits for the input and full bytes for the output.
+Coincidentally, it also produced the best compression out of all bit-based RLE algorithms that were brute-force-tested for that dataset.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="NES_Stripe_Image_RLE">NES Stripe Image RLE</h3></div>
+<p>A RLE format mostly used by Nintendo for use in their Arcade ports as well as their Mario games, Also used in some homebrew games!
+</p><p>Format: dest, len, data, [dest, len, data, ]* end
+</p><p>dest: PPU destination address (2 bytes, big endian), to be written to $2006
+</p><p>len: Length (Byte) of PPU Buffer Data:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Length Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-3F</td>
+<td>Literal to right: Copy <i>n</i> + 1 bytes to video memory addresses increasing by 1
+</td></tr>
+<tr>
+<td>40-7F</td>
+<td>Run to right: Copy one byte <i>n</i> - 63 times to video memory addresses increasing by 1
+</td></tr>
+<tr>
+<td>80-BF</td>
+<td>Literal down: Copy <i>n</i> - 127 bytes to video memory addresses increasing by 32
+</td></tr>
+<tr>
+<td>C0-FF</td>
+<td>Run down: Copy one byte <i>n</i> - 191 times to video memory addresses increasing by 32
+</td></tr></tbody></table>
+<p>data: PPU Data to display
+</p><p>end: End of Data marker. Early games use $00; later games (particularly those with CHR RAM) may use any value with bit 7 set ($80-$FF) to allow writing to the first 16 tiles of video memory.
+</p><p>The FDS BIOS provides a routine to decode a <a href="../item/misc__fds-bios.html#VRAM_transfer_structure" title="FDS BIOS">variant</a> of this format with support for callable substructures.
+</p><p>See also <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=22&amp;t=15440">Popslide</a>, a video memory update buffer framework using the NES stripe image RLE format.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SNES_Stripe_Image_RLE">SNES Stripe Image RLE</h3></div>
+<p>Same RLE format used by Nintendo as above, but for SNES.
+</p><p>Format: dest, len, data, end
+</p><p>dest: PPU Destination: $2116 and $2117
+</p><p>len: Length (Word) of PPU Buffer Data:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Length Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>0000-3FFF</td>
+<td>Copy <i>n</i> + 1 bytes to PPU buffer
+</td></tr>
+<tr>
+<td>4000-7FFF</td>
+<td>Copy <i>n</i> + 1 bytes to PPU buffer, with RLE
+</td></tr>
+<tr>
+<td>8000-BFFF</td>
+<td>Copy <i>n</i> + 1 bytes to PPU buffer, increment 32 bytes
+</td></tr>
+<tr>
+<td>C000-FFFF</td>
+<td>Copy <i>n</i> + 1 bytes to PPU buffer, with RLE, increment 32 bytes
+</td></tr></tbody></table>
+<p>data: PPU Data to display in 2-byte increments (or word increments)
+</p><p>end: Unlike the NES version, the end byte is $FF or $FFFF.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Game_Boy_Printer">Game Boy Printer</h3></div>
+<p>This is an algorithm used by the <a href="https://en.wikipedia.org/wiki/Game_Boy_Printer" class="extiw" title="wikipedia:Game Boy Printer">Game Boy Printer</a> accessory that allows for combining runs and raw bytes.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00-7F</td>
+<td>Copy <i>n</i> + 1 bytes from input to output.
+</td></tr>
+<tr>
+<td>80-FF</td>
+<td>Read another byte, and write it to the output <i>n</i> - 126 times.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Pixel_based">Pixel based</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Codemasters">Codemasters</h3></div>
+<p>This is a Markov chain (predictive) algorithm that packs predictions in varying number of bits.
+It works on packets measured in whole tiles, and compresses mostly pixel by pixel, making it slow.
+<a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=48658#p48658">Explained on forum</a>.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Tokumaru"><span id="Tokumaru">Tokumaru</span></h4></div>
+<p>Tokumaru discovered an improvement to the way the frequency tables are changed in Codemasters algorithm,
+and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=54230#p54230">released</a> the compressor and decompressor as open source.
+And open-source rewrite of the encoder and decoder with slightly better
+performance can be downloaded at: <a rel="nofollow" class="external free" href="http://bisqwit.iki.fi/source/tokumaru.html">http://bisqwit.iki.fi/source/tokumaru.html</a>
+</p><p>The compressed data begins with a byte that tells how many tiles it encodes. 256 is maximum.
+Technically this byte can be ignored, if you already know how many tiles you are going to decode.
+</p><p>After the byte, any number of blocks follows. Each block begins with a <i>color description table</i>.
+This table tells how to encode transitions between colors in tiles belonging to this block.
+</p><p>There are four elements in this table, from 3 to 0, for color <i>n</i>.
+Each element begins with a two-bit integer <i>ncolors[n]</i>,
+that tells how many different colors that may follow a pixel of this particular color.
+After the number of colors, comes a pivot color <i>a</i> that is encoded as follows:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Applicable when</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>nothing</td>
+<td><i>ncolors[n]=0</i></td>
+<td>No pivot color
+</td></tr>
+<tr>
+<td>1 bit: 0</td>
+<td><i>ncolors[n]&gt;0</i></td>
+<td>Pivot color <i>a</i> is 1 if <i>n &lt; 1</i>, 0 otherwise.
+</td></tr>
+<tr>
+<td>2 bits: 10</td>
+<td><i>ncolors[n]&gt;0</i></td>
+<td>Pivot color <i>a</i> is 2 if <i>n &lt; 2</i>, 1 otherwise.
+</td></tr>
+<tr>
+<td>2 bits: 11</td>
+<td><i>ncolors[n]&gt;0</i></td>
+<td>Pivot color <i>a</i> is 3 if <i>n &lt; 3</i>, 2 otherwise.
+</td></tr></tbody></table>
+<p>The table of transition colors is then calculated using <i>n</i>, <i>a</i>, and the number of colors <i>ncolors[n]</i>.
+First, two other colors <i>b</i> and <i>c</i> are calculated. They are the first color indexes that are neither <i>n</i> nor <i>a</i>.
+E.g. if <i>a=2</i> and <i>n=1</i>, <i>b</i> and <i>c</i> become 0 and 3 respectively.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>When <i>ncolors[n]</i> is</th>
+<th>Table of possible transition colors <i>next[n]</i> is
+</th></tr>
+<tr>
+<td>0</td>
+<td>[]
+</td></tr>
+<tr>
+<td>1</td>
+<td>[a]
+</td></tr>
+<tr>
+<td>2</td>
+<td>[b,c]
+</td></tr>
+<tr>
+<td>3</td>
+<td>[a,b,c]
+</td></tr></tbody></table>
+<p>For compression purposes, ideally <i>ncolors[n]</i> should be chosen to be the numbers of distinct colors
+that actually can follow the color <i>n</i>, based on measuring the tile data, and, if <i>ncolors[n]=3</i>,
+the pivot color <i>a</i> should be the color that is transitioned into most often from color <i>n</i>.
+This transition in tile data will be encoded in two bits, while the other transitions
+are encoded in three bits. For other values of <i>ncolors[n]</i>, the choice of pivot color
+is mandated by the actual possible colors.
+</p><p>After the <i>color description table</i>, comes <i>tile data</i> encoding 16 bytes, or 8×8 pixels.
+Each tile is comprised of eight <i>rows</i> of pixels.
+Each pixel row begins with 1 bit, that tells whether the row is to be copied.
+If the bit is set, the previously decoded row is duplicated,
+and no other data is encoded for this pixel row.
+At the start of the block, the "previously decoded row" is assumed to contain zero bytes.
+The previous row is not reset between different tiles, unless a new block begins.
+If the bit was clear, eight pixels follow for <i>x</i> coordinates 0 to 7.
+Each pixel is encoded as follows, depending on the color <i>c</i> of the previous pixel:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Applicable when</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>2 bits</td>
+<td><i>x = 0</i></td>
+<td>The color of the first pixel <i>c</i> is encoded as a 2-bit integer.
+</td></tr>
+<tr>
+<td>nothing</td>
+<td><i>ncolors[c]=0</i></td>
+<td><i>c</i> does not change, and nothing is encoded.
+</td></tr>
+<tr>
+<td>1 bit: 1</td>
+<td><i>ncolors[c]&gt;0</i></td>
+<td><i>c</i> does not change from previous pixel.
+</td></tr>
+<tr>
+<td>1 bit: 0</td>
+<td><i>ncolors[c]=1</i></td>
+<td><i>c</i> becomes <i>next[c][0]</i>.
+</td></tr>
+<tr>
+<td>2 bits: 00</td>
+<td><i>ncolors[c]&gt;1</i></td>
+<td><i>c</i> becomes <i>next[c][0]</i>.
+</td></tr>
+<tr>
+<td>2 bits: 01</td>
+<td><i>ncolors[c]=2</i></td>
+<td><i>c</i> becomes <i>next[c][1]</i>.
+</td></tr>
+<tr>
+<td>3 bits: 010</td>
+<td><i>ncolors[c]=3</i></td>
+<td><i>c</i> becomes <i>next[c][1]</i>.
+</td></tr>
+<tr>
+<td>3 bits: 011</td>
+<td><i>ncolors[c]=3</i></td>
+<td><i>c</i> becomes <i>next[c][2]</i>.
+</td></tr></tbody></table>
+<p>After each full tile, if there are still remaining tiles
+to be decoded, comes one bit that tells what comes next.
+Value 1 means a new block start, with a new <i>color description table</i>. Value 0 means that more <i>tile data</i> will follow.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Common_byte">Common byte</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Oracle_common_byte">Oracle common byte</h3></div>
+<p>This codec, used in <i>The Legend of Zelda: Oracle of Seasons</i> and <i>The Legend of Zelda: Oracle of Ages</i> according to <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=130355#p130355">Dwedit</a>, is roughly comparable to RLE in complexity.
+For each 16-byte block, the compressor determines the most common byte in that block.
+The compressed data for each block starts with a 2-byte mask, then the most common byte, then other bytes in order that aren't the most common.
+</p><p>To decode a block: First read the two-byte mask. If the entire mask is zero, set the bit corresponding to the first byte to true. Then read the most common byte.
+For each bit in the mask, if the bit is 1, write the most common byte to output; otherwise, copy one byte.
+</p><p>Maximum expansion is 12.5% for any block that has 16 different bytes in it: two bytes of mask and 16 bytes of data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="LZSS">LZSS</h2></div>
+<p>A lot of games on platforms after the NES use <a href="https://en.wikipedia.org/wiki/LZ77" class="extiw" title="wikipedia:LZ77">LZ77</a> family compression methods such as <a href="https://en.wikipedia.org/wiki/LZSS" class="extiw" title="wikipedia:LZSS">LZSS</a>, which generalizes run-length encoding to allow copying data from several bytes ago, not just the previous byte.
+Few NES games use LZ77 because the NES's limited work RAM and limited access to video memory make it difficult to resolve back references.
+(Fewer still use LZW or any other LZ78-based method because of patents that subsisted through the NES, Super NES, and Nintendo 64 eras.)
+</p><p>In LZSS, the mask contains 8 commands, each either to copy a literal byte or to copy a back reference. determines whether the next 8 things are literal bytes or back references.
+Once all commands have been processed, read another mask.
+</p>
+<dl><dd>Read a mask byte from input.</dd>
+<dd>For each bit in the mask byte:
+<dl><dd>If the bit is 0, this is a literal:
+<dl><dd>Copy one byte from input to output.</dd></dl></dd>
+<dd>Otherwise, this is a back-reference:
+<dl><dd>Read and decode a length and distance from input. These will be positive integers.</dd>
+<dd>Copy <i>length</i> bytes from the previous output, <i>distance</i> bytes before now, to output.</dd></dl></dd></dl></dd></dl>
+<p>LZSS flavors vary mainly in how they encode lengths and distances.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="LZ77UnComp">LZ77UnComp</h3></div>
+<p>The BIOS of the Game Boy Advance and Nintendo DS has a built-in decompressor for a straightforward LZSS flavor with 3- to 18-byte references into the previous 4096 bytes of output.
+The data format is described in <a rel="nofollow" class="external text" href="http://problemkaputt.de/gbatek.htm#biosdecompressionfunctions">Martin Korth's GBATEK</a>.
+</p><p>Caution: In data intended for decompression directly to the GBA or DS video memory, the second byte of a 16-bit word cannot refer to the first byte of the same word.
+So the encoder must not write a run with distance 1 that starts at an odd offset.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Oracle_LZ">Oracle LZ</h3></div>
+<p>This flavor of LZSS is used in <i>The Legend of Zelda: Oracle</i> games for Game Boy Color according to <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=130355#p130355">Dwedit</a>.
+</p><p>An entire compressed block can be compressed with one of two subtypes of Oracle LZ: short word mode and long word mode.
+Short words use references of 2 to 8 bytes into the previous 32 bytes of output, and long words use references of 3 to 33 bytes into the previous 2048 bytes.
+(A length value of 0 means read an additional byte and use that as the length.)
+Only short words would work very well on NES.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pokémon_LZ"><span id="Pok.C3.A9mon_LZ"></span>Pokémon LZ</h3></div>
+<p>This compression scheme is used in the second-generation Pokémon games on the Game Boy. It is used for bitmap compression.
+</p><p>A byte n is read and split into two parts: code = n &gt;&gt; 5, and c = n &amp; 0x1F. Byte 0xFF marks the end of the stream.
+Otherwise the <i>code</i> is interpreted as follows:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>code</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>0</td>
+<td>Copy the next <i>c</i> + 1 bytes to the output.
+</td></tr>
+<tr>
+<td>1</td>
+<td>Read another byte, and write it to the output <i>c</i> + 1 times.
+</td></tr>
+<tr>
+<td>2</td>
+<td>Read another byte b1 and byte b2, and write byte b1 to the output <i>c</i> + 1 times, swapping b1 and b2 after each write.
+</td></tr>
+<tr>
+<td>3</td>
+<td>Write a zero byte (0x00) to the output <i>c</i> + 1 times.
+</td></tr>
+<tr>
+<td>4</td>
+<td>Read byte b. If b &lt; 0x80, then read byte b2; offset is b×256+b2 bytes from the output stream beginning. Else offset = b bytes <i>behind</i> from the current output stream end. Copy <i>c</i> + 1 bytes from the output stream at offset to the output.
+</td></tr>
+<tr>
+<td>5</td>
+<td>Read byte b. If b &lt; 0x80, then read byte b2; offset is b×256+b2 bytes from the output stream beginning. Else offset = b bytes <i>behind</i> from the current output stream end. Copy <i>c</i> + 1 bytes from the output stream at offset to the output, <i>reversing the bits in each byte</i>.
+</td></tr>
+<tr>
+<td>6</td>
+<td>Read byte b. If b &lt; 0x80, then read byte b2; offset is b×256+b2 bytes from the output stream beginning. Else offset = b bytes <i>behind</i> from the current output stream end. Copy <i>c</i> + 1 bytes from the output stream at offset to the output, <i>decrementing the read position after each write</i> (i.e. reverse the data).
+</td></tr>
+<tr>
+<td>7</td>
+<td>Read another byte b. Change code = (c &gt;&gt; 2), and change c = (c &amp; 3) × 256 + b. Re-interpret code according to this table.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Chrono_Trigger_LZ">Chrono Trigger LZ</h3></div>
+<p>This compression scheme is used in Square‘s Chrono Trigger for the SNES for compression of graphics and various data.
+</p><p>The data consists of packets.
+Each packet begins with a 16-bit offset, which gives the packet ending offset relative to the beginning of compressed data. At that offset, there is always a control byte.
+The first control byte sets the size of offsets: If the byte is &lt; 0xC0, then <i>offsetsbits</i>=12. Else <i>offsetbits</i>=11. Interpreting the offsetbits is done only once.
+The higher-order two bits in the control bytes of all other packets are ignored.
+The <i>counter</i> is assigned a default value of 8.
+</p><p>The decompression loop goes as follows:
+</p>
+<ol><li>If the packet end has been reached, a control byte is read, and <i>counter</i> is assigned the low 6 bits of that byte (i.e. <i>counter</i> = byte &amp; 0x3F). If the <i>counter</i> is zero, the decompression is complete and ends there. If the counter was nonzero, a new 16-bit packet end offset is read.</li>
+<li>If the end of the packet has not yet been reached, a <i>mask</i> byte is read.
+<ul><li>If the mask byte is zero, then next eight bytes are copied verbatim to the output. The counter is not affected.</li>
+<li>If the mask byte was nonzero, its each <i>bit</i> is read, beginning from the lowest-order bit. The number of bits to be read is determined by <i>counter</i> (which is in range 1—63, i.e. it can be both smaller and greater than eight).
+<ul><li>If the <i>bit</i> is zero, a single byte is copied verbatim to the output.</li>
+<li>If the bit is nonzero, a 16-bit number is read from the input. <i>offset</i> becomes the lowest-order <i>offsetbits</i> from that number, and <i>length</i> is the rest of the bits plus 3. The decompressor copies <i>length</i> bytes from <i>offset</i> bytes behind to the output.</li>
+<li>After all bits have been read, the <i>counter</i> is reset to the default value of 8, and the decompression loop continues.</li></ul></li></ul></li></ol>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://hbfs.wordpress.com/2009/04/14/ad-hoc-compression-methods-rle/">Ad Hoc Compression Methods: RLE</a> describes various pixel-level RLE methods applied to a drawing of a Pokémon</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=17313">Donut</a> - A fast and efficient CHR compression library by JRoatch.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=55526#p55526">A collection of CHR files that can be used to test compression.</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/misc__fds-bios.html">FDS BIOS</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__the-frame-and-nmis.html">≪ 前: The frame and NMIs</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

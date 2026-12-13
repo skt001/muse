@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Trust</div>
+</header>
+<h1>Trust <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Trust</div>
+<h2>説明</h2>
+<p>The port is not authenticated or encrypted: anything on the network can connect, and anything on the network can answer mDNS as a gadget. These are the transport's rules, which a gadget's port and the apps follow; both ends treat what they receive as untrusted and limit what a stranger gets:</p>
+<ul><li><strong>A stream only while someone is looking.</strong> The gadget takes <code>start</code> only while the Phone camera view is open on it (<code>error</code> <code>closed</code> otherwise), so nobody else can wake its screen, draw on it, keep its radio out of sleep or silence its BLE. <code>CONFIG_MUSE_VIDEO_WIFI_START_ANYTIME</code> lifts this for automated benches.</li><li><strong>Announced only while someone is looking.</strong> The port's mDNS service goes up when the view opens (once the network is up) and comes down when it closes; a bench build that takes starts at any time (<code>CONFIG_MUSE_VIDEO_WIFI_START_ANYTIME</code>) announces it always.</li><li><strong>Refusals slow a client down.</strong> After 3 starts refused in a row (<code>closed</code>, <code>invalid</code> or <code>unsupported</code>) the port stops looking at starts for 1 s and answers each <code>busy</code>, as a board that can't take one does (a stream that's on stays on); each refusal after a pause doubles it, up to 30 s. A start that's taken, the view opening or a new connection ends it. A <code>busy</code> for the board's own state isn't counted.</li><li><strong>One client, kept.</strong> A connection must send a whole message within 5 s; a new connection is turned away while the client has sent something in the last 10 s (the apps' <code>status</code> every 4 s keeps their place), and replaces it only once it has gone quiet. A client that stops reading (a send gives up after 300 ms) is dropped.</li><li><strong>Sizes are the stream's.</strong> <code>start</code> values out of range, or past <code>max</code>, are <code>invalid</code>. A frame longer than 64 KB closes the connection. The decoders are told the stream's size before they see a byte, and refuse an H.264 sequence parameter set or a VP8 keyframe for a larger picture (nothing is allocated for it; for H.264 the picture after frame cropping, the coded size bounded to that plus an encoder's padding), and tinyh264 refuses sizes whose arithmetic would overflow. Drawing reads only rows the decoder has finished and the decoded picture holds, and writes exactly each piece the panel driver hands it: every colour converter writes its destination's rows and no more, and two bands meet on the converter's own row unit, whatever heights their pictures decode to (two bands make the stream's height: the top band whole macroblocks, the bottom one cropped to the stream or whole macroblocks). Pictures being drawn are never freed under the show task (the decoder waits for both before any access unit with a parameter set or an IDR slice, which may switch to another parameter set sent earlier, and before a VP8 keyframe; a band that doesn't start with a start code is one NAL unit to the decoder, so its first byte counts). <code>esp32/tests/test_video_untrusted.py</code> checks these, the drawing at every band seam and scale on the real decoder's pictures with guard bytes after every piece.</li><li><strong>A peer can't resize the connection under what's queued.</strong> lwIP sizes each new segment from the peer's maximum-segment-size option and the largest window it has advertised, and doesn't rebuild what is already queued: a peer that lowers either reaches an assertion in lwIP's writer and the gadget reboots — from any LAN peer, because the port writes its hello before a client has said anything. The firmware refuses a segment carrying that option outside the handshake, and ignores a window that wouldn't leave room for the queued tail (<code>esp32/main/lwip_hooks/tcp_resize_guard.h</code>, <code>esp32/tests/test_lwip_tcp_options.py</code>); it applies to every TCP connection the gadget has, not just this port.</li><li><strong>Damage doesn't stick.</strong> Each frame decodes on its own: a picture the decoder couldn't finish is dropped, never carried into the next frame, and a keyframe always repairs the decoder. Once a keyframe has decoded, the stream's size and profile are locked: a sequence parameter set for another is refused, a parameter set that changes the stream's own (same id) is taken only beside a keyframe, and after a decode error the last keyframe's parameter sets come back. A lost frame (a jump in the frame header's number, or a gap in a slice's frame_num where the stream doesn't allow gaps, which the decoder takes as an error) waits for a keyframe instead of decoding against a missing reference: the gadget asks for one (request_keyframe) at once, then at most every 300 ms while it waits. A picture that reaches no output is an error, never a NULL read (damaged parameter sets can lead to one in tinyh264's <code>h264bsdDecode</code>).</li><li><strong>The apps</strong> clamp what <code>hello</code> claims (sizes, rates, buffer) before sizing encoders and buffers from it, and take launch options (Android intent extras, iOS's <code>musegadgetscamera://</code> URLs) only in debug builds, and start a stream only on the user's own start for that connection, never on a <code>want</code> alone: a stranger's <code>want</code> starts nothing.</li></ul>
+<p>What that leaves: someone on the network while the view is open can show their own video instead of the phone's, and anyone on it can see the video, which isn't encrypted. Whoever answers as the gadget gets the stream the user started, including a peer that advertises the gadget's name while the real gadget's view is closed. Use it on networks you trust. Over BLE (below) the stream rides the gadget's Muse link, which is neither bonded nor encrypted (only speaker gadgets bond), and its L2CAP channel asks for no security: on a set-up gadget a stream needs the connection's token proof (<code>mgcommands.h</code>, Token proof), which a relay in range can forward (its known limit), and a nearby sniffer can read the video. The sizes and the decoders are guarded the same way.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__wi-fi.html">≪ 前: Wi-Fi</a></span><span><a href="../item/video__ble-mgcommands.html">次: BLE (mgcommands) ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

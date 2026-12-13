@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPU sprite evaluation | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ PPU sprite evaluation</div>
+</header>
+<h1>PPU sprite evaluation <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PPU_sprite_evaluation">PPU sprite evaluation</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-02-11T12:50:14Z（rev 22442）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PPU sprite evaluation</div>
+<h2>説明</h2>
+<p><b>PPU sprite evaluation</b> is an operation done by the PPU once each scanline. It prepares the set of sprites and fetches their data to be rendered on the next scanline.
+</p><p>This is a separate step from sprite rendering.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<p>Each scanline, the PPU reads the spritelist (that is, Object Attribute Memory) to see which to draw:
+</p>
+<ol><li>First, it clears the list of sprites to draw.</li>
+<li>Second, it reads through OAM, checking which sprites will be on this scanline. It chooses the first eight it finds that do.</li>
+<li>Third, if eight sprites were found, it checks (in a wrongly-implemented fashion) for further sprites on the scanline to see if the sprite overflow flag should be set.</li>
+<li>Fourth, using the details for the eight (or fewer) sprites chosen, it determines which pixels each has on the scanline and where to draw them.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Details">Details</h2></div>
+<p>During all visible scanlines, the PPU scans through OAM to determine which sprites to render on the next scanline. Sprites found to be within range are copied into the secondary OAM, which is then used to initialize eight internal sprite output units.
+</p><p><i>OAM[n][m]</i> below refers to the byte at offset <i>4*n + m</i> within OAM, i.e. OAM byte <i>m</i> (0-3) of sprite <i>n</i> (0-63).
+</p><p>During each pixel clock (341 total per scanline), the PPU accesses OAM in the following pattern:
+</p>
+<ol><li>Cycles 1-64: Secondary OAM (32-byte buffer for current sprites on scanline) is initialized to $FF - attempting to read $2004 will return $FF. Internally, the clear operation is implemented by reading from the OAM and writing into the secondary OAM as usual, only a signal is active that makes the read always return $FF.</li>
+<li>Cycles 65-256: Sprite evaluation
+<ul><li><i>On odd cycles, data is read from (primary) OAM</i></li>
+<li><i>On even cycles, data is written to secondary OAM (unless secondary OAM is full, in which case it will read the value in secondary OAM instead)</i></li>
+<li>1. Starting at n = 0, read a sprite's Y-coordinate (OAM[n][0], copying it to the next open slot in secondary OAM (unless 8 sprites have been found, in which case the write is ignored).
+<ul><li>1a. If Y-coordinate is in range, copy remaining bytes of sprite data (OAM[n][1] thru OAM[n][3]) into secondary OAM.</li></ul></li>
+<li>2. Increment n
+<ul><li>2a. If n has overflowed back to zero (all 64 sprites evaluated), go to 4</li>
+<li>2b. If less than 8 sprites have been found, go to 1</li>
+<li>2c. If exactly 8 sprites have been found, disable writes to secondary OAM because it is full. This causes sprites in back to drop out.</li></ul></li>
+<li>3. Starting at m = 0, evaluate OAM[n][m] as a Y-coordinate.
+<ul><li>3a. If the value is in range, set the sprite overflow flag in $2002 and read the next 3 entries of OAM (incrementing 'm' after each byte and incrementing 'n' when 'm' overflows); if m = 3, increment n</li>
+<li>3b. If the value is not in range, increment n <b>and</b> m (without carry). If n overflows to 0, go to 4; otherwise go to 3
+<ul><li><i>The m increment is a hardware bug - if only n was incremented, the overflow flag would be set whenever more than 8 sprites were present on the same scanline, as expected.</i></li></ul></li></ul></li>
+<li>4. Attempt (and fail) to copy OAM[n][0] into the next free slot in secondary OAM, and increment n (repeat until HBLANK is reached)</li></ul></li>
+<li>Cycles 257-320: Sprite fetches (8 sprites total, 8 cycles per sprite)
+<ul><li>1-4: Read the Y-coordinate, tile number, attributes, and X-coordinate of the selected sprite from secondary OAM</li>
+<li>5-8: Read the X-coordinate of the selected sprite from secondary OAM 4 times (while the PPU fetches the sprite tile data)</li>
+<li>For the first empty sprite slot, this will consist of sprite #63's Y-coordinate followed by 3 $FF bytes; for subsequent empty sprite slots, this will be four $FF bytes</li></ul></li>
+<li>Cycles 321-340+0: Background render pipeline initialization
+<ul><li>Read the first byte in secondary OAM (while the PPU fetches the first two background tiles for the next scanline)</li></ul></li></ol>
+<p>This pattern was determined by doing carefully timed reads from $2004 using various sets of sprites, and simulation in Visual 2C02 has subsequently confirmed this behavior.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sprite_overflow_bug">Sprite overflow bug</h2></div>
+<p>During sprite evaluation, if eight in-range sprites have been found so far, the sprite evaluation logic continues to scan the primary OAM looking for one more in-range sprite to determine whether to set the sprite overflow flag. The first such check correctly checks the y coordinate of the next OAM entry, but after that the logic breaks and starts scanning OAM "diagonally", evaluating the tile number/attributes/X-coordinates of subsequent OAM entries as Y-coordinates (due to incorrectly incrementing m when moving to the next sprite). This results in inconsistent sprite overflow behavior showing both false positives and false negatives.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Cause_of_the_sprite_overflow_bug">Cause of the sprite overflow bug</h3></div>
+<p>After investigation in <a href="../item/ppu__visual-2c02.html" title="Visual 2C02">Visual 2C02</a>, the culprit of the sprite overflow bug appears to be the write disable signal that goes high after eight in-range sprites have been found (to prevent further updates to the secondary OAM), along with an error in the sprite evaluation logic.
+</p><p>As seen above, a side effect of the OAM write disable signal is to turn writes to the secondary OAM into reads from it. Once eight in-range sprites have been found, the value being read during write cycles from that point on is the y coordinate of the first sprite copied into the secondary OAM. Due to a logic error, the result of comparing this y coordinate to the current scanline number (which will always yield "in range", since the sprite would have had to be in range to get copied into the secondary OAM) is allowed to influence the sprite address incrementation logic, causing the glitchy updates to the sprite address seen above (due to how the timing works out). Once one more sprite has been found, another signal prevents the comparison from influencing the sprite address incrementation logic, and the bug is no longer in effect.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Examples_of_usage">Examples of usage</h3></div>
+<p>For some examples of games using this bug/quirk, refer to the <a href="../item/misc__sprite-overflow-games.html" title="Sprite overflow games">Sprite overflow games</a> page.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Rendering_disable_or_enable_during_active_scanline">Rendering disable or enable during active scanline</h2></div>
+<p>If <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> ($2001) with <i>both</i> BG and sprites disabled, rendering will be halted immediately. Changing this state mid-screen can create difficult problems.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>If rendering is disabled during an active scanline before evaluation completes, a corruption of <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMADDR">OAMADDR</a> logic may cause sprites to be lost during <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAMDMA</a> on the following frame. This appears to be avoidable by making the write with a pixel timing after evaluation:
+</p>
+<ul><li>x=192 for lines with no sprites</li>
+<li>x=240 for lines with at least one sprite</li></ul>
+<p>Disabling rendering mid-frame, then re-enabling it on the same frame may have additional corruption, at least on the first scanline it is re-enabled.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Sprite evaluation does not happen on the pre-render scanline. Because evaluation applies to the next line's sprite rendering, no sprites will be rendered on the first scanline, and this is why there is a 1 line offset on a sprite's Y coordinate.</li>
+<li>Sprite evaluation occurs if  <i>either</i> the sprite layer or background layer is enabled via $2001. Unless both layers are disabled, it merely hides sprite rendering.</li>
+<li>Sprite evaluation does not cause sprite 0 hit. This is handled by sprite rendering instead.</li>
+<li>On the 2C02G and 2C02H, if the sprite address (<a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMADDR">OAMADDR, $2003</a>) is not zero, the process of starting sprite evaluation triggers an <a href="../item/misc__errata.html" title="Errata">OAM hardware refresh bug</a> that causes the 8 bytes beginning at OAMADDR &amp; $F8 to be copied and replace the first 8 bytes of OAM.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></li>
+<li><a href="../item/ppu__visual-2c02.html" title="Visual 2C02">Visual 2C02</a> might be helpful when trying to understand how the algorithm operates and what the precise timings are.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=284029">Forum</a>: OAM corruption errata when turning off rendering during active scanline.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=110019#p110019">Forum</a>: Re: Just how cranky is the PPU OAM? (test notes by quietust)</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=12407">Forum</a>: Huge Insect does not fully start</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/ppu__visual-2c02.html">Visual 2C02</a></li>
+<li><a href="../item/misc__sprite-overflow-games.html">Sprite overflow games</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__errata.html">Errata</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__ppu-signals.html">≪ 前: PPU signals</a></span><span><a href="../item/ppu__ppu-sprite-priority.html">次: PPU sprite priority ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

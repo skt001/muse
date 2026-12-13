@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinco's 2500-in-1 / 1500-in-1 multicart cartridge | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Rinco's 2500-in-1 / 1500-in-1 multicart cartridge</div>
+</header>
+<h1>Rinco's 2500-in-1 / 1500-in-1 multicart cartridge <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Rinco%27s_2500-in-1_/_1500-in-1_multicart_cartridge">Rinco's 2500-in-1 / 1500-in-1 multicart cartridge</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-10-06T04:00:17Z（rev 19914）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers">Category:Mappers</a><br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Rinco's 2500-in-1 / 1500-in-1 multicart cartridge</div>
+<h2>説明</h2>
+<p>This multicart cartridge was placed in Rinco Thompsonic's second slot cartridge and shipped with it. It consists of 1 MB mask ROM, 32 kB EEPROM, PAL16L8, latches and some gates. It allows to run the following mappers:
+16 kB NROM,
+32 kB NROM,
+128kB UNROM.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:2500-in-1_top.jpg">File:2500-in-1 top.jpg</a>] 2500-in-1 top</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:2500-in-1_bottom.jpg">File:2500-in-1 bottom.jpg</a>] 2500-in-1 bottom</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:2500-in-1_title_screen.jpg">File:2500-in-1 title screen.jpg</a>] 2500-in-1 title screen</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:2500-in-1_schematic.png">File:2500-in-1 schematic.png</a>] 2500-in-1 schematic</p>
+<p>To be exact, it consists of the following games: 
+</p>
+<ul><li>1. contra</li>
+<li>2. tetris 2</li>
+<li>3. tank</li>
+<li>4. b-wings</li>
+<li>5. super mario 1</li>
+<li>6. 1942</li>
+<li>7. ninja III</li>
+<li>8. dig dug II</li>
+<li>9. binary land</li>
+<li>10. bomber man</li>
+<li>11. ice climber</li>
+<li>12. galaxian</li>
+<li>13. road fighter</li>
+<li>14. hogans alley</li>
+<li>15. wild gunman</li>
+<li>16. duck shoot</li>
+<li>17. antarctic adventure</li>
+<li>18. dig dug</li>
+<li>19. urban champion</li>
+<li>20. baloon fight</li>
+<li>21. clu clu clan jss</li>
+<li>22. sky destroyer</li>
+<li>23. popeye</li>
+<li>24. wrecking crew</li>
+<li>25. raid on bay her</li>
+<li>26. milk nuts</li>
+<li>27. devil world</li>
+<li>28. chack pop</li>
+<li>29. macross</li>
+<li>30. mario bros</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="CPU_Banks">CPU Banks</h2></div>
+<p>$8000-$BFFF: 16 kB PRG bank
+</p><p>$C000-$FFFF: 16 kB PRG bank
+</p><p>or
+</p><p>$8000-$FFFF: 32 kB PRG bank
+</p><p>If PRG bank = 0 or PRG bank = 7 (PRG-A16=1 and PRG-A15=1 and PRG-A14=1) then EEPROM is used, otherwise MaskRom is used.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PPU_Banks">PPU Banks</h2></div>
+<p>$0000-$1FFF: 8 kB CHR RAM (not banked), but in some modes it can be protected against writes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring">Mirroring</h2></div>
+<p>H or V (set by software).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Subject_to_bus_conflicts">Subject to bus conflicts</h2></div>
+<p>Yes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>$8000-$FFFF: one global configuration register (bits of written address is latched, data is irrelevant)
+</p>
+<pre>15                0
+---- ---- ---- ----
+1... ..pP wPPQ QRmM
+       || |||| ||||
+       || |||| |||+--- PRG size (0=16 kB, 1=32 kB)
+       || |||| ||+---- mirroring (0=vertical, 1=horizontal)
+       || |||+-++----- Inner PRG bank at $8000
+       |+--++--------- 128 KiB Outer PRG bank
+       |  +----------- UNROM mode (0=enabled) / CHR-RAM write protection (0=disabled, 1=enabled)
+       +-------------- Inner PRG bank at $C000 in UNROM mode (note, single bit but used three times)
+
+</pre>
+<table class="tabular">
+
+<tbody><tr>
+<th>M,w \ PRG bank</th>
+<th>$8000-$bfff</th>
+<th>$c000-$ffff</th>
+<th>resembles
+</th></tr>
+<tr>
+<td>M=0 and w=0</td>
+<td>PPPQQR</td>
+<td>PPPppp</td>
+<td>UNROM
+</td></tr>
+<tr>
+<td>M=0 and w=1</td>
+<td>PPPQQR</td>
+<td>PPPQQR</td>
+<td>16K NROM
+</td></tr>
+<tr>
+<td>M=1 and w=0</td>
+<td>PPPQQ0</td>
+<td>PPPppp</td>
+<td>(defective combination)
+</td></tr>
+<tr>
+<td>M=1 and w=1</td>
+<td>PPPQQ0</td>
+<td>PPPQQ1</td>
+<td>32K NROM
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Quirks">Quirks</h2></div>
+<ul><li>In most cartridges where reset detection is needed, an R-C-D circuit is present and connected to any latches' clear inputs. As this cartridge uses current-based 74LS logic, only a capacitor and diode are needed.</li></ul>
+<ul><li>The total PRG capacity is not 1 MiB + 32 KiB but only 1 MiB: the 32 KiB EPROM is a patch that replaces banks 0 and 7. It is believed that those banks contains menu data (list of games) and authors of the cartridge were unhappy with the original menu from mask ROM and they wanted to change it.</li></ul>
+<ul><li>There are at least two variants of this cartridge with different markings on mask ROM and EPROM (other logic, including PAL is the same):
+<ul><li>1500-in-1 (mask ROM: CT-121H, EPROM: 91150)</li>
+<li>2500-in-1 (mask ROM: CT-120H, EPROM: 91250)</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__rambo-1.html">≪ 前: RAMBO-1</a></span><span><a href="../item/mapper__souseiki-fammy.html">次: Souseiki Fammy ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

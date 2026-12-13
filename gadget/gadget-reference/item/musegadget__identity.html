@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.identity | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.identity</div>
+</header>
+<h1>musegadget.identity <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/identity.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.identity</div>
+<h2>説明</h2>
+<p>Stable device identity.</p>
+<p>The identity is a random, locally administered MAC-shaped value generated once and kept across upgrades and unpairing. It is not read from a network interface, so it works on machines without Wi-Fi and never exposes a real hardware address. The derived names follow the Muse Gadget conventions the apps expect: the node id and the BLE name end in the same six hex digits.</p>
+<p>Node ids: a new pairing offers <code>gadget-xxxxxx</code> and stores it with the device tokens, which are issued for it. The stored id is the one in use until the device is paired again. A stored id is never renamed. A pairing made before ids were stored names none and isn't used (<code>config.pairing_problem()</code>): pair again.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>NODE_ID_PREFIX</code></td><td><code>NODE_ID_PREFIX = 'gadget-'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>BLE_NAME_PREFIX</code></td><td><code>BLE_NAME_PREFIX = 'MuseGadget'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Identity</code></td><td><code>class Identity</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>generate_mac</code></td><td><code>generate_macrandom_bytes: Callable[[int], bytes]=os.urandom -&gt; str</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>load_or_create</code></td><td><code>load_or_createdirectory: Path | None=None, random_bytes: Callable[[int], bytes]=os.urandom -&gt; Identity</code></td><td><p>The device's identity, with the node id of its current pairing, if any.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__fileops.html">≪ 前: musegadget.fileops</a></span><span><a href="../item/musegadget__link_client.html">次: musegadget.link_client ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

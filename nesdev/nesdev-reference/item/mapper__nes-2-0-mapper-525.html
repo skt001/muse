@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 525 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 525</div>
+</header>
+<h1>NES 2.0 Mapper 525 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_525">NES 2.0 Mapper 525</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-10-25T21:42:08Z（rev 8120）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 525</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 525 is used for mapper hacks of VRC2-using games. Specific known games include Kaiser bootleg versions of <i>Contra</i> and 月風魔伝 (Getsu Fūma Den). Its UNIF board name is <b>UNL-KS7021A</b>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mask: $F000
+</p>
+<pre> $8000: [.... PPP.] - Select 16KiB PRG bank at $8000-$BFFF
+ $9000: [.... ...M] - like VRC2, 0: Vertical Mirroring (PPU A10); 1: Horizontal Mirroring (PPU A11)
+</pre>
+<p>Mask: $F007
+</p>
+<ul><li>$B000: Select 1 KiB CHR-ROM bank at PPU $0000-$03FF</li>
+<li>$B001: Select 1 KiB CHR-ROM bank at PPU $0400-$07FF</li>
+<li>$B002: Select 1 KiB CHR-ROM bank at PPU $0800-$0BFF</li>
+<li>$B003: Select 1 KiB CHR-ROM bank at PPU $0C00-$0FFF</li>
+<li>$B004: Select 1 KiB CHR-ROM bank at PPU $1000-$13FF</li>
+<li>$B005: Select 1 KiB CHR-ROM bank at PPU $1400-$17FF</li>
+<li>$B006: Select 1 KiB CHR-ROM bank at PPU $1800-$1BFF</li>
+<li>$B007: Select 1 KiB CHR-ROM bank at PPU $1C00-$1FFF</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The 7021A PCB contains a <a href="../item/hardware__7400.html" title="7400">7400</a>, a <a href="../item/hardware__7427.html" title="7427">7427</a>, a <a href="../item/hardware__7432.html" title="7432">7432</a>, a <a href="../item/hardware__7474.html" title="7474">7474</a>, a <a href="../item/hardware__74139.html" title="74139">74139</a>, a <a href="../item/hardware__74157.html" title="74157">74157</a>, a <a href="../item/hardware__74174.html" title="74174">74174</a>, two <a href="https://www.nesdev.org/w/index.php?title=74189&amp;action=edit&amp;redlink=1" class="new" title="74189 (page does not exist)">74189s</a>, and the two ROMs.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Getsu Fūma Den PCB images and analysis: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=21091">BBS</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__7400.html">7400</a></li>
+<li><a href="../item/hardware__7427.html">7427</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/hardware__7474.html">7474</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/hardware__74157.html">74157</a></li>
+<li><a href="../item/hardware__74174.html">74174</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-524.html">≪ 前: NES 2.0 Mapper 524</a></span><span><a href="../item/mapper__nes-2-0-mapper-526.html">次: NES 2.0 Mapper 526 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

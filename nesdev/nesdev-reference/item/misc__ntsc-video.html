@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTSC video | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ NTSC video</div>
+</header>
+<h1>NTSC video <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NTSC_video">NTSC video</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-10T13:15:30Z（rev 24244）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 9 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NTSC video</div>
+<h2>説明</h2>
+<p>Unlike many other game consoles, the NES does not generate RGB or YUV and then encode that to composite.
+Instead, it generates <b>NTSC video</b> directly in the composite domain, which leads to interesting artifacts.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Scanline_Timing">Scanline Timing</h2></div>
+<p>The NTSC master clock is <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">21.47727273 MHz</a>, with the color generator clocking twice the rate (about 42.95454546 MHz). Each PPU pixel lasts eight color generator clock cycles (or four master clock cycles), which is around 186ns.
+</p><p>PAL has a different master clock and color generator frequency. See <a href="../item/misc__pal-video.html" title="PAL video">PAL video</a>.
+</p><p>The values in this section are measured in PPU pixels, with 341 total per scanline.
+</p><p>The video output of the PPU is delayed by 1 pixel clock; this means that cycle 0, scanline 0 according to the <a rel="nofollow" class="external text" href="https://www.nesdev.org/wiki/File:Ppu.svg">PPU Frame Timing Diagram</a> is marked by the black pixel.
+</p><p>The start times of each entry are thus relative to cycle 0, taking into account the delay. Timings based on Breaking NES Wiki reverse engineered horizontal<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> and vertical <sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup> decoder functions.
+</p><p>Note that on the PPU, the blanking voltage level is the same level as the voltage level for black ($0F).
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Ntsc_video_timing.png">File:Ntsc video timing.png</a>] A visualization of the tables to the left, starts with cyan for horizontal sync</p>
+<p>Rendering scanlines (n=240):
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>■</th>
+<th>name</th>
+<th>start</th>
+<th>duration</th>
+<th>row</th>
+<th>notes
+</th></tr>
+<tr>
+<td style="color:#00ffff">■</td>
+<td>horizontal sync</td>
+<td>277</td>
+<td>25</td>
+<td>0-239
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch (blank)</td>
+<td>302</td>
+<td>4</td>
+<td>0-239
+</td></tr>
+<tr>
+<td style="color:#ffff00">■</td>
+<td>colorburst</td>
+<td>306</td>
+<td>15</td>
+<td>0-239
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch, continued (blank)</td>
+<td>321</td>
+<td>5</td>
+<td>0-239
+</td></tr>
+<tr>
+<td style="color:#00ff00">■</td>
+<td>pulse (<a href="../item/history__glossary.html#B" title="Glossary">backdrop</a> in grayscale)</td>
+<td>326</td>
+<td>1</td>
+<td>0-239</td>
+<td>one scanline earlier
+</td></tr>
+<tr>
+<td style="color:#7f0000">■</td>
+<td>left border (backdrop)</td>
+<td>327</td>
+<td>15</td>
+<td>0-239</td>
+<td>one scanline earlier; 14 pixels on end of row 261 for odd frames, if either background or sprite rendering is enabled
+</td></tr>
+<tr>
+<td style="color:#ff0000">■</td>
+<td>active</td>
+<td>1</td>
+<td>256</td>
+<td>0-239</td>
+<td>
+</td></tr>
+<tr>
+<td style="color:#7f0000">■</td>
+<td>right border (backdrop)</td>
+<td>257</td>
+<td>11</td>
+<td>0-239
+</td></tr>
+<tr>
+<td style="color:#007f00">■</td>
+<td>front porch (blank)</td>
+<td>268</td>
+<td>9</td>
+<td>0-239
+</td></tr></tbody></table>
+<p>Post-render scanlines (n=2):
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>■</th>
+<th>name</th>
+<th>start</th>
+<th>duration</th>
+<th>row</th>
+<th>notes
+</th></tr>
+<tr>
+<td style="color:#00ffff">■</td>
+<td>horizontal sync</td>
+<td>277</td>
+<td>25</td>
+<td>240-241
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch (blank)</td>
+<td>303</td>
+<td>4</td>
+<td>240-241
+</td></tr>
+<tr>
+<td style="color:#ffff00">■</td>
+<td>colorburst</td>
+<td>306</td>
+<td>15</td>
+<td>240-241
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch, continued (blank)</td>
+<td>321</td>
+<td>5</td>
+<td>240-241
+</td></tr>
+<tr>
+<td style="color:#00ff00">■</td>
+<td>pulse (backdrop in grayscale)</td>
+<td>326</td>
+<td>1</td>
+<td>240-241
+</td></tr>
+<tr>
+<td style="color:#7f0000">■</td>
+<td>bottom border (backdrop)</td>
+<td>327</td>
+<td>282</td>
+<td>240-241</td>
+<td>VBlank flag is set on scanline 241
+</td></tr>
+<tr>
+<td style="color:#007f00">■</td>
+<td>front porch (blank)</td>
+<td>268</td>
+<td>9</td>
+<td>240-241
+</td></tr></tbody></table>
+<p>Post-render blanking scanlines (n=3):
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>■</th>
+<th>name</th>
+<th>start</th>
+<th>duration</th>
+<th>row
+</th></tr>
+<tr>
+<td style="color:#00ffff">■</td>
+<td>horizontal sync</td>
+<td>277</td>
+<td>25</td>
+<td>242-244
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch (blank)</td>
+<td>303</td>
+<td>4</td>
+<td>242-244
+</td></tr>
+<tr>
+<td style="color:#ffff00">■</td>
+<td>colorburst</td>
+<td>306</td>
+<td>15</td>
+<td>242-244
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch, continued (blank)</td>
+<td>321</td>
+<td>5</td>
+<td>242-244
+</td></tr>
+<tr>
+<td style="color:#007f00">■</td>
+<td>vertical blanking region (blank)</td>
+<td>326</td>
+<td>292</td>
+<td>242-244
+</td></tr></tbody></table>
+<p>Vertical sync scanlines (n=3):
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>■</th>
+<th>name</th>
+<th>start</th>
+<th>duration</th>
+<th>row
+</th></tr>
+<tr>
+<td style="color:#ff00ff">■</td>
+<td>vertical blanking pulse</td>
+<td>277</td>
+<td>318</td>
+<td>245-247
+</td></tr>
+<tr>
+<td style="color:#007f00">■</td>
+<td>vertical sync serration (blank)</td>
+<td>254</td>
+<td>32</td>
+<td>245-247
+</td></tr></tbody></table>
+<p>Pre-render vertical blanking interval scanlines (n=14):
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>■</th>
+<th>name</th>
+<th>start</th>
+<th>duration</th>
+<th>row</th>
+<th>notes
+</th></tr>
+<tr>
+<td style="color:#00ffff">■</td>
+<td>horizontal sync</td>
+<td>277</td>
+<td>25</td>
+<td>248-261
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch (blank)</td>
+<td>303</td>
+<td>4</td>
+<td>248-261
+</td></tr>
+<tr>
+<td style="color:#ffff00">■</td>
+<td>colorburst</td>
+<td>306</td>
+<td>15</td>
+<td>248-261
+</td></tr>
+<tr>
+<td style="color:#0000ff">■</td>
+<td>back porch, continued (blank)</td>
+<td>321</td>
+<td>5</td>
+<td>248-261
+</td></tr>
+<tr>
+<td style="color:#007f00">■</td>
+<td>vertical blanking region (blank)</td>
+<td>326</td>
+<td>292</td>
+<td>248-261</td>
+<td>VBlank is cleared on scanline 261
+</td></tr></tbody></table>
+<p>This amounts to a total of 262 scanlines.
+</p><p>In standard NTSC, a scanline is 227.5 subcarrier cycles long (equivalent to 341.25 NES pixels), and each field is 262.5 scanlines lines tall. Vertical sync "serrations" or "equalization pulses" use a brief period of 31kHz horizontal sync to be able to start vertical sync half-way through a scanline, which makes the TV draw the next field one half scanline higher, resulting in <i>interlaced</i> video.
+</p><p>The video timing in the NES is non-standard - it both generates 341 pixels, making 227 1/3 subcarrier cycles per scanline, and always generates 262 scanlines. This causes the TV to draw the fields on top of each other, resulting in a non-standard low-definition "progressive" or "double struck" video mode sometimes called <a rel="nofollow" class="external text" href="http://junkerhq.net/xrgb/index.php/240p_video">240p</a>.
+</p><p>Some high-definition displays and upscalers cannot handle 240p video, instead introducing artifacts that make the video appear as if it were interlaced. Artemio Urbina's <a rel="nofollow" class="external text" href="http://junkerhq.net/xrgb/index.php/240p_test_suite">240p test suite</a>, which has been <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=157634#p157634">ported to NES</a> by <a href="https://www.nesdev.org/wiki/User:Tepples" title="User:Tepples">Damian Yerrick</a>, contains a set of test patterns to diagnose problems with decoding 240p composite video.
+</p><p>Note that emulators usually crop the top and bottom 8 lines from the picture, as most televisions will hide at least part of the picture in a similar way. See: <a href="../item/misc__overscan.html" title="Overscan">Overscan</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Brightness_Levels">Brightness Levels</h2></div>
+<p>The <a href="../item/ppu__ppu-palettes.html" title="PPU palettes">NES's PPU's palette</a> holds a set of 6-bit numbers, one for each simultaneous color displayable. In this section, we divide each palette entry into two halves, $xy. $x controls the brightness, and $y mostly controls the hue.
+</p><p>$xE/$xF output the same voltage as $1D. $x1-$xC output a square wave alternating between levels for $xD and $x0. Colors $20 and $30 are exactly the same.
+</p><p>When grayscale is active, all colors between $x1-$xD are treated as $x0. Notably this behavior extends to the first pixel of the border color, which acts as a sync pulse on every visible scanline.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Terminated_measurement">Terminated measurement</h3></div>
+<p>Standard video (not NES) looks like this:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Type</th>
+<th>IRE level</th>
+<th>Voltage (mV)
+</th></tr>
+<tr>
+<td>Peak white</td>
+<td>120</td>
+<td>
+</td></tr>
+<tr>
+<td>White</td>
+<td>100</td>
+<td>714
+</td></tr>
+<tr>
+<td>Colorburst H</td>
+<td>20</td>
+<td>143
+</td></tr>
+<tr>
+<td>Black</td>
+<td>7.5</td>
+<td>53.6
+</td></tr>
+<tr>
+<td>Blanking</td>
+<td>0</td>
+<td>0
+</td></tr>
+<tr>
+<td>Colorburst L</td>
+<td>-20</td>
+<td>-143
+</td></tr>
+<tr>
+<td>Sync</td>
+<td>-40</td>
+<td>-286
+</td></tr></tbody></table>
+<p>The following <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=159266#p159266">measurements by lidnariq</a> into a properly terminated (75 Ω) TV have about 10 mV of noise and 4 mV of quantization error, which implies an error of ±2 IRE:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Signal</th>
+<th>Potential</th>
+<th>IRE
+</th></tr>
+<tr>
+<td>SYNC</td>
+<td>48 mV</td>
+<td>-37 IRE
+</td></tr>
+<tr>
+<td>CBL</td>
+<td>148 mV</td>
+<td>-23 IRE
+</td></tr>
+<tr>
+<td>0D</td>
+<td>228 mV</td>
+<td>-12 IRE
+</td></tr>
+<tr>
+<td>1D</td>
+<td>312 mV</td>
+<td>≡ 0 IRE
+</td></tr>
+<tr>
+<td>CBH</td>
+<td>524 mV</td>
+<td>30 IRE
+</td></tr>
+<tr>
+<td>2D</td>
+<td>552 mV</td>
+<td>34 IRE
+</td></tr>
+<tr>
+<td>00</td>
+<td>616 mV</td>
+<td>43 IRE
+</td></tr>
+<tr>
+<td>10</td>
+<td>840 mV</td>
+<td>74 IRE
+</td></tr>
+<tr>
+<td>3D</td>
+<td>880 mV</td>
+<td>80 IRE
+</td></tr>
+<tr>
+<td>20</td>
+<td>1100 mV</td>
+<td>110 IRE
+</td></tr>
+<tr>
+<td>0Dem</td>
+<td>192 mV</td>
+<td>-17 IRE
+</td></tr>
+<tr>
+<td>1Dem</td>
+<td>256 mV</td>
+<td>-8 IRE
+</td></tr>
+<tr>
+<td>2Dem</td>
+<td>448 mV</td>
+<td>19 IRE
+</td></tr>
+<tr>
+<td>00em</td>
+<td>500 mV</td>
+<td>26 IRE
+</td></tr>
+<tr>
+<td>10em</td>
+<td>676 mV</td>
+<td>51 IRE
+</td></tr>
+<tr>
+<td>3Dem</td>
+<td>712 mV</td>
+<td>56 IRE
+</td></tr>
+<tr>
+<td>20em</td>
+<td>896 mV</td>
+<td>82 IRE
+</td></tr></tbody></table>
+<p>US NTSC is supposed to have a "setup", a difference between blanking and black level. Japanese NTSC does not. This means the exact same console will display slightly darker and with greater contrast on a US TV set than on a Japanese TV set.
+</p><p>Levels are commonly measured in units called IRE.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Color_Phases">Color Phases</h2></div>
+<pre>111111------
+22222------2
+3333------33
+444------444
+55------5555
+6------66666
+------777777
+-----888888-
+----999999--
+---AAAAAA---
+--BBBBBB----
+-CCCCCC-----
+</pre>
+<p>The color generator is clocked by the rising <i>and</i> falling edges of the ~21.48 MHz clock, resulting in an effective ~42.95 MHz clock rate. There are 12 color square waves, spaced at regular phases. Each runs at the ~3.58 MHz <a href="https://en.wikipedia.org/wiki/colorburst" class="extiw" title="wikipedia:colorburst">colorburst</a> rate. Color $xY uses the wave numbered with Y in the table immediately above. NTSC colorburst (pure shade <a href="https://en.wikipedia.org/wiki/YUV" class="extiw" title="wikipedia:YUV">-U</a>) is the same phase as phase 8.
+</p><p>PAL specifics are on <a href="../item/misc__pal-video.html" title="PAL video">PAL video</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Differential_Phase_Distortion">Differential Phase Distortion</h3></div>
+<p>The output is subject to a <a href="https://en.wikipedia.org/wiki/Differential_phase" class="extiw" title="wikipedia:Differential phase">differential phase distortion</a> effect<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>. This causes a rotation of the NTSC signal's effective hue, proportional to the voltage, causing more shift for brighter colors. Current estimates approximate about -2.5° (2C02E) or -5° (2C02G) of additional rotation for each row of the palette.
+</p><p>The reason for this distortion is that the output impedance of the PPU is dependent on the signal level. When combined with the board's capacitance, it slows level transitions, causing the edges at high signal levels to be less steep. The high frequency chroma signal is sensitive to this, and the delay to its phase causes the hue rotation.
+</p><p>A <a href="../item/misc__pal-video.html" title="PAL video">PAL NES</a> is affected by the same differential phase distortion, but because of the alternating-line mechanism of PAL, the effect is mostly cancelled out on consecutive scanlines when decoded with a delay line filter.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Simulating_differential_phase_distortion">Simulating differential phase distortion</h4></div>
+<p>We can approximate this analog effect with a simple IIR RC low-pass filter whose time constant changes depending on the input voltage.
+</p><p>This is because the voltage levels correspond to the resistance in the DAC of the PPU, and therefore its inherent impedance.
+</p><p>Assuming a signal input of terminated voltages, we can approximate the distorted output with the Python code below:
+</p>
+<pre># Sampling rate, usually 2x master clock speed
+PPU_Fs = 236.25e6/11 * 2
+dt = 1/PPU_Fs
+
+# 4 cycles of color $18
+signal = [
+    0.840, 0.840, 0.840, 0.840, 0.312, 0.312,
+    0.312, 0.312, 0.312, 0.312, 0.840, 0.840,
+    0.840, 0.840, 0.840, 0.840, 0.312, 0.312,
+    0.312, 0.312, 0.312, 0.312, 0.840, 0.840,
+    0.840, 0.840, 0.840, 0.840, 0.312, 0.312,
+    0.312, 0.312, 0.312, 0.312, 0.840, 0.840,
+    0.840, 0.840, 0.840, 0.840, 0.312, 0.312,
+    0.312, 0.312, 0.312, 0.312, 0.840, 0.840,
+]
+
+# voltage level of $30.
+composite_white = 1.100
+
+# Output waveform after differential phase distortion.
+# Must be same size as signal.
+lpfilter = [0.0 for _ in signal]
+
+# Phase distortion adjustment. Must not be zero!
+amount = 3.0
+
+# Initialize the IIR filter with the first sample.
+v_prev = signal[0]
+
+for i in range(len(signal)):
+    voltage_ratio = signal[i] / composite_white
+
+    # We adjust in 1e-8 increments for more controlled adjustments of the RC factor.
+    alpha = dt / (voltage_ratio * amount * 1e-8 + dt)
+    v_prev = alpha * signal[i] + (1-alpha) * v_prev
+    lpfilter[i] = v_prev
+
+</pre>
+<p>This code approximates the impedance changes by using the raw signal's voltage ratio. The hue rotation is more negative on higher levels.
+</p><p>One can adjust this lowpass factor through the variable <code>amount</code> to control the amount of phase distortion. This variable adjusts the factor in <code>1e-8</code> increments for more fine control.
+</p><p>A lowpass factor of <code>3e-8</code> results in approximately a 14 degree delta between $0x and $3x colors. This more or less tries to match a 2C02G's estimate of differential phase distortion.<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Color_Artifacts">Color Artifacts</h3></div>
+<p>Though it takes 12 clocks of the color generator mentioned above to complete a color cycle, an NTSC pixel is only 8 clocks wide, and a PAL pixel is 10 clocks wide. This means that the effective resolution of color is lower than the pixel resolution, and some color information has to be shared with a neighbouring pixel. This produces color errors at horizontal edges where the color changes. These errors are known as artifacts. They are especially noticeable as "shimmering" when the screen scrolls slowly.<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup>
+</p><p>The phase alignment of each pixel to the color cycle changes on every scanline, and this affects the hue of each color artifact. E.g. if the "red" part of the cycle is outside the pixel, its error artifact will be a distortion of the red color.
+</p><p>An NTSC NES scanline is 227⅓ color cycles long, causing the alignment to shift by 4 clocks on each line. This creates a pattern of alignments that repeats every 3 lines. A vertical line may be seen to have a "rainbow" pattern of red, green, blue, red, green, blue... etc. The starting phase depends on a random alignment of the PPU to the picture which is determined on reset. (The scanline is shorter than standard NTSC, which has 227½ color cycles per line.)
+</p><p>A PAL NES scanline is 284⅙ color cycles long, instead causing the alignment to shift by 2 clocks on each line, with an additional temporary -3 clocks every second line to provide the phase-alternating-line mechanism. This creates a <a href="https://www.nesdev.org/wiki/File:PAL_signal_6538_53.2MHz.png" title="File:PAL signal 6538 53.2MHz.png">pattern of alignments</a> that repeats every 6 lines. (The scanline is longer than standard PAL, which has 283¾ cycles per line.)
+</p><p>Each frame of the NTSC NES picture also starts from a changing alignment. Normally every odd frame is 1 dot shorter than every even frame, resulting in 59560⅔ color cycles on odd frames, and 59561⅓ on even frames. This creates a 2-frame repeating pattern, shifting by 8 clocks after an odd frame, then by 4 after an even one. The missing dot may be suppressed if rendering is disabled during the pre-render scanline, so some games which force blank through the top of the frame (e.g. Battletoads) advance the color phase alignment by 4 clocks every frame. In this case, it creates a 3-frame repeating pattern, which creates a more noticeable shimmering. See: <a href="../item/ppu__ppu-frame-timing.html" title="PPU frame timing">PPU frame timing</a>.
+</p><p>PAL and Dendy instead have an even number of color cycles per frame, so the color phase alignment does not change from frame to frame.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Color_Tint_Bits">Color Tint Bits</h2></div>
+<p>There are three color modulation channels controlled by the top three bits of <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a>. Each channel uses one of the color square waves (see above diagram) and enables attenuation of the video signal when the color square wave is high. A single attenuator is shared by all channels. It is active for 6 out of 12 half-clocks if one bit is set, 10 half-clocks if two bits are set, or all 12 if all three bits are set.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>PPUMASK</th>
+<th>Active phase</th>
+<th>Active diagram</th>
+<th>Complement
+</th></tr>
+<tr>
+<td>Bit 7</td>
+<td>Color 8</td>
+<td><tt>-----888888-</tt></td>
+<td>Color 2 (blue)
+</td></tr>
+<tr>
+<td>Bit 6</td>
+<td>Color 4</td>
+<td><tt>444------444</tt></td>
+<td>Color A (green)
+</td></tr>
+<tr>
+<td>Bit 5</td>
+<td>Color C</td>
+<td><tt>-CCCCCC-----</tt></td>
+<td>Color 6 (red)
+</td></tr></tbody></table>
+<p>When attenuation is active and the current pixel is a color other than $xE/$xF (black), the signal is attenuated.
+</p><p>For example, when PPUMASK bit 6 is true, the attenuator will be active during the phases of color 4.
+This means the attenuator is not active during its complement (color A), and the screen appears to have a tint of color A, which is green.
+</p><p>Note that on the Dendy and PAL NES, the green and red bits swap meaning.
+</p><p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=160669#p160669">Tests performed on NTSC NES</a> show that emphasis does not affect the black colors in columns $E or $F, but it does affect all other columns, including the blacks and greys in column $D.
+</p><p>The terminated measurements above suggest that resulting attenuated absolute voltage is on average <b>0.816328 times</b> the un-attenuated absolute voltage.
+</p>
+<pre>attenuated absolute = absolute* 0.816328
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Example_Waveform">Example Waveform</h2></div>
+<p>This waveform steps through various grays and then stops on a color.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Composite_waveform_example.gif">File:Composite waveform example.gif</a>] The composite signal steps through all 8 gray colors ($0D, $00, $1D, $10, $2D, $20, $3D, $30) then continues through with colors $08, $18, $28, and $38.</p>
+<p>The PPU's shortcut method of NTSC modulation often produces artifacts in which vertical lines appear slightly ragged, as the chroma spills over into luma.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:NTSC_video_ragged_box_animated.gif">File:NTSC video ragged box animated.gif</a>] Generation and demodulation of a red corner</p>
+<p><br clear="all">
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Composite_decoding">Composite decoding</h2></div>
+<p>Normal composite video encodes chroma and luma information into one composite analog signal. In order to convert composite into an RGB signal, it firsts needs to be decoded into YUV, before converting the resulting YUV into RGB.
+</p><p>The NES PPU does not encode anything into composite; instead, directly drawing the composite waveform itself. In order to convert the NES's composite signal into an RGB signal, it is decoded under the "assumption" that it was encoded under YUV.
+</p><p>YUV in this article refers to and will continue to refer to the equiband encoding of composite video as Y, b-y and r-y respectively. YIQ refers to the <b>non-equiband</b> encoding of composite, which has much more additional considerations regarding bandlimiting.
+</p><p>In practice, YIQ decoding is not used by any modern TV receiver and composite decoder, instead using YUV decoding as it is much simpler and less mathematically intensive to decode.<sup id="cite_ref-8" class="reference"><a href="#cite_note-8"><span class="cite-bracket">[</span>8<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-9" class="reference"><a href="#cite_note-9"><span class="cite-bracket">[</span>9<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Decoding_composite_video_into_YUV">Decoding composite video into YUV</h3></div>
+<p>Although encoding composite is somewhat standardized, the methods of decoding composite may vary from TV to TV. This article shows one way to decode composite.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Decoding_luma_information_(Y)"><span id="Decoding_luma_information_.28Y.29"></span>Decoding luma information (Y)</h4></div>
+<p>To get the luma (Y) component, the base signal is filtered by a lowpass or comb filter. Some TVs use more complex methods to decode luma, some TVs do not filter at all.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Decoding_chroma_information_(UV)"><span id="Decoding_chroma_information_.28UV.29"></span>Decoding chroma information (UV)</h4></div>
+<p>Decoding chroma information requires a subcarrier reference sine wave to determine the hue, whose phase is "locked" (or aligned as best as possible) to the colorburst of the composite scanline.
+</p><p>The subcarrier reference is used to demodulate the U component. A copy (or a phase offset) of the reference is delayed by 90 degrees, which is then used to demodulate the V component.
+</p><p>The U/V component is demodulated by multiplying the subcarrier reference to the composite waveform. The resulting waveform is then filtered typically by a lowpass filter. A comb filter can also be used if desired.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Chroma_saturation_correction">Chroma saturation correction</h4></div>
+<p>Since demodulation involves multiplying each chroma component by sin(2π·Fsc·t) and the integral of sin(2πx)² over a cycle is 0.5, a factor of 2 must be applied to the demodulator to achieve correct chroma amplitudes and therefore saturation.
+</p>
+<pre>chroma_sat_correction = 2.0
+U = U * chroma_sat_correction
+V = V * chroma_sat_correction
+</pre>
+<p>According to SMPTE 170M, chroma amplitude (saturation) uses the peak-to-peak level of the colorburst carrier wave as an amplitude reference. This reference amplitude is 40 IRE, so any deviation in relation to this may result in an increase or decrease in saturation.<sup id="cite_ref-10" class="reference"><a href="#cite_note-10"><span class="cite-bracket">[</span>10<span class="cite-bracket">]</span></a></sup>
+</p><p>Optionally, one may correct saturation based on this deviation.
+</p>
+<pre>chroma_sat_correction *= (40.0/140.0) / (signal_cb_high - signal_cb_low)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Converting_YUV_to_signal_RGB">Converting YUV to signal RGB</h3></div>
+<p>To convert YUV to signal RGB, we multiply the components to the following inversed matrix:
+</p>
+<pre>R =  Y + V*1.139883...
+G = (Y - R*0.299 - B*0.114) / 0.587
+B =  Y + U*2.032062...
+</pre>
+<p>Or, in terms of YUV only:
+</p>
+<pre>R = Y + V*1.139883...
+G = Y - U*0.394642... - V*0.580622...
+B = Y + U*2.032062...
+</pre>
+<p>The matrices above are derived from the NTSC base matrix<sup id="cite_ref-11" class="reference"><a href="#cite_note-11"><span class="cite-bracket">[</span>11<span class="cite-bracket">]</span></a></sup> of luminance and color-difference:
+</p>
+<pre>  Y =  R*0.299 + G*0.587 + B*0.114
+B-Y = -R*0.299 - G*0.587 + B*0.886
+R-Y =  R*0.701 - G*0.587 - B*0.114
+</pre>
+<p>Which, when applied with the approximate color reduction factors 0.492111 and 0.877283 for B-Y and R-Y respectively<sup id="cite_ref-12" class="reference"><a href="#cite_note-12"><span class="cite-bracket">[</span>12<span class="cite-bracket">]</span></a></sup>, results in the definition of the linear RGB to YUV matrix equation:
+</p>
+<pre>Y =   R*0.299 + G*0.587 + B*0.114
+U = (-R*0.299 - G*0.587 + B*0.886) * 0.492111
+V = ( R*0.701 - G*0.587 - B*0.114) * 0.877283
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="YIQ_vs_YUV_decoding">YIQ vs YUV decoding</h4></div>
+<p>In YIQ, the IQ component is just the UV component rotated by 33 degrees<sup id="cite_ref-13" class="reference"><a href="#cite_note-13"><span class="cite-bracket">[</span>13<span class="cite-bracket">]</span></a></sup>. This is done in order to allocate more bandwidth toward the I axis, which corresponds to the "eye's greatest color resolution sensitivity", hence the non-equiband color encoding.<sup id="cite_ref-14" class="reference"><a href="#cite_note-14"><span class="cite-bracket">[</span>14<span class="cite-bracket">]</span></a></sup> This 33 degree shift is then counteracted when encoded into the final composite signal.<sup id="cite_ref-15" class="reference"><a href="#cite_note-15"><span class="cite-bracket">[</span>15<span class="cite-bracket">]</span></a></sup>
+Apart from different color transitions due to the non-equal bandwidths of the colors, this ultimately <i>does not affect the general hue</i>.
+</p><p>Decoding the composite signal back to YIQ would involve rotating the reference -33 degrees, demodulating the QAM, and rotating the hue back +33 degrees. Comparatively, decoding with YUV requires less computation and rotations.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Normalizing_signals">Normalizing signals</h4></div>
+<p>After decoding, it is important to normalize the decoded RGB signals within the range of [0, 1].
+</p><p>Most TVs use the range 7.5 IRE to 100 IRE for normalizing the signal:
+</p>
+<pre>C  = R, G, or B channel
+</pre>
+<pre>signal_black_point = &lt;voltage level $0F&gt; + (7.5 / 140.0)
+signal_white_point = &lt;voltage level $0F&gt; + (100. / 140.0)
+
+C -= signal_black_point
+C /= (signal_white_point - signal_black_point)
+</pre>
+<p>The 100 IRE white point may be substituted with voltage level $20 because on analog CRT TVs, the luma voltage does not strictly clip at a given level, with only the luminosity of the phosphors being the upper limit.
+</p>
+<pre>signal_white_point = &lt;voltage level $20&gt;
+</pre>
+<p>Similarly, some TVs do not use the 7.5 IRE setup black level, instead directly using the blank level.
+</p>
+<pre>signal_black_point = &lt;voltage level $0F&gt;
+</pre>
+<p>Finally, the signals must be clipped or normalized to [0, 1] to avoid values outside of the valid range.
+</p>
+<pre>C_raw  = R, G, or B channel
+C_clip = clipped or normalized R, G, or B channel
+
+C_clip = max(0, min(1, C_raw))
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Converting_signal_RGB_to_display_RGB">Converting signal RGB to display RGB</h3></div>
+<p>The final step is to convert signal RGB into the output colorspace, typically sRGB for most monitors.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Signal_RGB_into_sRGB">Signal RGB into sRGB</h4></div>
+<p>Assuming no colorimetry involved, the resulting R, G and B values can directly be quantized into 8 bits per channel:
+</p>
+<pre>C'    = R, G or B signal
+C8bpc = quantized R, G, or B channel
+
+C8bpc = (int)(C' * 255)
+</pre>
+<p>However, if the signal RGB is assumed to be fed a reference display with different color primaries, then a correction matrix must be applied to the signal before quantization.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Emulating_in_C++_code"><span id="Emulating_in_C.2B.2B_code"></span>Emulating in C++ code</h2></div>
+<p>For efficient, ready to use implementations, see <a href="#Libraries">Libraries</a> below. The following is an illustrative example.
+</p><p>Calculating the momentary NTSC signal level can be done as follows in C++:
+</p>
+<pre>// pixel = Pixel color (9-bit) given as input. Bitmask format: "eeellcccc".
+// phase = Signal phase (0..11). It is a variable that increases by 8 each pixel.
+float NTSCsignal(int pixel, int phase)
+{
+    // Terminated voltage levels
+    static const float levels[16] = {
+        0.228f, 0.312f, 0.552f, 0.880f, // Signal low
+        0.616f, 0.840f, 1.100f, 1.100f, // Signal high
+        0.192f, 0.256f, 0.448f, 0.712f, // Signal low, attenuated
+        0.500f, 0.676f, 0.896f, 0.896f  // Signal high, attenuated
+    };
+
+    // Decode the NES color.
+    int color =    (pixel &amp; 0b000001111);      // 0..15 "cccc"
+    int level =    (pixel &amp; 0b000110000) &gt;&gt; 4; // 0..3  "ll"
+    int emphasis = (pixel &amp; 0b111000000) &gt;&gt; 6; // 0..7  "eee"
+    if(color &gt; 13) { level = 1;  } // For colors 14..15, level 1 is forced.
+
+    auto InColorPhase = [=](int color) { return (color + phase) % 12 &lt; 6; }; // Inline function
+
+    // When de-emphasis bits are set, some parts of the signal are attenuated:
+    // colors 14 .. 15 are not affected by de-emphasis
+    int attenuation = (
+       (((emphasis &amp; 1) &amp;&amp; InColorPhase(0xC))
+    ||  ((emphasis &amp; 2) &amp;&amp; InColorPhase(0x4))
+    ||  ((emphasis &amp; 4) &amp;&amp; InColorPhase(0x8))) &amp;&amp; (color &lt; 0xE)) ? 8 : 0;
+
+    // The square wave for this color alternates between these two voltages:
+    float low  = levels[0 + level + attenuation];
+    float high = levels[4 + level + attenuation];
+    if(color == 0) { low = high; } // For color 0, only high level is emitted
+    if(color &gt; 12) { high = low; } // For colors 13..15, only low level is emitted
+
+    // Generate the square wave
+    float signal = InColorPhase(color) ? high : low;
+
+    return signal;
+}
+</pre>
+<p>The process of generating NTSC signal for a single pixel can be simulated with the following C++ code:
+</p>
+<pre>void RenderNTSCpixel(unsigned x, int pixel, int PPU_cycle_counter)
+{
+    int phase = PPU_cycle_counter * 8;
+    for(int p=0; p&lt;8; ++p) // Each pixel produces distinct 8 samples of NTSC signal.
+    {
+        float signal = NTSCsignal(pixel, phase + p); // Calculated as above
+
+        // Optionally apply some lowpass-filtering to the signal here.
+        // This emulates the differential phase distortion due to varying DAC impedance.
+
+        // Normalize the signal to 0..1 range.
+        // Since the signal will accumulate by 12 samples, we may put the division by 12 here too.
+
+        static const float black=0.312f, white=1.100f;
+        signal = (signal-black) / (white-black);
+
+        // Save the signal for this pixel.
+        signal_levels[ x*8 + p ] = signal;
+    }
+}
+
+</pre>
+<p>It is important to note that while the NES only generates eight (8) samples of NTSC signal per pixel, the wavelength for chroma is 12 samples long. This means that the colors of adjacent pixels get mandatorily mixed up to some degree. For the same reason, narrow grayscale details can be interpreted as colors.
+</p><p>Because the scanline length is uneven (341*8 is not an even multiple of 12), the color mixing shifts a little each scanline. This appears visually as a sawtooth effect at the edges of colors at high resolution. The sawtooth cycles every 3 scanlines.
+</p><p>Because also the frame length is uneven (neither 262*341*8 nor (262*341-1)*8 is an even multiple of 12), the color mixing also changes a little every frame. When rendering is normally enabled, the screen is alternatingly 89342 and 89341 cycles long. The combination of these (89342+89341)*8 <i>is</i> an even multiple of 12, which means that the artifact pattern cycles every 2 frames. The pattern of cycling can be changed by disabling rendering during the end of the pre-render scanline; it forces the screen length to 89342 cycles, even if would be 89341 otherwise.
+</p><p>The process of decoding NTSC signal (convert it into RGB) is subject to a lot of study, and there are many patents and different techniques for it. A simple method suitable for emulation is covered below. It is not accurate, because in reality the chroma is blurred much more than is done here (the region of signal sampled for U and V is wider than 12 samples), and the filter used here is a simple box FIR filter rather than an IIR filter, but it already produces a quite authentic looking picture. In addition, the border region (total of 26 pixels of background color around the 256-pixel scanline) is not sampled.
+</p>
+<pre>    float signal_levels[256*8] = {...}; // Eight signal levels for each pixel, normalized to 0..1 range. 
+Calculated as above.
+
+    unsigned Width; // Input: Screen width. Can be not only 256, but anything up to 2048.
+    float phase;    // Input: This should the value that was PPU_cycle_counter * 8 + 3.9
+                    // at the BEGINNING of this scanline. It should be modulo 12.
+                    // It can additionally include a floating-point hue offset.
+
+
+    for(unsigned x = 0; x &lt; Width; ++x)
+    {
+        // Determine the region of scanline signal to sample. Take 12 samples.
+        int center = x * (256*8) / Width + 0;
+        int begin = center - 6; if(begin &lt; 0)     begin = 0;
+        int end   = center + 6; if(end   &gt; 256*8) end   = 256*8;
+        float y = 0.f, u = 0.f, v = 0.f; // Calculate the color in YUV.
+        for(int p = begin; p &lt; end; ++p) // Collect and accumulate samples
+        {
+            float level = signal_levels[p] / 12.f; // This division by the amount of samples
+                                                   // can also be done at the voltage normalization step.
+            y  += level;
+
+            // Magic constants explanation:
+            // * 2.f:  Saturation correction for integral of sin(2*PI*x)^2
+            // + 3.f:  Carrier reference phase is off by 90 degrees
+            // - 0.5f: Carrier phase is additionally off by 15 degrees
+            u  += level * sin( M_PI * (phase + p + 3.f - 0.5f) / 6 ) * 2.f;
+            v  += level * cos( M_PI * (phase + p + 3.f - 0.5f) / 6 ) * 2.f;
+        }
+        render_pixel(y,u,v); // Send the YUV color for rendering.
+    }
+</pre>
+<p>The NTSC decoder here produces pixels in YUV color space.
+</p><p>If you want more saturated colors, just multiply <code>u</code> and <code>v</code> with a factor of your choosing, such as 1.7.
+</p><p>If you want brighter colors, just multiply <code>y</code>, <code>u</code> and <code>v</code> with a factor of your choosing, such as 1.1.
+</p><p>If you want to adjust the hue, just add or subtract a value from/to <code>phase</code>.
+</p><p>If you want to see so called chroma dots, change the begin and end in such manner that you collect a number of samples that is not divisible with 12.
+</p><p>If you want to blur the video horizontally, change the begin and end in such manner that the samples are collected from a wider region.
+</p><p>The YUV colors can be converted into sRGB colors with the following formula, using the YUV-to-RGB conversion matrix mentioned previously. This produces a value that can be saved to e.g. framebuffer:
+</p>
+<pre>void render_pixel(float y, float u, float v) {
+    unsigned r = std::round(255.f * (y + 1.139883f * v));
+    unsigned g = std::round(255.f * (y - 0.394642f * u - 0.580622f * v));
+    unsigned b = std::round(255.f * (y + 2.032062f * u));
+
+    // The decoded signal may produce values beyond the gamut of RGB.
+    // Clip the signal within 0..255:
+    if (r&gt;255) r = 255; else if (r&lt;0) r = 0;
+    if (g&gt;255) g = 255; else if (g&lt;0) g = 0;
+    if (b&gt;255) b = 255; else if (b&lt;0) b = 0;
+
+    // RGB value ready to be written to a framebuffer.
+    unsigned rgb = r * 0x10000
+                 + g * 0x00100
+                 + b * 0x00001;
+}
+</pre>
+<p>The two images below illustrate the NTSC artifacts.
+In the first image, 12 samples of NTSC signal were generated for each NES pixel,
+and each display pixel was separately rendered by decoding that 12-sample signal.
+In the second image, 8 samples of NTSC signal were generated for each NES pixel,
+and each display pixel was rendered by decoding 12 samples of NTSC signal from the
+corresponding location within the scanline.<br clear="all">
+</p>
+<div style="display:flex; flex-flow:row wrap;">
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perpixel.png">File:Nes ntsc perpixel.png</a>] Per-pixel rendering: 12 samples of NTSC signal per input pixel; the same 12 samples are decoded for each output pixel</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perscanline.gif">File:Nes ntsc perscanline.gif</a>] Per-scanline rendering: 8 samples of NTSC signal per input pixel; 12 samples are decoded for each output pixel</p>
+</div>
+<div style="display:flex; flex-flow:row wrap;">
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perpixel_small.png">File:Nes ntsc perpixel small.png</a>] Same as above, but rendered at 256x240 without upscaling</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perpixel_small_bw.png">File:Nes ntsc perpixel small bw.png</a>] Same in grayscale (zero saturation). This illustrates well how the different color values have exactly the same luminosity; only the chroma phase differs.</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perscanline_small.gif">File:Nes ntsc perscanline small.gif</a>] Same as above, but rendered at 256x240 rather than at 2048x240 and then downscaled</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nes_ntsc_perscanline_small_bw.gif">File:Nes ntsc perscanline small bw.gif</a>] Same in grayscale</p>
+</div>
+<p>The source code of the program that generated these images can be read here: <a rel="nofollow" class="external text" href="https://github.com/Gumball2415/bisqwit-example-nes-ntsc">bisqwit-example-nes-ntsc</a>.
+</p><p>That code is modified from the original program: <a rel="nofollow" class="external text" href="https://bisqwit.iki.fi/jutut/kuvat/programming_examples/nesemu1/ntsc-small.cc">ntsc-small.cc</a>.
+</p><p>Both sources are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+</p><p>Note that even though the image resembles the well-known Philips circle test card, it is not the same; the exact same
+colors could not be reproduced with NES colors. In addition, some parts were changed to better test NES features. For example, the backgrounds for the "station ID" regions (the black rectangles at the top and at the bottom inside the circle) are generated using the various blacks within the NES palette.
+</p><p>Later, Bisqwit made a generic <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=172329#p172329">integer-based decoder in C++</a>. This takes a signal at 12 times color burst and can be used to emulate other systems that use shortcuts when generating NTSC video, such as Apple II (where <i>every</i> color in <code>HGR</code> is an artifact color) and Atari 7800 (whose game <i>Tower Toppler</i> seriously exploits artifact colors).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Libraries">Libraries</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://slack.net/~ant/libs/ntsc.html">blargg's nes_ntsc library</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=21&amp;t=11947">blargg's NTSC demo windows executable</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=14338">Forum thread</a>: New NTSC decoder with integer-only math (short C++ code) -  by Bisqwit</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/LMP88959/NTSC-CRT/">LMP88959 (EMMIR)'s NTSC decoder</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">Cycle reference chart</a></li>
+<li><a href="../item/misc__pal-video.html" title="PAL video">PAL video</a></li>
+<li><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">PPU palettes</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap mw-references-columns"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://github.com/emu-russia/breaks/blob/master/BreakingNESWiki_DeepL/PPU/hv_decoder.md#h-decoder">Breaking NES Wiki article on H counter decoder</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://github.com/emu-russia/breaks/blob/master/BreakingNESWiki_DeepL/PPU/hv_decoder.md#v-decoder">Breaking NES Wiki article on V counter decoder</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.analog.com/en/resources/technical-articles/understanding-analog-video-signals.html">Tutorial 1184: Understanding Analog Video Signals</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.ni.com/white-paper/4750/en/">Analog Video 101</a></span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=287241#p287241">Re: In search of a PAL region reference palette</a> - Explanation of the differential phase distortion of the NES.</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=186297#p186297">Re: Revisiting the quest for the most accurate NES palette:</a> - Phase distortion measurement on $xC colors from a 2C02G hardware signal capture.</span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=24294">Effect of skipped dot on the picture</a> - Forum thread with commentary and diagrams on the nature of color artifacts, and the skipped dot.</span>
+</li>
+<li id="cite_note-8"><span class="mw-cite-backlink"><a href="#cite_ref-8">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 17. Annex A.4.</a></span>
+</li>
+<li id="cite_note-9"><span class="mw-cite-backlink"><a href="#cite_ref-9">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/eg27/">SMPTE EG 27-2004: Supplemental Information for SMPTE 170M and Background on the Development of NTSC Color Standards. Page 5. Clause 4.3.</a></span>
+</li>
+<li id="cite_note-10"><span class="mw-cite-backlink"><a href="#cite_ref-10">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 17. Clause 8.2</a></span>
+</li>
+<li id="cite_note-11"><span class="mw-cite-backlink"><a href="#cite_ref-11">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 4. Clause 6.</a></span>
+</li>
+<li id="cite_note-12"><span class="mw-cite-backlink"><a href="#cite_ref-12">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 16. Annex A.3.</a></span>
+</li>
+<li id="cite_note-13"><span class="mw-cite-backlink"><a href="#cite_ref-13">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 17. Annex A.4.</a></span>
+</li>
+<li id="cite_note-14"><span class="mw-cite-backlink"><a href="#cite_ref-14">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/eg27/">SMPTE EG 27-2004: Supplemental Information for SMPTE 170M and Background on the Development of NTSC Color Standards. Page 8. Clause 5.9.</a></span>
+</li>
+<li id="cite_note-15"><span class="mw-cite-backlink"><a href="#cite_ref-15">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://pub.smpte.org/pub/st170/">SMPTE 170M-2004: Composite Analog Video Signal NTSC for Studio Applications. Page 7. Clause 10.</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/misc__pal-video.html">PAL video</a></li>
+<li><a href="../item/history__glossary.html">Glossary</a></li>
+<li><a href="../item/misc__overscan.html">Overscan</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/ppu__ppu-frame-timing.html">PPU frame timing</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__nmi-thread.html">≪ 前: NMI thread</a></span><span><a href="../item/misc__namco-ipl-interface.html">次: Namco IPL Interface ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

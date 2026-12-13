@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>.pal | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ .pal</div>
+</header>
+<h1>.pal <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/.pal">.pal</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-12T00:59:02Z（rev 20359）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">.pal</div>
+<h2>説明</h2>
+<p><b>.pal</b> is an extension used by palette files for NES emulators.
+Palette files are required for emulation of the RGB PPUs of the VS Unisystem, PlayChoice 10, and Famicom Titler systems.
+Before <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a> was fully understood, emulators also used palette files to translate the <a href="../item/ppu__ppu-palettes.html" title="PPU palettes">PPU's color values</a> into sRGB values for the PC display.
+</p><p>Most palette files used by NES emulators are 192 bytes in size, consisting of 64 3-byte entries, one for each of 64 NES color values.
+</p><p>Each entry consists of three unsigned 8-bit bytes, in this order:
+</p>
+<ol><li>red intensity</li>
+<li>green intensity</li>
+<li>blue intensity</li></ol>
+<p>Intensity is most commonly ranged from 0 (black) to 255 (full intensity), presuming the <a href="https://en.wikipedia.org/wiki/sRGB" class="extiw" title="wikipedia:sRGB">sRGB</a> color space used by most monitors.
+</p><p>Most emulators will ignore any entries past the first 64, but an optional extension of the .pal format (currently only known to be supported by Nintendulator 0.965 and later, and FCEUX 2.3.0) lengthens the file to 1536 bytes in order to store each palette value when colour (de-)emphasis bits are applied. This allows customization of the emphasis behaviour, and is particularly useful for representing the alternative emphasis behaviour of the RGB PPU used in the <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a> and PlayChoice.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">PPU palettes</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.shikadi.net/moddingwiki/VGA_Palette">VGA Palette on ModdingWiki</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.libretro.com/t/editing-custom-nes-palettes-in-linux/6733/6">Editing custom NES palettes in Linux</a> instructions on editing .pal files in GIMP</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/misc__ntsc-video.html">NTSC video</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__fds-disk-format.html">次: FDS disk format ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

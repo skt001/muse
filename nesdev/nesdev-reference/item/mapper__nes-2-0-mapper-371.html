@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 371 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 371</div>
+</header>
+<h1>NES 2.0 Mapper 371 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_371">NES 2.0 Mapper 371</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:47:49Z（rev 24760）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 371</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:PEC-586_Spanish_PCB_F.jpg">File:PEC-586 Spanish PCB F.jpg</a>] PCB front</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:PEC-586_Spanish_PCB_B.jpg">File:PEC-586 Spanish PCB B.jpg</a>] PCB back (mirrored, pin 31 on the left)</p>
+<p>NES 2.0 Mapper 371 denotes the Spanish PEC-586 home computer main cartridge, which differs from both the Chinese and Russian equivalents. It has two PRG-ROM chips, one with 64 KiB, one with 512 KiB, for a total of 576 KiB. The first chip contains normal home computer applications such as a BASIC interpreter and a text editor, while the second chip contains a selection of common NROM games. Like all PEC-586 machines and cartridges, it adds a 1bpp video mode by appropriately mapping CHR-RAM, and requires the <a href="https://www.nesdev.org/w/index.php?title=PEC-586_Keyboard&amp;action=edit&amp;redlink=1" class="new" title="PEC-586 Keyboard (page does not exist)">PEC-586 Keyboard</a> to operate.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<p>Common:
+</p>
+<ul><li>CPU $6000-$7FFF: 8 KiB of unbanked PRG-RAM</li>
+<li>PPU $0000-$1FFF: 8 KiB of unbanked CHR-RAM</li></ul>
+<p>When the first (64 KiB) PRG-ROM chip is selected
+</p>
+<ul><li>CPU $8000-$BFFF: Switchable 16 KiB PRG-ROM bank (#0-#3)</li>
+<li>CPU $C000-$FFFF: Fixed 16 KiB PRG-ROM bank #3</li></ul>
+<p>When the second (512 KiB) PRG-ROM chip is selected:
+</p>
+<ul><li>CPU $8000-$BFFF: Switchable 16 KiB PRG-ROM bank</li>
+<li>CPU $C000-$FFFF: Mirror of CPU $8000-$BFFF</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Main_Register_($5000,_write)"><span id="Main_Register_.28.245000.2C_write.29"></span>Main Register ($5000, write)</h2></div>
+<pre>Mask: $FF00
+
+D~7654 3210
+  ---------
+  1CCC PPPP
+  |||| ++++- Select 16 KiB PRG-ROM bank at CPU $8000-$BFFF (PRG A14..A17)
+  |+++------ Select PRG-ROM source
+  |           0: First chip (64 KiB)
+  |           5: Second chip (512 KiB)
+  |           7: Expansion slot
+  +--------- Select 1bpp CHR mode
+              0: Disabled
+              1: Enabled
+</pre>
+<p>Power-on value: $00
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Auxiliary_Register_($5100,_write)"><span id="Auxiliary_Register_.28.245100.2C_write.29"></span>Auxiliary Register ($5100, write)</h2></div>
+<pre>Mask: $FF00
+
+D~7654 3210
+  ---------
+  .... ..MP
+         |+- If first PRG-ROM chip selected: Tape Out data
+         |   If second PRG-ROM chip selected: PRG A18 (256 KiB)
+         +-- Select nametable mirroring type
+              0: Horizontal
+              1: Vertical
+</pre>
+<p>Power-on value: $03
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Tape_In_($5500,_read)"><span id="Tape_In_.28.245500.2C_read.29"></span>Tape In ($5500, read)</h2></div>
+<pre>Mask: $FF00
+
+D~7654 3210
+  ---------
+  .... .T..
+        +--- Tape In data
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Protection">Protection</h1></div>
+<p>When the second PRG-ROM chip is selected <i>and</i> PRG A18=0, the cartridge hardware will forcibly reset on attempts to read from CPU $D100-$D1FF. As the first 256 KiB bank of the second PRG-ROM chip only contains data for CHR-RAM as well as some code that is copied into and executed from PRG-RAM, and $C000-$FFFF is a mirror of $8000-$BFFF in that configuration, the $D100-$D1FF range is never read from during normal operation.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="1bpp_CHR_mode">1bpp CHR mode</h1></div>
+<p>When register $5000 bit 7 is set, CHR A3 is substituted with PPU A0 from the last nametable (not attribute table) read, and CHR A12 is substituted with PPU A9 from the last nametable (not attribute table) read. This creates a 1bpp all-points-addressable video mode that allows the 8 KiB CHR-RAM to hold just enough data for one screen.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-370.html">≪ 前: NES 2.0 Mapper 370</a></span><span><a href="../item/mapper__nes-2-0-mapper-372.html">次: NES 2.0 Mapper 372 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

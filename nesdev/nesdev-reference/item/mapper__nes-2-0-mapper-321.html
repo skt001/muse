@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 321 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 321</div>
+</header>
+<h1>NES 2.0 Mapper 321 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_321">NES 2.0 Mapper 321</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-09-14T09:20:06Z（rev 19761）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 321</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 321</b> denotes the <b>820310</b> <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-based multicart circuit board, <a href="../item/fileformat__unif.html" title="UNIF">UNIF</a> MAPR <b>BMC-820310-C</b>. It is basically <a href="../item/mapper__nes-2-0-mapper-287.html" title="NES 2.0 Mapper 287">NES 2.0 Mapper 287</a> looking at differently-ordered address bits.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000-$7FFF,_write)"><span id="Outer_Bank_Register_.28.246000-.247FFF.2C_write.29"></span>Outer Bank Register ($6000-$7FFF, write)</h2></div>
+<pre>A~[011. .... ..PP MB..], A001.7=1, A001.6=0
+               || |+---- PRG/CHR A17
+               || +----- 0=PRG A16..A13 from MMC3
+               ||        1=PRG A16..A15 from PP,
+               ||          PRG A14..A13=CPU A14..A13
+               ||          (NROM-256-like PRG banking)
+               ++------- PRG A16..A15 is M=1
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/fileformat__unif.html">UNIF</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-287.html">NES 2.0 Mapper 287</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-320.html">≪ 前: NES 2.0 Mapper 320</a></span><span><a href="../item/mapper__nes-2-0-mapper-322.html">次: NES 2.0 Mapper 322 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

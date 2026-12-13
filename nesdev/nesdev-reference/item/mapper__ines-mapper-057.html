@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 057 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 057</div>
+</header>
+<h1>INES Mapper 057 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_057">INES Mapper 057</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-09-21T20:05:59Z（rev 4333）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 057</div>
+<h2>説明</h2>
+<pre> Based on Disch's original notes:  
+ ========================
+ =  Mapper 057          =
+ ========================
+ 
+ Example Games:
+ --------------------------
+ GK 47-in-1
+ 6-in-1 (SuperGK)
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ Range,Mask:   $8000-FFFF, $8800
+ 
+   $8000:  [CH.. ..AA]
+      C = CHR Mode, 0=CNROM, 1=NROM
+      H = CHR A16
+      A = CHR A13-A14 in CNROM mode (only used if C=0)
+ 
+   $8800:  [PPPO MBbb]
+      P = PRG Reg
+      O = PRG Mode
+      M = Mirroring (0=Vert, 1=Horz)
+      B = CHR A15
+      b = CHR A13-14 in NROM mode (only used if C=1)
+ 
+ 
+ CHR Setup:
+ ---------------------------
+ If C=0, the 8 KiB CHR-ROM bank is HBAA.
+ If C=1, the 8 KiB CHR-ROM bank is HBbb.
+ 
+ PRG Setup:
+ ---------------------------
+ 
+                $8000   $A000   $C000   $E000  
+              +---------------+---------------+
+ PRG Mode 0:  |     $8800     |     $8800     |
+              +-------------------------------+
+ PRG Mode 1:  |            &lt;$8800&gt;            |
+              +-------------------------------+
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-056.html">≪ 前: INES Mapper 056</a></span><span><a href="../item/mapper__ines-mapper-058.html">次: INES Mapper 058 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

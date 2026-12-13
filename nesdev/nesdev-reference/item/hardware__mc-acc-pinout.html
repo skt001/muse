@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC-ACC pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ MC-ACC pinout</div>
+</header>
+<h1>MC-ACC pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MC-ACC_pinout">MC-ACC pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-03-07T16:05:54Z（rev 21653）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MC-ACC pinout</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__mmc3.html#IRQ_Specifics" title="MMC3">MC-ACC</a> chip: (40-pin 0.6" DIP)
+</p>
+<pre>               .--\/--.
+        GND ?? |01  40| -- 5V
+(r) PRG A16 &lt;- |02  39| -&gt; PRG A18 (r)
+(r) PRG A15 &lt;- |03  38| -&gt; PRG A17 (r)
+(n) CPU A14 -&gt; |04  37| -&gt; PRG A14 (r)
+(n) CPU A13 -&gt; |05  36| -&gt; PRG A13 (r)
+        n/c ?? |06  35| &lt;- CPU R/W (n)
+        n/c ?? |07  34| &lt;- /ROMSEL (n)
+        n/c ?? |08  33| -&gt; PRG /OE (r)
+(nr) CPU A0 -&gt; |09  32| &lt;- CPU D7 (nr)
+(nr) CPU D0 -&gt; |10  31| &lt;- CPU D6 (nr)
+(nr) CPU D1 -&gt; |11  30| &lt;- CPU D5 (nr)
+(nr) CPU D2 -&gt; |12  29| &lt;- CPU D4 (nr)
+(r) CHR A16 &lt;- |13  28| &lt;- CPU D3 (nr)
+(r) CHR A15 &lt;- |14  27| -&gt; CIRAM A10 (n)
+(r) CHR A14 &lt;- |15  26| -&gt; CHR A17 (r)
+(r) CHR A13 &lt;- |16  25| -&gt; /IRQ (n)
+(r) CHR A12 &lt;- |17  24| &lt;- PPU A12 (n)
+(r) CHR A11 &lt;- |18  23| &lt;- PPU A11 (n)
+(r) CHR A10 &lt;- |19  22| &lt;- PPU A10 (n)
+        GND -- |20  21| &lt;- M2 (n)
+               '------'
+
+39: confirmed in <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=292722#p292722">[1]</a>
+24: on the <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=55741">55741 PCB</a>, deglitched and shaped as MCACCA12IN = AND(PPUA12,AND(AND(AND(PPUA12)))). <a rel="nofollow" class="external text" href="http://kevtris.org/mappers/2ndparty/acclaim_55741.html">Kevtris's notes</a>
+</pre>
+<p>Source: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=16795#p16795">https://forums.nesdev.org/viewtopic.php?p=16795#p16795</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__lh2833-pinout.html">≪ 前: LH2833 pinout</a></span><span><a href="../item/hardware__mk5060-pinout.html">次: MK5060 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

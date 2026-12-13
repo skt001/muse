@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 221 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 221</div>
+</header>
+<h1>INES Mapper 221 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_221">INES Mapper 221</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-03-25T06:40:01Z（rev 5744）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 221</div>
+<h2>説明</h2>
+<p>iNES Mapper 221 is used for multicarts using the NTDEC N625092 PCB. They have 8 KiB of unbanked CHR-RAM at PPU $0000-$1FFF. Their UNIF board name is <b>BMC-N625092</b>. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mode/Outer_Bank_Register_($8000-$BFFF)"><span id="Mode.2FOuter_Bank_Register_.28.248000-.24BFFF.29"></span>Mode/Outer Bank Register ($8000-$BFFF)</h2></div>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  10.. ..Bp ...O OOPM
+         ||    | |||+- Select nametable mirroring type
+         ||    | |||    0: Vertical
+         ||    | |||    1: Horizontal
+         ||    | ||+-- Select NROM-128/Other PRG-ROM modes
+         ||    | ||     0: NROM-128 (Inner Bank selects 16 KiB PRG-ROM bank
+         ||    | ||        at CPU $8000-$BFFF mirrored at CPU $C000-$FFFF)
+         ||    | ||     1: Other mode (decided by bit 8)
+         ||    +-++--- Select 128 KiB Outer PRG-ROM bank (PRG A17-A19)
+         |+----------- Select PRG-ROM mode if bit 1=1
+         |              0: NROM-128 (Inner Bank SHR 1 selects 32 KiB PRG-ROM
+         |                 bank at CPU $8000-$FFFF)
+         |              1: UNROM (Inner Bank selects 16 KiB PRG-ROM bank at
+         |                 CPU $8000-$BFFF, CPU $C000-$FFFF fixed to Inner Bank #7)
+         +------------ Select 1 MiB Outer PRG-ROM bank (PRG A20)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Inner_Bank_Register_($C000-$FFFF)"><span id="Inner_Bank_Register_.28.24C000-.24FFFF.29"></span>Inner Bank Register ($C000-$FFFF)</h2></div>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  11.. .... .... CIII
+                 |+++- 16/32 KiB (depending on PRG-ROM mode) Inner Bank number
+                 +---- Select CHR-RAM write-protection
+                        0: Disabled, CHR-RAM write-enabled
+                        1: Enabled, CHR-RAM write-protected
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-220.html">≪ 前: INES Mapper 220</a></span><span><a href="../item/mapper__ines-mapper-222.html">次: INES Mapper 222 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

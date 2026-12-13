@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X0858CE | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ X0858CE</div>
+</header>
+<h1>X0858CE <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/X0858CE">X0858CE</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-14T05:51:13Z（rev 23133）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">X0858CE</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:X0858CE.jpg">File:X0858CE.jpg</a>]</p>
+<p>The X0858CE is a video transcoder chip used in the Sharp Famicom Titler (AN-510) and Sharp X1 Turbo III systems<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>. It is responsible for taking the 2C05-99 chip's RGB output, and transcoding it into composite and S-Video, with adjustments to saturation using external components, specifically a 0.5 gain on the R-Y and B-Y color difference channels on pin 11 and pin 12 (<code>U = U * 0.5; V = V * 0.5</code>). This results in a <a href="../item/ppu__ppu-palettes.html#2C05-99" title="PPU palettes">desaturated color output</a> for the internal Famicom. The chip is also accompanied by a 3.579545 MHz crystal and supporting components such as a variable capacitor on pins VA, VB and VC (pins 7, 8, and 9 respectively), alongside other components for adjusting other aspects of the video output.
+</p><p>This chip is also responsible for the "superimposing" video feature that the Titler is built for. The YIV and CIV pins (pins 24 and 3 respectively) are inputs for external video, and the YS pin (pin 26) switches between external video and internal video source from the YIC/B-YI/R-YI pins (pins 21, 14, and 13 respectively).
+</p>
+<pre>          .--\/--.
+   COM &lt;- |01  30| &lt;- CIM
+  ACCF -- |02  29| -&gt; VO
+   CIV -&gt; |03  28| &lt;- YIM
+BIPASS -- |04  27| -&gt; YOM
+  /BEP -- |05  26| &lt;- YS
+TINT_C -&gt; |06  25| &lt;- YM
+    VC ?- |07  24| &lt;- YIV
+    VB ?- |08  23| -? /PCP
+    VA ?- |09  22| -- VCC
+   PDO -- |10  21| &lt;- YIC
+  R-YO &lt;- |11  20| -&gt; YOC
+  B-YO &lt;- |12  19| &lt;- RI
+  R-YI -&gt; |13  18| &lt;- GI
+  B-YI -&gt; |14  17| &lt;- BI
+   GND -- |15  16| &lt;- COLOR-C
+          `------'
+</pre>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://eaw.app/Downloads/Manuals/Sharp/CZ-880_Service_Manual.pdf#page=52">Sharp CZ-880 service manual schematic, which uses the same X0858CE transcoder chip</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__vs-system.html">≪ 前: Vs. System</a></span><span><a href="../item/hardware__%CE%BCpd7755c-%C2%B5pd7756c-pinout.html">次: ΜPD7755C/µPD7756C pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

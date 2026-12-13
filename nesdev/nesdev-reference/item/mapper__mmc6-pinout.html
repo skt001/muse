@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC6 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC6 pinout</div>
+</header>
+<h1>MMC6 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC6_pinout">MMC6 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-03T10:19:16Z（rev 24735）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC6 pinout</div>
+<h2>説明</h2>
+<p>Nintendo <a href="../item/mapper__mmc6.html" title="MMC6">MMC6</a>: 64-pin 0.8mm pitch QFP (<a href="../item/mapper__nes-2-0-submappers.html#004:_1_MMC6" title="NES 2.0 submappers">NES 2.0 submapper 004:1</a>)
+</p>
+<pre>                                        ___
+                                       /   \
+                                      /     \
+                      (n) CPU A13 -&gt; / 1  64 \ -&gt; PRG A17 (r)
+                              M2 -&gt; / 2    63 \ &lt;- CPU A14 (n)
+             PRG RAM Test (GND) -&gt; / 3   O  62 \ -&gt; PRG A18 (r)
+                           n/c -- / 4        61 \ -&gt; PRG A14 (r)
+                          n/c -- / 5          60 \ -&gt; PRG A15 (r)
+                         /M2 &lt;- / 6            59 \ -&gt; PRG A13 (r)
+    M2 Delay Select 0 (GND) -&gt; / 7              58 \ &lt;- CPU A12 (nr)
+    M2 Delay Select 1 (5V) -&gt; / 8                57 \ -- GND
+   M2 Delay Select 2 (5V) -&gt; / 9                  56 \ -- VCC/batt
+                VCC/batt -- / 10                   55 \ &lt;- CPU A8 (nr)
+                    GND -- / 11              ( )    54 \ &lt;- CPU A7 (nr)
+           /Reset (5V) -&gt; / 12                       53 \ &lt;- CPU A9 (nr)
+   +I/O Enable (3.3V) -&gt; / 13                         52 \ &lt;- CPU A6 (nr)
+         (n) PPU A10 -&gt; / 14                           51 \ &lt;- CPU A5 (nr)
+        (n) PPU A11 -&gt; / 15                             50 \ -&gt; PRG A16 (r)
+PPU /RD || PPU A13 &lt;- / 16                               49 \ &lt;- CPU A4 (nr)    Orientation:
+                     /             Nintendo MMC6             \                  --------------------
+                     \      Package QFP-64, 0.8mm pitch      /                     48          33
+       (r) CHR A10 &lt;- \ 17                               48 / &lt;- CPU A3 (nr)        |          |
+        (r) CHR A16 &lt;- \ 18                             47 / -&gt; PRG /CE (r)        .------------.
+         (r) CHR A11 &lt;- \ 19                           46 / &lt;- CPU A2 (nr)      49-|            |-32
+          (n) PPU A12 -&gt; \ 20                         45 / &lt;&gt; CPU D7 (nr)          |  Nintendo  |
+           (r) CHR A13 &lt;- \ 21    ( )                44 / &lt;- CPU A1 (nr)           |O  MMC6B   O|
+            (r) CHR A12 &lt;- \ 22                     43 / &lt;&gt; CPU D6 (nr)            |            |
+             (r) CHR A14 &lt;- \ 23                   42 / &lt;- CPU A0 (nr)          64-|o           |-17
+                      GND -- \ 24                 41 / &lt;&gt; CPU D5 (nr)              \------------'
+                  VCC/batt -- \ 25               40 / &lt;&gt; CPU D0 (nr)                |          |
+                (r) CHR A15 &lt;- \ 26             39 / &lt;&gt; CPU D4 (nr)                 1          16
+               (n) CIRAM A10 &lt;- \ 27           38 / -- VCC/batt
+        (nr) CHR /OE, PPU /RD -&gt; \ 28         37 / -- GND             Legend:
+         (nr) CHR /CE, PPU A13 -&gt; \ 29       36 / &lt;&gt; CPU D1 (nr)      ------------------------------
+                    (r) CHR A17 &lt;- \ 30     35 / &lt;&gt; CPU D3 (nr)       --[MMC6]-- Power
+                        (n) /IRQ &lt;- \ 31   34 / &lt;&gt; CPU D2 (nr)        -&gt;[MMC6]&lt;- MMC6 input
+                      (n) /ROMSEL -&gt; \ 32 33 / &lt;- CPU R/W (n)         &lt;-[MMC6]-&gt; MMC6 output
+                                      \     /                         &lt;&gt;[MMC6]&lt;&gt; Bidirectional
+                                       \   /                          ??[MMC6]?? Unknown
+                                        \ /                               n      NES connection
+                                         V                                r      ROM chip connection
+</pre>
+<ul><li>GND pins (11,24,37,57) are internally connected to each other.</li>
+<li>VCC/batt pins (10,25,38,56) are internally connected to each other.</li>
+<li>All pins have internal protection diodes from GND and to VCC/batt except pins 4 and 5.</li>
+<li>Pins 4 and 5 measure infinite resistance to all other pins and they are literally not wire-bonded to the die.</li>
+<li>Input pins 3, 7, 8, 9, 12, 13 are labeled per connections on NES-HKROM PCB.</li>
+<li>When pin 3 is high, CHR banking is replaced with the current value read from the internal 1KiB RAM, or bank 00 when not addressing RAM.</li></ul>
+<p><br>
+Battery Circuit from NES-HKROM PCB:
+</p>
+<pre>   +------|&gt;|----/\/\/------+------|&lt;|-----O  NES 5V
++  |             1 kohm     |
+ ----- 3V                   |
+  ---  Lithium              +--------------O  MMC6 VCC/Batt
+-  |   2032
+   |
+   +---------------------------------------O  NES GND, MMC6 GND
+</pre>
+<p><br>
+3.3V Voltage Divider Circuit from NES-HKROM PCB:
+</p>
+<pre>           NES 5V  O----/\/\/----+
+                       181 ohm   |
+                                 |
+                                 +-----O  MMC6 Pin 13
+                                 |
+                       470 ohm   |
+NES GND, MMC6 GND  O----/\/\/----+
+</pre>
+<p><br>
+NES-HKROM (Startropics 1) BOM:
+</p>
+<pre>R1  1 kohm
+R2  181 ohm
+R3  470 ohm
+C1  22uF 6.3V Electrolytic
+C2  10nF Ceramic
+C3  10nF Ceramic
+C8  22uF 6.3V Electrolytic
+D1  Diode (0.6V Forward)
+D2  Diode (0.6V Forward)
+U1  PRG-ROM
+U2  CHR-ROM
+U3  CIC
+U4  MMC6
+Batt 2032 3V Lithium
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc6.html">MMC6</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc6.html">≪ 前: MMC6</a></span><span><a href="../item/mapper__mapper.html">次: Mapper ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

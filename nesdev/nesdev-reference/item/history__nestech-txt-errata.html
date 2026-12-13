@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nestech.txt errata | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/history.html">歴史・用語</a> ／ Nestech.txt errata</div>
+</header>
+<h1>Nestech.txt errata <span class="tag">[歴史・用語]</span></h1>
+<div class="meta"><strong>分類:</strong> 歴史・用語<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Nestech.txt_errata">Nestech.txt errata</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-07-15T12:22:42Z（rev 9344）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:History">Category:History</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Nestech.txt errata</div>
+<h2>説明</h2>
+<dl><dd><i>This document is of historical interest. For the latest community version, see <a href="../item/misc__nestech-txt.html" title="Nestech.txt">Nestech.txt</a>.</i></dd></dl>
+<p><b>Nintendo Entertainment System Documentation</b>, sometimes referred to as <b>nestech.txt</b> after its filename, is a document written in October 1999 by <a href="https://www.nesdev.org/wiki/User:Koitsu" title="User:Koitsu">koitsu/Jeremy Chadwick</a> that synthesized the public knowledge about the NES hardware at the time it was written. Much of it is still believed accurate; some isn't. This document explains how the public's understanding of NES hardware changed between the publication of version 2.00 of nestech.txt and the wiki.nesdev.org era. It was used to produce an updated revision of <a href="../item/misc__nestech-txt.html" title="Nestech.txt">nestech.txt</a> that incorporates new discoveries.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Introduction">Introduction</h2></div>
+<dl><dt>A. Disclaimer</dt>
+<dd>Implies that Nintendo was still offering NES development tools in the Nintendo 64 era.</dd>
+<dt>E. "Thank You"s</dt>
+<dd>People listed here who are active in the NES scene as of 2015 include at least Kevtris, Loopy and Memblers.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Acronymns">Acronymns</h2></div>
+<p>[sic]
+</p>
+<dl><dt>pAPU</dt>
+<dd>"There is no physical IC for audio processing nor generation" may mislead. True, the APU is not a discrete component, but it's certainly physical, taking up roughly half the CPU die.</dd>
+<dt>SPR-RAM</dt>
+<dd>"OAM" (object attribute memory) is more common nowadays.</dd>
+<dt>SRAM</dt>
+<dd>Used to mean "save RAM", but means "static RAM" on NESdev Wiki. Going forward, the term "battery RAM" should be unambiguous.</dd>
+<dt>Dandy</dt>
+<dd>Misspelling of Dendy, a PAL famiclone distributed by Steepler that uses a <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">long post-render period</a> to improve Famicom game compatibility.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="CPU">CPU</h2></div>
+<dl><dt>A. General Information</dt>
+<dd>The PAL CPU clock frequency is that of the Dendy, which uses a /15 divider. The PAL NES CPU is 6.25% slower because of its /16 divider.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="PPU">PPU</h2></div>
+<dl><dt>B. Memory Map</dt>
+<dd>The size of Name Tables in the RAM Memory Map is given as $800, which is enough for two. Some carts have one, three, or four; see <a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a>. The following Programmer Memory Map is correct.</dd>
+<dt>F. Palettes</dt>
+<dd>The "lookup table" interpretation is valid for RGB PPUs (2C03-2C05), but the underlying relationship with composite and YUV used by the 2C02 and 2C07 wasn't confirmed until later.</dd>
+<dt>G. Name Table Mirroring</dt>
+<dd>The explanation of horizontal mirroring doesn't distinguish addresses in nametable memory ($000-$7FF) from where they are mapped in ($2000-$23FF and $2800-$2BFF). It could be misinterpreted as implying $2400 as the second nametable, which is correct for vertical arrangement on the Super NES and Game Boy Advance but not on the NES.</dd>
+<dt>H. Palette Mirroring</dt>
+<dd>$3F00 defines background color only when rendering is on or the current VRAM address is outside $3F00-$3FFF. If rendering is off, and the VRAM address points into the palette, the color at the current VRAM address is used as the background color. Ignoring this can cause rainbow glitches during updates.</dd>
+<dt>I. Background Scrolling</dt>
+<dd>The example uses "A" and "B" in a screen-aligned, and the implicit "arrangement" naming convention isn't clearly distinguished from the "mirroring" convention used later on. The position of nametables #2 and #3 ($2800 and $2C00) above nametables #0 and #1 ($2000 and $2400) is equally valid but not common outside this document. The reason for "negative" values (later) isn't explained.</dd>
+<dt>J. Screen and Sprite Layering</dt>
+<dd>The diagram implies the naive understanding of <a href="../item/ppu__ppu-sprite-priority.html" title="PPU sprite priority">PPU sprite priority</a>, not the more nuanced understanding needed to get occlusion working in <i>Super Mario Bros. 3</i> and <i>RHDE</i>.</dd>
+<dt>K. Sprites and SPR-RAM</dt>
+<dd>The fact that OAM "will gradually degrade" was discovered early on, but we didn't know how rapid this was. It was discovered to be so fast that the PAL NES PPU enters a refresh pattern after the first 20 lines of vblank just to keep it from decaying.</dd>
+<dt>L. Sprite #0 Hit Flag</dt>
+<dd>The failure to detect at X=255 isn't mentioned.</dd>
+<dt>M. Horizontal and Vertical Blanking</dt>
+<dd>The diagram implies that the NTSC PPU generates a 263-line signal with 3 lines of post-render, 20 lines of vblank, and zero pre-render. (The correct values are 1, 20, and 1.) Nor is the 341-dot length of most scanlines mentioned.</dd>
+<dt>N. $2005/2006 Magic</dt>
+<dd>This section cites Loopy's "<a href="../item/ppu__ppu-scrolling.html" class="mw-redirect" title="The skinny on NES scrolling">The skinny on NES scrolling</a>", which dates nestech.txt after "Skinny".</dd>
+<dt>O. PPU Quirks</dt>
+<dd>It mentions the 1-byte lag and the lack thereof in palette memory, but it doesn't mention how bits 3-0 read back when grayscale mode ($2001 bit 0) is on.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="pAPU">pAPU</h2></div>
+<dl><dt>To be written.</dt>
+<dd>This dates nestech.txt before Brad Taylor's APU document. Frustration with lack of APU documentation was one of the things that drove <a href="https://www.nesdev.org/wiki/User:Tepples" title="User:Tepples">Tepples</a> toward the GBA scene for several years, another being the lack of any way to run homebrew on an NES without <a href="../item/hardware__mask-rom-pinout.html#Converting_a_donor_board" title="Mask ROM pinout">modding donors</a>.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Joypads,_paddles,_expansion_ports"><span id="Joypads.2C_paddles.2C_expansion_ports"></span>Joypads, paddles, expansion ports</h2></div>
+<dl><dt>A. General Information</dt>
+<dd>"Signature" applies only to the Four Score and Satellite accessories. Its mention outside that context is misleading. In addition, first-party and most licensed third-party controllers do not return 0 after the report; they return 1. (The third-party U-Force controller does return 0.)</dd>
+<dt>D. Paddles</dt>
+<dd>The description of D1 of $4016 and D1 of $4017 is for the Famicom version of the <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a>. The NES version uses D3 and D4 of $4017 instead.</dd>
+<dt>H. Expansion ports</dt>
+<dd>Holding the strobe output ($4016 bit 0) high doesn't allow "communicating with the expansion port." Some specialized controllers, such as the Power Glove, use the strobe for outgoing serial communication, but not nearly in the manner described here.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Memory_Mapping_Hardware">Memory Mapping Hardware</h2></div>
+<p>This section cites FireBug's mappers.nfo, which dates nestech.txt after mappers.nfo.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<dl><dt>$2000 D6: PPU Master/Slave Selection</dt>
+<dd>Not "unused". The "slave mode" ($2000 bit 6 = 1) enables output of bits 3-0 of the current color on four PPU pins, which later NES RGB mods use. The "master mode" ($2000 bit 6 = 0) uses these pins as an input.</dd>
+<dt>$2001 D7-D5: Full Background Colour (when D0 == 1)</dt>
+<dd>This only applies "Colour Intensity" to the grayscaled output. And plenty of games "use more than one type".</dd>
+<dt>$2001 D0</dt>
+<dd>Display Type</dd>
+<dd>It doesn't specify how the monochrome display is achieved, which is by ANDing all values read from the palette with $30.</dd>
+<dt>$2002 D5: Scanline Sprite Count</dt>
+<dd>Implies that the bit turns off once <a href="../item/ppu__ppu-sprite-evaluation.html" title="PPU sprite evaluation">PPU sprite evaluation</a> no longer finds 8 sprites on the "current scanline". It actually turns off at the end of vblank. Nor does it mention the pathological diagonal fetch pattern, which was discovered later.</dd>
+<dt>$2002 D4: VRAM Write Flag</dt>
+<dd>Does not exist on the NES. May have been a misinterpretation of open bus behavior.</dd>
+<dt>$2003 | SPR-RAM Address Register (W)</dt>
+<dd>Does not mention glitches in the OAM DRAM controller that corrupt OAM when this is written.</dd>
+<dt>$4015, $4017</dt>
+<dd><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a> was not understood, and it was confused with the Vertical Clock Signal coming from the PPU.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="File_Formats">File Formats</h2></div>
+<dl><dt>A. iNES Format</dt>
+<dd>Describes the iNES 0.7 variant of the <a href="../item/fileformat__ines.html" title="INES">.NES format</a>, without the Vs. bit, PRG RAM size, or TV system bytes.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Programming_the_NES">Programming the NES</h2></div>
+<dl><dt>C. PPU Notes</dt>
+<dd>The vblank wait that it recommends (spinning on $2002) is affected by a race condition. It's useful <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">during power-up</a>, but afterward an <a href="../item/programming__nmi.html" title="NMI">NMI</a> handler should be used. (It doesn't mention power-up restrictions at all.) And you don't have to "clear the internal VRAM address via $2006", which appears to be a misguided attempt to set the scroll. True, licensed games do this, but just because licensed games do something doesn't mean you have to <a href="https://en.wikipedia.org/wiki/Cargo_cult_programming" class="extiw" title="wikipedia:Cargo cult programming">join the same cargo cult</a> with your own original programs. Licensed programmers didn't have perfect docs either. Make sure to finish your VRAM update code and <a href="../item/ppu__ppu-scrolling.html#The_common_case" title="PPU scrolling">set the scroll position</a> before the end of vertical blanking, and it'll be fine.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Emulation">Emulation</h2></div>
+<dl><dt>A. General Information</dt>
+<dd>Open bus section contradicts itself. Reads from a nonexistent SRAM are said to "return data previously left on the bus", but emulators are advised to "return 0" instead. Returning 0 breaks <a href="https://www.nesdev.org/wiki/Tricky-to-emulate_games" title="Tricky-to-emulate games">tricky games</a> that (intentionally or unintentionally) rely on values read from open bus, such as  <i>Low G Man</i> and <i>Earthworm Jim 2</i>. And the initial state of internal RAM at cold boot isn't all zeroes.</dd>
+<dt>B. CPU Notes</dt>
+<dd>The 6502 core is correctly identified as the NMOS version. But the <a href="../item/cpu__cpu-unofficial-opcodes.html" title="CPU unofficial opcodes">CPU unofficial opcodes</a> are called "bad", and it recommends that emulators "ignore" them. Treating all of them as synonymous with $EA (1 byte NOP) breaks a few later licensed games.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Reference_Material">Reference Material</h2></div>
+<p>Full of broken links, which we can forgive.
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://nesdev.org/ndox200.zip">Nintendo Entertainment System documentation</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/history.html">分類ページ: 歴史・用語</a></li>
+<li><a href="../item/misc__nestech-txt.html">Nestech.txt</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-sprite-priority.html">PPU sprite priority</a></li>
+<li><a href="../item/ppu__ppu-scrolling.html">PPU scrolling</a></li>
+<li><a href="../item/hardware__mask-rom-pinout.html">Mask ROM pinout</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+<li><a href="../item/ppu__ppu-sprite-evaluation.html">PPU sprite evaluation</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/cpu__cpu-unofficial-opcodes.html">CPU unofficial opcodes</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/history__myths.html">≪ 前: Myths</a></span><span><a href="../item/history__patents.html">次: Patents ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

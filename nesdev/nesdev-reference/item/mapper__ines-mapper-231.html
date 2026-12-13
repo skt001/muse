@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 231 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 231</div>
+</header>
+<h1>INES Mapper 231 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_231">INES Mapper 231</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2012-07-29T18:42:59Z（rev 5791）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 231</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 231          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ 20-in-1
+ 
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+  $8000-FFFF:     A~[.... .... M.LP PPP.]
+     M = Mirroring (0=Vert, 1=Horz)
+     L = Low bit of PRG
+     P = High bits of PRG
+ 
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+ Note that 'L' and 'P' bits make up the PRG reg, and the 'L' is the low bit.
+ 
+ 
+       $8000   $A000   $C000   $E000  
+     +---------------+---------------+
+     | $8000 AND $1E |     $8000     |
+     +---------------+---------------+
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-230.html">≪ 前: INES Mapper 230</a></span><span><a href="../item/mapper__ines-mapper-232.html">次: INES Mapper 232 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

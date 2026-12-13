@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.link_client | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.link_client</div>
+</header>
+<h1>musegadget.link_client <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/link_client.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.link_client</div>
+<h2>説明</h2>
+<p>One control session with a Muse VM.</p>
+<p>Opens a WebSocket to <code>/v1/noise</code> with the per-VM bearer in an Authorization header, runs the Noise XX handshake, then opens a long-lived <code>POST /api/gadget/control</code> stream on the VM's Gadget API service. Both directions of that stream carry JSON messages, each prefixed with its length as a little-endian u32:</p>
+<ul><li>device → VM: <code>link.register</code> (capabilities), then <code>link.result</code> for each invoke;</li><li>VM → device: the register reply, <code>link.invoke</code> requests, and events such as <code>link.unpaired</code>.</li></ul>
+<p>Messages the device sends to the Muse (:meth:<code>LinkSession.send_chat</code>) go as separate <code>POST /chat/stream</code> requests on the same session, to the VM's daemon like every request other than the control stream.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>NOISE_PATH</code></td><td><code>NOISE_PATH = '/v1/noise'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CONTROL_PATH</code></td><td><code>CONTROL_PATH = '/api/gadget/control'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CONTROL_SERVICE</code></td><td><code>CONTROL_SERVICE = 'gadget'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CHAT_PATH</code></td><td><code>CHAT_PATH = '/chat/stream'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>GADGET_ME_PATH</code></td><td><code>GADGET_ME_PATH = '/api/gadget/me'</code></td><td><p>The Gadget API's discovery call, which carries the Muse's name.</p></td></tr>
+<tr><td>定数</td><td><code>APP_ID</code></td><td><code>APP_ID = 'musegadget'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>REQUEST_TIMEOUT_S</code></td><td><code>REQUEST_TIMEOUT_S = 60</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_RESPONSE_BYTES</code></td><td><code>MAX_RESPONSE_BYTES = 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>HANDSHAKE_TIMEOUT_S</code></td><td><code>HANDSHAKE_TIMEOUT_S = 20</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PING_INTERVAL_S</code></td><td><code>PING_INTERVAL_S = 20</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_CONCURRENT_INVOKES</code></td><td><code>MAX_CONCURRENT_INVOKES = 4</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_INBOUND_MESSAGE</code></td><td><code>MAX_INBOUND_MESSAGE = 4 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RECEIVE_FRAMES_PER_TURN</code></td><td><code>RECEIVE_FRAMES_PER_TURN = 32</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RECEIVE_BYTES_PER_TURN</code></td><td><code>RECEIVE_BYTES_PER_TURN = 64 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_CONTROL_MESSAGE_BYTES</code></td><td><code>MAX_CONTROL_MESSAGE_BYTES = 256 * 1024</code></td><td><p>Documented VM limit: 256 KiB per device control message. Include the u32 length prefix in our budget, conservatively, not just the JSON payload.</p></td></tr>
+<tr><td>定数</td><td><code>REGISTER_ID_BYTES</code></td><td><code>REGISTER_ID_BYTES = 36</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_CHAT_EVENT_BYTES</code></td><td><code>MAX_CHAT_EVENT_BYTES = 256 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_STREAM_BUFFER_BYTES</code></td><td><code>MAX_STREAM_BUFFER_BYTES = 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_TTS_BUFFER_BYTES</code></td><td><code>MAX_TTS_BUFFER_BYTES = 8 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>STREAM_CHUNK_BYTES</code></td><td><code>STREAM_CHUNK_BYTES = 16 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_VOICE_BYTES</code></td><td><code>MAX_VOICE_BYTES = 2 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_IMAGE_BYTES</code></td><td><code>MAX_IMAGE_BYTES = 2 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>IMAGE_MIME_TYPES</code></td><td><code>IMAGE_MIME_TYPES = ('image/jpeg', 'image/png', 'image/gif', 'image/webp')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>REQUEST_CHUNK_BYTES</code></td><td><code>REQUEST_CHUNK_BYTES = 16 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_INLINE_REQUEST_BYTES</code></td><td><code>MAX_INLINE_REQUEST_BYTES = 64 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_MODEL_ID</code></td><td><code>DEFAULT_MODEL_ID = 'muse-gadget-linux'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_MODEL_NAME</code></td><td><code>DEFAULT_MODEL_NAME = 'Linux gadget'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_MODEL_NAME_BYTES</code></td><td><code>MAX_MODEL_NAME_BYTES = 128</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>check_model</code></td><td><code>check_modelmodel_id: str, model_name: str, guide: str | None -&gt; None</code></td><td><p>Raise ValueError for a model id, name or guide outside protocols/DEVICE.md's rules.</p></td></tr>
+<tr><td>クラス</td><td><code>Outcome</code></td><td><code>class Outcome(enum.Enum)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>DeviceDescription</code></td><td><code>class DeviceDescription</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_message</code></td><td><code>encode_messageobj: dict -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>MessageDecoder</code></td><td><code>class MessageDecoder</code></td><td><p>Splits the control stream into length-prefixed JSON messages.</p>
+<p>A message may span body chunks, so bytes are buffered until complete.</p></td></tr>
+<tr><td>関数</td><td><code>validate_app_id</code></td><td><code>validate_app_idapp_id: str -&gt; str</code></td><td><p>Voice app identity is fixed for the entire Noise connection.</p></td></tr>
+<tr><td>関数</td><td><code>noise_url</code></td><td><code>noise_urlnoise_host: str, vm_id: str, app_id: str | None=None -&gt; str</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>SideChat</code></td><td><code>class SideChat</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>check_image</code></td><td><code>check_imageimage_bytes: bytes, mime_type: str -&gt; None</code></td><td><p>Raise <code>ValueError</code> unless <code>LinkSession.send_image</code> takes this picture.</p></td></tr>
+<tr><td>クラス</td><td><code>LinkSession</code></td><td><code>class LinkSession</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>printable</code></td><td><code>printabletext: str -&gt; str</code></td><td><p>text with control characters replaced, so it can't forge log lines.</p></td></tr>
+<tr><td>関数</td><td><code>describe_result</code></td><td><code>describe_resultresult: dict -&gt; str</code></td><td><p>How an invoke ended, for the log. Never its parameters, output or error, which can echo them.</p></td></tr>
+<tr><td>クラス</td><td><code>HttpStreamError</code></td><td><code>class HttpStreamError(ConnectionError)</code></td><td><p>Muse refused an HTTP request carried by the Noise session.</p></td></tr>
+<tr><td>クラス</td><td><code>RequestRejected</code></td><td><code>class RequestRejected(ConnectionError)</code></td><td><p>Muse refused a <code>send_chat</code>, <code>send_voice</code> or <code>send_image</code> request.</p></td></tr>
+<tr><td>関数</td><td><code>acknowledgement</code></td><td><code>acknowledgementresult: dict -&gt; dict</code></td><td><p>Muse's acknowledgement in a <code>send_chat</code>, <code>send_voice</code> or <code>send_image</code> result.</p>
+<p>Raises :class:<code>RequestRejected</code> when Muse refused the request, and <code>ValueError</code> when it accepted it without an acknowledgement.</p></td></tr>
+<tr><td>クラス</td><td><code>HttpStream</code></td><td><code>class HttpStream</code></td><td><p>Response headers and bounded byte chunks dispatched by the reader.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__identity.html">≪ 前: musegadget.identity</a></span><span><a href="../item/musegadget__muse_api.html">次: musegadget.muse_api ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

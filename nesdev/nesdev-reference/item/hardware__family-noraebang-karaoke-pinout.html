@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Noraebang Karaoke pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Family Noraebang Karaoke pinout</div>
+</header>
+<h1>Family Noraebang Karaoke pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Family_Noraebang_Karaoke_pinout">Family Noraebang Karaoke pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-25T23:06:17Z（rev 2995）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Family Noraebang Karaoke pinout</div>
+<h2>説明</h2>
+<p>Family Noraebang Karaoke: 45 pin card expansion (<a href="../item/mapper__nes-2-0-mapper-515.html" title="NES 2.0 Mapper 515">iNES 2.0 Mapper 515</a>)
+</p>
+<pre>            .------.
+ CPU R/W &lt;- |23  01| -- GND
+     +5V -- |24  02| -- GND
+ CPU A7  &lt;- |25  03| -- GND
+ CPU A12 &lt;- |26  04|    NC
+ CPU A5  &lt;- |27  05| -- +5V
+ CPU A6  &lt;- |28  06| -&gt; PRG A18
+ CPU A3  &lt;- |29  07| -- GND
+ CPU A4  &lt;- |30  08| -&gt; PRG A17
+ CPU A1  &lt;- |31  09| -&gt; PRG A20
+ CPU A2  &lt;- |32  10| -&gt; PRG A16
+ CPU D0  -&gt; |33  11| -&gt; PRG A19
+ CPU A0  &lt;- |34  12| -&gt; PRG A15
+ CPU D2  -&gt; |35  13| -- VCC
+ CPU D1  -&gt; |36  14| -&gt; CPU A13
+    GND  -- |37  15| -&gt; PRG A14
+    GND  -- |38  16| -&gt; CPU A9
+ CPU D3  -&gt; |39  17| -&gt; CPU A8
+    GND  -- |40  18| &lt;- /IRQ
+ CPU D5  -&gt; |41  19| -&gt; CPU A10
+ CPU D4  -&gt; |42  20| -&gt; PRG A21
+ CPU D7  -&gt; |43  21| -&gt; M2
+ CPU D6  -&gt; |44  22| -&gt; CPU /ROMSEL
+CPU A11  &lt;- |45    |
+            '------'
+             ^   ^----- bottom side (this row is shifted by half of pin width)
+             +--------- label side
+</pre>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=16124&amp;sid=d372720780756a42eca14f75373fdef9&amp;start=45#p213771">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-515.html">NES 2.0 Mapper 515</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__famicom-cartridge-dimensions.html">≪ 前: Famicom cartridge dimensions</a></span><span><a href="../item/hardware__french-nes-rgb-output-pinout.html">次: French NES RGB output pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

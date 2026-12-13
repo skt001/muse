@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 196 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 196</div>
+</header>
+<h1>INES Mapper 196 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_196">INES Mapper 196</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-12-29T22:16:21Z（rev 22320）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 196</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 196</a> denotes circuit boards by <b>MRCM</b>, who mostly made Mario-themed hacks of existing games. For copy protection purposes, the MMC3 clone's A0 input is connected to A1 or A2 instead. Additonally, one variant uses <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">mapper 189</a>-style PRG banking. Submappers denote the particular variant used:
+</p>
+<ul><li><b>Submapper 0</b>: Actual variant unknown; use the following heuristics:
+<ul><li>MMC3's CPU A0 input =1 if (CPU A1=1 or CPU A2=1 or CPU A3=1) and CPU A0=0</li>
+<li>Use normal MMC3 PRG banking until CPU 6000-7FFF is written to, after which use <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">mapper 189</a>-style PRG banking</li></ul></li>
+<li><b>Submapper 1</b>: MMC3 CPU A0 input=CPU A1, normal MMC3 PRG banking</li>
+<li><b>Submapper 2</b>: MMC3 CPU A0 input=CPU A2, normal MMC3 PRG banking</li>
+<li><b>Submapper 3</b>: MMC3 CPU A0 input=CPU A1, <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">mapper 189</a>-style PRG banking.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-189.html">INES Mapper 189</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-195.html">≪ 前: INES Mapper 195</a></span><span><a href="../item/mapper__ines-mapper-197.html">次: INES Mapper 197 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

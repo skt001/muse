@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least recently used | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Least recently used</div>
+</header>
+<h1>Least recently used <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Least_recently_used">Least recently used</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-05-06T03:37:46Z（rev 23799）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Least recently used</div>
+<h2>説明</h2>
+<p>It's often useful to post-process the output of a pseudo-<a href="../item/misc__random-number-generator.html" title="Random number generator">random number generator</a> (PRNG) to favor outcomes not seen recently.
+The most obvious way to do this is to maintain a list of all outcomes, ordered by the <b>least recently used (LRU).</b>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Advantages">Advantages</h2></div>
+<dl><dt>Variety</dt>
+<dd>Not seeing the same outcome too often in close succession may improve the design. For example, in a block puzzle game such as the build phase of <i><a href="https://www.nesdev.org/wiki/User:Tepples/RHDE" title="User:Tepples/RHDE">RHDE</a></i>, some pieces may be easier to place than others, and a good mix of simple and twisty wall pieces makes the game more enjoyable. Or in a game where the player must defend targets, such as <i><a href="https://www.nesdev.org/wiki/User:Tepples/Thwaite" title="User:Tepples/Thwaite">Thwaite</a></i>, selecting a variety of targets to defend keeps the player on his toes.</dd>
+<dt>Difficulty ramping</dt>
+<dd>Not seeing particular outcomes early in a game session may improve the game's approachability. For example, in <i>Thwaite</i>, the missile silo targets are more precious than house targets, and a novice player should be able to learn how to play without having to worry about losing silos too early. So it forces early targets to be houses. And in <i>RHDE</i>, the smaller, simpler wall pieces appear earlier in the game, with the larger, twistier pieces eased in gradually.</dd>
+<dt>Simple arithmetic</dt>
+<dd>Many PRNGs produce a uniform distribution of outcomes over a range that is a power of 2. The common way to produce a number of outcomes other than a power of 2 is to multiply the PRNG's output by the number of outcomes and then shift down, but multiplication can be slow on a 6502. LRU allows the total number of outcomes can be something other than a power of 2 without having to use multiplication. <i>Thwaite</i> has twelve targets: ten houses and two missile silos. <i>RHDE</i> has a total of 18 different wall pieces, with the four smallest pieces appearing twice as often as the others, for a total of 22 outcomes in a multiset.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Implementation">Implementation</h2></div>
+<p>Once the program has loaded all outcomes into an array, there are a couple ways to update it when a random outcome is needed.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Simple_method">Simple method</h3></div>
+<ol><li>Choose one of the items at the head of the array and save it.</li>
+<li>Copy all items after this item forward by one position.</li>
+<li>Write this item to the last space of the array, and pass it to the rest of the simulation.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Method_with_fewer_copies">Method with fewer copies</h3></div>
+<p>If you have a large enough set of outcomes that the O(n) copy is undesirable, such as selection of non-kitten items (NKIs) in an implementation of <i>robotfindskitten</i>, an optimization to LRU reminiscent of <a href="https://en.wikipedia.org/wiki/RC4" class="extiw" title="wikipedia:RC4">Alleged Rivest Cipher Four (RC4)</a> treats the array as a <a href="https://en.wikipedia.org/wiki/circular_buffer" class="extiw" title="wikipedia:circular buffer">circular buffer</a>, using an extra variable holding the index of the current head of the array.
+</p>
+<ol><li>Add the RNG's output to the head index modulo the number of outcomes, producing the target index.</li>
+<li>Swap the item at the target index with the item at the head index.</li>
+<li>Pass the item swapped into the head to the rest of the simulation, and advance the head by one modulo the number of outcomes.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Special_case_for_consecutive_repeats">Special case for consecutive repeats</h3></div>
+<p>If you are concerned only about consecutive repeats, you can save the most recent value, generate a new value 0 to <i>n</i> - 2, and if it matches the most recent value, use <i>n</i> - 1 instead.
+This is especially efficient if the number of outcomes is one more than a power of two.
+One possible application is the 9 different pills in implementations of the virus-destroying game described in U.S. Patent 5,265,888<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> (now expired).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">Nintendo implemented this game as <i>Dr. Mario</i>, but the sequence of pieces doesn't reflect any LRU techniques.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__random-number-generator.html">Random number generator</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__krzysiocart.html">≪ 前: KrzysioCart</a></span><span><a href="../item/misc__licensee-codes.html">次: Licensee codes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

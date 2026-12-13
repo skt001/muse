@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 365 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 365</div>
+</header>
+<h1>NES 2.0 Mapper 365 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_365">NES 2.0 Mapper 365</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-01-05T10:52:19Z（rev 7963）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 365</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 365 is used for the Polish version, and probably other language versions, of the Asder PC-95 educational computer.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB fixed PRG-RAM bank</li>
+<li>CPU $8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR-RAM bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR-RAM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_($8000-$9FFF,_write)"><span id="PRG-ROM_Bank_Select_.28.248000-.249FFF.2C_write.29"></span>PRG-ROM Bank Select ($8000-$9FFF, write)</h2></div>
+<pre>Mask: $E003
+
+$8000: Select 8 KiB PRG-ROM bank at CPU $8000-$9FFF
+$8001: Select 8 KiB PRG-ROM bank at CPU $A000-$BFFF
+$8002: Select 8 KiB PRG-ROM bank at CPU $C000-$DFFF
+$8003: Select 8 KiB PRG-ROM bank at CPU $E000-$FFFF. Written value is ORed with $01.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-RAM_Bank_Select_($A000-$BFFF,_write)"><span id="CHR-RAM_Bank_Select_.28.24A000-.24BFFF.2C_write.29"></span>CHR-RAM Bank Select ($A000-$BFFF, write)</h2></div>
+<pre>Mask: $E007
+
+$A000: Select 1 KiB CHR-RAM bank at PPU $0000-$03FF
+$A001: Select 1 KiB CHR-RAM bank at PPU $0400-$07FF
+$A002: Select 1 KiB CHR-RAM bank at PPU $0800-$0BFF
+$A003: Select 1 KiB CHR-RAM bank at PPU $0C00-$0FFF
+$A004: Select 1 KiB CHR-RAM bank at PPU $1000-$13FF
+$A005: Select 1 KiB CHR-RAM bank at PPU $1400-$17FF
+$A006: Select 1 KiB CHR-RAM bank at PPU $1800-$1BFF
+$A007: Select 1 KiB CHR-RAM bank at PPU $1C00-$1FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Registers_($C000-$DFFF/$E000-$FFFF,_write)"><span id="Unknown_Registers_.28.24C000-.24DFFF.2F.24E000-.24FFFF.2C_write.29"></span>Unknown Registers ($C000-$DFFF/$E000-$FFFF, write)</h2></div>
+<p>Mask: $E001
+</p><p>One of them will select the nametable mirroring, but it is not known which one, and what the other register does.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Register_($4903,_read)"><span id="Unknown_Register_.28.244903.2C_read.29"></span>Unknown Register ($4903, read)</h2></div>
+<pre>Mask: unknown
+
+D~7654 3210
+  ---------
+  .... .S..
+        +--- Status bit of unknown meaning
+</pre>
+<p>$4903 seems to indicate the presence of a device of some kind and is only read when the computer's menu, or some of its individual applications, boot.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Keyboard_Row_Select_($4904,_write)"><span id="Keyboard_Row_Select_.28.244904.2C_write.29"></span>Keyboard Row Select ($4904, write)</h2></div>
+<p>Mask: unknown
+</p><p>Selects the row of the keyboard from which the button state will be returned when reading from $4906.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_register_($4905,_write)"><span id="Unknown_register_.28.244905.2C_write.29"></span>Unknown register ($4905, write)</h2></div>
+<p>Mask: unknown
+</p>
+<pre>D~7654 3210
+  ---------
+  ?... ..??
+</pre>
+<p>This register is written to by some of of the applications at the end of their NMI handler.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Keyboard_Button_State_($4906,_read)"><span id="Keyboard_Button_State_.28.244906.2C_read.29"></span>Keyboard Button State ($4906, read)</h2></div>
+<p>Mask: unknown
+</p><p>Returns the button states of the keyboard row selected via $4904. The mapping of keys to bits and rows matches that of the Subor keyboard.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Registers_($4910-$491F,_read/write)"><span id="Unknown_Registers_.28.244910-.24491F.2C_read.2Fwrite.29"></span>Unknown Registers ($4910-$491F, read/write)</h2></div>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Registers_($4111,_write;_$5000-5003/$5080-$5083,_read)"><span id="Unknown_Registers_.28.244111.2C_write.3B_.245000-5003.2F.245080-.245083.2C_read.29"></span>Unknown Registers ($4111, write; $5000-5003/$5080-$5083, read)</h2></div>
+<p>These registers are accessed when selecting "save" and "load" from the text editor ("Edytor tekstu").
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Printer_Port_Status_($4902,_read)"><span id="Printer_Port_Status_.28.244902.2C_read.29"></span>Printer Port Status ($4902, read)</h2></div>
+<pre>Mask: unknown
+
+D~7654 3210
+  ---------
+  B... ....
+  +--------- 0=Ready, 1=Busy
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Printer_Port_Output_($4900/$4901,_write)"><span id="Printer_Port_Output_.28.244900.2F.244901.2C_write.29"></span>Printer Port Output ($4900/$4901, write)</h2></div>
+<p>Mask: unknown
+</p><p>The text editor writes every byte to be printed both to $4900 and $4901.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Note">Note</h1></div>
+<ul><li>The Arabic version of the Asder PC-95 Educational Computer most likely originally used this mapper as well. The publicly-available ROM image has obviously been hacked for <a href="../item/mapper__ines-mapper-241.html" title="INES Mapper 241">iNES Mapper 241</a> and crashes at several points.</li>
+<li>The Korean version uses different hardware and adds a speech chip, which are described by <a href="../item/mapper__nes-2-0-mapper-531.html" title="NES 2.0 Mapper 531">NES 2.0 Mapper 531</a>.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-241.html">INES Mapper 241</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-531.html">NES 2.0 Mapper 531</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-364.html">≪ 前: NES 2.0 Mapper 364</a></span><span><a href="../item/mapper__nes-2-0-mapper-366.html">次: NES 2.0 Mapper 366 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

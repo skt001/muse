@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 103 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 103</div>
+</header>
+<h1>INES Mapper 103 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_103">INES Mapper 103</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-06-22T19:58:57Z（rev 4802）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 103</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 103</a> describes a specific pirate port of the FDS version of Doki Doki Panic.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB RAM, or 8 KiB controllable ROM bank.</li>
+<li>CPU $8000-$B7FF: 14 KiB ROM, starting at ROM offset 0x18000</li>
+<li>CPU $B800-$D7FF: 8 KiB RAM, or 8 KiB fixed ROM bank, starting at ROM offset 0x1B800</li>
+<li>CPU $D800-$FFFF: 10 KiB ROM, starting at ROM offset 0x1D800</li></ul>
+<p>Writes to regions where RAM can be mapped will always write to RAM, even if RAM isn't enabled for reading.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Registers are not cleared on reset, and state is unknown on power-up. No bus conflicts.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_bank_($8000-$8FFF)"><span id="PRG_bank_.28.248000-.248FFF.29"></span>PRG bank ($8000-$8FFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---- ----
+.... PPPP
+     ||||
+     ++++-- select 8 KiB PRG bank at $6000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_control_($E000-$EFFF)"><span id="Mirroring_control_.28.24E000-.24EFFF.29"></span>Mirroring control ($E000-$EFFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---- ----
+.... m...
+     |
+     +----- 0=V (PPU A10), 1=H (PPU A11)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="RAM_disable_($F000-$FFFF)"><span id="RAM_disable_.28.24F000-.24FFFF.29"></span>RAM disable ($F000-$FFFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---- ----
+...d ....
+   |
+   +------- 0=RAM available at $6000-$7FFF and $B800-$D7FF
+            1=ROM instead
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>This hardware involves three <a href="../item/hardware__7400.html" title="7400">7400</a>, two <a href="../item/hardware__7410.html" title="7410">7410</a>, a <a href="../item/hardware__7432.html" title="7432">7432</a>, a <a href="../item/hardware__7474.html" title="7474">7474</a>, a <a href="../item/hardware__74138.html" title="74138">74138</a>, a <a href="../item/hardware__74157.html" title="74157">74157</a>, and a <a href="../item/hardware__74161.html" title="74161">74161</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18956">Krzysiobal's reverse engineered documentation</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__7400.html">7400</a></li>
+<li><a href="../item/hardware__7410.html">7410</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/hardware__7474.html">7474</a></li>
+<li><a href="../item/hardware__74138.html">74138</a></li>
+<li><a href="../item/hardware__74157.html">74157</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-102.html">≪ 前: INES Mapper 102</a></span><span><a href="../item/mapper__ines-mapper-106.html">次: INES Mapper 106 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

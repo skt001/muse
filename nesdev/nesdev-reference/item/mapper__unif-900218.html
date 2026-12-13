@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNIF/900218 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ UNIF/900218</div>
+</header>
+<h1>UNIF/900218 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UNIF/900218">UNIF/900218</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-06-30T18:06:29Z（rev 12143）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_fixed-timing_cycle_IRQs">Category:Mappers with fixed-timing cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UNIF/900218</div>
+<h2>説明</h2>
+<p>MAPR <b>900218</b> describes the PCB used for the pirate port <i>Lord of King</i> or <i>Axe of Fight</i> (the pirates evidently hadn't decided), a mapper hack of <i>Astynax</i>.
+</p><p>This has been allocated <a href="../item/mapper__nes-2-0-mapper-524.html" title="NES 2.0 Mapper 524">NES 2.0 Mapper 524</a>.
+</p><p>It has been modified to use a <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a>, with registers placed compatible with the <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4e</a> variant (i.e. registers from $8000-$9004 and $A000-$E00C are thus identical to <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4e</a>. ) The register mask is $F00C.
+</p><p>Additionally, a simple fixed-period IRQ (of 1024 M2 cycles) is mapped to $F008 and $F00C:
+</p>
+<ul><li>Writes to $F00C (and mirrors) acknowledge an IRQ, reset the timer to 0, and prevent counting</li>
+<li>Writes to $F008 (and mirrors) allow the counter to start</li></ul>
+<p>The counter's 1024s bit is inverted into the Famicom's /IRQ line; i.e. if the IRQ is ignored for 1024 cycles it will self-acknowledge.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?t=12546">http://forums.nesdev.org/viewtopic.php?t=12546</a> lidnariq's forum post (in English)</li>
+<li><a rel="nofollow" class="external free" href="http://www.nesbbs.com/bbs/thread-30904-1-1.html">http://www.nesbbs.com/bbs/thread-30904-1-1.html</a> zxbdragon's forum post (in Chinese)</li>
+<li><a rel="nofollow" class="external free" href="https://github.com/dragon2snow/fceux-dump-project/commit/42233e291693babfb988076dc4934b8708e26eda">https://github.com/dragon2snow/fceux-dump-project/commit/42233e291693babfb988076dc4934b8708e26eda</a> sloppy patch to FCEUX for support</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-524.html">NES 2.0 Mapper 524</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__txrom.html">≪ 前: TxROM</a></span><span><a href="../item/mapper__unif-unl-dripgame.html">次: UNIF/UNL-DripGame ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

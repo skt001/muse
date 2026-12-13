@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base 100 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Base 100</div>
+</header>
+<h1>Base 100 <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Base_100">Base 100</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-24T09:31:49Z（rev 22141）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Arithmetic">Category:Arithmetic</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Base 100</div>
+<h2>説明</h2>
+<p>Unlike the regular 6502, the <a href="../item/cpu__2a03.html" title="2A03">2A03</a> does not have decimal mode. One workaround for this is to keep numbers in binary, and use a <a href="../item/programming__16-bit-bcd.html" title="16-bit BCD">BCD conversion routine</a> to convert to binary-coded decimal as needed. Base 100 is another workaround that simplifies displaying the numbers onscreen.
+</p><p>In base 100, a number consists of a series of bytes that range from 0-99 (or $00-$63 in hexadecimal). Unlike in regular 8-bit math, numbers wrap around at 100 instead of at 256, so $0063 + $0001 is $0100 instead of $0064. Given a base 100 number, you can use a 100-byte table to convert each byte to BCD, which is easy to display.
+</p>
+<pre>base_100_to_bcd:
+  .byte $00, $01, $02, $03, $04, $05, $06, $07, $08, $09, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19
+  .byte $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39
+  .byte $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59
+  .byte $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79
+  .byte $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99
+</pre>
+<p>Base 100 is good for numbers that you want to display and do addition and subtraction on, but don't need for more complicated math. It can be good for things like a score, an amount of currency, or a timer or countdown.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Code_examples">Code examples</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="BCD_conversion">BCD conversion</h3></div>
+<p>The BCD table above makes it trivial to calculate the decimal digits (div/mod by 10) to be displayed:
+</p>
+<pre>  ldx base_100_number
+  lda base_100_to_bcd,x
+  tay ; alternatively, use a zeropage variable
+  lsr a
+  lsr a
+  lsr a
+  lsr a
+  sta PPUDATA ; tens digit
+  tya
+  and #%00001111
+  sta PPUDATA ; ones digit
+</pre>
+<p>For even more speed, you can have two tables that separately provide the ones digit and the tens digit of the resulting BCD number:
+</p>
+<pre>  ldx base_100_number
+  lda base_100_tens,x
+  sta PPUDATA ; tens digit
+  lda base_100_ones,x
+  sta PPUDATA ; ones digit
+</pre>
+<p>Note: These examples write directly to <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUDATA">PPUDATA</a> for simplicity. A more robust approach would be to <a href="../item/programming__the-frame-and-nmis.html#Buffer_Formats" title="The frame and NMIs"> buffer</a> the data to be transferred instead.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Byte_to_base_100_encoding">Byte to base 100 encoding</h3></div>
+<p>This takes in an unsigned 8-bit value in A and returns its base 100 encoding in X (high byte) and A (low byte):
+</p>
+<pre>; Parameter: A = byte to encode
+; Returns base 100 encoding as: X = high byte, A = low byte
+ByteToBase100:
+  ldx #0 ; Init high byte of result
+  :
+  cmp #100 ; 0~99 is valid
+  bcc @ret
+    inx
+    sbc #100 ; Carry already set
+    bcs :- ; Carry is guaranteed to be set
+@ret:
+  rts
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="16-bit_increment">16-bit increment</h3></div>
+<p>This increments a 16-bit base 100 number by 1, while preventing it from going over 9999:
+</p>
+<pre>AddOneCoin:
+  lda #99 ; Check for cap of 9999
+  cmp Money+1
+  bne :+
+  cmp Money+0
+  bne :+
+    rts ; Exit if cap already reached
+  :
+  ; Otherwise increment the amount
+  inc Money
+  lda Money
+  cmp #100
+  bcc :+
+    lda #0 ; Base 100 overflow
+    sta Money
+    inc Money+1
+  :
+  rts
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="16-bit_decrement">16-bit decrement</h3></div>
+<p>This decrements a 16-bit base 100 number by 1, while preventing it from going under 0:
+</p>
+<pre>SubOneCoin:
+  lda Money ; Check if amount is 0
+  ora Money+1
+  beq :+
+  ; Otherwise decrement the amount
+  lda #99
+  dec Money
+  bpl :+
+    sta Money ; Base 100 underflow
+    dec Money+1
+  :
+  rts 
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="16-bit_addition">16-bit addition</h3></div>
+<p>Here's an example that demonstrates base 100 addition, using a pair of 16-bit numbers. The result is clamped to 9999:
+</p>
+<pre>AddPrizeMoney:
+  lda Money
+  clc
+  adc Prize
+  cmp #100
+  bcc :+
+    ; Carry is set if the code ends up in here
+    sbc #100 ; Guaranteed to set carry
+  :
+  sta Money
+  ; Carry will correctly reflect base 100 overflow here
+  lda Money+1
+  adc Prize+1
+  cmp #100
+  bcc :+
+    lda #99 ; Cap amount at 9999
+    sta Money
+  :
+  ; Write the new amount
+  sta Money+1
+  rts
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="16-bit_subtraction">16-bit subtraction</h3></div>
+<p>Here's an example that demonstrates base 100 subtraction, using a pair of 16-bit numbers:
+</p>
+<pre>PurchaseItem:
+  lda Money
+  sec
+  sbc Price
+  bpl :+
+    ; Carry is clear if the code ends up in here
+    adc #100
+    clc
+  :
+  sta Temp
+  ; Carry will correctly reflect base 100 underflow here
+  lda Money+1
+  sbc Price+1
+  bmi NotEnoughFunds
+  ; Write the new amount
+  sta Money+1
+  lda Temp
+  sta Money
+  rts
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Multiplication/Division_by_powers_of_2"><span id="Multiplication.2FDivision_by_powers_of_2"></span>Multiplication/Division by powers of 2</h3></div>
+<p>Multiplication and division by powers of 2 are straightforward to do in base 100 through the use of shift and rotate operations. 
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Multiplication_by_2">Multiplication by 2</h4></div>
+<p>Multiply a 16-bit base 100 value by 2, clamping the result to 9999: 
+</p>
+<pre>Mult2:
+  lda Val ; Double low byte
+  asl a
+  cmp #100
+  bcc :+
+    ; Carry is set if the code ends up in here
+    sbc #100 ; Guaranteed to set carry
+:
+  ; Carry will correctly reflect base 100 overflow here
+  sta Val
+  lda Val+1 ; Double high byte while also adding carry
+  rol a
+  cmp #100
+  bcc :+
+    lda #99 ; Cap amount at 9999
+    sta Val
+:
+  sta Val+1
+  rts
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Division_by_2">Division by 2</h4></div>
+<p>Divide a 16-bit base 100 value by 2: 
+</p>
+<pre>Div2:
+  lsr Val+1 ; Halve high byte
+  lda Val
+  bcc :+
+    ; Carry is set if the code ends up in here
+    adc #99 ; Add 100 to low byte so it can be halved to 50
+:
+  lsr a ; Halve low byte
+  sta Val
+  rts
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Multiplication/Division_by_powers_of_100"><span id="Multiplication.2FDivision_by_powers_of_100"></span>Multiplication/Division by powers of 100</h3></div>
+<p>Multiplication and division by powers of 100 are trivial to do in base 100, analogous to powers of 10 in base 10 (BCD) or powers of 2 in binary - shift the number over by one byte and place a zero at the opposite end for each power of 100. 
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Multiplication_by_100">Multiplication by 100</h4></div>
+<p>Multiply an 8-bit base 100 value by 100, storing the result in 16 bits:
+</p>
+<pre>Mult100:
+  lda #0 ; Put a 0 into the low byte of the result
+  sta Res
+  lda Value ; Put the input into the high byte of the result to multiply by 100
+  sta Res+1
+  rts
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Division_by_100">Division by 100</h4></div>
+<p>Divide a 16-bit base 100 value by 100, storing the result in 16 bits:
+</p>
+<pre>Div100:
+  lda #0 ; Put a 0 into the high byte of the result
+  sta Res+1
+  lda Value+1 ; Put the input high byte into the low byte of the result to divide by 100
+  sta Res
+  rts
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Games_using_base_100">Games using base 100</h2></div>
+<p>Homebrew games:
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://github.com/pinobatch/thwaite-nes/">Thwaite</a></i>, in <a rel="nofollow" class="external text" href="https://github.com/pinobatch/thwaite-nes/blob/00e36745188bc165990f60eed6b093c3ce6ad0e3/src/bg.s#L667-L686"><code>addScore</code></a></li></ul>
+<p>Hacks:
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://github.com/TakuikaNinja/TetrisNESBugfix">TetrisNESBugfix</a></i>, in the routines used by <a rel="nofollow" class="external text" href="https://github.com/TakuikaNinja/TetrisNESBugfix/blob/02504909b12e04faa5d93633a79c6269f4588e2a/main.asm#L3431"><code>calcAndAddLineClearPoints</code></a> (optimised multiplication logic for line clear points). Base 100 is also used for variables such as the line clear count and level number.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/cpu__2a03.html">2A03</a></li>
+<li><a href="../item/programming__16-bit-bcd.html">16-bit BCD</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__8-bit-multiply.html">≪ 前: 8-bit Multiply</a></span><span><a href="../item/programming__calculate-crc32.html">次: Calculate CRC32 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

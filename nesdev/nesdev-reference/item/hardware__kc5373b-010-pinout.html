@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KC5373B-010 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ KC5373B-010 pinout</div>
+</header>
+<h1>KC5373B-010 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/KC5373B-010_pinout">KC5373B-010 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-17T03:23:30Z（rev 20425）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">KC5373B-010 pinout</div>
+<h2>説明</h2>
+<pre>              .--v--.
+CIC-TO-PAK -&gt; |01 16| (*)
+    PPU-A0 -&gt; |02 15| --[C]-&gt; CIC-TO-MB
+       VCC -- |03 14| &lt;- \___ one of those pins connects to CIC-CLK
+       VCC -- |04 13| &lt;- /
+       GND -- |05 12| -- VCC
+          +-- |06 11| --+
+          +-- |07 10| --+
+          +-- |08 09| --+
+          |   '-----'   |
+          +-------------+--[charge pump] -&gt; CIC-RST
+</pre>
+<pre>*Pin 16 is either tied to pin 15 or left floating, depending on the board
+</pre>
+<p>This chip was found in many NES NTDEC games and acted like CIC stun <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=246918#p246918">[1]</a>, <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=204138#p204138">[2]</a>
+</p><p>It's exact behviour is unknown, but PPU-A0 is probably a source of high frequency signal, whose current is amplified and available on pins 6-11. Next, going through charge pump, a negative voltage of around -4V is produced which disables NES' internal CIC.
+</p><p>The role of other signals (CIC-TO-PAK, CIC-TO-MB, CIC-CLK) is open question.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__jaleco-ss-88006-pinout.html">≪ 前: Jaleco SS 88006 pinout</a></span><span><a href="../item/hardware__ks-201-pinout.html">次: KS-201 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

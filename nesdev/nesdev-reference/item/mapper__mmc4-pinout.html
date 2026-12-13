@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC4 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC4 pinout</div>
+</header>
+<h1>MMC4 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC4_pinout">MMC4 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-22T11:50:05Z（rev 24301）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC4 pinout</div>
+<h2>説明</h2>
+<p>Nintendo <a href="../item/mapper__mmc4.html" title="MMC4">MMC4</a>: 44-pin TQFP
+</p>
+<pre>                           ___
+                          /   \
+                         /     \
+                   ? ?? / 1  44 \ &lt;- CPU R/W (n)
+        (n) /ROMSEL -&gt; / 2    43 \ &lt;- CPU D0 (nrw)
+       (n) PPU /RD -&gt; / 3   O  42 \ &lt;- CPU D1 (nrw)
+       (n) PPU A3 -&gt; / 4        41 \ &lt;- CPU D2 (nrw)
+               ? ?? / 5          40 \ &lt;- CPU D3 (nrw)         Orientation:
+            GND -- / 6            39 \ &lt;- CPU D4 (nrw)        ------------------
+    (n) PPU A4 -&gt; / 7              38 \ -&gt; PRG /CE (r)           33        23
+   (n) PPU A5 -&gt; / 8                37 \ -&gt; PRG A17 (r)           |        |
+  (n) PPU A6 -&gt; / 9                  36 \ -&gt; PRG A16 (r)         .----------.
+ (n) PPU A7 -&gt; / 10                   35 \ -&gt; PRG A15 (r)     34-|          |-22
+         ? ?? / 11                     34 \ -&gt; PRG A14 (r)       | Nintendo |
+             /        Nintendo MMC-4       \                     | MMC-4    |
+             \        Package QFP-44       /                  44-|o         |-12
+(n) PPU A8 -&gt; \ 12     0.8mm pitch     33 / -- Tied to Pin 32    \----------'
+ (n) PPU A9 -&gt; \ 13                   32 / &lt;- CPU A12 (n)         |        |
+ (n) PPU A10 -&gt; \ 14                 31 / &lt;- CPU A13 (n)          1        11
+  (n) PPU A11 -&gt; \ 15               30 / &lt;- CPU A14 (n)
+   (n) PPU A12 -&gt; \ 16             29 / &lt;- M2 (n)             Legend:
+    (n) PPU A13 -&gt; \ 17           28 / -- GND                 ------------------------------
+             GND -- \ 18         27 / -- VCC                  --[MMC4]-- Power
+      (r) CHR A12 &lt;- \ 19       26 / -&gt; CIRAM A10 (n)          -&gt;[MMC4]&lt;- MMC4 input
+       (r) CHR A13 &lt;- \ 20     25 / -&gt; PRG RAM +CE (w)        &lt;-[MMC4]-&gt; MMC4 Output
+        (r) CHR A14 &lt;- \ 21   24 / -&gt; CHR A16 (r)             ??[MMC4]?? Unknown
+         (r) CHR A15 &lt;- \ 22 23 / -&gt; PRG RAM /CE (w)              n      NES connection
+                         \     /                                  r      ROM chip connection
+                          \   /                                   w      RAM chip connection
+                           \ /
+                            V
+</pre>
+<ul><li>Source: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=100951#p100951">INL on the forum</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc4.html">MMC4</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc4.html">≪ 前: MMC4</a></span><span><a href="../item/mapper__mmc5.html">次: MMC5 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

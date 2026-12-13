@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerPak Menu | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ PowerPak Menu</div>
+</header>
+<h1>PowerPak Menu <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PowerPak_Menu">PowerPak Menu</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-11-28T11:21:40Z（rev 20063）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PowerPak Menu</div>
+<h2>説明</h2>
+<p>The <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> boot ROM and menu system use its own simple mapper. The PowerPak menu is split into a series of modules that reside at $0400-$07FF in the NES's built-in RAM and are loaded from the CF card. After booting, the module "I.MAP" is loaded and run.
+</p><p>See also: <a href="../item/misc__powerpak.html#PowerPak_development_resources" title="PowerPak">PowerPak development resources</a>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Modules">Modules</h2></div>
+<p>Modules are switched between by writing the filename to fileEntry (usually a single character, calling ClearFindEntry beforehand if it's not already cleared), then calling CardLoadModule. Source for all modules is located <a rel="nofollow" class="external text" href="http://nespowerpak.com/powerpaksrc/">here</a>.
+</p>
+<ul><li><b>A.MAP</b> (<u>A</u>uto) - checks a "saves" directory for a save with the same name as the ROM being loaded</li>
+<li><b>B.MAP</b> (<u>B</u>attery) - save selection screen</li>
+<li><b>D.MAP</b> (<u>D</u>isk) - <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> save selection screen</li>
+<li><b>E.MAP</b> (<u>E</u>rror) - displays "Bad File Header"</li>
+<li><b>F.MAP</b> (<u>F</u>DS) - attempts to load an "FDSBIOS.BIN" from the PowerPak directory into WRAM, then starts an FDS game</li>
+<li><b>G.MAP</b> (<u>G</u>ame Genie) - Game Genie .txt file selection screen</li>
+<li><b>I.MAP</b> (<u>I</u>nit) - title screen</li>
+<li><b>L.MAP</b> (<u>L</u>ast) - saves the game name to LASTNES.TXT in the PowerPak directory, also loads appropriate iNES mapper file based on header</li>
+<li><b>M.MAP</b> (<u>M</u>usic) - loads an NSF and the NSF player, and starts the NSF</li>
+<li><b>N.MAP</b> (<u>N</u>avigate) - ROM selection screen</li>
+<li><b>O.MAP</b> (<u>O</u>ptions) - game options screen, with Game Genie code entering and save loading</li>
+<li><b>Q.MAP</b> (<u>Q</u>uestion) - "save to CF card?" screen</li>
+<li><b>S.MAP</b> (<u>S</u>ave) - writes a save to the CF card</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>PPU $0000-$1FFF: 8 KB switchable CHR RAM bank.</li>
+<li>CPU $6000-$7FFF: 8 KB switchable PRG RAM bank, selects from the 512 KB "PRG ROM" space.</li>
+<li>CPU $8000-$BFFF: 16 KB switchable PRG ROM bank, selects from boot ROM.</li>
+<li>CPU $C000-$FFFF: 16 KB PRG ROM bank, fixed to the last bank of boot ROM.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="FPGADATA_($5000)"><span id="FPGADATA_.28.245000.29"></span>FPGADATA ($5000)</h3></div>
+<p>The boot ROM writes $FF to this register. It tells the FPGA it is being reprogrammed.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="FPGAPROGRAM_($5800)"><span id="FPGAPROGRAM_.28.245800.29"></span>FPGAPROGRAM ($5800)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- Writes a byte of configuration to the FPGA.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="MAPPERWR_($8000)"><span id="MAPPERWR_.28.248000.29"></span>MAPPERWR ($8000)</h3></div>
+<pre>7  bit  0
+---- ----
+.... ..DD
+       ||
+       ++- Selects the bank of boot ROM that appears at $8000-$BFFF.
+</pre>
+<p>Banks 0, 1 and 2 contain the initial FPGA configuration. Bank 3 contains 8KB of font and then 8KB of system routines. As the last 16KB are also accessible via the fixed bank, the $8000-$BFFF area isn't useful for menu software.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRGBANK_($4200)"><span id="PRGBANK_.28.244200.29"></span>PRGBANK ($4200)</h3></div>
+<pre>7  bit  0
+---- ----
+WCDD DDDD
+|||| ||||
+||++-++++- Selects the bank of PRG RAM that appears in $6000-$7FFF.
+|+-------- Enable CHR RAM writing if 1.
++--------- Selects from 32KB of WRAM instead of main PRG RAM.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHRBANK_($4201)"><span id="CHRBANK_.28.244201.29"></span>CHRBANK ($4201)</h3></div>
+<pre>7  bit  0
+---- ----
+..DD DDDD
+  || ||||
+  ++-++++- Selects the bank of CHR RAM used.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="External_Links">External Links</h2></div>
+<ul><li>Collection of information and photos, source code for menu and loader: <a rel="nofollow" class="external text" href="http://nespowerpak.com/">http://nespowerpak.com/</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__pirate-fme7.html">≪ 前: Pirate FME7</a></span><span><a href="../item/mapper__programming-mappers.html">次: Programming mappers ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

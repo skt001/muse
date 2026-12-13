@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 302 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 302</div>
+</header>
+<h1>NES 2.0 Mapper 302 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_302">NES 2.0 Mapper 302</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-22T07:59:06Z（rev 22779）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 302</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 302 is used for Kaiser's ROM cartridge conversion of the Japanese Famicom Disk System version of <i>Gyruss</i>. Its UNIF board name is <b>UNL-KS7057</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$67FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $6800-$6FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $7000-$77FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $7800-$7FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $8000-$87FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $8800-$8FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $9000-$97FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $9800-$9FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB fixed PRG-ROM bank #$0D</li>
+<li>CPU $C000-$FFFF: 16 KiB fixed PRG-ROM bank #$07</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring_select_($8000-$9FFF)"><span id="Mirroring_select_.28.248000-.249FFF.29"></span>Mirroring select ($8000-$9FFF)</h2></div>
+<pre>Mask: $E000
+
+D~7654 3210
+  ---------
+  .... ...M
+          +- Select nametable mirroring type
+             0: Horizontal
+             1: Vertical
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_($B000-$E003)"><span id="PRG-ROM_Bank_.28.24B000-.24E003.29"></span>PRG-ROM Bank ($B000-$E003)</h2></div>
+<pre>Mask: $F003
+
+A~FEDC BA98 7654 3210
+  -------------------
+  1RRR .... .... ..RN
+   |||             |+- 0: Select low nibble
+   |||             |   1: Select high nibble
+   +++-------------+-- Select register number
+                       $B000/$B001: Set 2 KiB PRG-ROM bank at CPU $8000-$87FF
+                       $B002/$B003: Set 2 KiB PRG-ROM bank at CPU $8800-$8FFF
+                       $C000/$C001: Set 2 KiB PRG-ROM bank at CPU $9000-$97FF
+                       $C002/$C003: Set 2 KiB PRG-ROM bank at CPU $9800-$9FFF
+                       $D000/$D001: Set 2 KiB PRG-ROM bank at CPU $6000-$67FF
+                       $D002/$D003: Set 2 KiB PRG-ROM bank at CPU $6800-$6FFF
+                       $E000/$E001: Set 2 KiB PRG-ROM bank at CPU $7000-$77FF
+                       $E002/$E003: Set 2 KiB PRG-ROM bank at CPU $7800-$7FFF
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="See_Also">See Also</h1></div>
+<p><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19377">Krzysiobal's reverse-engineering notes of KS204</a>
+<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19310">Krzysiobal's reverse-engineering notes of KS7057</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-300.html">≪ 前: NES 2.0 Mapper 300</a></span><span><a href="../item/mapper__nes-2-0-mapper-303.html">次: NES 2.0 Mapper 303 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

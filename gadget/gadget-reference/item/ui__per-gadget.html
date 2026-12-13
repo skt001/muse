@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per gadget | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ Per gadget</div>
+</header>
+<h1>Per gadget <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Per gadget</div>
+<h2>説明</h2>
+<table><thead><tr><th></th><th>M5Stack StopWatch (ESP32-S3)</th><th>ESP-Mosaico (ESP32-S31)</th></tr></thead><tbody><tr><td>panel</td><td>466x466 round AMOLED (CO5300)</td><td>480x480 square AMOLED (CO5300 on QSPI)</td></tr><tr><td>UI picture</td><td>466x466 (coded 480x480), one band (two offered: 272 + 208 rows)</td><td>480x480, one band (two offered: 288 + 192 rows); still patches on (the S31 ROM's inflate)</td></tr><tr><td>max frame (ui capability)</td><td>128 KB (the study's largest needed: 48 KB)</td><td>128 KB</td></tr><tr><td>codec</td><td>H.264 Baseline, 1 ref, no deblocking</td><td>same</td></tr><tr><td>update policy</td><td>on change; refine at 0.3 s and 1 s</td><td>same; Sharp: lossless patches 0.6 s after a change</td></tr><tr><td>estimated first view / crisp, 300 kb/s</td><td>0.35-0.88 s / 0.35-1.22 s</td><td>—</td></tr><tr><td>measured decode</td><td>text keyframe 87 ms (two bands 53), refinement 57-64 ms (43-45), clock tick 30 ms; on the panel ~25 ms after its decode</td><td>text change frame (16.6 KB) 34 ms (two bands 19), refinement 28 ms (16), clock tick 17-18 ms; converting a whole picture 69 ms, a tick's 12-16 ms; a whole-screen patch (21 KB) inflates in 27 ms and draws in 26</td></tr><tr><td>measured end to end (S22)</td><td>text page: first view 0.40 s (QP 32, 18.6 KB), QP 24 at 0.61 s, QP 18 at 1.30 s; clock tick shown 80-110 ms after the page changed (11 kb/s); drag scroll ~13 fps; tap on the gadget to the new picture on it ~250 ms</td><td>text page: first view 0.45 s (QP 32, 16.6 KB), QP 24 at 0.64 s, lossless at 0.95 s (panel 53.3 dB against the phone's picture; list 54.3); clock tick shown 114-295 ms after the change (median 137), its patch (53 B-2.1 KB) ~0.7 s; drag scroll ~3.5 fps (20-23 KB frames at ~520 kb/s: the link)</td></tr><tr><td>RAM</td><td>30.7 KB free while a one-band UI stream decodes, 24.3 KB once a two-band stream has run; flat over a 10-stream soak (lowest 19.9 KB)</td><td>82.5 KB free when a stream starts, 78.8 KB while it decodes (largest block 39-43 KB); PSRAM 12.46 MB before, 10.74 MB during</td></tr><tr><td>still</td><td>0 kb/s; the link drops to peripheral latency 9 after 1 s (connection events 66.7 to 6.7 per second); the first change after that shows ~70-140 ms later</td><td>0 kb/s; peripheral latency 9 once still</td></tr></tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">≪ 前: The gadget's menu, panning and controls</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

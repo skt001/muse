@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 112 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 112</div>
+</header>
+<h1>INES Mapper 112 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_112">INES Mapper 112</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-01T08:55:20Z（rev 23867）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 112</div>
+<h2>説明</h2>
+<p><i><b>iNES Mapper 112</b></i> is quite similar to <a href="../item/mapper__ines-mapper-206.html" title="INES Mapper 206">iNES Mapper 206</a>, which resembles an simplified <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>; however, the registers appears to be scrambled a bit. 
+</p><p>Example Games:
+</p>
+<ul><li>Huang Di</li>
+<li>San Guo Zhi - Qun Xiong Zheng Ba</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mask: $E001
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000)"><span id="Bank_select_.28.248000.29"></span>Bank select ($8000)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xRRR
+      |||
+      +++- Specify which bank register to update on next write to Bank Data register
+           0: Select 8 KB PRG ROM bank at $8000-$9FFF
+           1: Select 8 KB PRG ROM bank at $A000-$BFFF
+           2: Select 2 KB CHR bank at PPU $0000-$07FF
+           3: Select 2 KB CHR bank at PPU $0800-$0FFF
+           4: Select 1 KB CHR bank at PPU $1000-$13FF
+           5: Select 1 KB CHR bank at PPU $1400-$17FF
+           6: Select 1 KB CHR bank at PPU $1800-$1BFF
+           7: Select 1 KB CHR bank at PPU $1C00-$1FFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Bank_data_($A000)"><span id="Bank_data_.28.24A000.29"></span>Bank data ($A000)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- New bank value, based on last value written to bank select register (mentioned above)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_arrangement_($E000)"><span id="Nametable_arrangement_.28.24E000.29"></span>Nametable arrangement ($E000)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxN
+        |
+        +- Nametable arrangement (0: horizontal (A10); 1: vertical (A11))
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-206.html">INES Mapper 206</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-111.html">≪ 前: INES Mapper 111</a></span><span><a href="../item/mapper__ines-mapper-113.html">次: INES Mapper 113 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

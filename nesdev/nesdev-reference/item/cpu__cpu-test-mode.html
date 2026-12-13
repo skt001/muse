@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU Test Mode | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU Test Mode</div>
+</header>
+<h1>CPU Test Mode <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_Test_Mode">CPU Test Mode</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-05-28T14:23:32Z（rev 21837）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU Test Mode</div>
+<h2>説明</h2>
+<p>Pin 30 on the 2A03G and 2A03H provides special functionality in some revisions of the chip and is normally grounded.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="2A03G_/_2A03H_Test_Mode"><span id="2A03G_.2F_2A03H_Test_Mode"></span>2A03G / 2A03H Test Mode</h2></div>
+<p>Pin 30 of the 2A03G and 2A03H can be asserted to enable a special test mode for the APU. This activates registers for testing the APU at $4018-$401A at the expense of deactivating the joypad input registers at $4016-$4017: 
+</p>
+<pre>R$4018: [BBBB AAAA] - current instant DAC value of B=pulse2 and A=pulse1 (either 0 or current volume)
+R$4019: [NNNN TTTT] - current instant DAC value of N=noise (either 0 or current volume) 
+                      and T=triangle (anywhere from 0 to 15)
+R$401A: [.DDD DDDD] - current instant DAC value of DPCM channel (same as value written to $4011)
+W$401A: [L..T TTTT] - set state of triangle's sequencer to T, and lock all channels if L=1
+                      (pulse+noise always output current volume, triangle/DPCM no longer advance)
+</pre>
+<p>Test mode disconnects the external CPU bus from the internal bus when reading from any of $4000-401F, just as normally happens when reading from $4015; this is what disables the joypads, by preventing the CPU from seeing the value they put on the bus. Test mode also causes the CPU to continue outputting M2 while held in reset.
+</p><p>Connecting pin 30 to CPU A3 allows the test and controller registers to coexist, at the cost of increased likelihood of DMC DMA corruption when the CPU is reading from $4000-401F (see <a href="../item/programming__dma.html#Register_conflicts" title="DMA">DMA register conflicts</a>). Because the state of A3 is effectively random when reset begins and because the address lines go high impedance during reset, a weak pulldown (10k Ohm) should be used to prevent pin 30 from floating while reset is held and restore standard M2-during-reset behavior.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="2A03E">2A03E</h2></div>
+<p>On the 2A03E, pin 30 functions as an external /RDY input, and the <a rel="nofollow" class="external text" href="https://nesdev.org/Playchoice.pdf">Playchoice 10</a> supervisor CPU uses this to reset the 2A03E when the player runs out of time (by driving pin 30 high to halt it, then driving pin 30 low and pulling /RESET low to reset it). Driving pin 30 high and then low has been observed to simply crash the 2A03E.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="2A07A">2A07A</h2></div>
+<p>Just as with the 2A03E, pin 30 on the 2A07 is an external /RDY input.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="2A03">2A03</h2></div>
+<p>In the original version of the 2A03, pin 30 is not connected to anything at all.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li>Forum: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=9197">Breaking NES apart</a></li>
+<li>See: <a href="https://www.nesdev.org/wiki/File:Apu_address.jpg" title="File:Apu address.jpg">File:Apu address.jpg</a></li>
+<li>See: <a href="../item/cpu__cpu-pinout.html" class="mw-redirect" title="CPU pin out and signal description">CPU pin out and signal description</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/cpu__cpu-pinout.html">CPU pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-all.html">≪ 前: CPU ALL</a></span><span><a href="../item/cpu__cpu-addressing-modes.html">次: CPU addressing modes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

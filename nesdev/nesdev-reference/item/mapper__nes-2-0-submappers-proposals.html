@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 submappers/Proposals | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 submappers/Proposals</div>
+</header>
+<h1>NES 2.0 submappers/Proposals <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_submappers/Proposals">NES 2.0 submappers/Proposals</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-26T04:00:02Z（rev 23942）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 submappers/Proposals</div>
+<h2>説明</h2>
+<p>This page collects proposals for <a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a> that are not yet ready for implementation.
+</p>
+<ol><li>Explain what game or ROM is incompatible with existing submappers.</li>
+<li>Explain how the proposed submapper should be implemented.</li>
+<li>Allow one or more other members of the community to independently verify that both 1 and 2 are correct. (We'll perform peer review, commentary, and possible revision/iteration here.)</li>
+<li>Allocate and document the new submapper, listing the relevant game/ROM.</li></ol>
+<p>When allocating new submappers, please consult kevtris' original proposal before choosing a number. If it is something he already assigned that we have just not adopted yet, use his existing assignment: <a rel="nofollow" class="external text" href="http://blog.kevtris.org/blogfiles/nes/submappers.txt">submappers.txt</a>
+</p><p>If there is no existing game or ROM that requires a submapper, it should not yet be allocated. There is no end to possible variations of hardware, and there is no need to speculate on the future. If you want to work on a project that will require a new mapper, engage the community and/or seek help from others. Do not pre-emptively add a new mapper to the spec until there is something we can run with it. The spec will still be here when you're finished your project.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="005:_MMC5">005: <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a></h2></div>
+<p>Status: MMC5A is unimplemented in emulators, and all existing games are also valid as MMC5. Seems to be de-facto low priority.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="005:_0">005: 0</h3></div>
+<p>MMC5
+</p>
+<div class="mw-heading mw-heading3"><h3 id="005:_1">005: 1</h3></div>
+<p>MMC5A
+</p><p>MMC5A is a known variant of the chip with some added features. However, all existing games with MMC5A also appear to have existed with MMC5. Nothing deliberately uses these features, but behaviour of a bug could differ by the selected chip.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bitfield_Wishlist">Bitfield Wishlist</h3></div>
+<p>A previous proposal included this wishlist to use it as a bitfield for other mapper configurations that were never used in games. With the discovery of MMC5A variations, there can no longer enough bits to accommodate all of these.
+</p><p>Vertical split mode: <br>
+0: SL (all known hardware) <br>
+1: CL <br>
+</p><p>If only one kind (battery or non-battery) of PRG-RAM present: <br>
+0: PRG-RAM is contiguous (EKROM, EWROM) <br>
+2: PRG-RAM is not contiguous; is split in half across two chips <br>
+</p><p>If both kinds of PRG-RAM present: <br>
+0: Chip 0 is battery-backed (ETROM (note: verify this)) <br>
+4: Chip 1 is battery-backed <br>
+</p><p>Pulse waves volume: <br>
+0: R1 is 6.8kΩ (as in all games that use expansion audio) <br>
+8: R1 is 15kΩ (the nominal value of this resistor) <br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="070:_Bandai_UNROM/GNROM_hybrid"><span id="070:_Bandai_UNROM.2FGNROM_hybrid"></span>070: Bandai UNROM/GNROM hybrid</h2></div>
+<p>Status: Problem outline, needs followup?
+</p><p>There is <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=16916">a report</a> of a pirate copy of a game that seems to want mapper 70 without bus conflicts, even though Bandai's original hardware should have them.
+</p><p>Tentatively, we could use the same submappers as those standardized for mappers 2, 3, &amp; 7.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="083:_Cony"><a href="../item/mapper__ines-mapper-083.html" title="INES Mapper 083">083</a>: Cony</h2></div>
+<p>Status: Needs documentation of affected games and implementation testing.
+</p><p>"There's actually three different versions of the hardware, all assigned to the same mapper. Unfortunately, we have no idea which is which."
+</p><p>Kevtris's assignments:
+</p>
+<div class="mw-heading mw-heading3"><h3 id="083:_0">083: 0</h3></div>
+<p>"Bog-standard Cony mapper.  1K CHR ROM banks, no WRAM."
+</p>
+<div class="mw-heading mw-heading3"><h3 id="083:_1">083: 1</h3></div>
+<p>"Same, but with 2K CHR ROM banks instead."
+</p>
+<div class="mw-heading mw-heading3"><h3 id="083:_2">083: 2</h3></div>
+<p>"This is the standard Cony mapper with the following changes:
+</p>
+<ol><li>1K CHR ROM banks (like 83.0)</li></ol>
+<ol><li>a 4 bit 256K CHR/PRG bank select register:
+<ul><li>B000h:  bits 6 and 7 select the 256K superbank</li></ul></li></ol>
+<ol><li>1 byte of RAM at 5103h (stores the last game played) Game will not start without this RAM byte.</li></ol>
+<ol><li>WRAM at 6000-7FFFh.  WRAM is banked with the PRG/CHR superbank.  This gives a total of 32K.  It is battery backed.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="086:_Jaleco_JF-13"><a href="../item/mapper__ines-mapper-086.html" title="INES Mapper 086">086</a>: Jaleco JF-13</h2></div>
+<p>Status: Needs documentation of behaviour differences and chip emulation, a way to dump sample data for emulatable ROMs, and relevant games.
+</p><p>There is a bootleg variant that uses a UM5100 (DPCM) instead of µPD7756C (ADPCM).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="086:_0">086: 0</h3></div>
+<p>Uses µPD7756C (Standard).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="086:_1">086: 1</h3></div>
+<p>Uses UM5100 (Bootleg).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="111:_GTROM_or_non-serialized_MMC1"><a href="../item/mapper__ines-mapper-111.html" title="INES Mapper 111">111</a>: GTROM or non-serialized MMC1</h2></div>
+<p>Status: Needs documentation of affected games and implementation testing.
+</p><p>This iNES mapper unfortunately combines the unrelated <a href="../item/mapper__gtrom.html" title="GTROM">GTROM</a> and a variant of <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> mappers.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="111:_0">111: 0</h3></div>
+<p>Normal.
+</p><p>To disambiguate the two mappers, emulators should have take various approaches:
+</p>
+<ul><li>The presense of CHR-ROM unambiguously requires non-serialized MMC1, as GTROM has no CHR-ROM.</li>
+<li>The presence of CHR-RAM is taken to imply GTROM, because both extant GTROM games use CHR-RAM.</li>
+<li>CRC tests may be used to select a mapper for previously known ROMs.</li></ul>
+<p>Selecting a single implementation based on CHR results in greater accuracy, since no game was ever intended for the combined definition. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="111:_1_Non-serialized_MMC1">111: 1 Non-serialized MMC1</h3></div>
+<p>Non-serialized <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> only.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="111:_2_GTROM">111: 2 GTROM</h3></div>
+<p><a href="../item/mapper__gtrom.html" title="GTROM">GTROM</a> only.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://atariage.com/forums/topic/242970-fpga-based-videogame-system/?p=3687219">Atari Age forum post</a> - Kevtris' Analogue NT Mini firmware notes including a slightly updated submapper list.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/mapper__ines-mapper-083.html">INES Mapper 083</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+<li><a href="../item/mapper__ines-mapper-111.html">INES Mapper 111</a></li>
+<li><a href="../item/mapper__gtrom.html">GTROM</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-submappers.html">≪ 前: NES 2.0 submappers</a></span><span><a href="../item/mapper__nes-event.html">次: NES-EVENT ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 303 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 303</div>
+</header>
+<h1>NES 2.0 Mapper 303 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_303">NES 2.0 Mapper 303</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-04-24T20:27:29Z（rev 7779）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 303</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 303 is used for Kaiser's ROM cartridge conversion of the Famicom Disk System game <i>アルマナの奇跡</i> (Almana no Kiseki). Its UNIF board name is <b>UNL-KS7017</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB unbanked PRG-RAM</li>
+<li>CPU $8000-$BFFF: 16 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB fixed PRG-ROM bank #2</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Bank_Latch_($4A00-$4AFF)"><span id="PRG_Bank_Latch_.28.244A00-.244AFF.29"></span>PRG Bank Latch ($4A00-$4AFF)</h2></div>
+<pre>Mask: probably $FF00
+
+A~FEDC BA98 7654 3210
+  -------------------
+  0100 1010 .P.. PP..
+             +---++-- Select 16 KiB PRG-ROM bank at CPU $8000-$BFFF
+</pre>
+<p>The new PRG bank number is not applied until register $5100 is written to.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Bank_Latch_Commit_($5100)"><span id="PRG_Bank_Latch_Commit_.28.245100.29"></span>PRG Bank Latch Commit ($5100)</h2></div>
+<pre>Mask: probably $FF00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring,_IRQ_($4020,_$4021,_$4025_bit_3:_write,_$4030_bit_0:_read)"><span id="Mirroring.2C_IRQ_.28.244020.2C_.244021.2C_.244025_bit_3:_write.2C_.244030_bit_0:_read.29"></span>Mirroring, IRQ ($4020, $4021, $4025 bit 3: write, $4030 bit 0: read)</h2></div>
+<p>Identical to their respective equivalents on the <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="Famicom Disk System">Famicom Disk System</a>.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Note">Note</h1></div>
+<p>The conversion retains all writes to the FDS sound channel registers, so an emulator could provide the expansion sound channel even though the original Kaiser cartridge did not.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-302.html">≪ 前: NES 2.0 Mapper 302</a></span><span><a href="../item/mapper__nes-2-0-mapper-304.html">次: NES 2.0 Mapper 304 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

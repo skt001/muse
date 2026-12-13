@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The budget | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ The budget</div>
+</header>
+<h1>The budget <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">The budget</div>
+<h2>説明</h2>
+<ul><li><strong>The decoder has 20-30 ms a frame.</strong> A software H.264 decoder on a 240-320 MHz MCU, with the pictures in PSRAM. Over Wi-Fi this, not the link, sets the bitrate and the picture size: the link carries several times what the decoder can use.</li><li><strong>Small pictures.</strong> 240x240 on the round 466 px panels (Waveshare S3 1.75C, M5Stack StopWatch) and 208x208 on the SenseCAP Watcher's 412, shown two times upscaled so the picture covers the circle (the 2x square's corners, hidden by the round mask, take the crop, so the picture fills the circle); up to 480x480 on the ESP-Mosaico (ESP32-S31, two cores at 320 MHz). A client that sends 232 or 200 for the round boards (which leave black slivers on the flat edges) gets the picture's edge pixels extended into the sliver.</li></ul>
+<p>So the stream is H.264 constrained baseline (the only profile the small decoders take), 24-30 fps, with every byte that doesn't reach the viewer's eye removed before it is encoded, and every frame's worth of buffering counted as latency.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__the-pieces.html">≪ 前: The pieces</a></span><span><a href="../item/video__frames.html">次: Frames ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The message | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/error-report.html">クラッシュ報告</a> ／ The message</div>
+</header>
+<h1>The message <span class="tag">[クラッシュ報告]</span></h1>
+<div class="meta"><strong>分類:</strong> クラッシュ報告<br>
+<strong>出典ファイル:</strong> <code>protocols/ERROR_REPORT.md</code></div>
+<h2>書式</h2>
+<div class="syntax">The message</div>
+<h2>説明</h2>
+<pre><code class="language-json">{"method":"link.error_report","report":{"schema_version":1,"kind":"crash","reason":"panic","consecutive_count":1,"version":"1.0.9","build_sha":"a1b2c3d4e5f60718","uptime_seconds":5321,"fault":{"address":"0x42012345","return_address":"0x4200a1b2","cause":"Load access fault"}}}</code></pre>
+<p>It goes on the control stream like <code>link.register</code>, as one length-prefixed JSON message, after Muse has accepted the registration. It has no <code>id</code> and gets no reply.</p>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><code>schema_version</code></td><td><code>1</code>.</td></tr><tr><td><code>kind</code></td><td><code>"crash"</code>.</td></tr><tr><td><code>reason</code></td><td>How the previous run ended, from the table below.</td></tr><tr><td><code>consecutive_count</code></td><td>How many runs in a row ended badly, this one included: 1 or more. A run that ends normally resets it.</td></tr><tr><td><code>version</code></td><td>Optional. The version that crashed, which is not always the one that registered: a bootloader can roll back to an older build. 1 to 31 printable ASCII characters.</td></tr><tr><td><code>build_sha</code></td><td>Optional. Which binary crashed, for builds that share a version: 8 to 64 lowercase hex digits. The ESP32 sends the first 16 hex digits of its ELF file's SHA-256, which <code>get_device_info</code> reports under the same name and ESP-IDF logs at boot as <code>ELF file SHA256</code>. Linux sends none.</td></tr><tr><td><code>uptime_seconds</code></td><td>Optional. How long the crashed run had been up, in whole seconds.</td></tr><tr><td><code>fault</code></td><td>Optional. What is known about the fault itself, each part optional.</td></tr><tr><td><code>fault.address</code></td><td>The instruction that faulted: <code>0x</code> and eight hex digits.</td></tr><tr><td><code>fault.return_address</code></td><td>The return-address register at the fault, in the same form: the caller when the faulting function calls nothing itself, otherwise a point in that function after its last call. It is one address, not a backtrace. The ESP32 firmware sends it on RISC-V chips only.</td></tr><tr><td><code>fault.cause</code></td><td>The fault's name, such as <code>Load access fault</code>, <code>abort</code> or <code>ValueError</code>: 1 to 47 printable ASCII characters.</td></tr><tr><td><code>fault.detail</code></td><td>Where or why, from the program's own text: an assertion's message, or <code>file.py:372 in function</code>. 1 to 95 printable ASCII characters.</td></tr></tbody></table>
+<p>Printable ASCII is space to <code>~</code>. The whole message stays under 512 bytes.</p>
+<table><thead><tr><th><code>reason</code></th><th>Sent by</th><th>Meaning</th></tr></thead><tbody><tr><td><code>panic</code></td><td>ESP32</td><td>An exception, a failed assertion or an <code>abort()</code>.</td></tr><tr><td><code>interrupt_watchdog</code>, <code>task_watchdog</code>, <code>watchdog</code></td><td>ESP32</td><td>A watchdog reset the chip.</td></tr><tr><td><code>brownout</code>, <code>power_glitch</code></td><td>ESP32</td><td>The supply voltage fell too low or glitched.</td></tr><tr><td><code>cpu_lockup</code>, <code>efuse</code></td><td>ESP32</td><td>The chip reset itself after a double exception or an eFuse error.</td></tr><tr><td><code>unhandled_exception</code></td><td>Linux</td><td>An exception ended the service.</td></tr><tr><td><code>unclean_exit</code></td><td>Linux</td><td>The service vanished while the machine stayed up: killed, or out of memory.</td></tr></tbody></table>
+<p>Losing power, a reset button, a restart the gadget asked for (an update, unpairing) and waking from deep sleep are not crashes, and send nothing.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/error-report.html">分類ページ: クラッシュ報告</a></li>
+<li><a href="../item/error-report__top.html">How a gadget tells Muse that it crashed</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__what-it-must-never-carry.html">What it must never carry</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__sending-it.html">Sending it</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__compatibility.html">Compatibility</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/error-report__top.html">≪ 前: How a gadget tells Muse that it crashed</a></span><span><a href="../item/error-report__what-it-must-never-carry.html">次: What it must never carry ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

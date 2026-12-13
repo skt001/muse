@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 increment PC control | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 increment PC control</div>
+</header>
+<h1>Visual6502wiki/6502 increment PC control <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_increment_PC_control">Visual6502wiki/6502 increment PC control</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-10T00:52:45Z（rev 20352）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pages_with_broken_file_links">Category:Pages with broken file links</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 increment PC control</div>
+<h2>説明</h2>
+<p>The 6502 Program Counter (PC) has a dedicated incrementing circuit, which has to be able to increment across all 16 bits of the PC in a single cycle.
+</p><p>It (almost) always increments during an instruction fetch cycle, to fetch a possible operand, but in general the decision whether or not to increment is a complex one.  The exception to incrementing during fetch is <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=2&amp;steps=30&amp;logmore=nmi,379,sync&amp;nmi0=20">illustrated here</a> - in the cycle when an interrupt is recognised, the instruction fetch occurs but the instruction is ignored and the PC increment is suppressed in order that the PC value can be stacked.
+</p><p>As it happens, some of the logic implementing that decision is absent from Balazs' schematic, probably because of a bad patch in the die photograph.  It also happens to use some unusual NMOS logic techniques.
+</p><p>Here's the layout, as rendered by <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=short-circuit-branch-add,379&amp;panx=381.0&amp;pany=284.0&amp;zoom=8.0">visual6502's JSSim</a>:
+</p><p><span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-ipc-layout.png" class="new" title="File:6502-ipc-layout.png"><span class="mw-file-element mw-broken-media">File:6502-ipc-layout.png</span></a></span>
+</p><p>The highlighted signal bottom centre is the negative-sense signal "dpc36_#IPC", and the highlighted signal near the middle is "short-circuit-branch-add"
+</p><p>Here's a diagram of the final few logic stages, which react to page-crossing branches, taken branches, single-byte instructions, interrupt handing (D1x1) and stalled cycles (use of RDY):
+</p><p><span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-ipc-logic.png" class="new" title="File:6502-ipc-logic.png"><span class="mw-file-element mw-broken-media">File:6502-ipc-logic.png</span></a></span>
+</p><p>Note that the exclusive OR is implemented as a modified multiplexor which includes the subsequent AND function. The modification ensures that the AND's pulldown doesn't affect the signal notALUcout (node 206) which is used elsewhere, by pulling it down through the multiplexor's pass transistors.
+</p><p>Here's a transistor level view covering most of the same circuit:
+</p><p><span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-ipc-circuit.png" class="new" title="File:6502-ipc-circuit.png"><span class="mw-file-element mw-broken-media">File:6502-ipc-circuit.png</span></a></span>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-datapath-control-timing-fix.html">≪ 前: Visual6502wiki/6502 datapath control timing fix</a></span><span><a href="../item/cpu__visual6502wiki-6502-traces-of-6501.html">次: Visual6502wiki/6502 traces of 6501 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

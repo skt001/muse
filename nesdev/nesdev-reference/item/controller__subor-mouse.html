@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subor Mouse | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Subor Mouse</div>
+</header>
+<h1>Subor Mouse <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Subor_Mouse">Subor Mouse</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-11T15:18:45Z（rev 23109）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pointing_devices">Category:Pointing devices</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Subor Mouse</div>
+<h2>説明</h2>
+<p>The <b>Subor Mouse</b> is a third party accessory, used not only by Subor themselves for their later educational cartridges, but also by a number of third-party titles by other developers. It responds to the same strobe signal as a <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>, and the first eight bits returned are defined such that a standard controller's response will be that of a mouse that returns a movement amount of 1. As a result, the mouse pointer can be moved with a standard controller, and the movement of the Subor Mouse will be seen by non-mouse-aware programs as an equivalent standard controller response.
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxS
+        |
+        +- Strobe
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4016_or_$4017_read)"><span id="Output_.28.244016_or_.244017_read.29"></span>Output ($4016 or $4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxD
+        |
+        +- Serial data (bit 23-&gt;bit 22-&gt;...-&gt;bit 0)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="24-bit_response">24-bit response</h3></div>
+<pre>222211111111110000000000
+321098765432109876543210
+------------------------
+lrE.UDLR.XXXXXXX.YYYYYYY
+||| |||| ||||||| +++++++- absolute amount of Y movement (0-127) if E=1
+||| |||| +++++++--------- absolute amount of X movement (0-127) if E=1
+||| |||+----------------- positive X movement detected (right)
+||| ||+------------------ negative X movement detected (left)
+||| |+------------------- positive Y movement detected (down)
+||| +-------------------- negative Y movement detected (up)
+||+---------------------- 1: movement amount greater than 1 or lesser than -1 detected, X/Y bits must be interpreted
+|+----------------------- 1: right mouse button pressed
++------------------------ 1: left mouse button pressed
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Notes">Notes</h3></div>
+<ul><li><i>GameStar Fun Educator꞉ 32-in-1</i> will only recognize mouse button presses if the E bit is set. This suggests that some models of the Subor Mouse may have that bit set all the time.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__standard-controller.html">≪ 前: Standard controller</a></span><span><a href="../item/controller__super-famicom-ntt-data-keypad.html">次: Super Famicom NTT Data Keypad ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

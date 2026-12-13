@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VT02+ Video Modes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ VT02+ Video Modes</div>
+</header>
+<h1>VT02+ Video Modes <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VT02%2B_Video_Modes">VT02+ Video Modes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-17T01:33:19Z（rev 23498）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VT02+ Video Modes</div>
+<h2>説明</h2>
+<p>The concept of a video mode is rarely applied to the original NES/Famicom, as it would be considered to only have a single one. Things are more complex on the VTxx series: the VT02 has two, the VT03 has four, and VT16 and onward have six video modes defined by the number of bits per pixel (bpp), whether Address Extension is used, and whether the Video Data Bus has eight or sixteen bits. The following table shows which video modes are available starting on which console
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th rowspan="2">Bits per pixel</th>
+<th rowspan="2">Address Extension</th>
+<th colspan="2">Video Data Bus Width
+</th></tr>
+<tr>
+<th>8 bit</th>
+<th>16 bit
+</th></tr>
+<tr>
+<td rowspan="2">2</td>
+<td>off</td>
+<td>RP2C02+</td>
+<td>-
+</td></tr>
+<tr>
+<td>on</td>
+<td>VT02+</td>
+<td>-
+</td></tr>
+<tr>
+<td rowspan="2">4</td>
+<td>off</td>
+<td>VT03</td>
+<td>VT16+
+</td></tr>
+<tr>
+<td>on</td>
+<td>VT03+</td>
+<td>VT16+
+</td></tr></tbody></table>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Bits_per_pixel">Bits per pixel</h2></div>
+<p>The number of bits per pixel (bpp) is selected separately for background and sprites.
+</p><p>For the background, the number of bits per pixel is selected by register $2010 bit 1 (BK16EN), with a cleared bit indicating 2bpp, and a set bit indicating 4bpp. The two additional bits are always used as the upper two bits of a four bit color number.
+</p><p>For sprites, the number of bits per pixel is selected by register $2010 bit 2 (SP16EN), with a cleared bit indicating 2bpp, and a set bit indicating 4bpp. In 4bpp mode, it can further be selected whether the additional two bits are to be used as the upper two bits of a four bit color number, or whether they are used to increase the number of horizontal pixels per sprite from eight to sixteen. In sixteen pixels mode, the lower two bits are used for the left eight-pixel half of the sprite, while the upper two bits are used for the right eight-pixel half of the sprite.
+</p><p>On the VT03, the choice between sixteen colors per sprite --- register $2010 bit 0 (PIX16EN) cleared --- and sixteen pixels per sprite  --- register $2010 bit 0 (PIX16EN) set --- applies to all sprites. On VT16 and onward, the same applies if register $2010 bit 5 (SPOPEN) is cleared; if register $2010 bit 2 (SP16EN) and bit 5 (SPOPEN) are both set, the choice can be made for each sprite individually by clearing (sixteen colors) or setting (sixteen pixels) bit 4 of <a href="../item/ppu__ppu-oam.html" title="PPU OAM">byte 2</a> of that sprite's OAM data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Video_data_bus_width">Video data bus width</h2></div>
+<p>The original NES/Famicom had an eight-bit data bus for PPU accesses to CHR pattern data. So does the VT02, the VT03 even in 4bpp modes, and VT16 and onward if the sixteen bit video data bus is disabled.
+</p><p>Since twice the number of data must be fetched in 4bpp graphics modes, the VT03 increases the number of eight-bit fetches per time unit. Together with the fact that 4bpp mode is usually used with OneBus addressing that puts CPU and PPU data into the same memory chip, the speed requirements of that one memory chip increase. For this reason, VT16 and onward (and presumably the VT09) adds a sixteen bit data bus mode in which an alternative <a href="../item/misc__vt02-chr-pattern-data-layout.html" title="VT02+ CHR Pattern Data Layout">CHR Pattern Data Layout</a> is used that allows two bytes to be fetched in one sixteen-bit fetch, reducing the number of fetches per time unit. Accordingly, V.R. Technology's Application Notes name a maximum ROM access time of 70 ns when using the eight bit data bus mode and 120 ns when using the sixteen bit data bus mode.
+</p><p>The sixteen bit video data bus is enabled by setting register $2010 bit 6 (V16BEN).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_Extension">Address Extension</h2></div>
+<p>On the original NES/Famicom, and on VT02 and onward with Address Extension Disabled, both background and sprite tiles are indexed by an eight-bit number taken from the <a href="../item/ppu__ppu-nametables.html" title="PPU nametables">nametable</a> for backgrounds and <a href="../item/ppu__ppu-oam.html" title="PPU OAM">byte 1</a> of each sprites' OAM data. Address Extension adds three bits to form an eleven bit tile number, which can be seen as performing an implicit bankswitch for each tile. VR Technology's VT03 Demonstration ROM uses Background Address Extension to show off the use of more than 256 <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Chinese_characters">Hanzi</a> characters on a single page.
+</p><p>Address Extension can be enabled separately for background and sprite pattern data. If it is enabled for either background or sprites, then it is also active during $2006/$2007 transfers. Please refer to the <a href="../item/misc__vt02-chr-rom-bankswitching.html" title="VT02+ CHR-ROM Bankswitching">VT02+ CHR-ROM Bankswitching</a> article for information on the (complex) way Address Extension affects CHR bankswitching.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Background_Address_Extension">Background Address Extension</h3></div>
+<p>Background Address Extension is enabled by setting register $2010 bit 4 (BKEXTEN). The three bits of the Extended Video Address are derived as follows:
+</p>
+<pre>Bit 210
+-------
+    PAA
+    |++- Attribute data bits 0 and 1
+    +--- If register $2011 bit 0 (EVA12S) =0: register $2018 bit 3 (BKPAGE)
+         If register $2011 bit 0 (EVA12S) =1: register $4106 bit 0 (HV)
+</pre>
+<p>Since the two bits from the attribute table are now used as part of the tile number, they are forced to zero when forming the final palette index of each pixel. Since this effectively reduces the number of available background colors by a factor of four, background address extension is only used in games using 4bpp modes. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sprite_Address_Extension">Sprite Address Extension</h3></div>
+<p>Sprite Address Extension is enabled by setting register $2010 bit 3 (SPEXTEN). The three bits of the Extended Video Address are derived as follows:
+</p>
+<pre>Bit 210
+-------
+    AAA
+    +++- Sprites' <a href="../item/ppu__ppu-oam.html" title="PPU OAM">PPU OAM</a> byte 2, bits 2-4
+</pre>
+<p>Note that on VT16 and onward with register $2010 bit 2 (SP16EN) and bit 5 (SPOPEN) both set, each sprite's PPU OAM byte 2 bit 4 is also used to choose between sixteen colors and sixteen pixels.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CPU_Access_Address_Extension">CPU Access Address Extension</h3></div>
+<p>While data is read or written via $2007, if either Background or Sprite Address Axtension is active, the three bits of the Extended Video Address are derived as follows:
+</p>
+<pre>Bit 210
+-------
+    AAA
+    +++- Register $2018 bits 0-2 (VRWB)
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/misc__vt02-chr-pattern-data-layout.html">VT02+ CHR Pattern Data Layout</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/misc__vt02-chr-rom-bankswitching.html">VT02+ CHR-ROM Bankswitching</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__vt02-sound.html">≪ 前: VT02+ Sound</a></span><span><a href="../item/misc__vt03-enhanced-palette.html">次: VT03+ Enhanced Palette ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

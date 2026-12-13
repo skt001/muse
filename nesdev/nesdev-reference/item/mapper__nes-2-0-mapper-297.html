@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 297 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 297</div>
+</header>
+<h1>NES 2.0 Mapper 297 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_297">NES 2.0 Mapper 297</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-02-18T14:58:34Z（rev 7767）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 297</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 297 denotes the TXC 01-22110-000 board, used for the multicart <i>2-in-1 Uzi Lightgun</i> (MGC-002). Its hardware can function as an <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> or as <a href="../item/mapper__ines-mapper-070.html" title="INES Mapper 070">INES Mapper 070</a>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mode_register_($4120)"><span id="Mode_register_.28.244120.29"></span>Mode register ($4120)</h2></div>
+<p>Mask: $E100
+</p>
+<pre>7654 3210
+---------
+.... ..AM
+       |+- Mapper mode and outer 128 KiB PRG/CHR-ROM bank
+       |   0: <a href="../item/mapper__ines-mapper-070.html" title="INES Mapper 070">Mapper 70</a>, Latch at $8000-$FFFF, PRG/CHR A17=0
+       |   1: <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">Mapper 1</a>, MMC1-compatible registers at $8000-$FFFF, PRG/CHR A17=1
+       +-- PRG A16 in Mapper 70 mode
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Data_latch_in_Mapper_70_mode_($8000-$FFFF)"><span id="Data_latch_in_Mapper_70_mode_.28.248000-.24FFFF.29"></span>Data latch in Mapper 70 mode ($8000-$FFFF)</h2></div>
+<p>See <a href="../item/mapper__ines-mapper-070.html" title="INES Mapper 070">INES Mapper 070</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MMC1_registers_in_Mapper_1_mode_($8000-$FFFF)"><span id="MMC1_registers_in_Mapper_1_mode_.28.248000-.24FFFF.29"></span>MMC1 registers in Mapper 1 mode ($8000-$FFFF)</h2></div>
+<p>See <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">INES Mapper 001</a>.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Nametable_mirroring">Nametable mirroring</h1></div>
+<p>Mirroring is fixed to Vertical by way of an additional wire connecting CIRAM A10 to PA10.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=17067">PCB image and analysis</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__ines-mapper-070.html">INES Mapper 070</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-296.html">≪ 前: NES 2.0 Mapper 296</a></span><span><a href="../item/mapper__nes-2-0-mapper-298.html">次: NES 2.0 Mapper 298 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

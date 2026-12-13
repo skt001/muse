@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 027 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 027</div>
+</header>
+<h1>INES Mapper 027 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_027">INES Mapper 027</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-31T04:37:25Z（rev 23209）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 027</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 027</b> is believed to be an unlicensed variant of the <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> mapper.
+</p><p>GoodNES thinks this is used for <i>World Hero</i>.<br>
+It should be discovered whether this mapper number is used for any other unlicensed VRC2/4 NES program.
+</p><p>This is supported by BizHawk as of r3975 and FCEUX for some time prior but definitely as of 26-nov-2012.
+</p><p>Formerly FCEUX emulated this with unique code, but as of r2722 Санчез asserts that it is a duplicate of <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 023">INES Mapper 023</a>.
+This means the only difference between 27 and the other VRC4 mappers (21, 23, and 25) is the way the board wires up the address lines.
+However, FCEUX's VRC2/4 emulation is filled with hacks for unlicensed games which are otherwise similar to VRC2/4.
+</p><p>In particular, <i>World Hero</i> depends on the VRC4's 9-bit CHR bank numbers, where the most significant nibble of the CHR banks are actually 5 bits.
+</p><p>The below notes are left until the author agrees they are describing VRC4:
+</p>
+<ul><li>IRQ behavior: does it match <a href="../item/misc__vrc-irq.html" title="VRC IRQ">that of VRC family</a> or that of <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>?</li>
+<li>$9002 behavior: is it 3x8+8F PRG banking or VRC4/MMC3 style PRG banking?</li></ul>
+<p>Additionally, Nestopia adds a register at $9080 that is a duplicate of $9002.
+</p>
+<pre>Mask = F00F
+
+Writes:
+9002: ......x. = If bit 2 is set, next write to register 8000 affects PRG C000-BFFF instead of PRG 8000-AFFF
+8000: xxxxxxxx = Switches 8k PRG bank 8000-9FFF (or C000-DFFF)
+9000: ......xx = Select mirroring (0 = Vertical, 1 = Horizontal, 2 = Single screen 0, 3 = Single screen 1)
+A000: xxxxxxxx = Switches 8K PRG bank A000-BFFF
+B000-E003: CHR banks.  They appear to have 9 bits.  If address written to is even (least significant bit is zero), sets the low 4 bits of the value.
+  If address is odd (least significant bit is one), sets the 5 high bits of the value.
+  CHR Bank number affected = Top nibble of address - B, times 2, plus 1 if address &amp; 2.
+  (B000 = 4 low bits of bank 0, B001 = 5 high bits of bank 0, B002 = 4 low bits of bank 1, B003 = 5 high bits of bank 1, C000 = 4 low bits of bank 2, etc...)
+  Selects the 1K CHR bank.
+F000: 4 low bits of IRQ latch
+F001: 4 high bits of IRQ latch
+F002: ......ER = 2 bit IRQ register, bit E = enable, bit R = enable on next acknowledgement (retrigger), then sets value of IRQ counter to IRQ latch - 1.
+F003: Writing here acknowledges the IRQ, and sets bit E (enable) to bit R (retrigger).
+
+IRQ behavior:
+IRQ counter is triggered by A12, just like MMC3, and happens once per scanline.
+If enabled, IRQ counter counts up to FF.  If it would count up when the counter is at FF, it triggers an interrupt, then resets the IRQ counter to IRQ Latch + 1.
+If disabled, IRQ does not count at all.
+
+PRG E000-FFFF is probably fixed to the last bank.
+</pre>
+<hr>
+<p>In FCEUX r2947, Санчез subsequently reallocated this mapper to a set of games that the source refers to has "Mi Hun Che", a very simple (if conflated) mapper:
+</p>
+<pre>$8000: [.... ...X] - Select both 4 KiB CHR-ROM bank (mirrored across both PPU $0xxx and $1xxx) and 1scA/1scB mirroring.
+$8001-$FFFF: A~[1... .... .... ...X] - same
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/misc__vrc-irq.html">VRC IRQ</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-020.html">≪ 前: INES Mapper 020</a></span><span><a href="../item/mapper__ines-mapper-029.html">次: INES Mapper 029 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

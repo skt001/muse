@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 101 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 101</div>
+</header>
+<h1>INES Mapper 101 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_101">INES Mapper 101</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-10-25T10:17:00Z（rev 21360）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Bad_iNES_Mappers">Category:Bad iNES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:CNROM-like_mappers">Category:CNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 101</div>
+<h2>説明</h2>
+<p>This mapper was allocated for a naïve misdumping of the <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1547">JF-10</a> board that contains <i>Urusei Yatsura - Lum no Wedding Bell</i>, which assumed the bank bits were reversed. Otherwise, it is entirely identical to <a href="../item/mapper__ines-mapper-087.html" title="INES Mapper 087">J87</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_Select_($6000-$7FFF)"><span id="Bank_Select_.28.246000-.247FFF.29"></span>Bank Select ($6000-$7FFF)</h3></div>
+<p>This will select an 8 KB CHR ROM bank for PPU $0000-$1FFF.
+</p>
+<pre>7  bit  0
+---- ----
+CCCC CCHL
+|||| ||||
+|||| |||+- (Normal) Low CHR bit
+|||| ||+-- (Normal) High CHR bit
+++++-++--- (Oversize only) Extra CHR bits
+</pre>
+<p><br>
+This is the same as J87 but with the bits in order, and so has a better defined <a href="../item/misc__oversize.html" title="Oversize">oversize</a> extension; or the same as <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> without bus conflicts.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-087.html">INES Mapper 087</a></li>
+<li><a href="../item/misc__oversize.html">Oversize</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-100.html">≪ 前: INES Mapper 100</a></span><span><a href="../item/mapper__ines-mapper-102.html">次: INES Mapper 102 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

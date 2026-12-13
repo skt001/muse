@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 087 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 087</div>
+</header>
+<h1>INES Mapper 087 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_087">INES Mapper 087</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-09T10:37:00Z（rev 23104）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:CNROM-like_mappers">Category:CNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 087</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>J87</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Konami, Jaleco, Taito
+</td></tr>
+
+
+
+
+<tr>
+<td><b>Boards</b>
+</td>
+<td>JF-0x, JF-10 (Jaleco), FC-009 (Taito), MF4034/30xxA (Konami)
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>16k (most games), 32K (JF-09/JF-10 only)
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">087</a>, <a href="../item/mapper__ines-mapper-101.html" title="INES Mapper 101">101</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=87">iNES 087</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><br>
+<b>J87</b> (Also known as Mapper 87) refers to the first "mapper" created for the Famicom. Despite this, no games with this mapper ever made it overseas to USA NES owners. <a href="../item/mapper__ines-mapper-101.html" title="INES Mapper 101">iNES Mapper 101</a> is the same board, but for a dump that naïvely reversed the CHR bit-order. <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> is a later cost-reduced version of this mapper, by cutting down on one logic chip, at the cost of having bus conflicts, and also has the CHR bank order reversed as well. Most games are capped at 16k CHR, however, the JF-09 and JF-10 boards contain an additional trace that allows the design to address 32k. All games with this mapper are emulated as the 32k variant.
+</p><p>The name "J87" was given to this mapper due to its historical significance, and creation by Jaleco. Otherwise, no "canonical" name was given to this mapper. Jaleco would later upgrade this mapper to become <a href="../item/mapper__ines-mapper-140.html" title="INES Mapper 140">iNES Mapper 140</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 16 KB PRG ROM, fixed (if 16 KB PRG ROM used, then this is the same as $C000-$FFFF)</li>
+<li>CPU $C000-$FFFF: 16 KB PRG ROM, fixed</li>
+<li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_Select_($6000-$7FFF)"><span id="Bank_Select_.28.246000-.247FFF.29"></span>Bank Select ($6000-$7FFF)</h3></div>
+<p>This will select an 8 KB CHR ROM bank for PPU $0000-$1FFF.
+</p>
+<pre>7  bit  0
+---- ----
+xxxx xxLH
+       ||
+       |+- High CHR bit
+       +-- Low CHR bit
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__ines-mapper-101.html">INES Mapper 101</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__ines-mapper-140.html">INES Mapper 140</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-086.html">≪ 前: INES Mapper 086</a></span><span><a href="../item/mapper__ines-mapper-088.html">次: INES Mapper 088 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

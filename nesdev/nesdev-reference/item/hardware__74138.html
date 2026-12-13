@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74138 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74138</div>
+</header>
+<h1>74138 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74138">74138</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-05T10:21:40Z（rev 24768）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74138</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">74138</a> (common variants 74LS138, 74HC138) is a 3-to-8-line decoder/demultiplexer in the 7400 series.
+The decoder has one active high and two active low enables and is often used to calculate complex boolean functions.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinout">Pinout</h2></div>
+<pre>       .---v---.
+  S0 -&gt;|1    16|-- VCC
+  S1 -&gt;|2    15|-&gt; /Y0
+  S2 -&gt;|3    14|-&gt; /Y1
+/EN1 -&gt;|4    13|-&gt; /Y2
+/EN2 -&gt;|5    12|-&gt; /Y3
++EN3 -&gt;|6    11|-&gt; /Y4
+ /Y7 &lt;-|7    10|-&gt; /Y5
+ GND --|8     9|-&gt; /Y6
+       `-------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>It computes the following function:
+</p>
+<ul><li>S0-S2 : select which /Yx line to pull low</li>
+<li>/EN1, /EN2, EN3 : if they aren't respectively 0, 0 and 1, the all outputs of /Yx pins will be forced to high</li>
+<li>/Y0-/Y7 : output signals</li>
+<li>VCC, GND : power supply</li></ul>
+<table class="tabular">
+<tbody><tr>
+<th colspan="14">Truth Table
+</th></tr>
+<tr>
+<th>EN3</th>
+<th>/EN2</th>
+<th>/EN1</th>
+<th>A2</th>
+<th>A1</th>
+<th>A0</th>
+<th style="border-left:3px double;">/Y0</th>
+<th>/Y1</th>
+<th>/Y2</th>
+<th>/Y3</th>
+<th>/Y4</th>
+<th>/Y5</th>
+<th>/Y6</th>
+<th>/Y7
+</th></tr>
+<tr>
+<td>0</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>x</td>
+<td>1</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>x</td>
+<td>x</td>
+<td>1</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td style="border-left:3px double;">0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td style="border-left:3px double;">1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td style="border-left:3px double;">1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0
+</td></tr></tbody></table>
+<p>The <a href="../item/mapper__nina-003-006.html" title="NINA-003-006">NINA-03</a> boards use a 74'138 for their peculiar register range mask.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__7410.html">≪ 前: 7410</a></span><span><a href="../item/hardware__74139.html">次: 74139 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

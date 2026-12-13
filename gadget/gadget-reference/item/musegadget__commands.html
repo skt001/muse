@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.commands | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.commands</div>
+</header>
+<h1>musegadget.commands <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/commands.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.commands</div>
+<h2>説明</h2>
+<p>Commands the device's owner adds without changing this package.</p>
+<p>Each <code>&lt;name&gt;.json</code> in the commands directory declares one command, named after the file. <code>pump.set.json</code>::</p>
+<p>{ "description": "Switch the garden pump on or off.", "exec": ["/usr/local/bin/pump"], "required": {"on": {"type": "boolean", "description": "true for on."}}, "timeout_ms": 10000 }</p>
+<p><code>description</code>, <code>required</code> and <code>optional</code> are registered with the Muse as they are, like the built-in <code>COMMAND_SPECS</code>. When the Muse invokes the command, <code>exec</code> runs as the run-as account, the way <code>system.run</code> does, with no shell. Its declared parameters arrive as one JSON object on stdin. A JSON object on stdout becomes the result; any other output is returned as <code>{"output": ...}</code>. A non-zero exit, or running past <code>timeout_ms</code> (default 30 seconds), is an error.</p>
+<p>The directory is read once, when the service starts. A file with a problem is logged and skipped; it never stops the service.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_TIMEOUT_MS</code></td><td><code>DEFAULT_TIMEOUT_MS = 30000</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_TIMEOUT_MS</code></td><td><code>MAX_TIMEOUT_MS = 600000</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>TIMEOUT_GRACE_MS</code></td><td><code>TIMEOUT_GRACE_MS = 5000</code></td><td><p>The Muse waits this much longer than the command may run, so a timeout reaches it as an error rather than as a lost invoke.</p></td></tr>
+<tr><td>定数</td><td><code>MAX_FILE_BYTES</code></td><td><code>MAX_FILE_BYTES = 64 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_NAME_LEN</code></td><td><code>MAX_NAME_LEN = 64</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RESERVED_PREFIXES</code></td><td><code>RESERVED_PREFIXES = ('system.', 'file.', 'device.', 'link.')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PARAM_TYPES</code></td><td><code>PARAM_TYPES = {'string': (str,), 'integer': (int,), 'number': (int, float), 'boolean': (bool,), 'object': (dict,), 'array': (list,)}</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>InvalidCommand</code></td><td><code>class InvalidCommand(Exception)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>DropInCommand</code></td><td><code>class DropInCommand</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>parse</code></td><td><code>parsename: str, data: dict -&gt; DropInCommand</code></td><td><p>Validate one command file's contents. Raises InvalidCommand.</p></td></tr>
+<tr><td>関数</td><td><code>load</code></td><td><code>loaddirectory: Path -&gt; list</code></td><td><p>The valid commands in <code>directory</code>, sorted by name.</p>
+<p>A missing directory has none. Problems with a file are logged, and the file is skipped.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__cli.html">≪ 前: musegadget.cli</a></span><span><a href="../item/musegadget__config.html">次: musegadget.config ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

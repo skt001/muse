@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board payloads | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ Board payloads</div>
+</header>
+<h1>Board payloads <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Board payloads</div>
+<h2>説明</h2>
+<p><code>F</code> carries <code>state:u8, rects:u16, width:u16, height:u16</code>, then rectangles. State is 0 bright or 2 dark; the decoder also accepts 1 dim. Bit 7 set says the rest of the same screen follows in the next <code>F</code>: one update too big for a message goes out in several, all taken from one snapshot, and the viewer shows them when the last one, without bit 7, arrives. Empty F heartbeats carry state each second. <code>E</code> has no body and ends the session. <code>O open:u8</code> reports whether a visible text field is focused (0 or 1), only after the viewer opts in with <code>O</code>. It is sent initially and when the state changes. <code>A source:u8</code> and, on a UART, <code>a source:u8</code> carry sound, see Sound. A viewer ignores a board payload it does not know; <code>MIRROR1</code> changes only with the envelope.</p>
+<p>Each rectangle is <code>x:u16,y:u16,w:u16,h:u16,coding:u8,reserved=0:u8,length:u32</code>, then its payload. The nonempty rectangle must fit inside the screen. RGB565 uses R bits 15..11, G bits 10..5 and B bits 4..0.</p>
+<table><thead><tr><th>Coding</th><th>Payload</th></tr></thead><tbody><tr><td>0</td><td>Raw RGB565 u16 in row order</td></tr><tr><td>1</td><td><code>(count:u16,pixel:u16)</code> runs in row order</td></tr><tr><td>2</td><td>The same runs in column order</td></tr></tbody></table>
+<p>Counts are nonzero and sum to w*h; runs may cross traversal line boundaries. The decoder must consume exactly w*h pixels and all payload bytes. Every rectangle is absolute: none depends on an earlier message.</p>
+<p>On <code>R</code>, the board marks the whole screen dirty and sends B before more F messages. The viewer resets its coverage on B. This is the boundary after any old in-flight frames. Unsent bands precede new dirty rectangles. There is no frame sequence or full-screen marker; the viewer tracks coverage before saving a screenshot.</p>
+<p>Capture copies LVGL flushes only while connected. A new session waits for a full LVGL redraw before sending pixels. LVGL remains running for the viewer while the physical display is asleep. Rendering remains at the board's normal rate; encoding is limited to one pass per 40 ms and cable bandwidth can make delivery slower.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__top.html">Cable mirror protocol</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__session.html">Session</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__host-payloads.html">Host payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__sound.html">Sound</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__esp-iris.html">ESP-Iris</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__board-metadata.html">≪ 前: Board metadata</a></span><span><a href="../item/mirror__host-payloads.html">次: Host payloads ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachen 74LS374N pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Sachen 74LS374N pinout</div>
+</header>
+<h1>Sachen 74LS374N pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sachen_74LS374N_pinout">Sachen 74LS374N pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-12-11T21:07:20Z（rev 11127）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sachen 74LS374N pinout</div>
+<h2>説明</h2>
+<p>Sachen fake-marked “74LS374N”: 20-pin 0.3" DIP or epoxy blob on daughterboard.
+</p>
+<pre>             .---V---.
+     R5.0 &lt;- | 01 20 | -- Vcc
+CIRAM A10 &lt;- | 02 19 | &lt;- CPU A8
+  PPU A11 -&gt; | 03 18 | &lt;- R/W
+     R5.1 &lt;- | 04 17 | &lt;- M2
+  CPU A14 -&gt; | 05 16 | &lt;- PPU A10
+  CPU  A0 -&gt; | 06 15 | &lt;- /ROMSEL
+  CPU  D0 &lt;&gt; | 07 14 | &lt;&gt; CPU  D2
+  CPU  D1 &lt;&gt; | 08 13 | -&gt; R6.1
+     R2.0 &lt;- | 09 12 | -&gt; R6.0
+      GND -- | 10 11 | -&gt; R4.0
+             '-------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sachen_SA-015_PCB_(INES_Mapper_150)"><span id="Sachen_SA-015_PCB_.28INES_Mapper_150.29"></span>Sachen SA-015 PCB (<a href="../item/mapper__ines-mapper-150.html" title="INES Mapper 150">INES Mapper 150</a>)</h2></div>
+<pre>             .---V---.
+  PRG A15 &lt;- | 01 20 | -- Vcc
+CIRAM A10 &lt;- | 02 19 | &lt;- CPU A8
+  PPU A11 -&gt; | 03 18 | &lt;- R/W
+  PRG A16 &lt;- | 04 17 | &lt;- M2
+  CPU A14 -&gt; | 05 16 | &lt;- PPU A10
+  CPU  A0 -&gt; | 06 15 | &lt;- /ROMSEL
+  CPU  D0 &lt;&gt; | 07 14 | &lt;&gt; CPU  D2 or Vcc, depending on solder pad setting
+  CPU  D1 &lt;&gt; | 08 13 | -&gt; CHR A14
+      N/C &lt;- | 09 12 | -&gt; CHR A13
+      GND -- | 10 11 | -&gt; CHR A15
+             '-------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sachen_SA-020A_PCB_(INES_Mapper_243)"><span id="Sachen_SA-020A_PCB_.28INES_Mapper_243.29"></span>Sachen SA-020A PCB (<a href="../item/mapper__ines-mapper-243.html" title="INES Mapper 243">INES Mapper 243</a>)</h2></div>
+<pre>             .---V---.
+  PRG A15 &lt;- | 01 20 | -- Vcc
+CIRAM A10 &lt;- | 02 19 | &lt;- CPU A8
+  PPU A11 -&gt; | 03 18 | &lt;- R/W
+  PRG A16 &lt;- | 04 17 | &lt;- M2
+  CPU A14 -&gt; | 05 16 | &lt;- PPU A10
+  CPU  A0 -&gt; | 06 15 | &lt;- /ROMSEL
+  CPU  D0 &lt;&gt; | 07 14 | &lt;&gt; CPU  D2
+  CPU  D1 &lt;&gt; | 08 13 | -&gt; CHR A16
+  CHR A13 &lt;- | 09 12 | -&gt; CHR A15
+      GND -- | 10 11 | -&gt; CHR A14
+             '-------'
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-150.html">INES Mapper 150</a></li>
+<li><a href="../item/mapper__ines-mapper-243.html">INES Mapper 243</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__spcn-2810-pinout.html">≪ 前: SPCN 2810 pinout</a></span><span><a href="../item/hardware__sachen-sa8259a-pinout.html">次: Sachen SA8259A pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

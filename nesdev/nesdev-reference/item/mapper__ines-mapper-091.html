@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 091 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 091</div>
+</header>
+<h1>INES Mapper 091 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_091">INES Mapper 091</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-03-04T22:16:08Z（rev 22474）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_fixed-timing_scanline_IRQs">Category:Mappers with fixed-timing scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 091</div>
+<h2>説明</h2>
+<p>iNES Mapper 091 was used by the original release of <i>Super Fighter III</i> from an unknown publisher, but is more commonly known by a clone board from J.Y. Company.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3">INES Mapper 091 submapper table
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Board</th>
+<th>Games
+</th></tr>
+<tr>
+<td>0</td>
+<td>JY830623C</td>
+<td><i>Street Fighter 3</i>, <i>Mortal Kombat II</i>, <i>Dragon Ball Z 2</i>, <i>Mario &amp; Sonic 2</i>
+</td></tr>
+<tr>
+<td>0</td>
+<td>YY840238C</td>
+<td><i>1995 Super HIK 4-in-1 (JY-016)</i>, <i>1995 Super HiK 4-in-1 (JY-017)</i>
+</td></tr>
+<tr>
+<td>1</td>
+<td>EJ-006-1</td>
+<td><i>Super Fighter III</i>
+</td></tr></tbody></table>
+<p>Submapper 0 has a PA12-based IRQ counter and hard-wired mirroring; submapper 1 an M2-based IRQ counter and selectable mirroring.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG-ROM bank, hard-wired to last bank</li>
+<li>PPU $0000-$07FF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $0800-$0FFF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $1000-$17FF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $1800-$1FFF: 2 KiB switchable CHR-ROM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="CHR-ROM_Bank_Select_($6000-$6003,_write)"><span id="CHR-ROM_Bank_Select_.28.246000-.246003.2C_write.29"></span>CHR-ROM Bank Select ($6000-$6003, write)</h2></div>
+<p>Mask: $F003/$F007 (submapper 0/1)
+</p>
+<ul><li>$6000: Select 2 KiB CHR-ROM bank at PPU $0000-$07FF</li>
+<li>$6001: Select 2 KiB CHR-ROM bank at PPU $0800-$0FFF</li>
+<li>$6002: Select 2 KiB CHR-ROM bank at PPU $1000-$17FF</li>
+<li>$6003: Select 2 KiB CHR-ROM bank at PPU $1800-$1FFF</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_Mirroring_Select_($6004-$6005,_write,_submapper_1_only)"><span id="Nametable_Mirroring_Select_.28.246004-.246005.2C_write.2C_submapper_1_only.29"></span>Nametable Mirroring Select ($6004-$6005, write, submapper 1 only)</h2></div>
+<p>Mask: $F007
+</p>
+<ul><li>$6004: Select horizontal mirroring, value ignored</li>
+<li>$6005: Select vertical mirroring, value ignored</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Counter_Register_($6006-$6007,_write,_submapper_1_only)"><span id="IRQ_Counter_Register_.28.246006-.246007.2C_write.2C_submapper_1_only.29"></span>IRQ Counter Register ($6006-$6007, write, submapper 1 only)</h2></div>
+<p>Mask: $F007
+</p>
+<ul><li>$6006: Set IRQ Counter LSB</li>
+<li>$6007: Set IRQ Counter MSB</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_($7000-$7001,_write)"><span id="PRG-ROM_Bank_Select_.28.247000-.247001.2C_write.29"></span>PRG-ROM Bank Select ($7000-$7001, write)</h2></div>
+<p>Mask: $F003/$F007 (submapper 0/1)
+</p>
+<ul><li>$7000: Select 8 KiB PRG-ROM bank at CPU $8000-$9FFF</li>
+<li>$7001: Select 8 KiB PRG-ROM bank at CPU $A000-$BFFF</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Stop/Acknowledge_($7006,_write)"><span id="IRQ_Stop.2FAcknowledge_.28.247006.2C_write.29"></span>IRQ Stop/Acknowledge ($7006, write)</h2></div>
+<p>Mask: $F003 (submapper 0)/$F007 (submapper 1)
+</p><p>Value is ignored.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Start/Reset_($7007,_write)"><span id="IRQ_Start.2FReset_.28.247007.2C_write.29"></span>IRQ Start/Reset ($7007, write)</h2></div>
+<p>Mask: $F003/$F007 (submapper 0/1)
+</p><p>Value is ignored.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_register_($8000-$9FFF,_write,_submapper_0_only)"><span id="Outer_Bank_register_.28.248000-.249FFF.2C_write.2C_submapper_0_only.29"></span>Outer Bank register ($8000-$9FFF, write, submapper 0 only)</h2></div>
+<p>Mask: unknown
+</p>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  .... .... .... .PPC
+                  ||+- Select outer 512 KiB CHR-ROM bank (CHR A19)
+                  ++-- Select outer 128 KiB PRG-ROM bank (PRG A17-A18)
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Submapper 0: the IRQ counter is a binary counter clocked by PPU A12, and simply counts a fixed number of 64 unfiltered rises of PPU A12.</li>
+<li>Submapper 1: the IRQ counter is a binary counter clocked by the M2 signal with a factor of 5/4, meaning counting down by five every fourth M2 cycle.</li>
+<li>Submapper 1's <i>Super Fighter III</i> runs a hardware test when resetting with Select+Start+B pressed. The test exists in J.Y. Company's hacked versions as well, but was not adjusted for the simpler hardware and thus will fail some tests.</li>
+<li>The commonly available ROM image of <i>Super Fighter III</i> is a mapper hack for <a href="../item/mapper__ines-mapper-197.html" title="INES Mapper 197">INES Mapper 197</a>.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-197.html">INES Mapper 197</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-089.html">≪ 前: INES Mapper 089</a></span><span><a href="../item/mapper__ines-mapper-092.html">次: INES Mapper 092 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

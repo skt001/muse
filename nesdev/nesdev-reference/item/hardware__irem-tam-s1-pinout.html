@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irem TAM-S1 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Irem TAM-S1 pinout</div>
+</header>
+<h1>Irem TAM-S1 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Irem_TAM-S1_pinout">Irem TAM-S1 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-20T03:31:10Z（rev 6044）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Irem TAM-S1 pinout</div>
+<h2>説明</h2>
+<p>Irem TAM-S1: 28-pin 0.3" PDIP (Canonically <a href="../item/mapper__ines-mapper-097.html" title="INES Mapper 097">mapper 97</a>)
+</p>
+<pre>                     Irem's TAM-S1 IC
+                        .---v---.
+             PRG A18 &lt;- |01   28| &lt;- CPU A14 (f)
+         (r) PRG A16 &lt;- |02   27| -&gt; PRG A17 (r)
+         (r) PRG A15 &lt;- |03   26| -&gt; PRG A14 (r)
+        (rf) PPU A10 -&gt; |04   25| -&gt; PRG /A17
+        (rf) PPU A11 -&gt; |05   24| -&gt; CIRAM A10 (f)
+    (Gnd) prgce mode -&gt; |06   23| &lt;- n/c
+                 GND -- |07   22| &lt;- n/c
+             xor a14 -&gt; |08   21| -- +5V
+             (f) R/W -&gt; |09   20| -&gt; PRG /CE (r)
+       (Gnd) data in -&gt; |10   19| &lt;- /ROMSEL (f)
+            data out &lt;Z |11   18| &lt;- CPU D7 (rf)
+         (rf) CPU D0 -&gt; |12   17| &lt;- CPU Dx  (+5v)
+         (rf) CPU D1 -&gt; |13   16| &lt;- CPU D4  (Gnd)
+         (rf) CPU D2 -&gt; |14   15| &lt;- CPU D3 (rf)
+                        '-------'
+</pre>
+<p>Pins 6, 8, 22, and 23 all permit configuration of how the mapper works, but are inaccessible by default.
+</p><p>When the value latched by pin 17 is low, pin 11 is a copy of pin 10. When high, pin 11 is high-impedance. Together, these three pins could be modified to either extend PRG support to 1MB, or to allow one kind of 1-screen mirroring.
+</p><p>Tying pin 8 low instead yields the more standard UNROM-like memory layout with the fixed bank at higher addresses.
+</p><p>ROM is enabled during writes to the region where the bankswitching register <b>isn't</b>, much like the self-flashable versions of <a href="../item/mapper__unrom-512.html" title="UNROM 512">UNROM 512</a>. The existing game, however, uses mask ROM and so cannot use this functionality.
+</p>
+<ul><li>Source: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19769">Krzysiobal</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-097.html">INES Mapper 097</a></li>
+<li><a href="../item/mapper__unrom-512.html">UNROM 512</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__irem-h3001-pinout.html">≪ 前: Irem H3001 pinout</a></span><span><a href="../item/hardware__jaleco-ss-88006-pinout.html">次: Jaleco SS 88006 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiler | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/pixel-avatar.html">ピクセルアバター</a> ／ Compiler</div>
+</header>
+<h1>Compiler <span class="tag">[ピクセルアバター]</span></h1>
+<div class="meta"><strong>分類:</strong> ピクセルアバター<br>
+<strong>出典ファイル:</strong> <code>protocols/PIXEL_AVATAR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Compiler</div>
+<h2>説明</h2>
+<p>The first implementation is deterministic image processing, not a newly trained generative model. Input supports bounded single-frame PNG/JPEG/WebP only, at most 2 MiB encoded and 2048 pixels per edge / 4,194,304 source pixels. Reject animated/multipage files, decompression bombs and arbitrary URL fetches. Output profiles are 64x64 and 96x96 (contain-fit, no crop), 2..64 requested colors, default 24; optional palette dithering, no smoothing on enlargement. Preserve identity and alpha; do not invent missing limbs or faces. Preserve the source background by default; only the opt-in <code>remove_white_background</code> removes a uniform white background connected to the border (see the converter's README).</p>
+<p>Library/CLI live in root <code>avatar_pixel/</code>. <code>python -m avatar_pixel compile --input INPUT --output OUTPUT [--profile 64|96] [--colors N] [--dither] [--remove-white-background] [--source-key HEX]</code> writes a private pack and optional private preview/manifest. No images, credentials or generated outputs are logged.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/pixel-avatar.html">分類ページ: ピクセルアバター</a></li>
+<li><a href="../item/pixel-avatar__top.html">Pixel avatar asset contract (v1)</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__binary-pack.html">Binary pack</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__device-integration.html">Device integration</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/pixel-avatar__binary-pack.html">≪ 前: Binary pack</a></span><span><a href="../item/pixel-avatar__device-integration.html">次: Device integration ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

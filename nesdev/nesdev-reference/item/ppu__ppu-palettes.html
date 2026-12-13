@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPU palettes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ PPU palettes</div>
+</header>
+<h1>PPU palettes <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PPU_palettes">PPU palettes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-13T13:03:03Z（rev 24257）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PPU palettes</div>
+<h2>説明</h2>
+<p>The NES has a limited selection of color outputs. A 6-bit value in the palette memory area corresponds to one of 64 outputs. The <a href="../item/ppu__colour-emphasis.html" title="Colour emphasis">emphasis</a> bits of the <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> register ($2001) provide an additional color modifier.
+</p><p>For more information on how the colors are generated on an NTSC NES, see: <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a>. For additional information on how the colors are generated on a PAL NES, see: <a href="../item/misc__pal-video.html" title="PAL video">PAL video</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Palette_RAM">Palette RAM</h2></div>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="2" rowspan="2">
+</th>
+<th colspan="4" style="border-left: 2px solid black;">Palette 0
+</th>
+<th colspan="4" style="border-left: 2px solid black;">Palette 1
+</th>
+<th colspan="4" style="border-left: 2px solid black;">Palette 2
+</th>
+<th colspan="4" style="border-left: 2px solid black;">Palette 3
+</th></tr>
+<tr>
+<th style="border-left: 2px solid black;">$x0</th>
+<th>$x1</th>
+<th>$x2</th>
+<th>$x3
+</th>
+<th style="border-left: 2px solid black;">$x4</th>
+<th>$x5</th>
+<th>$x6</th>
+<th>$x7
+</th>
+<th style="border-left: 2px solid black;">$x8</th>
+<th>$x9</th>
+<th>$xA</th>
+<th>$xB
+</th>
+<th style="border-left: 2px solid black;">$xC</th>
+<th>$xD</th>
+<th>$xE</th>
+<th>$xF
+</th></tr>
+<tr>
+<th scope="row" style="border-top: 2px solid black;">Background
+</th>
+<th scope="row" style="border-top: 2px solid black;">$3F0x
+</th>
+<td rowspan="2" style="border-left: 2px solid black; border-top: 2px solid black; text-align:center;"><i>0*</i></td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td rowspan="2" style="border-left: 2px solid black; border-top: 2px solid black; text-align:center;"><i>0</i></td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td rowspan="2" style="border-left: 2px solid black; border-top: 2px solid black; text-align:center;"><i>0</i></td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td rowspan="2" style="border-left: 2px solid black; border-top: 2px solid black; text-align:center;"><i>0</i></td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td></tr>
+<tr>
+<th scope="row" style="border-top: 2px solid black; text-align:left;">Sprite
+</th>
+<th scope="row" style="border-top: 2px solid black;">$3F1x
+</th>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td>
+<td style="border-top: 2px solid black; text-align:center;">1</td>
+<td style="border-top: 2px solid black; text-align:center;">2</td>
+<td style="border-top: 2px solid black; text-align:center;">3
+</td></tr></tbody></table>
+<p><b>   * Note: Entry 0 of palette 0 is used as the backdrop color.</b>
+</p><p>Backgrounds and sprites each have 4 palettes of 4 colors, located at $3F00-$3F1F in VRAM. Each byte in this palette RAM contains a 6-bit color value referencing one of the PPU's <a href="#Palettes">64 colors</a>. Entry 0 of each palette is unique in that it is transparent, so its color value is <a href="#Backdrop_override">normally unused</a>. However, because of the PPU's <a href="../item/ppu__ppu-rendering.html#Drawing_overview" title="PPU rendering">EXT functionality</a>, entry 0 of palette 0 has the unique behavior of being the <i><a href="#Backdrop_color">backdrop color</a></i>. The backdrop color is the single color shown behind both the background and sprites, wherever both layers are transparent. Artistically, the backdrop color is usually considered a fourth color of the background and is sometimes called the <i>universal background color</i>.
+</p><p>A single element on the screen can only use a single palette. For backgrounds, this is usually a <a href="../item/ppu__ppu-attribute-tables.html" title="PPU attribute tables">16x16 pixel region</a>, but may be as small as an 8x1 pixel <i>sliver</i> with assistance from a cartridge mapper. For sprites, this is a single sprite object, which is <a href="../item/ppu__ppu-oam.html" title="PPU OAM">8x8 or 8x16 pixels</a>, depending on the current sprite size. The palette is selected with a 2-bit value referred to as <i>attributes</i>.
+</p><p>Ultimately, the color of a pixel is determined by background vs sprite (which selects the set of 4 palettes), the 2 bits of attributes (which select 1 of those 4 palettes), and the 2 bits of graphics or tile <i>pattern</i> data (which select the color from that palette). These create a 5-bit index into palette RAM:
+</p>
+<pre>4bit0
+-----
+SAAPP
+|||||
+|||++- Pixel value from tile pattern data
+|++--- Palette number from attributes
++----- Background/Sprite select
+</pre>
+<p>Note that entry 0 of each palette is also unique in that its color value is shared between the background and sprite palettes, so writing to either one updates the same internal storage. This means that the backdrop color can be written through both $3F00 and $3F10. Palette RAM as a whole is also <a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">mirrored</a> through the entire $3F00-$3FFF region.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Color_Value_Significance_(Hue_/_Value)"><span id="Color_Value_Significance_.28Hue_.2F_Value.29"></span>Color Value Significance (Hue / Value)</h2></div>
+<p>As in some second-generation game consoles, values in the NES palette are based on <a href="https://en.wikipedia.org/wiki/HSL_and_HSV" class="extiw" title="wikipedia:HSL and HSV">hue and brightness</a>:
+</p>
+<pre>5 bit 0
+-------
+VV HHHH
+|| ||||
+|| ++++- Hue (phase, determines NTSC/PAL chroma)
+++------ Value (voltage, determines NTSC/PAL luma)
+</pre>
+<p>Hue $0 is light gray, $1-$C are blue to red to green to cyan, $D is dark gray, and $E-$F are mirrors of $1D (black).
+</p><p>It works this way because of the way colors are represented in a composite NTSC or PAL signal, with the phase of a color subcarrier controlling the hue. For details regarding signal generation and color decoding, see <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a>.
+</p><p>The canonical code for "black" is $0F.
+</p><p>The 2C03 RGB PPU used in the PlayChoice-10 and 2C05-99 in the Famicom Titler renders hue $D as black, not dark gray.
+The 2C04 PPUs used in many <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a> arcade games have completely different palettes as a copy protection measure.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Palettes">Palettes</h2></div>
+<p>The 2C02 (NTSC) and 2C07 (PAL) PPU is used to generate an analog composite video signal. These were used in most home consoles.
+</p><p>The 2C03, 2C04, and 2C05, on the other hand, all output analog red, green, blue, and sync (RGBS) signals. The sync signal contains horizontal and vertical sync pulses in the same format as an all-black composite signal.
+Each of the three video channels uses a 3-bit DAC driven by a look-up table in a 64x9-bit ROM inside the PPU.
+The look-up tables (one digit for each of red, green, and blue, in order) are given below.
+</p><p>RGB PPUs were used mostly in arcade machines (e.g. <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a>, Playchoice 10), as well as the Sharp Famicom Titler.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="2C02">2C02</h3></div>
+<p>The RF Famicom, AV Famicom, NES (both front- and top-loading), and the North American version of the Sharp Nintendo TV use the 2C02 PPU.
+Unlike some other consoles' video circuits, the 2C02 does not generate RGB video and then encode that to composite.
+Instead it generates <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a> directly in the composite domain, decoded by the television receiver into RGB to drive its picture tube.
+</p>
+<table class="metadata plainlinks mbox mbox-warning" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> <font size="+1">Do not use color $0D. It results in a "blacker than black" signal that may cause problems for some TVs.</font>
+<hr>
+Further details on $0D and its effects can be found <a href="../item/misc__color-0d-games.html" title="Color $0D games">here.</a> </td>
+
+</tr>
+</tbody></table>
+<p>Most emulators can use a predefined palette, such as one commonly stored in common <a href="../item/fileformat__pal.html" title=".pal">.pal</a> format, in which each triplet represents the 8bpc sRGB color that results from decoding a large flat area with a given palette value.
+</p><p>The palette seen on real hardware connected to a real television set has at least four sources of variation:
+</p>
+<ul><li>variation in impedance mismatch between console and television set; this variance leads to different signal reflections with different <a href="../item/misc__ntsc-video.html#Differential_Phase_Distortion" title="NTSC video">differential phase distortion</a>, which manifests itself in brighter colors losing saturation and shifting in hue.</li>
+<li>variation in user-adjustable settings of the television set (in particular, hue and saturation);</li>
+<li>variation in how television sets decode composite video into their native RGB display colorspace;</li>
+<li>variation in the native RGB colorspaces of television sets (red/green/blue phosphor chromaticities, color temperature).</li></ul>
+<p>The combined effect is that no single composite palette can match the intended display of every possible game title. Nintendo never specified a reference monitor to licensed developers, either. Emulators reproducing a palette or a signal decoding chain must decide on parameters for differential phase distortion, user-adjustable hue and saturation, composite decoding and assumed monitor colorimetry. For composite decoding and assumed monitor colorimetry, the coefficients from published standards such as SMPTE 170M can serve as reasonable defaults.
+</p><p>See <a href="../item/misc__ntsc-video.html#Composite_decoding" title="NTSC video">this page</a> for more details on a general algorithm to decode a PPU composite signal to color RGB.
+</p><p>Some tools for generating a palette include <a rel="nofollow" class="external text" href="http://bisqwit.iki.fi/utils/nespalette.php">one by Bisqwit</a> and <a rel="nofollow" class="external text" href="http://drag.wootest.net/misc/palgen.html">one by Drag</a>.
+These simulate generating a large area of one flat color and then decoding that with the adjustment knobs set to various settings.
+</p><p>The following palette was generated using <a rel="nofollow" class="external text" href="https://github.com/Gumball2415/pally">pally v0.23.0</a> with the following arguments:
+</p>
+<pre>pally.py --skip-plot -cld -phd 4 -blp 7.5 -e -o docs/NESDev/2C02G_U_wiki.pal
+</pre>
+<p>Download: 
+<a href="https://www.nesdev.org/wiki/File:2C02G_U_wiki.pal" title="File:2C02G U wiki.pal">File:2C02G U wiki.pal</a>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="border:0px;background-color:#575757;width:32px;height:32px;color:#fff;text-align:center">$00
+</td>
+<td style="border:0px;background-color:#000C8E;width:32px;height:32px;color:#fff;text-align:center">$01
+</td>
+<td style="border:0px;background-color:#0800A6;width:32px;height:32px;color:#fff;text-align:center">$02
+</td>
+<td style="border:0px;background-color:#340096;width:32px;height:32px;color:#fff;text-align:center">$03
+</td>
+<td style="border:0px;background-color:#550061;width:32px;height:32px;color:#fff;text-align:center">$04
+</td>
+<td style="border:0px;background-color:#630015;width:32px;height:32px;color:#fff;text-align:center">$05
+</td>
+<td style="border:0px;background-color:#5A0000;width:32px;height:32px;color:#fff;text-align:center">$06
+</td>
+<td style="border:0px;background-color:#3C0E00;width:32px;height:32px;color:#fff;text-align:center">$07
+</td>
+<td style="border:0px;background-color:#112800;width:32px;height:32px;color:#fff;text-align:center">$08
+</td>
+<td style="border:0px;background-color:#003B00;width:32px;height:32px;color:#fff;text-align:center">$09
+</td>
+<td style="border:0px;background-color:#004200;width:32px;height:32px;color:#fff;text-align:center">$0A
+</td>
+<td style="border:0px;background-color:#003A05;width:32px;height:32px;color:#fff;text-align:center">$0B
+</td>
+<td style="border:0px;background-color:#002652;width:32px;height:32px;color:#fff;text-align:center">$0C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center"><a href="../item/misc__color-0d-games.html#Effects" title="Color $0D games"><s style="color:red">$0D</s></a>
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#A5A5A5;width:32px;height:32px;color:#000;text-align:center">$10
+</td>
+<td style="border:0px;background-color:#0041D9;width:32px;height:32px;color:#fff;text-align:center">$11
+</td>
+<td style="border:0px;background-color:#2F1EFF;width:32px;height:32px;color:#fff;text-align:center">$12
+</td>
+<td style="border:0px;background-color:#6704F2;width:32px;height:32px;color:#fff;text-align:center">$13
+</td>
+<td style="border:0px;background-color:#9400B4;width:32px;height:32px;color:#fff;text-align:center">$14
+</td>
+<td style="border:0px;background-color:#AA0057;width:32px;height:32px;color:#fff;text-align:center">$15
+</td>
+<td style="border:0px;background-color:#A31800;width:32px;height:32px;color:#fff;text-align:center">$16
+</td>
+<td style="border:0px;background-color:#803900;width:32px;height:32px;color:#fff;text-align:center">$17
+</td>
+<td style="border:0px;background-color:#4B5B00;width:32px;height:32px;color:#fff;text-align:center">$18
+</td>
+<td style="border:0px;background-color:#137600;width:32px;height:32px;color:#fff;text-align:center">$19
+</td>
+<td style="border:0px;background-color:#008100;width:32px;height:32px;color:#fff;text-align:center">$1A
+</td>
+<td style="border:0px;background-color:#007923;width:32px;height:32px;color:#fff;text-align:center">$1B
+</td>
+<td style="border:0px;background-color:#006288;width:32px;height:32px;color:#fff;text-align:center">$1C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$20
+</td>
+<td style="border:0px;background-color:#4A9FFF;width:32px;height:32px;color:#000;text-align:center">$21
+</td>
+<td style="border:0px;background-color:#797EFF;width:32px;height:32px;color:#000;text-align:center">$22
+</td>
+<td style="border:0px;background-color:#AF63FF;width:32px;height:32px;color:#000;text-align:center">$23
+</td>
+<td style="border:0px;background-color:#DD55FF;width:32px;height:32px;color:#000;text-align:center">$24
+</td>
+<td style="border:0px;background-color:#F757C2;width:32px;height:32px;color:#000;text-align:center">$25
+</td>
+<td style="border:0px;background-color:#F76A63;width:32px;height:32px;color:#000;text-align:center">$26
+</td>
+<td style="border:0px;background-color:#DC8810;width:32px;height:32px;color:#000;text-align:center">$27
+</td>
+<td style="border:0px;background-color:#AEA900;width:32px;height:32px;color:#000;text-align:center">$28
+</td>
+<td style="border:0px;background-color:#78C400;width:32px;height:32px;color:#000;text-align:center">$29
+</td>
+<td style="border:0px;background-color:#4AD211;width:32px;height:32px;color:#000;text-align:center">$2A
+</td>
+<td style="border:0px;background-color:#2FCF64;width:32px;height:32px;color:#000;text-align:center">$2B
+</td>
+<td style="border:0px;background-color:#2FBDC4;width:32px;height:32px;color:#000;text-align:center">$2C
+</td>
+<td style="border:0px;background-color:#414141;width:32px;height:32px;color:#fff;text-align:center">$2D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$30
+</td>
+<td style="border:0px;background-color:#B9DDFF;width:32px;height:32px;color:#000;text-align:center">$31
+</td>
+<td style="border:0px;background-color:#CAD1FF;width:32px;height:32px;color:#000;text-align:center">$32
+</td>
+<td style="border:0px;background-color:#DEC6FF;width:32px;height:32px;color:#000;text-align:center">$33
+</td>
+<td style="border:0px;background-color:#F0C0FF;width:32px;height:32px;color:#000;text-align:center">$34
+</td>
+<td style="border:0px;background-color:#FCC0EE;width:32px;height:32px;color:#000;text-align:center">$35
+</td>
+<td style="border:0px;background-color:#FDC6CA;width:32px;height:32px;color:#000;text-align:center">$36
+</td>
+<td style="border:0px;background-color:#F5D0AA;width:32px;height:32px;color:#000;text-align:center">$37
+</td>
+<td style="border:0px;background-color:#E4DD95;width:32px;height:32px;color:#000;text-align:center">$38
+</td>
+<td style="border:0px;background-color:#D0E892;width:32px;height:32px;color:#000;text-align:center">$39
+</td>
+<td style="border:0px;background-color:#BDEEA2;width:32px;height:32px;color:#000;text-align:center">$3A
+</td>
+<td style="border:0px;background-color:#B2EEC0;width:32px;height:32px;color:#000;text-align:center">$3B
+</td>
+<td style="border:0px;background-color:#B0E8E3;width:32px;height:32px;color:#000;text-align:center">$3C
+</td>
+<td style="border:0px;background-color:#B3B3B3;width:32px;height:32px;color:#000;text-align:center">$3D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3F
+</td></tr></tbody></table>
+<p><br>
+The 2C02 composite output does not output a 7.5 IRE black setup, instead having 0 IRE for black (<code>$0F</code>).
+</p><p>Some TVs or NTSC regions (such as NTSC in Japan) also do not use the 7.5 IRE setup black level, instead directly using the blank level. This results in colors that may appear brighter near the dark row colors.
+</p><p>The following palette was generated using <a rel="nofollow" class="external text" href="https://github.com/Gumball2415/pally">pally v0.23.0</a> with the following arguments:
+</p>
+<pre>pally.py --skip-plot -cld -phd 4 -e -o docs/NESDev/2C02G_J_wiki.pal
+</pre>
+<p>Download: 
+<a href="https://www.nesdev.org/wiki/File:2C02G_J_wiki.pal" title="File:2C02G J wiki.pal">File:2C02G J wiki.pal</a>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="border:0px;background-color:#626262;width:32px;height:32px;color:#fff;text-align:center">$00
+</td>
+<td style="border:0px;background-color:#001C95;width:32px;height:32px;color:#fff;text-align:center">$01
+</td>
+<td style="border:0px;background-color:#1904AC;width:32px;height:32px;color:#fff;text-align:center">$02
+</td>
+<td style="border:0px;background-color:#42009D;width:32px;height:32px;color:#fff;text-align:center">$03
+</td>
+<td style="border:0px;background-color:#61006B;width:32px;height:32px;color:#fff;text-align:center">$04
+</td>
+<td style="border:0px;background-color:#6E0025;width:32px;height:32px;color:#fff;text-align:center">$05
+</td>
+<td style="border:0px;background-color:#650500;width:32px;height:32px;color:#fff;text-align:center">$06
+</td>
+<td style="border:0px;background-color:#491E00;width:32px;height:32px;color:#fff;text-align:center">$07
+</td>
+<td style="border:0px;background-color:#223700;width:32px;height:32px;color:#fff;text-align:center">$08
+</td>
+<td style="border:0px;background-color:#004900;width:32px;height:32px;color:#fff;text-align:center">$09
+</td>
+<td style="border:0px;background-color:#004F00;width:32px;height:32px;color:#fff;text-align:center">$0A
+</td>
+<td style="border:0px;background-color:#004816;width:32px;height:32px;color:#fff;text-align:center">$0B
+</td>
+<td style="border:0px;background-color:#00355E;width:32px;height:32px;color:#fff;text-align:center">$0C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center"><a href="../item/misc__color-0d-games.html#Effects" title="Color $0D games"><s style="color:red">$0D</s></a>
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#ABABAB;width:32px;height:32px;color:#000;text-align:center">$10
+</td>
+<td style="border:0px;background-color:#0C4EDB;width:32px;height:32px;color:#fff;text-align:center">$11
+</td>
+<td style="border:0px;background-color:#3D2EFF;width:32px;height:32px;color:#fff;text-align:center">$12
+</td>
+<td style="border:0px;background-color:#7115F3;width:32px;height:32px;color:#fff;text-align:center">$13
+</td>
+<td style="border:0px;background-color:#9B0BB9;width:32px;height:32px;color:#fff;text-align:center">$14
+</td>
+<td style="border:0px;background-color:#B01262;width:32px;height:32px;color:#fff;text-align:center">$15
+</td>
+<td style="border:0px;background-color:#A92704;width:32px;height:32px;color:#fff;text-align:center">$16
+</td>
+<td style="border:0px;background-color:#894600;width:32px;height:32px;color:#fff;text-align:center">$17
+</td>
+<td style="border:0px;background-color:#576600;width:32px;height:32px;color:#fff;text-align:center">$18
+</td>
+<td style="border:0px;background-color:#237F00;width:32px;height:32px;color:#fff;text-align:center">$19
+</td>
+<td style="border:0px;background-color:#008900;width:32px;height:32px;color:#fff;text-align:center">$1A
+</td>
+<td style="border:0px;background-color:#008332;width:32px;height:32px;color:#fff;text-align:center">$1B
+</td>
+<td style="border:0px;background-color:#006D90;width:32px;height:32px;color:#fff;text-align:center">$1C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$20
+</td>
+<td style="border:0px;background-color:#57A5FF;width:32px;height:32px;color:#000;text-align:center">$21
+</td>
+<td style="border:0px;background-color:#8287FF;width:32px;height:32px;color:#000;text-align:center">$22
+</td>
+<td style="border:0px;background-color:#B46DFF;width:32px;height:32px;color:#000;text-align:center">$23
+</td>
+<td style="border:0px;background-color:#DF60FF;width:32px;height:32px;color:#000;text-align:center">$24
+</td>
+<td style="border:0px;background-color:#F863C6;width:32px;height:32px;color:#000;text-align:center">$25
+</td>
+<td style="border:0px;background-color:#F8746D;width:32px;height:32px;color:#000;text-align:center">$26
+</td>
+<td style="border:0px;background-color:#DE9020;width:32px;height:32px;color:#000;text-align:center">$27
+</td>
+<td style="border:0px;background-color:#B3AE00;width:32px;height:32px;color:#000;text-align:center">$28
+</td>
+<td style="border:0px;background-color:#81C800;width:32px;height:32px;color:#000;text-align:center">$29
+</td>
+<td style="border:0px;background-color:#56D522;width:32px;height:32px;color:#000;text-align:center">$2A
+</td>
+<td style="border:0px;background-color:#3DD36F;width:32px;height:32px;color:#000;text-align:center">$2B
+</td>
+<td style="border:0px;background-color:#3EC1C8;width:32px;height:32px;color:#000;text-align:center">$2C
+</td>
+<td style="border:0px;background-color:#4E4E4E;width:32px;height:32px;color:#fff;text-align:center">$2D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$30
+</td>
+<td style="border:0px;background-color:#BEE0FF;width:32px;height:32px;color:#000;text-align:center">$31
+</td>
+<td style="border:0px;background-color:#CDD4FF;width:32px;height:32px;color:#000;text-align:center">$32
+</td>
+<td style="border:0px;background-color:#E0CAFF;width:32px;height:32px;color:#000;text-align:center">$33
+</td>
+<td style="border:0px;background-color:#F1C4FF;width:32px;height:32px;color:#000;text-align:center">$34
+</td>
+<td style="border:0px;background-color:#FCC4EF;width:32px;height:32px;color:#000;text-align:center">$35
+</td>
+<td style="border:0px;background-color:#FDCACE;width:32px;height:32px;color:#000;text-align:center">$36
+</td>
+<td style="border:0px;background-color:#F5D4AF;width:32px;height:32px;color:#000;text-align:center">$37
+</td>
+<td style="border:0px;background-color:#E6DF9C;width:32px;height:32px;color:#000;text-align:center">$38
+</td>
+<td style="border:0px;background-color:#D3E99A;width:32px;height:32px;color:#000;text-align:center">$39
+</td>
+<td style="border:0px;background-color:#C2EFA8;width:32px;height:32px;color:#000;text-align:center">$3A
+</td>
+<td style="border:0px;background-color:#B7EFC4;width:32px;height:32px;color:#000;text-align:center">$3B
+</td>
+<td style="border:0px;background-color:#B6EAE5;width:32px;height:32px;color:#000;text-align:center">$3C
+</td>
+<td style="border:0px;background-color:#B8B8B8;width:32px;height:32px;color:#000;text-align:center">$3D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3F
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="2C07">2C07</h3></div>
+<p>The PAL PPU (2C07) generates a composite <a href="../item/misc__pal-video.html" title="PAL video">PAL video</a> signal, which has a -15 degree hue shift relative to the 2C02 due to a different colorburst reference phase generated by the PPU ($x7 rather than $x8), in addition to the PAL colorburst phase being defined as -U ± 45 degrees.
+</p><p>Like NTSC, the PAL composite signal is affected by differential phase distortion to the same degree, if not slightly worse. Unlike NTSC, PAL composite has a mechanism to correct hue errors by shifting the phase of the colorburst reference on every line; thus on average, the colors on the 2C07 will remain consistent on most PAL sets at the cost of slight further saturation loss.
+</p><p>The following palette was generated using <a rel="nofollow" class="external text" href="https://github.com/Gumball2415/pally">pally v0.24.1</a> with the following arguments:
+</p>
+<pre>python3 pally.py --skip-plot -cld -ppu "2C07" -phd 4 --delay-line-filter -e -o docs/NESDev/2C07_wiki.pal
+</pre>
+<p>Download: 
+<a href="https://www.nesdev.org/wiki/File:2C07_wiki.pal" title="File:2C07 wiki.pal">File:2C07 wiki.pal</a>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="border:0px;background-color:#626262;width:32px;height:32px;color:#fff;text-align:center">$00
+</td>
+<td style="border:0px;background-color:#002365;width:32px;height:32px;color:#fff;text-align:center">$01
+</td>
+<td style="border:0px;background-color:#0D107F;width:32px;height:32px;color:#fff;text-align:center">$02
+</td>
+<td style="border:0px;background-color:#2B017F;width:32px;height:32px;color:#fff;text-align:center">$03
+</td>
+<td style="border:0px;background-color:#450065;width:32px;height:32px;color:#fff;text-align:center">$04
+</td>
+<td style="border:0px;background-color:#540037;width:32px;height:32px;color:#fff;text-align:center">$05
+</td>
+<td style="border:0px;background-color:#540501;width:32px;height:32px;color:#fff;text-align:center">$06
+</td>
+<td style="border:0px;background-color:#451500;width:32px;height:32px;color:#fff;text-align:center">$07
+</td>
+<td style="border:0px;background-color:#2B2800;width:32px;height:32px;color:#fff;text-align:center">$08
+</td>
+<td style="border:0px;background-color:#0D3700;width:32px;height:32px;color:#fff;text-align:center">$09
+</td>
+<td style="border:0px;background-color:#003F00;width:32px;height:32px;color:#fff;text-align:center">$0A
+</td>
+<td style="border:0px;background-color:#003E01;width:32px;height:32px;color:#fff;text-align:center">$0B
+</td>
+<td style="border:0px;background-color:#003337;width:32px;height:32px;color:#fff;text-align:center">$0C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center"><a href="../item/misc__color-0d-games.html#Effects" title="Color $0D games"><s style="color:red">$0D</s></a>
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#ABABAB;width:32px;height:32px;color:#000;text-align:center">$10
+</td>
+<td style="border:0px;background-color:#1151AA;width:32px;height:32px;color:#fff;text-align:center">$11
+</td>
+<td style="border:0px;background-color:#3438CE;width:32px;height:32px;color:#fff;text-align:center">$12
+</td>
+<td style="border:0px;background-color:#5C23CE;width:32px;height:32px;color:#fff;text-align:center">$13
+</td>
+<td style="border:0px;background-color:#7F19AA;width:32px;height:32px;color:#fff;text-align:center">$14
+</td>
+<td style="border:0px;background-color:#931A6C;width:32px;height:32px;color:#fff;text-align:center">$15
+</td>
+<td style="border:0px;background-color:#932824;width:32px;height:32px;color:#fff;text-align:center">$16
+</td>
+<td style="border:0px;background-color:#7F3F00;width:32px;height:32px;color:#fff;text-align:center">$17
+</td>
+<td style="border:0px;background-color:#5C5800;width:32px;height:32px;color:#fff;text-align:center">$18
+</td>
+<td style="border:0px;background-color:#346C00;width:32px;height:32px;color:#fff;text-align:center">$19
+</td>
+<td style="border:0px;background-color:#117700;width:32px;height:32px;color:#fff;text-align:center">$1A
+</td>
+<td style="border:0px;background-color:#007524;width:32px;height:32px;color:#fff;text-align:center">$1B
+</td>
+<td style="border:0px;background-color:#00676C;width:32px;height:32px;color:#fff;text-align:center">$1C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$20
+</td>
+<td style="border:0px;background-color:#61A1FB;width:32px;height:32px;color:#000;text-align:center">$21
+</td>
+<td style="border:0px;background-color:#8489FF;width:32px;height:32px;color:#000;text-align:center">$22
+</td>
+<td style="border:0px;background-color:#AD74FF;width:32px;height:32px;color:#000;text-align:center">$23
+</td>
+<td style="border:0px;background-color:#D069FB;width:32px;height:32px;color:#000;text-align:center">$24
+</td>
+<td style="border:0px;background-color:#E46BBC;width:32px;height:32px;color:#000;text-align:center">$25
+</td>
+<td style="border:0px;background-color:#E47974;width:32px;height:32px;color:#000;text-align:center">$26
+</td>
+<td style="border:0px;background-color:#D08F36;width:32px;height:32px;color:#000;text-align:center">$27
+</td>
+<td style="border:0px;background-color:#ADA812;width:32px;height:32px;color:#000;text-align:center">$28
+</td>
+<td style="border:0px;background-color:#84BD12;width:32px;height:32px;color:#000;text-align:center">$29
+</td>
+<td style="border:0px;background-color:#61C836;width:32px;height:32px;color:#000;text-align:center">$2A
+</td>
+<td style="border:0px;background-color:#4DC674;width:32px;height:32px;color:#000;text-align:center">$2B
+</td>
+<td style="border:0px;background-color:#4DB8BC;width:32px;height:32px;color:#000;text-align:center">$2C
+</td>
+<td style="border:0px;background-color:#4E4E4E;width:32px;height:32px;color:#fff;text-align:center">$2D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$30
+</td>
+<td style="border:0px;background-color:#C4DDFF;width:32px;height:32px;color:#000;text-align:center">$31
+</td>
+<td style="border:0px;background-color:#D1D3FF;width:32px;height:32px;color:#000;text-align:center">$32
+</td>
+<td style="border:0px;background-color:#E1CBFF;width:32px;height:32px;color:#000;text-align:center">$33
+</td>
+<td style="border:0px;background-color:#EFC7FF;width:32px;height:32px;color:#000;text-align:center">$34
+</td>
+<td style="border:0px;background-color:#F7C8E7;width:32px;height:32px;color:#000;text-align:center">$35
+</td>
+<td style="border:0px;background-color:#F7CDCB;width:32px;height:32px;color:#000;text-align:center">$36
+</td>
+<td style="border:0px;background-color:#EFD6B3;width:32px;height:32px;color:#000;text-align:center">$37
+</td>
+<td style="border:0px;background-color:#E1DFA5;width:32px;height:32px;color:#000;text-align:center">$38
+</td>
+<td style="border:0px;background-color:#D1E7A5;width:32px;height:32px;color:#000;text-align:center">$39
+</td>
+<td style="border:0px;background-color:#C4ECB3;width:32px;height:32px;color:#000;text-align:center">$3A
+</td>
+<td style="border:0px;background-color:#BCEBCB;width:32px;height:32px;color:#000;text-align:center">$3B
+</td>
+<td style="border:0px;background-color:#BCE5E7;width:32px;height:32px;color:#000;text-align:center">$3C
+</td>
+<td style="border:0px;background-color:#B8B8B8;width:32px;height:32px;color:#000;text-align:center">$3D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3F
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="2C03_and_2C05">2C03 and 2C05</h3></div>
+<p>This palette is intentionally similar to the NES's standard palette, but notably is missing the greys in entries $2D and $3D.
+The 2C03 is used in <i>Vs. Duck Hunt</i>, <i>Vs. Tennis</i>, all PlayChoice games, and the <a href="../item/misc__sharp-c1.html" title="Sharp C1">Sharp C1</a> (Famicom TV).
+The 2C05 is used in some later Vs. games as a copy protection measure. A variant of the 2C05 without copy protection measures is present in the Sharp Famicom Titler, albeit with adjustments to the output (see below).
+Both have historically been used in RGB mods for the NES, as a circuit implementing <code>A0' = A0 xor (A1 nor A2)</code> can swap PPUCTRL and PPUMASK to make a 2C05 behave as a 2C03.
+</p><p>The formula for mapping the DAC integer channel value to 8-bit per channel color is <code>C = 255 * DAC / 7</code>.
+</p><p>Download: 
+<a href="https://www.nesdev.org/wiki/File:2C03_wiki.pal" title="File:2C03 wiki.pal">File:2C03 wiki.pal</a>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">$x0
+</th>
+<th style="text-align:center">$x1
+</th>
+<th style="text-align:center">$x2
+</th>
+<th style="text-align:center">$x3
+</th>
+<th style="text-align:center">$x4
+</th>
+<th style="text-align:center">$x5
+</th>
+<th style="text-align:center">$x6
+</th>
+<th style="text-align:center">$x7
+</th>
+<th style="text-align:center">$x8
+</th>
+<th style="text-align:center">$x9
+</th>
+<th style="text-align:center">$xA
+</th>
+<th style="text-align:center">$xB
+</th>
+<th style="text-align:center">$xC
+</th>
+<th style="text-align:center">$xD
+</th>
+<th style="text-align:center">$xE
+</th>
+<th style="text-align:center">$xF
+</th></tr>
+<tr>
+<th style="text-align:center">$0x
+</th>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr>
+<tr>
+<th style="text-align:center">$1x
+</th>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr>
+<tr>
+<th style="text-align:center">$2x
+</th>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#777;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr>
+<tr>
+<th style="text-align:center">$3x
+</th>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#FFFF48;width:32px;height:32px;color:#000;text-align:center">772
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#777;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr></tbody></table>
+<p>Note that some of the colors are duplicates: $0B and $1A = 040, $2B and $3B = 276.
+</p><p>Monochrome works the same as the 2C02 (consistent across <b>all</b> RGB PPUs), but unlike the 2C02, emphasis on the RGB chips works differently; rather than "darkening" the specific color chosen, it sets the corresponding channel to full brightness instead.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="2C05-99">2C05-99</h3></div>
+<p>The Sharp Famicom Titler (AN-510) contains a RC2C05-99 PPU, whose RGB output is fed into a <a href="../item/hardware__x0858ce.html" title="X0858CE">X0858CE</a> transcoder chip. This chip handles the conversion from RGBS into Composite, and S-Video. The additional components outside the chip reduce the saturation of the output palette by half with the use of a voltage divider<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, specifically both the R-Y and B-Y color difference channels on pin 11 and pin 12 (<code>U = U * 0.5; V = V * 0.5</code>). This was likely done due to the highly saturated colors of RGB video, especially the 2C05-99's raw RGBS output, which may cause excessive color bleed on composite video.
+</p><p>Otherwise, the raw internal palette of the 2C05-99 PPU itself is believed to be identical to that of the 2C03.
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="border:0px;background-color:#6E6E6E;width:32px;height:32px;color:#fff;text-align:center">$00
+</td>
+<td style="border:0px;background-color:#0F225C;width:32px;height:32px;color:#fff;text-align:center">$01
+</td>
+<td style="border:0px;background-color:#0B0E7B;width:32px;height:32px;color:#fff;text-align:center">$02
+</td>
+<td style="border:0px;background-color:#6958A1;width:32px;height:32px;color:#fff;text-align:center">$03
+</td>
+<td style="border:0px;background-color:#621B52;width:32px;height:32px;color:#fff;text-align:center">$04
+</td>
+<td style="border:0px;background-color:#7A2258;width:32px;height:32px;color:#fff;text-align:center">$05
+</td>
+<td style="border:0px;background-color:#7F3720;width:32px;height:32px;color:#fff;text-align:center">$06
+</td>
+<td style="border:0px;background-color:#734F26;width:32px;height:32px;color:#fff;text-align:center">$07
+</td>
+<td style="border:0px;background-color:#5B4920;width:32px;height:32px;color:#fff;text-align:center">$08
+</td>
+<td style="border:0px;background-color:#2A3C14;width:32px;height:32px;color:#fff;text-align:center">$09
+</td>
+<td style="border:0px;background-color:#235731;width:32px;height:32px;color:#fff;text-align:center">$0A
+</td>
+<td style="border:0px;background-color:#2E7326;width:32px;height:32px;color:#fff;text-align:center">$0B
+</td>
+<td style="border:0px;background-color:#173B3C;width:32px;height:32px;color:#fff;text-align:center">$0C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$0F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#B8B8B8;width:32px;height:32px;color:#000;text-align:center">$10
+</td>
+<td style="border:0px;background-color:#30649C;width:32px;height:32px;color:#fff;text-align:center">$11
+</td>
+<td style="border:0px;background-color:#2649A5;width:32px;height:32px;color:#fff;text-align:center">$12
+</td>
+<td style="border:0px;background-color:#6C29A6;width:32px;height:32px;color:#fff;text-align:center">$13
+</td>
+<td style="border:0px;background-color:#842FAB;width:32px;height:32px;color:#fff;text-align:center">$14
+</td>
+<td style="border:0px;background-color:#AB3378;width:32px;height:32px;color:#fff;text-align:center">$15
+</td>
+<td style="border:0px;background-color:#A32920;width:32px;height:32px;color:#fff;text-align:center">$16
+</td>
+<td style="border:0px;background-color:#AD793E;width:32px;height:32px;color:#000;text-align:center">$17
+</td>
+<td style="border:0px;background-color:#7E6D32;width:32px;height:32px;color:#fff;text-align:center">$18
+</td>
+<td style="border:0px;background-color:#45782C;width:32px;height:32px;color:#fff;text-align:center">$19
+</td>
+<td style="border:0px;background-color:#2E7326;width:32px;height:32px;color:#fff;text-align:center">$1A
+</td>
+<td style="border:0px;background-color:#439773;width:32px;height:32px;color:#fff;text-align:center">$1B
+</td>
+<td style="border:0px;background-color:#387C7D;width:32px;height:32px;color:#fff;text-align:center">$1C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$1F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$20
+</td>
+<td style="border:0px;background-color:#8FB1D5;width:32px;height:32px;color:#000;text-align:center">$21
+</td>
+<td style="border:0px;background-color:#9A9AD0;width:32px;height:32px;color:#000;text-align:center">$22
+</td>
+<td style="border:0px;background-color:#BC8AD0;width:32px;height:32px;color:#000;text-align:center">$23
+</td>
+<td style="border:0px;background-color:#B23DB6;width:32px;height:32px;color:#fff;text-align:center">$24
+</td>
+<td style="border:0px;background-color:#D290D6;width:32px;height:32px;color:#000;text-align:center">$25
+</td>
+<td style="border:0px;background-color:#CE9B4F;width:32px;height:32px;color:#000;text-align:center">$26
+</td>
+<td style="border:0px;background-color:#DAB85A;width:32px;height:32px;color:#000;text-align:center">$27
+</td>
+<td style="border:0px;background-color:#CFCE60;width:32px;height:32px;color:#000;text-align:center">$28
+</td>
+<td style="border:0px;background-color:#8BBD4E;width:32px;height:32px;color:#000;text-align:center">$29
+</td>
+<td style="border:0px;background-color:#57C948;width:32px;height:32px;color:#000;text-align:center">$2A
+</td>
+<td style="border:0px;background-color:#8FE1D1;width:32px;height:32px;color:#000;text-align:center">$2B
+</td>
+<td style="border:0px;background-color:#67D8DA;width:32px;height:32px;color:#000;text-align:center">$2C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$2F
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">$30
+</td>
+<td style="border:0px;background-color:#C8D8EA;width:32px;height:32px;color:#000;text-align:center">$31
+</td>
+<td style="border:0px;background-color:#D2C2E5;width:32px;height:32px;color:#000;text-align:center">$32
+</td>
+<td style="border:0px;background-color:#E9C8EA;width:32px;height:32px;color:#000;text-align:center">$33
+</td>
+<td style="border:0px;background-color:#DEACE0;width:32px;height:32px;color:#000;text-align:center">$34
+</td>
+<td style="border:0px;background-color:#E4C3C2;width:32px;height:32px;color:#000;text-align:center">$35
+</td>
+<td style="border:0px;background-color:#EDDDB9;width:32px;height:32px;color:#000;text-align:center">$36
+</td>
+<td style="border:0px;background-color:#F4F49A;width:32px;height:32px;color:#000;text-align:center">$37
+</td>
+<td style="border:0px;background-color:#F6F6AF;width:32px;height:32px;color:#000;text-align:center">$38
+</td>
+<td style="border:0px;background-color:#C8E98F;width:32px;height:32px;color:#000;text-align:center">$39
+</td>
+<td style="border:0px;background-color:#B4E59E;width:32px;height:32px;color:#000;text-align:center">$3A
+</td>
+<td style="border:0px;background-color:#8FE1D1;width:32px;height:32px;color:#000;text-align:center">$3B
+</td>
+<td style="border:0px;background-color:#B2D3E5;width:32px;height:32px;color:#000;text-align:center">$3C
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3D
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3E
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">$3F
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="2C04">2C04</h3></div>
+<p>All four 2C04 PPUs contain the same master palette, but in different permutations. It's almost a superset of the 2C03/5 palette, adding four greys, six other colors, and making the bright yellow more pure.
+</p><p>Much like the 2C03 and 2C02, using the greyscale bit in <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> will remap the palette by index, not by color. This means that with the scrambled palettes, each row will remap to the colors in the $0X column for that 2C04 version.
+</p><p>Visualization tool: <a rel="nofollow" class="external text" href="https://www.nesdev.org/rgbppu/">RGB PPU Palette Converter</a>
+</p><p><b>No version of the 2C04 was ever made with the below ordering</b>, but it shows the similarity to the 2C03:
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td>
+<td style="border:0px;background-color:#242424;width:32px;height:32px;color:#fff;text-align:center">111
+</td>
+<td style="border:0px;background-color:#00006D;width:32px;height:32px;color:#fff;text-align:center">003
+</td>
+<td style="border:0px;background-color:#004800;width:32px;height:32px;color:#fff;text-align:center">020
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#484848;width:32px;height:32px;color:#fff;text-align:center">222
+</td>
+<td style="border:0px;background-color:#480000;width:32px;height:32px;color:#fff;text-align:center">200
+</td>
+<td style="border:0px;background-color:#6D2400;width:32px;height:32px;color:#fff;text-align:center">310
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#919191;width:32px;height:32px;color:#000;text-align:center">444
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr>
+<tr>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#FFFF00;width:32px;height:32px;color:#000;text-align:center">770
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td>
+<td style="border:0px;background-color:#DADADA;width:32px;height:32px;color:#000;text-align:center">666
+</td>
+<td style="border:0px;background-color:#DAB66D;width:32px;height:32px;color:#000;text-align:center">653
+</td>
+<td style="border:0px;background-color:#FFDA00;width:32px;height:32px;color:#000;text-align:center">760
+</td></tr></tbody></table>
+<p>The <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> monochrome bit has the same implementation as on the 2C02, and so it has an unintuitive effect on the 2C04 PPUs; rather than forcing colors to grayscale, it instead forces them to the first column.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="RP2C04-0001">RP2C04-0001</h4></div>
+<p>MAME's source claims that <i>Baseball</i>, <i>Freedom Force</i>, <i>Gradius</i>, <i>Hogan's Alley</i>, <i>Mach Rider</i>, <i>Pinball</i>, and <i>Platoon</i> require this palette.
+</p>
+<pre>755,637,700,447,044,120,222,704,777,333,750,503,403,660,320,777
+357,653,310,360,467,657,764,027,760,276,000,200,666,444,707,014
+003,567,757,070,077,022,053,507,000,420,747,510,407,006,740,000
+000,140,555,031,572,326,770,630,020,036,040,111,773,737,430,473
+</pre>
+<div style="margin-left: 2em;">
+<div class="mw-collapsible mw-collapsed" style="border:1px solid #a2a9b1; padding: 5px; display: inline-block; min-width: 25em; overflow:auto;">
+<div style="font-weight:bold;line-height:1.6;">Palette colors</div>
+<div class="mw-collapsible-content">
+<table class="wikitable">
+
+<tbody><tr>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">$x0
+</th>
+<th style="text-align:center">$x1
+</th>
+<th style="text-align:center">$x2
+</th>
+<th style="text-align:center">$x3
+</th>
+<th style="text-align:center">$x4
+</th>
+<th style="text-align:center">$x5
+</th>
+<th style="text-align:center">$x6
+</th>
+<th style="text-align:center">$x7
+</th>
+<th style="text-align:center">$x8
+</th>
+<th style="text-align:center">$x9
+</th>
+<th style="text-align:center">$xA
+</th>
+<th style="text-align:center">$xB
+</th>
+<th style="text-align:center">$xC
+</th>
+<th style="text-align:center">$xD
+</th>
+<th style="text-align:center">$xE
+</th>
+<th style="text-align:center">$xF
+</th></tr>
+<tr>
+<th style="text-align:center">$0x
+</th>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td>
+<td style="border:0px;background-color:#484848;width:32px;height:32px;color:#fff;text-align:center">222
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td></tr>
+<tr>
+<th style="text-align:center">$1x
+</th>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td>
+<td style="border:0px;background-color:#DAB66D;width:32px;height:32px;color:#000;text-align:center">653
+</td>
+<td style="border:0px;background-color:#6D2400;width:32px;height:32px;color:#fff;text-align:center">310
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#FFDA00;width:32px;height:32px;color:#000;text-align:center">760
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#480000;width:32px;height:32px;color:#fff;text-align:center">200
+</td>
+<td style="border:0px;background-color:#DADADA;width:32px;height:32px;color:#000;text-align:center">666
+</td>
+<td style="border:0px;background-color:#919191;width:32px;height:32px;color:#000;text-align:center">444
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td></tr>
+<tr>
+<th style="text-align:center">$2x
+</th>
+<td style="border:0px;background-color:#00006D;width:32px;height:32px;color:#fff;text-align:center">003
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td></tr>
+<tr>
+<th style="text-align:center">$3x
+</th>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td>
+<td style="border:0px;background-color:#FFFF00;width:32px;height:32px;color:#000;text-align:center">770
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#004800;width:32px;height:32px;color:#fff;text-align:center">020
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#242424;width:32px;height:32px;color:#fff;text-align:center">111
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td></tr></tbody></table>
+</div></div></div>
+<div class="mw-heading mw-heading4"><h4 id="RP2C04-0002">RP2C04-0002</h4></div>
+<p>MAME's source claims that <i>Castlevania</i>, <i>Mach Rider (Endurance Course)</i>, <i>Raid on Bungeling Bay</i>, <i>Slalom</i>, <i>Soccer</i>, <i>Stroke &amp; Match Golf</i> (both versions), and <i>Wrecking Crew</i> require this palette.
+</p>
+<pre>000,750,430,572,473,737,044,567,700,407,773,747,777,637,467,040
+020,357,510,666,053,360,200,447,222,707,003,276,657,320,000,326
+403,764,740,757,036,310,555,006,507,760,333,120,027,000,660,777
+653,111,070,630,022,014,704,140,000,077,420,770,755,503,031,444
+</pre>
+<div style="margin-left: 2em;">
+<div class="mw-collapsible mw-collapsed" style="border:1px solid #a2a9b1; padding: 5px; display: inline-block; min-width: 25em; overflow:auto;">
+<div style="font-weight:bold;line-height:1.6;">Palette colors</div>
+<div class="mw-collapsible-content">
+<table class="wikitable">
+
+<tbody><tr>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">$x0
+</th>
+<th style="text-align:center">$x1
+</th>
+<th style="text-align:center">$x2
+</th>
+<th style="text-align:center">$x3
+</th>
+<th style="text-align:center">$x4
+</th>
+<th style="text-align:center">$x5
+</th>
+<th style="text-align:center">$x6
+</th>
+<th style="text-align:center">$x7
+</th>
+<th style="text-align:center">$x8
+</th>
+<th style="text-align:center">$x9
+</th>
+<th style="text-align:center">$xA
+</th>
+<th style="text-align:center">$xB
+</th>
+<th style="text-align:center">$xC
+</th>
+<th style="text-align:center">$xD
+</th>
+<th style="text-align:center">$xE
+</th>
+<th style="text-align:center">$xF
+</th></tr>
+<tr>
+<th style="text-align:center">$0x
+</th>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td></tr>
+<tr>
+<th style="text-align:center">$1x
+</th>
+<td style="border:0px;background-color:#004800;width:32px;height:32px;color:#fff;text-align:center">020
+</td>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#DADADA;width:32px;height:32px;color:#000;text-align:center">666
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#480000;width:32px;height:32px;color:#fff;text-align:center">200
+</td>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#484848;width:32px;height:32px;color:#fff;text-align:center">222
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td>
+<td style="border:0px;background-color:#00006D;width:32px;height:32px;color:#fff;text-align:center">003
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td></tr>
+<tr>
+<th style="text-align:center">$2x
+</th>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#6D2400;width:32px;height:32px;color:#fff;text-align:center">310
+</td>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#FFDA00;width:32px;height:32px;color:#000;text-align:center">760
+</td>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td></tr>
+<tr>
+<th style="text-align:center">$3x
+</th>
+<td style="border:0px;background-color:#DAB66D;width:32px;height:32px;color:#000;text-align:center">653
+</td>
+<td style="border:0px;background-color:#242424;width:32px;height:32px;color:#fff;text-align:center">111
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#FFFF00;width:32px;height:32px;color:#000;text-align:center">770
+</td>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#919191;width:32px;height:32px;color:#000;text-align:center">444
+</td></tr></tbody></table>
+</div></div></div>
+<div class="mw-heading mw-heading4"><h4 id="RP2C04-0003">RP2C04-0003</h4></div>
+<p>MAME's source claims that <i>Balloon Fight</i>, <i>Dr. Mario</i>, <i>Excitebike</i> (US), <i>Goonies</i>, and <i>Soccer</i> require this palette.
+</p>
+<pre>507,737,473,555,040,777,567,120,014,000,764,320,704,666,653,467
+447,044,503,027,140,430,630,053,333,326,000,006,700,510,747,755
+637,020,003,770,111,750,740,777,360,403,357,707,036,444,000,310
+077,200,572,757,420,070,660,222,031,000,657,773,407,276,760,022
+</pre>
+<div style="margin-left: 2em;">
+<div class="mw-collapsible mw-collapsed" style="border:1px solid #a2a9b1; padding: 5px; display: inline-block; min-width: 25em; overflow:auto;">
+<div style="font-weight:bold;line-height:1.6;">Palette colors</div>
+<div class="mw-collapsible-content">
+<table class="wikitable">
+
+<tbody><tr>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">$x0
+</th>
+<th style="text-align:center">$x1
+</th>
+<th style="text-align:center">$x2
+</th>
+<th style="text-align:center">$x3
+</th>
+<th style="text-align:center">$x4
+</th>
+<th style="text-align:center">$x5
+</th>
+<th style="text-align:center">$x6
+</th>
+<th style="text-align:center">$x7
+</th>
+<th style="text-align:center">$x8
+</th>
+<th style="text-align:center">$x9
+</th>
+<th style="text-align:center">$xA
+</th>
+<th style="text-align:center">$xB
+</th>
+<th style="text-align:center">$xC
+</th>
+<th style="text-align:center">$xD
+</th>
+<th style="text-align:center">$xE
+</th>
+<th style="text-align:center">$xF
+</th></tr>
+<tr>
+<th style="text-align:center">$0x
+</th>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#DADADA;width:32px;height:32px;color:#000;text-align:center">666
+</td>
+<td style="border:0px;background-color:#DAB66D;width:32px;height:32px;color:#000;text-align:center">653
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td></tr>
+<tr>
+<th style="text-align:center">$1x
+</th>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td></tr>
+<tr>
+<th style="text-align:center">$2x
+</th>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#004800;width:32px;height:32px;color:#fff;text-align:center">020
+</td>
+<td style="border:0px;background-color:#00006D;width:32px;height:32px;color:#fff;text-align:center">003
+</td>
+<td style="border:0px;background-color:#FFFF00;width:32px;height:32px;color:#000;text-align:center">770
+</td>
+<td style="border:0px;background-color:#242424;width:32px;height:32px;color:#fff;text-align:center">111
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#919191;width:32px;height:32px;color:#000;text-align:center">444
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#6D2400;width:32px;height:32px;color:#fff;text-align:center">310
+</td></tr>
+<tr>
+<th style="text-align:center">$3x
+</th>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#480000;width:32px;height:32px;color:#fff;text-align:center">200
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#484848;width:32px;height:32px;color:#fff;text-align:center">222
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#FFDA00;width:32px;height:32px;color:#000;text-align:center">760
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td></tr></tbody></table>
+</div></div></div>
+<div class="mw-heading mw-heading4"><h4 id="RP2C04-0004">RP2C04-0004</h4></div>
+<p>MAME's source claims that <i>Clu Clu Land</i>, <i>Excitebike</i> (Japan), <i>Ice Climber</i> (both versions), and <i>Super Mario Bros.</i> require this palette.
+</p>
+<pre>430,326,044,660,000,755,014,630,555,310,070,003,764,770,040,572
+737,200,027,747,000,222,510,740,653,053,447,140,403,000,473,357
+503,031,420,006,407,507,333,704,022,666,036,020,111,773,444,707
+757,777,320,700,760,276,777,467,000,750,637,567,360,657,077,120
+</pre>
+<div style="margin-left: 2em;">
+<div class="mw-collapsible mw-collapsed" style="border:1px solid #a2a9b1; padding: 5px; display: inline-block; min-width: 25em; overflow:auto;">
+<div style="font-weight:bold;line-height:1.6;">Palette colors</div>
+<div class="mw-collapsible-content">
+<table class="wikitable">
+
+<tbody><tr>
+<th style="text-align:center">
+</th>
+<th style="text-align:center">$x0
+</th>
+<th style="text-align:center">$x1
+</th>
+<th style="text-align:center">$x2
+</th>
+<th style="text-align:center">$x3
+</th>
+<th style="text-align:center">$x4
+</th>
+<th style="text-align:center">$x5
+</th>
+<th style="text-align:center">$x6
+</th>
+<th style="text-align:center">$x7
+</th>
+<th style="text-align:center">$x8
+</th>
+<th style="text-align:center">$x9
+</th>
+<th style="text-align:center">$xA
+</th>
+<th style="text-align:center">$xB
+</th>
+<th style="text-align:center">$xC
+</th>
+<th style="text-align:center">$xD
+</th>
+<th style="text-align:center">$xE
+</th>
+<th style="text-align:center">$xF
+</th></tr>
+<tr>
+<th style="text-align:center">$0x
+</th>
+<td style="border:0px;background-color:#916D00;width:32px;height:32px;color:#fff;text-align:center">430
+</td>
+<td style="border:0px;background-color:#6D48DA;width:32px;height:32px;color:#fff;text-align:center">326
+</td>
+<td style="border:0px;background-color:#009191;width:32px;height:32px;color:#fff;text-align:center">044
+</td>
+<td style="border:0px;background-color:#DADA00;width:32px;height:32px;color:#000;text-align:center">660
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#FFB6B6;width:32px;height:32px;color:#000;text-align:center">755
+</td>
+<td style="border:0px;background-color:#002491;width:32px;height:32px;color:#fff;text-align:center">014
+</td>
+<td style="border:0px;background-color:#DA6D00;width:32px;height:32px;color:#000;text-align:center">630
+</td>
+<td style="border:0px;background-color:#B6B6B6;width:32px;height:32px;color:#000;text-align:center">555
+</td>
+<td style="border:0px;background-color:#6D2400;width:32px;height:32px;color:#fff;text-align:center">310
+</td>
+<td style="border:0px;background-color:#00FF00;width:32px;height:32px;color:#000;text-align:center">070
+</td>
+<td style="border:0px;background-color:#00006D;width:32px;height:32px;color:#fff;text-align:center">003
+</td>
+<td style="border:0px;background-color:#FFDA91;width:32px;height:32px;color:#000;text-align:center">764
+</td>
+<td style="border:0px;background-color:#FFFF00;width:32px;height:32px;color:#000;text-align:center">770
+</td>
+<td style="border:0px;background-color:#009100;width:32px;height:32px;color:#fff;text-align:center">040
+</td>
+<td style="border:0px;background-color:#B6FF48;width:32px;height:32px;color:#000;text-align:center">572
+</td></tr>
+<tr>
+<th style="text-align:center">$1x
+</th>
+<td style="border:0px;background-color:#FF6DFF;width:32px;height:32px;color:#000;text-align:center">737
+</td>
+<td style="border:0px;background-color:#480000;width:32px;height:32px;color:#fff;text-align:center">200
+</td>
+<td style="border:0px;background-color:#0048FF;width:32px;height:32px;color:#fff;text-align:center">027
+</td>
+<td style="border:0px;background-color:#FF91FF;width:32px;height:32px;color:#000;text-align:center">747
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#484848;width:32px;height:32px;color:#fff;text-align:center">222
+</td>
+<td style="border:0px;background-color:#B62400;width:32px;height:32px;color:#fff;text-align:center">510
+</td>
+<td style="border:0px;background-color:#FF9100;width:32px;height:32px;color:#000;text-align:center">740
+</td>
+<td style="border:0px;background-color:#DAB66D;width:32px;height:32px;color:#000;text-align:center">653
+</td>
+<td style="border:0px;background-color:#00B66D;width:32px;height:32px;color:#fff;text-align:center">053
+</td>
+<td style="border:0px;background-color:#9191FF;width:32px;height:32px;color:#000;text-align:center">447
+</td>
+<td style="border:0px;background-color:#249100;width:32px;height:32px;color:#fff;text-align:center">140
+</td>
+<td style="border:0px;background-color:#91006D;width:32px;height:32px;color:#fff;text-align:center">403
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#91FF6D;width:32px;height:32px;color:#000;text-align:center">473
+</td>
+<td style="border:0px;background-color:#6DB6FF;width:32px;height:32px;color:#000;text-align:center">357
+</td></tr>
+<tr>
+<th style="text-align:center">$2x
+</th>
+<td style="border:0px;background-color:#B6006D;width:32px;height:32px;color:#fff;text-align:center">503
+</td>
+<td style="border:0px;background-color:#006D24;width:32px;height:32px;color:#fff;text-align:center">031
+</td>
+<td style="border:0px;background-color:#914800;width:32px;height:32px;color:#fff;text-align:center">420
+</td>
+<td style="border:0px;background-color:#0000DA;width:32px;height:32px;color:#fff;text-align:center">006
+</td>
+<td style="border:0px;background-color:#9100FF;width:32px;height:32px;color:#fff;text-align:center">407
+</td>
+<td style="border:0px;background-color:#B600FF;width:32px;height:32px;color:#fff;text-align:center">507
+</td>
+<td style="border:0px;background-color:#6D6D6D;width:32px;height:32px;color:#fff;text-align:center">333
+</td>
+<td style="border:0px;background-color:#FF0091;width:32px;height:32px;color:#fff;text-align:center">704
+</td>
+<td style="border:0px;background-color:#004848;width:32px;height:32px;color:#fff;text-align:center">022
+</td>
+<td style="border:0px;background-color:#DADADA;width:32px;height:32px;color:#000;text-align:center">666
+</td>
+<td style="border:0px;background-color:#006DDA;width:32px;height:32px;color:#fff;text-align:center">036
+</td>
+<td style="border:0px;background-color:#004800;width:32px;height:32px;color:#fff;text-align:center">020
+</td>
+<td style="border:0px;background-color:#242424;width:32px;height:32px;color:#fff;text-align:center">111
+</td>
+<td style="border:0px;background-color:#FFFF6D;width:32px;height:32px;color:#000;text-align:center">773
+</td>
+<td style="border:0px;background-color:#919191;width:32px;height:32px;color:#000;text-align:center">444
+</td>
+<td style="border:0px;background-color:#FF00FF;width:32px;height:32px;color:#fff;text-align:center">707
+</td></tr>
+<tr>
+<th style="text-align:center">$3x
+</th>
+<td style="border:0px;background-color:#FFB6FF;width:32px;height:32px;color:#000;text-align:center">757
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#6D4800;width:32px;height:32px;color:#fff;text-align:center">320
+</td>
+<td style="border:0px;background-color:#FF0000;width:32px;height:32px;color:#fff;text-align:center">700
+</td>
+<td style="border:0px;background-color:#FFDA00;width:32px;height:32px;color:#000;text-align:center">760
+</td>
+<td style="border:0px;background-color:#48FFDA;width:32px;height:32px;color:#000;text-align:center">276
+</td>
+<td style="border:0px;background-color:#FFFFFF;width:32px;height:32px;color:#000;text-align:center">777
+</td>
+<td style="border:0px;background-color:#91DAFF;width:32px;height:32px;color:#000;text-align:center">467
+</td>
+<td style="border:0px;background-color:#000000;width:32px;height:32px;color:#fff;text-align:center">000
+</td>
+<td style="border:0px;background-color:#FFB600;width:32px;height:32px;color:#000;text-align:center">750
+</td>
+<td style="border:0px;background-color:#DA6DFF;width:32px;height:32px;color:#000;text-align:center">637
+</td>
+<td style="border:0px;background-color:#B6DAFF;width:32px;height:32px;color:#000;text-align:center">567
+</td>
+<td style="border:0px;background-color:#6DDA00;width:32px;height:32px;color:#000;text-align:center">360
+</td>
+<td style="border:0px;background-color:#DAB6FF;width:32px;height:32px;color:#000;text-align:center">657
+</td>
+<td style="border:0px;background-color:#00FFFF;width:32px;height:32px;color:#000;text-align:center">077
+</td>
+<td style="border:0px;background-color:#244800;width:32px;height:32px;color:#fff;text-align:center">120
+</td></tr></tbody></table>
+</div></div></div>
+<div class="mw-heading mw-heading4"><h4 id="Games_compatible_with_multiple_different_PPUs">Games compatible with multiple different PPUs</h4></div>
+<p>Some games don't require that arcade owners have the correct physical PPU.
+</p><p>At the very least, the following games use some of the DIP switches to support multiple different PPUs:
+</p>
+<ul><li>Atari RBI Baseball</li>
+<li>Battle City</li>
+<li>Star Luster</li>
+<li>Super Sky Kid</li>
+<li>Super Xevious</li>
+<li>Tetris (Tengen)</li>
+<li>TKO Boxing</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="LUT_approach">LUT approach</h4></div>
+<p>Emulator authors may implement the 2C04 variants as a LUT indexing the "ordered" palette. This has the added advantage of being able to use preexisting .pal files if the end user wishes to do so.
+</p><p>Repeating colors such as 000 and 777 may index into the same entry of the "ordered" palette, as this is functionally identical.
+</p>
+<pre> const unsigned char PaletteLUT_2C04_0001 [64] ={
+    0x35,0x23,0x16,0x22,0x1C,0x09,0x1D,0x15,0x20,0x00,0x27,0x05,0x04,0x28,0x08,0x20,
+    0x21,0x3E,0x1F,0x29,0x3C,0x32,0x36,0x12,0x3F,0x2B,0x2E,0x1E,0x3D,0x2D,0x24,0x01,
+    0x0E,0x31,0x33,0x2A,0x2C,0x0C,0x1B,0x14,0x2E,0x07,0x34,0x06,0x13,0x02,0x26,0x2E,
+    0x2E,0x19,0x10,0x0A,0x39,0x03,0x37,0x17,0x0F,0x11,0x0B,0x0D,0x38,0x25,0x18,0x3A
+};
+
+const unsigned char PaletteLUT_2C04_0002 [64] ={
+    0x2E,0x27,0x18,0x39,0x3A,0x25,0x1C,0x31,0x16,0x13,0x38,0x34,0x20,0x23,0x3C,0x0B,
+    0x0F,0x21,0x06,0x3D,0x1B,0x29,0x1E,0x22,0x1D,0x24,0x0E,0x2B,0x32,0x08,0x2E,0x03,
+    0x04,0x36,0x26,0x33,0x11,0x1F,0x10,0x02,0x14,0x3F,0x00,0x09,0x12,0x2E,0x28,0x20,
+    0x3E,0x0D,0x2A,0x17,0x0C,0x01,0x15,0x19,0x2E,0x2C,0x07,0x37,0x35,0x05,0x0A,0x2D
+};
+
+const unsigned char PaletteLUT_2C04_0003 [64] ={
+    0x14,0x25,0x3A,0x10,0x0B,0x20,0x31,0x09,0x01,0x2E,0x36,0x08,0x15,0x3D,0x3E,0x3C,
+    0x22,0x1C,0x05,0x12,0x19,0x18,0x17,0x1B,0x00,0x03,0x2E,0x02,0x16,0x06,0x34,0x35,
+    0x23,0x0F,0x0E,0x37,0x0D,0x27,0x26,0x20,0x29,0x04,0x21,0x24,0x11,0x2D,0x2E,0x1F,
+    0x2C,0x1E,0x39,0x33,0x07,0x2A,0x28,0x1D,0x0A,0x2E,0x32,0x38,0x13,0x2B,0x3F,0x0C
+};
+
+const unsigned char PaletteLUT_2C04_0004 [64] ={
+    0x18,0x03,0x1C,0x28,0x2E,0x35,0x01,0x17,0x10,0x1F,0x2A,0x0E,0x36,0x37,0x0B,0x39,
+    0x25,0x1E,0x12,0x34,0x2E,0x1D,0x06,0x26,0x3E,0x1B,0x22,0x19,0x04,0x2E,0x3A,0x21,
+    0x05,0x0A,0x07,0x02,0x13,0x14,0x00,0x15,0x0C,0x3D,0x11,0x0F,0x0D,0x38,0x2D,0x24,
+    0x33,0x20,0x08,0x16,0x3F,0x2B,0x20,0x3C,0x2E,0x27,0x23,0x31,0x29,0x32,0x2C,0x09
+};
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Backdrop_color">Backdrop color</h2></div>
+<p>The backdrop color ($3F00) is shown wherever backgrounds and sprites are both transparent, as well as in the <a href="../item/ppu__ppu-rendering.html#Drawing_overview" title="PPU rendering">border region</a> on NTSC and RGB PPUs. When only one of background or sprite rendering is disabled, the disabled component is treated as transparent. Disabling components in the left column via <a href="../item/ppu__ppu-registers.html#PPUMASK" title="PPU registers">PPUMASK</a> also treats them as transparent there.
+</p><p><span id="Background_palette_direct_access"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Backdrop_override">Backdrop override</h3></div>
+<p>When both background and sprite rendering are disabled, this is called forced blank. During forced blank, the PPU normally draws the backdrop color. However, if the current VRAM address in <a href="../item/ppu__ppu-registers.html#Internal_registers" title="PPU registers">v</a> points into palette RAM ($3F00-$3FFF), then the color at that address will be drawn, instead, overriding the backdrop color. This can allow the CPU to deliberately select colors to draw to the screen, including in the border region, for effects such as color bars or to draw more colors on the screen than is possible during rendering. It can also be used to show the normally-unused transparent colors in $3Fx4/$3Fx8/$3FxC.
+</p><p>More commonly, though, backdrop override results in a glitch where updating palettes outside of vblank causes the palette to be briefly drawn on the screen. Because of this, palette updates should be timed to occur during <a href="../item/programming__the-frame-and-nmis.html" title="The frame and NMIs">vblank</a>. Backdrop override can also occur naturally based on scroll position if v points into palette RAM when rendering disables, usually resulting in colors flashing in the 2 scanlines of border at the bottom of the screen. Fortunately, this border flashing is normally hidden by <a href="../item/misc__overscan.html" title="Overscan">overscan</a>.
+</p><p>Backdrop override is not a deliberate PPU feature, but rather a side effect of how palette RAM is addressed. Palette RAM has just one address input, which is normally the address produced by the rendering hardware. However, when palettes are written by the CPU, it instead needs to use the CPU's target address. The PPU draws whatever color is output from palette RAM, so changing the address to allow CPU access also changes the color drawn to the screen. This is similar to color RAM dots on some Sega consoles, but occurs continuously rather than just during the CPU access.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Color_names">Color names</h2></div>
+<p>When programmers and artists are communicating, it's often useful to have human-readable names for colors.
+Many graphic designers who have done web or game work will be familiar with <a href="https://en.wikipedia.org/wiki/Web_colors#HTML_color_names" class="extiw" title="wikipedia:Web colors">HTML color names</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Luma">Luma</h3></div>
+<ul><li>$0F: Black</li>
+<li>$00: Dark gray</li>
+<li>$10: Light gray or silver</li>
+<li>$20: White</li>
+<li>$01-$0C: Dark colors, medium mixed with black</li>
+<li>$11-$1C: Medium colors, similar brightness to dark gray</li>
+<li>$21-$2C: Light colors, similar brightness to light gray</li>
+<li>$31-$3C: Pale colors, light mixed with white</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Chroma">Chroma</h3></div>
+<p>Names for hues:
+</p>
+<ul><li>$x0: Gray</li>
+<li>$x1: Azure</li>
+<li>$x2: Blue</li>
+<li>$x3: Violet</li>
+<li>$x4: Magenta</li>
+<li>$x5: Rose</li>
+<li>$x6: Red or maroon</li>
+<li>$x7: Orange</li>
+<li>$x8: Yellow or olive</li>
+<li>$x9: Chartreuse</li>
+<li>$xA: Green</li>
+<li>$xB: Spring</li>
+<li>$xC: Cyan</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="RGBI">RGBI</h3></div>
+<p>These NES colors approximate colors in 16-color RGBI palettes, such as the CGA, EGA, or classic Windows palette, though the NES doesn't really have particularly good approximations:
+</p>
+<ul><li>$0F: 0/Black</li>
+<li>$02: 1/Navy</li>
+<li>$1A: 2/Green</li>
+<li>$1C: 3/Teal</li>
+<li>$06: 4/Maroon</li>
+<li>$14: 5/Purple</li>
+<li>$18: 6/Olive ($17 for the brown in CGA/EGA in RGB)</li>
+<li>$10: 7/Silver</li>
+<li>$00: 8/Gray</li>
+<li>$12: 9/Blue</li>
+<li>$2A: 10/Lime</li>
+<li>$2C: 11/Aqua/Cyan</li>
+<li>$16: 12/Red</li>
+<li>$24: 13/Fuchsia/Magenta</li>
+<li>$28: 14/Yellow</li>
+<li>$30: 15/White</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a> - details of the NTSC signal generation and how it produces the palette</li>
+<li><a href="../item/misc__pal-video.html" title="PAL video">PAL video</a></li>
+<li><a href="https://www.nesdev.org/wiki/Category:Palettes" title="Category:Palettes">Palettes (gallery)</a> - a few different visualizations of PPU palettes.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=13264">Another palette test</a> - Simple test ROM to display the palette.</li>
+<li><a href="../item/misc__full-palette-demo.html" title="Full palette demo">Full palette demo</a> - Demo that displays the entire palette with all emphasis settings at once.</li>
+<li><a rel="nofollow" class="external text" href="https://www.nesdev.org/rgbppu/">RGB PPU Palette Converter</a> - RGB PPU palette conversion and visualization tool, <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=104217">written by WhoaMan</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=98955#p98955">Re: Various questions about the color palette and emulators</a> - 2012 collection of 2C03, 2C04, 2C05 palettes.</li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://eaw.app/Downloads/Manuals/Sharp/CZ-880_Service_Manual.pdf#page=52">Sharp CZ-880 service manual schematic, which uses the same X0858CE transcoder chip and voltage divider resistors on the color-difference I/O pins</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/ppu__colour-emphasis.html">Colour emphasis</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__ntsc-video.html">NTSC video</a></li>
+<li><a href="../item/misc__pal-video.html">PAL video</a></li>
+<li><a href="../item/ppu__ppu-rendering.html">PPU rendering</a></li>
+<li><a href="../item/ppu__ppu-attribute-tables.html">PPU attribute tables</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+<li><a href="../item/misc__color-0d-games.html">Color $0D games</a></li>
+<li><a href="../item/fileformat__pal.html">.pal</a></li>
+<li><a href="../item/misc__sharp-c1.html">Sharp C1</a></li>
+<li><a href="../item/hardware__x0858ce.html">X0858CE</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+<li><a href="../item/misc__overscan.html">Overscan</a></li>
+<li><a href="../item/misc__full-palette-demo.html">Full palette demo</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__ppu-nametables.html">≪ 前: PPU nametables</a></span><span><a href="../item/ppu__ppu-pattern-tables.html">次: PPU pattern tables ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 157 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 157</div>
+</header>
+<h1>INES Mapper 157 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_157">INES Mapper 157</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-09-18T15:31:47Z（rev 21310）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 157</div>
+<h2>説明</h2>
+<p>iNES Mapper 157 is used for games using the <i>Datach Joint ROM system</i>. This belongs in the <a href="../item/mapper__bandai-fcg-board.html" class="mw-redirect" title="Bandai FCG">Bandai FCG</a> family of mappers. The Datach main unit is a device for insertion into the Famicom's cartridge port that provides a barcode scanner, and that accepts its own custom game cartridges. It contains an <b>internal</b> 256-byte serial EEPROM (X24C02) that is shared among all Datach games. Graphics are stored in 8 KiB of unbanked CHR-RAM instead of bankswitched CHR-ROM.
+</p><p>One game, <i>Battle Rush: Build up Robot Tournament</i>,
+has an additional <b>external</b> 128-byte serial EEPROM (X24C01) on the game cartridge. As part of that game's functionality is to transfer save data between the Datach main unit's EEPROM and the game cartridge's EEPROM, emulators should save each EEPROM's data to separate files, one for the main unit's EEPROM, and one for the game cartridge's EEPROM.
+</p><p>The NES 2.0 header's PRG-NVRAM field will only denote whether the game cartridge has an additional 128-byte serial EEPROM (byte 10 value 0x10) or not (byte 10 value 0x00). The Datach main unit's serial EEPROM is not included in the NES 2.0 header's PRG-NVRAM field, as that EEPROM is not part of the game cartridge, but instead shared among all games using this mapper.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Game_List">Game List</h1></div>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Name</th>
+<th>External EEPROM</th>
+<th><a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0 Byte 10</a>
+</th></tr>
+<tr>
+<td><i>Battle Rush: Build up Robot Tournament</i></td>
+<td>X24C01</td>
+<td>0x10
+</td></tr>
+<tr>
+<td><i>Crayon Shin-chan: Ora to Poi Poi</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z: Gekitou Tenkaichi Budoukai</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+<tr>
+<td><i>J-League Super Top Players</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+<tr>
+<td><i>SD Gundam Wars</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+<tr>
+<td><i>Ultraman Club: Spokon Fight!!</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+<tr>
+<td><i>Yuu Yuu Hakusho - Bakutou Ankoku Bujutsu-kai</i></td>
+<td>-</td>
+<td>0x00
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$BFFF: 16 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Read_Serial_EEPROM/Barcode_($6000-$7FFF_read)"><span id="Read_Serial_EEPROM.2FBarcode_.28.246000-.247FFF_read.29"></span>Read Serial EEPROM/Barcode ($6000-$7FFF read)</h2></div>
+<pre>Mask: $E000
+
+7  bit  0
+---- ----
+xxxE Bxxx
+|||| ||||
++++|-|+++- Open bus
+   | +---- Serial data out from Barcode scanner
+   +------ Data out from I²C EEPROMs
+</pre>
+<ul><li>If there is both an internal and an external EEPROM, the Data out from both EEPROMs is ANDed (open drain circuit).</li></ul>
+<p>The barcode scanner just returns a sequence of light and dark periods from a one-dimesional barcode as the user moves it past the sensor. The game only expects <a href="https://en.wikipedia.org/wiki/Universal_Product_Code" class="extiw" title="wikipedia:Universal Product Code">UPCs</a> to be scanned, so an emulator may wish to provide an interface to convert a series of digits into a UPC, similar to <a rel="nofollow" class="external text" href="https://github.com/TASVideos/fceux/blob/master/src/boards/bandai.cpp#L303">FCEUX</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_EEPROM_Clock_($8000-$8003_write)"><span id="External_EEPROM_Clock_.28.248000-.248003_write.29"></span>External EEPROM Clock ($8000-$8003 write)</h2></div>
+<pre>Mask: $800F
+
+7  bit  0
+---- ----
+xxxx Cxxx
+     |   
+     +----- External EEPROM's I²C SCL
+</pre>
+<ul><li>CHR A13 OUT is provided on the subcartridge header, and is used in <i>Battle Rush</i> as an external I²C clock.</li>
+<li>PPU rendering must either be disabled during traffic to the external EEPROM, or the same value must be written to all four registers.</li>
+<li>Because the ASIC's PA12 and PA13 inputs are grounded, only registers $8000-$8003 instead of $8000-$8007 are relevant.</li>
+<li>No CHR banking is available.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_($8008_write)"><span id="PRG-ROM_Bank_Select_.28.248008_write.29"></span>PRG-ROM Bank Select ($8008 write)</h2></div>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_Mirroring_Type_Select_($8009_write)"><span id="Nametable_Mirroring_Type_Select_.28.248009_write.29"></span>Nametable Mirroring Type Select ($8009 write)</h2></div>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Control_($800A_write)"><span id="IRQ_Control_.28.24800A_write.29"></span>IRQ Control ($800A write)</h2></div>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Latch_($800B-$800C_write)"><span id="IRQ_Latch_.28.24800B-.24800C_write.29"></span>IRQ Latch ($800B-$800C write)</h2></div>
+<p>These four registers function the same way as on <a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a>, submapper 5. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="EEPROM_Control_($800D_write)"><span id="EEPROM_Control_.28.24800D_write.29"></span>EEPROM Control ($800D write)</h2></div>
+<pre>Mask: $800F
+
+7  bit  0
+---- ----
+RDC. ....
+|||
+||+-------- Internal EEPROM's I²C SCL
+|+--------- Both EEPROM's I²C SDA
++---------- Both EEPROM's Direction bit (1=Enable Read)
+</pre>
+<ul><li>Please refer to generic I²C tutorials and the X24C01/24C02 datasheets on how to operate or emulate this register correctly.</li>
+<li>The device address of the internal X24C02 EEPROM is set to 000b (with the highest "device type" bits being 1010b), whereas the external X24C01 EEPROM responds to <i>any</i> I²C start condition. It is for this reason that there are two clock lines to address each EEPROM separately.</li>
+<li>Note that while the 24C02 serializes data bits from MSB to LSB (i.e. first bit 7 of any byte, then 6..0), Bandai persisted in believing that the X24C01 serializes data bits from LSB to MSB instead. The X24C01 is actually still a big-endian device, and multi-byte reads and writes increment the address as MSB-first.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__bandai-fcg-board.html">Bandai FCG board</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__ines-mapper-016.html">INES Mapper 016</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-156.html">≪ 前: INES Mapper 156</a></span><span><a href="../item/mapper__ines-mapper-158.html">次: INES Mapper 158 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

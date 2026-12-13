@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6264 static RAM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 6264 static RAM</div>
+</header>
+<h1>6264 static RAM <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/6264_static_RAM">6264 static RAM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-26T08:19:19Z（rev 24145）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Integrated_circuits">Category:Integrated circuits</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">6264 static RAM</div>
+<h2>説明</h2>
+<p>The <b>6264</b> is an 8 KiB static RAM, available in 70 to 200 nanosecond access time variants. It can function on both the NES PPU's 8080 style bus (separate /WE and /OE strobes) or on the CPU's 6500 style bus (by grounding /OE and connecting the R/W signal to /WE).
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="6116">6116</h2></div>
+<p>Certain Konami VRC boards take a 24-pin 2Kx8 bit SRAM:
+</p>
+<pre>      ,---\/---.
+ A7 - | 1    24| - VCC
+ A6 - | 2    23| - A8
+ A5 - | 3    22| - A9
+ A4 - | 4    21| - /WE
+ A3 - | 5    20| - /OE
+ A2 - | 6    19| - A10
+ A1 - | 7    18| - /CS1
+ A0 - | 8    17| - D7
+ D0 - | 9    16| - D6
+ D1 - |10    15| - D5
+ D2 - |11    14| - D4
+GND - |12    13| - D3
+      `--------'
+</pre>
+<p>(Source: <a rel="nofollow" class="external text" href="http://matthieu.benoit.free.fr/cross/data_sheets/MB8416-20.pdf">MB8416</a>; <a rel="nofollow" class="external text" href="https://www.idt.com/document/dst/6116sala-data-sheet">6116</a>)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="6264_Pinout_(62256_in_parentheses)"><span id="6264_Pinout_.2862256_in_parentheses.29"></span>6264 Pinout (62256 in parentheses)</h2></div>
+<p>The 6264 has been used for work RAM and save RAM in numerous NES games, commonly <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">decoded at $6000-$7FFF</a>.
+</p><p>The 62256 is used in <i>RacerMate Challenge II</i>, <i>Romance of the Three Kingdoms II</i>, and a few Famicom games.
+</p><p>Note that 62256 does not have second enable line.
+</p>
+<ul><li>6264: 8Kx8 bit SRAM</li>
+<li>62256: 32Kx8 bit SRAM</li></ul>
+<pre>            ,----\/----.
+ (A14) NC - | 1      28| - VCC
+      A12 - | 2      27| - /WE
+       A7 - | 3      26| - CS2 (A13) 
+       A6 - | 4      25| - A8      
+       A5 - | 5      24| - A9      
+       A4 - | 6      23| - A11       
+       A3 - | 7      22| - /OE       
+       A2 - | 8      21| - A10       
+       A1 - | 9      20| - /CS1    
+       A0 - |10      19| - D7      
+       D0 - |11      18| - D6      
+       D1 - |12      17| - D5      
+       D2 - |13      16| - D4      
+      GND - |14      15| - D3      
+            `----------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="621024_Pinout_(62512_in_parentheses)"><span id="621024_Pinout_.2862512_in_parentheses.29"></span>621024 Pinout (62512 in parentheses)</h2></div>
+<p>In the NES, these chips might be used in "EPROM emulators", or devices into which a game is loaded from an external source (such as a connected personal computer or a NAND flash) before it runs.
+</p><p>Note that 62512 does not have second enable line.
+</p>
+<ul><li>621024: 128Kx8 bit SRAM</li>
+<li>62512: 512Kx8 bit SRAM (breaks name pattern)</li></ul>
+<pre>            .----\/----.
+ (A18) NC - | 1      32| - VCC
+      A16 - | 2      31| - A15
+      A14 - | 3      30| - CS2 (A17)
+      A12 - | 4      29| - /WE
+       A7 - | 5      28| - A13
+       A6 - | 6      27| - A8      
+       A5 - | 7      26| - A9      
+       A4 - | 8      25| - A11       
+       A3 - | 9      24| - /OE       
+       A2 - |10      23| - A10       
+       A1 - |11      22| - /CS1    
+       A0 - |12      21| - D7      
+       D0 - |13      20| - D6      
+       D1 - |14      19| - D5      
+       D2 - |15      18| - D4      
+      GND - |16      17| - D3      
+            `----------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<dl><dt>A0-A17</dt>
+<dd>address lines</dd>
+<dt>D0-D7</dt>
+<dd>data lines</dd>
+<dt>/CS1 and (when present) CS2 (chip selects 1 and 2)</dt>
+<dd>when /CS1 is low and CS2 is high, the chip is selected and will accept input or provide output to the data bus.</dd>
+<dt>/WE (write enable)</dt>
+<dd>when the chip is selected, if this pin is low, the eight-bit data D will be written to the address inside the RAM specified by A.</dd>
+<dt>/OE (output enable)</dt>
+<dd>when the chip is selected, if this pin is low and /WE is high, the eight bit data in the RAM at address A will be output onto the pins D.</dd></dl>
+<p>The difference between /OE and the chip selects is that the 6264 responds much faster to /OE, but it draws less power when the chip selects are deasserted.
+</p><p>Note that when the RAM was selected via /CS1 (and CS2) and both /OE and /WE are pulled low, /WE overrides /OE so this works for 2A03's 6500-style bus as well. In other words, if /OE is tied to GND always, /WE is essentially works as R/W signal.
+</p><p>A circuit to generate /CS1 for decoding a 6264 RAM at $6000-$7FFF is described at <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">PRG RAM circuit</a>.
+It can also be used to decode a 62256 if you have latches available to control A13 and A14.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__4021.html">≪ 前: 4021</a></span><span><a href="../item/hardware__6578-pinout.html">次: 6578 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

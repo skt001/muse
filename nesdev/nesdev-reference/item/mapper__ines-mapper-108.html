@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 108 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 108</div>
+</header>
+<h1>INES Mapper 108 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_108">INES Mapper 108</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-08-19T09:28:42Z（rev 21237）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 108</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 108</b> denotes at least four different PCBs used for FDS-to-cartridge conversions. All have nametable mirroring hard-wired.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Submapper_1:_DH-08">Submapper 1: DH-08</h1></div>
+<p>Used by Whirlwind Manu's first release of Taito's <i>Bubble Bobble</i> (LH31), and is a modified version of Kaiser's cartridge conversion, originally for <a href="../item/mapper__ines-mapper-142.html" title="INES Mapper 142">INES Mapper 142</a>.
+</p><p>Banks:
+</p>
+<ul><li>CPU $6000-$7FFF: Switchable 8 KiB bank</li>
+<li>CPU $8000-$FFFF: Fixed to last 32 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: Unbanked 8 KiB CHR-RAM</li></ul>
+<p>Registers:
+</p>
+<ul><li>CPU $F000-$FFFF: Select 8 KiB PRG-ROM bank at CPU $6000-$7FFF. The game retains writes outside this address range, which must be ignored for the game not to crash.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_2">Submapper 2</h1></div>
+<p>Used by Whirlwind Manu's later release of Taito's <i>Bubble Bobble</i> (LH31) that replaces CHR-RAM with CHR-ROM. UNIF board name is <b>UNL-BB</b>.
+</p><p>Banks:
+</p>
+<ul><li>CPU $6000-$7FFF: Switchable 8 KiB bank</li>
+<li>CPU $8000-$FFFF: Fixed to last 32 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: Switchable 8 KiB CHR-ROM bank</li></ul>
+<p>Registers:
+</p>
+<ul><li>CPU $E000-$FFFF: Select 8 KiB PRG-ROM bank at CPU $6000-$7FFF *and* 8 KiB CHR-ROM bank at PPU $0000-$1FFF. The game retains writes outside this address range, which must be ignored for the game not to crash.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_3">Submapper 3</h1></div>
+<p>Submapper 1 but with the PRG-ROM switch responding in the full CPU $8000-$FFFF address range, which is required for both games to function:
+</p>
+<ul><li><i>Falsion</i> (LH54)</li>
+<li><i>Meikyuu Jiin Dababa</i> (LH28)</li></ul>
+<p>Banks:
+</p>
+<ul><li>CPU $6000-$7FFF: Switchable 8 KiB bank</li>
+<li>CPU $8000-$FFFF: Fixed to last 32 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: Unbanked 8 KiB CHR-RAM</li></ul>
+<p>Registers:
+</p>
+<ul><li>CPU $8000-$FFFF: Select 8 KiB PRG-ROM bank at CPU $6000-$7FFF</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Submapper_4">Submapper 4</h1></div>
+<p>Like Submapper 2, but with the CHR-ROM switch responding in the full CPU $8000-$FFFF address range, and PRG-ROM banks being fixed. UNIF board name is <i>also</i> <b>UNL-BB</b>.
+</p>
+<ul><li><i> Pro Wrestling</i> (LE05)</li></ul>
+<p>Banks:
+</p>
+<ul><li>CPU $6000-$7FFF: 8 KiB bank, fixed to last 8 KiB</li>
+<li>CPU $8000-$FFFF: Fixed to last 32 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: Switchable 8 KiB CHR-ROM bank</li></ul>
+<p>Registers:
+</p>
+<ul><li>CPU $8000-$FFFF: Select 8 KiB CHR-ROM bank at PPU $0000-$1FFF</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Heuristics">Heuristics</h1></div>
+<p>FCEUX and Mesen manage to emulate all four PCBs without disambiguation by heuristically considering the addresses that all games write to:
+</p>
+<pre>if((addr &amp; 0x9000) == 0x8000 || addr &gt;= 0xF000){
+	//A version of Bubble Bobble expects writes to $F000+ to switch the PRG banks
+	_prgReg = _chrReg = value;
+} else {
+	//For ProWres
+	_chrReg = value &amp; 0x01;
+}
+</pre>
+<p>To disambiguate the four different PCBs in advance:
+</p>
+<ul><li>CHR-RAM -&gt; Submappers 1 or 3
+<ul><li>Horizontal Mirroring -&gt; Submapper 1, otherwise 3</li></ul></li>
+<li>CHR-ROM -&gt; Submappers 2 or 4
+<ul><li>More than 16 KiB of CHR-ROM -&gt; Submapper 2, otherwise 4</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-142.html">INES Mapper 142</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-107.html">≪ 前: INES Mapper 107</a></span><span><a href="../item/mapper__ines-mapper-109.html">次: INES Mapper 109 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

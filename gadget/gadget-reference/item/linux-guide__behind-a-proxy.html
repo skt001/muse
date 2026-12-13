@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behind a proxy | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Behind a proxy</div>
+</header>
+<h1>Behind a proxy <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Behind a proxy</div>
+<h2>説明</h2>
+<p>If the machine reaches the internet only through an HTTP proxy, give it to the installer:</p>
+<pre><code class="language-sh">bash install.sh --sdk-token mgst_… --proxy http://proxy.example:3128</code></pre>
+<p>The installer uses the proxy for its own downloads and for pairing, and saves it for the service in <code>/etc/systemd/system/musegadget.service.d/</code> (on OpenRC, <code>/etc/conf.d/musegadget</code>), in a file only root can read, since the URL can hold a password (<code>http://user:password@host:port</code>). Later runs reuse it. <code>--no-proxy HOSTS</code> lists hosts to reach directly, <code>--proxy none</code> removes the proxy, and <code>--uninstall</code> removes it too.</p>
+<p>Avoid a user name or password that needs percent-encoding in the URL, such as <code>p%40ss</code> for <code>p@ss</code>. websockets before 17.2, which the installer uses, sends it still encoded, so pairing works but the proxy refuses the Muse connection with a 407.</p>
+<p><code>sudo</code> drops your shell's proxy settings, so when you run <code>musegadget pair</code> or <code>musegadget doctor</code> yourself, set <code>https_proxy</code> (and <code>no_proxy</code>) and keep them:</p>
+<pre><code class="language-sh">sudo --preserve-env=https_proxy,no_proxy musegadget pair</code></pre>
+<p>Only HTTP proxies that support <code>CONNECT</code> work, given with their port; SOCKS proxies don't. Video calls send their media directly, not through the proxy.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__realtime-voice-wav-first.html">Realtime voice (WAV first)</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__video-calls.html">Video calls</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__optional-hey-muse-wake-word.html">Optional Hey Muse wake word</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__hack-and-extend-it.html">Hack and extend it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__root-cas.html">Root CAs</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__install.html">≪ 前: Install</a></span><span><a href="../item/linux-guide__set-it-up-with-muse.html">次: Set it up with Muse ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

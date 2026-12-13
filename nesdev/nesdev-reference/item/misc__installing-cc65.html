@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing CC65 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Installing CC65</div>
+</header>
+<h1>Installing CC65 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Installing_CC65">Installing CC65</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-31T18:52:10Z（rev 23469）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Installing CC65</div>
+<h2>説明</h2>
+<p>An <b>assembler</b> is a program that translates assembly language source code into machine code.
+A commonly used assembler that produces machine code for 6502 CPUs is <b>CA65</b>, which is distributed as part of the <b>CC65</b> package.
+These instructions tell how to install and run CA65.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Installing_CC65_on_Windows">Installing CC65 on Windows</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Downloading_CC65">Downloading CC65</h3></div>
+<ol><li>Go to the links portion of the <a rel="nofollow" class="external text" href="https://cc65.github.io/index.html#Links">main page of CC65's web site</a>.</li>
+<li>Click on the "Windows Snapshot" link. This will take you to CC65's SourceForge download page for <code>cc65-snapshot-win32.zip</code>.
+<ol><li>There is also a 64-bit version available for computers with the appropriate architecture. Go to <a rel="nofollow" class="external text" href="https://sourceforge.net/projects/cc65/files/">CC65's SourceForge page's files section</a> and download <code>cc65-snapshot-win64.zip</code>.</li>
+<li>Documentation is contained in <code>cc65-snapshot-docs.zip</code>.</li></ol></li>
+<li>Extract <code>cc65-snapshot-win**.zip</code> to a known folder, such as <code>C:\cc65</code> for example.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Adding_CC65_to_Path">Adding CC65 to Path</h3></div>
+<p>CC65 binaries are now contained in <code>&lt;known_folder&gt;\cc65\bin</code>. In order to run the binaries from anywhere, we must add the binary folder to the path environment variable.
+</p>
+<ol><li>In the search bar, look for "Edit the system environment variables" and select it. Alternatively, type <code>sysdm.cpl</code> in the search bar and run it. You may need to confirm a UAC prompt.</li>
+<li>In the Advanced tab, click on the "Environment Variables..." button. A new window will appear.</li>
+<li>In the list of "System variables", select the "Path" variable and click the "Edit" button. A new window will appear with the list of paths.</li>
+<li>Click on the "New" button, and type the location of the CC65 binaries (<code>&lt;known_folder&gt;\cc65\bin</code>).</li>
+<li>Press OK on all three of the windows.</li>
+<li>You may need to restart any command-line terminals running, or log out and log back in.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Showing_file_extensions">Showing file extensions</h3></div>
+<p>Windows is shipped with file name extensions hidden in the File Explorer.
+However, hiding them makes it easier to accidentally create a file name with two extensions, which may interfere with compiling.
+Therefore the first thing to do is turn on the display of file name extensions.
+</p><p>For Windows 8 and onward, this setting can be changed from the View tab in the File Explorer's ribbon interface. (Check the "Show File Extensions" checkbox).
+</p><p>For Windows 7 and earlier:
+</p>
+<ol><li>Open Explorer and click on the Tools tab &gt; Folder Options...</li>
+<li>Go to the the View tab. In the scrolling list of Advanced Options, make sure that "Hide extensions for known file types" is <i>not</i> checked.</li>
+<li>Press OK to put the change into effect.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Installing_CC65_on_Linux">Installing CC65 on Linux</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Installing_with_Package_Managers">Installing with Package Managers</h3></div>
+<p>The easiest method is to install CC65 using the package manager of your choice.
+Here are some examples from popular distributions:
+</p>
+<ul><li>Debian-based: apt/apt-get</li>
+<li>Arch-based: yay (or any other <a rel="nofollow" class="external text" href="https://wiki.archlinux.org/title/AUR_helpers">AUR helper</a>)</li>
+<li>RedHat-based: dnf/yum</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Building_from_git">Building from git</h3></div>
+<p>If CC65 is not available via your package manager, or you wish to use features/bugfixes not yet present in release versions, you can build it from the source code instead.
+On Debian-based distributions, open a terminal and enter the following commands.
+On other distributions, the <code>apt</code> command will need to be changed.
+</p>
+<pre>sudo apt install build-essential git
+mkdir -p ~/develop
+cd ~/develop
+git clone https://github.com/cc65/cc65.git
+cd cc65
+nice make -j2
+make install PREFIX=~/.local
+which cc65
+</pre>
+<p>If your account has been configured to run applications built from source and installed for one user, the last step should show <code>/home/&lt;username&gt;/.local/bin/cc65</code>.
+If it does not, add <code>~/.local/bin</code> to your <code>PATH</code> environment variable:
+</p>
+<pre>nano ~/.bashrc
+
+# and add the following at the end of the file
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+</pre>
+<p>Press Ctrl+O Enter to save, then Ctrl+X to quit, and the change to <code>PATH</code> will take effect the next time you log in.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Installing_CC65_on_Mac_OS_X">Installing CC65 on Mac OS X</h2></div>
+<p>Using Homebrew: On computer with Homebrew installed, open Terminal and type the following command: <code>brew install cc65</code>. Everything else should be automatic.
+</p><p>Using Macports: Alternatively macports can be used for easy and fast installation. Open a terminal and enter the following command: <code>sudo port install cc65</code>. This will install cc65, ca65 and ld65 on the computer.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__input-devices.html">≪ 前: Input devices</a></span><span><a href="../item/misc__instruction-reference.html">次: Instruction reference ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

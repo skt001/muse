@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2バイト文字の先行バイトの範囲 | Shift_JIS リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">Shift_JIS リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 2バイト文字の先行バイトの範囲</div></header>
+<h1>2バイト文字の先行バイトの範囲 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.3.1 節（Shift_JIS 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>0x81–0x9F、0xE0–0xFC</pre></div>
+<h2>説明</h2>
+<p>WHATWG Shift_JIS 復号器（12.3.1 節）は、先行バイトを持たない状態で <code>0x81</code>–<code>0x9F</code> または <code>0xE0</code>–<code>0xFC</code> を受け取ると、そのバイトを先行バイトとして保持します。</p>
+<p>先行バイトの次に来るバイトは後続バイトとして扱われ、2バイトで1文字を決めます。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/rule-trail-and-pointer.html">後続バイトの範囲とポインタの計算</a> <span class="count">規則</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-halfwidth-katakana.html">1バイト: 半角カタカナ（0xA1–0xDF）</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-trail-and-pointer.html">後続バイトの範囲とポインタの計算</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の Shift_JIS 復号器（12.3.1 節）と索引 jis0208（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 SHIFTJIS.TXT と CP932.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

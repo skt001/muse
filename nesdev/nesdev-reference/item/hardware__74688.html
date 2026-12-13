@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74688 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74688</div>
+</header>
+<h1>74688 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74688">74688</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-27T05:05:23Z（rev 24150）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74688</div>
+<h2>説明</h2>
+<p>The <b>74688</b> is an 8-bit identity comparator 74-series logic IC. This IC is useful for decoding one specific and fine range of address.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pinout">Pinout</h3></div>
+<pre>74688 Pinout  
+ 
+                         .--__--. 
+                    /CE -|01  20|- VCC 
+                     A0 -|02  19|- /A=B 
+                     B0 -|03  18|- B7 
+                     A1 -|04  17|- A7 
+                     B1 -|05  16|- B6 
+                     A2 -|06  15|- A6 
+                     B2 -|07  14|- B5 
+                     A3 -|08  13|- A5 
+                     B3 -|09  12|- B4 
+                    GND -|10  11|- A4 
+                         '------' 
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Signal_descriptions">Signal descriptions</h3></div>
+<ul><li>A0-A7 : 8-bit content A</li>
+<li>B0-B7 : 8-bit content B</li>
+<li>/A=B : low when the 8-bit contents of A and B are identical</li>
+<li>/CE : /A=B pin is forced to output high when this pin is 1</li>
+<li>VCC, GND : power supply</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74670.html">≪ 前: 74670</a></span><span><a href="../item/hardware__7474.html">次: 7474 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

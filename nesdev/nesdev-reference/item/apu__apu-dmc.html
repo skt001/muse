@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU DMC | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU DMC</div>
+</header>
+<h1>APU DMC <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_DMC">APU DMC</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-24T17:36:16Z（rev 24507）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU DMC</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/apu__apu.html" title="APU">NES APU's</a> delta modulation channel (DMC)</b> provides <a href="#Sample_playback_unit_operation">automatic</a> 1-bit <a href="https://en.wikipedia.org/wiki/Delta_modulation" class="extiw" title="wikipedia:Delta modulation">delta-encoded sample</a> playback unit that can fetch a sample byte from the same <a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">CPU memory area</a> by its own, or the 7-bit counter (final output level) can be <a href="#Direct_counter_load_($4011,_write)">directly loaded</a>, allowing flexible manual sample playback via CPU.
+</p>
+<pre>                         <a href="../item/apu__apu.html#Glossary" title="APU">Timer</a>        <a href="#Direct_counter_load_($4011,_write)">Direct Load</a>
+                           |               |
+                           v               v
+<a href="#Memory_reader">Reader</a> ---&gt; <a href="#Memory_reader">Buffer</a> ---&gt; <a href="#Output_unit">Shifter</a> ---&gt; <a href="#Output_unit">7-bit Counter</a> ---&gt; (to <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a>)
+</pre>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Flags_and_sample_playback_rate_($4010,_write)"><span id="Flags_and_sample_playback_rate_.28.244010.2C_write.29"></span>Flags and sample playback rate ($4010, write)</h3></div>
+<pre>7  bit  0
+---- ----
+IL.. RRRR
+||   ||||
+||   ++++- Playback rate index
+|+-------- Sample loop flag
++--------- Enable DMC sample-end interrupt (hereinafter "DMC IRQ")
+</pre>
+<p>The rate (<tt>R</tt> bits) determines for how many CPU cycles happen between changes in the output level during <a href="#Sample_playback_unit_operation">automatic sample playback</a>.
+</p><p>Setting the loop flag (<tt>L</tt> bit) inhibits DMC IRQ pending flag from being set.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Pitch_table">Pitch table</h4></div>
+<p>Periods in this table are in CPU cycles. Deviation from note is given in cents, which are defined as 1/100th of a semitone.
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td>
+</td>
+<td colspan="6" bgcolor="FFDDDD">NTSC
+</td>
+<td colspan="6" bgcolor="DDDDFF">PAL
+</td></tr>
+<tr>
+<th>$4010.0-3</th>
+<th>Period</th>
+<th>Frequency</th>
+<th>Note (raw)</th>
+<th>Note (1-byte loop)</th>
+<th>Note (17-byte loop)</th>
+<th>Note (33-byte loop)</th>
+<th>Period</th>
+<th>Frequency</th>
+<th>Note (raw)</th>
+<th>Note (1-byte loop)</th>
+<th>Note (17-byte loop)</th>
+<th>Note (33-byte loop)
+</th></tr>
+<tr>
+<td>$0
+</td>
+<td bgcolor="FFDDDD">428</td>
+<td>4181.71 Hz</td>
+<td>C-8  -2c</td>
+<td>C-5 -2c</td>
+<td>B-0 -7c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td>
+<td bgcolor="DDDDFF">398</td>
+<td>4177.40 Hz</td>
+<td>C-8  -4c</td>
+<td>C-5 -4c</td>
+<td>B-0 -9c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td></tr>
+<tr>
+<td>$1
+</td>
+<td bgcolor="FFDDDD">380</td>
+<td>4709.93 Hz</td>
+<td>D-8  +4c</td>
+<td>D-5 +4c</td>
+<td>C#1 -1c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td>
+<td bgcolor="DDDDFF">354</td>
+<td>4696.63 Hz</td>
+<td>D-8  -1c</td>
+<td>D-5 -1c</td>
+<td>C#1 -6c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td></tr>
+<tr>
+<td>$2
+</td>
+<td bgcolor="FFDDDD">340</td>
+<td>5264.04 Hz</td>
+<td>E-8  -3c</td>
+<td>E-5 -3c</td>
+<td>Eb1 -8c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td>
+<td bgcolor="DDDDFF">316</td>
+<td>5261.41 Hz</td>
+<td>E-8  -4c</td>
+<td>E-5 -4c</td>
+<td>Eb1 -9c</td>
+<td><span style="color: gray;"><i>infrasound</i></span>
+</td></tr>
+<tr>
+<td>$3
+</td>
+<td bgcolor="FFDDDD">320</td>
+<td>5593.04 Hz</td>
+<td>F-8  +2c</td>
+<td>F-5 +2c</td>
+<td>E-1 -3c</td>
+<td>E-0 +48c
+</td>
+<td bgcolor="DDDDFF">298</td>
+<td>5579.22 Hz</td>
+<td>F-8  -3c</td>
+<td>F-5 -3c</td>
+<td>E-1 -8c</td>
+<td>E-0 +44c
+</td></tr>
+<tr>
+<td>$4
+</td>
+<td bgcolor="FFDDDD">286</td>
+<td>6257.95 Hz</td>
+<td>G-8  -4c</td>
+<td>G-5 -4c</td>
+<td>F#1 -9c</td>
+<td>F#0 +43c
+</td>
+<td bgcolor="DDDDFF">276</td>
+<td>6023.94 Hz</td>
+<td>G-8  -70c</td>
+<td>G-5 -70c</td>
+<td>F#1 -75c</td>
+<td>F#0 -23c
+</td></tr>
+<tr>
+<td>$5
+</td>
+<td bgcolor="FFDDDD">254</td>
+<td>7046.35 Hz</td>
+<td>A-8  +2c</td>
+<td>A-5 +2c</td>
+<td>Ab1 -3c</td>
+<td>Ab0 +48c
+</td>
+<td bgcolor="DDDDFF">236</td>
+<td>7044.94 Hz</td>
+<td>A-8  +1c</td>
+<td>A-5 +1c</td>
+<td>Ab1 -4c</td>
+<td>Ab0 +48c
+</td></tr>
+<tr>
+<td>$6
+</td>
+<td bgcolor="FFDDDD">226</td>
+<td>7919.35 Hz</td>
+<td>B-8  +4c</td>
+<td>B-5 +4c</td>
+<td>Bb1 -1c</td>
+<td>Bb0 +50c
+</td>
+<td bgcolor="DDDDFF">210</td>
+<td>7917.18 Hz</td>
+<td>B-8  +3c</td>
+<td>B-5 +3c</td>
+<td>Bb1 -2c</td>
+<td>Bb0 +50c
+</td></tr>
+<tr>
+<td>$7
+</td>
+<td bgcolor="FFDDDD">214</td>
+<td>8363.42 Hz</td>
+<td>C-9  -2c</td>
+<td>C-6 -2c</td>
+<td>B-1 -7c</td>
+<td>B-0 +45c
+</td>
+<td bgcolor="DDDDFF">198</td>
+<td>8397.01 Hz</td>
+<td>C-9  +5c</td>
+<td>C-6 +5c</td>
+<td>B-1 +0c</td>
+<td>B-0 +52c
+</td></tr>
+<tr>
+<td>$8
+</td>
+<td bgcolor="FFDDDD">190</td>
+<td>9419.86 Hz</td>
+<td>D-9  +4c</td>
+<td>D-6 +4c</td>
+<td>C#2 -1c</td>
+<td>C#1 +51c
+</td>
+<td bgcolor="DDDDFF">176</td>
+<td>9446.63 Hz</td>
+<td>D-9  +9c</td>
+<td>D-9 +9c</td>
+<td>C#2 +4c</td>
+<td>C#1 +56c
+</td></tr>
+<tr>
+<td>$9
+</td>
+<td bgcolor="FFDDDD">160</td>
+<td>11186.1 Hz</td>
+<td>F-9  +2c</td>
+<td>F-6 +2c</td>
+<td>E-2 -3c</td>
+<td>E-1 +48c
+</td>
+<td bgcolor="DDDDFF">148</td>
+<td>11233.8 Hz</td>
+<td>F-9  +9c</td>
+<td>F-6 +9c</td>
+<td>E-2 +4c</td>
+<td>E-1 +56c
+</td></tr>
+<tr>
+<td>$A
+</td>
+<td bgcolor="FFDDDD">142</td>
+<td>12604.0 Hz</td>
+<td>G-9  +8c</td>
+<td>G-6 +8c</td>
+<td>F#2 +3c</td>
+<td>F#1 +55c
+</td>
+<td bgcolor="DDDDFF">132</td>
+<td>12595.5 Hz</td>
+<td>G-9  +7c</td>
+<td>G-6 +7c</td>
+<td>F#2 -2c</td>
+<td>G-1 +54c
+</td></tr>
+<tr>
+<td>$B
+</td>
+<td bgcolor="FFDDDD">128</td>
+<td>13982.6 Hz</td>
+<td>A-9  -12c</td>
+<td>A-6 -12c</td>
+<td>Ab2 -17c</td>
+<td>Ab1 +35c
+</td>
+<td bgcolor="DDDDFF">118</td>
+<td>14089.9 Hz</td>
+<td>A-9  +1c</td>
+<td>A-6 +1c</td>
+<td>Ab2 -4c</td>
+<td>Ab1 +48c
+</td></tr>
+<tr>
+<td>$C
+</td>
+<td bgcolor="FFDDDD">106</td>
+<td>16884.6 Hz</td>
+<td>C-10 +14c</td>
+<td>C-7 +14c</td>
+<td>B-2 +10c</td>
+<td>B-1 +61c
+</td>
+<td bgcolor="DDDDFF">98</td>
+<td>16965.4 Hz</td>
+<td>C-10 +23c</td>
+<td>C-7 +23c</td>
+<td>B-2 +18c</td>
+<td>B-1 +69c
+</td></tr>
+<tr>
+<td>$D
+</td>
+<td bgcolor="FFDDDD">84</td>
+<td>21306.8 Hz</td>
+<td>E-10 +17c</td>
+<td>E-7 +17c</td>
+<td>Eb3 +12c</td>
+<td>Eb2 +64c
+</td>
+<td bgcolor="DDDDFF">78</td>
+<td>21315.5 Hz</td>
+<td>E-10 +18c</td>
+<td>E-7 +18c</td>
+<td>Eb3 +13c</td>
+<td>Eb2 +65c
+</td></tr>
+<tr>
+<td>$E
+</td>
+<td bgcolor="FFDDDD">72</td>
+<td>24858.0 Hz</td>
+<td>G-10 -16c</td>
+<td>G-7 -16c</td>
+<td>F#3 -21c</td>
+<td>F#2 +31c
+</td>
+<td bgcolor="DDDDFF">66</td>
+<td>25191.0 Hz</td>
+<td>G-10 +7c</td>
+<td>G-7 +7c</td>
+<td>F#3 +2c</td>
+<td>F#2 +54c
+</td></tr>
+<tr>
+<td>$F
+</td>
+<td bgcolor="FFDDDD">54</td>
+<td>33143.9 Hz</td>
+<td>C-11 -18c</td>
+<td>C-8 -18c</td>
+<td>B-3 -23c</td>
+<td>B-2 +29c
+</td>
+<td bgcolor="DDDDFF">50</td>
+<td>33252.1 Hz</td>
+<td>C-11 -12c</td>
+<td>C-8 -12c</td>
+<td>B-3 -17c</td>
+<td>B-2 +34c
+</td></tr>
+<tr>
+<td colspan="13">Copy-friendly table:
+<pre>Rate   $0   $1   $2   $3   $4   $5   $6   $7   $8   $9   $A   $B   $C   $D   $E   $F
+      ------------------------------------------------------------------------------
+NTSC  428, 380, 340, 320, 286, 254, 226, 214, 190, 160, 142, 128, 106,  84,  72,  54 
+PAL   398, 354, 316, 298, 276, 236, 210, 198, 176, 148, 132, 118,  98,  78,  66,  50</pre>
+</td></tr></tbody></table>
+<p>On 2A07, the pitches at $4 and $C appear to be incorrect with respect to their intended A-440 tuning scheme.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>All "Dendy timing" clone CPUs are known to use NTSC period table.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Direct_counter_load_($4011,_write)"><span id="Direct_counter_load_.28.244011.2C_write.29"></span>Direct counter load ($4011, write)</h3></div>
+<pre>7  bit  0
+---- ----
+.DDD DDDD
+ ||| ||||
+ +++-++++- Unsigned 7-bit counter value
+</pre>
+<p>Writing to this register directly sets the counter value (final output level). If the <a href="#Sample_playback_unit_operation">automatic DMC playback unit</a> clocks the counter at the same time, the output level is occasionally not changed properly.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p><p>The change still occurs even when the <a href="#Sample_playback_unit_operation">automatic DMC playback unit</a> is deactivated.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sample_address_($4012,_write)"><span id="Sample_address_.28.244012.2C_write.29"></span>Sample address ($4012, write)</h3></div>
+<pre>7  bit  0
+---- ----
+AAAA AAAA
+|||| ||||
+++++-++++- Sample address = $C000 + (A * 64)
+</pre>
+<p>This register sets reload value. Retrigerring the sample playback reloads the value back from this register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sample_length_($4013,_write)"><span id="Sample_length_.28.244013.2C_write.29"></span>Sample length ($4013, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL LLLL
+|||| ||||
+++++-++++- Sample length = (L * 16) <i>+ 1</i> bytes
+</pre>
+<p>This register sets reload value. Retrigerring the sample playback reloads the value back from this register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sample_playback_control,_status_($4015,_read/write)"><span id="Sample_playback_control.2C_status_.28.244015.2C_read.2Fwrite.29"></span>Sample playback control, status ($4015, read/write)</h3></div>
+<pre>7  bit  0 (read)
+---- ----
+IF.D NT21
+|  |
+|  +------ Sample is on playback flag
++--------- DMC IRQ asserted
+</pre>
+<p>The <tt>D</tt> bit returns 1 when the <a href="#Memory_reader">bytes-remaining counter</a> is not zero.
+</p>
+<pre>7  bit  0 (write)
+---- ----
+...D NT21
+   |
+   +------ Start / Stop <a href="#Sample_playback_unit_operation">DMC sample playback</a>
+</pre>
+<p>When writing to this register with the <tt>D</tt> bit <i>clear</i>, the <a href="#Memory_reader">bytes-remaining counter</a> is set to 0, consequently finishes the playback before the next sample byte is fetched. When the write is done with the bit <i>set</i> and if the <a href="#Memory_reader">bytes-remaining counter</a> is 0, the sample playback is restarted, by reloading the <a href="#Memory_reader">address counter</a> and <a href="#Memory_reader">bytes-remaining counter</a> based on <a href="#Sample_address_($4012,_write)">$4012</a> and <a href="#Sample_length_($4013,_write)">$4013</a>.
+</p><p>Writing to this register also clears DMC IRQ pending flag.
+</p><p>For full description of this register see <a href="../item/apu__apu.html#Status" title="APU">APU#Status</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sample_playback_unit_operation">Sample playback unit operation</h2></div>
+<p>The output level, or the current output of the 7-bit counter is sent to the <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a> regardless the channel is <a href="#Sample_playback_control,_status_($4015,_read/write)">enabled or not</a>. It can be updated via <a href="#Direct_counter_load_($4011,_write)">$4011 writes</a> <i>and</i> the automatic <a href="https://en.wikipedia.org/wiki/Delta_modulation" class="extiw" title="wikipedia:Delta modulation">delta-encoded sample</a> playback unit.
+</p><p>The automatic sample playback unit consists of two <i>seperate</i> units that operate in parallel, a <a href="#Memory_reader">memory reader</a> and an <a href="#Output_unit">output unit</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_unit">Output unit</h3></div>
+<p>The <b>output unit</b> take the sample byte from the sample buffer (filled by <a href="#Memory_reader">memory reader</a>) and update the output level accordingly. It includes an 8-bit <b>shift register</b> that is loaded with the content from sample buffer, shifted as the clocking happens.
+</p><p>The output unit runs <i>regardless</i> the sample playback is happening or not. When <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> generates clock, following occur:
+</p>
+<ol><li>The least significant bit of the shift register detemines whether to up or down count the output level:
+<ul><li>If it is 0 and the current output level is higher than 1, decrement the output level by 2.</li>
+<li>If it is 1 and the current output level is below 126, increment the output level by 2.</li>
+<li>Note that the difference per a sample bit is <b>2</b> and not <b>1</b>.</li></ul></li>
+<li>The shift register shifts the bits to <i>right</i>.</li>
+<li>If all eight bits in the shift register is spent, whether the sample buffer is empty or not determines if the new byte cycle starts or the output unit is inactive for the next eight <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> clocks.
+<ul><li>If the sample buffer is empty: <i>do not update the output level</i> for the next eight <a href="../item/apu__apu.html#Glossary" title="APU">timer</a> clocks and buffer empty check repeats.</li>
+<li>Otherwise if the sample buffer is filled, the shift register is filled with the content of the sample buffer, sample buffer becomes empty state and the byte cycle repeats.
+<ul><li>Emptying the sample buffer essentially means the <a href="#Memory_reader">memory reader</a> will immediately fill the sample buffer back if the current sample isn't finished.</li></ul></li></ul></li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Memory_reader">Memory reader</h3></div>
+<p>The <b>memory reader</b> includes a <a href="../item/programming__dma.html#DMC_DMA" title="DMA">DMA device</a> that reads the target sample byte from the <a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">CPU memory area</a> by its own.
+</p><p>With these internal components:
+</p>
+<ul><li>An <b>address counter</b> that points at the CPU address of the sample byte to read.</li>
+<li>A <b>bytes-remaining counter</b> that counts the number of bytes that are left to read.</li>
+<li>An 8-bit <b>sample buffer</b> that either temporary holds the current sample byte read with the DMA or is in empty <i>state</i>.</li></ul>
+<p><b>(Re)starting a sample</b> reloads the address counter and the bytes-remaining counter based on <a href="#Sample_address_($4012,_write)">$4012</a> and <a href="#Sample_length_($4013,_write)">$4013</a>.
+</p><p>The sample byte fetching process occurs whenever the sample buffer is empty <i>and</i> the bytes-remaining counter isn't 0. Which only means it occurs when one of following happens:
+</p>
+<ul><li>The playback has started with <a href="#Sample_playback_control,_status_($4015,_read/write)">$4015 write</a> when sample buffer was empty.</li>
+<li>The playback has restarted because of the <a href="#Flags_and_sample_playback_rate_($4010,_write)">loop flag (<tt>L</tt> bit)</a>.</li>
+<li>The <a href="#Output_unit">output unit</a> emptied the sample buffer to fill the shift register and the sample hasn't finished yet.</li></ul>
+<p>When the conditions are met, following happen:
+</p>
+<ol><li><a href="../item/programming__dma.html#DMC_DMA" title="DMA">DMC DMA</a> halts the CPU for 1-4 cycles to read the target byte, and fill the sample buffer with the byte read.</li>
+<li>The address counter is incremented. If it exceeds $FFFF, it's wrapped around $8000.</li>
+<li>The bytes-remaining counter is decremented. If it reaches 0-
+<ul><li>and if the <a href="#Flags_and_sample_playback_rate_($4010,_write)">loop flag (<tt>L</tt> bit)</a> is set, the sample is restarted. (reloads the address counter and the bytes-remaining counter based on <a href="#Sample_address_($4012,_write)">$4012</a> and <a href="#Sample_length_($4013,_write)">$4013</a>)</li>
+<li>Otherwise if it reaches 0 and if the <a href="#Flags_and_sample_playback_rate_($4010,_write)">sample-end interrupt (<tt>I</tt> bit)</a> is enabled, DMC IRQ pending flag is set.
+<ul><li>This means DMC IRQ cannot be generated if <a href="#Flags_and_sample_playback_rate_($4010,_write)">loop flag (<tt>L</tt> bit)</a> was set.</li>
+<li>At any time, if the interrupt flag is set, the <a href="../item/misc__irq.html" title="IRQ">CPU's IRQ line</a> is continuously asserted until the interrupt flag is cleared. It can be clared by writing any value to <a href="#Sample_playback_control,_status_($4015,_read/write)">$4015</a> or by clearing the <a href="#Flags_and_sample_playback_rate_($4010,_write)">sample-end interrupt flag (<tt>I</tt> bit) in $4010</a>.</li></ul></li></ul></li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Conflict_with_controller_and_PPU_read">Conflict with controller and PPU read</h2></div>
+<p>On the 2A03 CPU used in the NTSC NES and <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">Famicom</a>, if a new sample byte is fetched from memory at the same time the program is reading a register that has read side effects (such as <a href="../item/controller__controller-reading.html#$4016_/_$4017_Read" title="Controller reading">controllers via $4016 or $4017</a>, <a href="../item/ppu__ppu-registers.html#PPUDATA" title="PPU registers">PPUDATA ($2007)</a>, or the <a href="../item/ppu__ppu-registers.html#Vblank_flag" title="PPU registers">Vblank flag</a> in <a href="../item/ppu__ppu-registers.html#PPUSTATUS" title="PPU registers">PPUSTATUS ($2002)</a>, that register will see multiple extra reads that result in data loss or corruption. This is mostly a problem for controllers, and special <a href="../item/controller__controller-reading-code.html#DPCM_Safety" title="Controller reading code">controller reading code</a> is necessary to work around this.
+</p><p>This problem is fixed on the 2A07 series of PAL CPUs by forcing DMA to halt on the first cycle of an instruction, which fetches an instruction opcode and thus isn't normally reading from registers.
+</p><p>See <a href="../item/programming__dma.html#DMC_DMA" title="DMA">DMA#DMC DMA</a> for a thorough explanation of how DMA works and <a href="../item/programming__dma.html#Register_conflicts" title="DMA">how it conflicts with register reads</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage_of_DMC_for_syncing_to_video">Usage of DMC for syncing to video</h2></div>
+<p>The DMC can generate <a href="../item/misc__irq.html" title="IRQ">CPU interrupt</a> when it loaded the last sample byte to the <a href="#Memory_reader">sample buffer</a>, and can play short enough sample that is <i>shorter than a video frame</i>. Using this, the DMC channel can be used to perform mid-frame video stuffs that usually required <a href="../item/ppu__ppu-registers.html#Sprite_0_hit_flag" title="PPU registers">sprite zero hit flag</a>, <a href="../item/ppu__ppu-registers.html#Sprite_overflow_flag" title="PPU registers">sprite overflow flag</a> or external <a href="../item/mapper__mapper.html" class="mw-redirect" title="Mappers">mapper</a> timer IRQ.
+</p><p>The basic concept is about essentially playing a short silent sample at the fixed point of the screen (like at the very beginning of the <a href="../item/programming__nmi.html" title="NMI">PPU NMI</a>, however because how the <a href="#Output_unit">playback unit</a> works, the sample playback <b>does not begin immediately</b> after you toggle the bit in <a href="#Sample_playback_control,_status_($4015,_read/write)">$4015</a>, and it can take maximum of 8 timer clocks until the <a href="#Output_unit">shift register</a> is ready.
+</p><p>The easiest and straightfoward way to work around of the issue is to <b>measure the CPU cycles until it actually begins the playback and use that to cancel out the variable delay inside the generated IRQ</b>.
+</p><p>At a fixed point in video rendering, a dummy single-byte sample at rate $F is started. Due to a hardware quirk†, the sample needs to be started three times in a row like this:
+</p>
+<pre>sei
+lda #$10 
+sta $4015 
+sta $4015 
+sta $4015 
+cli
+</pre>
+<ul><li>The amount of cycles before a DMC IRQ happens is then measured (either using an actual IRQ, or by polling $4015).
+<ul><li>At rate $F, there are 54 CPU cycles between clocks, so there are 432 CPU cycles between boundaries.</li></ul></li>
+<li>The main sample that will be used for the timing is then started (please refer to the table below to have sample lengths for various waiting times)</li>
+<li>When the main IRQ happens, the measurement from before is retrieved, and a timing loop with variable delay is used. In order to synchronize with Vblank, after a DMC IRQ we should wait 432 CPU cycles minus the time we measured.</li></ul>
+<p>†<b>Note:</b> The hardware quirk mentioned above deals with how DMC IRQs are generated. Basically, the IRQ is generated when the last <b>byte</b> of the sample is <b>read</b>, <b>not</b> when the last <i>sample</i> of the sample <i>plays</i>. The sample buffer sometimes has enough time to empty itself between writes to $4015, meaning your next write to $4015 will trigger an immediate IRQ. Fortunately, writing to $4015 three times will avoid this issue.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</p><p>Still using Vblank as an example, the measurement tells how far into the 8-clock boundary Vblank occurred, and by delaying after a DMC IRQ, we perform a raster effect at the same point within the 8-clock boundary, aligning it with Vblank. By performing this same method each frame, the raster effect will have a reasonably stable timing to it. As a bonus, since mostly using <a href="../item/misc__irq.html" title="IRQ">IRQ</a>s are being used, the CPU is free to do something else, instead of waiting in a timed loop.
+</p><p>It's possible to use more than one <a href="../item/misc__irq.html" title="IRQ">IRQ</a> per frame - but the <i>measurement</i> part needs to be done at the <i>same time</i> within each frame, before the usage of any <a href="../item/misc__irq.html" title="IRQ">IRQ</a>.
+</p><p>Only a single split-point per <a href="../item/misc__irq.html" title="IRQ">IRQ</a> is possible, with the shortest <a href="../item/misc__irq.html" title="IRQ">IRQ</a> being 3.8 scanlines. For split points closer than this amount, timed code has to be used.
+</p><p>In order to remain silent, samples should be made up of all $00 or $FF bytes, and $00 or $7F should have been previously written to <a href="#Direct_counter_load_($4011,_write)">$4011</a>. Otherwise, audio will unintentionally be created. This <i>is</i> a sound channel, after all.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Timing_table">Timing table</h3></div>
+<p>This table converts sample length in scanline length (all values are rounded to the higher integer).
+</p>
+<pre>NTSC               Rate 
+Length              $0    $1   $2   $3   $4   $5   $6   $7   $8   $9   $a   $b   $c   $d   $e   $f 
+---------------------------------------------------------------------------------------------------- 
+1-byte (8 bits)     31    27   24   23   21   18   16   16   14   12   10   10   8    6    6    4 
+17-byte (136 bits)  **    **   **   **   **   **   **   **   228  192  170  154  127  101  87   65 
+33-byte (264 bits)  **    **   **   **   **   **   **   **   **   **   **   **   **   196  168  126 
+49-byte (392 bits)  **    **   **   **   **   **   **   **   **   **   **   **   **   **   **   187 
+
+PAL                Rate 
+Length              $0    $1   $2   $3   $4   $5   $6   $7   $8   $9   $a   $b   $c   $d   $e   $f 
+---------------------------------------------------------------------------------------------------- 
+1-byte (8 bits)     30    27   24   23   21   18   16   15   14   12   10   9    8    6    5    4 
+17-byte (136 bits)  **    **   **   **   **   **   **   **   225  189  169  151  126  100  85   64 
+33-byte (264 bits)  **    **   **   **   **   **   **   **   **   **   **   **   **   194  164  124 
+49-byte (392 bits)  **    **   **   **   **   **   **   **   **   **   **   **   **   **   **   184
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Number_of_scanlines_to_wait_table">Number of scanlines to wait table</h3></div>
+<p>This table gives the best sample length and frequency combinations for all possible scanlines interval to wait. They are best because they are where the CPU will have to kill the least time. However, it's still possible to use options to wait for fewer lines and kill more time during the interrupt before the video effect.
+</p><p>Because a PAL interrupt will always happen about the same time or a bit sooner than a NTSC interrupt, the NTSC table will be used to set the "best" setting here :
+</p>
+<pre>Scanlines  Best opt. for IRQ 
+ 
+1-3        Timed code 
+4-5        Length $0, rate $f 
+6-7        Length $0, rate $d 
+8-9        Length $0, rate $c 
+10-11      Length $0, rate $a 
+12-13      Length $0, rate $9 
+14-15      Length $0, rate $8 
+16-17      Length $0, rate $6 
+18-20      Length $0, rate $5 
+21-22      Length $0, rate $4 
+23         Length $0, rate $3 
+24-26      Length $0, rate $2 
+27-30      Length $0, rate $1 
+31-64      Length $0, rate $0 
+65-86      Length $1, rate $f 
+87-100     Length $1, rate $e 
+101-125    Length $1, rate $d 
+126        Length $2, rate $f 
+127-153    Length $1, rate $c 
+154-167    Length $1, rate $b 
+168-169    Length $2, rate $e 
+170-186    Length $1, rate $a 
+187-191    Length $3, rate $f 
+192-195    Length $1, rate $9 
+196-227    Length $2, rate $d 
+228-239    Length $1, rate $8
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=94079#p94079">[1]</a>: 2A07 DPCM period table contains two errors.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=104491#p104491">[2]</a>: $4011 write can be ignored when <a href="#Sample_playback_unit_operation">sample playback unit</a> clocked it at the same time.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=66712#p66712">[3]</a>: DMC IRQ workaround.</span>
+</li>
+</ol></div>
+<p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a class="mw-selflink selflink">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html">CPU memory map</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/controller__controller-reading.html">Controller reading</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu.html">≪ 前: APU</a></span><span><a href="../item/apu__apu-dmc-register-table.html">次: APU DMC/Register table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

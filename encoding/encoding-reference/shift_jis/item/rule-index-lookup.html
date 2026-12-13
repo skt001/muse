@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>索引 jis0208 の参照 | Shift_JIS リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">Shift_JIS リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 索引 jis0208 の参照</div></header>
+<h1>索引 jis0208 の参照 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.3.1 節（Shift_JIS 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>ポインタ → 索引 jis0208 のコードポイント</pre></div>
+<h2>説明</h2>
+<p>ポインタが EUDC 範囲（8836–10715）にない場合、WHATWG Shift_JIS 復号器（12.3.1 節）は、索引 jis0208 のそのポインタの項目を引き、項目が空でなければそのコードポイントを返します。</p>
+<p>索引 jis0208 は <code>indexes.json</code> の配列で、ポインタ 0 が先頭です。ポインタが 8836 未満の範囲は、ポインタ = (区−1) × 94 + (点−1) の順序で JIS X 0208 の区と点に対応します。ポインタが 10715 を超える範囲にも索引の項目があり、2バイト文字として返されます。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-eudc.html">EUDC 範囲（ポインタ 8836–10715）</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-error-handling.html">誤りとなるバイト列の扱い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の Shift_JIS 復号器（12.3.1 節）と索引 jis0208（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 SHIFTJIS.TXT と CP932.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

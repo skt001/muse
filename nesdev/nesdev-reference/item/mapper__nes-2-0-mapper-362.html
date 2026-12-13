@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 362 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 362</div>
+</header>
+<h1>NES 2.0 Mapper 362 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_362">NES 2.0 Mapper 362</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-04-24T18:47:21Z（rev 7956）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 362</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 362 is used for an early VRC4-clone-based multicart PCB (830506C) from J.Y. Company, preceding the <a href="../item/mapper__j-y-company-asic.html" title="J.Y. Company ASIC">J.Y. Company ASIC</a>:
+</p>
+<ul><li><i>1995 Super HiK 4-in-1 (JY-005)</i></li></ul>
+<p>The <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> clone is wired in the VRC4f configuration, i.e. address 0x001s to A0 and address 0x002s to A1. As each individual game on that multicart only has 128 KiB of PRG/CHR-ROM, the two highest CHR-ROM bank bits are repurposed as outer bank bits:
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_0_high_($B001)"><span id="CHR_Select_0_high_.28.24B001.29"></span>CHR Select 0 high ($B001)</h3></div>
+<pre>7  bit  0
+---------
+...O OLLL
+   | |+++- Select D4..D6 KiB of 1 KiB CHR-ROM bank at PPU $0000-$03FF
+   +-+---- Select outer 128 KiB PRG/CHR-ROM bank when PPU $0000-$03FF is accessed
+</pre>
+<ul><li>The high CHR Select register ($B004) is ignored.</li>
+<li>The other seven high CHR bank select registers continue the pattern for the other seven 1 KiB PPU banks.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>As with <a href="../item/mapper__mmc1.html#SOROM.2C_SUROM_and_SXROM" title="MMC1">SOROM, SUROM and SXROM</a>, if the several CHR bank registers do not specify the same outer bank, then PRG-ROM will would be bankswitched as the PPU renders.</li>
+<li>As with <a href="../item/mapper__nes-2-0-mapper-298.html" title="NES 2.0 Mapper 298">NES 2.0 Mapper 298</a>, the VRC4 clone's F003 register only acknowledges IRQs but does not move the 'A' control bit to the 'E' control bit.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__j-y-company-asic.html">J.Y. Company ASIC</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-298.html">NES 2.0 Mapper 298</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-361.html">≪ 前: NES 2.0 Mapper 361</a></span><span><a href="../item/mapper__nes-2-0-mapper-364.html">次: NES 2.0 Mapper 364 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

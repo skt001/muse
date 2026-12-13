@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC6 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC6 pinout</div>
+</header>
+<h1>VRC6 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC6_pinout">VRC6 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-02-11T12:05:03Z（rev 22441）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC6 pinout</div>
+<h2>説明</h2>
+<p>Konami <a href="../item/mapper__vrc6.html" title="VRC6">VRC6</a>: 48-pin 0.6" PDIP marked "053328 VRC VI", "053329 VRC VI", or "053330 VRC VI" (iNES Mappers <a href="../item/mapper__vrc6.html" class="mw-redirect" title="INES Mapper 024">24</a> and <a href="../item/mapper__vrc6.html" class="mw-redirect" title="INES Mapper 026">26</a>)
+</p><p>The Die of "053330" contains the markings "SLA7340 C3T0", a 1.5µ 2-metal-layer CMOS high speed gate array made by S-MOS Systems, a Seiko-Epson affiliate.
+</p>
+<pre>                 .---\/---.  
+          GND -&gt; | 01  48 | -- +5V
+       AUD D1 &lt;- | 02  47 | -&gt; AUD D0   
+       AUD D3 &lt;- | 03  46 | -&gt; AUD D2
+       AUD D5 &lt;- | 04  45 | -&gt; AUD D4
+ (fr) CPU A12 -&gt; | 05  44 | -&gt; PRG A16 (r)
+  (f) CPU A14 -&gt; | 06  43 | &lt;- CPU A13 (f)
+       (f) M2 -&gt; | 07  42 | -&gt; PRG A17 (r)
+  (r) PRG A14 &lt;- | 08  41 | -&gt; PRG A15 (r)
+ (fr) CPU  A1 -&gt; | 09  40 | -&gt; PRG A13 (r)
+ (fr) CPU  A0 -&gt; | 10  39 | &lt;- CPU D7 (fr)
+ (fr) CPU  D0 -&gt; | 11  38 | &lt;- CPU D6 (fr)
+ (fr) CPU  D1 -&gt; | 12  37 | &lt;- CPU D5 (fr)
+ (fr) CPU  D2 -&gt; | 13  36 | &lt;- CPU D4 (fr)
+  (r) PRG /CE &lt;- | 14  35 | &lt;- CPU D3 (fr)
+      (f) R/W -&gt; | 15  34 | &lt;- /ROMSEL (f)
+     WRAM /CE &lt;- | 16  33 | -&gt; /IRQ (f)
+  (r) CHR /CE &lt;- | 17  32 | -&gt; CIRAM /CE (f)
+  (f) PPU /RD -&gt; | 18  31 | &lt;- PPU A10 (f)
+  (f) PPU A13 -&gt; | 19  30 | &lt;- PPU A11 (f)
+  (r) CHR A16 &lt;- | 20  29 | &lt;- PPU A12 (f)
+  (r) CHR A15 &lt;- | 21  28 | -&gt; CHR A17 (r)
+  (r) CHR A12 &lt;- | 22  27 | -&gt; CHR A14 (r)
+  (r) CHR A11 &lt;- | 23  26 | -&gt; CHR A13 (r)
+          GND -- | 24  25 | -&gt; CHR/CIRAM A10 (r)
+                 `--------'
+ 
+ 1: On packages 053328 and 053330, ground supply. On 053329, an unknown input
+ 2-4, 45-47: goes to a 6 bit DAC, and then mixed with system audio
+   The DAC is a 6-bit R-2R SIP resistor array with an additional internal 2K resistor in series to the output.<a rel="nofollow" class="external autonumber" href="https://www.nesdev.org/vrcvi.txt">[1]</a>
+                 3K     3K     3K     3K     3K            2K
+       +------+-\/\/-+-\/\/-+-\/\/-+-\/\/-+-\/\/-+------+-\/\/-+
+       |      |      |      |      |      |      |      |      |
+       \      \      \      \      \      \      \      |      |
+       /      /      /      /      /      /      /      |      |
+       \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   \ 6K   |      |
+       /      /      /      /      /      /      /      |      |
+       |      |      |      |      |      |      |      |      |
+       O      O      O      O      O      O      O      O      O
+      GND     D0     D1     D2     D3     D4     D5   To RF  From 2A03
+                                                   (Cart.46) (Cart.45)
+
+ 9,10: VRC6a (Mapper 24: Akumajou Densetsu) is shown.  For VRC6b (Mapper 26: Madara, Esper Dream 2), these pins are swapped.
+ 16: passes through a small pulse-shaping network consisting of a resistor, diode, and capacitor.
+ 32: The VRC6 supports ROM nametables.
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc6.html">VRC6</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc6-audio.html">≪ 前: VRC6 audio</a></span><span><a href="../item/mapper__vrc7.html">次: VRC7 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

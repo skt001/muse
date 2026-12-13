@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4021 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 4021</div>
+</header>
+<h1>4021 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/4021">4021</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-06-27T05:28:34Z（rev 21942）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Integrated_circuits">Category:Integrated circuits</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">4021</div>
+<h2>説明</h2>
+<p>The <b>4021</b> is an 8-bit shift register, used in the <a href="../item/controller__standard-controller.html" title="Standard controller">standard NES and Famicom controllers</a> to latch and output button inputs serially. The <b>74165</b> is a similar 8-bit shift register which can be a suitable substitute.
+</p><p>The 4021 stores 8 bits of state in its register when latched, and outputs them one at a time serially when clocked.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="4021_Pinout">4021 Pinout</h2></div>
+<pre>       .--\/--.
+PI-8 -&gt;|01  16|-- Vcc
+  Q6 &lt;-|02  15|&lt;- PI-7
+  Q8 &lt;-|03  14|&lt;- PI-6
+PI-4 -&gt;|04  13|&lt;- PI-5
+PI-3 -&gt;|05  12|-&gt; Q7
+PI-2 -&gt;|06  11|&lt;- Serial In
+PI-1 -&gt;|07  10|&lt;- Clock
+ Vss --|08  09|&lt;- Parallel/Serial Control
+       '------'
+</pre>
+<ul><li><b>Vcc</b> - Circuit voltage, usually +5V supply.</li>
+<li><b>Vss</b> - Negative voltage, usually ground.</li>
+<li><b>Parallel/Serial Control</b> - When high, the <b>PI</b> inputs are latched into the bits of its register. When low, the <i>Clock</i> input can be activated.</li>
+<li><b>Clock</b> - When the <i>Parallel/Serial Control</i> is low, and <i>Clock</i> transitions from low to high, each register bit is shifted into to the next higher bit. The value in <i>Q1</i> is replaced by <i>Serial In</i>, and the value of <i>Q8</i> is discarded.</li>
+<li><b>PI-n</b> - Parallel input, replaces bit <i>Qn</i> while <i>Parallel/Serial Control</i> is high.</li>
+<li><b>Qn</b> - Register state output, the current state of bit 'n'. <i>Q1-Q5</i> are internal and cannot be read directly.</li>
+<li><b>Serial In</b> - Replaces <i>Q1</i> when shifted by a <i>Clock</i>.</li></ul>
+<p>The standard controller connects signals from the <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port</a> directly to the 4021:
+</p>
+<ul><li><b>+5V</b> -&gt; <b>Vcc</b></li>
+<li><b>GND</b> -&gt; <b>Vss</b>, <b>Serial In</b></li>
+<li><b>OUT</b> -&gt; <b>Parallel/Serial Control</b> - The last write to $4016:0 controls the latch.</li>
+<li><b>CLK</b> -&gt; <b>Clock</b> - This is normally high. It goes low when <i>Q8</i> is read, then returns high to shift the register when the read is finished.</li>
+<li><b>D0</b> &lt;- <b>Q8</b> - Reading the serial output.</li></ul>
+<p>By connecting <i>Q8</i> of one 4021 to the <i>Serial In</i> of another, multiple chips can be chained together into a longer register of 16 bits or more.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74165_Pinout">74165 Pinout</h2></div>
+<p>The 74165 is very similar to the 4021, and aside from pin reordering, is almost compatible except for the inverted latch control:
+</p>
+<ul><li><i>/PL</i> is inverted compared to the 4021's 'Parallel/Serial Control'.</li>
+<li>The 74165 numbers its bits 0-7 instead of 1-8.</li>
+<li>Only the last bit is output, instead of the last three, though it also has a second inverted output.</li></ul>
+<pre>       .--\/--.
+ /PL -&gt;|01  16|-- Vcc
+  CP -&gt;|02  15|&lt;- /CE
+  D4 &lt;-|03  14|&lt;- D3
+  D5 &lt;-|04  13|&lt;- D2
+  D6 &lt;-|05  12|&lt;- D1
+  D7 &lt;-|06  11|&lt;- D0
+ /Q7 &lt;-|07  10|&lt;- Ds
+ GND --|08  09|-&gt; Q7
+       '------'
+</pre>
+<ul><li><b>Vcc</b> - Circuit voltage, usually +5V supply.</li>
+<li><b>GND</b> - Ground.</li>
+<li><b>/PL </b> - When low, the <i>Dn</i> inputs are latched into the register. When high the <i>CP</i> input takes effect. This is inverted, compared to the 4021's <i>Parallel/Serial Control'</i>. One or both of <i>CP</i> and <i>/CE</i> should be high when <i>/PL</i> goes from low to high.</li>
+<li><b>CP</b> and <b>/CE</b> - Clock input and clock enable. When <i>/CE</i> is low, a low-to-high transition of <i>CP</i> will shift each register bit into the next higher bit. The value in <i>Q0</i> is replaced by <i>Ds</i>, and the value in <i>Q7</i> is discarded. These two pins are interchangeable and internally are simply combined as a logical OR.</li>
+<li><b>Dn</b> - Parallel input, replaces bit <i>Qn</i> while <i>/PL</i> is low. Same as <i>PI-n</i> on 4021 but numbered 0-7 instead of 1-8.</li>
+<li><b>Q7</b> - Register state output, the current state of bit 7. <i>Q0-Q6</i> are internal and cannot be read directly.</li>
+<li><b>/Q7</b> - Complementary/inverted <i>Q7</i>.</li>
+<li><b>Ds</b> - Replaces <i>Q0</i> when clocked.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Datasheets">Datasheets</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.ti.com/lit/ds/symlink/cd4021b-q1.pdf">Ti CD4021B</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.datasheetcatalog.org/datasheet/philips/74HC_HCT165_CNV_2.pdf">74HC165</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__6264-static-ram.html">次: 6264 static RAM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

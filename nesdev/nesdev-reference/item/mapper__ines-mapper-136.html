@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 136 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 136</div>
+</header>
+<h1>INES Mapper 136 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_136">INES Mapper 136</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-02-16T09:07:54Z（rev 21611）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 136</div>
+<h2>説明</h2>
+<p>INES Mapper 136 is used to denote the Sachen 3011 board, used by four early releases from Joy Van/Sachen:
+</p>
+<ul><li><i>未来小子</i> (Wèilái Xiǎozi, "Joy Van Kid", original Taiwan release of <i>Metal Fighter µ</i> with Chinese title screen) (TC-008)</li>
+<li><i>蝶變</i> (Diébiàn, "Incantation", original Taiwan release of <i>Galactic Crusader</i> with Chinese title screen, often incorrectly rendered as Japanese "Chou Hen") (TC-009)</li>
+<li><i>四川麻將</i> (Sìchuān Májiàng, "Mahjong Trap", original Taiwan release of <i>Shisen Mahjong - Seifuku Hen</i>) (TC-010)</li>
+<li><i>Mahjong Companion</i> (alternative version, more common version use mappers <a href="../item/mapper__nina-003-006.html" class="mw-redirect" title="INES Mapper 079">79</a> or <a href="../item/misc__sachen-8259.html" class="mw-redirect" title="INES Mapper 139">139</a> instead.</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB switchable PRG ROM bank (only used for <i>Mahjong Companion</i>)</li>
+<li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mapper 136 uses a custom IC (real number "JV001", fake marking "GS63030-A") serving as a latch, adder and inverter. There are five registers: Input (6 bits), Output (6 bits), Register (6 bits), Mode (1 bit) and Invert (1 bit).
+</p>
+<pre>Mask: $E103
+Read $4100-$4103: [..RR RRRR]: Read Register. Bits 4-5 are inverted if Invert==1. Bits 6-7 are open bus.
+Write $4100: When Mode==0: Bits 0-5 of Register := Input, bits 0-3 being inverted if Invert==1.
+             When Mode==1: Bits 0-3 of Register incremented by one, bits 4-5 unaffected.
+Write $4101: Invert := Written value bit 0.
+Write $4102: Input := Written value bits 0-5.
+Write $4103: Mode := Written value bit 0.
+Write $8000-$FFFF: Output := Register; written value is ignored.
+</pre>
+<p>In Mapper 136, bits 0/2 of the 8 KiB CHR ROM bank number (CHR A13..A15) come from Output bits 0-2, and the 32 KiB PRG ROM bank number (PRG A15) comes from Output bit 4:
+</p>
+<pre>8 KiB CHR ROM bank number := (Output &amp;7);
+32 KiB PRG ROM bank number := (Output &gt;&gt;4) &amp;1;
+</pre>
+<p>Sachen's original <b>3011</b> circuit board only supported CHR ROM switching. The connection to switch 32 KiB PRG ROM was obtained by <a rel="nofollow" class="external text" href="https://datomatic.no-intro.org/attachments%20-%20sources/Nintendo%20-%20Nintendo%20Entertainment%20System/20210330_144245_3138_pcb_back.jpg">soldering an additional wire/resistor</a>.
+</p><p>Games will check the lower four or six bits of $4100 for the correct value after several increment and inversion operations as a copy-protection measure.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Similar_Mappers">Similar Mappers</h2></div>
+<ul><li>Mapper 136 is almost identical to <a href="../item/mapper__ines-mapper-132.html" title="INES Mapper 132">INES Mapper 132</a> with only 32 KiB PRG-ROM except in the value read from $4100 due to Mapper 136 having four (28-pin JV001 ASIC) versus Mapper 132 having three adder bits (24-pin 05-00002-010 ASIC).</li>
+<li><a href="../item/mapper__ines-mapper-147.html" title="INES Mapper 147">INES Mapper 147</a> expands CHR-ROM size to 128 KiB and additionally supports 128 KiB PRG-ROM, switched in 32 KiB amounts.</li>
+<li><a href="../item/mapper__ines-mapper-172.html" title="INES Mapper 172">INES Mapper 172</a> is similar to Mapper 136, connecting the six CPU bits in reverse order due to the JV001 ASIC being mounted upside down.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=15961&amp;start=30#p210702">PCB image</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+<li><a href="../item/misc__sachen-8259.html">Sachen 8259</a></li>
+<li><a href="../item/mapper__ines-mapper-132.html">INES Mapper 132</a></li>
+<li><a href="../item/mapper__ines-mapper-147.html">INES Mapper 147</a></li>
+<li><a href="../item/mapper__ines-mapper-172.html">INES Mapper 172</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-134.html">≪ 前: INES Mapper 134</a></span><span><a href="../item/mapper__ines-mapper-137.html">次: INES Mapper 137 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

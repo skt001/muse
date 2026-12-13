@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 156 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 156</div>
+</header>
+<h1>INES Mapper 156 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_156">INES Mapper 156</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-06T14:26:31Z（rev 24772）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 156</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>DAOU ROM CONTROLLER DIS23C01 Daou 245</b>
+<br><b>FAMILY ASIC</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Daou Infosys (다우정보시스템)
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td><i>N/A</i>
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/hardware__dis23c01-pinout.html" title="DIS23C01 pinout">DIS23C01 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>2048K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>1024K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1Kx8
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V<br>Or 1 fixed
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">156</a>
+</td></tr></tbody></table>
+</div>
+<p><br>
+<i><b>iNES Mapper 156</b></i>  is assigned with unlicensed Korean boards using the <a href="../item/hardware__dis23c01-pinout.html" title="DIS23C01 pinout"><b>DAOU ROM Controller DIS23C01 DAOU 245</b></a> ASIC from <a href="http://community.fandom.com/wiki/c:bootleggames:Daou_Infosys" class="extiw" title="wikia:c:bootleggames:Daou Infosys">Daou Infosys</a>. 
+</p><p>Example games: 
+</p>
+<ul><li>Metal Force</li>
+<li>General's Son</li>
+<li>Koko Adventure</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB PRG RAM bank (optional)</li>
+<li>CPU $8000-$BFFF: 16 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Register address mask: $C01F. All registers are write-only.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Bank_Select_($C000-$C00F)"><span id="CHR_Bank_Select_.28.24C000-.24C00F.29"></span>CHR Bank Select ($C000-$C00F)</h3></div>
+<pre>  Upper       Lower
+7  bit  0   7  bit  0
+---- ----   ---- ----
+.... ..HH   LLLL LLLL
+       ||   |||| ||||
+       ++---++++-++++- Select 10-bit bank number for 1 KiB CHR bank
+</pre>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="2">Write to CPU addresses
+</th>
+<th rowspan="2">1 KiB CHR bank affected
+</th></tr>
+<tr>
+<th>(higher 2 bits)</th>
+<th>(lower 8 bits)
+</th></tr>
+<tr>
+<td>$C004</td>
+<td>$C000</td>
+<td>$0000-$03FF
+</td></tr>
+<tr>
+<td>$C005</td>
+<td>$C001</td>
+<td>$0400-$07FF
+</td></tr>
+<tr>
+<td>$C006</td>
+<td>$C002</td>
+<td>$0800-$0BFF
+</td></tr>
+<tr>
+<td>$C007</td>
+<td>$C003</td>
+<td>$0C00-$0FFF
+</td></tr>
+<tr>
+<td>$C00C</td>
+<td>$C008</td>
+<td>$1000-$13FF
+</td></tr>
+<tr>
+<td>$C00D</td>
+<td>$C009</td>
+<td>$1400-$17FF
+</td></tr>
+<tr>
+<td>$C00E</td>
+<td>$C00A</td>
+<td>$1800-$1BFF
+</td></tr>
+<tr>
+<td>$C00F</td>
+<td>$C00B</td>
+<td>$1C00-$1FFF
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="PRG-ROM_Bank_Select_($C010)"><span id="PRG-ROM_Bank_Select_.28.24C010.29"></span>PRG-ROM Bank Select ($C010)</h3></div>
+<pre>7  bit  0
+---- ----
+.PPP PPPP
+ ||| ||||
+ +++-++++-- Select 16 KiB PRG-ROM bank at CPU $8000-$BFFF   
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_Arrangement_Select_($C014)"><span id="Nametable_Arrangement_Select_.28.24C014.29"></span>Nametable Arrangement Select ($C014)</h3></div>
+<pre>7  bit  0
+---- ----
+.... ...M
+        |
+        +-- Select nametable arrangement type
+              0: Horizontal (PPU A10)
+              1: Vertical (PPU A11)
+</pre>
+<p>"<i>Koko Adventure (Buzz &amp; Waldog)</i>" board wires GND directly to CIRAM A10 of the <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">cartridge edge</a>. Therefore the nametable arrangement of the board is always fixed to single-screen, page 0 and it ignores this register. Emulators can default the nametable arrangement of this mapper to single-screen at power-up until the game writes to $C014 ("<i>Koko Adventure (Buzz &amp; Waldog)</i>" never writes to $C014, nor it contains a code for it).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>This mapper is similar to <a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a>, but with no IRQ, no EEPROM support and supports 2048 KiB PRG and 1024 KiB CHR.</li>
+<li>The ASIC itself does not have support for PRG-RAM but the relevant boards contain a <a href="../item/hardware__74138.html" title="74138">GD74LS138</a> to generate PRG-RAM enable line.</li>
+<li>The ASIC does provide /IRQ line to the <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">cartridge edge</a> but it's currently unknown how it's controlled. It's known to be always low (IRQ asserted) but games leave <a href="../item/misc__status-flags.html#I:_Interrupt_Disable" title="Status flags">interrupt inhibit flag of CPU</a> set and thus they never receive IRQ.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=24076">[1]</a>: krzysiobal's analsys of DAOU ROM CONTROLLER DIS23C01 Daou 245</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__dis23c01-pinout.html">DIS23C01 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/mapper__ines-mapper-016.html">INES Mapper 016</a></li>
+<li><a href="../item/hardware__74138.html">74138</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-154.html">≪ 前: INES Mapper 154</a></span><span><a href="../item/mapper__ines-mapper-157.html">次: INES Mapper 157 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

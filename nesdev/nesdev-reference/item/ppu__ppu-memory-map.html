@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPU memory map | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ PPU memory map</div>
+</header>
+<h1>PPU memory map <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PPU_memory_map">PPU memory map</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-20T02:13:58Z（rev 22765）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PPU memory map</div>
+<h2>説明</h2>
+<div class="mw-heading mw-heading3"><h3 id="PPU_memory_map">PPU memory map</h3></div>
+<p>The <a href="../item/ppu__ppu.html" title="PPU">PPU</a> addresses a 14-bit (16kB) address space, $0000-$3FFF, completely separate from the CPU's address bus. It is either directly accessed by the PPU itself, or via the CPU with <a href="../item/ppu__ppu-registers.html" title="PPU registers">memory mapped registers</a> at $2006 and $2007.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Address range</th>
+<th>Size</th>
+<th>Description</th>
+<th>Mapped by
+</th></tr>
+<tr>
+<td>$0000-$0FFF</td>
+<td>$1000</td>
+<td><a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">Pattern table</a> 0</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$1000-$1FFF</td>
+<td>$1000</td>
+<td>Pattern table 1</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2000-$23BF</td>
+<td>$03c0</td>
+<td><a href="../item/ppu__ppu-nametables.html" title="PPU nametables">Nametable</a> 0</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$23C0-$23FF</td>
+<td>$0040</td>
+<td><a href="../item/ppu__ppu-attribute-tables.html" title="PPU attribute tables">Attribute table</a> 0</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2400-$27BF</td>
+<td>$03c0</td>
+<td>Nametable 1</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$27C0-$27FF</td>
+<td>$0040</td>
+<td>Attribute table 1</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2800-$2BBF</td>
+<td>$03c0</td>
+<td>Nametable 2</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2BC0-$2BFF</td>
+<td>$0040</td>
+<td>Attribute table 2</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2C00-$2FBF</td>
+<td>$03c0</td>
+<td>Nametable 3</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$2FC0-$2FFF</td>
+<td>$0040</td>
+<td>Attribute table 3</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$3000-$3EFF</td>
+<td>$0F00</td>
+<td>Unused</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<td>$3F00-$3F1F</td>
+<td>$0020</td>
+<td><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">Palette RAM</a> indexes</td>
+<td>Internal to PPU
+</td></tr>
+<tr>
+<td>$3F20-$3FFF</td>
+<td>$00E0</td>
+<td>Mirrors of $3F00-$3F1F</td>
+<td>Internal to PPU
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Hardware_mapping">Hardware mapping</h2></div>
+<p>The NES has 2kB of RAM dedicated to the PPU, usually mapped to the nametable address space from $2000-$2FFF, but this can be rerouted through custom cartridge wiring. The mappings above are the addresses from which the PPU uses to fetch data during rendering. The actual devices that the PPU fetches pattern, name table and attribute table data from is configured by the cartridge.
+</p>
+<ul><li>$0000-1FFF is normally mapped by the cartridge to a <a href="../item/misc__chr-rom-vs-chr-ram.html" title="CHR ROM vs. CHR RAM">CHR-ROM or CHR-RAM</a>, often with a bank switching mechanism.</li></ul>
+<ul><li>$2000-2FFF is normally mapped to the 2kB NES internal VRAM, providing 2 nametables with a <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">mirroring</a> configuration controlled by the cartridge, but it can be partly or fully remapped to ROM or RAM on the cartridge, allowing up to 4 simultaneous nametables.</li></ul>
+<ul><li>$3000-3EFF is usually a mirror of the 2kB region from $2000-2EFF. The PPU does not render from this address range, so this space has negligible utility.</li></ul>
+<ul><li>$3F00-3FFF is not configurable, always mapped to the internal palette control.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="OAM">OAM</h2></div>
+<p>In addition, the PPU internally contains 256 bytes of memory known as <a href="../item/ppu__ppu-oam.html" title="PPU OAM">Object Attribute Memory</a> which determines how sprites are rendered. The CPU can manipulate this memory through <a href="../item/ppu__ppu-registers.html" title="PPU registers">memory mapped registers</a> at <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMADDR">OAMADDR</a> ($2003), <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDATA">OAMDATA</a> ($2004), and <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAMDMA</a> ($4014). OAM can be viewed as an array with 64 entries. Each entry has 4 bytes: the sprite Y coordinate, the sprite tile number, the sprite attribute, and the sprite X coordinate. 
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Address Low Nibble</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$0, $4, $8, $C</td>
+<td>Sprite Y coordinate
+</td></tr>
+<tr>
+<td>$1, $5, $9, $D</td>
+<td>Sprite tile #
+</td></tr>
+<tr>
+<td>$2, $6, $A, $E</td>
+<td>Sprite attribute
+</td></tr>
+<tr>
+<td>$3, $7, $B, $F</td>
+<td>Sprite X coordinate
+</td></tr></tbody></table>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/ppu__ppu-attribute-tables.html">PPU attribute tables</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__ppu-glitches.html">≪ 前: PPU glitches</a></span><span><a href="../item/ppu__ppu-nametables.html">次: PPU nametables ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

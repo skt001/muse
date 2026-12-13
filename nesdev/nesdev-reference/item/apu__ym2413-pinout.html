@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YM2413 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ YM2413 pinout</div>
+</header>
+<h1>YM2413 pinout <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/YM2413_pinout">YM2413 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-17T04:40:37Z（rev 24283）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">YM2413 pinout</div>
+<h2>説明</h2>
+<p>Yamaha YM2413 or ??? K-663A: 18-pin 0.3" PDIP (used in <a href="../item/mapper__nes-2-0-mapper-515.html" title="NES 2.0 Mapper 515">Mapper 515</a>). Also used as a cheaper and similar-sounding substitute for the <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> in the <a rel="nofollow" class="external text" href="http://www2s.biglobe.ne.jp/~tns/nr26730801.html">TNS-HFX4</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinout">Pinout</h2></div>
+<pre>YM2413 / K-663A                     UM3567 / U3567 / HTC-3567 / 3567 clones
+         .--\/--.                            .--\/--.
+  GND -- |01  18| &lt;&gt; D1               GND -- |01  24| -- n/c
+   D2 &lt;&gt; |02  17| &lt;&gt; D0                D2 &lt;&gt; |02  23| &lt;&gt; D1
+   D3 &lt;&gt; |03  16| -- +5V               D3 &lt;&gt; |03  22| &lt;&gt; D0
+   D4 &lt;&gt; |04  15| -&gt; RHYTHM OUT        D4 &lt;&gt; |04  21| -- +5V
+   D5 &lt;&gt; |05  14| -&gt; MELODY OUT       n/c -- |05  20| -- GND
+   D6 &lt;&gt; |06  13| &lt;- /RESET            D5 &lt;&gt; |06  19| -&gt; RHYTHM OUT
+   D7 &lt;&gt; |07  12| &lt;- /CE               D6 &lt;&gt; |07  18| -&gt; MELODY OUT
+  XIN -&gt; |08  11| &lt;- R/W               D7 &lt;&gt; |08  17| -- n/c
+ XOUT &lt;- |09  10| &lt;- A0               GND -- |09  16| &lt;- /RESET
+         '------'                     XIN -&gt; |10  15| &lt;- /CE
+                                     XOUT &lt;- |11  14| &lt;- R/W
+                                      n/c -- |12  13| &lt;- A0
+                                             '------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<ul><li>+5V, GND: power supply</li>
+<li>D0-D7: bi-directional data bus</li>
+<li>/RESET: also called /IC in datasheet, resets all chip registers to 0 when this pin is low</li>
+<li>/CE: chip select</li>
+<li>R/W: also called /WE in datasheet (low = write, high = read)</li>
+<li>A0: address (low) / data write (high) control</li>
+<li>RHYTHM OUT, MELODY OUT: analog audio outputs</li>
+<li>XIN, XOUT: clock in/out</li></ul>
+<p>Sources: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=16124">[1]</a>, <a rel="nofollow" class="external autonumber" href="http://www.alldatasheet.pl/datasheet-pdf/pdf/1135013/YAMAHA/YM2413.html">[2]</a>, <a rel="nofollow" class="external autonumber" href="https://www.msxpro.com/fm.html">[3]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-515.html">NES 2.0 Mapper 515</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__ym2149f-pinout.html">≪ 前: YM2149F pinout</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

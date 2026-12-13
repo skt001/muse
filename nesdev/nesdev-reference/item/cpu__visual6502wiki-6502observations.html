@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502Observations | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502Observations</div>
+</header>
+<h1>Visual6502wiki/6502Observations <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502Observations">Visual6502wiki/6502Observations</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-10T07:51:41Z（rev 19131）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502Observations</div>
+<h2>説明</h2>
+<p>We've found some interesting things on the 6502, from the layout level, up through circuit level to the programmer visible level.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Programmer_Visible">Programmer Visible</h1></div>
+<p>Notes here on bugs and undocumented behaviour.
+</p>
+<ul><li><a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html" title="Visual6502wiki/6502 BRK and B bit">BRK, the B bit</a>, and other interrupts</li>
+<li><a href="../item/cpu__visual6502wiki-6502-timing-of-interrupt-handling.html" title="Visual6502wiki/6502 Timing of Interrupt Handling">Timing of Interrupt Handling</a> noting that a taken branch delays interrupt handling, also that CLI/PLP allow one further instruction to execute, unlike RTI.</li>
+<li><a href="../item/cpu__visual6502wiki-6502-unsupported-opcodes.html" title="Visual6502wiki/6502 Unsupported Opcodes">Unsupported or undocumented opcodes</a> such as SAX and XAA</li>
+<li><a rel="nofollow" class="external text" href="https://www.pagetable.com/?p=406">The ROR bug</a> which is found only in rare early devices</li></ul>
+<p>See also <a href="../item/cpu__visual6502wiki-6502testprograms.html" title="Visual6502wiki/6502TestPrograms">our catalogue of 6502 test programs</a>, useful to verify simulators or emulators.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Circuit_and_Logic">Circuit and Logic</h1></div>
+<p>Notes here on timing fixes and non-digital circuit techniques, and departures from NMOS design style orthodoxy.
+</p>
+<ul><li><a href="../item/cpu__visual6502wiki-6502-datapath-control-timing-fix.html" title="Visual6502wiki/6502 datapath control timing fix">Signs of a fix</a> to datapath control timing</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Layout">Layout</h1></div>
+<p>Notes here on the traces of bug fixes, and remnants of the original 6501 layout.
+</p>
+<ul><li><a href="../item/cpu__visual6502wiki-6502-traces-of-6501.html" title="Visual6502wiki/6502 traces of 6501">Traces in the layout</a> of the original 6501 part which was withdrawn after legal wrangling</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html">Visual6502wiki/6502 BRK and B bit</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-timing-of-interrupt-handling.html">Visual6502wiki/6502 Timing of Interrupt Handling</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-unsupported-opcodes.html">Visual6502wiki/6502 Unsupported Opcodes</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502testprograms.html">Visual6502wiki/6502TestPrograms</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-datapath-control-timing-fix.html">Visual6502wiki/6502 datapath control timing fix</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-traces-of-6501.html">Visual6502wiki/6502 traces of 6501</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502decimalmode.html">≪ 前: Visual6502wiki/6502DecimalMode</a></span><span><a href="../item/cpu__visual6502wiki-6502testprograms.html">次: Visual6502wiki/6502TestPrograms ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

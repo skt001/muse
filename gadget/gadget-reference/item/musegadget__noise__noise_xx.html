@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.noise.noise_xx | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.noise.noise_xx</div>
+</header>
+<h1>musegadget.noise.noise_xx <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/noise/noise_xx.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.noise.noise_xx</div>
+<h2>説明</h2>
+<p class="none-note">この項目に、付随する説明コメントや docstring は出典ファイルにありません。定義そのものが意味の根拠です。</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>PROTOCOL_NAME</code></td><td><code>PROTOCOL_NAME = b'Noise_XX_25519_AESGCM_SHA256'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DH_KEY_LEN</code></td><td><code>DH_KEY_LEN = 32</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>AEAD_TAG_LEN</code></td><td><code>AEAD_TAG_LEN = 16</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MIN_MSG2_LEN</code></td><td><code>MIN_MSG2_LEN = DH_KEY_LEN + (DH_KEY_LEN + AEAD_TAG_LEN) + AEAD_TAG_LEN</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MIN_MSG3_LEN</code></td><td><code>MIN_MSG3_LEN = DH_KEY_LEN + AEAD_TAG_LEN + AEAD_TAG_LEN</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_SAFE_NONCE</code></td><td><code>MAX_SAFE_NONCE = (1 &lt;&lt; 53) - 1</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ALL_ZEROS_32</code></td><td><code>ALL_ZEROS_32 = b'\x00' * 32</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>X25519_LOW_ORDER_POINTS</code></td><td><code>X25519_LOW_ORDER_POINTS = (bytes(32), bytes([1]) + bytes(31), bytes([224, 235, 122, 124, 59, 65, 184, 174, 22, 86, 227, 250, 241, 159, 196, 106, 218, 9, 141, 235, 156, 50, 177, 253, 1...</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>NoiseProtocolError</code></td><td><code>class NoiseProtocolError(RuntimeError)</code></td><td><p>Raised when a Noise handshake or transport state machine is violated.</p></td></tr>
+<tr><td>関数</td><td><code>build_nonce_iv</code></td><td><code>build_nonce_ivnonce: int -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>CipherState</code></td><td><code>class CipherState</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>NoiseXXInitiator</code></td><td><code>class NoiseXXInitiator</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>NoiseXXResponder</code></td><td><code>class NoiseXXResponder</code></td><td><p>Test responder for protocol verification.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__noise__framing.html">≪ 前: musegadget.noise.framing</a></span><span><a href="../item/musegadget__noise__transport.html">次: musegadget.noise.transport ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

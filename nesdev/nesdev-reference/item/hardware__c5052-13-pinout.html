@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C5052-13 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ C5052-13 pinout</div>
+</header>
+<h1>C5052-13 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/C5052-13_pinout">C5052-13 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-04-16T10:56:14Z（rev 21049）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">C5052-13 pinout</div>
+<h2>説明</h2>
+<p>The <b>C5052-13</b> is a mapper chip with <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> and <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> functionality.
+</p>
+<pre>            .--\/--. 
+     +5V -- |01  40| &lt;- CPU A0
+    mode -&gt; |02  39| &lt;- CPU A1
+ PRG A13 &lt;- |03  38| &lt;- M2
+ PRG A14 &lt;- |04  37| &lt;- CPU A12
+ PRG A15 &lt;- |05  36| &lt;- CPU A13
+ PRG A16 &lt;- |06  35| &lt;- CPU A14
+ PRG A17 &lt;- |07  34| &lt;- CPU D4
+ PRG A18 &lt;- |08  33| &lt;- CPU D5
+ PRG /CE &lt;- |09  32| &lt;- CPU /ROMSEL
+WRAM +CE &lt;- |10  31| &lt;- CPU D6
+ CHR A10 &lt;- |11  30| &lt;- CPU D7
+ CHR A11 &lt;- |12  29| &lt;- CPU D0
+ CHR A12 &lt;- |13  28| &lt;- CPU R/!W
+ CHR A13 &lt;- |14  27| -&gt; CIRAM A10
+ CHR A14 &lt;- |15  26| &lt;- CPU D1
+ CHR A15 &lt;- |16  25| &lt;- CPU D2
+ CHR A16 &lt;- |17  24| &lt;- CPU D3
+ CHR A17 &lt;- |18  23| -&gt; PPU A12
+    /IRQ &lt;- |19  22| -&gt; PPU A11
+     GND -- |20  21| -&gt; PPU A10
+            `------' 
+            C5052-13 
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=19248">BBS - Interesting mapper: C5052-13 (DIP40)</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__bus-conflict.html">≪ 前: Bus conflict</a></span><span><a href="../item/hardware__ccu-v2-00-cf30288-pinout.html">次: CCU v2.00 CF30288 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

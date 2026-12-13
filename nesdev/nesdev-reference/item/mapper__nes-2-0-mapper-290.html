@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 290 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 290</div>
+</header>
+<h1>NES 2.0 Mapper 290 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_290">NES 2.0 Mapper 290</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-05-26T06:40:17Z（rev 7743）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 290</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 290 is used for the <i>Asder 20-in-1</i> multicart. Its UNIF board name is <b>BMC-NTD-03</b>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_latch">Address latch</h2></div>
+<pre>Mask: $8000
+
+$8000: A~[1PPP PMCC Sp.. .CCC]
+           ||| |||| ||    |||
+           ||| ||++-------+++- Select 8 KiB CHR-ROM bank at PPU $0000-$1FFF
+           ||| ||   |+-------- Select 16 KiB PRG-ROM bank at CPU $8000/$C000 if S=1
+           ||| ||   +--------- Select PRG-ROM bank size, 0=32 KiB, 1=16 KiB
+           ||| |+------------- Select nametable mirroring, 0=vertical, 1=horizontal 
+           +++-+-------------- Select 32 KiB PRG-ROM bank at CPU $8000
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>The game <i>Benico</i> on that multicart has graphical glitches during attract mode on real hardware.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-289.html">≪ 前: NES 2.0 Mapper 289</a></span><span><a href="../item/mapper__nes-2-0-mapper-291.html">次: NES 2.0 Mapper 291 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancement | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Enhancement</div>
+</header>
+<h1>Enhancement <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Enhancement">Enhancement</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-18T00:48:30Z（rev 20824）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Enhancement</div>
+<h2>説明</h2>
+<p>Some <a href="https://www.nesdev.org/wiki/Emulators" title="Emulators">emulators</a> intentionally deviate from perfect <a href="../item/history__accuracy.html" title="Accuracy">accuracy</a> in the interest of improving a game's appearance.
+Some of these can be realized in hardware; others cannot.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overdraw">Overdraw</h2></div>
+<p>Some emulators have an option to ignore the 8 sprites per line limit.
+There are two ways that this can interact with <a href="../item/ppu__ppu-sprite-evaluation.html" title="PPU sprite evaluation">sprite evaluation</a>.
+One is to turn off the mapper side effects of sprite data fetching past the eighth sprite, which can't be realized with actual carts.
+</p><p>The other way involves rearranging the fetch sequence of the sprite unit to allow 15 sprites on a line.
+This requires rearranging both in-range search and pattern fetch.
+Cycles 1-64 are normally spent clearing secondary OAM.
+Doubling the sprite count would make it take twice as long, but clearing only the Y coordinate would make it four times as fast, for a net result of cycles 1-30.
+This would allow the actual evaluation, which takes 2 cycles per sprite and 6 more per in-range sprite, to be expanded from 176 cycles to 218 cycles.
+For pattern fetch, skipping seven of the dummy nametable fetches at x=265, 273, 281, 289, 297, 305, and 313 would allow a total of 15 sprites' patterns to be fetched in one horizontal blank.
+The first dummy fetch at x=257 lets the timer of <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-family mappers trigger at the correct horizontal position, but it wouldn't work with the timer of <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="JY Company">JY Company</a> mapper in PA12/8 mode.
+</p><p>A video of the RetroUSB AVS famiclone <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=1XrjgZhG7q4">demonstrates its 15-sprite mode</a> using <i>Teenage Mutant Ninja Turtles</i>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Control">Control</h2></div>
+<p>An emulator designed for point-and-click games such as <a href="../item/misc__videomation.html" title="Videomation">Videomation</a> and <a href="https://www.nesdev.org/wiki/User:Tepples/Thwaite" title="User:Tepples/Thwaite">Thwaite</a> may support using a PC mouse, a touch screen, a Wii Remote, or a Kinect sensor to move a game object.
+This can take one of three forms:
+</p>
+<ul><li>The emulator can directly manipulate coordinates in RAM, as if a Pro Action Replay had a controller plugged into it.</li>
+<li>The emulator can patch the game to read absolute coordinates from mapper ports or from the <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a> (if only one dimension is needed), <a href="../item/controller__oeka-kids-tablet.html" title="Oeka Kids tablet">Oeka Kids tablet</a>, or <a href="https://www.nesdev.org/w/index.php?title=Power_Glove&amp;action=edit&amp;redlink=1" class="new" title="Power Glove (page does not exist)">Power Glove</a>.</li>
+<li>The emulator can patch the game to read mickeys (coordinate differences over time) from mapper ports or from the <a href="../item/controller__mouse.html" title="Mouse">Super NES Mouse</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Resolution">Resolution</h2></div>
+<p>The cheap way to upgrade a game's graphics from the NES's native 240p to something bigger is to apply pixel art resampling algorithms such as Super 2xSaI, Scale2x, or hq2x.
+A more powerful way involves creating a large graphic for each small graphic used by the game, as seen in high-resolution texture packs for HDNes, HiSMS, and several Nintendo 64 emulators.
+For CHR ROM games, this could be a CHR ROM with more pixels and more bit depth than the game's existing CHR ROM.
+Rendering would use the bigger one, while $2007 readback and sprite 0 detection would still use the smaller one.
+Many CHR RAM games could use a hash table from 16-byte original tiles to larger tiles, though this would fail in games relying heavily on <a href="../item/misc__chr-rom-vs-chr-ram.html#CHR_RAM" title="CHR ROM vs. CHR RAM">dynamic drawing to CHR RAM</a> (e.g. <i>Hatris</i>, <i>Qix</i>, <i>Videomation</i>, <i>Solstice</i>, <i>Elite</i>, the <i>Blockout</i> prototype and its clone <i>3D Block</i>, the second level of <i>Battletoads</i>, dialogue in <i><a href="https://www.nesdev.org/wiki/User:Miau/Super_Bat_Puncher" title="User:Miau/Super Bat Puncher">Super Bat Puncher</a></i> and <i><a href="https://www.nesdev.org/wiki/User:NovaSquirrel/Nova_the_Squirrel" title="User:NovaSquirrel/Nova the Squirrel">Nova the Squirrel</a></i>, menus in <i><a href="https://www.nesdev.org/wiki/User:Tepples/RHDE" title="User:Tepples/RHDE">RHDE</a></i>, the <a href="../item/misc__action-53.html" title="Action 53">Action 53</a> menu, and a forthcoming Z-machine interpreter).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Map_logging">Map logging</h2></div>
+<p>A game incrementally updates the nametables and then writes the new <a href="../item/ppu__ppu-scrolling.html" title="PPU scrolling">scroll position</a> to the PPU to make them visible.
+This means an emulator can't see the entire level.
+But an emulator could watch the <a href="../item/ppu__ppu-registers.html" title="PPU registers">scroll registers</a> and assemble newly visible areas into a map of the level.
+And then it could save the map for the next playthrough in order to provide a widescreen view of upcoming areas, automatic creation of an atlas for a game guide, or even a view of a full map on a high-definition screen.<a rel="nofollow" class="external autonumber" href="https://gaming.stackexchange.com/a/254791/69014">[1]</a>
+</p><p>The <a rel="nofollow" class="external text" href="http://nintaco.com/faq.html#Emulation">map maker in Nintaco</a> does some of this.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sound">Sound</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Pop_reduction">Pop reduction</h3></div>
+<p>Some games make harsh popping noises when they begin to play sampled sound on <a href="../item/apu__apu-dmc.html" title="APU DMC">APU DMC</a>.
+This is caused by a write to $4011 to set the center line of the sample instead of relying on saturation to push the sample toward the center.
+A few emulators support "pop reduction", which ignores all writes to $4011, but this fails when games intentionally cause pops by using timed writes to $4011, such as the speech in <i>Big Bird's Hide and Speak</i> and <i>Joshua</i> and a few games that use $4011 pops as a crude kick drum.
+</p><p>One way to accommodate both of these cases without using CRC to detect game-specific settings involves a sixth audio channel and a heuristic to distinguish sample start pops from intentional changes.
+If $4011 is written, and it is a sample start pop, add the old $4011 value to the sixth channel and subtract the new $4011 value.
+This way, the pop is exactly canceled out by the sixth channel, which <a href="https://en.wikipedia.org/wiki/Leaky_integrator" class="extiw" title="wikipedia:Leaky integrator">decays over the course of a few frames</a> to avoid <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=115276#p115276">overflow</a>.
+The most reliable heuristic to distinguish a sample start pop from other uses of $4011, such as kick pops and the DMC sawtooth wave trick, is that a sample start pop occurs in the same frame as a rising edge on $4015 bit 4 and at least 3 frames after the previous $4011 write.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Recorded_music_playback_through_the_mapper">Recorded music playback through the mapper</h3></div>
+<p>The Japanese version of <i>Bases Loaded</i> uses the <a href="../item/mapper__ines-mapper-086.html" class="mw-redirect" title="JF-13">JF-13</a> board, which has a sampled audio playback chip.
+Write a value, and a sound begins to play through the mapper sound channel of the authentic Famicom console.
+Likewise, the TurboGrafx-16 and Sega Genesis consoles supported CD peripherals allowing playback of Red Book audio during game play.
+Emulators could support adding a virtual chip that plays higher quality sound.
+Each such game would come with .mp3 or .ogg files and a cue sheet to tell what sounds to play when what values are written.
+Games could be patched to allow the use of, say, OCRemix versions of songs.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/history__accuracy.html">Accuracy</a></li>
+<li><a href="../item/ppu__ppu-sprite-evaluation.html">PPU sprite evaluation</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__j-y-company-asic.html">J.Y. Company ASIC</a></li>
+<li><a href="../item/misc__videomation.html">Videomation</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+<li><a href="../item/controller__oeka-kids-tablet.html">Oeka Kids tablet</a></li>
+<li><a href="../item/controller__mouse.html">Mouse</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/ppu__ppu-scrolling.html">PPU scrolling</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__emulator-tests.html">≪ 前: Emulator tests</a></span><span><a href="../item/misc__errata.html">次: Errata ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

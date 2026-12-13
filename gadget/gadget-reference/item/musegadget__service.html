@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.service | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.service</div>
+</header>
+<h1>musegadget.service <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/service.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.service</div>
+<h2>説明</h2>
+<p>Keep a paired device connected to its Muse.</p>
+<p>Each round fetches the leased VMs with the device token (which also yields a fresh per-VM bearer), connects to the default VM and serves commands until the connection ends. Failures back off exponentially. A session that stayed up for a while resets the backoff. The device token is rotated before it expires, and immediately if the API rejects it.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_NOISE_HOST</code></td><td><code>DEFAULT_NOISE_HOST = server_hosts.NOISE_HOST</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>BACKOFF_BASE_S</code></td><td><code>BACKOFF_BASE_S = 2.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>BACKOFF_MAX_S</code></td><td><code>BACKOFF_MAX_S = 60.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>AUTH_BACKOFF_MIN_S</code></td><td><code>AUTH_BACKOFF_MIN_S = 15.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>HEALTHY_SESSION_S</code></td><td><code>HEALTHY_SESSION_S = 30.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>HEALTHY_RECONNECT_S</code></td><td><code>HEALTHY_RECONNECT_S = 1.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>UNPAIRED_POLL_S</code></td><td><code>UNPAIRED_POLL_S = 30.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>LOCAL_WRITE_TIMEOUT_S</code></td><td><code>LOCAL_WRITE_TIMEOUT_S = 10</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_LOCAL_REQUEST</code></td><td><code>MAX_LOCAL_REQUEST = 4 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_WAIT_S</code></td><td><code>MAX_WAIT_S = 600</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>REPLY_POLL_S</code></td><td><code>REPLY_POLL_S = 0.5</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CLEANUP_S</code></td><td><code>CLEANUP_S = 2.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_HELD_EVENTS</code></td><td><code>MAX_HELD_EVENTS = 64</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_HELD_TEXT_BYTES</code></td><td><code>MAX_HELD_TEXT_BYTES = 64 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>OWNER_POLL_S</code></td><td><code>OWNER_POLL_S = 1.0</code></td><td><p>How often a session checks that its pairing is still the one saved (a local unpair or pairing changes it).</p></td></tr>
+<tr><td>定数</td><td><code>TOKEN_REFRESH_AGE_S</code></td><td><code>TOKEN_REFRESH_AGE_S = 3 * 3600</code></td><td><p>Device access tokens live about 4 hours; rotate at 3.</p></td></tr>
+<tr><td>定数</td><td><code>TOKEN_RETRY_S</code></td><td><code>TOKEN_RETRY_S = 300</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>select_vm</code></td><td><code>select_vmvms: list[dict], preferred_vm_id: object=None -&gt; dict | None</code></td><td><p>The VM to connect to: the one setup named, else the default, else the first.</p>
+<p><code>preferred_vm_id</code> is the VM the Muse app was connected to during setup (pairing.json), matched against the id a session would connect with (<code>muse_api.vm_session_id()</code>, as on the ESP32; a VM's name is never an id). One that fetch_vms no longer lists (a reset replaced it, say) is passed over for the account's default, as on the ESP32 (<code>protocols/test-vectors/vm-select-v1.json</code>).</p></td></tr>
+<tr><td>関数</td><td><code>forget_owner_of</code></td><td><code>forget_owner_ofpairing: dict -&gt; None</code></td><td><p>The owner of <code>pairing</code> is gone: their state goes (config.forget_owner), unless the device was paired again while the session that heard it ran, whose new owner's state stays.</p></td></tr>
+<tr><td>クラス</td><td><code>Backoff</code></td><td><code>class Backoff</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Service</code></td><td><code>class Service</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>非同期関数</td><td><code>send_and_wait</code></td><td><code>send_and_waitsession: LinkSession, send, session_id: str | None, wait_s: float -&gt; dict</code></td><td><p>Send a message with <code>send()</code> and wait up to <code>wait_s</code> seconds in all for Muse's answer.</p>
+<p>The chat subscription opens before the message goes. As on the ESP32 firmware, the answer is what follows the message's own <code>message.user</code> event, or what names the message as its parent; a :class:<code>MuseTurn</code> picks the replies out of that. A side chat Muse doesn't know yet is created by the message, so the message goes first and the chat's replies are the answer.</p>
+<p>Returns <code>send()</code>'s result, plus <code>"reply"</code> once Muse acknowledged the message: the text of its answer (blank-line separated when it sent several messages, "" when it finished without text), or None when no answer came, with <code>"detail"</code> saying why. <code>"partial"</code> is true when the wait ran out while Muse was still answering. A send Muse didn't acknowledge in time returns <code>"sent": "unknown"</code>.</p></td></tr>
+<tr><td>関数</td><td><code>run_service</code></td><td><code>run_serviceidentity: Identity, executor: Executor, sdk_token: str | None=None, make_service=Service -&gt; None</code></td><td><p>Serve until a signal stops it, with the local socket, orphans reaped as PID 1 and a crash noted for the next run to report. <code>make_service</code> builds the service from these arguments (a Service subclass, say).</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__server_hosts.html">≪ 前: musegadget.server_hosts</a></span><span><a href="../item/musegadget__streaming.html">次: musegadget.streaming ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

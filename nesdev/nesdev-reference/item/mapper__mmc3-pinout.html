@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC3 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC3 pinout</div>
+</header>
+<h1>MMC3 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC3_pinout">MMC3 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-04T04:02:20Z（rev 24190）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC3 pinout</div>
+<h2>説明</h2>
+<p>Nintendo <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>: 44-pin 0.8mm pitch QFP (Canonically <a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">mapper 4</a>)
+</p>
+<pre>                              ___
+                             /   \
+                            /     \
+                    n/c -- / 1  44 \ -&gt; CHR A16 (r)
+           (r) CHR A10 &lt;- / 2    43 \ -&gt; CHR A11 (r)
+          (n) PPU A12 -&gt; / 3   O  42 \ -&gt; PRG RAM /WE (w)
+         (n) PPU A11 -&gt; / 4        41 \ -&gt; PRG RAM +CE (w)
+        (n) PPU A10 -&gt; / 5          40 \ -- GND
+               GND -- / 6            39 \ &lt;- CPU D3 (nrw)         Orientation:
+      (r) CHR A13 &lt;- / 7              38 \ &lt;- CPU D2 (nrw)        ------------------
+     (r) CHR A14 &lt;- / 8                37 \ &lt;- CPU D4 (nrw)          33        23
+    (r) CHR A12 &lt;- / 9                  36 \ &lt;- CPU D1 (nrw)          |        |
+ (n) CIRAM A10 &lt;- / 10                   35 \ &lt;- CPU D5 (nrw)        .----------.
+  (r) CHR A15 &lt;- / 11                     34 \ &lt;- CPU D0 (nrw)    34-|          |-22
+                /        Nintendo MMC3        \                      | Nintendo |
+                \        Package QFP-44       /                      | MMC3B    |
+  (r) CHR A17 &lt;- \ 12     0.8mm pitch     33 / &lt;- CPU D6 (nrw)    44-|o         |-12
+      (n) /IRQ &lt;- \ 13                   32 / &lt;- CPU A0 (nrw)        \----------'
+    (n) /ROMSEL -&gt; \ 14                 31 / &lt;- CPU D7 (nrw)          |        |
+             GND -- \ 15               30 / -&gt; PRG RAM /CE (w)        1        11
+              n/c -- \ 16             29 / &lt;- M2 (n)
+           (n) R/W -&gt; \ 17           28 / -- GND          Legend:
+        (r) PRG A15 &lt;- \ 18         27 / -- VCC           ------------------------------
+         (r) PRG A13 &lt;- \ 19       26 / -&gt; PRG /CE (r)    --[MMC3]-- Power
+          (n) CPU A14 -&gt; \ 20     25 / -&gt; PRG A17 (r)     -&gt;[MMC3]&lt;- MMC3 input
+           (r) PRG A16 &lt;- \ 21   24 / &lt;- CPU A13 (n)      &lt;-[MMC3]-&gt; MMC3 output
+            (r) PRG A14 &lt;- \ 22 23 / -&gt; PRG A18 (r)           n      NES connection
+                            \     /                           r      ROM chip connection
+                             \   /                            w      RAM chip connection
+                              \ /
+                               V
+01, 16: both officially no connection. sometimes shorted to pin 02, 15 respectively
+</pre>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Functional_variations">Functional variations</h1></div>
+<p>As with several other ASIC mappers, parts of the pinout are often repurposed:
+</p>
+<div class="mw-heading mw-heading2"><h2 id="iNES_Mapper_037_and_iNES_Mapper_047"><a href="../item/mapper__ines-mapper-037.html" title="INES Mapper 037">iNES Mapper 037</a> and <a href="../item/mapper__ines-mapper-047.html" title="INES Mapper 047">iNES Mapper 047</a></h2></div>
+<p>Mappers <a href="../item/mapper__ines-mapper-037.html" title="INES Mapper 037">37</a> and <a href="../item/mapper__ines-mapper-047.html" title="INES Mapper 047">47</a> connect pins 42 and 30 to a <a href="../item/hardware__74161.html" title="74161">74161</a>
+</p>
+<ul><li>Pin 30 (was PRG RAM /CE) is now 74'161 CLOCK</li>
+<li>Pin 34 (CPU D0) is additionally 74'161 D0</li>
+<li>In mapper 37, Pins 36, 38 (CPU D1, CPU D2) are additionally 74'161 D1, D2.</li>
+<li>Pin 42 (was PRG RAM /WE) is now 74'161 /LOAD</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="TKSROM_and_TLSROM">TKSROM and TLSROM</h2></div>
+<p><a href="../item/mapper__ines-mapper-118.html" title="INES Mapper 118">iNES Mapper 118</a> connects pin 12 to CIRAM A10, and pin 10 is n/c.
+</p>
+<ul><li>Pin 10 (was CIRAM A10) is now no-connect</li>
+<li>Pin 12 (was CHR A17) is now CIRAM A10.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="TQROM"><a href="../item/mapper__ines-mapper-119.html" title="INES Mapper 119">TQROM</a></h2></div>
+<p><a href="../item/mapper__ines-mapper-119.html" title="INES Mapper 119">iNES Mapper 119</a> connects pin 44 to a <a href="../item/hardware__7432.html" title="7432">7432</a> and to the CHR RAM's +CE pin.
+</p>
+<ul><li>Pin 44 (was CHR A16) is now CHR RAM +CE.</li>
+<li>Pin 44 is also ORed with PPU A13 and that goes to CHR ROM -CE</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Acclaim_MC-ACC_pinout">Acclaim <a href="../item/hardware__mc-acc-pinout.html" title="MC-ACC pinout">MC-ACC pinout</a></h2></div>
+<p><a href="../item/mapper__mmc3.html#IRQ_Specifics" title="MMC3">MC-ACC</a> chip: (40-pin 0.6" DIP)
+</p>
+<pre>               .--\/--.
+        GND ?? |01  40| -- 5V
+(r) PRG A16 &lt;- |02  39| -&gt; PRG A18 (r)
+(r) PRG A15 &lt;- |03  38| -&gt; PRG A17 (r)
+(n) CPU A14 -&gt; |04  37| -&gt; PRG A14 (r)
+(n) CPU A13 -&gt; |05  36| -&gt; PRG A13 (r)
+        n/c ?? |06  35| &lt;- CPU R/W (n)
+        n/c ?? |07  34| &lt;- /ROMSEL (n)
+        n/c ?? |08  33| -&gt; PRG /OE (r)
+(nr) CPU A0 -&gt; |09  32| &lt;- CPU D7 (nr)
+(nr) CPU D0 -&gt; |10  31| &lt;- CPU D6 (nr)
+(nr) CPU D1 -&gt; |11  30| &lt;- CPU D5 (nr)
+(nr) CPU D2 -&gt; |12  29| &lt;- CPU D4 (nr)
+(r) CHR A16 &lt;- |13  28| &lt;- CPU D3 (nr)
+(r) CHR A15 &lt;- |14  27| -&gt; CIRAM A10 (n)
+(r) CHR A14 &lt;- |15  26| -&gt; CHR A17 (r)
+(r) CHR A13 &lt;- |16  25| -&gt; /IRQ (n)
+(r) CHR A12 &lt;- |17  24| &lt;- PPU A12 (n)
+(r) CHR A11 &lt;- |18  23| &lt;- PPU A11 (n)
+(r) CHR A10 &lt;- |19  22| &lt;- PPU A10 (n)
+        GND -- |20  21| &lt;- M2 (n)
+               '------'
+
+39: confirmed in <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=292722#p292722">[1]</a>
+24: on the <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=55741">55741 PCB</a>, deglitched and shaped as MCACCA12IN = AND(PPUA12,AND(AND(AND(PPUA12)))). <a rel="nofollow" class="external text" href="http://kevtris.org/mappers/2ndparty/acclaim_55741.html">Kevtris's notes</a>
+</pre>
+<p>Source: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=16795#p16795">https://forums.nesdev.org/viewtopic.php?p=16795#p16795</a>
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Pirate_versions_(600_mil_40-pin_DIP_package)"><span id="Pirate_versions_.28600_mil_40-pin_DIP_package.29"></span>Pirate versions (600 mil 40-pin DIP package)</h1></div>
+<pre>             .--\/--.                              .--\/--.                           .--\/--.
+       M2 -&gt; |01  40| -- VCC            /ROMSEL -&gt; |01  40| -&gt; WRAM /CE    CHR A13 &lt;- |01  40| &lt;- PPU A10
+ WRAM /CE &lt;- |02  39| -- NC             PRG /CE &lt;- |02  39| -- VCC         CHR A14 &lt;- |02  39| &lt;- PPU A11
+   CPU D7 -&gt; |03  38| -&gt; PRG /CE       WRAM /WE &lt;- |03  38| -&gt; WRAM +CE    CHR A12 &lt;- |03  38| &lt;- PPU A12
+   CPU A0 -&gt; |04  37| -&gt; PRG A17        CPU A14 -&gt; |04  37| &lt;- CPU R/W   CIRAM A10 &lt;- |04  37| -&gt; CHR A10
+   CPU D6 -&gt; |05  36| &lt;- CPU A13        CPU A13 -&gt; |05  36| -&gt; PRG A13     CHR A15 &lt;- |05  36| -&gt; CHR A16
+   CPU D0 -&gt; |06  35| -&gt; PRG A18         CPU A0 -&gt; |06  35| -&gt; PRG A14     CHR A17 &lt;- |06  35| -&gt; CHR A11
+   CPU D5 -&gt; |07  34| -&gt; PRG A14             M2 -&gt; |07  34| -&gt; PRG A15        /IRQ &lt;- |07  34| -&gt; WRAM /WE
+   CPU D1 -&gt; |08  33| -&gt; PRG A16        PPU A12 -&gt; |08  33| -&gt; PRG A16     /ROMSEL -&gt; |08  33| -&gt; WRAM +CE
+   CPU D4 -&gt; |09  32| &lt;- CPU A14           /IRQ &lt;- |09  32| -&gt; PRG A17         GND -- |09  32| -- GND
+   CPU D2 -&gt; |10  31| -&gt; PRG A13      CIRAM A10 &lt;- |10  31| -&gt; PRG A18     CPU R/W -&gt; |10  31| &lt;- CPU D3
+   CPU D3 -&gt; |11  30| -&gt; PRG A15        PPU A10 -&gt; |11  30| -- NC          PRG A15 &lt;- |11  30| &lt;- CPU D2
+ WRAM +CE &lt;- |12  29| &lt;- CPU R/W        PPU A11 -&gt; |12  29| -&gt; CHR A17     PRG A13 &lt;- |12  29| &lt;- CPU D4
+ WRAM /WE &lt;- |13  28| &lt;- /ROMSEL         CPU D0 -&gt; |13  28| -&gt; CHR A16     CPU A14 -&gt; |13  28| &lt;- CPU D1
+  CHR A11 &lt;- |14  27| -&gt; /IRQ            CPU D1 -&gt; |14  27| -&gt; CHR A15     PRG A16 &lt;- |14  27| &lt;- CPU D5
+  CHR A16 &lt;- |15  26| -&gt; CHR A17         CPU D2 -&gt; |15  26| -&gt; CHR A14     PRG A14 &lt;- |15  26| &lt;- CPU D0
+  CHR A10 &lt;- |16  25| -&gt; CHR A15         CPU D3 -&gt; |16  25| -&gt; CHR A13     PRG A18 &lt;- |16  25| &lt;- CPU D6
+  PPU A12 -&gt; |17  24| -&gt; CIRAM A10       CPU D4 -&gt; |17  24| -&gt; CHR A12     CPU A13 -&gt; |17  24| &lt;- CPU A0
+  PPU A11 -&gt; |18  23| -&gt; CHR A12         CPU D5 -&gt; |18  23| -&gt; CHR A11     PRG A17 &lt;- |18  23| &lt;- CPU D7
+  PPU A10 -&gt; |19  22| -&gt; CHR A14         CPU D6 -&gt; |19  22| -&gt; CHR A10     PRG /CE &lt;- |19  22| -&gt; WRAM /CE
+      GND -- |20  21| -&gt; CHR A13            GND -- |20  21| &lt;- CPU D7          VCC -- |20  21| &lt;- M2
+             `------'                              `------'                           '------'
+            AX5202P #1                      AX5202P #2 / MC-3 (NTDEC's?)                 88
+</pre>
+<pre>             .--\/--.                              .--\/--.                           .--\/--.             
+  CHR A10 &lt;- |01  40| -- VCC            PPU A10 -&gt; |01  40| -- VCC              M2 -&gt; |01  40| -- VCC   
+  PPU A12 -&gt; |02  39| -&gt; CHR A16        PPU A11 -&gt; |02  39| -&gt; PRG A18?    CPU R/W -&gt; |02  39| &lt;- PPU A10
+  PPU A11 -&gt; |03  38| -&gt; CHR A11        PPU A12 -&gt; |03  38| -&gt; PRG A17?    /ROMSEL -&gt; |03  38| &lt;- PPU A11
+  PPU A10 -&gt; |04  37| -&gt; WRAM /WE       CHR A10 &lt;- |04  37| -&gt; PRG A16    WRAM +CE &lt;- |04  37| &lt;- PPU A12  
+  CHR A13 &lt;- |05  36| -&gt; WRAM +CE       CHR A11 &lt;- |05  36| -&gt; PRG A15    WRAM /CE &lt;- |05  36| &lt;- CPU A0  
+  CHR A14 &lt;- |06  35| &lt;- CPU D3         CHR A12 &lt;- |06  35| -&gt; PRG A14    WRAM /WE &lt;- |06  35| &lt;- CPU A13  
+  CHR A12 &lt;- |07  34| &lt;- CPU D2         CHR A13 &lt;- |07  34| -&gt; PRG A13     PRG /CE &lt;- |07  34| &lt;- CPU A14  
+CIRAM A10 &lt;- |08  33| &lt;- CPU D4         CHR A14 &lt;- |08  33| &lt;- CPU D7       CPU D0 -&gt; |08  33| -&gt; /IRQ   
+  CHR A15 &lt;- |09  32| &lt;- CPU D1         CHR A15 &lt;- |09  32| &lt;- CPU D6       CPU D1 -&gt; |09  32| -&gt; DELAYED M2
+  CHR A17 &lt;- |10  31| &lt;- CPU D5         CHR A16 &lt;- |10  31| &lt;- CPU D5       CPU D2 -&gt; |10  31| -&gt; CIR A10  
+     /IRQ -&gt; |11  30| &lt;- CPU D0        ?CHR A17 &lt;- |11  30| &lt;- CPU D4       CPU D3 -&gt; |11  30| -&gt; CHR A17  
+  /ROMSEL -&gt; |12  29| &lt;- CPU D6         /ROMSEL -&gt; |12  29| &lt;- CPU D3       CPU D4 -&gt; |12  29| -&gt; CHR A15  
+  CPU R/W -&gt; |13  28| &lt;- CPU A0         CPU R/W -&gt; |13  28| &lt;- CPU D2       CPU D5 -&gt; |13  28| -&gt; CHR A14  
+  PRG A15 &lt;- |14  27| &lt;- CPU D7            /IRQ &lt;- |14  27| &lt;- CPU D1       CPU D6 -&gt; |14  27| -&gt; CHR A13  
+  PRG A13 &lt;- |15  26| -&gt; WRAM /CE       CIR A10 &lt;- |15  26| &lt;- CPU D0       CPU D7 -&gt; |15  26| -&gt; CHR A12
+  CPU A14 -&gt; |16  25| &lt;- M2             CPU A0  -&gt; |16  25| ?? ?           PRG A13 &lt;- |16  25| -&gt; CHR A11  
+  PRG A16 &lt;- |17  24| -&gt; PRG /CE        CPU A13 -&gt; |17  24| -&gt; PRG /CE     PRG A14 &lt;- |17  24| -&gt; CHR A10  
+  PRG A14 &lt;- |18  23| ??                CPU A14 -&gt; |18  23| ?? ?           PRG A15 &lt;- |18  23| -&gt; CHR A16  
+  PRG A18 &lt;- |19  22| -&gt; PRG A17             M2 -&gt; |19  22| ?? ?           PRG A16 &lt;- |19  22| -&gt; PRG A18  
+      GND -- |20  21| &lt;- CPU A13            GND -- |20  21| ?? ?               GND -- |20  21| -&gt; PRG A17  
+             '------'                              '------'                           '------'             
+               9112                                7903 9102                             T1
+</pre>
+<p>Notes:
+</p>
+<ul><li>Those chips are fully compatible MMC3 clone ICs that can be found in many bootleg games (there might be minor differences like the PPU A12 edge on which the scanline counter is clocked).</li>
+<li>The connections to edge connector for single games are the same in both pirate and original version, although some pirate multicarts use those chips in non-standard way with different connections.</li>
+<li>There are reports that some lots of AX5202P contain a large number of factory seconds with the IRQ not working.</li>
+<li>AX5202P #1 and AX5202P #2 are confirmed to enable WRAM at $6000-$7FFF at power up but protect them from writes (during CPU write cycle to $6000-$7FFF when WRAM is protected, WRAM !CE and WRAM CE are not asserted). When RAM is disabled, open bus behavior is observed.</li>
+<li>NC seems to be not connected internally in both versions (multimeter diode test does not show any conducting voltage between NC and any other pins).</li>
+<li>AX5202P #1 is the one you can still buy nowadays (it has AX5202P marking) (this applies to <a href="../item/hardware__smd133-aa6023-pinout.html" title="SMD133 (AA6023) pinout">MindKids' brand new DIP-40 AX5202Ps with AA6023 core inside</a> too, with just a few pin differences).</li>
+<li>AX5202P #2 was found in at least one game - Doki Doki Yuuenchi bootleg (the chip does not have any markings).</li>
+<li>Boards with clone MMC3 IC sometimes use WRAM enable line for different purposes, usually for outer banking.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>AX5202P #1: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=5280">BBS</a></li>
+<li>AX5202P #2: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=15813&amp;view=previous#p205854">BBS</a></li>
+<li>88 <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=16864">BBS</a></li>
+<li>9112 <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=156990#p156990">BBS</a></li>
+<li>7903 9102 <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=18602#p236010">BBS</a></li>
+<li>T1 <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=23096">[2]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-037.html">INES Mapper 037</a></li>
+<li><a href="../item/mapper__ines-mapper-047.html">INES Mapper 047</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/mapper__ines-mapper-118.html">INES Mapper 118</a></li>
+<li><a href="../item/mapper__ines-mapper-119.html">INES Mapper 119</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/hardware__mc-acc-pinout.html">MC-ACC pinout</a></li>
+<li><a href="../item/hardware__smd133-aa6023-pinout.html">SMD133 (AA6023) pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc3-nrom-multicart.html">≪ 前: MMC3 + NROM multicart</a></span><span><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html">次: MMC3 with CHR ROM and CHR RAM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

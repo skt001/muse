@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NINA-003-006 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NINA-003-006</div>
+</header>
+<h1>NINA-003-006 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NINA-003-006">NINA-003-006</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-16T06:12:36Z（rev 22985）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NINA-003-006</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>NINA-003-006</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>American Video Entertainment
+</td></tr>
+
+
+
+
+<tr>
+<td><b>Boards</b>
+</td>
+<td>NINA-03, NINA-06
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>64K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>64K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8k
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__nina-003-006.html" class="mw-redirect" title="INES Mapper 079">079</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=79">iNES 079</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><b>iNES Mapper 079</b> denotes the 72-pin <b>NINA-03</b> and <b>NINA-06</b> circuit boards, produced by <a href="http://community.fandom.com/wiki/c:bootleggames:American_Video_Entertainment" class="extiw" title="wikia:c:bootleggames:American Video Entertainment">American Video Entertainment</a>. They only differ in the nature of the CIC — the former always has a microcontroller, the latter may instead have a charge pump. The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format designates <b>mapper 79</b> to NINA-03 and NINA-06.
+</p><p><b>iNES Mapper 146</b> denotes the 60-pin <b>Sachen 3015</b> and <b>SA-016</b> (chip-on-board) circuit boards, which are functionally identical.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KB switchable PRG ROM bank</li>
+<li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Control_Register">Control Register</h3></div>
+<p>This register is located at addresses:
+</p>
+<pre>F        bit      0
+---- ---- ---- ----
+010x xxx1 xxxx xxxx
+</pre>
+<p>That is, $4100-$41FF, $4300-$43FF, $45xx, $47xx, ..., $5Dxx, and $5Fxx.
+</p>
+<pre>7  bit  0
+---- ----
+.... PCCC
+     ||||
+     |+++-- Select 8 KB CHR ROM bank for PPU $0000-$1FFF
+     +----- Select 32 KB PRG ROM bank for CPU $8000-$FFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Variants">Variants</h2></div>
+<p>HES/AVE released three multicarts of NINA-06 games (<i>HES 6-in-1</i>, <i>Mind Blower Pak</i>, and <i>Total Funpak (HES)</i>), which is <a href="../item/mapper__ines-mapper-113.html" title="INES Mapper 113">mapper 113</a>. The multicart increases the bankable memory to 256 KiB PRG and 128 KiB CHR, and adds run-time selectable mirroring.
+<a href="../item/mapper__ines-mapper-148.html" title="INES Mapper 148">iNES Mapper 148</a> has the same bit assignment in the data latch, but moves the latch register to the CPU $8000-$FFFF register, introducing bus conflicts.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Errata">Errata</h2></div>
+<p>For mapper 79 but not 146, FCEUX additionally implements a CNROM switch at CPU $8000-$FFFF, apparently to run a few <a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 003">mapper 3</a> games that are incorrectly set to mapper 79 in GoodNES 3.23b.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__ines-mapper-113.html">INES Mapper 113</a></li>
+<li><a href="../item/mapper__ines-mapper-148.html">INES Mapper 148</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-event.html">≪ 前: NES-EVENT</a></span><span><a href="../item/mapper__nrom.html">次: NROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root CAs | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Root CAs</div>
+</header>
+<h1>Root CAs <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Root CAs</div>
+<h2>説明</h2>
+<p>musegadget uses the system trust store and checks it for four root CAs linked to eMudhra:</p>
+<ul><li><strong>Compromised:</strong> emSign ECC Root CA - G3, whose intermediates' private keys became public, and Comodo AAA Services root, which cross-signed them. musegadget won't start or connect (exit code 78), and <code>doctor</code> reports <code>FAIL</code>, while the store can't be read or still trusts either. Update the <code>ca-certificates</code> package, then restart musegadget. The installer updates that package, and stops before it downloads uv or musegadget (exit code 78) if the store still trusts one of these roots. Debian 11 and Raspberry Pi OS Bullseye get no more <code>ca-certificates</code> updates, and their last one still has both roots, which Debian 12 and later dropped. There, once, stop trusting them on the machine with the two commands below, which the installer prints when it stops, then run the installer again. openSUSE's store still includes Comodo AAA Services root (for email), so on openSUSE put it in the blocklist, as described below, before installing.</li><li><strong>Retired:</strong> emSign Root CA - C1 and emSign ECC Root CA - C3, which Mozilla removed at eMudhra's request as it retires its dual-purpose roots, not because of a compromise. Some distros' <code>ca-certificates</code> packages still include them. musegadget still connects, but logs a warning, <code>doctor</code> reports <code>WARN</code>, and the installer prints a warning.</li></ul>
+<p>To stop trusting one of these roots yourself on Debian, Ubuntu or Raspberry Pi OS, put <code>!</code> in front of its line in <code>/etc/ca-certificates.conf</code> (change the existing line rather than adding a new one), then rebuild the store. For the retired roots:</p>
+<pre><code class="language-sh">sudo sed -i -e 's|^mozilla/emSign_Root_CA_-_C1\.crt$|!&amp;|' \
+    -e 's|^mozilla/emSign_ECC_Root_CA_-_C3\.crt$|!&amp;|' /etc/ca-certificates.conf
+sudo update-ca-certificates</code></pre>
+<p>For the compromised roots on Debian 11 or Raspberry Pi OS Bullseye (the commands the installer prints):</p>
+<pre><code class="language-sh">sudo sed -i -e 's|^mozilla/Comodo_AAA_Services_root\.crt$|!&amp;|' \
+    -e 's|^mozilla/emSign_ECC_Root_CA_-_G3\.crt$|!&amp;|' /etc/ca-certificates.conf
+sudo update-ca-certificates</code></pre>
+<p><code>sudo dpkg-reconfigure ca-certificates</code> lets you deselect them interactively instead. On Fedora and Arch, put a copy of each certificate in the p11-kit blocklist (<code>/etc/pki/ca-trust/source/blocklist/</code> on Fedora, <code>/etc/ca-certificates/trust-source/blocklist/</code> on Arch), then run <code>sudo update-ca-trust</code>. On openSUSE, put them in <code>/etc/pki/trust/blocklist/</code> and run <code>sudo update-ca-certificates</code>. The PEM block for each root, under its name, is in [<code>tests/vectors/distrusted_roots.pem</code>](tests/vectors/distrusted_roots.pem).</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__behind-a-proxy.html">Behind a proxy</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__realtime-voice-wav-first.html">Realtime voice (WAV first)</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__video-calls.html">Video calls</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__optional-hey-muse-wake-word.html">Optional Hey Muse wake word</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__hack-and-extend-it.html">Hack and extend it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__manage-it.html">≪ 前: Manage it</a></span><span><a href="../item/linux-guide__develop.html">次: Develop ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

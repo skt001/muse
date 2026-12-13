@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.pair | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.pair</div>
+</header>
+<h1>musegadget.pair <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/pair.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.pair</div>
+<h2>説明</h2>
+<p>Pair this device with the Muse app over Bluetooth and save the pairing.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger('musegadget')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SETUP_WINDOW_S</code></td><td><code>SETUP_WINDOW_S = 600</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>BLE_SHUTDOWN_DELAY_S</code></td><td><code>BLE_SHUTDOWN_DELAY_S = 1.5</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>PairOutcome</code></td><td><code>class PairOutcome(enum.Enum)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>PairResult</code></td><td><code>class PairResult</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>SetupWindow</code></td><td><code>class SetupWindow</code></td><td><p>What the user needs once Bluetooth setup is open.</p></td></tr>
+<tr><td>関数</td><td><code>pair</code></td><td><code>pair*, on_open: Callable[[SetupWindow], None], force: bool=False, timeout_s: int=SETUP_WINDOW_S -&gt; PairResult</code></td><td><p>Open Bluetooth setup until the Muse app pairs this device or <code>timeout_s</code> passes.</p>
+<p>Reads the SDK token and the device identity from the state directory and saves the pairing on success. It prints nothing. <code>on_open</code> runs once setup is about to open, so the caller can tell the user what to do. Raises <code>tls.TrustStoreError</code> first if the system trust store isn't safe to use, since pairing checks the device token with the Muse API.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__noise__transport.html">≪ 前: musegadget.noise.transport</a></span><span><a href="../item/musegadget__pairing.html">次: musegadget.pairing ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

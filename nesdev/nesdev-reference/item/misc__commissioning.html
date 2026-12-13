@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commissioning | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Commissioning</div>
+</header>
+<h1>Commissioning <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Commissioning">Commissioning</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-12-26T00:34:25Z（rev 22299）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Commissioning</div>
+<h2>説明</h2>
+<p>Some people are better at graphical or level design than programming, and their game concept may not fit the NESmaker engine well. So they might seek to hire a programmer on NESdev, VGS, or elsewhere to develop a game, whether as volunteer work or as paid work. To make the most of your employee or contractor, it's best to plan ahead somewhat to avoid problems down the road.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Avoiding_premature_engine_limits">Avoiding premature engine limits</h2></div>
+<p>If the producer asks the programmer to write a program to display a particular set of assets, the programmer will write a program to display those assets. To simplify the job, the programmer will <a rel="nofollow" class="external text" href="http://ronjeffries.com/xprog/articles/practices/pracsimplest/">do the simplest thing that could possibly work</a>, and this can cause the engine to include tacit assumptions related to those particular assets. For example:
+</p>
+<ul><li>If all the graphics that the artist presents are red, the programmer is likely to make assumptions that simplify the program but limit it to displaying only red graphics.</li>
+<li>If they all have a particular pixel size, the programmer is likely to make assumptions that simplify the program but limit it to displaying only graphics of that size.</li>
+<li>If there's only 12K of dialogue, the programmer is likely to make assumptions that simplify the program but limit it to only one 16K PRG bank of dialogue.</li>
+<li>If each level has only 256 tiles, the programmer is unlikely to consider scroll-driven tile replacement in CHR RAM or a mid-screen CHR bank switch to break this limit.</li>
+<li>If each level has only certain enemy types near each other, the programmer is unlikely to consider arbitrary combinations of enemy cels in sprite video memory.</li>
+<li>If there's no rough draft of an object's appearance, the programmer is unlikely to code its behavior.</li>
+<li>If the sample music uses only discrete pitch, the programmer is unlikely to add portamento support to a music player.</li></ul>
+<p>If the producer later asks for display of assets that break the engine's limits, even if they don't break the <a href="../item/misc__limitations.html" title="Limitations">limits of the hardware on which the game runs</a>, the changes won't necessarily be "real quick" to make. Some extensions can be hacked in after a project's halfway point, but in the worst case, undoing the simplifications can take as much time as starting much of the engine over from scratch. A rapid apparent completion of an early milestone based on an oversimplification could throw off estimates of programmer productivity and thus of the overall project's time requirements, which could cause a project to miss deadlines. It can also prove financially costly if the producer is paying the programmer hourly or if the producer relies on sales associated with Christmas or with the holiday around which the game is themed.
+</p><p>Therefore it's best to present a representative set of assets to your programmer early on. Even if you don't have all assets for the entire game ready when you ask the programmer to start working on the engine and its art pipeline, do your best to let the programmer know how much there'll be and show diverse assets that exercise all features of the engine that you expect to use later. In particular, try to get one complete chapter of your game playable and feature-complete before the schedule's halfway point in order to ensure that the engine can handle the demands that other levels are likely to put on it. This way your team won't be caught off guard later by limits that you didn't anticipate.
+</p><p>That or <a rel="nofollow" class="external text" href="http://wiki.c2.com/?PlanToThrowOneAway">allow enough time to build one to throw away</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__limitations.html">Limitations</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__colour-emphasis-games.html">≪ 前: Colour-emphasis games</a></span><span><a href="../item/misc__consistent-frame-synchronization.html">次: Consistent frame synchronization ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

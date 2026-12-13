@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 107 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 107</div>
+</header>
+<h1>INES Mapper 107 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_107">INES Mapper 107</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-30T05:51:50Z（rev 24577）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_overlapping_PRG_and_CHR_registers">Category:Mappers with overlapping PRG and CHR registers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 107</div>
+<h2>説明</h2>
+<p><b>INES Mapper 107</b> is assigned to the unlicensed game <i><a href="http://community.fandom.com/wiki/c:bootleggames:Magic_Dragon" class="extiw" title="wikia:c:bootleggames:Magic Dragon">Magic Dragon</a></i> released by Magicseries.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB switchable PRG ROM bank</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$FFFF)"><span id="Bank_select_.28.248000-.24FFFF.29"></span>Bank select ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+BBBB BBBb
+|||| ||||
+++++ ++++- Select 8 KiB CHR bank at PPU $0000-$1FFF
+++++ +++-- Select 32 KiB PRG ROM bank at CPU $8000-$FFFF
+</pre>
+<p>Unusually, bits 1-7 is used to switch both CHR and PRG banks simultaneously.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>It's currently unknown whether this mapper suffers from <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a> or not.</li>
+<li>FCEUX implements only the bottom 3 bits of the unified register, however MesenCE supports the full 8 bits of the register.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-106.html">≪ 前: INES Mapper 106</a></span><span><a href="../item/mapper__ines-mapper-108.html">次: INES Mapper 108 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

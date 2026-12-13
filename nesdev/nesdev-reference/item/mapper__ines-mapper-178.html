@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 178 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 178</div>
+</header>
+<h1>INES Mapper 178 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_178">INES Mapper 178</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-08-06T04:12:48Z（rev 22866）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_large_PRG_RAM">Category:Mappers with large PRG RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 178</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 178</b> is used by some games from Waixing (on a PCB named <b>FS305</b>), Nanjing (on a PCB named <b>NJ0430</b>), Jncota and Hengge Dianzi as well as some educational computers from GameStar, a.k.a. Belsonic. The chipset is designed for using 8 KiB of chip-internal unbanked CHR-RAM, but can address external RAM/ROM as well, banked in 8 KiB amounts. Circuit boards described by iNES Mapper 178 connect external RAM as bankable PRG-RAM mapped to CPU $6000-$7FFF. The following submapper are defined:
+</p>
+<ul><li>Submapper 0: No special features</li>
+<li>Submapper 1: Infrared Sensor that generates interrupt requests upon detecting movement</li>
+<li>Submapper 2: TMS5220-compatible LPC speech chip</li>
+<li>Submapper 3: Solder pad read-out</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB switchable PRG-RAM bank</li>
+<li>CPU $8000-$FFFF: 16/32 KiB PRG-ROM bank, switchable</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li>
+<li>Nametable mirroring: Switchable horizontal/vertical settings</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($4800)"><span id="Mode_Register_.28.244800.29"></span>Mode Register ($4800)</h2></div>
+<pre>7654 3210
+---------
+.... .SSM
+      ||+- Nametable mirroring
+      ||    0: Vertical
+      ||    1: Horizontal
+      ++-- PRG banking mode
+            0: NROM-256/BNROM (PRG A14=CPU A14)
+            1: UNROM (PRG A14..16=111b if CPU A14=1)
+            2: NROM-128
+            3: UNROM but with bit 0 of "fixed" bank selectable
+               (PRG A15..16=11b if CPU A14=1)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Low_PRG_Bank_Register_($4801)"><span id="Low_PRG_Bank_Register_.28.244801.29"></span>Low PRG Bank Register ($4801)</h2></div>
+<pre>7654 3210
+---------
+.... .LLL
+      +++- PRG A16..A14
+</pre>
+<p>This can be considered an inner bank register for UNROM mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="High_PRG_Bank_Register_($4802)"><span id="High_PRG_Bank_Register_.28.244802.29"></span>High PRG Bank Register ($4802)</h2></div>
+<pre>7654 3210
+---------
+HHHH HHHH
+++++-++++- PRG A24?..A17
+</pre>
+<p>This can be considered an outer bank register for UNROM mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG-RAM_Bank_register_($4803)"><span id="PRG-RAM_Bank_register_.28.244803.29"></span>PRG-RAM Bank register ($4803)</h2></div>
+<pre>7654 3210
+---------
+BBBB BBBB
+++++-++++- PRG-RAM A20?..A13
+</pre>
+<p>PRG-RAM is mapped to CPU $6000-$7FFF and is banked in 8 KiB amounts.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Infrared_Sensor_(Submapper_1)"><span id="Infrared_Sensor_.28Submapper_1.29"></span>Infrared Sensor (Submapper 1)</h2></div>
+<p>Some cartridges have an additional infrared sensor. Infrared receiving is working by having two registers:
+</p>
+<pre> $5000-$5FFF:  [.... ...V]  (read only)
+    V = read current bit from IR sensor
+ $6000-$7FFF:  [I... ....]  (write only)
+    I = set to activate interrupts by infrared signal
+</pre>
+<p>The I bit is set at power-on, i.e. without writing to the $6000-$7FFF register, interrupts will be <i>enabled</i>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="TMS5220-compatible_LPC_Speech_Chip_(Submapper_2)"><span id="TMS5220-compatible_LPC_Speech_Chip_.28Submapper_2.29"></span>TMS5220-compatible LPC Speech Chip (Submapper 2)</h2></div>
+<p>The same speech chip as the one used in <a href="../item/mapper__ines-mapper-241.html#LPC_Speech_Chip" title="INES Mapper 241">Mapper 241</a>, also with the register at CPU $5000-$5FFF.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_register_(Submapper_3)"><span id="Solder_Pad_register_.28Submapper_3.29"></span>Solder Pad register (Submapper 3)</h2></div>
+<p>After writing $01 (or likely, any value with bit 0 set) to $6801 (or likely, anywhere to CPU $6000-$7FFF), reading from PRG-ROM $8000-$FFFF returns the 2-bit solder pad value rather than the actual PRG-ROM content. This value is used for selecting one of four different multicart menu.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Errata">Errata</h1></div>
+<ul><li>The commonly-available ROM images of
+<ul><li><i>宠物: 小精灵 IV (Chǒngwù: Xiǎo Jīnglíng IV)</i>, headerless CRC32 0xB0B13DBD</li>
+<li><i>Education Computer 32-in-1 (Game Star) [!]</i>, headerless CRC32 0xF834F634</li></ul></li></ul>
+<dl><dd>will not work when emulated using the above description. The meaning of registers $4801 and $4802 is swapped, and an emulator must shift the value of $4802 one bit to the left before ORing with $4801. While it cannot be ruled out that these games use an alternative version of the hardware, the more likely explanation is that these are simply bad dumps (notwithstanding GoodNES 3.23b's [!] tag) where the dumper confused the two bank registers.</dd></dl>
+<ul><li>Supposedly, the new PRG bank is only committed when $4801 is written. Emulating this supposed behavior however will break <i>Ping Pong</i>, while commiting the PRG bank after any $480x write does not seem to break anything else.</li>
+<li>Most of the educational computers using this mapper require Dendy video timing and will freeze at various points when run with NTSC timing.</li>
+<li>The Waixing FS305 circuit board connects PRG A14 directly to CPU A14, making all PRG banking modes except BNROM unusable. Since it writes the correct banking mode to $4800, it does not require any special treatment.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<ul><li><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=16657">https://forums.nesdev.org/viewtopic.php?t=16657</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-241.html">INES Mapper 241</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-177.html">≪ 前: INES Mapper 177</a></span><span><a href="../item/mapper__ines-mapper-179.html">次: INES Mapper 179 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

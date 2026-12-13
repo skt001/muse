@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.fileops | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.fileops</div>
+</header>
+<h1>musegadget.fileops <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/fileops.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.fileops</div>
+<h2>説明</h2>
+<p>File reads and chunked writes, run as the command account.</p>
+<p>Invoked as <code>python -m musegadget.fileops</code> in a child process started as the account that runs commands, so file access is limited by that account's permissions rather than the service's. Takes a JSON request on stdin and prints a JSON result.</p>
+<p>Writes land in a hidden partial file next to the target and publish it atomically once the final chunk arrives and its SHA-256 matches. Without overwrite, publication refuses any existing destination directory entry; on a filesystem without hard links, see <code>_publish_without_link</code> for the limit.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>MAX_CHUNK_BYTES</code></td><td><code>MAX_CHUNK_BYTES = 64 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>FileOpError</code></td><td><code>class FileOpError(Exception)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>read</code></td><td><code>readrequest: dict -&gt; dict</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>write</code></td><td><code>writerequest: dict -&gt; dict</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>OPERATIONS</code></td><td><code>OPERATIONS = {'read': read, 'write': write}</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>main</code></td><td><code>main -&gt; int</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__executor.html">≪ 前: musegadget.executor</a></span><span><a href="../item/musegadget__identity.html">次: musegadget.identity ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

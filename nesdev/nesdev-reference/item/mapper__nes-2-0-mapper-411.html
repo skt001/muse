@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 411 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 411</div>
+</header>
+<h1>NES 2.0 Mapper 411 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_411">NES 2.0 Mapper 411</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-06-24T09:34:28Z（rev 8038）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 411</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 411</b> denotes the <b>A88S-1</b> multicart circuit board. It is yet another <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-compatible chipset with outer bank registers and an NROM mode.
+</p>
+<ul><li><i>1997 Super 7-in-1 (JY-201)</i></li>
+<li><i>1997 Super 6-in-1 (JY-202)</i></li>
+<li><i>1997 Super 7-in-1 (JY-203)</i></li>
+<li><i>1997 龍珠武鬥會 7-in-1 (JY-204)</i></li>
+<li><i>1997 Super 7-in-1 (JY-205)</i></li>
+<li><i>1997 Super 7-in-1 (JY-206)</i></li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Register_1_($5FF0,_write)"><span id="Register_1_.28.245FF0.2C_write.29"></span>Register 1 ($5FF0, write)</h2></div>
+<pre>Mask: unknown, probably $F001
+
+D~7654 3210
+  ---------
+  1M.c BCnA
+   | | |||+- PRG A14 in NROM-128 mode
+   | | ||+-- NROM mode type
+   | | ||     0: PRG A14=A (NROM-128)
+   | | ||     1: PRG A14=CPU A14 (NROM-256)
+   | | |+--- PRG A16 in NROM mode
+   | | +---- PRG A15 in NROM mode
+   | +------ CHR A18
+   +-------- PRG banking mode (PRG A13-A16 source)
+              0: MMC3
+              1: NROM (bits A-C, CPU A13)
+Power-on value: $80
+</pre>
+<p>Yes, the PRG A15/A16 bits are really in that order.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Register_2_($5FF1,_write)"><span id="Register_2_.28.245FF1.2C_write.29"></span>Register 2 ($5FF1, write)</h2></div>
+<pre>Mask: unknown, probably $F001
+
+D~7654 3210
+  ---------
+  1p.. PCM.
+   |   ||+-- PRG A17/CHR A17 source
+   |   ||     0: PRG A17=P, CHR A17=C (128 KiB inner PRG and CHR bank)
+   |   ||     1: from MMC3 (256 KiB inner PRG and CHR bank)
+   |   |+--- CHR A17 if M=0
+   |   +---- PRG A17 if M=0
+   +-------- PRG A18
+Power-on value: $82
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-410.html">≪ 前: NES 2.0 Mapper 410</a></span><span><a href="../item/mapper__nes-2-0-mapper-412.html">次: NES 2.0 Mapper 412 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

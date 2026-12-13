@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM6576/UM6578 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ UM6576/UM6578</div>
+</header>
+<h1>UM6576/UM6578 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UM6576/UM6578">UM6576/UM6578</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-02T00:20:12Z（rev 23363）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UM6576/UM6578</div>
+<h2>説明</h2>
+<p>The UMC <b>UM6576</b> and <b>UM6578</b> are enhanced famiclones that improve over the standard NES/Famicom in the following aspects:
+</p>
+<ul><li>8 KiB (UM6576) or 10 KiB (UM6578) of CPU work RAM, with optional 8 KiB PRG-RAM expansion</li>
+<li>10 KiB of PPU video RAM, with optional 32 KiB CHR-RAM expansion</li>
+<li>4-bits-per-pixel graphics mode for background, while retaining the same 52-color master palette</li>
+<li>12-bit tile numbers, per-tile attributes</li>
+<li>Generalized CPU-to-CPU and CPU-to-PPU DMA</li></ul>
+<p>The UM6576/UM6578 power on in standard NES/Famicom-compatible mode, and are switched into enhanced mode by writing #$65, #$76 to $4031 in rapid succession (e.g. STA followed by STX with no LDA in-between). Switching back from enhanced to standard NES/Famicom mode requires lowering the NOAC's reset pin (pin 91).
+</p><p>The NOAC was initially designed by United Microelectronics Corporation  (UMC), who at some point spun off some of their operations to Novatek (renaming the NOAC to NT6578) and finally to Sino Wealth (renaming the NOAC to SH6578).
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Overview">Overview</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Memory_Map">Memory Map</h2></div>
+<ul><li>CPU $0000-$1FFF: 8 KiB of CPU RAM</li>
+<li>CPU $2000-$203F: PPU registers</li>
+<li>CPU $2040-$207F: Palette</li>
+<li>CPU $4000-$4FFF: APU and peripherial registers</li>
+<li>CPU $5000-$57FF: 2 KiB of additional CPU RAM (UM6578 only)</li>
+<li>CPU $6000-$7FFF: 8 KiB of optional external PRG-RAM</li>
+<li>CPU $8000-$FFFF: 8x4 KiB windows into 1 MiB of PRG-ROM</li>
+<li>PPU $0000-$27FF: 10 KiB of PPU video RAM</li>
+<li>PPU $8000-$FFFF: 32 KiB of optional external video RAM</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Name_Table_Layout">Name Table Layout</h2></div>
+<p>Name tables are always 2 KiB in size and consist of word elements that have the following format:
+</p>
+<pre> MSB byte  LSB byte
+[AAAA TTTT TTTT TTTT]
+ |||| ++++-++++-++++- Tile number (0..4095)
+ ||++---------------- Attribute (0-3 with 4 bits per pixel)
+ ++++---------------- Attribute (0-15 with 2 bits per pixel)
+</pre>
+<p>Because every word contains both the tile number and the attribute, there is no separate attribute table, and each name table contains 32x32 tiles for a 256x256 resolution, larger than a single screen.
+</p><p>There can either be four name tables at VRAM address $0000-$1FFF (register $2008.0=0) or a single name table at VRAM address $2000-$27FF (register $2008.0=1) that is mirrored in both directions.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pattern_Table_Address_and_Layout">Pattern Table Address and Layout</h2></div>
+<p>Pattern data can reside anywhere within the PPU's 64 KiB address space. For <b>background</b> tiles, the tile number in the name table directly specifies A15..A4 of that tile's pattern data in PPU address space. This means that tile numbers $280-$7F0 are effectively unusable, as there is no video RAM at PPU addresses $2800-$7FFF. A single tile's pattern data is 16 bytes (2 bits per pixel) or 32 bytes (4 bits per pixel) long. When 4 bits per pixels are active, bit 0 of the tile number, which is A4 of the pattern data address, is ignored, so only even-numbered tiles are available in 4 bits per pixel mode. Sprite <b>tiles</b> always use 2 bits per pixel. As the OAM format remains unchanged, only 256 sprite tiles can be accessed, whose number forms A11..A4 of the pattern table address, while A13..A12 come from register $2008.2-3. This implies that pattern table data for sprites can only be stored in VRAM address range $0000-$3FFF.
+</p><p>The layout with 2 bits per pixel matches that of <a href="../item/misc__vt02-chr-pattern-data-layout.html#Two_bits_per_pixel" title="VT02+ CHR Pattern Data Layout">standard NES/Famicom</a>, the layout with 4 bits per pixel matches that of the <a href="../item/misc__vt02-chr-pattern-data-layout.html#Four_bits_per_pixel,_8_bit_data_bus" title="VT02+ CHR Pattern Data Layout">VT03</a>.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Identical_to_NES/Famicom"><span id="Identical_to_NES.2FFamicom"></span>Identical to NES/Famicom</h2></div>
+<ul><li>$2000-$2007</li>
+<li>$4000-$4017, with one exception: writing to $4003/$4007 does not restart the sequencer and envelope.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PPU">PPU</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="$2008:_Color_Select_and_Name/Pattern_Table_Start_Address"><span id=".242008:_Color_Select_and_Name.2FPattern_Table_Start_Address"></span>$2008: Color Select and Name/Pattern Table Start Address</h3></div>
+<pre>[C... PP.N] (write)
+ |    || +- 0: four name tables at PPU $0000-$1FFF
+ |    ||    1: one name table at PPU $2000-$27FF
+ |    ++--- A13..A12 of sprite pattern table address
+ +--------- 0: Background graphics use 2 bits per pixel
+            1: Background graphics use 4 bits per pixel
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$2040-207F:_Palette"><span id=".242040-207F:_Palette"></span>$2040-207F: Palette</h3></div>
+<p>Same format as on standard NES/Famicom's CGRAM, except that there are 64 instead of 32 entries.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ">IRQ</h2></div>
+<p>The Keyboard/Mouse/Timer IRQ are controlled by the NOAC itself, while four IRQ lines are exposed to the outside of the chip.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4032:_IRQ_Mask_(write)"><span id=".244032:_IRQ_Mask_.28write.29"></span>$4032: IRQ Mask (write)</h3></div>
+<pre>[TMK4 321.]
+ |||| ||+--- IRQ1, unknown use
+ |||| |+---- IRQ2, printer
+ |||| +----- IRQ3, for floppy disk controller
+ |||+------- IRQ4, for real-time clock
+ ||+-------- Keyboard
+ |+--------- Mouse
+ +---------- Timer
+</pre>
+<p>A "1" bit acknowledges a pending IRQ in the bit's line and ignores any subsequent ones. A "0" bit allows incoming interrupt requests to be relayed to the 6502's /IRQ pin.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4033:_IRQ_Status_(read)"><span id=".244033:_IRQ_Status_.28read.29"></span>$4033: IRQ Status (read)</h3></div>
+<pre>[TMK4 321.]
+ |||| ||+--- IRQ1, unknown use
+ |||| |+---- IRQ2, printer
+ |||| +----- IRQ3, for floppy disk controller
+ |||+------- IRQ4, for real-time clock
+ ||+-------- Keyboard
+ |+--------- Mouse
+ +---------- Timer
+</pre>
+<p>A "1" bit indicates that there is a pending interrupt request on the bit's line.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Timer">Timer</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="$4034:_Timer_Control_(write)"><span id=".244034:_Timer_Control_.28write.29"></span>$4034: Timer Control (write)</h3></div>
+<pre>[ERS. .PPP]
+ |||   +++- Prescaler
+ ||+------- Timer source, 0: CPU M2, 1: Scanline
+ |+-------- Timer repeat, 1: Reload with preset value on underflow, 0: Clear E bit on underflow
+ +--------- 1: Timer enabled
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$4035:_Timer_Preset_(write)"><span id=".244035:_Timer_Preset_.28write.29"></span>$4035: Timer Preset (write)</h3></div>
+<p>Writing to this register resets the timer's count to the preset value. If the R bit in $4034 is set on underflow, the count is furthermore reloaded with this preset value.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4036:_Timer_Count_(read)"><span id=".244036:_Timer_Count_.28read.29"></span>$4036: Timer Count (read)</h3></div>
+<p>Reading this register returns the timer's current count.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Banking_(read/write)"><span id="PRG-ROM_Banking_.28read.2Fwrite.29"></span>PRG-ROM Banking (read/write)</h2></div>
+<ul><li>$4040: Set 4 KiB PRG-ROM bank at CPU $8000-$8FFF, power-on value: $00</li>
+<li>$4041: Set 4 KiB PRG-ROM bank at CPU $9000-$9FFF, power-on value: $01</li>
+<li>$4042: Set 4 KiB PRG-ROM bank at CPU $A000-$AFFF, power-on value: $02</li>
+<li>$4043: Set 4 KiB PRG-ROM bank at CPU $B000-$BFFF, power-on value: $03</li>
+<li>$4044: Set 4 KiB PRG-ROM bank at CPU $C000-$CFFF, power-on value: $04</li>
+<li>$4045: Set 4 KiB PRG-ROM bank at CPU $D000-$DFFF, power-on value: $05</li>
+<li>$4046: Set 4 KiB PRG-ROM bank at CPU $E000-$EFFF, power-on value: $06</li>
+<li>$4047: Set 4 KiB PRG-ROM bank at CPU $F000-$FFFF, power-on value: $07</li></ul>
+<p>Unusually, these bank registers are readable as well, and several games rely on that.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="DMA">DMA</h2></div>
+<p>This general-purpose DMA is not to be confused with Sprite DMA via $4014, which works exactly as on a standard NES/Famicom.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4048:_DMA_Control_(read/write)"><span id=".244048:_DMA_Control_.28read.2Fwrite.29"></span>$4048: DMA Control (read/write)</h3></div>
+<pre>[ESB0 0000]
+ ||+-------- Destination bus, 0: PPU, 1: CPU
+ |+--------- Transfer speed, 0: every other M2 cycle, 1: every M2 cycle
+ +---------- 1: Start DMA (when writing), DMA in-progress (when reading)
+</pre>
+<ul><li>The SH6578 data sheet's figure mixes up the S and B bits.</li>
+<li>Transfers to the PPU bus occur only during vertical blanking or when rendering has been manually disabled.</li>
+<li>Transferring at every M2 cycle effectively halts the CPU until all bytes have been transferred, or rendering has begun when transferring to the PPU bus.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="$4049,_$404A,_$404B:_Source_address_Page/LSB/MSB_(read/write)"><span id=".244049.2C_.24404A.2C_.24404B:_Source_address_Page.2FLSB.2FMSB_.28read.2Fwrite.29"></span>$4049, $404A, $404B: Source address Page/LSB/MSB (read/write)</h3></div>
+<p>Transfer from CPU work RAM ($404B.7=0):
+</p>
+<ul><li>$404B (MSB), $404A (LSB): CPU A14..A0</li>
+<li>$4049: Ignored</li></ul>
+<p>Transfer from PRG-ROM ($404B.7=1):
+</p>
+<ul><li>$404B (MSB), $404A (LSB): PRG-ROM A14..A0</li>
+<li>$4049: PRG-ROM A19..A15</li></ul>
+<p>The SH6578 data sheet does not properly explain the CPU RAM/PRG-ROM distinction.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$404C/$404D:_Target_address_LSB/MSB_(read/write)"><span id=".24404C.2F.24404D:_Target_address_LSB.2FMSB_.28read.2Fwrite.29"></span>$404C/$404D: Target address LSB/MSB (read/write)</h3></div>
+<div class="mw-heading mw-heading3"><h3 id="$404E/$404F:_Transfer_length_LSB/MSB_(read/write)"><span id=".24404E.2F.24404F:_Transfer_length_LSB.2FMSB_.28read.2Fwrite.29"></span>$404E/$404F: Transfer length LSB/MSB (read/write)</h3></div>
+<p>Up to 32 KiB of data can be transferred in a single DMA (i.e. $404F.7 is ignored).
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__vt02-chr-pattern-data-layout.html">VT02+ CHR Pattern Data Layout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__tile-layer.html">≪ 前: Tile Layer</a></span><span><a href="../item/misc__unif-to-nes-2-0-mapping.html">次: UNIF to NES 2.0 Mapping ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action 53 manual | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Action 53 manual</div>
+</header>
+<h1>Action 53 manual <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Action_53_manual">Action 53 manual</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-09-15T00:02:33Z（rev 21306）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Action 53 manual</div>
+<h2>説明</h2>
+<dl><dd><i>This is a draft of the common manual for <a href="../item/misc__action-53.html" title="Action 53">Action 53</a> multicarts. Its precautions and regional notes sections can be reused for other projects distributed on cartridge.</i></dd></dl>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Precautions">Precautions</h2></div>
+<p>A Game Pak is a high-precision piece of electronics.
+Don't drop it, and don't take it apart.
+Don't touch the connector with your fingers or otherwise let it get wet or dirty.
+Always turn off the Control Deck's power before inserting or removing a Game Pak.*
+</p><p>To fix a blank or scrambled screen, turn the power off and remove and reinsert the Game Pak.
+If that doesn't work, don't blow on the connector.
+Instead, scrub the connector with a cotton swab soaked in isopropyl rubbing alcohol and then dry it with the other end.
+</p><p>A small fraction of the population is sensitive to flashing lights and other things seen in video games.
+If you have had seizures, ask a health care professional before playing video games.
+To reduce the risk, play with the lights on and don't sit too close to the screen.
+</p><p>Playing too long can hurt your eyes and hands.
+Make sure to take a few minutes' break every hour. If you feel sick or sore, take a nap.
+</p><p>Leaving a still image on the screen too long may cause it to be permanently burned into the screen.
+This can happen with games' score indicators or with a game left on pause too long.
+It can even happen with channel logos or ball game scores on regular TV.
+Cathode ray tube (CRT) front and rear projection TVs and OLEDs appear to be most affected, with plasma TVs and direct view CRT TVs less so.
+LCDs and LCD projectors don't appear to suffer from noticeable burn-in.
+So if leaving a game on pause more than a couple minutes, turn the TV off.
+</p><p><small>* With the exception of TapeDump.</small>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Regional_notes">Regional notes</h2></div>
+<p>The NES Control Deck contains a checking integrated circuit (CIC) to ensure good connection with the Game Pak.
+When the CIC fails to make a connection to the key chip in the Game Pak, the power light blinks slowly.
+To give each distributor exclusive access to its territory, Nintendo used a slightly different CIC for each region.
+</p><p><i>Action 53</i> uses a multi-region key that can interact with the CICs used in North America (NTSC) and both European markets (PAL).
+If the power light blinks, wait ten seconds and press the Reset button on the Control Deck to change the region.
+After a successful connection, it saves the region for next time.
+But if it continues to blink after several tries, or if it comes up with a blank or scrambled screen, the edge connector may be dirty.
+Clean the Game Pak's edge connector, and try other Game Paks.
+</p><p>All activities work on Family Computer and North American versions of the NES, which use 60 Hz field rate.
+Some activities will not work on PAL systems, which use 50 Hz field rate.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="The_menu">The menu</h2></div>
+<p>Each volume of <i>Action 53</i> contains well over a dozen games and other activities.
+After the title screen (press A or wait), a list of activities appears.
+</p><p>With an NES controller in port 1:
+</p>
+<ul><li>Up and Down: Go to the previous or next activity</li>
+<li>Left and Right: Go to the previous or next page</li>
+<li>A: Open an activity's description, or start the activity if the description is showing</li>
+<li>B: Return to the activity list</li></ul>
+<p>With a Super NES Mouse in port 1:
+</p>
+<ul><li>Up and Down: Go to the previous or next activity</li>
+<li>Left and Right: Go to the previous or next page</li>
+<li>Left button: Open an activity's description, or start the activity if the description is showing</li>
+<li>Right button: Return to the activity list</li></ul>
+<p>With a Zapper in port 2:
+</p>
+<ul><li>Aim up and down: Move the cursor to an activity on this page</li>
+<li>Fire above list: Go to the next page</li>
+<li>Fire at list: Open an activity's description, or start the activity if the description is showing</li>
+<li>Fire offscreen: Return to the activity list</li></ul>
+<p>Activities that use the Zapper work only with a standard-definition television (SDTV) using a cathode ray tube (CRT).
+They do not work with flat-panel, projection, or high-definition TVs.
+</p><p>In most activities, you can press the Reset button to return to the menu.
+In others, Reset goes back to the activity's title screen, and you can choose to return to the menu from the title screen.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Connecting_a_mouse">Connecting a mouse</h2></div>
+<p>If you can solder, and you have a couple controller extension cables, you can build an adapter to use a Super NES controller or Super NES Mouse with your NES.
+Almost all activities work with the Super NES controller, which you may find more comfortable to hold than the original NES controller.
+In activities without specific support for the Super NES controller, the B and Y buttons act as A and B on an NES controller.
+Some activities in this collection work with a mouse as well.
+</p><p>Pins in the Super NES controller are numbered from the square end to the round end.
+</p>
+<pre>1 [oooo|ooo) 7
+1:+5V  2:Clk  3:Out  4:D0  5,6:NC  7:Gnd
+</pre>
+<p>Connect the five pins to the NES plug end as follows:
+</p>
+<pre>       .-
+GND -- |7\
+CLK &lt;- |21\ -- +5V
+OUT &lt;- |3o| -- NC
+ D0 -&gt; |4o| -- NC
+       '--'
+</pre>
+<p>Leave the other two pins on each side disconnected.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Credits">Credits</h2></div>
+<ul><li>Menu program by Damian Yerrick (PinEight.com | @PinoBatch on Twitter)</li>
+<li>Activities developed by contributors listed on activities' description pages</li>
+<li>Contains entries from game development competitions hosted by NESdev.com and NintendoAge.com</li>
+<li>Game Pak distribution through InfiniteNESLives.com</li>
+<li>This product is in no way endorsed by Nintendo.</li></ul>
+<hr>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__action-53.html">≪ 前: Action 53</a></span><span><a href="../item/misc__arpeggio.html">次: Arpeggio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

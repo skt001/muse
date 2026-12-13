@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partytap | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Partytap</div>
+</header>
+<h1>Partytap <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Partytap">Partytap</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-01-19T02:59:46Z（rev 20273）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Partytap</div>
+<h2>説明</h2>
+<p>The Partytap is used in the following games:
+</p>
+<ul><li><i>Casino Derby</i></li>
+<li><i>Gimmi a Break - Shijou Saikyou no Quiz OuKetteisen</i></li>
+<li><i>Gimmi a Break - Shijou Saikyou no Quiz OuKetteisen 2</i></li>
+<li><i>Project Q</i></li></ul>
+<p>It consists of 6 separate 1-button controllers (labelled buttons 1 to 6 below).
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware_interface">Hardware interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxS
+        |
+        +- Controller shift register strobe
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxC BAxx
+   | ||
+   | |+- Serial data (Button 1, Button 4)
+   | +-- Serial data (Button 2, Button 5)
+   +---- Serial data (Button 3, Button 6)
+</pre>
+<p>The first read returns the state of buttons 1 to 3, the 2nd read gives buttons 4 to 6.
+The third read apparently returns a detection value ($14).
+</p><p>The device supposedly requires a relatively large number of cycles between writes/reads (games wait up to 80-500 cycles in-between some operations).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://problemkaputt.de/everynes.htm#controllerspushbuttons">nocash's NES documentation</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=903">Forums - Party Tap</a> (in Japanese)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__oeka-kids-tablet.html">≪ 前: Oeka Kids tablet</a></span><span><a href="../item/controller__port-test-controller.html">次: Port test controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

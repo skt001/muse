@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camerica BF909x pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Camerica BF909x pinout</div>
+</header>
+<h1>Camerica BF909x pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Camerica_BF909x_pinout">Camerica BF909x pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-04-08T08:02:36Z（rev 21754）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Camerica BF909x pinout</div>
+<h2>説明</h2>
+<pre>                  .--v--.                   |                   .--v--.                   |                   .--v--.
+           +5V -- |01 20| &lt;- CPU A14        |            +5V -- |01 20| &lt;- CPU A14        |            +5V -- |01 20| &lt;- CPU A14    
+       CPU R/W -&gt; |02 19| &lt;- CPU A13        |        CPU R/W -&gt; |02 19| &lt;- CPU A13        |        CPU R/W -&gt; |02 19| &lt;- CPU A13
+       PRG /CE &lt;- |03 18| -&gt; $C000.1 OR A14 |        PRG /CE &lt;- |03 18| -&gt; $C000.1 OR A14 |        PRG /CE &lt;- |03 18| -&gt; $C000.1 OR A14 
+$C000.0 OR A14 &lt;- |04 17| -&gt; $C000.2 OR A14 | $C000.0 OR A14 &lt;- |04 17| -&gt; $8000.4        | $C000.0 OR A14 &lt;- |04 17| -&gt; $8000.4  
+            M2 -&gt; |05 16| &lt;- ??             |             M2 -&gt; |05 16| &lt;- ??             |             M2 -&gt; |05 16| -&gt; $C000.2 OR A14 
+        CPU A0 -&gt; |06 15| &lt;- CPU /ROMSEL    |         CPU A0 -&gt; |06 15| &lt;- CPU /ROMSEL    |         CPU A0 -&gt; |06 15| &lt;- ?? 
+        CPU D0 -&gt; |07 14| -&gt; $C000.3 OR A14 |         CPU D0 -&gt; |07 14| -&gt; $8000.3        |         CPU D0 -&gt; |07 14| &lt;- CPU /ROMSEL
+        CPU D1 -&gt; |08 13| -&gt; CIC stun       |         CPU D1 -&gt; |08 13| -&gt; CIC stun       |         CPU D1 -&gt; |08 13| -&gt; CIC stun               
+        CPU D2 -&gt; |09 12| &lt;- CPU D4         |         CPU D2 -&gt; |09 12| &lt;- CPU D4         |         CPU D2 -&gt; |09 12| &lt;- CPU D4
+           GND -- |10 11| &lt;- CPU D3         |            GND -- |10 11| &lt;- CPU D3         |            GND -- |10 11| &lt;- CPU D3
+                  '-----'                   |                   '-----'                   |                   '-----'
+                  BF9093                    |                   BF9096                    |                   BF9097
+
+       $C000.3 OR CPU A14 = PRG A17         |        $8000.3            = PRG A17         |       $8000.4            = CIRAM A10 in Firehawk
+       $C000.2 OR CPU A14 = PRG A16         |        $8000.4            = PRG A16         |       $C000.2 OR CPU A14 = PRG A16 
+       $C000.1 OR CPU A14 = PRG A15         |        $C000.1 OR CPU A14 = PRG A15         |       $C000.1 OR CPU A14 = PRG A15
+       $C000.0 OR CPU A14 = PRG A14         |        $C000.0 OR CPU A14 = PRG A14         |       $C000.0 OR CPU A14 = PRG A14
+</pre>
+<p>Notes:
+</p>
+<ul><li>All chips are 20-pin 0.3" PDIP</li>
+<li>Register $8000 is at $8000-$BFFF</li>
+<li>Register $C000 is at $C000-$FFFF</li>
+<li>?? is unknown input, tied to GND in all cartridges</li>
+<li>BF9093 is used in 64 kB / 128 kB / 256 kB NES &amp; 256 kB Famicom singles (<a href="../item/mapper__ines-mapper-071.html" title="INES Mapper 071">iNES Mapper 071</a> <a href="../item/mapper__nes-2-0-submappers.html#071:_0" title="NES 2.0 submappers">submapper 0</a>)</li>
+<li>BF9096 is used in NES/Famicom Quattro multicarts (<a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">iNES Mapper 232</a>)</li>
+<li>BF9097 is used in Firehawk (<a href="../item/mapper__ines-mapper-071.html" title="INES Mapper 071">iNES Mapper 071</a> <a href="../item/mapper__nes-2-0-submappers.html#071:_1_Fire_Hawk" title="NES 2.0 submappers">submapper 1</a>) and in 64 kB Famicom singles (pins 17, 16 are not wired here)</li>
+<li>CIC stun latches inverse of CPU A0 when writing at $E000-$FFFF</li>
+<li>Pinout from <a rel="nofollow" class="external text" href="http://kevtris.org/mappers/camerica/">Kevtris</a> is not accurate</li></ul>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=21092">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-071.html">INES Mapper 071</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/mapper__ines-mapper-232.html">INES Mapper 232</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__cic-lockout-chip-pinout.html">≪ 前: CIC lockout chip pinout</a></span><span><a href="../item/hardware__camerica-cme-01-pinout.html">次: Camerica CME-01 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

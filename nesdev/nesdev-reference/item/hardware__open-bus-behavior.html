@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open bus behavior | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Open bus behavior</div>
+</header>
+<h1>Open bus behavior <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Open_bus_behavior">Open bus behavior</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-05-15T21:55:34Z（rev 23814）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Open bus behavior</div>
+<h2>説明</h2>
+<p>When the CPU attempts to read from an address which has no devices active, the result is <b>open bus behavior</b>. The value that results from a read in such a region is undefined, but on specific hardware predictable results may appear.
+</p><p>Clone versions of the hardware, and flash cartridges like the <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> or <a href="../item/misc__everdrive-n8.html" class="mw-redirect" title="Everdrive">Everdrive</a> may differ in their open bus behavior from a standard NES.<sup id="cite_ref-riding_1-0" class="reference"><a href="#cite_note-riding-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>This commonly affects:
+</p>
+<ul><li>The <a href="../item/controller__controller-reading.html#Unconnected_data_lines_and_open_bus" title="Controller reading">controller read</a> ports at $4016 and $4017.</li>
+<li>Game bugs that read from $4020-7FFF when nothing is mapped in these ranges.</li>
+<li><a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 185">CNROM variant</a> games that can unmap PPU CHR memory to use the PPU open bus as a copy protection test.</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="CPU_open_bus">CPU open bus</h2></div>
+<p>On a standard NES, reading open bus repeats the last value that was read from the bus before this read. Relevant cases:
+</p>
+<ul><li>Absolute addressed instructions will read the high byte of the address (the last byte of the operand).</li>
+<li>Indexed addressing uses the high byte of the <i>base</i> address read from the instruction's operand; the index register does not yet apply when that value is read.</li>
+<li>Indirect addressing will fetch the high byte of the pointer last. The Y index does not yet apply. See below for an example.</li>
+<li>A <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DMC">DMC</a> DMA may also alter the last value read if it interrupts an instruction.</li></ul>
+<p>Open bus can be limited to <i>part</i> of a byte. The controller ports ($4016, $4017) affect only bits 4-0. Bits 7-5 repeat the corresponding bits from the previous read, usually 010 from the high byte $40.<sup id="cite_ref-riding_1-1" class="reference"><a href="#cite_note-riding-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>Few games rely on CPU open bus behavior. In most cases of commercial games that do, it seems to be unintentional due to a programming error.
+</p><p>A few games read the region $6000-7FFF but have no WRAM present here. This can be a problem for emulators, as the original <a href="../item/fileformat__ines.html" title="INES">iNES</a> file format had no way to specify a lack of WRAM, leaving the emulator to provide WRAM behavior in that region by default. The <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> format corrects this with a WRAM size field.
+</p><p>Some cartridges seem to have a weak non-deterministic effect on the values read from the open bus regions<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>. Where this has been observed, it seems to have an OR effect, overriding bits of the expected open-bus value (especially D7) as 1 instead of 0, and it tends to have greater frequency near the end of a 256-byte page.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Examples">Examples</h3></div>
+<ul><li><b>Low G Man</b>: WRAM instead of open bus behavior may cause a crash in Chapter 1 Scene 3B a few seconds into the boss fight music, or graphical glitches when using the boomerang weapon.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></li>
+<li><b>Battletoads &amp; Double Dragon</b>: At the end of the first level, reads a values from ~$600X when the Abobo boss finished destroying the wall. A value of $00 read here will crash the game.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></li>
+<li><b>Captain Planet</b>, <b>Dirty Harry</b>, <b>Infiltrator</b>, <b>Mad Max</b>, <b>Paperboy</b>, <b>The Last Starfighter</b>: Games by Mindscape that rely on the controller port being exactly $41 for a button press to be recognized.<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup></li>
+<li><b>Castlevania</b>: Just after the introduction will read a few values from ~$7FFX before the first stage begins. (This is a benign bug: the value read appears to be inconsequential.)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Indirect_indexed_instruction_example">Indirect indexed instruction example</h3></div>
+<p>This example will illustrate cycle by cycle<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup> the values read by the <i>LDA (indirect), Y</i> instruction.
+</p>
+<dl><dd><b>LDA ($04), Y</b>
+<ul><li>$05,$04 = $73FA</li>
+<li>Y = $31</li></ul></dd></dl>
+<p>Keep in mind: $73FA + $31 = $742B
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Cycle
+</th>
+<th>Operation
+</th>
+<th>Read address
+</th>
+<th>Value read
+</th></tr>
+<tr>
+<td>1</td>
+<td>read opcode</td>
+<td>PC</td>
+<td>$B1
+</td></tr>
+<tr>
+<td>2</td>
+<td>read operand</td>
+<td>PC</td>
+<td>$04
+</td></tr>
+<tr>
+<td>3</td>
+<td>read low byte of indirection</td>
+<td>$0004</td>
+<td>$FA
+</td></tr>
+<tr>
+<td>4</td>
+<td>read high byte of indirection</td>
+<td>$0005</td>
+<td>$73
+</td></tr>
+<tr>
+<td>5</td>
+<td>read indirect value before carry correction</td>
+<td>$732B</td>
+<td>$73 (open bus)
+</td></tr>
+<tr>
+<td>6</td>
+<td>read carry-corrected indirect value</td>
+<td>$742B</td>
+<td>$73 (open bus)
+</td></tr></tbody></table>
+<p>Note from this example that the open bus behavior always returns the last value read on the data bus. Note that the last byte read before the open bus is the high byte of the indirection pointer. Even though the address of both subsequent reads are affected by Y, both times the open bus will read back the <i>last</i> read value.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PPU_open_bus">PPU open bus</h2></div>
+<p>The PPU has two data buses: the I/O bus, used to communicate with the CPU, and the video memory bus. Their open bus behavior differs.
+</p><p>Writes to any PPU port, including the nominally read-only status port at $2002, load a value onto the PPU's I/O bus.
+Reading a value from $2004 or $2007 loads a byte from OAM, video memory, or the palette onto this bus.
+Reading the PPU's status port loads a value onto bits 7-5 of the bus, leaving the rest unchanged.
+Reading any PPU port, including write-only ports $2000, $2001, $2003, $2005, $2006, returns the PPU I/O bus's value.<sup id="cite_ref-riding_1-2" class="reference"><a href="#cite_note-riding-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>Open bus on the video memory bus behaves differently. Video memory's data bus is multiplexed with the low byte of the address bus on <a href="../item/ppu__ppu-pinout.html" class="mw-redirect" title="PPU pin out and signal description">pins 31 through 38</a>. Thus a read from an address with no memory connected will usually return the low byte of the address. This was used as a limited form of copy protection by a few games using <a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 185">a configuration of CNROM</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Electrical_basis">Electrical basis</h2></div>
+<p>A data bus behaves as a dynamic latch. Once a low or high voltage is placed on each line of the bus, the capacitance of the long traces that make up the data bus allows it to "float" in place to be read again.
+</p><p>Each memory or I/O circuit has a set of pins for <a href="https://en.wikipedia.org/wiki/Chip_select" class="extiw" title="wikipedia:Chip select">enables</a>, or input signals that cause the circuit to take an action when all are in the correct state.
+For example, a <a href="../item/hardware__6264-static-ram.html" title="6264 static RAM">RAM</a> may have /CE1, CE2, and /OE.
+The / means it is active when the input is low (close to ground voltage); otherwise, it is active high (close to power voltage).
+Normally, the circuit's <a href="https://en.wikipedia.org/wiki/Three-state_logic" class="extiw" title="wikipedia:Three-state logic">three-state outputs</a> are held in a <a href="https://en.wikipedia.org/wiki/high_impedance" class="extiw" title="wikipedia:high impedance">high impedance</a> (hi-Z) state, effectively disconnected from the data bus.
+Only when all enables are in the correct state (in this case 0, 1, and 0 respectively) does the circuit output a value as voltages to the data bus, erasing the voltages already there.
+</p><p>A circuit called a decoder generates enable signals based on other signals, especially address signals.
+The 74LS139 decoder in the Control Deck (U3 in the <a href="https://www.nesdev.org/wiki/File:Neswires.jpg" title="File:Neswires.jpg">Famicom schematic</a>) decodes the cartridge ROM at $8000-$FFFF, primary work RAM at $0000-$1FFF, and PPU I/O at $2000-$3FFF, based on the CPU's clock divider output (M2) and CPU address bits 15-13.
+The CPU itself decodes reads of $4015 (APU status) and $4016-$4017 (controller read).
+But no circuit in the Control Deck decodes reads from $4000-$4014 or $4018-$7FFF.
+Cartridges with WRAM at $6000-$7FFF contain an additional circuit to decode WRAM, whether <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">by itself</a> or as part of an <a href="../item/mapper__mapper.html" title="Mapper">MMC</a>.
+But when the CPU reads an address that no circuit decodes, all it sees on its data inputs is whatever was left to float on the data bus.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflict</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-riding-1"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-riding_1-0">1.0</a></sup> <sup><a href="#cite_ref-riding_1-1">1.1</a></sup> <sup><a href="#cite_ref-riding_1-2">1.2</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=143759#p143759">Forum post</a>: Riding the open bus</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=284555#p284555">Forum post</a>: <i>MMC5 exact timings</i> - An investigation of open-bus areas of several cartridges.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=13105">Forum post</a>: Low G Man "plays nice with emulators" patch</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=15222">Forum post</a>: Battletoads Double Dragon Powerpak Freeze</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=3698">Forum post</a>: PowerPAK, Games that don't register input</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://nesdev.org/6502_cpu.txt">6502_cpu.txt</a>: includes cycle by cycle instruction reference</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/misc__everdrive-n8.html">Everdrive N8</a></li>
+<li><a href="../item/controller__controller-reading.html">Controller reading</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/ppu__ppu-pinout.html">PPU pinout</a></li>
+<li><a href="../item/hardware__6264-static-ram.html">6264 static RAM</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__open-source-cartridge-reader.html">≪ 前: Open Source Cartridge Reader</a></span><span><a href="../item/hardware__prg-ram-circuit.html">次: PRG RAM circuit ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

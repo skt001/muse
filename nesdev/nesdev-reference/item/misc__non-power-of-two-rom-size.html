@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Non-power-of-two ROM size | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Non-power-of-two ROM size</div>
+</header>
+<h1>Non-power-of-two ROM size <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Non-power-of-two_ROM_size">Non-power-of-two ROM size</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-30T08:34:47Z（rev 23205）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Non-power-of-two ROM size</div>
+<h2>説明</h2>
+<p>Because of the cost of soldering multiple DIP chips to a board, it wasn't common to have more than one PRG ROM or more than one CHR ROM on an NES cartridge board. Below is a list of such boards:
+</p>
+<pre>Board Name        | Mpr | Type                | What switches | Games                                 | PCB
+------------------+-----+---------------------+---------------+---------------------------------------+------
+STROM             | 0   | PRG 2x8k            | Transistor    | Baseball                              | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4747">[1]</a>
+                  |     |                     |               | Pinball                               | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/1668">[2]</a>
+------------------+-----+---------------------+---------------+---------------------------------------+-------
+?                 | ?   | PRG 1M + 256k       | PAL16L8       | PEGASUS 5 in 1                        | <a rel="nofollow" class="external autonumber" href="http://wiki.nesdev.org/w/index.php/PEGASUS_5_IN_1">[3]</a>
+B-5064            | ?   | PRG 512k + 3x256k   | PAL16L8       | PEGASUS 5 in 1                        | <a rel="nofollow" class="external autonumber" href="http://wiki.nesdev.org/w/index.php/PEGASUS_5_IN_1">[4]</a>
+------------------+-----+---------------------+---------------+---------------------------------------+-------
+SMROM             | 1   | PRG 2x128k          | ROM +CE (*)   | Hokkaidou Rensa Satsujin: Okhotsu ... | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3777">[5]</a>
+023-N507          | 228 | PRG 3x512k          | PAL16L8       | Action 52                             | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/1161">[6]</a>
+JUMP A            | 16  | PRG 2x128k          | 74139         | Famicom Jump: Eiyuu Retsuden          | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/2256">[7]</a>
+TENGEN-800042     | 68  | CHR 2x128k          | 7402?         | After Burner                          | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/326">[8]</a>
+UNK-SUNSOFT-AFB   | 68  | CHR 2x128k          | ROM +CE (*)   | After Burner                          | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3806">[9]</a>
+AKIRA-A           | 33  | CHR 2x128k          | 74139         | Akira                                 | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/1561">[10]</a>
+TH2180-2          | 193 | CHR 2x128k          | NTDEC TC-112  | Fighting Hero                         | <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?p=246913">[11]</a>
+FB-N-128-02       | 0   | PRG 2x16k           | 7420          | Family BASIC                          | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3810">[12]</a>
+RTROM             | 0   | PRG 2x8k            | Transistor    | Excitebike                            | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3473">[13]</a>
+UNK-HVC-023-PROTO | 2   | PRG 4x32k           | 74139         | Chester Field: Ankoku Shin ... (Proto)| <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4617">[14]</a>
+NES-EVENT-02      | 105 | PRG 2x128k          | 7404          | Nintendo World Championships 1990     | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4627">[15]</a>
+NES-SNWEPROM      | 1   | PRG 2x128           | Transistor?   | Final Fantasy II (Proto)              | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4672">[16]</a>
+BLUE TRAIN        | 16  | CHR 2x128           | 74139         | Nishimura Kyoutarou Mystery: Blue T...| <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3277">[17]</a>
+SAP-E301          | 69  | CHR 2x128           | 7404          | Batman: Return of the Joker (Proto)   | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4721">[18]</a>
+------------------+-----+---------------------+---------------+---------------------------------------+-------
+NES-TKEPROM-01    | 4   | CHR 2x128           | 74139         | Days of Thunder (Proto)               | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4729">[19]</a>
+NES-TKEPROM-01    | 4   | CHR 2x128           | 74139         | Gremlins 2: The New Batch (Proto)     | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4608">[20]</a>
+NES-TKEPROM-01    | 4   | PRG 2x128           | 74139         | Mega Man 3 (Prototype)                | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4626">[21]</a>
+NES-TKEPROM-01    | 4   | CHR 2x128           | 74139         | Where in Time Is Carmen Sandiego?     | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4642">[22]</a>
+NES-TKEPROM-02    | 4   | PRG 4x128, CHR 2x128| 74139         | Kirby's Adventure (Proto)             | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4644">[23]</a>
+NES-TKEPROM-02    | 4   | PRG 2x128           | 74139         | Tecmo Super Bowl (Proto)              | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4647">[24]</a>
+NES-TKEPROM-02    | 4   | PRG 2x128, CHR 2x128| 74139         | Wario's Woods (Proto)                 | <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/4647">[25]</a>
+------------------+-----+---------------------+---------------+---------------------------------------+-------
+NoSA-8802B        | 513 | PRG 6x256k          | 7400          | Princess Maker                        | <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=17399">[26]</a>
+
+(*) "ROM +CE" means the circuitry is effectively built into the ROMs.  One of two memories connected
+    in parallel has a positive chip enable input while the other has negative.
+
+This list does not include many pirate versions of official cartriges or multicarts, which often had PRG/CHR
+split into many 128k chips, for example: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=12647#p209953">[27]</a>
+</pre>
+<p>Even then, because there were almost always two ROMs of the same size on the PRG or CHR side, the PRG ROM size and the CHR ROM size were each almost always a power of two.
+The most notable exception on NES is <i><a href="../item/mapper__ines-mapper-228.html" title="INES Mapper 228">Action 52</a></i>, whose mapper is defined to support up to four 512Kx8 (4 Mbit) PRG ROMs.
+Three are populated on the board, totaling 12 Mbit (1.5 MiB).
+</p><p>Non-power-of-two ROM size became more common in the 16-bit era, when games contained only a PRG ROM.
+Games of size 10, 12, 20, 24, and 48 Mbit (1.25, 1.5, 2.5, 3, and 6 MiB) exist.
+In the memory space, the larger ROM is at a lower address, and the smaller ROM is <a href="../item/ppu__mirroring.html" title="Mirroring">mirrored</a> to appear as large as the larger ROM.
+A 12 Mbit ROM usually shows up as one copy of the first 8 Mbit and two copies of the last 4 Mbit (ABCC).
+A 20 Mbit ROM is one copy of the first 16 Mbit and four copies of the last 4 Mbit (ABCDEEEE).
+This interpretation matches the checksum values in Super NES ROMs' internal header.
+</p><p>The following doubling algorithm should produce reasonable results for most ROMs with non-power-of-two sizes:
+</p>
+<pre>While ROM size is not a power of two:
+    Find the place value of the least significant 1 bit in ROM size
+    Double up that many bytes at the end
+</pre>
+<p>For example, 10 Mbit is 1310720 ($140000) bytes.
+Doubling the last $40000 bytes produces 12 Mbit, or 1572864 ($180000) bytes.
+Further doubling the last $80000 bytes of this produces 16 Mbit, or 2097152 ($200000) bytes.
+</p><p>For <i>Action 52</i>, this produces reasonable results from an emulation perspective.
+Though ROM slots 0, 1, and 3 are populated on the actual board (ABxC), this algorithm additionally populates slot 2 with a copy of slot 3's data (ABCC).
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__ines-mapper-228.html">INES Mapper 228</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__nintendulator.html">≪ 前: Nintendulator</a></span><span><a href="../item/misc__oam-internals.html">次: OAM internals ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

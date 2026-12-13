@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device integration | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/pixel-avatar.html">ピクセルアバター</a> ／ Device integration</div>
+</header>
+<h1>Device integration <span class="tag">[ピクセルアバター]</span></h1>
+<div class="meta"><strong>分類:</strong> ピクセルアバター<br>
+<strong>出典ファイル:</strong> <code>protocols/PIXEL_AVATAR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Device integration</div>
+<h2>説明</h2>
+<p>Opt-in <code>CONFIG_MUSE_PIXEL_AVATAR</code> requires avatar sync or the avatar face (<code>CONFIG_MUSE_AVATAR_FACE</code>), LVGL UI and PSRAM; default is off. Without avatar sync, the avatar face's stored picture is the pack's source and the Watch face's Pixel choice shows the pack. A new installed data pack does not require firmware rebuilding once the renderer is installed. The existing original still and H.264 source remain independent fallbacks. A pixel-appearance selection chooses the installed pack; generic runtime transforms must not imply real audio for text-only replies. No individual anatomy is inferred.</p>
+<p>USB maintenance commands are separate from the public API: expose only numeric diagnostics and opaque keys. Export the current canonical personal still with checksummed bounded RGB565 chunks, compile on the host, and install via a bounded serial begin/chunk/commit transaction. Validate exact generation/owner binding, CRCs and bounds before atomic publication; timeout/abort releases staging buffers. Pairing/VM changes make previous private data unavailable. Persist pack safely without formatting existing files data; preserve last valid data on interrupted updates. Cold boot must load a matching local pack independently of cloud connection, with bounded retries after temporary storage/allocation failures. HTTP 502 must not force the unrelated default character once a validated personal pixel pack is available.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/pixel-avatar.html">分類ページ: ピクセルアバター</a></li>
+<li><a href="../item/pixel-avatar__top.html">Pixel avatar asset contract (v1)</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__binary-pack.html">Binary pack</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__compiler.html">Compiler</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/pixel-avatar__compiler.html">≪ 前: Compiler</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

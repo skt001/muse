@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Frame Counter | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Frame Counter</div>
+</header>
+<h1>APU Frame Counter <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Frame_Counter">APU Frame Counter</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-09T15:37:45Z（rev 24379）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Frame Counter</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/apu__apu.html" title="APU">NES APU</a> frame counter</b> (or <b>frame sequencer</b>) generates low-frequency clocks for the channels and an optional 60 Hz interrupt. Despite the name being "frame counter", the clocks have nothing to do with the <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">Vsync signal from the PPU</a>.
+</p><p>The sequencer is clocked on every other CPU cycle, so 2 CPU cycles = 1 APU cycle. The sequencer keeps track of how many APU cycles have elapsed in total, and each step of the sequence will occur once that total has reached the indicated amount (with an additional delay of one CPU cycle for the quarter and half frame signals). Once the last step has executed, the count resets to 0 on the next APU cycle.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Control_register_($4017,_write)"><span id="Control_register_.28.244017.2C_write.29"></span>Control register ($4017, write)</h3></div>
+<pre>7  bit  0
+---- ----
+MI.. ....
+||
+|+-------- Interrupt inhibit flag
++--------- External synchronization mode
+               0: Freerun
+               1: Expect external synchronization
+</pre>
+<p>Writing to this register <b>resets the counter</b> to 0. If the write occurs <i>during</i> an APU cycle, the effects occur 3 CPU cycles after the write cycle, and if the write occurs <i>between</i> APU cycles, the effects occurs 4 CPU cycles after the write cycle.
+</p><p>When the write occurs with the bit 7 (<tt>M</tt> bit) set, both Quarter frame and Half frame clocks are also generated.
+</p><p>The <b>external synchronization mode</b> (<tt>M</tt> bit) exists to provide a way for synchronization with the external timing source; in NES' case, it's the <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">Vblank NMI</a>. When the mode is disabled, the frame counter counts it own ≈60Hz (or ≈50Hz in 2A07) cycle that is <i>not</i> synchronized with the <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">Vsync signal from PPU</a>. When it's enabled, it expects the CPU to manually synchronize the internal counter with the external timing source that the CPU uses. (See <a href="#$4017.7_=_1_(External_synchronization_mode)">below</a>)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4017.7_=_0_(Freerun_mode)"><span id=".244017.7_.3D_0_.28Freerun_mode.29"></span>$4017.7 = 0 (Freerun mode)</h3></div>
+<table class="tabular">
+<tbody><tr>
+<th rowspan="2">Step
+</th>
+<th colspan="2">APU cycles
+</th>
+<th rowspan="2"><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelopes</a> &amp; <a href="../item/apu__apu-triangle.html" title="APU Triangle">triangle's linear counter</a><br>(Quarter frame)
+</th>
+<th rowspan="2"><a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counters</a> &amp; <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep units</a><br>(Half frame)
+</th>
+<th rowspan="2">Interrupt flag
+</th></tr>
+<tr>
+<th>NTSC</th>
+<th>PAL
+</th></tr>
+<tr>
+<td>1</td>
+<td>3728, PUT</td>
+<td>4156, PUT</td>
+<td>Clock</td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td>2</td>
+<td>7456, PUT</td>
+<td>8313, PUT</td>
+<td>Clock</td>
+<td>Clock</td>
+<td> 
+</td></tr>
+<tr>
+<td>3</td>
+<td>11185, PUT</td>
+<td>12469, PUT</td>
+<td>Clock</td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td rowspan="3">4</td>
+<td>14914, GET</td>
+<td>16626, GET</td>
+<td> </td>
+<td> </td>
+<td>Set if interrupt inhibit flag (<a href="#Control_register_($4017,_write)"><tt>I</tt> bit</a>) is clear
+</td></tr>
+<tr>
+<td>14914, PUT</td>
+<td>16626, PUT</td>
+<td>Clock</td>
+<td>Clock</td>
+<td>Set if interrupt inhibit flag (<a href="#Control_register_($4017,_write)"><tt>I</tt> bit</a>) is clear
+</td></tr>
+<tr>
+<td>0 (14915), GET</td>
+<td>0 (16627), GET</td>
+<td> </td>
+<td> </td>
+<td>Set if interrupt inhibit flag (<a href="#Control_register_($4017,_write)"><tt>I</tt> bit</a>) is clear
+</td></tr>
+<tr>
+<td></td>
+<td colspan="2"> </td>
+<td>NTSC: <i>240 Hz (approx.)</i><br>PAL: <i>200 Hz (approx)</i></td>
+<td>NTSC: <i>120 Hz (approx.)</i><br>PAL: <i>100 Hz (approx)</i></td>
+<td>NTSC: <i>60 Hz (approx.)</i><br>PAL: <i>50 Hz (approx)</i>
+</td></tr></tbody></table>
+<ul><li>In this mode, the interrupt flag is set every 29830 CPU cycles, which is slightly (0.166%) slower than the <a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">29780.5 CPU cycles</a> per NTSC PPU frame.
+<ul><li>On the PAL RP2A07, this is every 33254 CPU cycles, still slower than the <a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">33247.5 CPU cycles</a> per PAL PPU frame but much closer (only off by 0.0196%).</li></ul></li>
+<li>The interrupt is intended to have the software sound player synchronized with those hardware envelopes.</li>
+<li>The interrupt flag is connected to the CPU's <a href="../item/misc__irq.html" title="IRQ">IRQ</a> line, and can be acknowledged (cleared) by writing to <a href="#Control_register_($4017,_write)">$4017</a> with interrupt inhibit flag set (<tt>I</tt> bit), or reading <a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">$4015</a> also clears the flag.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="$4017.7_=_1_(External_synchronization_mode)"><span id=".244017.7_.3D_1_.28External_synchronization_mode.29"></span>$4017.7 = 1 (External synchronization mode)</h3></div>
+<table class="tabular">
+<tbody><tr>
+<th rowspan="2">Step
+</th>
+<th colspan="2">APU cycles
+</th>
+<th rowspan="2"><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelopes</a> &amp; <a href="../item/apu__apu-triangle.html" title="APU Triangle">triangle's linear counter</a><br>(Quarter frame)
+</th>
+<th rowspan="2"><a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counters</a> &amp; <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep units</a><br>(Half frame)
+</th>
+<th rowspan="2">Interrupt flag
+</th></tr>
+<tr>
+<th>NTSC</th>
+<th>PAL
+</th></tr>
+<tr>
+<td>1</td>
+<td>3728, PUT</td>
+<td>4156, PUT</td>
+<td>Clock</td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td>2</td>
+<td>7456, PUT</td>
+<td>8313, PUT</td>
+<td>Clock</td>
+<td>Clock</td>
+<td> 
+</td></tr>
+<tr>
+<td>3</td>
+<td>11185, PUT</td>
+<td>12469, PUT</td>
+<td>Clock</td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td>4</td>
+<td>14914, PUT</td>
+<td>16626, PUT</td>
+<td> </td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td rowspan="2">5</td>
+<td>18640, PUT</td>
+<td>20782, PUT</td>
+<td>Clock</td>
+<td>Clock</td>
+<td> 
+</td></tr>
+<tr>
+<td>0 (18641), GET</td>
+<td>0 (20783), GET</td>
+<td> </td>
+<td> </td>
+<td> 
+</td></tr>
+<tr>
+<td></td>
+<td colspan="2"> </td>
+<td>NTSC: <i>192 Hz (approx.), uneven timing</i><br>PAL: <i>160 Hz (approx.), uneven timing</i></td>
+<td>NTSC: <i>96 Hz (approx.), uneven timing</i><br>PAL: <i>80 Hz (approx.), uneven timing</i></td>
+<td>NTSC: <i>none</i><br>PAL: <i>none</i>
+</td></tr></tbody></table>
+<ul><li>In this mode, the interrupt flag is <b>never</b> set.</li>
+<li>This mode essentially gives the software about 7,454 CPU cycles (8,314 in 2A07) of gap to <b>reset the sequencer manually</b> before the counter wraps around to 0.
+<ul><li>The synchronization is done by writing to <a href="#Control_register_($4017,_write)">$4017</a> with the bit 7 (<tt>M</tt> bit) set at the (beginning of the) external timing source, which will reset the counter and also generate the both Quarter frame and Half frame clock.</li></ul></li></ul>
+<p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a class="mw-selflink selflink">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-envelope.html">≪ 前: APU Envelope</a></span><span><a href="../item/apu__apu-length-counter.html">次: APU Length Counter ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optional Hey Muse wake word | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Optional Hey Muse wake word</div>
+</header>
+<h1>Optional Hey Muse wake word <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Optional Hey Muse wake word</div>
+<h2>説明</h2>
+<p>Wake-word listening is <strong>off by default</strong>. Detection runs in a small native library built from the ESP32 firmware's own wake word runner and model (<code>libmuse_wakeword.so</code>, about 170 KB): TensorFlow Lite Micro's microfrontend, the int8 model through ExecuTorch's ESP-NN delegate, and the detector, on one thread, with no torch or other Python packages at run time. It uses about 0.4% of one core, with the 24 to 16 kHz resampling of its tap. The setup skill is [<code>gadget-linux-wakeword</code>](../skills/gadget-linux-wakeword/SKILL.md), and [<code>wakeword/README.md</code>](wakeword/README.md) has the details.</p>
+<p>From the SDK repository root, preview the setup, then remove <code>--dry-run</code> to install:</p>
+<pre><code class="language-sh">bash linux/wakeword/setup.sh --dry-run</code></pre>
+<p>The helper installs the voice extra into <code>linux/.venv-wakeword</code>, builds the library (<code>linux/wakeword/build.sh</code>: a C/C++ compiler plus three pinned, checksum-verified ESP Component Registry archives, the same ones the firmware uses), and checks it without opening the microphone, pairing, or restarting the normal service. System prerequisites require the explicit <code>--install-system-packages</code> option; reusing an existing environment requires <code>--reuse-venv</code>; <code>--library FILE</code> uses an already built library.</p>
+<p>To check an environment again, without audio or network access:</p>
+<pre><code class="language-sh">linux/.venv-wakeword/bin/python -m musegadget.wakeword_check</code></pre>
+<p>Enable live listening only when wanted:</p>
+<pre><code class="language-sh">linux/.venv-wakeword/bin/musegadget voice-call --vm-id YOUR_VM_ID --live --wake-word</code></pre>
+<p>Setup installs the library into the environment (<code>lib/musegadget/</code>), where it is found first; <code>MUSE_WAKEWORD_LIBRARY</code> overrides that, and a checkout run in place falls back to <code>linux/wakeword/build/</code>. Waiting audio stays local. A detection admits the same realtime voice call as above, retaining up to one second of pre-roll at 24 kHz. Only the detector's tap is resampled to 16 kHz; voice upload and playback stay unchanged. Detection is paused throughout the call (including speaker playback and server input holds). A voice call started by a wake word ends if the microphone picks up no speech in the first 5 s of audio after the wake word's pre-roll (the pre-roll holds the wake word itself, so it doesn't count), so a false wake in a quiet room doesn't stream on. After a successful hangup, live mode resets the detector and returns to local listening. Ctrl-C stops it; omit <code>--wake-word</code> or use <code>--no-wake-word</code> for the original immediate-call behavior. The normal <code>musegadget run</code> service never opens the microphone or enables this feature.</p>
+<p><code>--wake-sensitivity low|default|high</code> selects the ESP32 detector's presets. Measured on synthetic voices (held-out text-to-speech voices) and 23.5 hours of real non-wake audio, low wakes falsely about 0.3 times an hour and catches 71% of wake words, default about 0.4 and 74%, high about 1.4 and 80%; real voices and Linux microphones haven't been measured. Each false wake followed by speech starts a call that sends audio until the call ends (by default after 45 quiet seconds). <code>--wake-model PATH</code> selects another model with the bundled model's contract. <code>--wake-timeout SECONDS</code> bounds each local wait; call idle/overall timers start only after activation. WAV mode also accepts <code>--wake-word</code>, runs at most one call, and exits without admitting a call if the file ends before a detection. Audio queued after a detection (the pre-roll and capture from before the call was ready) is sent up to three times faster than real time until it has caught up, so speech doesn't arrive later and later. The queue holds the pre-roll plus every start stage's full limit (VM lookup 15 s, transport 35 s, call readiness 35 s) and a little slack, 91 seconds; a live capture backlog beyond that fails the call closed rather than silently truncating the user's question, and live mode then returns to listening. Startup needs the configured VM to be reachable.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__behind-a-proxy.html">Behind a proxy</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__realtime-voice-wav-first.html">Realtime voice (WAV first)</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__video-calls.html">Video calls</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__hack-and-extend-it.html">Hack and extend it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__root-cas.html">Root CAs</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__video-calls.html">≪ 前: Video calls</a></span><span><a href="../item/linux-guide__lifecycle-diagnostics.html">次: Lifecycle diagnostics ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

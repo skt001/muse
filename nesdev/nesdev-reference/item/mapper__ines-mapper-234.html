@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 234 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 234</div>
+</header>
+<h1>INES Mapper 234 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_234">INES Mapper 234</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:39:12Z（rev 24540）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 234</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 234</a> represents the Maxi 15 multicart, which allows the combination of slightly-modified 32k/32k <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> and 64k/64k <a href="../item/mapper__nina-003-006.html" title="NINA-003-006">NINA-03</a> games. The only instance of this board was released with 512k/512k, but seems to be laid out in a way that would support a total of 1M/1M in 4 512k ROMs.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 512 KiB or 1MiB</li>
+<li>PRG ROM bank size: 32 KiB inner / 32 or 64 KiB outer</li>
+<li>PRG RAM: No</li>
+<li>CHR capacity: 512 KiB or 1MiB ROM</li>
+<li>CHR bank size: 8 KiB inner / 32 or 64 KiB outer</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Controlled by mapper.</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: Yes</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Unusually for the NES and most other systems, registers lie at $FF80-$FFF7 but bankswitching happens on the <i>value that was read</i>. Bus conflicts are thus avoided by storing the library of desired bankswitch values in ROM. Writes to the registers will produce bus conflicts.
+</p><p>All registers are cleared on reset.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Outer_Bank_Control_($FF80-$FF9F)"><span id="Outer_Bank_Control_.28.24FF80-.24FF9F.29"></span>Outer Bank Control ($FF80-$FF9F)</h3></div>
+<pre>7  bit  0
+MOQq BBBb  
+|||| ||||
+|||| ++++-- Block selection
+|||+------- ROMs 3+4 Disable (0=normal, 1=disable ROMs 3+4 even if selected by Q)
+||+-------- ROM switch (0=select ROMs 1+2, 1=select ROMs 3+4)
+|+--------- Mode (0=CNROM, 1=NINA-03)
++---------- Mirroring (0=Vertical, 1=Horizontal)
+</pre>
+<p>North American and later Australian cartridge versions were distributed with only ROMs 1+2 populated. The early Australian cartridge version uses three chips and comes with ROMs 1+2+3 populated; for the latter, the Q and q bits must be emulated.
+</p><p>The q bit seems to have been intended to have been an extra address line for ROMs 3+4, enabling a total of 1.5M/1.5M in the cartridge, but instead of just being routed to the A19 line for ROMs 3+4, it instead also is ORed with the Output Enable signal and so disables them.
+</p><p>Once any of the Q, q, BBB, or b bits are set, neither this register nor the Lockout defeat register can be updated.  However, the Inner Bank Control Register can be set even when updates to the other registers are disabled.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Lockout_defeat_control_($FFC0-$FFDF)"><span id="Lockout_defeat_control_.28.24FFC0-.24FFDF.29"></span>Lockout defeat control ($FFC0-$FFDF)</h3></div>
+<pre>7  bit  0
+.... ..LL
+       ||
+       ++-- Lockout defeat (charge pump drive)
+</pre>
+<p>Emulators do not need to implement the lockout defeat control register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Inner_Bank_Control_($FFE8-$FFF7)"><span id="Inner_Bank_Control_.28.24FFE8-.24FFF7.29"></span>Inner Bank Control ($FFE8-$FFF7)</h3></div>
+<pre>7  bit  0
+.cCC ...P
+ |||    |
+ |||    +-- PRG page
+ +++------- CHR page
+</pre>
+<p>Both CNROM and NINA-03 modes select a 32kB bank of PRG ROM at $8000 and an 8kB bank of CHR ROM at $0000. 
+</p><p>In CNROM mode, the 32kB PRG ROM bank is BBBb and the 8kB CHR ROM bank is BBBbCC.
+</p><p>In NINA-03 mode, the 32kB PRG ROM bank is BBBP and the 8kB CHR ROM bank is BBBcCC.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-233.html">≪ 前: INES Mapper 233</a></span><span><a href="../item/mapper__ines-mapper-235.html">次: INES Mapper 235 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

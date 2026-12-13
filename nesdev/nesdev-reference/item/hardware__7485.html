@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7485 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 7485</div>
+</header>
+<h1>7485 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/7485">7485</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-14T15:00:41Z（rev 24446）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">7485</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">7485</a> (74LS85, 74HC85) is a digital magnitude comparator IC.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="7485_Pinout">7485 Pinout</h2></div>
+<pre>       .--\/--.
+  B3 --|1   16|-- VCC
+IA&lt;B --|2   15|-- A3
+IA=B --|3   14|-- B2
+IA&gt;B --|4   13|-- A2
+QA&gt;B --|5   12|-- A1
+QA=B --|6   11|-- B1
+QA&lt;B --|7   10|-- A0
+ GND --|8    9|-- B0
+       `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<ul><li>A3-A0: 4-bit number A</li>
+<li>B3-B0: 4-bit number B</li>
+<li>IA&lt;B: Cascade from next lower nibble (use false for lowest)</li>
+<li>IA=B: Cascade from next lower nibble (use true for lowest)</li>
+<li>IA&gt;B: Cascade from next lower nibble (use false for lowest)</li>
+<li>QA&lt;B: True if A &lt; B, false if A &gt; B</li>
+<li>QA=B: False if A &lt; B or A &gt; B</li>
+<li>QA&gt;B: False if A &lt; B, true if A &gt; B</li></ul>
+<p>If A is not equal to B, the cascading inputs have no effect.
+</p><p>This IC has been proposed as the PRG ROM decoder for <a href="../item/mapper__nrom-368.html" title="NROM-368">NROM-368</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.ti.com/lit/ds/sdls123/sdls123.pdf">TI 7485 datasheet</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nrom-368.html">NROM-368</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__7474.html">≪ 前: 7474</a></span><span><a href="../item/hardware__7486.html">次: 7486 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

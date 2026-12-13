@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTDEC TC-112 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ NTDEC TC-112 pinout</div>
+</header>
+<h1>NTDEC TC-112 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NTDEC_TC-112_pinout">NTDEC TC-112 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-06-12T17:12:30Z（rev 8883）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NTDEC TC-112 pinout</div>
+<h2>説明</h2>
+<p>NTDEC TC-112: 40-pin 0.6" PDIP. (Canonically <a href="../item/mapper__ines-mapper-193.html" title="INES Mapper 193">iNES Mapper 193</a>)
+</p>
+<pre>                .---\/---.
+ (n)      M2 -&gt; |1     40| -- VCC
+ (nr) CPU D7 -&gt; |2     39| -&gt; PRG A16  (r)
+ (nr) CPU D6 -&gt; |3     38| -&gt; PRG A15  (r)
+ (nr) CPU D5 -&gt; |4     37| -&gt; PRG A14  (r)
+ (nr) CPU D4 -&gt; |5     36| -&gt; PRG A13  (r)
+ (nr) CPU D3 -&gt; |6     35| -&gt; PRG /CE  (r)
+ (nr) CPU D2 -&gt; |7     34| -&gt; CHR A17  (r)
+ (nr) CPU D1 -&gt; |8     33| -&gt; CHR A16  (r)
+ (nr) CPU A1 -&gt; |9     32| -&gt; CHR A15  (r)
+ (nr) CPU A0 -&gt; |10    31| -&gt; CHR A14  (r)
+ (n) CPU R/W -&gt; |11    30| -&gt; CHR A13  (r)
+ (n) CPU /CE -&gt; |12    29| -&gt; CHR A12  (r)
+ (n) CPU A14 -&gt; |13    28| -&gt; CHR A11  (r)
+ (n) CPU A13 -&gt; |14    27| -&gt; CHR1 /CE (r) = (PPU /RD) or (PPU A13) or (CHR A17)
+ (n) PPU A13 -&gt; |15    26| -&gt; CHR2 /CE (r) = (PPU /RD) or (PPU A13) or (not CHR A17)
+ (n) PPU A12 -&gt; |16    25| &lt;- CPU D0  (nr)
+ (n) PPU A11 -&gt; |17    24| -&gt; /W6005
+ (nr)PPU A10 -&gt; |18    23| -&gt; /W6006
+  †  PPU /RD -&gt; |19    22| &lt;- CPU A2  (nr)
+         GND -- |20    21| -&gt; CIRAM A10 (n)
+                `--------'
+</pre>
+<p>† On one board, connected to a seemingly-needlessly-complicated <a href="../item/hardware__7400.html" title="7400">7400</a> circuit. See the <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=7106">thread on the forum</a>.
+</p><p><br>
+Sources:
+</p>
+<ul><li>BootGod: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=69275#p69275">https://forums.nesdev.org/viewtopic.php?p=69275#p69275</a></li>
+<li>Krzysiobal: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=19751">https://forums.nesdev.org/viewtopic.php?t=19751</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-193.html">INES Mapper 193</a></li>
+<li><a href="../item/hardware__7400.html">7400</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__nes-cartridge-dimensions.html">≪ 前: NES cartridge dimensions</a></span><span><a href="../item/hardware__ntdec8801-pinout.html">次: NTDEC8801 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

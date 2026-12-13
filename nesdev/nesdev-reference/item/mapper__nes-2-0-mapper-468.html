@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 468 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 468</div>
+</header>
+<h1>NES 2.0 Mapper 468 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_468">NES 2.0 Mapper 468</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-20T19:17:02Z（rev 20144）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multi-ASIC_mappers">Category:Multi-ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 468</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 468</b> denotes <b>BlazePro</b> multicarts based on the Altera MAX II CPLD. It can emulate sixteen mappers at once, selected via the MSB nibble at $5700. Different multicarts program the CPLD with different sets of mappers, denoted via the NES 2.0 submapper field. The LSB nibble of $5700 contains mapper-specific flags.
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Submapper</th>
+<th>$5700.4-7</th>
+<th>Mapper
+</th></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SxROM</a>
+</td></tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SxROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SUROM">SUROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>4</td>
+<td><a href="../item/mapper__axrom.html" class="mw-redirect" title="ANROM">ANROM</a>/<a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>4</td>
+<td><a href="../item/mapper__axrom.html" class="mw-redirect" title="ANROM">ANROM</a>/<a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>6</td>
+<td><a href="../item/mapper__axrom.html" class="mw-redirect" title="AOROM">AOROM</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>6</td>
+<td><a href="../item/mapper__axrom.html" class="mw-redirect" title="AOROM">AOROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>10</td>
+<td><a href="../item/mapper__mmc2.html" class="mw-redirect" title="PNROM">PNROM</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td><a href="../item/mapper__txrom.html" title="TxROM">TxROM</a>, 256 KiB CHR
+</td></tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td><a href="../item/mapper__txrom.html" title="TxROM">TxROM</a>, 128 KiB CHR
+</td></tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td><a href="../item/mapper__ines-mapper-118.html" class="mw-redirect" title="TxSROM">TxSROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>8</td>
+<td><a href="../item/mapper__fxrom.html" title="FxROM">FxROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>9</td>
+<td><a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>, <a href="../item/mapper__ines-mapper-078.html" title="INES Mapper 078">IF-12 (Holy Diver)</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>11</td>
+<td><a href="../item/mapper__uxrom.html" class="mw-redirect" title="UOROM">UOROM</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td><a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>
+</td></tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td><a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>5</td>
+<td>(C)NROM, <a href="../item/mapper__ines-mapper-071.html#Mirroring_($8000-$9FFF)" title="INES Mapper 071">BF9097</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>(C)NROM, <a href="../item/mapper__ines-mapper-071.html#Mirroring_($8000-$9FFF)" title="INES Mapper 071">BF9097</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>12</td>
+<td><a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>13</td>
+<td><a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>12</td>
+<td><a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>13</td>
+<td><a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a>
+</td></tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td><a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> A0/A1
+</td></tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td><a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> A0/A1
+</td></tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td><a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> A1/A0
+</td></tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td><a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> A1/A0
+</td></tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td><a href="../item/mapper__vrc6.html" title="VRC6">VRC6</a>, 256 KiB CHR
+</td></tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td><a href="../item/mapper__vrc6.html" title="VRC6">VRC6</a>, 128 KiB CHR
+</td></tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td><a href="../item/mapper__vrc1.html" title="VRC1">VRC1</a>
+</td></tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td><a href="../item/mapper__vrc7.html" title="VRC7">VRC7</a>
+</td></tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td><a href="../item/mapper__vrc3.html" title="VRC3">VRC3</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>14</td>
+<td><a href="../item/mapper__ines-mapper-163.html" title="INES Mapper 163">Nanjing</a>
+</td></tr>
+<tr>
+<td>1</td>
+<td>14</td>
+<td><a href="../item/mapper__ines-mapper-163.html" title="INES Mapper 163">Nanjing</a>
+</td></tr>
+<tr>
+<td>0</td>
+<td>7</td>
+<td><a href="../item/mapper__ines-mapper-040.html" title="INES Mapper 040">SMB2J</a>
+</td></tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td><a href="../item/mapper__sunsoft-fme-7.html" class="mw-redirect" title="FME-7">FME-7</a>
+</td></tr>
+</tbody></table>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+<li><a href="../item/mapper__txrom.html">TxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-118.html">INES Mapper 118</a></li>
+<li><a href="../item/mapper__fxrom.html">FxROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-078.html">INES Mapper 078</a></li>
+<li><a href="../item/mapper__ines-mapper-071.html">INES Mapper 071</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__vrc6.html">VRC6</a></li>
+<li><a href="../item/mapper__vrc1.html">VRC1</a></li>
+<li><a href="../item/mapper__vrc7.html">VRC7</a></li>
+<li><a href="../item/mapper__vrc3.html">VRC3</a></li>
+<li><a href="../item/mapper__ines-mapper-163.html">INES Mapper 163</a></li>
+<li><a href="../item/mapper__ines-mapper-040.html">INES Mapper 040</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-467.html">≪ 前: NES 2.0 Mapper 467</a></span><span><a href="../item/mapper__nes-2-0-mapper-469.html">次: NES 2.0 Mapper 469 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

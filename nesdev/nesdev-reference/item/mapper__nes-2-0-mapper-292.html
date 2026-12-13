@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 292 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 292</div>
+</header>
+<h1>NES 2.0 Mapper 292 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_292">NES 2.0 Mapper 292</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-01-02T12:17:29Z（rev 22336）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 292</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 292</b> is used for the unlicensed game <i>Dragon Fighter</i> from "Flying Star", not to be confused with the licensed game from Natsume of the same name. Its PCB name is "BMW8544", its UNIF board name is <b>UNL-DRAGONFIGHTER</b>. It's an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone with custom CHR banking both for protection purposes and to access 512 KiB of CHR-ROM. PRG banking, mirroring and scanline IRQ work as on a normal MMC3.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable/fixed PRG-ROM window</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM window</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable/fixed PRG-ROM window</li>
+<li>CPU $E000-$FFFF: 8 KiB fixed PRG-ROM window</li>
+<li>PPU $0000-$07FF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $0800-$0FFF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $1000-$1FFF: 4 KiB switchable CHR-ROM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Extra_Registers">Extra Registers</h1></div>
+<p>There are four extra registers that are filled by writing or reading (!) from the CPU $6000-$7FFF address range when PRG-RAM is enabled in the MMC3's A001 register.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extra_Index_Register_($6000-$7FFF,_write)"><span id="Extra_Index_Register_.28.246000-.247FFF.2C_write.29"></span>Extra Index Register ($6000-$7FFF, write)</h2></div>
+<pre>D~[ABR. ....]
+   ||+-------- Select Extra Data Register #0 or #1 on next $6000-$7FFF read
+   ++--------- Always 1
+</pre>
+<p>It's hypothesized that clearing the A and B bits may switch the two CHR pattern table halves to normal MMC3 CHR banking, but this has not yet been verified on real hardware. The game keeps both bits enabled at all times.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extra_Data_Register_#0_($6000-$7FFF,_read)"><span id="Extra_Data_Register_.230_.28.246000-.247FFF.2C_read.29"></span>Extra Data Register #0 ($6000-$7FFF, read)</h2></div>
+<pre>D~[XXXX XXXX]
+   ++++-++++- XOR value for 2 KiB CHR-ROM bank at PPU $0000-$07FF
+</pre>
+<p>This register is filled by <i>reading</i> from $6000-$7FFF when the Extra Index Register's R bit is 0. It is filled with the value that had been latched during the last CPU write to any address.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extra_Data_Register_#1_($6000-$7FFF,_read)"><span id="Extra_Data_Register_.231_.28.246000-.247FFF.2C_read.29"></span>Extra Data Register #1 ($6000-$7FFF, read)</h2></div>
+<pre>D~[.BAA AAAA]
+    |++-++++- 4 KiB CHR-ROM bank at PPU $1000-$1FFF (CHR A17..A12)
+    +-------- Upper bit of 2 KiB CHR-ROM bank at PPU $0800-$0FFF (CHR A18)
+</pre>
+<p>This register is filled by <i>reading</i> from $6000-$7FFF when the Extra Index Register's R bit is 1. It is filled with the value that had been latched during the last CPU write to any address.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Latch_Register_(Write)"><span id="Latch_Register_.28Write.29"></span>Latch Register (Write)</h2></div>
+<p>All CPU writes, including writes to zero page memory, are visible on the cartridge connector. The mapper keeps the data of the last CPU write to any address in a temporary latch register, so it can store that data in one of its two Extra Data registers when so requested by <i>reading</i> from $6000-$7FFF. The game writes the desired values to zero page.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Effective_CHR_banks">Effective CHR banks</h1></div>
+<p>The address lines of CHR-ROM are effectively determined as follows:
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PPU_$0000-$07FF"><span id="PPU_.240000-.2407FF"></span>PPU $0000-$07FF</h3></div>
+<pre>CHR A10: PPU A10
+CHR A11: Extra Register 0 Bit 0 XOR MMC3 A11 (MMC3 register 0, bit 1)
+CHR A12: Extra Register 0 Bit 1 XOR MMC3 A12 (MMC3 register 0, bit 2)
+CHR A13: Extra Register 0 Bit 2 XOR MMC3 A13 (MMC3 register 0, bit 3)
+CHR A14: Extra Register 0 Bit 3 XOR MMC3 A14 (MMC3 register 0, bit 4)
+CHR A15: Extra Register 0 Bit 4 XOR MMC3 A15 (MMC3 register 0, bit 5)
+CHR A16: Extra Register 0 Bit 5 XOR MMC3 A16 (MMC3 register 0, bit 6)
+CHR A17: Extra Register 0 Bit 6 XOR MMC3 A17 (MMC3 register 0, bit 7)
+CHR A18: Extra Register 0 Bit 7
+Or in C code: chrBank2K =extraRegister[0] ^ (mmc3Register[0] &gt;&gt; 1);
+</pre>
+<p>Note that when Bit 7 in the MMC3's index register is set, MMC3 registers 2/3 instead of register 0 apply.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PPU_$0800-$0FFF"><span id="PPU_.240800-.240FFF"></span>PPU $0800-$0FFF</h3></div>
+<pre>CHR A10: PPU A10
+CHR A11: MMC3 A11 (i.e. MMC3 register 1 bit 1)
+CHR A12: MMC3 A12 (i.e. MMC3 register 1 bit 2)
+CHR A13: MMC3 A13 (i.e. MMC3 register 1 bit 3)
+CHR A14: MMC3 A14 (i.e. MMC3 register 1 bit 4)
+CHR A15: MMC3 A15 (i.e. MMC3 register 1 bit 5)
+CHR A16: MMC3 A16 (i.e. MMC3 register 1 bit 6)
+CHR A17: MMC3 A17 (i.e. MMC3 register 1 bit 7)
+CHR A18: Extra Register 1 Bit 6
+Or in C code: chrBank2K =((extraRegister[1] &lt;&lt; 1) &amp; 0x80) ^ (mmc3Register[1] &gt;&gt; 1);
+</pre>
+<p>Note that when Bit 7 in the MMC3's index register is set, MMC3 registers 4/5 instead of register 1 apply.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PPU_$1000-$1FFF"><span id="PPU_.241000-.241FFF"></span>PPU $1000-$1FFF</h3></div>
+<pre>CHR A10: PPU A10
+CHR A11: PPU A11
+CHR A12: Extra Register 1 Bit 0
+CHR A13: Extra Register 1 Bit 1
+CHR A14: Extra Register 1 Bit 2
+CHR A15: Extra Register 1 Bit 3
+CHR A16: Extra Register 1 Bit 4
+CHR A17: Extra Register 1 Bit 5
+CHR A18: Always 0, i.e. restricted to the first 256 KiB CHR-ROM half.
+Or in C code: chrBank4K =extraRegister[1] &amp; 0x3F;
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Errata">Errata</h1></div>
+<ul><li>Contrary to original thought, the PRG-ROM bank at CPU $8000-$9FFF is not determined by any extra register.</li>
+<li>The game has single-frame graphical glitches on <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=ba-aT2s6SlY">real hardware</a> when a metasprite is changed to a different animation cel. The reason is that OAM data is updated one frame later than the CHR bank registers. A "better than original hardware" emulation could correct this problem by applying changes to the CHR bank registers (both MMC3 and extra) affecting PPU 0000-0FFF only at the next sprite DMA ($4014 write) while applying changes affecting PPU 1000-1FFF immediately.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/TASEmulators/fceux/blob/master/src/boards/BMW8544.cpp">FCEUX emulation source code</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-291.html">≪ 前: NES 2.0 Mapper 291</a></span><span><a href="../item/mapper__nes-2-0-mapper-293.html">次: NES 2.0 Mapper 293 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

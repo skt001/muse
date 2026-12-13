@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 172 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 172</div>
+</header>
+<h1>INES Mapper 172 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_172">INES Mapper 172</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-03-01T09:20:26Z（rev 5257）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 172</div>
+<h2>説明</h2>
+<p>INES Mapper 172 is used to denote the Super Mega P-4070 board, used by the following games:
+</p>
+<ul><li><i>1991 賭馬 Racing</i> (1991 Dǔmǎ Racing, "Enjoyable Horse Racing")</li>
+<li><i>麻将方块</i> (Mahjong Block) (original release)</li>
+<li><i>Venice Beach Volley</i> (Super Mega release)</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mapper 172 uses a custom IC (marked "JV001") serving as a latch, adder and inverter. There are five registers: Input (6 bits), Output (6 bits), Register (6 bits), Mode (1 bit) and Invert (1 bit). 
+</p>
+<pre>Mask: $E103
+Read $4100-$4103: [..RR RRRR]: Read Register. Bits 4-5 are inverted if Invert==1. 
+                  Bits 6-7 are open bus. Note that the bit order D0-D5 is <i>reversed</i>.
+Write $4100: When Mode==0: Bits 0-5 of Register := Input, bits 0-3 being inverted if Invert==1.
+             When Mode==1: Bits 0-3 of Register incremented by one, bits 4-5 unaffected.
+Write $4101: Invert := Written value bit 5.
+Write $4102: Input := Written value bits 0-5. Note that the bit order D0-D5 is <i>reversed</i>.
+Write $4103: Mode := Written value bit 5.
+Write $8000-$FFFF: Output := Register, and nametable mirroring is changed; written value is ignored.
+</pre>
+<p>In Mapper 172, bits 0/1 of the 8 KiB CHR ROM bank number (CHR A13/A14) come from Output 5/4, or 0/1 after taking the reverse bit order into account:
+</p>
+<pre>8 KiB CHR-ROM bank number := (Output &amp;3);
+</pre>
+<p>Games will check the lower six bits of $4100 for the correct value after several increment and inversion operations as a copy-protection measure. Unlike most of the other boards using the JV001/TXC 05-00002-010 ICs, this board allows nametable mirroring to be controlled by software. When writing to $8000-$FFFF, nametable mirroring is changed to Horizontal if Invert was clear, and to Vertical if Invert was set.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Errata">Errata</h2></div>
+<ul><li>The TXC re-release of <i>麻将方块 (Mahjong Block)</i> uses <a href="../item/mapper__ines-mapper-132.html" title="INES Mapper 132">INES Mapper 132</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_Mappers">Similar Mappers</h2></div>
+<p>The board is identical to <a href="../item/mapper__ines-mapper-136.html" title="INES Mapper 136">INES Mapper 136</a> except that the CPU bits D0-D5 are connected in reverse order, and that Mapper 136 has hard-wired nametable mirroring.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=15961&amp;p=213362#p210703">PCB images</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-132.html">INES Mapper 132</a></li>
+<li><a href="../item/mapper__ines-mapper-136.html">INES Mapper 136</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-171.html">≪ 前: INES Mapper 171</a></span><span><a href="../item/mapper__ines-mapper-173.html">次: INES Mapper 173 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

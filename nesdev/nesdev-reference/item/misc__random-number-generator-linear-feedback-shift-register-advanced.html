@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random number generator/Linear feedback shift register (advanced) | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Random number generator/Linear feedback shift register (advanced)</div>
+</header>
+<h1>Random number generator/Linear feedback shift register (advanced) <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Random_number_generator/Linear_feedback_shift_register_(advanced)">Random number generator/Linear feedback shift register (advanced)</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-02-20T17:05:16Z（rev 11017）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Random number generator/Linear feedback shift register (advanced)</div>
+<h2>説明</h2>
+<p>Further commentary on the <a href="../item/misc__random-number-generator.html#Linear_feedback_shift_register" title="Random number generator">linear feedback shift register</a> example at <a href="../item/misc__random-number-generator.html" title="Random number generator">random number generator</a>.
+</p><p>These are excerpted from the following source on github: <a rel="nofollow" class="external text" href="https://github.com/bbbradsmith/prng_6502">prng_6502</a>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Basic_version">Basic version</h2></div>
+<pre>prng:
+	ldy #8     ; iteration count
+	lda seed+0
+:
+	asl        ; shift the register
+	rol seed+1
+	bcc :+
+	eor #$39   ; apply XOR feedback whenever a 1 bit is shifted out
+:
+	dey
+	bne :--
+	sta seed+0
+	cmp #0     ; reload flags
+	rts
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sacrifice_entropy_for_speed">Sacrifice entropy for speed</h2></div>
+<p>The iteration count stored in Y can be reduced to speed up the generator, at the expense of quality of randomness. Each iteration effectively generators one more bit of entropy, so 8 iterations are needed for an 8-bit random number. If you intend to use fewer bits of the result (e.g. use AND to mask the result), or if you are satisfied with less randomness, you can reduce Y, or even parameterize it:
+</p>
+<pre>; Y as a parameter specifies number of random bits to generate (1 to 8)
+prng:
+	lda seed+0
+@bitloop:
+	asl
+	rol seed+1
+	bcc :+
+	eor #$39
+:
+	dey
+	bne @bitloop
+	sta seed+0
+	cmp #0
+	rts
+</pre>
+<p>Alternatively this loop could be unrolled with 8 entry points, saving the need to use Y or load it as a parameter.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Simple_24_and_32_bit_LFSR">Simple 24 and 32 bit LFSR</h2></div>
+<p>By adding an extra byte or two to the seed variable, and choosing an appropriate polynomial to XOR with, we can extend the sequence length significantly with only one additonal ROL per byte (+40 cycles).
+</p><p>This 24-bit version has a sequence length of 16777215: 21 bytes, 173-181 cycles.
+</p>
+<pre>.zeropage
+seed: .res 3 ; 24-bit
+
+.code
+prng:
+	ldy #8
+	lda seed+0
+:
+	asl
+	rol seed+1
+	rol seed+2
+	bcc :+
+	eor #$1B
+:
+	dey
+	bne :--
+	sta seed+0
+	cmp #0
+	rts
+</pre>
+<p>This 32-bit version has a sequence length of 4294967295: 23 bytes, 213-221 cycles.
+</p>
+<pre>.zeropage
+seed: .res 4 ; 32-bit
+
+.code
+prng:
+	ldy #8
+	lda seed+0
+:
+	asl
+	rol seed+1
+	rol seed+2
+	rol seed+3
+	bcc :+
+	eor #$C5
+:
+	dey
+	bne :--
+	sta seed+0
+	cmp #0
+	rts
+</pre>
+<p>Even longer sequences are possible, but it's not likely to be practical, as it would already take approximately 7 days for an NTSC NES to complete this 32 bit LFSR cycle if doing nothing else.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Overlapped_24_and_32_bit_LFSR">Overlapped 24 and 32 bit LFSR</h2></div>
+<p>With an XOR-feedback that contains only four bits, we can shift and feed back 8 bits at once in a more complex overlapped operation that essentially applies 4 16-bit XOR operations to the lower two bytes of the seed. (One XOR for each feedback bit.) With some careful rearrangement this can do 8 iterations at once very efficiently.
+</p><p>24-bit overlapped: 38 bytes, 73 cycles.
+</p>
+<pre>prng:
+	; rotate the middle byte left
+	ldy seed+1 ; will move to seed+2 at the end
+	; compute seed+1 ($1B&gt;&gt;1 = %1101)
+	lda seed+2
+	lsr
+	lsr
+	lsr
+	lsr
+	sta seed+1 ; reverse: %1011
+	lsr
+	lsr
+	eor seed+1
+	lsr
+	eor seed+1
+	eor seed+0
+	sta seed+1
+	; compute seed+0 ($1B = %00011011)
+	lda seed+2
+	asl
+	eor seed+2
+	asl
+	asl
+	eor seed+2
+	asl
+	eor seed+2
+	sty seed+2 ; finish rotating byte 1 into 2
+	sta seed+0
+	rts</pre>
+<p>32-bit overlapped: 44 bytes, 83 cycles.
+</p>
+<pre>prng:
+	; rotate the middle bytes left
+	ldy seed+2 ; will move to seed+3 at the end
+	lda seed+1
+	sta seed+2
+	; compute seed+1 ($C5&gt;&gt;1 = %1100010)
+	lda seed+3 ; original high byte
+	lsr
+	sta seed+1 ; reverse: 100011
+	lsr
+	lsr
+	lsr
+	lsr
+	eor seed+1
+	lsr
+	eor seed+1
+	eor seed+0 ; combine with original low byte
+	sta seed+1
+	; compute seed+0 ($C5 = %11000101)
+	lda seed+3 ; original high byte
+	asl
+	eor seed+3
+	asl
+	asl
+	asl
+	asl
+	eor seed+3
+	asl
+	asl
+	eor seed+3
+	sty seed+3 ; finish rotating byte 2 into 3
+	sta seed+0
+	rts
+</pre>
+<p>A note about the chosen polynomials: several XOR-feedback values are available that will produce a maximal-length LFSR period<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>. $39, $2D, and $C5 are chosen because they contain the minimum number of bits, in a compact arrangement that allows a fast overlapped computation.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://github.com/bbbradsmith/prng_6502/blob/master/utils/polyfind.txt">List of possible 1-byte XOR values for maximal-length Galois LFSR</a></span>
+</li>
+</ol></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=196569#p196569">32-bit LFSR PRNG</a> by jroatch</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Additional_Resource">Additional Resource</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="http://users.ece.cmu.edu/~koopman/lfsr/index.html">http://users.ece.cmu.edu/~koopman/lfsr/index.html</a> - a source for maximal polynomials for LFSRs of many lengths.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__random-number-generator.html">Random number generator</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__random-number-generator.html">≪ 前: Random number generator</a></span><span><a href="../item/misc__rare.html">次: Rare ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 265 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 265</div>
+</header>
+<h1>NES 2.0 Mapper 265 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_265">NES 2.0 Mapper 265</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-07-07T19:17:17Z（rev 21955）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 265</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 265 is used for T-262 multicarts, all of which use 8 KiB of CHR-RAM. It latches both address and data bits. Its UNIF board name is <b>BMC-T-262</b>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_latch">Address latch</h2></div>
+<pre>Mask: $8000
+
+$8000: A~[1.L. ..OO POO. ..MN]
+            |    || |||    |+- 1=Replace PRG A14 with CPU A14 (NROM-256 when also P=1)
+            |    || |||    +-- Select nametable mirroring. 0=Vertical, 1=Horizontal
+            |    ++-|++------- 128 KiB Outer PRG-ROM bank at $8000-$FFFF
+            |       +--------- PRG-ROM banking mode
+            |                   0: Fixed Inner PRG-ROM bank 7 at $C000-$FFFF (UNROM)
+            |                   1: Mirrored Inner PRG-ROM bank, selected by data latch(NROM-128)
+            +----------------- Locking bit. 1=Prevent further writes from changing the latched
+                               address bits. The data bits, which select the inner PRG bank,
+                               are still changeable.
+                               
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Data_latch">Data latch</h2></div>
+<pre>Mask: $8000
+
+$8000: 7654 3210
+       ---------
+       .... .PPP
+             +++- Select 16 KiB Inner PRG-ROM bank at $8000-$BFFF,
+                  also at $C000-$FFFF if address bit 7==1
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-263.html">≪ 前: NES 2.0 Mapper 263</a></span><span><a href="../item/mapper__nes-2-0-mapper-266.html">次: NES 2.0 Mapper 266 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

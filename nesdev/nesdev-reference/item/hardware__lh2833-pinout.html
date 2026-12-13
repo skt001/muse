@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LH2833 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ LH2833 pinout</div>
+</header>
+<h1>LH2833 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/LH2833_pinout">LH2833 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-12-02T10:51:16Z（rev 22265）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">LH2833 pinout</div>
+<h2>説明</h2>
+<p>LH2833: custom DRAM chip 28-pin 0.6" DIP
+</p>
+<pre>                          .---\/---.
+(tied to CPU M2) +CS1? -&gt; | 01  28 | -- +5V
+                  /RAS -&gt; | 02  27 | &lt;- +CS2? (tied to CPU A13)
+                PRG A0 -&gt; | 03  26 | &lt;- +CS3? (tied to CPU A14)
+            PRG A3/A10 -&gt; | 04  25 | &lt;- +CS4? (tied to CPU /ROMSEL)
+            PRG A2/A9  -&gt; | 05  24 | &lt;- PRG A4/A11
+            PRG A1/A8  -&gt; | 06  23 | &lt;- PRG A5/A12
+                CPU A7 -&gt; | 07  22 | &lt;- PRG A6/A13
+                /CAS0  -&gt; | 08  21 | &lt;- R/W 
+                /CAS1  &lt;- | 09  20 | &lt;- /CS? (tied to GND)
+                          | 10  19 | &lt;&gt; CPU D4
+                CPU D5 &lt;&gt; | 11  18 | &lt;&gt; CPU D3
+                CPU D6 &lt;&gt; | 12  17 | &lt;&gt; CPU D2
+                CPU D7 &lt;&gt; | 13  16 | &lt;&gt; CPU D1
+                   GND -- | 14  15 | &lt;&gt; CPU D0
+                          '--------'
+
+Chip is enabled for $6000-$DFFF, so pins 1, 25, 26, 27 must be
+internally used as address inputs to chip enable:
+
+CPU M2 | /ROMSEL | A14 | A13 || Enabled?
+   1   |    1    |  1  |  1  ||    Y
+   x   |    0    |  0  |  0  ||    Y
+   x   |    0    |  0  |  1  ||    Y
+   x   |    0    |  1  |  0  ||    Y
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__konami-qt-adapter-pinout.html">≪ 前: Konami QT adapter pinout</a></span><span><a href="../item/hardware__mc-acc-pinout.html">次: MC-ACC pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

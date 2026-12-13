@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU pinout</div>
+</header>
+<h1>CPU pinout <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_pinout">CPU pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-03T09:04:50Z（rev 24343）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU pinout</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Pin_out">Pin out</h3></div>
+<pre>        .--\/--.
+ AD1 &lt;- |01  40| -- +5V
+ AD2 &lt;- |02  39| -&gt; OUT0
+/RST -&gt; |03  38| -&gt; OUT1
+ A00 &lt;- |04  37| -&gt; OUT2
+ A01 &lt;- |05  36| -&gt; /OE1
+ A02 &lt;- |06  35| -&gt; /OE2
+ A03 &lt;- |07  34| -&gt; R/W
+ A04 &lt;- |08  33| &lt;- /NMI
+ A05 &lt;- |09  32| &lt;- /IRQ
+ A06 &lt;- |10  31| -&gt; M2
+ A07 &lt;- |11  30| &lt;- TST (usually GND)
+ A08 &lt;- |12  29| &lt;- CLK
+ A09 &lt;- |13  28| &lt;&gt; D0
+ A10 &lt;- |14  27| &lt;&gt; D1
+ A11 &lt;- |15  26| &lt;&gt; D2
+ A12 &lt;- |16  25| &lt;&gt; D3
+ A13 &lt;- |17  24| &lt;&gt; D4
+ A14 &lt;- |18  23| &lt;&gt; D5
+ A15 &lt;- |19  22| &lt;&gt; D6
+ GND -- |20  21| &lt;&gt; D7
+        `------'
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Signal_description">Signal description</h3></div>
+<p>Active-Low signals are indicated by a "/". Every cycle is either a read or a write cycle.
+</p>
+<ul><li><b>CLK</b> : 21.47727 MHz (NTSC) or 26.6017 MHz (PAL) clock input. Internally, this clock is divided by 12 (NTSC <a href="../item/cpu__cpu.html" title="CPU">2A03</a>) or 16 (PAL <a href="../item/cpu__cpu.html" title="CPU">2A07</a>) to feed the 6502's clock input φ0, which is in turn inverted to form φ1, which is then inverted to form φ2. φ1 is high during the first phase (half-cycle) of each CPU cycle, while φ2 is high during the second phase.</li>
+<li><b>AD1</b> : Audio out pin (both pulse waves).</li>
+<li><b>AD2</b> : Audio out pin (triangle, noise, and DPCM).</li>
+<li><b>Axx</b> and <b>Dx</b> : Address and data bus, respectively. <b>Axx</b> holds the target address during the entire read/write cycle. For reads, the value is read from <b>Dx</b> during φ2. For writes, the value appears on <b>Dx</b> during φ2 (and no sooner).</li>
+<li><b>OUT0..OUT2</b> : Output pins used by the controllers ($4016 output latch bits 0-2). These 3 pins are connected to either the <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="NES expansion port pinout">NES</a> or <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="Famicom expansion port pinout">Famicom's</a> expansion port, and <b>OUT0</b> is additionally used as the "strobe" signal (OUT) on both <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller ports</a>.</li>
+<li><b>/OE1</b> and <b>/OE2</b> : Controller ports (for controller #1 and #2 respectively). Each enable the output of their respective controller, if present.</li>
+<li><b>R/W</b> : Read/write signal, which is used to indicate operations of the same names. Low is write. <b>R/W</b> stays high/low during the entire read/write cycle.</li>
+<li><b>/NMI</b> : Non-maskable interrupt pin. See the 6502 manual and <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a> for more details.</li>
+<li><b>/IRQ</b> : Interrupt pin. See the 6502 manual and <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a> for more details.</li>
+<li><b>M2</b> : Can be considered as a "signals ready" pin. It is a modified version the 6502's φ2 (which roughly corresponds to the CPU input clock φ0) that allows for slower ROMs. CPU cycles begin at the point where <b>M2</b> goes low.
+<ul><li>In the NTSC 2A03E, G, and H, <b>M2</b> has a <a href="../item/history__glossary.html" title="Glossary">duty cycle</a> of 15/24 (5/8), or 350ns/559ns. Equivalently, a CPU read (which happens during the second, high phase of <b>M2</b>) takes 1 and 7/8th PPU cycles. The internal φ2 duty cycle is exactly 1/2 (one half).</li>
+<li>In the PAL 2A07, <b>M2</b> has a duty cycle of 19/32, or 357ns/601ns, or 1.9 out of 3.2 pixels.</li>
+<li>In the original NTSC 2A03 (no letter), M2 has a duty cycle of 17/24, or 396ns/559ns, or 2 and 1/8th pixels.</li></ul></li>
+<li><b><a href="../item/cpu__cpu-test-mode.html" title="CPU Test Mode">TST</a></b> : (tentative name) Pin 30 is special: normally it is grounded in the NES, Famicom, Vs. System, and other Nintendo Arcade Boards (Punch-Out!! and Donkey Kong 3). But if it is pulled high on the RP2A03G, extra diagnostic registers to test the sound hardware are enabled from $4018 through $401A, and the joystick ports $4016 and $4017 become open bus. On the RP2A07 and the RP2A03E<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, pulling pin 30 high instead causes the CPU to stop execution by means of deactivating the embedded 6502's /RDY input, and the PC10 uses this to pause or crash the CPU.</li>
+<li><b>/RST</b> : When low, holds CPU in reset state, during which all CPU pins (except pin 2) are in high impedance state. When released, CPU starts executing code (read $FFFC, read $FFFD, ...) after 6 M2 clocks.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=304145#p304145">https://forums.nesdev.org/viewtopic.php?p=304145#p304145</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__cpu.html">CPU</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/history__glossary.html">Glossary</a></li>
+<li><a href="../item/cpu__cpu-test-mode.html">CPU Test Mode</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-memory-map.html">≪ 前: CPU memory map</a></span><span><a href="../item/cpu__cpu-power-up-state.html">次: CPU power up state ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

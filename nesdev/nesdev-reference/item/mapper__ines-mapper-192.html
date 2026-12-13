@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 192 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 192</div>
+</header>
+<h1>INES Mapper 192 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_192">INES Mapper 192</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-26T06:36:46Z（rev 23950）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3_with_CHR_ROM_and_CHR_RAM">Category:MMC3 with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 192</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 192</b> is used to designate the Waixing <b>FS308</b> circuit board, which is similar in capability to TQROM (<a href="../item/mapper__ines-mapper-119.html" title="INES Mapper 119">iNES Mapper 119</a>).
+It uses a clone of the <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> but uses the CHR bank number in such a way so as to allow <a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html" title="MMC3 with CHR ROM and CHR RAM">both CHR ROM and CHR RAM to be used simultaneously</a> for displaying Chinese characters.
+</p><p>BizHawk supports this mapper as of r3973; FCEUX and FCEU-MM have supported them for a long time but definitely as of 26-nov-2012, although CRC checks for m192&lt;-&gt;m074 may be lacking.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Registers resemble <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, except CHR ROM banks 8, 9, 10, and 11 are replaced with CHR RAM.
+Other (unknown) inaccuracies compared to an authentic MMC3 may be present.
+This is effectively the same as <a href="../item/mapper__ines-mapper-074.html" title="INES Mapper 074">INES Mapper 074</a> but with twice as much CHR RAM.
+If the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header is present, 74 and 192 should be emulated identically, as NES 2.0 specifies CHR RAM size elsewhere.
+</p>
+<pre> Example Game:
+ --------------------------
+ Ying Lie Qun Xia Zhuan
+ 
+ 
+ Notes:
+ --------------------------
+ This mapper is a modified MMC3 (or is based on MMC3?).
+ 
+ In addition to any CHR-ROM present, there is also an additional 4k of CHR-RAM which is selectable.
+ 
+ CHR Pages $08-$0B are CHR-RAM, other pages are CHR-ROM.
+</pre>
+<p>Mappers <a href="../item/mapper__ines-mapper-252.html" title="INES Mapper 252">252</a> and <a href="../item/mapper__ines-mapper-253.html" title="INES Mapper 253">253</a>, also used for Waixing's localizations, are similar but use a VRC4.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html" title="MMC3 with CHR ROM and CHR RAM">MMC3 with CHR ROM and CHR RAM</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-119.html">INES Mapper 119</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html">MMC3 with CHR ROM and CHR RAM</a></li>
+<li><a href="../item/mapper__ines-mapper-074.html">INES Mapper 074</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__ines-mapper-252.html">INES Mapper 252</a></li>
+<li><a href="../item/mapper__ines-mapper-253.html">INES Mapper 253</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-191.html">≪ 前: INES Mapper 191</a></span><span><a href="../item/mapper__ines-mapper-193.html">次: INES Mapper 193 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UxROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ UxROM</div>
+</header>
+<h1>UxROM <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UxROM">UxROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-26T15:12:24Z（rev 24147）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UxROM</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>UxROM</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo, others
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=2">155 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>UNROM, UOROM
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K/4096K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>Yes/No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">002</a>, <a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">094</a>, <a href="../item/mapper__ines-mapper-180.html" title="INES Mapper 180">180</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=2">iNES 002</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=-U%25ROM">UxROM</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=UNROM">UNROM</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=UOROM">UOROM</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p>The generic designation <i>UxROM</i> refers to the Nintendo cartridge boards <i>NES-UNROM</i>, <i>NES-UOROM</i>, their <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">HVC</a> counterparts, <a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">HVC-UN1ROM</a>, and clone boards.
+</p>
+<ul><li><b><a href="../item/fileformat__ines.html" title="INES">iNES</a> Mapper 002</b> is the implementation of the most common usage of UxROM compatible boards, described in this article.
+<ul><li>Submapper 0: Bus conflict behavior unknown</li>
+<li>Submapper 1: No bus conflicts</li>
+<li>Submapper 2: AND-type bus conflicts</li></ul></li>
+<li><a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">iNES Mapper 094</a> describes UN1ROM, used only in <i>Senjou no Ookami</i>.</li>
+<li><a href="../item/mapper__ines-mapper-180.html" title="INES Mapper 180">iNES Mapper 180</a> describes a reconfiguration of UNROM used only in <i>Crazy Climber</i>.</li></ul>
+<p>Example games:
+</p>
+<ul><li><i>Mega Man</i></li>
+<li><i>Castlevania</i></li>
+<li><i>Contra</i></li>
+<li><i>Duck Tales</i></li>
+<li><i>Metal Gear</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$BFFF: 16 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KB PRG ROM bank, fixed to the last bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Solder_pad_config">Solder pad config</h2></div>
+<ul><li>Horizontal mirroring : 'H' disconnected, 'V' connected.</li>
+<li>Vertical mirroring : 'H' connected, 'V' disconnected.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$FFFF)"><span id="Bank_select_.28.248000-.24FFFF.29"></span>Bank select ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx pPPP
+     ||||
+     ++++- Select 16 KB PRG ROM bank for CPU $8000-$BFFF
+          (UNROM uses bits 2-0; UOROM uses bits 3-0)
+</pre>
+<p>Emulator implementations of <b>iNES mapper 2</b> treat this as a full 8-bit bank select register, without bus conflicts. This allows the mapper to be used for similar boards that are compatible.
+</p><p>To make use of all 8-bits for a 4 MB PRG ROM, an <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header must be used (<a href="../item/fileformat__ines.html" title="INES">iNES</a> can only effectively go to 2 MB).
+</p><p>The original UxROM boards used by Nintendo were subject to bus conflicts, and the relevant games all work around this in software.
+Some emulators (notably FCEUX) will have bus conflicts by default, but others have none.
+<a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a> were assigned to accurately specify whether the game should be emulated with bus conflicts.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The UNROM, UN1ROM, and UOROM boards contain a <a href="../item/hardware__74161.html" title="74161">74HC161</a> binary counter used as a quad D latch (4-bit register) and a <a href="../item/hardware__7432.html" title="7432">74HC32</a> quad 2-input OR gate to make one bank always visible.
+</p><p>The circuit behaves as if it were as follows:
+</p>
+<pre>      /PRGSEL               A14  A13-A0
+       |                      |      |
+       |                      |      |
+       | D2-D0-.       ,------'      |
+       |       |     . |             |
+       | ,-----+--.  |`+.            |
+       | |Register+--+0  `.          |
+       | `--------'  |    |__.       |
+       |       |     |    |  |       |
+       | R/W --'   7-+1  ,'  |       |
+       |             | ,'    |       |
+       |             |'      |       |
+       |                     |       |
+      ,+---------------------+-------+-----.
+      |/CE              A16-A14  A13-A0    |
+      |         128K by 8 bit ROM     D7-D0+-- to 2A03 data bus
+      |                                    |
+      `------------------------------------'
+</pre>
+<p>(This diagram is for UNROM. UOROM has one more bit in the register, multiplexer output, and address input A17, and the multiplexer's other input is $F. Homebrew boards capable of 512 KiB have one more of each, and the multiplexer's input is $1F.)
+</p><p>The quad OR gate here acts as a multiplexer.
+A <a href="../item/hardware__7402.html" title="7402">74HC02</a> quad NOR gate can be used instead if the banks are stored in reverse order in the ROM. If the program is 128 KiB or smaller, the 7402 way leaves one NOR gate free to invert R/W into /OE to avoid <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>.<a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?p=111686#p111686">[1]</a>
+</p><p>If an actual multiplexer (<a href="../item/hardware__74157.html" title="74157">74HC157</a> quad 2:1) is cheaper than an OR gate, a third-party UxROM-compatible board can use that instead of the 74HC32, as <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=93516#p93516">kyuusaku suggested</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Variants">Variants</h2></div>
+<ul><li>The <a href="../item/mapper__ines-mapper-071.html" title="INES Mapper 071">mapper</a> used in Codemasters games published by Camerica extends UxROM with <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a> defeat circuitry, in addition being devoid of bus conflicts.</li>
+<li>Nintendo's <a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">HVC-UN1ROM</a> board moves the bankswitching bits within the byte.</li>
+<li><i>Crazy Climber</i> replaces the <a href="../item/hardware__7432.html" title="7432">74HC32</a> quad-OR gate by a <a href="../item/hardware__7408.html" title="7408">74HC08</a> quad-AND gate, so that the first bank is fixed at $8000-$BFFF and the switchable bank is present at $C000-$FFFF. This configuration is assigned to <a href="../item/mapper__ines-mapper-180.html" title="INES Mapper 180">iNES Mapper 180</a>, which uses the same UNROM PCB.</li>
+<li>With an 8-bit latch (<a href="../item/hardware__74377.html" title="74377">74HC377</a> or an additional 74HC161) and an additional 74HC32 to control A18-A21, a third-party board implementing this mapper can switch 4 MiB of PRG ROM.
+<ul><li><a href="https://www.nesdev.org/wiki/User:Sivak/Battle_Kid_2:_Mountain_of_Torment" title="User:Sivak/Battle Kid 2: Mountain of Torment">Battle Kid 2: Mountain of Torment</a> implements a 512kB UxROM mapper.</li>
+<li><a href="../item/mapper__unrom-512.html" title="UNROM 512">UNROM 512</a> implements a superset of 512kB UxROM, with additional CHR-RAM banking and the possibility of flash save.</li></ul></li>
+<li>The homebrew game <i>Alwa's Awakening</i> adds 8 KiB of battery-backed PRG-RAM in the usual $6000-$7FFF address range. A few Subor educational cartridges have non-battery-backed PRG-RAM in the same range as well. Emulators should support this PRG-RAM at least in the presence of a NES 2.0 header that explicitly specifies it.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__programming-unrom.html" title="Programming UNROM">Programming UNROM</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information about mapper's initial state is inaccurate.</li>
+<li>NES mapper list by Disch <a rel="nofollow" class="external autonumber" href="https://romhack.ing/database/content/entry/ktNw5JQBNs8FWu0CfZdn/nes-mapper-list">[2]</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=179581#p179581">Converting UNROM to UOROM</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__ines-mapper-094.html">INES Mapper 094</a></li>
+<li><a href="../item/mapper__ines-mapper-180.html">INES Mapper 180</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/hardware__7402.html">7402</a></li>
+<li><a href="../item/hardware__74157.html">74157</a></li>
+<li><a href="../item/mapper__ines-mapper-071.html">INES Mapper 071</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/hardware__7408.html">7408</a></li>
+<li><a href="../item/hardware__74377.html">74377</a></li>
+<li><a href="../item/mapper__unrom-512.html">UNROM 512</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__unrom-512.html">≪ 前: UNROM 512</a></span><span><a href="../item/mapper__vrc1.html">次: VRC1 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

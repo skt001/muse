@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC7 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC7</div>
+</header>
+<h1>VRC7 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC7">VRC7</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-10T01:58:22Z（rev 24790）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC7</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>VRC7</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Konami
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=85">2 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>352402, 353429
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__vrc7-pinout.html" title="VRC7 pinout">VRC7 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8Kx3 + 8K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K fixed
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1Kx8
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, or 1, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td><a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">Yes</a>
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__vrc7.html" class="mw-redirect" title="INES Mapper 085">085</a>
+</td></tr></tbody></table>
+</div>
+<p>The <b>Konami VRC7</b> is an <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a>.
+It is assigned to <b>iNES Mapper 085</b>.
+</p><p>Example games:
+</p>
+<ul><li><i>Lagrange Point</i></li>
+<li><i>Tiny Toon Adventures 2</i></li></ul>
+<p>See <a href="../item/mapper__vrc7-pinout.html" title="VRC7 pinout">VRC7 pinout</a> for chip pinout.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="CPU">CPU</h3></div>
+<ul><li>$6000-$7FFF: 8 KiB PRG-RAM bank, fixed</li>
+<li>$8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>$A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>$C000-$DFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>$E000-$FFFF: 8 KiB PRG-ROM bank, fixed to the last bank</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="PPU">PPU</h3></div>
+<ul><li>$0000-$03FF: 1 KiB switchable CHR bank</li>
+<li>$0400-$07FF: 1 KiB switchable CHR bank</li>
+<li>$0800-$0BFF: 1 KiB switchable CHR bank</li>
+<li>$0C00-$0FFF: 1 KiB switchable CHR bank</li>
+<li>$1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>$1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>$1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>$1C00-$1FFF: 1 KiB switchable CHR bank</li></ul>
+<p>If CHR-RAM is used instead of CHR-ROM, the banking feature is still functional.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>There are two board variations:
+</p>
+<ul><li>VRC7b uses A3 to select registers ($x008), used in <i>Tiny Toon Adventures</i> (<b>Submapper 1</b>).</li>
+<li>VRC7a uses A4 to select registers ($x010), used in <i>Lagrange Point</i> (<b>Submapper 2</b>).</li></ul>
+<p>Although A5 is wired for sound registers on both ($x028, $x030), in the former board the ceramic resonator necessary for the sound hardware to work is missing.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_0_($8000)"><span id="PRG_Select_0_.28.248000.29"></span>PRG Select 0 ($8000)</h3></div>
+<pre>7  bit  0
+---------
+..PP PPPP
+  || ||||
+  ++-++++- Select 8 KiB PRG ROM bank at $8000
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_1_($8010,_$8008)"><span id="PRG_Select_1_.28.248010.2C_.248008.29"></span>PRG Select 1 ($8010, $8008)</h3></div>
+<pre>7  bit  0
+---------
+..PP PPPP
+  || ||||
+  ++-++++- Select 8 KiB PRG ROM bank at $A000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_2_($9000)"><span id="PRG_Select_2_.28.249000.29"></span>PRG Select 2 ($9000)</h3></div>
+<pre>7  bit  0
+---------
+..PP PPPP
+  || ||||
+  ++-++++- Select 8 KiB PRG ROM bank at $C000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_0…7_($A000…$DFFF)"><span id="CHR_Select_0.E2.80.A67_.28.24A000.E2.80.A6.24DFFF.29"></span>CHR Select 0…7 ($A000…$DFFF)</h3></div>
+<table class="wikitable">
+<tbody><tr>
+<th>Write to CPU address</th>
+<th>1 KiB CHR bank affected
+</th></tr>
+<tr>
+<td>$A000</td>
+<td>$0000-$03FF
+</td></tr>
+<tr>
+<td>$A008 or $A010</td>
+<td>$0400-$07FF
+</td></tr>
+<tr>
+<td>$B000</td>
+<td>$0800-$0BFF
+</td></tr>
+<tr>
+<td>$B008 or $B010</td>
+<td>$0C00-$0FFF
+</td></tr>
+<tr>
+<td>$C000</td>
+<td>$1000-$13FF
+</td></tr>
+<tr>
+<td>$C008 or $C010</td>
+<td>$1400-$17FF
+</td></tr>
+<tr>
+<td>$D000</td>
+<td>$1800-$1BFF
+</td></tr>
+<tr>
+<td>$D008 or $D010</td>
+<td>$1C00-$1FFF
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_Arrangement_Control_($E000)"><span id="Nametable_Arrangement_Control_.28.24E000.29"></span><span id="Mirroring_Control_($E000)"></span>Nametable Arrangement Control ($E000)</h3></div>
+<pre>7  bit  0
+---------
+RS.. ..MM
+||     ||
+||     ++- <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement type</a>
+||           0: Horizontal (PPU A10)
+||           1: Vertical (PPU A11)
+||           2: Single-screen A (GND)
+||           3: Single-screen B (VCC)
+|+-------- Silence expansion sound if set
++--------- PRG RAM enable (1: enable PRG RAM, 0: protect)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Control_($E008_-_$F010)"><span id="IRQ_Control_.28.24E008_-_.24F010.29"></span>IRQ Control ($E008 - $F010)</h3></div>
+<pre>$E008, $E010:  IRQ Latch
+       $F000:  IRQ Control
+$F008, $F010:  IRQ Acknowledge
+</pre>
+<p>Many VRC mappers use the same IRQ system.  For details on IRQ operation, see <a href="../item/misc__vrc-irq.html" title="VRC IRQ">VRC IRQs</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sound_($9010,_$9030)"><span id="Sound_.28.249010.2C_.249030.29"></span>Sound ($9010, $9030)</h2></div>
+<p>For details on sound information, see <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7 audio</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://nesdev.org/vrcvii.txt">Konami VRC-VII Chip Info</a> by Kevin Horton.</li>
+<li><a rel="nofollow" class="external text" href="https://www.romhacking.net/documents/362/">NES Mapper List</a> by Disch</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=17573#p223145">Submapper test ROMs</a></li>
+<li><a rel="nofollow" class="external text" href="https://siliconpr0n.org/archive/doku.php?id=digshadow:konami:vrc_vii_053982">siliconpr0n VRC7 decapsulation photographs</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc7-pinout.html">VRC7 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__vrc-irq.html">VRC IRQ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc6-pinout.html">≪ 前: VRC6 pinout</a></span><span><a href="../item/mapper__vrc7-audio.html">次: VRC7 audio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

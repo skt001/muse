@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video streaming to a gadget: how it works and why | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Video streaming to a gadget: how it works and why</div>
+</header>
+<h1>Video streaming to a gadget: how it works and why <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Video streaming to a gadget: how it works and why</div>
+<h2>説明</h2>
+<p>A phone streams H.264 (or VP8, below) to a gadget with a display; the gadget decodes it and draws it. This is the design note for anyone changing that path: the phone side (Muse Gadgets Test, for Android in <code>../android/musegadgetstest</code> and for iPhone in <code>../ios/musegadgetstest</code>: the same app, class for class), the wire (the frame format and, for Wi-Fi, the messages below) and the ESP32 side (<code>../xplat/tinyh264</code>, <code>components/muse/muse_video.c</code> and its transports). It says what each choice buys, how it was measured, and how to check a change.</p>
+<table><thead><tr><th>Where</th><th>What</th></tr></thead><tbody><tr><td>this file, Wi-Fi</td><td>the Wi-Fi protocol: discovery, messages, credits</td></tr><tr><td><code>../android/musegadgetstest/README.md</code></td><td>the Android app (Android Studio or Gradle), its extras and flow control</td></tr><tr><td><code>../ios/musegadgetstest/README.md</code></td><td>the iPhone app (Xcode), its launch arguments</td></tr><tr><td><code>../xplat/tinyh264/README.md</code></td><td>the decoder and its bit-exact optimizations</td></tr><tr><td><code>../xplat/libvpx_vp8/README.md</code></td><td>the VP8 decoder, the same</td></tr><tr><td><code>../esp32/components/muse_vstream</code></td><td>the receive ring and frame format every transport shares</td></tr><tr><td><code>../esp32/components/muse/muse_video.c</code></td><td>decode, pacing and drawing on the ESP32</td></tr><tr><td><code>../esp32/components/muse/muse_video_wifi.c</code></td><td>the Wi-Fi transport (TCP and mDNS)</td></tr></tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__the-pieces.html">次: The pieces ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

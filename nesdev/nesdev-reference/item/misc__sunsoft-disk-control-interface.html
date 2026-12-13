@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunsoft Disk Control Interface | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Sunsoft Disk Control Interface</div>
+</header>
+<h1>Sunsoft Disk Control Interface <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sunsoft_Disk_Control_Interface">Sunsoft Disk Control Interface</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-29T08:21:05Z（rev 24563）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sunsoft Disk Control Interface</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Sunsoft Disk Control Interface</a> is a proprietary Famicom <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> device used for the <i>Disk Control Program</i> within Sunsoft's developer disk lot. The interface and program allowed data to be transferred to and from the <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> in order to manage <a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">disk files</a>.
+</p><p>As the interface hardware was never released commercially, the information on this page is based on analysis of disassembled code.
+</p><p>RS232 signals described here are from the point of view from the device sending data <i>to</i> the FDS. (i.e. the sender is the DTE and the FDS is the DCE)
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="RTS,_RxD/CTS_($4016_read/write)"><span id="RTS.2C_RxD.2FCTS_.28.244016_read.2Fwrite.29"></span>RTS, RxD/CTS ($4016 read/write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xDSx
+      ||
+      |+-- RTS (read-only)
+      +--- RxD/CTS (write-only)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Parallel_TxD_data_($4017_read)"><span id="Parallel_TxD_data_.28.244017_read.29"></span>Parallel TxD data ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxD DDDx
+   | |||
+   +-+++-- Parallel TxD data
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Transfer_protocol">Transfer protocol</h2></div>
+<p>The transfer process is initialised when the program first detects that RTS is set.
+</p><p>The serial protocol appears to use a variant of level-shifted RS232 with RTS/CTS flow control, where TxD is 4-bit parallel data.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Receive_byte_from_interface">Receive byte from interface</h3></div>
+<ol><li>Wait until RTS is set.</li>
+<li>Set CTS, then wait until RTS is cleared.</li>
+<li>Read 4 bits from TxD. Shift into upper nybble of destination byte.</li>
+<li>Clear CTS, then wait until RTS is set.</li>
+<li>Set CTS, then wait until RTS is cleared.</li>
+<li>Read 4 bits from TxD. Shift into lower nybble of destination byte.</li>
+<li>XOR the destination byte with $FF.</li>
+<li>Clear CTS.</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Transmit_byte_to_interface">Transmit byte to interface</h3></div>
+<ol><li>Perform a short delay, probably to ensure reliable stop/idle -&gt; start detection?</li>
+<li>Write start bit to RxD.</li>
+<li>Wait until RTS is set.</li>
+<li>Shift out the least significant bit from the source byte. This will be the source bit.</li>
+<li>Write the inverted source bit to RxD and wait until RTS is cleared.</li>
+<li>Repeat from step 3 until all 8 bits have been written.</li>
+<li>Wait until RTS is set.</li>
+<li>Write stop/idle bit to RxD and wait until RTS is cleared.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Data_formats">Data formats</h2></div>
+<p>The program expects data from the interface to be in a packet format with a leading byte denoting the transfer mode (modes &gt;2 are ignored).
+</p><p>Source/destination addresses are in big endian. Due to a pre-decrement check, a length byte of 0 = 256 bytes except in mode 2 (where it is used as a terminator).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mode_0:_Receive_data_from_interface">Mode 0: Receive data from interface</h3></div>
+<p>Data from interface:<code>$00, data length, destination address, data bytes</code>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mode_1:_Transmit_data_to_interface">Mode 1: Transmit data to interface</h3></div>
+<p>Data from interface:<code>$01, data length, source address</code>
+</p><p>Data to interface: <code>data bytes</code>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mode_2:_Receive_packets_from_interface">Mode 2: Receive packets from interface</h3></div>
+<p>Receive multiple packets until a length = 0 byte is received.
+</p><p>Data from interface:
+<code>$02, (data length, destination address, data bytes), ..., 0x00 byte</code>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="https://github.com/TakuikaNinja/DiskControlProgram">https://github.com/TakuikaNinja/DiskControlProgram</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html">FDS disk format</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__status-flags.html">≪ 前: Status flags</a></span><span><a href="../item/misc__super-magic-card.html">次: Super Magic Card ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 034 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 034</div>
+</header>
+<h1>INES Mapper 034 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_034">INES Mapper 034</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-06T06:06:49Z（rev 24073）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a>, <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 034</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 034</b> denotes the unrelated <a href="#NINA-001/NINA-002">NINA-001/NINA-002</a> and <a href="#BNROM">BNROM</a> circuit boards. The NES 2.0 Submapper differentiates the two:
+</p>
+<ul><li><b>Submapper 1</b> denotes the NINA-001/NINA-002 circuit board used by <i>Impossible Mission II</i>,</li>
+<li><b>Submapper 2</b> denotes the I-IM/BNROM circuit board used by <i>Mashou</i>/<i>Deadly Towers</i>.</li></ul>
+<p>In the absence of valid submapper information, mapper 34 .NES files should be considered BNROM when the CHR-ROM size is 0-8 KiB, and NINA-001/NINA-002 when the CHR-ROM size is above 8 KiB.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="NINA-001/NINA-002"><span id="NINA-001.2FNINA-002"></span>NINA-001/NINA-002</h1></div>
+<div class="infobox">
+<div style="text-align: center"><b>NINA-001/NINA-002</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>American Video Entertainment
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=34">1 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>NINA-001, NINA-002
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>64K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>64K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>4K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">034</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=AVE-NINA-01">NINA-001</a>
+</td></tr>
+<tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=AVE-NINA-02">NINA-002</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p>The NINA-001 PCB supports 64 KiB of PRG-ROM capacity and uses a microcontroller to disable the <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a>. The NINA-002 PCB integrates a CIC stunner inside the PRG-ROM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB of unbanked PRG-RAM.</li>
+<li>CPU $8000-$FFFF: 32 KiB window into 64 KiB of PRG-ROM</li>
+<li>PPU $0000-$0FFF: 4 KiB window into 64 KiB of CHR-ROM</li>
+<li>PPU $1000-$1FFF: 4 KiB window into 64 KiB of CHR-ROM</li>
+<li>Nametable arrangement: Fixed horizontal arrangement/vertical mirroring without solder pad on PCB. Emulators should honor the respective <a href="../item/fileformat__ines.html#Nametable_Arrangement" title="INES">iNES header bit</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The registers overlapping PRG-RAM at the same addresses mean that reading the register's address returns the last value written to the PRG-RAM, which is also the last value written to the register. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Bank_Select_($7FFD,_write)"><span id="PRG_Bank_Select_.28.247FFD.2C_write.29"></span>PRG Bank Select ($7FFD, write)</h3></div>
+<pre>D~[.... ...A] A~[0111 1111 1111 1101]
+           +- PRG A15 (32 KiB bank)
+</pre>
+<p>The power-on value is undefined; games should have a reset vector and handler in all PRG-ROM banks.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Bank_Select_0_($7FFE,_write)"><span id="CHR_Bank_Select_0_.28.247FFE.2C_write.29"></span>CHR Bank Select 0 ($7FFE, write)</h3></div>
+<pre>D~[.... DCBA] A~[0111 1111 1111 1110]
+        ++++- CHR A15..A12 (4 KiB bank) at PPU $0000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Bank_Select_1_($7FFF,_write)"><span id="CHR_Bank_Select_1_.28.247FFF.2C_write.29"></span>CHR Bank Select 1 ($7FFF, write)</h3></div>
+<pre>D~[.... DCBA] A~[0111 1111 1111 1111]
+        ++++- CHR A15..A12 (4 KiB bank) at PPU $1000
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The NINA-001 board contains a 74LS133 (13-input NAND gate), 74LS74 (dual D flip-flop), 74HCT139 (dual 1-4 decoder), 74LS00 (quad 2-input NAND gate), two 74HCT173s (4-bit tristate D flip-flop), as well as a microcontroller labelled NINA to act as a <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a> defeat mechanism.
+These 4 registers reside "on top" of PRG RAM: each write to the register goes both to the register and to the RAM location at the same address. Thus, reading the register's address returns the last value written to the RAM, which is also the last value written to the register.
+</p><p>One 2-NAND and one half of the 74'139 together generate /RAMSEL. Another 2-NAND inverts that to form +RAMSEL. A third 2-NAND inverts R/W to produce +WR. The 13-NAND combines +RAMSEL, +WR, and A12…A2 to generate /REGSEL. The other half of the 74'139 uses /REGSEL, A1, and A0 to generate the latching signals for the three flip-flops.
+</p><p>The final 2-NAND inverts PPU A12. PPU A12 and PPU /A12 are fed to the two 74'173s /OE inputs, implementing a simple quad 1-of-2 multiplexer.
+</p><p>A <b>NINA-002</b> board exists which <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=26661">integrated a CIC stunner inside the PRG ROM</a>, which now has an unusual pinout. It is otherwise identical in function to the NINA-001 board.
+</p><p>This hardware has a trivial oversize definition that supports 8 MiB PRG and 1 MiB CHR, made by replacing the three flip-flops with 74'374s.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="BNROM">BNROM</h1></div>
+<div class="infobox">
+<div style="text-align: center"><b>BNROM</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Irem, Nintendo
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=34">2 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>I-IM, BNROM
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">034</a>, <a href="../item/mapper__ines-mapper-241.html" title="INES Mapper 241">241</a>, <a href="../item/mapper__ines-mapper-177.html" title="INES Mapper 177">177</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=BNROM">BNROM</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<div class="mw-heading mw-heading2"><h2 id="Banks_2">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB window into 128 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: 8 KiB of unbanked CHR-RAM/-ROM</li>
+<li>Nametable arrangement: Fixed; solder pad selects between Horizontal and Vertical</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Register:_Bank_Select_($8000-$FFFF,_write)"><span id="Register:_Bank_Select_.28.248000-.24FFFF.2C_write.29"></span>Register: Bank Select ($8000-$FFFF, write)</h2></div>
+<pre>D~[.... ..BA] A~[1... .... .... ....]
+          ++- PRG A16..A15 (32 KiB bank)
+</pre>
+<ul><li>The power-on value is undefined; games should have a reset vector and handler in all PRG-ROM banks.</li>
+<li>The original BNROM board is always subject to AND-type bus conflicts: the effective value is the value being written bitwise-AND'd with the PRG-ROM content at the address being written to.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__ines-mapper-241.html" title="INES Mapper 241">iNES Mapper 241</a> is a variation of BxROM with 8 KiB PRG-RAM at CPU $6000-$7FFF, avoids bus conflicts, and optionally supports an LPC speech chip.</li>
+<li><a href="../item/mapper__ines-mapper-177.html" title="INES Mapper 177">iNES Mapper 177</a> adds mapper-controlled nametable arrangement, in addition to having 8 KiB PRG-RAM and without bus conflicts.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__ines-mapper-241.html">INES Mapper 241</a></li>
+<li><a href="../item/mapper__ines-mapper-177.html">INES Mapper 177</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-033.html">≪ 前: INES Mapper 033</a></span><span><a href="../item/mapper__ines-mapper-036.html">次: INES Mapper 036 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

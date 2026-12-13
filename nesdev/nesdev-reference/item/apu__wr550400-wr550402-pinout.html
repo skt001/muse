@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WR550400/WR550402 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ WR550400/WR550402 pinout</div>
+</header>
+<h1>WR550400/WR550402 pinout <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/WR550400/WR550402_pinout">WR550400/WR550402 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-16T20:09:30Z（rev 20415）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">WR550400/WR550402 pinout</div>
+<h2>説明</h2>
+<pre>         .---v---.
+   D7 -&gt; |01   18| &lt;- D0
+   D1 -&gt; |02   17| ------------[R=750k]-+
+   D6 -&gt; |03   16| -&gt; MAIN CLK----------+
+   D2 -&gt; |04   15| -- GND
+   D5 -&gt; |05   14| -&gt; SONG3 PLAYED
+   D3 -&gt; |06   13| -&gt; SONG3 FINISHED STROBE
+   D4 -&gt; |07   12| -&gt; DATA
+  +5V -  |08   11| -&gt; CLK1 (for audio data ?)
+AUDIO &lt;- |09   10| -&gt; CLK2 (for meta data?)
+         `-------`
+     WR550400/WR550402
+</pre>
+<p>Notes:
+</p>
+<ul><li>Those 2 chips were used in bootleg version of <i>Moe Pro! Saikyou-hen Baseball</i> <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=17478">[1]</a>, along with pirate VRC4 chip. Original game used Jaleco SS88006 along with D7756C ADPCM Speech Chip <a rel="nofollow" class="external autonumber" href="http://bootgod.dyndns.org:7777/profile.php?id=3980">[2]</a></li>
+<li>Each of those 2 chips contains different set of 8 audio samples, used in game.</li>
+<li>Vendor logo printed on ICs suggest that the manufacturer was Winbond,</li>
+<li>Forcing rising edge on one of its D0..D7 inputs enables playback adequate audio sample</li>
+<li>The output "analog" audio has 32-voltage-levels,</li>
+<li>Along with the analog audio, there is some digital data transmitted on pins 12/11/10</li>
+<li>Pin 14 is high for the whole time when D2 audio sample is played,</li>
+<li>Pin 13 goes high for the last 0.5ms when D2 audio sample is played.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__um5100-pinout.html">≪ 前: UM5100 pinout</a></span><span><a href="../item/apu__ym2149f-pinout.html">次: YM2149F pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

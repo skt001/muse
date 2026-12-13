@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ CPROM</div>
+</header>
+<h1>CPROM <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPROM">CPROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2016-06-09T22:25:06Z（rev 1200）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPROM</div>
+<h2>説明</h2>
+<p>NES-<a class="mw-selflink selflink">CPROM</a> (no <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">HVC</a>-CPROM known) is a particular Nintendo cartridge board which uses discrete logic to provide up to four 4 KB banks of CHR RAM.
+The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format assigns <b>mapper 13</b> to this board.
+Only <i><a href="https://en.wikipedia.org/wiki/Videomation" class="extiw" title="wikipedia:Videomation">Videomation</a></i>, a paint program for NES, is known to use it.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 32 KiB (DIP-28 standard pinout)</li>
+<li>PRG ROM bank size: Not bankswitched</li>
+<li>PRG RAM: None</li>
+<li>CHR capacity: 16 KiB RAM  (in two <a href="../item/hardware__6264-static-ram.html" title="6264 static RAM">8KiB RAMs</a>)</li>
+<li>CHR bank size: 4 KiB</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Vertical</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: Yes</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>PPU $0000-$0FFF: 4 KiB fixed CHR RAM bank (first page)</li>
+<li>PPU $1000-$1FFF: 4 KiB swappable CHR RAM page</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$FFFF)"><span id="Bank_select_.28.248000-.24FFFF.29"></span>Bank select ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxCC
+       ||
+       ++- Select 4 KiB CHR RAM bank for PPU $1000-$1FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The CPROM board uses a <a href="../item/hardware__74161.html" title="74161">74HC161</a> (4-bit latch) and a <a href="../item/hardware__7408.html" title="7408">74HC08</a> (quad 2-input AND gate), with a <a href="../item/hardware__7404.html" title="7404">74HC04</a> (hex inverter) to unify the two RAMs.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://kevtris.org/mappers/nes_discrete/NES_CPROM.html">Kevtris's notes</a></li>
+<li>The <a href="../item/mapper__nrom-368.html" title="NROM-368">NROM-368</a> proposal is also compatible with this board.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/hardware__6264-static-ram.html">6264 static RAM</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__7408.html">7408</a></li>
+<li><a href="../item/hardware__7404.html">7404</a></li>
+<li><a href="../item/mapper__nrom-368.html">NROM-368</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__cnrom.html">≪ 前: CNROM</a></span><span><a href="../item/mapper__cartridge-and-mappers-history.html">次: Cartridge and mappers' history ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

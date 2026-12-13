@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.reaper | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.reaper</div>
+</header>
+<h1>musegadget.reaper <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/reaper.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.reaper</div>
+<h2>説明</h2>
+<p>Reaping adopted orphans when the service runs as PID 1.</p>
+<p>In a container whose entrypoint ends in <code>exec musegadget run</code>, the daemon <em>is</em> PID 1. When a process's parent exits first, the kernel reparents the orphan to PID 1, and only PID 1 can reap it. The daemon spawns plenty of helpers (shells, browser subprocesses) whose grandchildren can be orphaned this way; with nobody reaping them they stay zombies forever — thousands over a long uptime.</p>
+<p>A background thread here drains every exited child with <code>waitpid(-1, WNOHANG)</code>. That races with :class:<code>subprocess.Popen</code>, which expects to reap its own children and read their exit status, so drained statuses are stashed by pid and :class:<code>ReapingPopen</code> consults the stash before waiting itself. Exit codes therefore stay exact for children the service spawned on purpose, while adopted orphans — whose status nobody will ever ask for — are reaped instead of piling up.</p>
+<p>The reaper only starts when this process is PID 1; anywhere else the children's own init does this job and the stash is never consulted because it is always empty.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>drain_children</code></td><td><code>drain_children -&gt; int</code></td><td><p>Reap every exited child, stashing exit statuses. Returns the count.</p></td></tr>
+<tr><td>クラス</td><td><code>ChildReaper</code></td><td><code>class ChildReaper</code></td><td><p>Polls for exited children and reaps them into the status stash.</p></td></tr>
+<tr><td>クラス</td><td><code>ReapingPopen</code></td><td><code>class ReapingPopen(subprocess.Popen)</code></td><td><p>A Popen whose exit status may already have been reaped and stashed.</p></td></tr>
+<tr><td>関数</td><td><code>run</code></td><td><code>run*popenargs, timeout=None, check=False, input=None, capture_output=False, **kwargs -&gt; subprocess.CompletedProcess</code></td><td><p>Drop-in for subprocess.run that survives the reaper.</p>
+<p>subprocess.run builds a plain Popen, whose wait would miss a status the reaper already drained (and report exit code 0). Route through ReapingPopen instead, keeping subprocess.run's semantics for the arguments the service's callers use: timeout (kill, wait, and raise TimeoutExpired with the output captured so far), check, input and capture_output.</p></td></tr>
+<tr><td>関数</td><td><code>start_child_reaper</code></td><td><code>start_child_reaper -&gt; bool</code></td><td><p>Start the orphan reaper if this process is PID 1. Returns started.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__pairing.html">≪ 前: musegadget.pairing</a></span><span><a href="../item/musegadget__rtc.html">次: musegadget.rtc ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irem H3001 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Irem H3001 pinout</div>
+</header>
+<h1>Irem H3001 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Irem_H3001_pinout">Irem H3001 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-11-05T19:43:29Z（rev 6042）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Irem H3001 pinout</div>
+<h2>説明</h2>
+<p>Irem IF-H3001: 48-pin 0.6" DIP (canonically <a href="../item/mapper__ines-mapper-065.html" title="INES Mapper 065">mapper 65</a>)
+</p>
+<pre>               .--\/--.
+        n/c -- |01  48| -&gt; +5V
+        n/c -- |02  47| -&gt; CHR A17
+    PRG A18 &lt;- |03  46| -&gt; CHR-A16
+    PRG A17 &lt;- |04  45| -&gt; CHR-A15
+    PRG-A16 &lt;- |05  44| -&gt; CHR-A14
+    PRG-A15 &lt;- |06  43| -&gt; CHR-A13
+    PRG-A14 &lt;- |07  42| -&gt; CHR-A12
+    PRG-A13 &lt;- |08  41| -&gt; CHR-A11
+        GND -- |09  40| -&gt; CHR-A10
+         M2 -&gt; |10  39| -- GND
+    CPU-A14 -&gt; |11  38| -&gt; PRG RAM /CE
+    CPU-A13 -&gt; |12  37| -&gt; /IRQ     
+    CPU-A12 -&gt; |13  36| -&gt; CIR-A10  
+    CPU-R/W -&gt; |14  35| -&gt; CHR-/CE  
+CPU-/ROMSEL -&gt; |15  34| -&gt; PRG-/CE 
+     CPU-A2 -&gt; |16  33| -&gt; delayed M2
+     CPU-A1 -&gt; |17  32| &lt;- PPU-A12  
+     CPU-A0 -&gt; |18  31| &lt;- PPU-A11  
+    PPU-A13 -&gt; |19  30| &lt;- PPU-A10  
+    PPU-/RD -&gt; |20  29| &lt;- CPU-D7  
+     CPU-D2 -&gt; |21  28| &lt;- CPU-D6  
+     CPU-D1 -&gt; |22  27| &lt;- CPU-D5  
+     CPU-D0 -&gt; |23  26| &lt;- CPU-D4  
+        GND -- |24  25| &lt;- CPU-D3  
+               '------'
+</pre>
+<p>References: <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19778">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-065.html">INES Mapper 065</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__irem-g-101-pinout.html">≪ 前: Irem G-101 pinout</a></span><span><a href="../item/hardware__irem-tam-s1-pinout.html">次: Irem TAM-S1 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

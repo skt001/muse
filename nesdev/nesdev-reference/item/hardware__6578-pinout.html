@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6578 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 6578 pinout</div>
+</header>
+<h1>6578 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/6578_pinout">6578 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-28T14:00:14Z（rev 22168）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">6578 pinout</div>
+<h2>説明</h2>
+<pre>                                        _______
+                               IRQ1 -&gt; / 1 100 \ &lt;- /IRQ4
+                              IRQ2 -&gt; / 2  _ 99 \ &lt;- IRQ3
+                               NC -- / 3  (_) 98 \ -&gt; $4016.1
+                         JOY1CLK &lt;- / 4        97 \ -&gt; $4016.0
+                        KEY_CLK -&gt; / 5          96 \ &lt;- $4016.1
+                       KEY_DAT -&gt; / 6            95 \ -&gt; JOY2CLK
+                      PRG A20 &lt;- / 7              94 \ &lt;- $4017.0
+                     PRG A19 &lt;- / 8                93 \ &lt;- $4016.0
+                    PRG A18 &lt;- / 9                  92 \ -&gt; AEN
+                   PRG A17 &lt;- / 10                   91 \ &lt;- /RST
+                  PRG A16 &lt;- / 11                     90 \ -- GND
+                  /EXRAM &lt;- / 12                       89 \ -&gt; AUDIO
+                  I/O 7 &lt;&gt; / 13                         88 \ -&gt; VIDEO
+                 I/O 6 &lt;&gt; / 14                           87 \ -- VCC
+                  VCC -- / 15                             86 \ &lt;&gt; Crystal 2
+             CPU A11 &lt;- / 16                               85 \ &lt;&gt; Crystal 1
+                 M2 &lt;- / 17                                 84 \ &lt;&gt; I/O 0
+           CPU A10 &lt;- / 18                                   83 \ &lt;&gt; I/O 1
+          CPU A12 &lt;- / 19                                     82 \ &lt;&gt; I/O 2
+          CPU A9 &lt;- / 20                                       81 \ &lt;&gt; I/O 3
+        CPU A13 &lt;- / 21                                        80 / &lt;&gt; PPU D4
+        CPU A8 &lt;- / 22                                        79 / &lt;&gt; PPU D3
+      CPU A14 &lt;- / 23                                        78 / &lt;&gt; PPU D5
+      CPU A7 &lt;- / 24                                        77 / &lt;&gt; PPU D2
+     CPU D7 &lt;&gt; / 25                                        76 / &lt;&gt; PPU D6
+    CPU A6 &lt;- / 26                                        75 / &lt;&gt; PPU D1
+   CPU D6 &lt;&gt; / 27                                        74 / &lt;&gt; PPU D7
+  CPU A5 &lt;- / 28                                        73 / &lt;&gt; PPU D0
+ CPU D5 &lt;&gt; / 29                                        72 / -&gt; /PTR_ST
+CPU A4 &lt;- / 30                                        71 / &lt;- REGION
+CPU D4 &lt;&gt; \ 31                                       70 / &lt;- TEST2
+ CPU A3 &lt;- \ 32                                     69 / &lt;- TEST 1
+  CPU D3 &lt;&gt; \ 33                                   68 / &lt;&gt; I/O 4
+   CPU A2 &lt;- \ 34                                 67 / &lt;&gt; I/O 5
+    CPU D2 &lt;&gt; \ 35                               66 / -&gt; PPU A14
+     CPU A1 &lt;- \ 36                             65 / -&gt; PPU A13
+      CPU D1 &lt;&gt; \ 37                           64 / -&gt; PPU A0
+       CPU A0 &lt;- \ 38                         63 / -&gt; PPU A12
+        CPU D0 &lt;&gt; \ 39                       62 / -&gt; PPU A1
+        CPU R/W &lt;- \ 40                     61 / -&gt; PPU A11
+         /ROMSEL &lt;- \ 41                   60 / -&gt; PPU A2
+               NC -- \ 42                 59 / -&gt; PPU A10
+               GND -- \ 43               58 / -&gt; PPU A3
+                VCC -- \ 44             57 / -&gt; PPU A9
+              /RTCAS &lt;- \ 45           56 / -&gt; PPU A4
+                  /PW &lt;- \ 46         55 / -&gt; PPU A8
+                   /PR &lt;- \ 47       54 / -&gt; PPU A5
+                    GND -- \ 48     53 / -&gt; PPU A7
+                 PPU /WR &lt;- \ 49   52 / -&gt; PPU A6
+                  PPU /RD &lt;- \ 50 51 / -&gt; /XVRAM
+                              -------
+</pre>
+<p>Legend:
+Input:       -&gt; [6578] &lt;-
+Output:      &lt;- [6578] -&gt;
+Multidirect: &lt;&gt; [6578] &lt;&gt;
+Power/Other: -- [6578] --
+Unknown:     ?? [6578] ??
+</p>
+<ul><li>NC: No Connection; Leave Floating</li>
+<li>/EXRAM: CS for External RAM ($6000 - $7FFF); Active Low</li>
+<li>/RTCAS: Signal of Address Strobe for RTC</li>
+<li>/PW: Write Signal for peripheral at $4080 - $43xx</li>
+<li>/PR: Read Signal for $4080 - $43xx</li>
+<li>/XVRAM: /CS of External VRAM (PPU $8000 - $FFFF)</li>
+<li>TESTx: Test Pins, Leave Floating</li>
+<li>REGION: 0 = PAL; 1 = NTSC</li>
+<li>/PTR_ST: Signal for Printer to Strobe Data</li>
+<li>AEN: For extending peripheral; like "AEN" signal of ISA bus of PC ($41xx - $43xx)</li>
+<li>IRQx: IRQ Input. Active High, except for /IRQ4, which is active low</li></ul>
+<p>Source: <a rel="nofollow" class="external free" href="http://playpower.pbworks.com/w/file/fetch/58323638/SH6578%208-bit%20Educational%20Computer%20Chipset.pdf">http://playpower.pbworks.com/w/file/fetch/58323638/SH6578%208-bit%20Educational%20Computer%20Chipset.pdf</a>
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__6264-static-ram.html">≪ 前: 6264 static RAM</a></span><span><a href="../item/hardware__7400.html">次: 7400 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

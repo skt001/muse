@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 121 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 121</div>
+</header>
+<h1>INES Mapper 121 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_121">INES Mapper 121</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-15T07:13:56Z（rev 23905）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 121</div>
+<h2>説明</h2>
+<p>iNES Mapper 121 is used for the 卡聖 (Kǎshèng) A9711 and A9713 <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-clone-bearing protected boards.
+</p><p>A9711 (256 KiB PRG-ROM):
+</p>
+<ul><li><i>MK6</i> (title screen hack of <a href="../item/mapper__ines-mapper-115.html" title="INES Mapper 115"><i>幽☆遊☆白書 Final</i></a>)</li>
+<li><i>Sonic &amp; Knuckles 5</i> (hack of <i>Somari</i>, originally released by 哥德 (Gouder) on <a href="../item/mapper__ines-mapper-116.html" title="INES Mapper 116">INES Mapper 116</a>)</li>
+<li><i>Sonic 3D Blast 6</i> (hack of <i>Somari</i>, originally released by 哥德 (Gouder) on <a href="../item/mapper__ines-mapper-116.html" title="INES Mapper 116">INES Mapper 116</a>)</li>
+<li><i>Street Fighter Zero 2 '97</i> (not <a href="../item/mapper__ines-mapper-187.html" title="INES Mapper 187"><i>Street Fighter Zero 2</i></a>)</li>
+<li><i>Super Real Bout 97</i> (hack of <i>餓狼伝説 Special</i>, originally released by 哥德 (Gouder) on INES Mapper 116)</li>
+<li><i>The Panda Prince/Super Lion King 2/熊貓太子</i> (<i>Xióngmāo Tàizǐ</i>)</li>
+<li><i>Ultimate Mortal Kombat 3</i> (hack of <a href="../item/mapper__ines-mapper-123.html" title="INES Mapper 123"><i>Mortal Kombat 3</i></a>)</li>
+<li><i>Ultimate Mortal Kombat 4</i> (hack of <a href="../item/mapper__ines-mapper-123.html" title="INES Mapper 123"><i>Mortal Kombat 3</i></a>)</li>
+<li><i>幽☆遊☆白書 97 V</i> (<i>Yū Yū Hakusho 97 V</i>, title screen hack of <a href="../item/mapper__ines-mapper-115.html" title="INES Mapper 115"><i>幽☆遊☆白書 Final</i></a>)</li></ul>
+<p>Only <i>Street Fighter Zero 2 '97</i> has 512 KiB of CHR-ROM; CHR A18 (the second half of CHR-ROM) is directly selected by PPU A12, regardless of what the MMC3 is set to do. This means that the "left" pattern table always uses the first and the "right" pattern table always uses the second 256 KiB half of CHR-ROM.
+</p><p>A9713 (512 KiB PRG-ROM):
+</p>
+<ul><li><i>3-in-1: Earthworm Jim 2+4, The Lion King</i></li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Protection_Array_Read_($5000-$5FFF)"><span id="Protection_Array_Read_.28.245000-.245FFF.29"></span>Protection Array Read ($5000-$5FFF)</h2></div>
+<p>Mask: probably $F000
+</p><p>Returns the value from the four-byte protection array ($83, $83, $42, $00) indexed by the previous write to $5000-$5FFF.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Protection_Array_Index_($5000-$5FFF)"><span id="Protection_Array_Index_.28.245000-.245FFF.29"></span>Protection Array Index ($5000-$5FFF)</h2></div>
+<pre>Mask: probably $F000
+
+D~7654 3210
+  ---------
+  .... ..II
+         ++- Select index into protection array on next $5000-$5FFF read
+</pre>
+<p><a rel="nofollow" class="external text" href="https://github.com/asfdfdfd/fceux/blob/master/src/boards/121.cpp">FCEUX' source code</a> claims that address bit 8 switches between two protection arrays, the second one being $00, $02, $02, $03.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($5180,_A9713_only)"><span id="Outer_Bank_Register_.28.245180.2C_A9713_only.29"></span>Outer Bank Register ($5180, A9713 only)</h2></div>
+<pre>Mask: $F180
+
+D~7654 3210
+  ---------
+  M... ....
+  +--------- Select outer 256 KiB PRG-ROM and CHR-ROM bank
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.29"></span>MMC3-compatible registers ($8000-$FFFF)</h2></div>
+<p>Mask: $E001, see <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Protection_Latch_($8001)"><span id="Protection_Latch_.28.248001.29"></span>Protection Latch ($8001)</h2></div>
+<p>Mask: $E003
+</p><p>If the previous write to the Protection Index register ($8003) selected indices $26, $28 or $2A, the value written to $8001 --- with the lower six bits reversed -- is immediately applied. Otherwise, it will only be applied upon the next write to the $8003. Regardless of the $8003 setting, the MMC3 clone will always receive the write as well.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Protection_Index_($8003)"><span id="Protection_Index_.28.248003.29"></span>Protection Index ($8003)</h2></div>
+<p>Mask: $E003
+</p><p>Bits 0-5 select a protection index register. If a valid index has been selected, the value previously written to $8001 --- with the lower six bits reversed --- is applied. If an invalid index has been selected, the $A000/$C000/$E000 banks selected via $8003 expire, and normal MMC3 PRG-ROM banking is restored.
+</p>
+<ul><li>Index $26: Select 8 KiB PRG-ROM bank at CPU $E000-$FFFF using current bit-reversed $8001 value, and apply subsequent writes to $8001 to this index as well.</li>
+<li>Index $28: Select 8 KiB PRG-ROM bank at CPU $C000-$DFFF using current bit-reversed $8001 value, and apply subsequent writes to $8001 to this index as well.</li>
+<li>Index $2A: Select 8 KiB PRG-ROM bank at CPU $A000-$BFFF using current bit-reversed $8001 value, and apply subsequent writes to $8001 to this index as well.</li>
+<li>Index $2C: Select 8 KiB PRG-ROM bank at CPU $E000-$FFFF using current bit-reversed $8001 value <i>if it is not zero</i>, but do not apply subsequent writes to $8001 to this index.</li>
+<li>Index $2F: Do nothing, but keep the $A000/$C000/$E000 banks previously selected via $8003.</li>
+<li>Indices $20/$29/$2B/$3C/$3F: Select 8 KiB PRG-ROM bank at CPU $E000-$FFFF using current bit-reversed $8001 value, but do not apply subsequent writes to $8001 to this index.</li>
+<li>All other indices: Restore normal MMC3 PRG-ROM banking.</li></ul>
+<p>Writing to $8003 also has the side effect of writing the same value to the MMC clone's $8000 register.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Errata">Errata</h1></div>
+<ul><li>GoodNES 3.23b has several INES Mapper 121 images erroneously set to 187.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Similar_Mappers">Similar Mappers</h1></div>
+<ul><li>iNES Mapper <a href="../item/mapper__ines-mapper-187.html" title="INES Mapper 187">187</a> has the same CHR A18 behavior as the A9711 board, adds an NROM override register, and drops the complex protection.</li>
+<li>The licensed mapper <a href="../item/mapper__ines-mapper-088.html" title="INES Mapper 088">iNES Mapper 088</a> uses a similar setup to address larger CHR-ROM, but using the MMC3 predecessor <a href="../item/hardware__namcot-108-family-pinout.html" title="Namcot 108 family pinout">Namco 108</a>, and can only address 128 KiB of CHR as a result.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-115.html">INES Mapper 115</a></li>
+<li><a href="../item/mapper__ines-mapper-116.html">INES Mapper 116</a></li>
+<li><a href="../item/mapper__ines-mapper-187.html">INES Mapper 187</a></li>
+<li><a href="../item/mapper__ines-mapper-123.html">INES Mapper 123</a></li>
+<li><a href="../item/mapper__ines-mapper-088.html">INES Mapper 088</a></li>
+<li><a href="../item/hardware__namcot-108-family-pinout.html">Namcot 108 family pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-120.html">≪ 前: INES Mapper 120</a></span><span><a href="../item/mapper__ines-mapper-122.html">次: INES Mapper 122 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

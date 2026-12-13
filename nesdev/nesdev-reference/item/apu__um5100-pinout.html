@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM5100 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ UM5100 pinout</div>
+</header>
+<h1>UM5100 pinout <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UM5100_pinout">UM5100 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-20T19:24:43Z（rev 12109）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UM5100 pinout</div>
+<h2>説明</h2>
+<p>UMC UM5100: 40-pin 0.6" PDIP (Used in an unlicensed reproduction of the only <a href="../item/mapper__ines-mapper-086.html" title="INES Mapper 086">mapper 86</a> <a rel="nofollow" class="external text" href="http://bootgod.dyndns.org:7777/profile.php?id=1549">game</a>)
+</p>
+<pre>                .--\/--.
+/WRITE PULSE &lt;- |01  40| -- +5V
+         A12 &lt;- |02  39| -&gt; A14
+          A7 &lt;- |03  38| -&gt; A13
+          A6 &lt;- |04  37| -&gt; A8
+          A5 &lt;- |05  36| -&gt; A9
+          A5 &lt;- |06  35| -&gt; A11
+          A3 &lt;- |07  34| &lt;- /RECORD
+          A2 &lt;- |08  33| -&gt; A10
+          A1 &lt;- |09  32| -&gt; /READ
+          A0 &lt;- |10  31| &lt;&gt; D7
+          D0 &lt;&gt; |11  30| &lt;&gt; D6
+          D1 &lt;&gt; |12  29| &lt;&gt; D5
+          D2 &lt;&gt; |13  28| &lt;&gt; D4
+          C1 -- |14  27| &lt;&gt; D3
+          R1 -- |15  26| -&gt; TD
+      +RESET -&gt; |16  25| -&gt; ANG
+       /PLAY -&gt; |17  24| -&gt; /TD
+    COMPDATA -&gt; |18  23| -&gt; /ANG
+CLOCK DRIVER &lt;- |19  22| &lt;- ENVELOPE
+         GND -- |20  21| -&gt; FILTER
+                '------'
+                     
+</pre>
+<p>Source: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=203755#p203755">BBS</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__sunsoft-5b-audio.html">≪ 前: Sunsoft 5B audio</a></span><span><a href="../item/apu__wr550400-wr550402-pinout.html">次: WR550400/WR550402 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

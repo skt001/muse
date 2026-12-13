@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sending it | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/error-report.html">クラッシュ報告</a> ／ Sending it</div>
+</header>
+<h1>Sending it <span class="tag">[クラッシュ報告]</span></h1>
+<div class="meta"><strong>分類:</strong> クラッシュ報告<br>
+<strong>出典ファイル:</strong> <code>protocols/ERROR_REPORT.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Sending it</div>
+<h2>説明</h2>
+<ul><li>Send it at most once per crash, and only after the reply to <code>link.register</code> says the device is registered.</li><li>Keep it until a send completes. A connection that drops first leaves it for the next one.</li><li>If the gadget crashes again before it could send, the newer crash replaces the older one, and <code>consecutive_count</code> says there was more than one unless a run in between ended normally.</li><li>Muse records at most one report per device per minute. A Muse that doesn't know the message ignores it, so a gadget needs no version check.</li><li>The ESP32 keeps its record in memory that survives a reset and nowhere else: nothing is written to flash, and losing power, a factory reset or an unpair discards it. Linux keeps it in <code>error_report.json</code> in the state directory.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/error-report.html">分類ページ: クラッシュ報告</a></li>
+<li><a href="../item/error-report__top.html">How a gadget tells Muse that it crashed</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__the-message.html">The message</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__what-it-must-never-carry.html">What it must never carry</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__compatibility.html">Compatibility</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/error-report__what-it-must-never-carry.html">≪ 前: What it must never carry</a></span><span><a href="../item/error-report__compatibility.html">次: Compatibility ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

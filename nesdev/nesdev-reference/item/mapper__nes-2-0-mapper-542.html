@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 542 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 542</div>
+</header>
+<h1>NES 2.0 Mapper 542 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_542">NES 2.0 Mapper 542</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-05-27T13:39:56Z（rev 8160）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 542</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 542 denotes the unmarked PCB used in <i>毛泽东诞辰: 一百周年纪念 1893-1993</i> (Máozédōng Dànchén꞉ Yībǎi Zhōunián Jìniàn 1893-1993, Mao Zedong's Birthday: 100th Anniversary 1893-1993). The game is a modification of <i>英雄傳 - World Hero</i>, which is assigned either to mapper <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">23.1</a> or to <a href="../item/mapper__ines-mapper-027.html" title="INES Mapper 027">27</a>.
+</p><p>It uses the same VRC4 clone (A0/A1), increases the PRG-ROM size from the original's 128 KiB to 256 KiB, keeps the 512 KiB of CHR-ROM, additionally maps another fixed part of PRG-ROM to $6000-$7FFF, and most interestingly, can map CIRAM into CHR address space.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB PRG-ROM bank, fixed to bank $0F</li>
+<li>CPU $8000-$9FFF (or $C000-$DFFF): 8 KiB switchable PRG ROM bank (like VRC4)</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank (like VRC4)</li>
+<li>CPU $C000-$DFFF (or $8000-$9FFF): 8 KiB PRG ROM bank, fixed to the second-last bank (like VRC4)</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank (like VRC4, $1F in this case)</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank (like VRC4) <i>or</i> 1 KiB CIRAM bank #1</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank (like VRC4)</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank (like VRC4)</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Enable_CIRAM_mapping_to_PPU_$0C00-$0FFF_($D800,_write)"><span id="Enable_CIRAM_mapping_to_PPU_.240C00-.240FFF_.28.24D800.2C_write.29"></span>Enable CIRAM mapping to PPU $0C00-$0FFF ($D800, write)</h2></div>
+<p>Mask: $F800
+</p><p>Once address $D800 is written to, PPU $0C00-$0FFF is mapped to CIRAM bank 1 instead, ignoring the respective VRC4 register. The game uses this CIRAM as pseudo-CHR-RAM to animate the screen showing the next opponent.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Disable_CIRAM_mapping_to_PPU_$0C00-$0FFF_($E800,_write)"><span id="Disable_CIRAM_mapping_to_PPU_.240C00-.240FFF_.28.24E800.2C_write.29"></span>Disable CIRAM mapping to PPU $0C00-$0FFF ($E800, write)</h2></div>
+<p>Mask: $F800
+</p><p>Once address $E800 is written to, PPU $0C00-$0FFF is no longer mapped to CIRAM bank 1, and the respective VRC4 register applies again.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="VRC4_registers_($8000-$FFFF)"><span id="VRC4_registers_.28.248000-.24FFFF.29"></span>VRC4 registers ($8000-$FFFF)</h2></div>
+<p>Same as on <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__ines-mapper-027.html">INES Mapper 027</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-541.html">≪ 前: NES 2.0 Mapper 541</a></span><span><a href="../item/mapper__nes-2-0-mapper-543.html">次: NES 2.0 Mapper 543 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

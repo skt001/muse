@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointer table | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Pointer table</div>
+</header>
+<h1>Pointer table <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Pointer_table">Pointer table</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2014-09-11T04:18:18Z（rev 10409）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Pointer table</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Preface">Preface</h2></div>
+<p>A pointer table is any area of memory that is filled with the addresses of other specific areas of memory. When we store the address of an area of memory this is referred to as a "pointer", because it "points to" that area of memory. This article demonstrates how a pointer table can be used to access variable-length data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="The_problem">The problem</h2></div>
+<p>When we have multiple pieces of variable-length data, such as complex sprite meta-tile definitions, we need to be able to access those pieces of data using some index number. This allows us to uniquely identify each meta-tile compactly. This also allows us to go to the previous or next meta-tile without having to know anything about the underlying data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Organization_of_the_data_file">Organization of the data file</h2></div>
+<p>Typically the pointer table and the data it points to is defined together within an assembly file. This allows us to easily change the data and re-arrange the pointer table as needed.
+</p><p><i>Tip: If you prefer to keep this data in a external file format such as XML and process it with a custom tool, have the tool generate the assembly file described below rather than a binary format. This is often much easier to debug and address.</i>
+</p><p>In our sprite meta-tile example we might have several sprite frame definitions at the bottom of the file. These definitions will use the assembler's BYTE directive (typically .db or .byte) to declare the data. Each frame's data will be preceded by a unique label that we will reference from within the pointer table.
+</p><p>The pointer table usually comes at the top of the file. The pointer table will use the assembler's BYTE directive again to store the high and low bytes of our frame labels in two different tables.
+</p><p>Finally the length of the data must be stored so we know how much data to copy. We use the assembler's ability to perform math on labels for this. Not all assemblers support this however.
+</p>
+<pre>; Pointer table for our frames
+frame_pointers_lo:
+    .byte &lt;_frame01, &lt;_frame02, &lt;_frame03, &lt;_frame04
+frame_pointers_hi:
+    .byte &gt;_frame01, &gt;_frame02, &gt;_frame03, &gt;_frame04
+
+; Data lengths
+frame_data_lengths:
+    .byte _frame02 - _frame01, _frame03 - _frame02
+    .byte _frame04 - _frame03, _frame_end - _frame04
+
+; Frame Data
+_frame01:
+    .byte "Some random data"
+_frame02:
+    .byte "related to the frames"
+_frame03:
+    .byte "that is of variable"
+_frame04:
+    .byte "length", $00
+_frame_end:
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Using_the_pointer_table">Using the pointer table</h2></div>
+<p>To use the pointer table to access our data we will need to use the frame index as an offset into the pointer table. We then load this pointer into a zero-page variable so we can use it to load data.
+</p><p>Example:
+</p>
+<pre>; Routine to load the sprite frame definition for a given frame.
+; Y = The frame to load data for
+.proc load_frame_data
+    ; Local variables
+    .segment "zp"
+        frame_pointer: .word 0 ; Our zero-page pointer for the frame data.
+    .segment "ram"
+        frame_length: .byte 0 ; The number of bytes in our frame data
+
+    ; Routine Start
+    .segment "prg"
+
+    ; Frame pointer low byte
+    lda frame_pointers_lo,y
+    sta frame_pointer
+
+    ; Frame pointer high byte
+    lda frame_pointers_hi,y
+    sta frame_pointer
+
+    ; Iterate over each byte
+    lda frame_data_lengths,y
+    sta frame_length
+    ldy #0
+data_loop:
+    lda (frame_pointer),y
+    ; Do something with the frame byte in A, like transform it into OAM data
+    iny
+    cpy frame_length
+    bne data_loop
+
+    rts
+.endproc
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Code_pointer_tables">Code pointer tables</h2></div>
+<p>Code is another form of data, and subroutines can be accessed through pointer tables as well.
+See <a href="../item/misc__jump-table.html" title="Jump table">Jump table</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__jump-table.html">Jump table</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__placeholder-graphics.html">≪ 前: Placeholder graphics</a></span><span><a href="../item/misc__powerpak.html">次: PowerPak ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

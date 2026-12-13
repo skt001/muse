@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video calls | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Video calls</div>
+</header>
+<h1>Video calls <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Video calls</div>
+<h2>説明</h2>
+<p>Add <code>--video-player</code> (mpv or ffplay, or any command that reads raw H.264 on standard input) or <code>--video-out FILE</code> (raw H.264; <code>-</code> for standard output, which moves the CLI's own messages to standard error) to make a video call:</p>
+<pre><code class="language-sh">musegadget voice-call --vm-id YOUR_VM_ID --live --video-player
+musegadget voice-call --vm-id YOUR_VM_ID --live --video-out - | ffplay -f h264 -i -</code></pre>
+<p>A video call is signaled over the Noise session (<code>/voice/calls/media-endpoint</code>, <code>/voice/calls/join</code>, <code>/voice/end-call</code>) and its media goes straight to Muse's media endpoint as SRTP: Opus audio both ways and Muse's H.264 video, about 1 Mbit/s. It tries UDP and TCP on the same port at once and keeps whichever answers first, so it works where UDP is blocked. Video calls need the system Opus library (<code>apt install libopus0</code>); there is no other dependency beyond <code>cryptography</code>. Half duplex is the default here too: while Muse speaks and for about half a second after, live microphone audio is replaced with silence and WAV input waits. The call ends on the idle or overall timer, when media stops for 10 seconds or the endpoint stops answering connectivity checks for 30, or on Ctrl-C, and always with an explicit end-call. Video never stalls or ends the call: an output that falls behind drops frames and resumes at the next keyframe, and one that fails stops video only. In code, use <code>VideoCall(session, device_id=..., video_output=...)</code> with any object that has a nonblocking <code>write_unit(bytes)</code>; <code>voice_video</code> has the CLI's outputs.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__behind-a-proxy.html">Behind a proxy</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__realtime-voice-wav-first.html">Realtime voice (WAV first)</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__optional-hey-muse-wake-word.html">Optional Hey Muse wake word</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__hack-and-extend-it.html">Hack and extend it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__root-cas.html">Root CAs</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__realtime-voice-wav-first.html">≪ 前: Realtime voice (WAV first)</a></span><span><a href="../item/linux-guide__optional-hey-muse-wake-word.html">次: Optional Hey Muse wake word ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

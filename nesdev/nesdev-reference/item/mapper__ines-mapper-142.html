@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 142 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 142</div>
+</header>
+<h1>INES Mapper 142 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_142">INES Mapper 142</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-10-02T20:19:57Z（rev 5032）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 142</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 142</a> represents a PCB used for several of Kaiser's unlicensed ports of FDS games. Its UNIF board name is <b>UNL-KS7032</b>, and it features the <a href="../item/mapper__vrc3-pinout.html" title="VRC3 pinout">KS202 ASIC</a>, which is an upgrade to Konami's <a href="../item/mapper__vrc3.html" title="VRC3">VRC3</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $8000-$9FFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KB PRG ROM bank, fixed to the last bank.</li>
+<li>PPU $0000-$1FFF: 8 KB CHR RAM, unbanked</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Reload_value_($8000-$BFFF)"><span id="IRQ_Reload_value_.28.248000-.24BFFF.29"></span>IRQ Reload value ($8000-$BFFF)</h3></div>
+<p>Writes set IRQ reload value, in four four-bit words, same as <a href="../item/mapper__vrc3.html" title="VRC3">VRC3</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Enable_($C000-$CFFF)"><span id="IRQ_Enable_.28.24C000-.24CFFF.29"></span>IRQ Enable ($C000-$CFFF)</h3></div>
+<p>Kaiser's SMB2J writes $02 or $05 to enable, and $00 to disable, indicating that bits 1 and 2 may function similarly to the VRC3.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Acknowledge_($D000-$DFFF)"><span id="IRQ_Acknowledge_.28.24D000-.24DFFF.29"></span>IRQ Acknowledge ($D000-$DFFF)</h3></div>
+<p>Any write to this register will acknowledge the pending IRQ, like VRC3. Unlike a VRC3, $C000 bit 0 must not be moved to bit 1, otherwise SMB2J will freeze.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($E000-$EFFF)"><span id="Bank_select_.28.24E000-.24EFFF.29"></span>Bank select ($E000-$EFFF)</h3></div>
+<p>Select one of four bank registers to update on next write to $F000.
+</p>
+<pre>7  bit  0
+---- ----
+.... .RRR
+      |||
+      +++- Specify which bank register to update on next write to Bank Data register
+           1: Select 8 KB PRG bank at CPU $8000-$9FFF
+           2: Select 8 KB PRG bank at CPU $A000-$BFFF
+           3: Select 8 KB PRG bank at CPU $C000-$DFFF
+           4: Select 8 KB PRG bank at CPU $6000-$7FFF
+           6: Writes to $F000 have no effect
+           0,5,7: unknown
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Bank_data_($F000-$FFFF)"><span id="Bank_data_.28.24F000-.24FFFF.29"></span>Bank data ($F000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+.... DDDD
+     ||||
+     ++++- New bank value, based on last value written to Bank select register (mentioned above)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=242685#p242685">PCB photos</a></li>
+<li><a href="../item/mapper__ines-mapper-056.html" title="INES Mapper 056">iNES Mapper 056</a> augments this ASIC with some additional hardware</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc3-pinout.html">VRC3 pinout</a></li>
+<li><a href="../item/mapper__vrc3.html">VRC3</a></li>
+<li><a href="../item/mapper__ines-mapper-056.html">INES Mapper 056</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-140.html">≪ 前: INES Mapper 140</a></span><span><a href="../item/mapper__ines-mapper-143.html">次: INES Mapper 143 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

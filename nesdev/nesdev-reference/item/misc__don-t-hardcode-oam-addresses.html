@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't hardcode OAM addresses | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Don't hardcode OAM addresses</div>
+</header>
+<h1>Don't hardcode OAM addresses <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Don%27t_hardcode_OAM_addresses">Don't hardcode OAM addresses</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-08T20:03:26Z（rev 23475）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Don't hardcode OAM addresses</div>
+<h2>説明</h2>
+<p>To display sprites (or moving objects), a program builds a display list in a 256-byte page of CPU RAM, sometimes called "shadow OAM".
+Then the program copies it to OAM in the PPU during the next <a href="../item/programming__the-frame-and-nmis.html" title="The frame and NMIs">vertical blanking period</a> by writing the high byte of the display list's address to <a href="../item/ppu__ppu-registers.html" title="PPU registers">$4014</a>.
+For example, if it places the display list at $0200-$02FF, it writes $02 to $4014.
+</p><p>Occasionally, programmers get the idea to define variables so as to hardcode the position of a particular actor's sprites in the display list, using code similar to the following:
+</p>
+<pre>OAM = $0200  ; start of shadow OAM page
+
+player_oam_base = OAM + $04      ; skip sprite 0
+player_y = player_oam_base + $00
+player_tile = player_oam_base + $01
+player_palette = player_oam_base + $02
+player_x = player_oam_base + $03
+</pre>
+<p>In all but the simplest cases, hardcoding OAM addresses of actors is an anti-pattern because it limits the ability to do several things:
+</p>
+<ul><li>Separate the motion of the camera from motion of game objects</li>
+<li>Change the size of a cel later on, in case some cels need more sprites than others</li>
+<li>Draw a cel half-offscreen</li>
+<li>Reuse movement logic among multiple actor types</li>
+<li>Turn objectionable dropout when more than 8 sprites are briefly on a line into less objectionable flicker by varying from frame to frame which sprite appears earlier in OAM</li></ul>
+<p>(A "cel", also called a "metasprite", is a group of sprites that represent one frame of a character's animation.)
+</p><p>A better way:
+</p>
+<ol><li>Keep separate variables for each actor's position in world space that are stored outside of the display list. Also keep variables for the camera's position.</li>
+<li>Each frame, initialize a variable denoting how many bytes of OAM have been filled so far. This would usually be 0 or 4; it would be 4 if sprite 0 is reserved for <a href="../item/ppu__ppu-registers.html" title="PPU registers">sprite 0 hit</a>.</li>
+<li>Each frame, fill shadow OAM from start to finish based on the position of the actor, plus the position of the individual sprites within the actor's cel, minus the position of the camera.</li>
+<li>Replace the Y coordinates of unused sprites with $FF. (Any value below the bottom of the screen, at least $EF, will work.)</li></ol>
+<p>That way, you can perform flicker by varying the order in which actors are drawn during step 3. And if you skip drawing a sprite because it is offscreen, you can skip increasing the OAM used variable.
+</p><p>For example, <a rel="nofollow" class="external text" href="https://github.com/pinobatch/nrom-template/blob/master/src/player.s"><code>player.s</code> in nrom-template</a> uses a variable called <code>oam_used</code> to store an index into shadow OAM, separate <code>player_xhi</code> and <code>player_yhi</code> variables to store the position of the player character, <code>player_frame</code> to store which cel to use, and <a rel="nofollow" class="external text" href="https://github.com/pinobatch/nrom-template/blob/master/src/ppuclear.s"><code>ppuclear.s</code></a> demonstrates filling the remainder of the display list after <code>oam_used</code> with $FF values.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__demo-vision.html">≪ 前: Demo Vision</a></span><span><a href="../item/misc__drawing-terrain.html">次: Drawing terrain ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

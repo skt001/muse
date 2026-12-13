@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 287 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 287</div>
+</header>
+<h1>NES 2.0 Mapper 287 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_287">NES 2.0 Mapper 287</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-05-26T06:38:10Z（rev 7732）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 287</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 287 is used for at least two 4-in-1 multicarts (411120-C, 811120-C). Its UNIF board names are <b>BMC-411120-C</b> and <b>BMC-K-3088</b>. The former has a DIP switch or jumper with a 0/1 setting.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000-$7FFF,_write)"><span id="Outer_Bank_Register_.28.246000-.247FFF.2C_write.29"></span>Outer Bank Register ($6000-$7FFF, write)</h2></div>
+<pre>Mask: $E000
+
+D~7654 3210
+  ---------
+  ..II MmOO
+    || |+++- Select 128 KiB Outer PRG-ROM/CHR-ROM bank regardless of banking mode
+    || |+--- If DIP Switch ==1: Same function as Bit 3
+    || ++--- Select PRG Banking Mode
+    ||        0: MMC3 Inner Bank, 128 KiB Outer Bank
+    ||        1: 32 KiB Inner Bank (Bits 0-1) and 128 KiB Outer Bank
+    ++------ Select 32 KiB inner PRG-ROM bank at CPU $8000-$FFFF if Bit 3==0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF,_write)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.2C_write.29"></span>MMC3-compatible registers ($8000-$FFFF, write)</h2></div>
+<pre>Mask: $E001
+
+$8000, $8001, $A000, $A001, $C000, $C001, $E000, $E001: As normal <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Because the outer bank register is connected to where WRAM would normally be, WRAM needs to be enabled via bit 7 of MMC3 register $A001 before accessing the outer bank register.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-286.html">≪ 前: NES 2.0 Mapper 286</a></span><span><a href="../item/mapper__nes-2-0-mapper-288.html">次: NES 2.0 Mapper 288 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

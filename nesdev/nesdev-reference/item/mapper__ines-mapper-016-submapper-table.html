@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 016/Submapper table | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 016/Submapper table</div>
+</header>
+<h1>INES Mapper 016/Submapper table <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_016/Submapper_table">INES Mapper 016/Submapper table</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-08-20T05:16:13Z（rev 3877）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 016/Submapper table</div>
+<h2>説明</h2>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3"><a class="mw-selflink selflink">INES Mapper 016 submapper table</a>
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Meaning</th>
+<th>Note
+</th></tr>
+<tr>
+<td>0</td>
+<td>Unspecified</td>
+<td>Emulate both FCG-1/2 and LZ93D50 chips in their respective CPU address ranges.
+</td></tr>
+<tr>
+<td><i>1</i></td>
+<td><i>LZ93D50 with 128 byte serial EEPROM (24C01)</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>2</i></td>
+<td><i>Datach Joint ROM System</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>3</i></td>
+<td><i>8 KiB of WRAM instead of serial EEPROM</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a> instead.</i>
+</td></tr>
+<tr>
+<td>4</td>
+<td>FCG-1/2</td>
+<td>Responds only in the CPU $6000-$7FFF address range; IRQ counter is not latched.
+</td></tr>
+<tr>
+<td>5</td>
+<td>LZ93D50 with no or 256-byte serial EEPROM (24C02)</td>
+<td>Responds only in the CPU $8000-$FFFF address range; IRQ counter is latched.
+</td></tr>
+</tbody></table>
+<p>If there are 256 bytes of serial EEPROM, they will be denoted as PRG-NVRAM in the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header (byte value $20). See: <a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">INES Mapper 016</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-159.html">INES Mapper 159</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+<li><a href="../item/mapper__ines-mapper-153.html">INES Mapper 153</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__ines-mapper-016.html">INES Mapper 016</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-016.html">≪ 前: INES Mapper 016</a></span><span><a href="../item/mapper__ines-mapper-017.html">次: INES Mapper 017 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

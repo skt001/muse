@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nerdtracker player in NESASM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ Nerdtracker player in NESASM</div>
+</header>
+<h1>Nerdtracker player in NESASM <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Nerdtracker_player_in_NESASM">Nerdtracker player in NESASM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2009-06-13T04:22:03Z（rev 9127）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU_Demos">Category:APU Demos</a>, <a href="https://www.nesdev.org/wiki/Category:Programming_Demos">Category:Programming Demos</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Nerdtracker player in NESASM</div>
+<h2>説明</h2>
+<pre>   .inesprg 2
+   .ineschr 0
+   .inesmir 0
+   .inesmap 0
+
+   .bank 1
+   .org $FFFA
+   .dw nmi
+   .dw reset
+   .dw irq
+
+init = $8083
+play = $8080
+load = $8000
+
+   .bank 0
+
+   .org $8000
+   .incbin "song.nsf"
+
+reset:
+
+    lda #0 ; song 0
+    ldx #0 ; NTSC speed
+    jsr init
+
+   lda #%10000000 
+   sta $2000 ; &lt;- enable play after init
+
+loop:
+   jmp loop
+
+
+nmi:
+    jsr play
+irq:
+    rti 
+</pre> 
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__namco-163-audio.html">≪ 前: Namco 163 audio</a></span><span><a href="../item/apu__nerdy-nights-sound.html">次: Nerdy Nights sound ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namco Serial Checker Interface | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Namco Serial Checker Interface</div>
+</header>
+<h1>Namco Serial Checker Interface <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Namco_Serial_Checker_Interface">Namco Serial Checker Interface</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-11-01T09:55:13Z（rev 23214）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Namco Serial Checker Interface</div>
+<h2>説明</h2>
+<p>The <b>Namco Serial Checker Interface</b> is a proprietary Famicom <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> device used for some cartridge games developed by Namco. Supported games send and receive data using this interface to check if a cartridge self-test should be performed at power-on/reset.
+</p><p>As the interface hardware was never released commercially, the information on this page is based on analysis of disassembled code from supported games.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxI
+        |
+        +- Data to interface input
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx Dxxx
+     |
+     |
+     |
+     +---- Data from interface output
+</pre>
+<p>The interface appears to consist of a 4-bit shift register (initial contents are undefined). Data sent to the interface will appear in the output after 4 reads. The received data is logically inverted from what was sent due to how the expansion port inputs work. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p>Games using the interface do the following at some point in their reset handler (the specific code may differ):
+</p>
+<ol><li>Fetch a source byte.</li>
+<li>Initialise a target byte.</li>
+<li>Read the data bit from $4017.d3 and shift it into the target byte.</li>
+<li>Shift one bit out from the source byte and write it to $4016.d0.</li>
+<li>Repeat steps 3-4 11 more times. (i.e. 4 "dummy" bits + 8 data bits total)</li>
+<li>Check if the target byte matches the source byte XORed with $FF. Go to step 9 if false.</li>
+<li>Return to step 1 and repeat for however many source bytes remain.</li>
+<li>If all bytes pass the check, execute a cartridge self-test (partial PRG/CHR checksum verification).</li>
+<li>Continue with init tasks.</li></ol>
+<p>Note: The source data used is commonly a 32- or 64-byte string consisting of programmer credits, sometimes XORed with $FF.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="SRAM_Checker_Variant">SRAM Checker Variant</h2></div>
+<p>A variant of this interface appears to have been used by <i>Family Circuit '91</i> and <i>Splatterworld</i> (unreleased) to verify and/or initialise battery-backed SRAM contents.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)_2"><span id="Input_.28.244016_write.29_2"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxI
+        |
+        +- Data to interface input
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)_2"><span id="Output_.28.244017_read.29_2"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxDx
+       |
+       |
+       |
+       +-- Data from interface output
+</pre>
+<p>This interface is equivalent to shorting the OUT0 and joypad 2 /D1 pins on the expansion port. Thus, the received data is logically inverted from what was sent.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://gist.github.com/TakuikaNinja/cf2dab7ed4d5869c4be94a1753ffa76f">GitHub Gist</a> - Lua script to simulate the interface in Mesen2.</li>
+<li><a rel="nofollow" class="external text" href="https://gist.github.com/TakuikaNinja/f4c3310e0000e29291aa59cf9f246dda">GitHub Gist</a> - Same as above, but for the SRAM variant.</li>
+<li><a href="../item/misc__namco-ipl-interface.html" title="Namco IPL Interface">Namco IPL Interface</a> - A similar serial interface used in <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> games developed by Namco.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://tcrf.net/The_Cutting_Room_Floor:Common_Things#Cartridge_Self-Tests">The Cutting Room Floor</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25809">Forum discussion</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/misc__namco-ipl-interface.html">Namco IPL Interface</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__namco-ipl-interface.html">≪ 前: Namco IPL Interface</a></span><span><a href="../item/misc__nestech-txt.html">次: Nestech.txt ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 305 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 305</div>
+</header>
+<h1>NES 2.0 Mapper 305 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_305">NES 2.0 Mapper 305</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-04-25T07:06:05Z（rev 7786）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 305</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 305 is used for Kaiser's ROM cartridge conversion of the Japanese Famicom Disk System version of <i>ドラキュラII 呪いの封印</i> (Dracula II: Noroi no Fūin). Its UNIF board name is <b>KS7031</b> (without any prefix).
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$67FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $6800-$6FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $7000-$77FF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $7800-$7FFF: 2 KiB switchable PRG-ROM bank</li>
+<li>CPU $8000-$87FF: 2 KiB fixed PRG-ROM bank #15</li>
+<li>CPU $8800-$8FFF: 2 KiB fixed PRG-ROM bank #14</li>
+<li>CPU $9000-$97FF: 2 KiB fixed PRG-ROM bank #13</li>
+<li>CPU $9800-$9FFF: 2 KiB fixed PRG-ROM bank #12</li>
+<li>CPU $A000-$A7FF: 2 KiB fixed PRG-ROM bank #11</li>
+<li>CPU $A800-$AFFF: 2 KiB fixed PRG-ROM bank #10</li>
+<li>CPU $B000-$B7FF: 2 KiB fixed PRG-ROM bank #9</li>
+<li>CPU $B800-$BFFF: 2 KiB fixed PRG-ROM bank #8</li>
+<li>CPU $C000-$C7FF: 2 KiB fixed PRG-ROM bank #7</li>
+<li>CPU $C800-$CFFF: 2 KiB fixed PRG-ROM bank #6</li>
+<li>CPU $D000-$D7FF: 2 KiB fixed PRG-ROM bank #5</li>
+<li>CPU $D800-$DFFF: 2 KiB fixed PRG-ROM bank #4</li>
+<li>CPU $E000-$E7FF: 2 KiB fixed PRG-ROM bank #3</li>
+<li>CPU $E800-$EFFF: 2 KiB fixed PRG-ROM bank #2</li>
+<li>CPU $F000-$F7FF: 2 KiB fixed PRG-ROM bank #1</li>
+<li>CPU $F800-$FFFF: 2 KiB fixed PRG-ROM bank #0</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_($8000-$FFFF)"><span id="PRG-ROM_Bank_.28.248000-.24FFFF.29"></span>PRG-ROM Bank ($8000-$FFFF)</h2></div>
+<pre>Mask: $8000
+
+A~FEDC BA98 7654 3210
+  -------------------
+  1..R R... .... ....
+     + +-------------- Select register number
+                       $8000: Set 2 KiB PRG-ROM bank at CPU $6000-$67FF
+                       $8800: Set 2 KiB PRG-ROM bank at CPU $6800-$6FFF
+                       $9000: Set 2 KiB PRG-ROM bank at CPU $7000-$77FF
+                       $9800: Set 2 KiB PRG-ROM bank at CPU $7800-$7FFF
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Mirroring is hard-wired to Vertical. One of the two common UNIF ROM images of this game has no MIRR chunk.</li>
+<li>Save data is not retained, even as one of the two common UNIF ROM images has a BATT chunk.</li>
+<li>The conversion retains all writes to the FDS sound channel registers, so an emulator could provide the expansion sound channel even though the original Kaiser cartridge did not.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-304.html">≪ 前: NES 2.0 Mapper 304</a></span><span><a href="../item/mapper__nes-2-0-mapper-306.html">次: NES 2.0 Mapper 306 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

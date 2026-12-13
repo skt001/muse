@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TXC 05-00002-010 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ TXC 05-00002-010 pinout</div>
+</header>
+<h1>TXC 05-00002-010 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/TXC_05-00002-010_pinout">TXC 05-00002-010 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-09-05T20:53:46Z（rev 11652）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">TXC 05-00002-010 pinout</div>
+<h2>説明</h2>
+<p>05-00002-010: 24-pin 0.3" DIP. (Mappers <a href="../item/mapper__ines-mapper-036.html" title="INES Mapper 036">036</a>, <a href="../item/mapper__ines-mapper-132.html" title="INES Mapper 132">132</a>, and <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">173</a>)
+</p>
+<pre>                .--\/--.
+          Q2 &lt;- |01  24| -&gt; Q3
+          Q1 &lt;- |02  23| -&gt; Q4
+          Q0 &lt;- |03  22| -&gt; o3
+          i1 -&gt; |04  21| &lt;- CPU A13 (rn)
+          i0 -&gt; |05  20| &lt;- CPU A14 (rn)
+         io2 &lt;&gt; |06  19| -- GND
+          5V -- |07  18| &lt;- CPU R/W (n)
+          D5 &lt;&gt; |08  17| &lt;- /ROMSEL (rn)
+          D4 &lt;&gt; |09  16| &lt;- M2 (n)
+          D2 &lt;&gt; |10  15| &lt;- CPU A8 (rn)
+          D1 &lt;&gt; |11  14| &lt;- CPU A1 (rn)
+          D0 &lt;&gt; |12  13| &lt;- CPU A0 (rn)
+                '------'
+</pre>
+<p>There is a lot more functionality here than was used in any of the three mappers that used it.
+</p>
+<pre>Mask: $E103
+  Write $4103: [.... ...C] - Set/Clear Increment Mode
+  Write $4101: [.... ...V] - Set/Clear Invert Mode. Also affects io2 and o3.
+
+                             When clear, io2 relays i0. When set, io2 relays i1.
+                             o3 is io2 OR D5 continuously.
+
+                             If something externally overpowers io2, then:
+                             When V is clear, o3 is i0 OR D5.
+                             When V is set, o3 is io2 OR D5.
+
+  Write $4102: [..RR .PPP] - D[5,4] -&gt; R[5,4]. D[2,1,0] -&gt; P[2,1,0]
+                             P3 XOR V -&gt; P3.
+  Write $4100: [.... ....] - If Increment Mode is set, R[3,2,1,0] += 1
+                             Otherwise, P[3,2,1,0] XOR V -&gt; R[3,2,1,0]
+Mask: $E100
+  Read $4100:  [..RR .RRR] - R[5,4] XOR V -&gt; D[5,4]. R[2,1,0] -&gt; D[2,1,0]
+Mask: $8000
+  Write $8000: [.... ....] - R[3,2,1,0] -&gt; Q[3,2,1,0]. R4 XOR V -&gt; Q4.
+</pre>
+<p>On <a href="../item/mapper__ines-mapper-036.html" title="INES Mapper 036">mapper 36</a>, this ASIC is connected as:
+</p>
+<pre>                .--\/--.
+          NC &lt;- |01  24| -&gt; NC
+ (r) PRG A16 &lt;- |02  23| -&gt; NC
+ (r) PRG A15 &lt;- |03  22| -&gt; NC
+         GND -&gt; |04  21| &lt;- CPU A13 (rn)
+          5V -&gt; |05  20| &lt;- CPU A14 (rn)
+          NC &lt;&gt; |06  19| -- GND
+          5V -- |07  18| &lt;- CPU R/W (n)
+          NC &lt;&gt; |08  17| &lt;- /ROMSEL (rn)
+          NC &lt;&gt; |09  16| &lt;- M2 (n)
+          NC &lt;&gt; |10  15| &lt;- CPU A8 (rn)
+ (rn) CPU D5 &lt;&gt; |11  14| &lt;- CPU A1 (rn)
+ (rn) CPU D4 &lt;&gt; |12  13| &lt;- CPU A0 (rn)
+                '------'
+</pre>
+<p>On <a href="../item/mapper__ines-mapper-132.html" title="INES Mapper 132">mapper 132</a>:
+</p>
+<pre>                .--\/--.
+ (r) PRG A15 &lt;- |01  24| -&gt; NC
+ (r) CHR A14 &lt;- |02  23| -&gt; NC
+ (r) CHR A13 &lt;- |03  22| -&gt; NC
+         GND -&gt; |04  21| &lt;- CPU A13 (fr)
+          5V -&gt; |05  20| &lt;- CPU A14 (fr)
+          NC &lt;&gt; |06  19| -- GND
+          5V -- |07  18| &lt;- CPU R/W (f)
+         GND &lt;&gt; |08  17| &lt;- /ROMSEL (fr)
+ (fr) CPU D3 &lt;&gt; |09  16| &lt;- M2 (f)
+ (fr) CPU D2 &lt;&gt; |10  15| &lt;- CPU A8 (fr)
+ (fr) CPU D1 &lt;&gt; |11  14| &lt;- CPU A1 (fr)
+ (fr) CPU D0 &lt;&gt; |12  13| &lt;- CPU A0 (fr)
+                '------'
+</pre>
+<p>On <a href="../item/mapper__ines-mapper-173.html" title="INES Mapper 173">mapper 173</a>, labeled "ITC20V8-10LP"
+</p>
+<pre>                .--\/--.
+          NC &lt;- |01  24| -&gt; NC
+*(r) CHR A15 &lt;- |02  23| -&gt; NC
+ (r) CHR A13 &lt;- |03  22| -&gt; CHR A14
+         GND -&gt; |04  21| &lt;- CPU A13 (fr)
+          5V -&gt; |05  20| &lt;- CPU A14 (fr)
+          NC &lt;&gt; |06  19| &lt;- GND
+          5V -- |07  18| &lt;- CPU R/W (f)
+         GND &lt;&gt; |08  17| &lt;- /ROMSEL (fr)
+ (fr) CPU D3 &lt;&gt; |09  16| &lt;- M2 (f)
+ (fr) CPU D2 &lt;&gt; |10  15| &lt;- CPU A8 (fr)
+ (fr) CPU D1 &lt;&gt; |11  14| &lt;- CPU A1 (fr)
+ (fr) CPU D0 &lt;&gt; |12  13| &lt;- CPU A0 (fr)
+                '------'
+</pre>
+<p>* TXC pin 2 was routed to CHR ROM pin 1 on a 28-pin package. On a UVEPROM, this is A15. However, no games were ever released using more than 32 KiB of CHR.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-036.html">INES Mapper 036</a></li>
+<li><a href="../item/mapper__ines-mapper-132.html">INES Mapper 132</a></li>
+<li><a href="../item/mapper__ines-mapper-173.html">INES Mapper 173</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sunsoft-6-pinout.html">≪ 前: Sunsoft 6 pinout</a></span><span><a href="../item/hardware__taito-tc0190-pinout.html">次: Taito TC0190 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

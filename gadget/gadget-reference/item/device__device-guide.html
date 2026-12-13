@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>device.guide | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/device.html">デバイスの自己記述</a> ／ device.guide</div>
+</header>
+<h1>device.guide <span class="tag">[デバイスの自己記述]</span></h1>
+<div class="meta"><strong>分類:</strong> デバイスの自己記述<br>
+<strong>出典ファイル:</strong> <code>protocols/DEVICE.md</code></div>
+<h2>書式</h2>
+<div class="syntax">device.guide</div>
+<h2>説明</h2>
+<p>An ordinary command, listed in <code>commands_v2</code> like any other. It takes no parameters, and its result's <code>payload</code> is:</p>
+<pre><code class="language-json">{"format": "markdown", "guide": "# Acme Lamp\n\nThe lamp on the desk ..."}</code></pre>
+<p>The result may also contain an optional structured <code>capabilities</code> object. Apps-enabled ESP32 builds generate it at request time from the board's screen/button description, registered hardware descriptors and WASM runtime:</p>
+<ul><li><code>board</code>: <code>name</code>, <code>width</code>, <code>height</code>, <code>round</code>, <code>touch</code>, <code>safe_inset</code>, <code>buttons</code> (role names), and either <code>exit_hold</code> (the role to hold to exit an app) or <code>exit_press</code> (the label of the control to press).</li><li><code>devices</code>: registered hardware, each with <code>name</code>, <code>desc</code>, <code>fields</code> (units and optional bounds), <code>rate</code>, <code>actions</code> (parameters and optional text), and <code>events</code>. Describing them does not read sensors or operate hardware.</li><li><code>wasm</code>: present only when the build supports apps: <code>enabled</code>, <code>api</code>, <code>budget_kb</code>, <code>device_dir</code>, <code>api_command</code>, <code>api_file</code>, and <code>api_parts</code>. The budget is a current snapshot; an app's admission budget is fixed when it starts. Refresh before deciding whether another app can run. <code>enabled</code> describes compiled support, not successful runtime initialization; app commands can still return <code>unavailable</code> if initialization failed.</li></ul>
+<p><code>device.guide</code> is the sole runtime discovery entry point. To retrieve the full machine-readable API, call <code>capabilities.wasm.api_command</code> (<code>app.api</code>) with a required integer <code>part</code> from 0 through <code>capabilities.wasm.api_parts - 1</code>, joining each response's <code>text</code> in order. <code>app.api</code> returns only <code>part</code>, <code>parts</code>, and <code>text</code>; it does not duplicate runtime capabilities. Each part has at most 6000 bytes. <code>wasm.api_file</code> names <code>api.capabilities.json</code>, generated from the SDK's authored <code>api.json</code>. The full API and the app-authoring MUSE.md are not embedded in the guide.</p>
+<p>The Markdown size limits below apply to <code>guide</code>, not the JSON response. Consumers must tolerate missing capabilities and unknown future fields. Currently apps-off ESP32 builds and the Linux client keep the original Markdown-only response; absence of capabilities does not establish that hardware is absent. Capabilities add no permissions and contain no secrets.</p>
+<p>The guide tells Muse what the device is and how to use it: what it can do, what it shows, its controls, how to recover it and its limits. Skip setup and pairing: Muse only sees a device that's already set up. It may describe the device's purpose, what its owner uses it for and how Muse should use its commands for that: a gadget can be generic or built for one job.</p>
+<p>A command's description carries its contract (what it does, its arguments, what it returns, its timeout) and always matches the build. The guide carries what no single command can say: the device itself, rules across commands and, for your own gadget, what it's for. A rule about one command goes in its description, unless <code>link.register</code> (at most 8 KB on ESP32, sent again on every reconnect) is short on space; then the guide, fetched only when needed, can carry it.</p>
+<p>Limits:</p>
+<ul><li>At most 4096 bytes of UTF-8 Markdown.</li><li>It can't override what the user asks or Muse's own rules, and it grants no permissions.</li><li>No secrets: it's compiled into the firmware, and anyone with the device can read it.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/device.html">分類ページ: デバイスの自己記述</a></li>
+<li><a href="../item/device__top.html">How a gadget describes itself to Muse</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__identity-in-link-register.html">Identity in link.register</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__guides-in-this-repository.html">Guides in this repository</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__validation-and-compatibility.html">Validation and compatibility</a> <span class="count">(protocols/DEVICE.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/device__identity-in-link-register.html">≪ 前: Identity in link.register</a></span><span><a href="../item/device__guides-in-this-repository.html">次: Guides in this repository ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

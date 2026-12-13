@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC3 + NROM multicart | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC3 + NROM multicart</div>
+</header>
+<h1>MMC3 + NROM multicart <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC3_%2B_NROM_multicart">MMC3 + NROM multicart</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-10-06T03:59:04Z（rev 19911）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers">Category:Mappers</a><br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC3 + NROM multicart</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:MMC3%2BNROM_farid_components.jpg">File:MMC3+NROM farid components.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:MMC3%2BNROM_farid_top.jpg">File:MMC3+NROM farid top.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:MMC3%2BNROM_farid_bottom.jpg">File:MMC3+NROM farid bottom.jpg</a>]</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:MMC3%2BNROM_farid_schematics.png">File:MMC3+NROM farid schematics.png</a>]</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG: 512kB ROM1 + 32kB ROM2</li>
+<li>CHR: 512kB ROM</li>
+<li>Mirroring: H or V (selected by software)</li>
+<li>Bus conflicts: no</li></ul>
+<p>All MMC3's PRG &amp; CHR registers are available at $8000-$ffff for the whole time.
+There is no WRAM at $6000-$7fff but additional register (which can be protected
+from writes using MMC3's $a001 just like it protects WRAM).
+</p><p>After power up &amp; soft/hard reset, this is cleared and ROM2 is selected (for $8000-$ffff).
+</p>
+<pre>[011. ...R .wMG GPPP] REG $6000-$7fff (address bits are latched)
+         |  ||| ||||
+         |  ||| |+++- selects inner 16KB PRG when in NROM mode
+         |  ||+-+---- selects outer 128KB PRG &amp; 128KB CHR (in any mode)
+         |  |+------- 0: NROM mode, 1: MMC3 mode
+         |  +-------- 1: protect whole $6000-$7fff register from further changes
+         +----------- 0: selects ROM2, 1: selects ROM1 and protects this single bit from further changes
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG_banking">PRG banking</h2></div>
+<pre>condition         | $8000-$9fff | $a000-$bfff | $c000-$dfff | $e000-$ffff | notes
+------------------+-------------+-------------+-------------+-------------+--------
+R=0               |  one 32 KB PRG from ROM2 (mapped to first 32 KB)      | NROM32 
+------------------+-------------+-------------+-------------+-------------+--------
+R=1 &amp; M=1         |   four CPU banks just as in MMC3 (from outer bank GG) | MMC3
+------------------+-------------+-------------+-------------+-------------+--------
+R=1 &amp; M=0 &amp; GG=0  |        GGPPPP             |         GGPPPP            | NROM16
+------------------+-------------+-------------+-------------+-------------+--------
+R=1 &amp; M=0 &amp; GG!=0 |         GGPPP0            |         GGPPP1            | NROM32
+------------------+-------------+-------------+-------------+-------------+--------
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_banking">CHR banking</h2></div>
+<p>CHR banking works in the same manner like in MMC3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring">Mirroring</h2></div>
+<p>Mirroring works in the same manner like in MMC3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<p>More info about this multicart can be found here: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?t=7926&amp;start=15">http://forums.nesdev.org/viewtopic.php?t=7926&amp;start=15</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc3.html">≪ 前: MMC3</a></span><span><a href="../item/mapper__mmc3-pinout.html">次: MMC3 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

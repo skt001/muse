@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ NES 2.0</div>
+</header>
+<h1>NES 2.0 <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0">NES 2.0</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-29T13:46:06Z（rev 24719）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0</div>
+<h2>説明</h2>
+<p><b>NES 2.0</b> extends the <a href="../item/fileformat__ines.html" title="INES">iNES</a> single file cart format to better describe NES/Famicom-compatible cartridge hardware. Some of its purpose include:
+</p>
+<ul><li>Removing the need to use ROM checksums, or other information outside the header, to disambiguate emulation behavior not encoded by iNES.</li>
+<li>Making room for new mapper allocation.</li>
+<li>Allowing for larger ROM sizes.</li>
+<li>Supporting other than standard NES/Famicom console types such as the Nintendo Vs. System and enhanced Famiclones.</li>
+<li>Providing additional information such as the CPU/PPU timing and default expansion port devices.</li>
+<li>Replaces the deprecated <a href="../item/fileformat__unif.html" title="UNIF">UNIF</a> format.</li></ul>
+<p>The format is <a href="#Backwards_Compatibility_to_iNES">backwards-compatible</a> to iNES, so that ROM images with a NES 2.0 header run in non-NES-2.0-compliant emulators as long as they do not require NES-2.0-exclusive features.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Identification">Identification</h1></div>
+<p>A file is a NES 2.0 ROM image file if it begins with "NES&lt;EOF&gt;" (same as iNES) and, additionally, the byte at offset 7 has bit 2 clear and bit 3 set:
+</p>
+<pre>bool iNESFormat=false;
+if (header[0]=='N' &amp;&amp; header[1]=='E' &amp;&amp; header[2]=='S' &amp;&amp; header[3]==0x1A)
+        iNESFormat=true;
+
+bool NES20Format=false;
+if (iNESFormat==true &amp;&amp; (header[7]&amp;0x0C)==0x08)
+        NES20Format=true;
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="File_Structure">File Structure</h1></div>
+<p>A NES 2.0 file contains a sixteen-byte header, followed by Trainer, PRG-ROM, CHR-ROM and Miscellaneous ROM data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Header">Header</h2></div>
+<pre>Offset Meaning
+--------------
+0-3    Identification String. Must be "NES&lt;EOF&gt;".
+
+4      <a href="#PRG-ROM_Area">PRG-ROM</a> size LSB
+5      <a href="#CHR-ROM_Area">CHR-ROM</a> size LSB
+
+6      Flags 6
+       D~7654 3210
+         ---------
+         NNNN FTBM
+         |||| |||+-- <a href="#Nametable_layout">Hard-wired nametable layout</a>
+         |||| |||     0: Vertical arrangement ("mirrored horizontally") or mapper-controlled
+         |||| |||     1: Horizontal arrangement ("mirrored vertically")
+         |||| ||+--- "Battery" and other non-volatile memory
+         |||| ||      0: Not present
+         |||| ||      1: Present
+         |||| |+--- 512-byte <a href="#Trainer_Area">Trainer</a>
+         |||| |      0: Not present
+         |||| |      1: Present between Header and PRG-ROM data
+         |||| +---- <a href="#Nametable_layout">Alternative nametables</a>
+         ||||        0: No
+         ||||        1: Yes
+         ++++------ Mapper Number D3..D0
+
+7      Flags 7
+       D~7654 3210
+         ---------
+         NNNN 10TT
+         |||| ||++- Console type
+         |||| ||     0: Nintendo Entertainment System/Family Computer
+         |||| ||     1: Nintendo <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a>
+         |||| ||     2: Nintendo <a href="../item/fileformat__pc10-rom-images.html" title="PC10 ROM-Images">Playchoice 10</a>
+         |||| ||     3: <a href="#Extended_Console_Type">Extended Console Type</a>
+         |||| ++--- NES 2.0 identifier
+         ++++------ Mapper Number D7..D4
+
+8      <a href="../item/mapper__mapper.html" title="Mapper">Mapper</a> MSB/<a href="../item/mapper__nes-2-0-submappers.html" class="mw-redirect" title="Submapper">Submapper</a>
+       D~7654 3210
+         ---------
+         SSSS NNNN
+         |||| ++++- Mapper number D11..D8
+         ++++------ Submapper number
+
+9      <a href="#PRG-ROM_Area">PRG-ROM</a>/<a href="#CHR-ROM_Area">CHR-ROM</a> size MSB
+       D~7654 3210
+         ---------
+         CCCC PPPP
+         |||| ++++- PRG-ROM size MSB
+         ++++------ CHR-ROM size MSB
+       If the respective nibble is $F, the exponent-multiplier notation is used.
+
+10     <a href="#PRG-(NV)RAM/EEPROM">PRG-RAM/EEPROM</a> size
+       D~7654 3210
+         ---------
+         pppp PPPP
+         |||| ++++- PRG-RAM (volatile) shift count
+         ++++------ PRG-NVRAM/EEPROM (non-volatile) shift count
+       If the shift count is zero, there is no PRG-(NV)RAM.
+       If the shift count is non-zero, the actual size is
+       "64 &lt;&lt; shift count" bytes, i.e. 8192 bytes for a shift count of 7.
+
+11     <a href="#CHR-(NV)RAM">CHR-RAM</a> size
+       D~7654 3210
+         ---------
+         cccc CCCC
+         |||| ++++- CHR-RAM size (volatile) shift count
+         ++++------ <a href="https://www.nesdev.org/wiki/Category:Mappers_with_battery-backed_CHR-RAM" title="Category:Mappers with battery-backed CHR-RAM">CHR-NVRAM</a> size (non-volatile) shift count
+       If the shift count is zero, there is no CHR-(NV)RAM.
+       If the shift count is non-zero, the actual size is
+       "64 &lt;&lt; shift count" bytes, i.e. 8192 bytes for a shift count of 7.
+
+12     <a href="#CPU/PPU_Timing">CPU/PPU Timing</a>
+       D~7654 3210
+         ---------
+         .... ..VV
+                ++- CPU/PPU timing mode
+                     0: RP2C02 ("NTSC NES")
+                     1: RP2C07 ("Licensed PAL NES")
+                     2: Multiple-region
+                     3: UA6538 ("Dendy")
+
+13     When Byte 7 AND 3 =1: <a href="#Vs._System_Type">Vs. System Type</a>
+       D~7654 3210
+         ---------
+         MMMM PPPP
+         |||| ++++- Vs. PPU Type
+         ++++------ Vs. Hardware Type
+
+       When Byte 7 AND 3 =3: <a href="#Extended_Console_Type">Extended Console Type</a>
+       D~7654 3210
+         ---------
+         .... CCCC
+              ++++- Extended Console Type
+
+14     <a href="#Miscellaneous_ROM_Area">Miscellaneous ROMs</a>
+       D~7654 3210
+         ---------
+         .... ..RR
+                ++- Number of miscellaneous ROMs present
+
+15     <a href="#Default_Expansion_Device">Default Expansion Device</a>
+       D~7654 3210
+         ---------
+         .DDD DDDD
+          +++-++++- Default Expansion Device
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Trainer_Area">Trainer Area</h2></div>
+<p>The Trainer Area follows the 16-byte Header and precedes the PRG-ROM area if bit 2 of Header byte 6 is set. It is always 512 bytes in size if present,
+and contains data to be loaded into CPU memory at $7000. It is only used by some games that were modified to run on different hardware from the original cartridges,
+such as early RAM cartridges and emulators, and which put some additional compatibility code into those address ranges.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Area">PRG-ROM Area</h2></div>
+<p>The PRG-ROM Area follows the 16-byte Header and the Trainer Area and precedes the CHR-ROM Area. Header byte 4 (LSB) and bits 0-3 of Header byte 9 (MSB) together specify its size.
+If the MSB nibble is $0-E, LSB and MSB together simply specify the PRG-ROM size in 16 KiB units:
+</p>
+<pre>  ++++----------- Header byte 9 D3..D0
+  |||| ++++-++++- Header byte 4
+D~BA98 7654 3210
+  --------------
+  BBBB BBBB BBBB
+  ++++-++++-++++- PRG-ROM size in 16 KiB units,
+                  values $000-$EFF for 0..62,898,176 bytes
+</pre>
+<p>If the MSB nibble is $F, an exponent-multiplier notation is used:
+</p>
+<pre>  ++++----------- Header byte 9 D3..D0
+  |||| ++++-++++- Header byte 4
+D~BA98 7654 3210
+  --------------
+  1111 EEEE EEMM
+       |||| ||++- Multiplier, actual value is MM*2+1 (1,3,5,7)
+       ++++-++--- Exponent (2^E), 0-63
+
+The actual PRG-ROM size is 2^E *(MM*2+1) bytes.
+</pre>
+<p>The exponent-multiplier form may only be used if the PRG-ROM size cannot be specified correctly using the simpler notation. If the PRG-ROM data has an odd size that cannot
+be represented in either notation, the data must be padded to a size that can be represented.
+</p><p>In Vs. Dual System ROM images, the first half block of the specified PRG-ROM size belongs to the first unit, and the second half block of PRG-ROM belongs to the the second unit.
+24 KiB (half-)blocks are mapped to $A000-$FFFF both in Vs. Unisystem and Vs. Dual System.
+An exception is granted for two oddly-sized Vs. System ROM images with a total of 40 KiB PRG-ROM, which are defined to represent 32 KiB +8 KiB instead:
+</p>
+<ul><li><i>Vs. Gumshoe</i>, <a href="#Vs._System_Type">Vs. Hardware type</a> #0:
+<ul><li>First 32 KiB represent the entire CPU $8000-$FFFF area, including the CPU $8000-$9FFF area with $4016 D2=0;</li>
+<li>Second 8 KiB represent the CPU $8000-$9FFF area with $4016 D2=1.</li></ul></li>
+<li><i>Vs. Raid on Bungeling Bay</i>, <a href="#Vs._System_Type">Vs. Hardware type</a> #6:
+<ul><li>First 32 KiB represent the first unit's PRG-ROM at CPU $8000-$FFFF;</li>
+<li>Second 8 KiB represent the second unit's PRG-ROM at CPU $E000-$FFFF.</li>
+<li>The second unit only executes a dummy program that does nothing except set a flag in the shared WRAM at $6000-$67FF.</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CHR-ROM_Area">CHR-ROM Area</h2></div>
+<p>The CHR-ROM Area, if present, follows the Trainer and PRG-ROM Areas and precedes the Miscellaneous ROM Area. Header byte 5 (LSB) and bits 4-7 of Header byte 9 (MSB)
+specify its size. If the MSB nibble is $0-E, LSB and MSB together simply specify the CHR-ROM size in 8 KiB units:
+</p>
+<pre>  ++++----------- Header byte 9 D7..D4
+  |||| ++++-++++- Header byte 5
+D~BA98 7654 3210
+  --------------
+  BBBB BBBB BBBB
+  ++++-++++-++++- CHR-ROM size in 8 KiB units,
+                  values $000-$EFF for 0..31,449,088 bytes
+</pre>
+<p>If the MSB nibble is $F, an exponent-multiplier notation is used:
+</p>
+<pre>  ++++----------- Header byte 9 D7..D4
+  |||| ++++-++++- Header byte 5
+D~BA98 7654 3210
+  --------------
+  1111 EEEE EEMM
+       |||| ||++- Multiplier, actual value is MM*2+1 (1,3,5,7)
+       ++++-++--- Exponent (2^E), 0-63
+
+The actual CHR-ROM size therefore becomes 2^E * (MM*2+1).
+</pre>
+<p>The exponent-multiplier form may only be used if the CHR-ROM size cannot be specified correctly using the simpler notation. If the CHR-ROM data has an odd size that cannot
+be represented by either notation, the data must be padded to a size that can be represented.
+</p><p>For Vs. Dual System ROM images, if the CHR-ROM size is 32 KiB, the first 16 KiB belong to the first unit, and the second 16 KiB of CHR-ROM belong to the second unit.
+If the CHR-ROM size is 16 KiB, the both units use the same bank-switched 16 KiB CHR-ROM data.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Miscellaneous_ROM_Area">Miscellaneous ROM Area</h2></div>
+<p>The Miscellaneous ROM Area, if present, follows the CHR-ROM area and occupies the remainder of the file. Its size is not explicitly denoted in the header, and can be deduced
+by subtracting the 16-byte Header, Trainer, PRG-ROM and CHR-ROM Area sizes from the total file size. The meaning of this data depends on the console type and mapper type; Header
+byte 14 is used to denote the presence of the Miscellaneous ROM Area and the number of ROM chips in case any disambiguation is needed. Currently, miscellaneous ROMs are defined
+for the following situations:
+</p>
+<ul><li>on console type <a href="../item/fileformat__pc10-rom-images.html" title="PC10 ROM-Images">Playchoice 10</a>, an 8 KiB INST ROM, 16 bytes of PROM Data, 16 bytes of PROM Counter Out data, for a total of "3" miscellaneous ROMs;</li>
+<li>on console type <a href="../item/misc__vtxx.html#VT369" title="VTxx">VT369</a>, 4 KiB of ROM that is embedded into the NES-on-a-chip itself;</li>
+<li>on <a href="../item/mapper__ines-mapper-086.html" title="INES Mapper 086">INES Mapper 086</a> submapper 1, a single miscellaneous ROM containing speech data;</li>
+<li>on <a href="../item/mapper__nes-2-0-mapper-355.html" title="NES 2.0 Mapper 355">NES 2.0 Mapper 355</a>, the embedded ROM of the PIC16C54 microcontroller that the games use for protection purposes.</li>
+<li>on <a href="../item/mapper__nes-2-0-mapper-561.html" title="NES 2.0 Mapper 561">NES 2.0 Mapper 561</a> and <a href="../item/mapper__nes-2-0-mapper-562.html" title="NES 2.0 Mapper 562">NES 2.0 Mapper 562</a> to deliver trainers that do not match the iNES trainer conventions in size (512 byte) or location ($7000).</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Backwards_Compatibility_to_iNES">Backwards Compatibility to iNES</h2></div>
+<ul><li>Bytes 0-7 have the same meaning as in <a href="../item/fileformat__ines.html" title="INES">iNES</a>, so that NES-2.0-headered games will still run in emulators that do not support NES 2.0 unless the header specifies features that those older emulators did not support anyway.</li>
+<li>The NES 2.0 identifier (Byte 7 D3..D2) has been chosen so that it does not collide with any valid iNES header nor with any known ROM image that has garbage in bytes 7-15 such as "DiskDude!".</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_layout">Nametable layout</h2></div>
+<p>Byte 6 (Flags 6) contains two bits to describe the <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">nametable layout</a> of the cartridge.
+</p>
+<pre> D~7654 3210
+   ---------
+   .... F..M
+        |  +-- Horizontal/vertical hard-wired mirroring.
+        +----- All other nametable layout variations
+</pre>
+<ul><li>Bit 0 is normally relevant only if the mapper does not allow the mirroring type to be switched. It should be set to zero otherwise.</li>
+<li>For some mappers, bit 3 means that 4 KiB of RAM are present at PPU $2000-2FFF, exclusive to that region, and cannot be banked, replaced, or rearranged. This applies to:
+<ul><li><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">Mapper 4</a> (MMC3)</li>
+<li><a href="../item/mapper__ines-mapper-206.html" title="INES Mapper 206">Mapper 206</a> (DxROM, etc. MMC3-like subset)</li>
+<li><a href="../item/mapper__nes-2-0-mapper-262.html" title="NES 2.0 Mapper 262">Mapper 262</a> (Street Heroes)</li></ul></li>
+<li>Several mappers use bit 3 to mean something different:
+<ul><li><a href="../item/mapper__unrom-512.html#Nametable_Configuration" class="mw-redirect" title="INES Mapper 030">Mapper 30</a> (UNROM 512) - This board can be wired for H/V fixed, 1-screen, or 4-screen.</li>
+<li><a href="../item/mapper__ines-mapper-218.html" title="INES Mapper 218">Mapper 218</a> (Magic Floor) - This experimental board has 4 configurations that allow the internal 2k CIRAM to be used for both CHR and nametables at once.</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG-(NV)RAM/EEPROM"><span id="PRG-.28NV.29RAM.2FEEPROM"></span>PRG-(NV)RAM/EEPROM</h2></div>
+<p>The PRG-(NV)RAM/EEPROM fields specify the sizes of...
+</p>
+<ul><li>Memory that is mapped into CPU address space, regardless of whether that memory is internal to a mapper chip or in a separate RAM chip;</li>
+<li>EEPROM even if it is not mapped into CPU address space.</li></ul>
+<p>They do not specify the sizes of...
+</p>
+<ul><li>Mapper-chip-internal memory that is not mapped into CPU address space, even if battery-backed, such as the <a href="../item/mapper__ines-mapper-019.html" class="mw-redirect" title="Namco 163">Namco 163</a>'s wavetable RAM which some games use to store saved game data. The size of such memory is part of the Mapper definition instead. The Battery bit (Header byte 6 bit 1) denotes whether such memory is battery-backed. The <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>'s EXRAM is not included in the PRG-RAM size, as it can be mapped by software to CPU, PPU, or no address space at all;</li>
+<li>self-flashable PRG-ROM;</li>
+<li>external storage such as cassette tape or the ASCII Turbo File.</li></ul>
+<p>When the upper nibble (PRG-NVRAM/EEPROM) has a non-zero value, the Battery bit (Header byte 6 bit 1) must always be set for compatibility with <a href="../item/fileformat__ines.html" title="INES">iNES</a>. Conversely, if the Battery bit is set, the upper nibble must have a non-zero value, unless the only battery-backed memory is either mapper-chip-internal memory that is not mapped into CPU address space, such as the <a href="../item/mapper__ines-mapper-019.html" class="mw-redirect" title="Namco 163">Namco 163</a>'s wavetable RAM, or the PRG-ROM is self-flashable.
+</p><p>For cartridges with self-flashable PRG-ROM, the Battery bit is only set if the game actually uses that capability, be it for saving high scores or game progress. It is not set merely because the board hardware <i>could</i> flash PRG-ROM; that capability will already be implied in the mapper number.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CHR-(NV)RAM"><span id="CHR-.28NV.29RAM"></span>CHR-(NV)RAM</h2></div>
+<ul><li>In the presence of a NES 2.0 Header, an emulator must not assume that if a ROM image specifies no CHR-ROM, the game will automatically have 8 KiB of CHR-RAM; all CHR-RAM must instead be explicitly specified in Header byte 11.</li>
+<li>Memory that is permanently mapped into the nametable address space (PPU $2000-$2FFF) is not included in the CHR-RAM size. Setting the hard-wired four-screen mode bit in Header byte 6 bit 3 therefore does not entail a 4 KiB increase of the CHR-RAM size.</li>
+<li>The <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>'s EXRAM is not included in the CHR-RAM size, as it can be mapped by software to CPU, PPU, or no address space at all.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CPU/PPU_Timing"><span id="CPU.2FPPU_Timing"></span>CPU/PPU Timing</h2></div>
+<p>This field's value signals to the emulator which CPU/PPU combination's timing should be used for emulating this game:
+</p>
+<pre>Value  Meaning
+0      RP2C02 ("NTSC")
+1      RP2C07 ("Licensed PAL")
+2      Multiple
+3      UA6538 ("Dendy")
+</pre>
+<p>Value 2 ("multiple") means that a game runs as intended either with RP2C02 or RP2C07 timing because it detects the console's timing and self-adjusts, in particular music speed and pitch.
+</p><p>There is no bitfield to specify all "compatible" timings, as "compatible" can mean "sort-of runs, but with wrong music speed" or "runs perfectly, as intended by the developer", and because timing-related glitches that only are visible late into the game would tempt the incorrect setting of compatibility bits. Instead, <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19940">nes20db</a> aims at determining a "correct" value through the following convention:
+</p>
+<ul><li>For <i>licensed</i> games, deduce the timing from a game's <i>region</i>:
+<ul><li>Value 0 (RP2C02) is used when a particular PRG-ROM has only been released in Japan or North America;</li>
+<li>Value 1 (RP2C07) is used when a particular PRG-ROM has only been released in Europe, Australia, Oceania or for the "Hong Kong version" of the Nintendo Entertainment System;</li>
+<li>Value 2 (Multiple) is used when the exact same PRG-ROM has been released both in Japan/North America <i>and</i> in Europe/Australia/Oceania/for Hong Kong NES.</li>
+<li>Value 3 (Dendy) is not used for licensed games at all.</li>
+<li>Bootleg versions and homebrew hacks of licensed games use the value of the game's original version.</li></ul></li>
+<li><i>Unlicensed</i>, <i>homebrew</i> and <i>aftermarket</i> games can only follow a mostly-empirical approach:
+<ul><li>If a particular timing has been denoted by the author or publisher ("PAL-only demo"), use its respective value;</li>
+<li>If a game self-adjusts to NTSC or PAL/Dendy, in particular its music speed and/or pitch, use value 2 ("multiple");</li>
+<li>If a game exhibits glitches on all timings except one, use the value of that non-glitched timing;</li>
+<li>In the case of an original game by known Chinese publishers such as Waixing/Yancheng/Nanjing, use Value 3 (Dendy);</li>
+<li>Otherwise assume NTSC. This applies to the majority of pre-1997 unlicensed games American, Japanese and Taiwanese titles, unless one of the other points applies.</li></ul></li></ul>
+<p><a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology Famiclones</a> only come with RP2C02 or UA6538 timing, so games with such a console type can only bear values 0, 2 or 3.
+</p><p>ROM files extracted from the Virtual Console storefronts do not neatly map to their storefront region; in particular, the Nintendo 3DS Virtual Console contains mostly NTSC versions even in PAL-region storefronts.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Vs._System_Type">Vs. System Type</h2></div>
+<p>When the console type in Header byte 7 D1..D0 is 1 (Vs. System), the lower nibble of Header byte 13 specifies the Vs. PPU type, and the upper nibble the non-PPU-based protection
+type and whether the ROM is for the Vs. Unisystem or the Vs. Dual System.
+</p>
+<pre>Vs. PPU types (Header byte 13 D3..D0):
+$0: Any RP2C03/RC2C03 variant
+$1: reserved
+$2: RP2C04-0001
+$3: RP2C04-0002
+$4: RP2C04-0003
+$5: RP2C04-0004
+$6: reserved
+$7: reserved
+$8: RC2C05-01 (signature unknown)
+$9: RC2C05-02 ($2002 AND $3F =$3D)
+$A: RC2C05-03 ($2002 AND $1F =$1C)
+$B: RC2C05-04 ($2002 AND $1F =$1B)
+$C: reserved
+$D-F: reserved
+</pre>
+<p>For copy protection purposes, these PPU types have different <a href="../item/ppu__ppu-palettes.html" title="PPU palettes">palettes</a>; the RC2C05 PPUs furthermore swap <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a> $2000 and $2001 and return a signature in the lower bits of $2002. If a game uses the DIP switches to select different PPU models, this field represents the correct PPU model when those DIP switches are all set to zero. The sole known game to use RC2C05-01, 忍者じゃじゃ丸くん (Ninja Jajamaru-kun), does not check $2002 for a signature.
+</p>
+<pre>Vs. Hardware type (Header byte 13 D7..D4):
+$0: Vs. Unisystem (normal)
+$1: Vs. Unisystem (RBI Baseball protection)
+$2: Vs. Unisystem (TKO Boxing protection)
+$3: Vs. Unisystem (Super Xevious protection)
+$4: Vs. Unisystem (Vs. Ice Climber Japan protection)
+$5: Vs. Dual System (normal)
+$6: Vs. Dual System (Raid on Bungeling Bay protection)
+</pre>
+<p>Refer to the <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a> entry for more information.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extended_Console_Type">Extended Console Type</h2></div>
+<p>When the console type in Header byte 7 D1..D0 is 3 (Extended), the lower nibble of Header byte 13 specifies the type of console on which the ROM image is supposed to be run.
+</p>
+<pre>$0      [Regular NES/Famicom/Dendy]
+$1      [Nintendo Vs. System]
+$2      [Playchoice 10]
+$3      Regular Famiclone, but with CPU that supports Decimal Mode
+$4      Regular NES/Famicom with <a href="../item/misc__expansion-port-sound-module.html" class="mw-redirect" title="EPSM">EPSM</a> module or plug-through cartridge
+$5      <a href="../item/misc__vt01-stn-palette.html" title="VT01 STN Palette">V.R. Technology VT01 with red/cyan STN palette</a>
+$6      <a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology VT02</a>
+$7      <a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology VT03</a>
+$8      <a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology VT09</a>
+$9      <a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology VT32</a>
+$A      <a href="../item/misc__vtxx.html" title="VTxx">V.R. Technology VT369</a>
+$B      <a href="../item/misc__um6576-um6578.html" title="UM6576/UM6578">UMC UM6578</a>
+$C      <a href="../item/mapper__family-computer-network-system.html" class="mw-redirect" title="Famicom Network System">Famicom Network System</a>
+$D-$F   reserved
+</pre>
+<p>Values $0-$2 are not used for the extended console type, as they can be expressed by only using Header byte 7 D1..D0. They are reserved here so that emulators
+can fold the information in Header Byte 7 D1..D0 and Header byte 13 into one "console type" variable without recoding the values.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Default_Expansion_Device">Default Expansion Device</h2></div>
+<p>Header byte 15 indicates that the ROM expects a specific set of devices accessible at CPU $4016/$4017. For an emulator that wishes to automatically provide selection of needed peripherals, this gives the required information directly within the header.
+</p><p>Value $00 is reserved for compatibility with older versions of this specification and indicates no information on the default input device.
+</p><p>In almost all cases, this byte will specify <i>the</i> device without which the game cannot be played at all, such as the NES Zapper or Power Pad. If a game supports an <i>optional</i> expansion port device, and having that device connected does not preclude using the normal controllers with that game, this byte will specify that device, such as the ASCII Turbo File or the Arkanoid Vaus Controller. For games that support multiple combinations of expansion devices, this byte will denote the game's default selection. Expansion devices that are only used by a game's debug mode, such as the use of the Family BASIC keyboard in <i>Zanac</i>, are not denoted as the default expansion device.
+</p><p>This byte does not denote devices that connect to a cartridge; such devices are part of the respective Mapper's definition.
+</p>
+<pre>$00     Unspecified
+$01     <a href="../item/controller__standard-controller.html" title="Standard controller">Standard NES/Famicom controllers</a>
+$02     NES <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a>/Satellite with two additional standard controllers
+$03     Famicom Four Players Adapter with two additional standard controllers using the <a href="../item/controller__four-player-adapters.html#&quot;Simple&quot;_Famicom_adapters" title="Four player adapters">"simple"</a> protocol
+$04     <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a> (1P via $4016)
+$05     Vs. System (1P via $4017)
+$06     NES Four Score on $4016/4017 bit 0 plus Hori 4-player Adapter on $4016/$4017 bit 1, for 8-player input
+$07     Vs. <a href="../item/controller__zapper.html" title="Zapper">Zapper</a>
+$08     <a href="../item/controller__zapper.html" title="Zapper">Zapper</a> ($4017)
+$09     Two Zappers
+$0A     <a href="../item/controller__bandai-hyper-shot.html" title="Bandai Hyper Shot">Bandai Hyper Shot</a> Lightgun
+$0B     <a href="../item/controller__power-pad.html" title="Power Pad">Power Pad</a> Side A
+$0C     <a href="../item/controller__power-pad.html" title="Power Pad">Power Pad</a> Side B
+$0D     <a href="../item/controller__power-pad.html#Family_Trainer_Mat" title="Power Pad">Family Trainer</a> Side A
+$0E     <a href="../item/controller__power-pad.html#Family_Trainer_Mat" title="Power Pad">Family Trainer</a> Side B
+$0F     <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid Vaus Controller (NES)</a>
+$10     <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid Vaus Controller (Famicom)</a>
+$11     Two Vaus Controllers plus <a href="../item/fileformat__family-basic-data-recorder.html" title="Family BASIC Data Recorder">Famicom Data Recorder</a>
+$12     <a href="../item/controller__konami-hyper-shot.html" title="Konami Hyper Shot">Konami Hyper Shot</a> Controller
+$13     <a href="../item/controller__coconuts-japan-pachinko-controller.html" class="mw-redirect" title="Coconuts Pachinko">Coconuts Pachinko</a> Controller
+$14     <a href="../item/controller__exciting-boxing-punching-bag.html" title="Exciting Boxing Punching Bag">Exciting Boxing Punching Bag</a> (Inflatable Boxer)
+$15     <a href="../item/controller__jissen-mahjong-controller.html" title="Jissen Mahjong controller">Jissen Mahjong Controller</a>
+$16     米澤 (Yonezawa) <a href="../item/controller__partytap.html" title="Partytap">Party Tap</a> 
+$17     <a href="../item/controller__oeka-kids-tablet.html" title="Oeka Kids tablet">Oeka Kids Tablet</a>
+$18     Sunsoft <a href="../item/controller__barcode-battler.html" title="Barcode Battler">Barcode Battler</a>
+$19     <a href="../item/controller__miracle-piano.html" title="Miracle Piano">Miracle Piano Keyboard</a>
+$1A     <a href="../item/controller__power-pad.html#Family_Trainer_Mat" title="Power Pad">Pokkun Moguraa Tap-tap Mat</a> (Whack-a-Mole Mat and Mallet)
+$1B     <a href="../item/controller__top-rider-bike.html" title="Top Rider Bike">Top Rider Bike</a>
+$1C     Double-Fisted (Requires or allows use of two controllers by one player)
+$1D     <a href="../item/misc__famicom-3d-system.html" class="mw-redirect" title="Famicom 3D glasses">Famicom 3D System</a>
+$1E     <a href="../item/controller__doremikko-keyboard.html" title="Doremikko Keyboard">Doremikko Keyboard</a>
+$1F     <a href="../item/controller__r-o-b.html" title="R.O.B.">R.O.B.</a> Gyromite
+$20     <a href="../item/fileformat__family-basic-data-recorder.html" title="Family BASIC Data Recorder">Famicom Data Recorder</a> ("silent" keyboard)
+$21     ASCII <a href="../item/fileformat__turbo-file.html" title="Turbo File">Turbo File</a>
+$22     IGS Storage <a href="../item/hardware__battle-box.html" title="Battle Box">Battle Box</a>
+$23     <a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a> plus Famicom Data Recorder
+$24     东达 (Dōngdá) PEC Keyboard
+$25     普澤 (Pǔzé, a.k.a. Bit Corp.) Bit-79 Keyboard
+$26     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard
+$27     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus <a href="../item/controller__macro-winners-mouse.html" title="Macro Winners Mouse">Macro Winners Mouse</a>
+$28     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus <a href="../item/controller__subor-mouse.html" title="Subor Mouse">Subor Mouse</a> via $4016
+$29     <a href="../item/controller__super-nes-mouse.html" title="Super NES Mouse">SNES Mouse</a> ($4016)
+$2A     Multicart
+$2B     Two <a href="../item/controller__snes-controller.html" title="SNES controller">SNES controllers</a> replacing the two standard NES controllers
+$2C     <a href="https://www.nesdev.org/w/index.php?title=RacerMate_Bicycle&amp;action=edit&amp;redlink=1" class="new" title="RacerMate Bicycle (page does not exist)">RacerMate Bicycle</a>
+$2D     <a href="https://www.nesdev.org/w/index.php?title=U-Force&amp;action=edit&amp;redlink=1" class="new" title="U-Force (page does not exist)">U-Force</a>
+$2E     <a href="../item/controller__r-o-b.html" title="R.O.B.">R.O.B.</a> Stack-Up
+$2F     City Patrolman Lightgun
+$30     Sharp C1 Cassette Interface
+$31     Standard Controller with swapped Left-Right/Up-Down/B-A
+$32     Excalibur Sudoku Pad
+$33     ABL Pinball
+$34     Golden Nugget Casino extra buttons
+$35     科达 (Kēdá) Keyboard
+$36     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus <a href="../item/controller__subor-mouse.html" title="Subor Mouse">Subor Mouse</a> via $4017
+$37     <a href="../item/controller__port-test-controller.html" title="Port test controller">Port test controller</a>
+$38     Bandai Multi Game Player Gamepad buttons
+$39     Venom TV Dance Mat
+$3A     LG TV Remote Control
+$3B     <a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network Controller</a>
+$3C     King Fishing Controller
+$3D     Croaky Karaoke Controller
+$3E     科王 (Kēwáng, a.k.a. Kingwon) Keyboard
+$3F     泽诚 (Zéchéng) Keyboard
+$40     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus L90-rotated PS/2 mouse in $4017
+$41     PS/2 Keyboard in UM6578 PS/2 port, PS/2 Mouse via $4017
+$42     PS/2 Mouse in UM6578 PS/2 port
+$43     <a href="../item/controller__yuxing-mouse.html" title="Yuxing Mouse">裕兴 (Yùxìng) Mouse</a> via $4016
+$44     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus <a href="../item/controller__yuxing-mouse.html" title="Yuxing Mouse">裕兴 (Yùxìng) Mouse</a> mouse in $4016
+$45     Gigggle TV Pump
+$46     步步高 (Bùbùgāo, a.k.a. BBK) Keyboard plus R90-rotated PS/2 mouse in $4017
+$47     Magical Cooking
+$48     <a href="../item/controller__super-nes-mouse.html" title="Super NES Mouse">SNES Mouse</a> ($4017)
+$49     <a href="../item/controller__zapper.html" title="Zapper">Zapper</a> ($4016)
+$4A     <a href="../item/controller__arkanoid-ii-prototype-controller.html" title="Arkanoid II prototype controller">Arkanoid Vaus Controller (Prototype)</a>
+$4B     TV 麻雀 Game (TV Mahjong Game) Controller
+$4C     麻雀激闘伝説 (Mahjong Gekitou Densetsu) Controller
+$4D     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus X-inverted PS/2 mouse in $4017
+$4E     IBM PC/XT Keyboard
+$4F     小霸王 (Xiǎobàwáng, a.k.a. Subor) Keyboard plus <a href="../item/controller__macro-winners-mouse.html" class="mw-redirect" title="Mega Book Mouse">Mega Book Mouse</a>
+$50     <a href="../item/controller__hori-track.html" title="Hori Track">Hori Track</a>
+</pre>
+<p><br>
+Notes:
+</p>
+<ul><li>The Famicom Four Players Adapter ($03) is denoted only if the additional controllers provide <i>independent</i> 3P/4P input, not if they just alias the built-in 1P/2P controllers.</li>
+<li>So far, there have been no games that provide independent 3P/4P input solely through the <a href="../item/controller__four-player-adapters.html#Hori_4_Players_Adapter" title="Four player adapters">"Hori"</a> protocol, which is why there has been no value assigned for it yet.</li>
+<li>For Vs. System games that do not care which stick is used and therefore could be denoted either with value $04 or $05, use value $04.</li>
+<li>Value $06 originally denoted "Pinball (Japan)" and was thought to represent a unique wiring variant, but was since found to represent a peculiar MAME behavior that MAME has since removed. It has been reassigned to a method of simultaneously connecting two four-player adapters providing 8-player input.</li>
+<li>"Family Trainer Side A" ($0D) and "Pokkun Moguraa Tap-tap Mat" ($1A) use logically equivalent mat layouts with identical interfaces.</li>
+<li>"Two Vaus Controllers plus Famicom Data Recorder" ($11) can be trivially emulated as just connecting a Famicom Vaus controller, or sophisticatedly emulated as "Connect two daisy-chained Vaus controllers on startup, disconnect them and connect Family BASIC keyboard with Data Recorder when the user selects Tape Playback or Tape Record from the emulator's user interface; detach these and re-connect the two Vaus controllers when the user selects Tape Stop".</li>
+<li>"Double-Fisted" ($1C) means Player 1 takes controller 1 into the left hand and controller 2 into the right hand, and player 2 takes controller 3 into the left hand and controller 4 into the right hand, each rotated 90 degrees clockwise, so that the D-Pad is on top. This assumes a Four Score is connected, which allows two players to use two controllers at once (Smash T.V.) if the game supports two players.</li>
+<li>The difference between "Famicom Data Recorder" ($20) and "Family BASIC Keyboard" ($23) is that although $20 emulates the Family BASIC keyboard's response to strobe, no actual emulated keyboard input is registered ("silent" keyboard), allowing desktop emulators to keep allowing the use of the host's keyboard for other purposes (such as D-Pad input), and not necessitating the display of an on-screen keyboard on mobile emulators.</li>
+<li>"Multicart" ($2A) is only used if any game on that multicart actually uses expansion port devices. As these will be mostly Zapper games, emulating an expansion port Zapper together with two standard controllers is the simplest way of implementing this value. Such an approach will fail with multicarts that contain the game <i>Armadillo</i>, as that game's IGS <a href="../item/hardware__battle-box.html" title="Battle Box">Battle Box</a> code will be distracted by the Zapper's bit 3 indicating that light has not been sensed.</li>
+<li>Because the <a href="../item/controller__subor-mouse.html" title="Subor Mouse">Subor Mouse</a>'s movements are detected by non-mouse-aware programs as the equivalent response of a <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>, care must be taken to only assign values $28 and $36 if the <i>amount</i> of the movement is actually interpreted.</li>
+<li>The <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a>'s official loader considers any .NES file with a non-zero byte 15 to be invalid, and will fail to load the ROM. A <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=283943#p283943">patched N.MAP loader</a> is available.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Version_History">Version History</h2></div>
+<ul><li>2006-09-18 - Original version of specification by kevtris.
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=17727#p17727">NES 2.0 "Official" Specification</a></li></ul></li>
+<li>2019-01-02 - Additions by NewRisingSun.
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=17213&amp;start=45#p220624">Additions proposal by NewRisingSun</a></li>
+<li>Flags 7: adds <a href="#Extended_Console_Type">Extended Console Type</a> value</li>
+<li>Flags 12: adds <a href="#CPU/PPU_Timing">Dendy</a> value</li>
+<li>Flags 13: adds <a href="#Extended_Console_Type">Extended Console Type</a> field</li>
+<li>Flags 14: adds <a href="#Miscellaneous_ROM_Area">miscellaneous ROM</a> specifier</li>
+<li>Flags 15: adds <a href="#Default_Expansion_Device">Default Expansion Device</a></li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a> - disambiguation for mappers that were under-specified in iNES 1</li>
+<li><a href="../item/fileformat__nes-2-0-header-for-ca65.html" title="NES 2.0 header for ca65">NES 2.0 header for ca65</a> - macro header generator for ca65 assembly</li>
+<li><a href="../item/fileformat__nes-2-0-header-for-cc65.html" title="NES 2.0 header for cc65">NES 2.0 header for cc65</a> - macro header generator for cc65 C code</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=17727#p17727">Original proposal by kevtris</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=17213&amp;start=45#p220624">Additions proposal by NewRisingSun</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19940">NES 2.0 XML Database, with link to Python script for applying it to a ROM files collection</a></li></ul>
+
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__unif.html">UNIF</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+<li><a href="../item/fileformat__pc10-rom-images.html">PC10 ROM-Images</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/misc__vtxx.html">VTxx</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-355.html">NES 2.0 Mapper 355</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-561.html">NES 2.0 Mapper 561</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-562.html">NES 2.0 Mapper 562</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-206.html">INES Mapper 206</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-262.html">NES 2.0 Mapper 262</a></li>
+<li><a href="../item/mapper__unrom-512.html">UNROM 512</a></li>
+<li><a href="../item/mapper__ines-mapper-218.html">INES Mapper 218</a></li>
+<li><a href="../item/mapper__ines-mapper-019.html">INES Mapper 019</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__expansion-port-sound-module.html">Expansion Port Sound Module</a></li>
+<li><a href="../item/misc__vt01-stn-palette.html">VT01 STN Palette</a></li>
+<li><a href="../item/misc__um6576-um6578.html">UM6576/UM6578</a></li>
+<li><a href="../item/mapper__family-computer-network-system.html">Family Computer Network System</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__bandai-hyper-shot.html">Bandai Hyper Shot</a></li>
+<li><a href="../item/controller__power-pad.html">Power Pad</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+<li><a href="../item/fileformat__family-basic-data-recorder.html">Family BASIC Data Recorder</a></li>
+<li><a href="../item/controller__konami-hyper-shot.html">Konami Hyper Shot</a></li>
+<li><a href="../item/controller__coconuts-japan-pachinko-controller.html">Coconuts Japan Pachinko Controller</a></li>
+<li><a href="../item/controller__exciting-boxing-punching-bag.html">Exciting Boxing Punching Bag</a></li>
+<li><a href="../item/controller__jissen-mahjong-controller.html">Jissen Mahjong controller</a></li>
+<li><a href="../item/controller__partytap.html">Partytap</a></li>
+<li><a href="../item/controller__oeka-kids-tablet.html">Oeka Kids tablet</a></li>
+<li><a href="../item/controller__barcode-battler.html">Barcode Battler</a></li>
+<li><a href="../item/controller__miracle-piano.html">Miracle Piano</a></li>
+<li><a href="../item/controller__top-rider-bike.html">Top Rider Bike</a></li>
+<li><a href="../item/misc__famicom-3d-system.html">Famicom 3D System</a></li>
+<li><a href="../item/controller__doremikko-keyboard.html">Doremikko Keyboard</a></li>
+<li><a href="../item/controller__r-o-b.html">R.O.B.</a></li>
+<li><a href="../item/fileformat__turbo-file.html">Turbo File</a></li>
+<li><a href="../item/hardware__battle-box.html">Battle Box</a></li>
+<li><a href="../item/controller__family-basic-keyboard.html">Family BASIC Keyboard</a></li>
+<li><a href="../item/controller__macro-winners-mouse.html">Macro Winners Mouse</a></li>
+<li><a href="../item/controller__subor-mouse.html">Subor Mouse</a></li>
+<li><a href="../item/controller__super-nes-mouse.html">Super NES Mouse</a></li>
+<li><a href="../item/controller__snes-controller.html">SNES controller</a></li>
+<li><a href="../item/controller__port-test-controller.html">Port test controller</a></li>
+<li><a href="../item/controller__famicom-network-controller.html">Famicom Network Controller</a></li>
+<li><a href="../item/controller__yuxing-mouse.html">Yuxing Mouse</a></li>
+<li><a href="../item/controller__arkanoid-ii-prototype-controller.html">Arkanoid II prototype controller</a></li>
+<li><a href="../item/controller__hori-track.html">Hori Track</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+<li><a href="../item/fileformat__nes-2-0-header-for-ca65.html">NES 2.0 header for ca65</a></li>
+<li><a href="../item/fileformat__nes-2-0-header-for-cc65.html">NES 2.0 header for cc65</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__ines.html">≪ 前: INES</a></span><span><a href="../item/fileformat__nes-2-0-header-for-ca65.html">次: NES 2.0 header for ca65 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

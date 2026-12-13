@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 063 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 063</div>
+</header>
+<h1>INES Mapper 063 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_063">INES Mapper 063</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-10T13:26:55Z（rev 19134）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 063</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 063</a> is used for NTDEC's "Powerful 250-in-1" multicart (PCB ID <b>TH2291-3</b>) and its pirate-of-a-pirate equivalent, the "Hello Kitty 255-in-1" (PCB ID <b>CH-011</b>) multicart (Submapper 0), as well as the <b>82AB</b> PCB used by a <i>82-in-1</i> multicart (Submapper 1). The address-latch-based bankswitching hardware supports only NROM-128 and NROM-256 games. CHR data is stored in 8 KiB of unbanked CHR-RAM that can be write-protected.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_latch_($8000-$FFFF,_write)"><span id="Address_latch_.28.248000-.24FFFF.2C_write.29"></span>Address latch ($8000-$FFFF, write)</h2></div>
+<p>Submapper 0:
+</p>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  1... .CBB BBBB BbPM
+        ||| |||| |||+- Select nametable mirroring type
+        ||| |||| |||    0: Vertical
+        ||| |||| |||    1: Horizontal
+        ||| |||| ||+-- Select PRG banking mode
+        ||| |||| ||     0: NROM-128, CPU A14 replaced with b
+        ||| |||| ||     1: NROM-256, CPU A14 unmodified
+        |++-++++-++--- Select 16 KiB PRG-ROM bank (A14..A21)
+        +------------- Select CHR-RAM write-protection
+                        0: Disabled, CHR-RAM writable
+                        1: Enabled, CHR-RAM write-protected
+</pre>
+<p>For the menu code to correctly detect the number of games, selecting unpopulated PRG-ROM banks must result in open bus rather than wrapped addresses.
+</p><p>Submapper 1:
+</p>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  1... ..CB BBBB BbPM
+         || |||| |||+- Select nametable mirroring type
+         || |||| |||    0: Vertical
+         || |||| |||    1: Horizontal
+         || |||| ||+-- Select PRG banking mode
+         || |||| ||     0: NROM-128, CPU A14 replaced with b
+         || |||| ||     1: NROM-256, CPU A14 unmodified
+         |+-++++-++--- Select 16 KiB PRG-ROM bank (A14..A21)
+         +------------ Select CHR-RAM write-protection
+                        0: Disabled, CHR-RAM writable
+                        1: Enabled, CHR-RAM write-protected
+</pre>
+<p>Compared to Submapper 0, Submapper 1 can be thought as having one PRG-ROM bit less, and moving the CHR-RAM Protect bit into its place.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19197">Submapper 0 dumping thread</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=16368">Submapper 1 dumping thread</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-062.html">≪ 前: INES Mapper 062</a></span><span><a href="../item/mapper__ines-mapper-065.html">次: INES Mapper 065 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

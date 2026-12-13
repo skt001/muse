@@ -1,0 +1,4 @@
+name: encoding-reference
+description: 文字コード（ASCII、Shift_JIS、EUC-JP、UTF-8、全 23601 項目）の対応表と規則のリファレンス。バイト列と Unicode コードポイントの対応、JIS X 0208・JIS X 0212 の範囲、UTF-8 の範囲表と ABNF、表間で対応が食い違う箇所を正本どおりに確認する。
+activation: 文字コードの対応・規則・範囲を確認するとき（波ダッシュや 0x5C・0x7E の扱いの違いを含む）
+trigger: 文字コードの対応・規則・範囲を確認するとき（波ダッシュや 0x5C・0x7E の扱いの違いを含む）

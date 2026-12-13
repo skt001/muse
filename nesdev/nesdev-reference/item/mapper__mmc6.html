@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC6 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC6</div>
+</header>
+<h1>MMC6 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC6">MMC6</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-05-13T07:09:16Z（rev 6857）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC6</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>MMC6</b>
+<br><b>HxROM</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=4">2 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>HKROM
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__mmc6-pinout.html" title="MMC6 pinout">MMC6 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>1K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>1K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1K + 2K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">004</a>
+</td></tr></tbody></table>
+</div>
+<p>The <b>Nintendo MMC6</b> is a <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> used in Nintendo's NES-HKROM Game Pak board. This board, along with most common <a href="../item/mapper__txrom.html" title="TxROM">TxROM</a> boards (which use the <a href="../item/mapper__mmc3.html" title="MMC3">Nintendo MMC3</a>) are assigned to <a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">iNES Mapper 004</a>. The MMC3C and the MMC6 are alike, except the MMC6 has 1 KB of internal PRG RAM with different write/enable controls. This page only explains the differences, see <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> for full details on the rest of the mapper.
+</p><p>The <a href="../item/mapper__nes-2-0-submappers.html#004:_1_MMC6" title="NES 2.0 submappers">NES 2.0 submapper 004:1</a> was assigned to disambiguate MMC6 from the MMC3 mapper it shares an iNES mapper with.
+</p><p>This chip first appeared in December 1990.  A total of two commercial games were released using the MMC6:
+</p>
+<ul><li>StarTropics</li>
+<li>Zoda's Revenge: StarTropics II</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $7000-$7FFF: 1 KB PRG RAM, <a href="../item/ppu__mirroring.html" title="Mirroring">mirrored</a></li>
+<li>CPU $8000-$9FFF (or $C000-$DFFF): 8 KB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF (or $8000-$9FFF): 8 KB PRG ROM bank, fixed to the second-last bank</li>
+<li>CPU $E000-$FFFF: 8 KB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$07FF (or $1000-$17FF): 2 KB switchable CHR bank</li>
+<li>PPU $0800-$0FFF (or $1800-$1FFF): 2 KB switchable CHR bank</li>
+<li>PPU $1000-$13FF (or $0000-$03FF): 1 KB switchable CHR bank</li>
+<li>PPU $1400-$17FF (or $0400-$07FF): 1 KB switchable CHR bank</li>
+<li>PPU $1800-$1BFF (or $0800-$0BFF): 1 KB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF (or $0C00-$0FFF): 1 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The MMC6 has 4 pairs of registers at $8000-$9FFF, $A000-$BFFF, $C000-$DFFF, and $E000-$FFFF - even addresses ($8000, $8002, etc.) select the low register and odd addresses ($8001, $8003, etc.) select the high register in each pair. Only $8000 and $A001 are covered here. For the rest of the registers, see <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$9FFE,_even)"><span id="Bank_select_.28.248000-.249FFE.2C_even.29"></span>Bank select ($8000-$9FFE, even)</h3></div>
+<pre>7  bit  0
+---- ----
+CPMx xRRR
+|||   |||
+|||   +++- Specify which bank register to update on next write to Bank Data register
+||+------- PRG RAM enable
+|+-------- PRG ROM bank configuration (0: $8000-$9FFF swappable, $C000-$DFFF fixed to second-last bank;
+|                                      1: $C000-$DFFF swappable, $8000-$9FFF fixed to second-last bank)
++--------- CHR ROM bank configuration (0: two 2 KB banks at $0000-$0FFF, four 1 KB banks at $1000-$1FFF;
+                                       1: four 1 KB banks at $0000-$0FFF, two 2 KB banks at $1000-$1FFF)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_RAM_protect_($A001-$BFFF,_odd)"><span id="PRG_RAM_protect_.28.24A001-.24BFFF.2C_odd.29"></span>PRG RAM protect ($A001-$BFFF, odd)</h3></div>
+<pre>7  bit  0
+---- ----
+HhLl xxxx
+||||
+|||+------ Enable writing to RAM at $7000-$71FF
+||+------- Enable reading RAM at $7000-$71FF
+|+-------- Enable writing to RAM at $7200-$73FF
++--------- Enable reading RAM at $7200-$73FF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The MMC6 exists in a <a href="../item/mapper__mmc6-pinout.html" title="MMC6 pinout">64-pin TQFP package</a>.
+At least two revisions exist<sup>[<b><i>citation needed</i></b>]</sup>, though only MMC6B has been observed.
+</p><p>The PRG RAM protect bits control mapping of two 512B banks of RAM. If neither bank is enabled for reading, the $7000-$7FFF area is <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a>. If only one bank is enabled for reading, the other reads back as zero. The write-enable bits only have effect if that bank is enabled for reading, otherwise the bank is not writable. Both banks may be enabled for reading (and optionally writing) at the same time.
+</p><p>When PRG RAM is disabled via $8000, the mapper continuously sets $A001 to $00, and so all writes to $A001 are ignored.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc6-pinout.html">MMC6 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__txrom.html">TxROM</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc5-pinout.html">≪ 前: MMC5 pinout</a></span><span><a href="../item/mapper__mmc6-pinout.html">次: MMC6 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

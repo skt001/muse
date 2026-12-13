@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which VM a set-up device connects to | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/overview.html">プロトコル概要</a> ／ Which VM a set-up device connects to</div>
+</header>
+<h1>Which VM a set-up device connects to <span class="tag">[プロトコル概要]</span></h1>
+<div class="meta"><strong>分類:</strong> プロトコル概要<br>
+<strong>出典ファイル:</strong> <code>protocols/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Which VM a set-up device connects to</div>
+<h2>説明</h2>
+<p><code>provision_v2</code> may carry <code>preferred_vm_id</code>: the <code>vm_id</code> of the VM the Muse app was connected to during setup, 1 to 64 printable ASCII bytes with no spaces. A device that reaches its VM itself (any <code>wifi</code> but <code>"none"</code>) saves it with the endpoints, and each time it connects picks, first match wins:</p>
+<ol><li>the VM its device key is bound to, when setup sent one, and nothing else;</li><li>the VM <code>device.set_vm</code> picked;</li><li><code>preferred_vm_id</code>, while <code>fetch_vms</code> lists it;</li><li>the account's default VM (<code>default: true</code>), else the first listed.</li></ol>
+<p>A value that isn't a VM id is ignored, never refused, and a VM that a reset replaced is passed over for the default rather than retried. A setup without the field erases the one an earlier setup saved; <code>device.reset_vm</code> and unpairing erase it too. Firmware and clients that predate it ignore it, as they ignore any field they don't know. It is not <code>vm_id</code>, which belongs to the device key and must come with <code>device_key</code>, <code>device_key_id</code> and <code>vm_kind</code>: sent alone, <code>vm_id</code> makes a device-key build refuse the setup with <code>error_invalid_device_key</code>. The ESP32 firmware follows all four rules (<code>main/vm_connect.h</code>, <code>vm_select_unbound()</code>). The Linux client has no device key or <code>device.set_vm</code>, so only 3 and 4 apply there (<code>service.select_vm()</code>).</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/overview.html">分類ページ: プロトコル概要</a></li>
+<li><a href="../item/overview__top.html">Protocols</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__gadget-setup-over-muse-link.html">Gadget setup over Muse Link</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__gadget-setup-v2.html">Gadget setup v2</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__automated-setup-tests.html">Automated setup tests</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__security.html">Security</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__skills.html">Skills</a> <span class="count">(protocols/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/overview__gadget-setup-over-muse-link.html">≪ 前: Gadget setup over Muse Link</a></span><span><a href="../item/overview__gadget-setup-v2.html">次: Gadget setup v2 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

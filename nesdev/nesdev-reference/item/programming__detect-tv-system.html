@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detect TV system | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Detect TV system</div>
+</header>
+<h1>Detect TV system <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Detect_TV_system">Detect TV system</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-29T08:48:32Z（rev 24326）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Detect TV system</div>
+<h2>説明</h2>
+<p>A program can detect video output timing at runtime. There are three major categories: NTSC (Famicom and NES), PAL NES, and PAL famiclone (such as Dendy).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Using_NMI">Using NMI</h2></div>
+<p>The following code detects the TV system.
+A game can use it to compensate for differences in <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">clock rate</a> among various NES models.
+It has been tested on NTSC NES and Famicom, PAL NES, and PAL famiclones using the Dendy chipset, as well as emulators in NTSC, PAL, and Dendy modes.
+</p>
+<pre>;
+; NES TV system detection code
+; Copyright 2011 Damian Yerrick
+;
+; Copying and distribution of this file, with or without
+; modification, are permitted in any medium without royalty provided
+; the copyright notice and this notice are preserved in all source
+; code copies.  This file is offered as-is, without any warranty.
+;
+.export getTVSystem
+.importzp nmis
+
+.align 32  ; ensure that branches do not cross a page boundary
+
+;;
+; Detects which of NTSC, PAL, or Dendy is in use by counting cycles
+; between NMIs.
+;
+; NTSC NES produces 262 scanlines, with 341/3 CPU cycles per line.
+; PAL NES produces 312 scanlines, with 341/3.2 CPU cycles per line.
+; Its vblank is longer than NTSC, and its CPU is slower.
+; Dendy is a Russian famiclone distributed by Steepler that uses the
+; PAL signal with a CPU as fast as the NTSC CPU.  Its vblank is as
+; long as PAL's, but its NMI occurs toward the end of vblank (line
+; 291 instead of 241) so that cycle offsets from NMI remain the same
+; as NTSC, keeping Balloon Fight and any game using a CPU cycle-
+; counting mapper (e.g. FDS, Konami VRC) working.
+;
+; nmis is a variable that the NMI handler modifies every frame.
+; Make sure your NMI handler finishes within 1500 or so cycles (not
+; taking the whole NMI or waiting for sprite 0) while calling this,
+; or the result in A will be wrong.
+;
+; @return A: TV system (0: NTSC, 1: PAL, 2: Dendy; 3: unknown
+;         Y: high byte of iterations used (1 iteration = 11 cycles)
+;         X: low byte of iterations used
+.proc getTVSystem
+    ldx #0
+    ldy #0
+    lda nmis
+nmiwait1:
+    cmp nmis
+    beq nmiwait1
+    lda nmis
+
+nmiwait2:
+    ; Each iteration takes 11 cycles.
+    ; NTSC NES: 29780 cycles or 2707 = $A93 iterations
+    ; PAL NES:  33247 cycles or 3022 = $BCE iterations
+    ; Dendy:    35464 cycles or 3224 = $C98 iterations
+    ; so we can divide by $100 (rounding down), subtract ten,
+    ; and end up with 0=ntsc, 1=pal, 2=dendy, 3=unknown
+    inx
+    bne :+
+    iny
+:
+    cmp nmis
+    beq nmiwait2
+    tya
+    sec
+    sbc #10
+    cmp #3
+    bcc notAbove3
+    lda #3
+notAbove3:
+    rts
+.endproc
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Without_using_NMI">Without using NMI</h2></div>
+<p>Region timing can also be detected by polling $2002 rather than using the NMI:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=163258#p163258">Re: Best way to detect NTSC or PAL</a> forum post by lidnariq</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="What_to_change">What to change</h2></div>
+<ul><li>PAL NES needs different period values from NTSC and Dendy to achieve the same music pitch.</li>
+<li>NTSC needs different numbers of frames per beat from PAL NES and Dendy to achieve the same tempo.</li>
+<li>PAL NES needs different wait times from NTSC and Dendy for raster effects.</li>
+<li>NTSC needs different velocity values from PAL and Dendy to achieve the same speed of scrolling and sprite movement.</li>
+<li><a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAM DMA</a> timing within the vblank handler can be adjusted:
+<ul><li>If you want to take advantage of PAL's longer vblank (e.g. to load more tiles into CHR-RAM), then OAM DMA must be done within the first 24 scanlines of vblank (due to <a href="../item/ppu__ppu-oam.html#Dynamic_RAM_decay" title="PPU OAM">forced OAM refresh</a>). Dendy needs different detection of the end of rendering in this scenario.</li>
+<li>NTSC benefits from doing OAM DMA last if <a href="../item/controller__controller-reading-code.html#DPCM_Safety_using_OAM_DMA" title="Controller reading code">using timed code to work around the DMC DMA glitch</a>.</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__dma.html">≪ 前: DMA</a></span><span><a href="../item/programming__divide-by-3.html">次: Divide by 3 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

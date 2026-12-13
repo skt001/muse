@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Pulse/Register table | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Pulse/Register table</div>
+</header>
+<h1>APU Pulse/Register table <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Pulse/Register_table">APU Pulse/Register table</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-10T11:58:54Z（rev 24398）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Pulse/Register table</div>
+<h2>説明</h2>
+<p>Register <a href="#Pulse_settings_($4000_/_$4004,_write)">$4000</a>, <a href="#Sweep_control_($4001_/_$4005,_write)">$4001</a>, <a href="#Timer_period_lower_8_bits_($4002_/_$4006,_write)">$4002</a> and <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)">$4003</a> correspond to the first Pulse channel, <a href="#Pulse_settings_($4000_/_$4004,_write)">$4004</a>, <a href="#Sweep_control_($4001_/_$4005,_write)">$4005</a>, <a href="#Timer_period_lower_8_bits_($4002_/_$4006,_write)">$4006</a>, <a href="#Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)">$4007</a> correspond to the second Pulse channel.
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Pulse_settings_($4000_/_$4004,_write)"><span id="Pulse_settings_.28.244000_.2F_.244004.2C_write.29"></span>Pulse settings ($4000 / $4004, write)</h3></div>
+<pre>7  bit  0
+---- ----
+DDLC VVVV
+|||| ||||
+|||| ++++- When C is set: channel volume value
+||||       When C is clear: <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> divider value
+|||+------ Constant volume flag (override <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> with V)
+||+------- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> halt flag <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> loop flag
+++-------- Pulse width
+               0 = 12.5%
+               1 = 25.0%
+               2 = 50.0%
+               3 = 75.0%
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Sweep_control_($4001_/_$4005,_write)"><span id="Sweep_control_.28.244001_.2F_.244005.2C_write.29"></span>Sweep control ($4001 / $4005, write)</h3></div>
+<pre>7  bit  0
+---- ----
+EPPP NSSS
+|||| ||||
+|||| |+++- Bit shift count
+|||| +---- Negate flag
+||||           0: <i>add</i> to period, sweeping toward <i>lower</i> frequencies
+||||           1: <i>subtract</i> from period, sweeping toward <i>higher</i> frequencies
+|+++------ Clock counter divider value
++--------- Enable flag
+</pre>
+<p>Writing to this register also sets sweep reload flag.
+</p><p>See <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">APU Sweep</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Timer_period_lower_8_bits_($4002_/_$4006,_write)"><span id="Timer_period_lower_8_bits_.28.244002_.2F_.244006.2C_write.29"></span>Timer period lower 8 bits ($4002 / $4006, write)</h3></div>
+<pre>7  bit  0
+---- ----
+TTTT TTTT
+|||| ||||
+++++-++++- Lower 8 bits of timer period value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Length_counter_load_value_and_timer_period_upper_3_bits_($4003_/_$4007,_write)"><span id="Length_counter_load_value_and_timer_period_upper_3_bits_.28.244003_.2F_.244007.2C_write.29"></span>Length counter load value and timer period upper 3 bits ($4003 / $4007, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL LTTT
+|||| ||||
+|||| |+++- Upper 3 bits of timer period value
+++++-+---- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> load value
+</pre>
+<p>Writing to this register also resets the sequencer index (i.e., the pulse phase) to the first value, restart <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a>.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-pulse.html">≪ 前: APU Pulse</a></span><span><a href="../item/apu__apu-triangle.html">次: APU Triangle ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

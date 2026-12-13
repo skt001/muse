@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 019 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 019</div>
+</header>
+<h1>INES Mapper 019 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_019">INES Mapper 019</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-26T08:57:08Z（rev 24709）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_ROM_and_CHR_RAM">Category:Mappers with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_ROM_nametables">Category:Mappers with ROM nametables</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 019</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>Namco 129, 163</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Namco
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=19">20 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>11xF0, 111F0S
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/hardware__namcot-163-family-pinout.html" title="Namcot 163 family pinout">Namcot 163 family pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8Kx3 + 8K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1Kx8 (PT) + 1Kx4 (NT)
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>arbitrary, up to 226 source nametables
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>CPU cycle counter
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td><a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Yes</a>
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">019</a>
+</td></tr></tbody></table>
+</div>
+<p><b>iNES Mapper 019</b> is used to denote Famicom boards bearing the <b>Namco 129</b> and <b>Namco 163</b> ASICs. These chips contain 128 bytes of internal RAM that can be used either for <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">expansion audio</a> or, together with a battery, for 128 bytes of save RAM. Games may also come with the regular 8 KiB of additional battery-backed PRG-RAM mapped into CPU address space at $6000-$7FFF. 
+</p><p>In <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a>, the 128 bytes of internal chip RAM are not included in the PRG-RAM and PRG-NVRAM fields. NES 2.0 Mapper 19 ROM images therefore either have:
+</p>
+<ul><li>no battery and no PRG-RAM: battery bit clear, PRG-RAM/PRG-NVRAM both set to zero.</li>
+<li>a battery but no PRG-RAM: battery bit set, PRG-RAM/PRG-NVRAM both set to zero. The game writes its save data into the 128 byte internal RAM.</li>
+<li>a battery and PRG-RAM: battery bit set, PRG-RAM set to zero and PRG-NVRAM set to 8192.</li></ul>
+<p>The NES 2.0 submapper is used to specify the mixing resistor that determines the relative volume of the expansion audio channels against the <a href="../item/apu__apu.html" title="APU">APU</a>'s audio channels:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3"><a href="../item/mapper__ines-mapper-019-submapper-table.html" title="INES Mapper 019/Submapper table">INES Mapper 019 submapper table</a>
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Meaning</th>
+<th>Note
+</th></tr>
+<tr>
+<td>0</td>
+<td>Default</td>
+<td>Expansion sound volume unspecified
+</td></tr>
+<tr>
+<td><i>1</i></td>
+<td><i>Deprecated</i></td>
+<td>Internal 128b RAM is battery backed, no external PRG-RAM is present.
+<p>No expansion sound.
+(Equivalent to submapper 2 with 0 in PRG-NVRAM field.)
+</p>
+</td></tr>
+<tr>
+<td>2</td>
+<td>No expansion sound</td>
+<td>
+</td></tr>
+<tr>
+<td>3</td>
+<td>N163 expansion sound: <b>11.0-13.0 dB</b> louder than NES APU</td>
+<td>
+</td></tr>
+<tr>
+<td>4</td>
+<td>N163 expansion sound: <b>16.0-17.0 dB</b> louder than NES APU</td>
+<td>
+</td></tr>
+<tr>
+<td>5</td>
+<td>N163 expansion sound: <b>18.0-19.5 dB</b> louder than NES APU</td>
+<td>
+</td></tr></tbody></table>
+<p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Game_list">Game list</h2></div>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Name</th>
+<th>Chip</th>
+<th>Battery</th>
+<th>PRG-RAM</th>
+<th>Expansion Audio</th>
+<th>NES 2.0 Submapper
+</th></tr>
+<tr>
+<td><i>Battle Fleet</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Dragon Ninja</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Digital Devil Story: Megami Tensei II</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3
+</td></tr>
+<tr>
+<td><i>Dokuganryuu Masamune</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Erika to Satoru no Yume Bouken</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>5
+</td></tr>
+<tr>
+<td><i>Famista '90</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Final Lap</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>3
+</td></tr>
+<tr>
+<td><i>Hydlide 3: Yami kara no Houmonsha</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Juvei Quest</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Kaijuu Monogatari</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>King of Kings</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>5
+</td></tr>
+<tr>
+<td><i>Mappy Kids</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>5
+</td></tr>
+<tr>
+<td><i>Mindseeker</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Namco Classic</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Namco Classic II</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>3
+</td></tr>
+<tr>
+<td><i>Rolling Thunder</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>4
+</td></tr>
+<tr>
+<td><i>Sangokushi: Chuugen no Hasha</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>5
+</td></tr>
+<tr>
+<td><i>Sangokushi II: Haou no Tairiku</i></td>
+<td>163</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>3
+</td></tr>
+<tr>
+<td><i>Star Wars</i></td>
+<td>129</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>2
+</td></tr>
+<tr>
+<td><i>Youkai Douchuuki</i></td>
+<td>163</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>5
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB PRG RAM bank (optional)</li>
+<li>CPU $8000-$9FFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank</li>
+<li>PPU $2000-$23FF: 1 KiB switchable NT/CHR bank</li>
+<li>PPU $2400-$27FF: 1 KiB switchable NT/CHR bank</li>
+<li>PPU $2800-$2BFF: 1 KiB switchable NT/CHR bank</li>
+<li>PPU $2C00-$2FFF: 1 KiB switchable NT/CHR bank</li></ul>
+<p>The Namco 163/129 have the unusual ability to select CIRAM as a CHR bank page and select CHR-ROM/RAM as nametable bank page.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The Namco 129/163 has 19 registers within $4800-$5FFF and $8000-$FFFF. Each register occupies a range of $800 bytes, so $4800-$4FFF all refers to one register, $5000-$57FF all refers to another register, and so on.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Chip_RAM_Data_Port_($4800-$4FFF,_read/write)"><span id="Chip_RAM_Data_Port_.28.244800-.244FFF.2C_read.2Fwrite.29"></span>Chip RAM Data Port ($4800-$4FFF, read/write)</h3></div>
+<p>See <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163 audio</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Counter_and_IRQ_Enable_($5000-$5FFF,_read/write)"><span id="IRQ_Counter_and_IRQ_Enable_.28.245000-.245FFF.2C_read.2Fwrite.29"></span>IRQ Counter and IRQ Enable ($5000-$5FFF, read/write)</h3></div>
+<pre>Write:
+ $5800-$5FFF   $5000-$57FF
+  7  bit  0     7  bit  0
+  ---- ----     ---- ----
+  EHHH HHHH     LLLL LLLL
+  |||| ||||     |||| ||||
+  |+++-++++-----++++-++++- 15-bit IRQ counter value
+  +----------------------- IRQ enable (0 = disabled, 1 = enabled)
+  
+Read:
+ $5800-$5FFF   $5000-$57FF
+  7  bit  0     7  bit  0
+  ---- ----     ---- ----
+  SHHH HHHH     LLLL LLLL
+  |||| ||||     |||| ||||
+  |+++-++++-----++++-++++- Current value of 15-bit IRQ counter value
+  +----------------------- If $E000.7 = 0: pin 22 read
+                           If $E000.7 = 1: return always 0
+</pre>
+<p>Writing to this register also acknowledges pending IRQs.
+</p><p>Note that the bit 7 of $5800 has completely different meaning when reading. In all commercial boards, pin 22 is wired to GND, therefore this bit always returns 0 regardless of the current value of $E000.7.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="IRQ_Operation">IRQ Operation</h4></div>
+<p>The IRQ is a 15-bit CPU cycle <b>up-counter</b>. $5000 (counter LSB) and $5800 (counter MSB) provide <i>direct</i> access to the counter itself (i.e., this isn't a reload value). Games can read and write to these registers in realtime.
+</p><p>The IRQ counter increments on each CPU cycle while enabled ($5800.7 == 1). Upon reaching $7FFF, an IRQ is asserted and the counter stops.
+</p><p>Writes to $5000 or $5800 will acknowledge any pending IRQs, but <b>not reads</b> from these registers. Scroll/CHR bankswitch splits will frequently fail and cause flickering in games such as <i>Namco Classic II</i> if emulated incorrectly.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_and_NT_Select_($8000-$DFFF,_write)"><span id="CHR_and_NT_Select_.28.248000-.24DFFF.2C_write.29"></span>CHR and NT Select ($8000-$DFFF, write)</h3></div>
+<table class="wikitable">
+<tbody><tr>
+<th>Value CPU writes</th>
+<th>Behavior
+</th></tr>
+<tr>
+<td>$00-$DF</td>
+<td>Always selects 1 KiB page of CHR
+</td></tr>
+<tr>
+<td>$E0-$FF</td>
+<td>In pattern table banks, if the respective bit in $E800 is clear,<br>use the CIRAM (even values for A, odd values for B) otherwise, last $20 banks of CHR
+</td></tr></tbody></table>
+<table class="wikitable">
+<tbody><tr>
+<th>Write to CPU address</th>
+<th>1 KiB PPU bank affected</th>
+<th>Values $E0-$FF denote CIRAM if
+</th></tr>
+<tr>
+<td>$8000-$87FF</td>
+<td>$0000-$03FF</td>
+<td rowspan="4">$E800.6 = 0
+</td></tr>
+<tr>
+<td>$8800-$8FFF</td>
+<td>$0400-$07FF
+</td></tr>
+<tr>
+<td>$9000-$97FF</td>
+<td>$0800-$0BFF
+</td></tr>
+<tr>
+<td>$9800-$9FFF</td>
+<td>$0C00-$0FFF
+</td></tr>
+<tr>
+<td>$A000-$A7FF</td>
+<td>$1000-$13FF</td>
+<td rowspan="4">$E800.7 = 0
+</td></tr>
+<tr>
+<td>$A800-$AFFF</td>
+<td>$1400-$17FF
+</td></tr>
+<tr>
+<td>$B000-$B7FF</td>
+<td>$1800-$1BFF
+</td></tr>
+<tr>
+<td>$B800-$BFFF</td>
+<td>$1C00-$1FFF
+</td></tr>
+<tr style="border-top: 3px solid #AAAAAA;">
+<td>$C000-$C7FF</td>
+<td>$2000-$23FF</td>
+<td rowspan="4"><i>always</i>
+</td></tr>
+<tr>
+<td>$C800-$CFFF</td>
+<td>$2400-$27FF
+</td></tr>
+<tr>
+<td>$D000-$D7FF</td>
+<td>$2800-$2BFF
+</td></tr>
+<tr>
+<td>$D800-$DFFF</td>
+<td>$2C00-$2FFF
+</td></tr></tbody></table>
+<ul><li>Note that PPU $2000-$2FFF can never use the last $20 banks of CHR memory. Specifying $E0-$FF will map CIRAM instead.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="CHR_Memory_Configurations">CHR Memory Configurations</h4></div>
+<p>All commercial-era titles only come with CHR-ROM. There is interest in the homebrew commmunity however in creating cartridges with both CHR-ROM and CHR-RAM. The following configurations are plausible and should be emulated as follows:
+</p>
+<ul><li>Only CHR-ROM: CHR banks $00-$DF (or all if $E800.6-7=1) go to CHR-ROM, and $E0-$FF go to CIRAM (normal commercial-era configuration).</li>
+<li>Only CHR-RAM: CHR banks $00-$DF (or all if $E800.6-7=1) go to CHR-RAM, and $E0-$FF go to CIRAM.</li>
+<li>CHR-ROM of any size, plus up to 32 KiB of CHR-RAM: CHR banks $00-$DF (or all if $E800.6/7=1) go to CHR-ROM, and $E0-$FF go to CHR-RAM.</li>
+<li>CHR-ROM plus more than 32 KiB of CHR-RAM are invalid.</li></ul>
+<p>There is no trivial means, short of manually decoding the CHR output address lines, to distinguish three types of CHR memory, CHR-ROM + CHR-RAM + CIRAM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_1_/_Sound_Control_($E000-$E7FF,_write)"><span id="PRG_Select_1_.2F_Sound_Control_.28.24E000-.24E7FF.2C_write.29"></span>PRG Select 1 / Sound Control ($E000-$E7FF, write)</h3></div>
+<pre>7  bit  0
+---- ----
+AMPP PPPP
+|||| ||||
+||++-++++- Select 8 KiB PRG ROM bank at $8000-$9FFF
+|+-------- Halt audio generation
+|            0: Enable audio generation
+|            1: Halt audio generation
++--------- Pin 22 "direction"
+             0: Input, reading $5800.7 reflects the state of pin 22
+             1: Output, pin 22 always outputs GND 
+</pre>
+<p>If not battery backed, the internal sound RAM powers on in a random state, and similarly the N163 may power on with sound enabled. A short burst of sound due to these random settings may be heard at first power-on, before the game software manages to disable it.
+</p><p>It's currently unknown how exactly the bit 6 of this register silences the audio generation. The internal operation (see <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163 audio</a>) stops and the output becomes 0 (instead of 8 or 15).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_2_/_PPU_Memory_Selection_($E800-$EFFF,_write)"><span id="PRG_Select_2_.2F_PPU_Memory_Selection_.28.24E800-.24EFFF.2C_write.29"></span>PRG Select 2 / PPU Memory Selection ($E800-$EFFF, write)</h3></div>
+<pre>7  bit  0
+---- ----
+HLPP PPPP
+|||| ||||
+||++-++++- Select 8 KiB PRG ROM bank at $A000-$BFFF
+|+-------- PPU memory mapping at $0000-$0FFF
+|            0: Bank values $E0-$FF use CIRAM
+|            1: Bank values $E0-$FF are the last $20 banks of CHR
++--------- PPU memory mapping at $1000-$1FFF
+             0: Bank values $E0-$FF use CIRAM
+             1: Bank values $E0-$FF are the last $20 banks of CHR
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_3_($F000-$F7FF,_write)"><span id="PRG_Select_3_.28.24F000-.24F7FF.2C_write.29"></span>PRG Select 3 ($F000-$F7FF, write)</h3></div>
+<pre>7  bit  0
+---- ----
+CDPP PPPP
+|||| ||||
+||++-++++- Select 8 KiB PRG ROM bank at $C000-$DFFF
+|+-------- Pin 44 output for PPU $2000-$3FFF
++--------- Pin 44 output for PPU $0000-$0FFF
+</pre>
+<p>For PPU $1000-$1FFF, pin 44 always outputs 1.
+</p><p>Writing $3F here (selecting the final bank and disabling both pin 44 bits) replaces the CHR bank outputs with debugging information for the internal audio state, varying according to the state of PPU A10-A12.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Write_Protect_for_External_RAM_and_Chip_RAM_Address_Port_($F800-$FFFF,_write)"><span id="Write_Protect_for_External_RAM_and_Chip_RAM_Address_Port_.28.24F800-.24FFFF.2C_write.29"></span>Write Protect for External RAM and Chip RAM Address Port ($F800-$FFFF, write)</h3></div>
+<pre>7  bit  0
+---- ----
+KKKK DCBA
+|||| ||||
+|||| |||+- 1: Write-protect 2 KiB window of external RAM from $6000-$67FF (0: write enable)
+|||| ||+-- 1: Write-protect 2 KiB window of external RAM from $6800-$6FFF (0: write enable)
+|||| |+--- 1: Write-protect 2 KiB window of external RAM from $7000-$77FF (0: write enable)
+|||| +---- 1: Write-protect 2 KiB window of external RAM from $7800-$7FFF (0: write enable)
+++++------ Additionally the upper nybble must be equal to b0100 to enable writes
+</pre>
+<p>Any value outside of the range $40-$4E will cause all PRG RAM area to be read-only. Only value $40 will enable the PRG RAM at $6000-$7FFF fully.
+</p><p>This register is also used as address port of the ASICs' internal RAM at the same time. See: <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163 audio</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Many older programs incorrectly identify this mapper by the name Namco 106. Some sources use the name Namcot instead of Namco, since this was the name of Namco's console game division from 1984 to 1995.</li>
+<li>The N163 supports 8 KiB of PRG-RAM but also contains 128 bytes of internal memory. If there is a battery, then both will be battery backed. The internal memory is battery backed for several games that have no additional PRG-RAM.</li>
+<li>If it is not battery backed, the internal RAM state will be undefined at power-on<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>.</li>
+<li>The only known difference between the Namco 129 and 163 is the 129's subtly different design of expansion audio. The only known game (Star Wars) using the Namco 129 can also be found in later runs with a Namco 163 ASIC.</li>
+<li>An IC labelled "160" has been found with a copy of <i>Dokuganryuu Masamune</i>: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=248291#p248291">[1]</a></li>
+<li>Many <a href="../item/mapper__ines-mapper-210.html" title="INES Mapper 210">INES Mapper 210</a> games are incorrectly set to Mapper 019.</li>
+<li><i>Dokuganryuu Masamune</i> is often thought as having PRG-RAM. Tests have indicated however that the fourth glob is not SRAM but a <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=7727#p111097">protection circuit for the chip-internal RAM</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://nesdev.org/namco106.txt">Namcot 106</a> by goroh, fix by ZW4 and nori, english translation by nori.</li>
+<li><a rel="nofollow" class="external text" href="https://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information about mapper's initial state is inaccurate.</li>
+<li><a rel="nofollow" class="external text" href="https://siliconprawn.org/map/namco/n163/plgdavid_mz_mit20x/">Decapped N163 die photo</a></li>
+<li><a rel="nofollow" class="external text" href="https://www.qmtpro.com/~nes/chipimages/visualn163/">WIP N163 die trace simulator</a></li></ul>
+<p>All of the below are in Japanese:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://nesdev.org/namco.txt">Namco mapper</a> by goroh</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=77795#77795">Naruko's post to the forum</a></li>
+<li><a rel="nofollow" class="external text" href="https://unagi.sourceforge.jp/cgi-bin/hiki/hiki.cgi?163_namco">Wiki on same</a></li>
+<li><a rel="nofollow" class="external text" href="https://d.hatena.ne.jp/na6ko/20110430/1304099059">Naruko's blog's post on the write protect register at $F800</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=285135">N163 Sound RAM Initialisation Behaviour</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__namcot-163-family-pinout.html">Namcot 163 family pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/mapper__ines-mapper-019-submapper-table.html">INES Mapper 019/Submapper table</a></li>
+<li><a href="../item/mapper__ines-mapper-210.html">INES Mapper 210</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-018.html">≪ 前: INES Mapper 018</a></span><span><a href="../item/mapper__ines-mapper-019-submapper-table.html">次: INES Mapper 019/Submapper table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

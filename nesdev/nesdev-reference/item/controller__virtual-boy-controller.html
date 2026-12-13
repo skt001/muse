@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual Boy controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Virtual Boy controller</div>
+</header>
+<h1>Virtual Boy controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Virtual_Boy_controller">Virtual Boy controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-03-03T13:26:53Z（rev 19189）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Virtual Boy controller</div>
+<h2>説明</h2>
+<p>The Virtual Boy controller has an NES-compatible protocol, and has been used in homebrew games.
+</p>
+<ul><li><i>Spook-O'-Tron</i></li>
+<li><i>Candelabra - Estoscerro</i></li></ul>
+<p>After strobing the controller, the following 16 bits can be read from the data line:
+</p>
+<pre> 0 - Right D-pad Down
+ 1 - Right D-pad Left
+ 2 - Select
+ 3 - Start
+ 4 - Left D-pad Up
+ 5 - Left D-pad Down
+ 6 - Left D-pad Left
+ 7 - Left D-pad Right
+</pre>
+<pre> 8 - Right D-pad Right
+ 9 - Right D-pad Up
+10 - L (rear left trigger)
+11 - R (rear right trigger)
+12 - B
+13 - A
+14 - Always 1
+15 - Battery voltage; 1 = low voltage
+</pre>
+<p>This is very analogous to the <a href="../item/controller__snes-controller.html" title="SNES controller">SNES controller</a>, which reports its 4 face buttons where the VB reports its right d-pad. However, the last 4 bits (B, A, 1, battery) have no correspondence in the SNES controller report. Use this 1 to distinguish the Virtual Boy controller from that controller or a <a href="../item/controller__mouse.html" title="Mouse">mouse</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20190319100353/perfectkiosk.net/stsvb.html#hardwaregamepad">VB Sacred Tech Scroll</a>: Virtual Boy Specifications</li>
+<li><a rel="nofollow" class="external text" href="https://www.planetvb.com/modules/tech/?sec=docs">PlanetVB</a>: Documents</li>
+<li><a rel="nofollow" class="external text" href="https://slydogstudios.org/">Sly Dog Studios</a>: Candelabra - Estoscerro demo available</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=22&amp;t=15677">Forum post</a>: Spook-o'-tron - Virtual Boy Controller Fun</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__snes-controller.html">SNES controller</a></li>
+<li><a href="../item/controller__mouse.html">Mouse</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__top-rider-bike.html">≪ 前: Top Rider Bike</a></span><span><a href="../item/controller__yuxing-mouse.html">次: Yuxing Mouse ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

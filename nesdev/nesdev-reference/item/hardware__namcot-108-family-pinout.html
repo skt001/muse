@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namcot 108 family pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Namcot 108 family pinout</div>
+</header>
+<h1>Namcot 108 family pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Namcot_108_family_pinout">Namcot 108 family pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-11T09:59:18Z（rev 22704）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Namcot 108 family pinout</div>
+<h2>説明</h2>
+<p>Namcot 108, 109, 118, 119: 28-pin shrink PDIP, also Tengen 337001 or MIMIC-1: 28-pin 0.6" PDIP (Canonically <a href="../item/mapper__ines-mapper-206.html" title="INES Mapper 206">mapper 206</a>).
+</p>
+<pre>               .--\/--.
+(f) CPU A14 -&gt; |01  28| -&gt; PRG A15 (r)
+(fr) CPU A0 -&gt; |02  27| -&gt; PRG A14 (r)
+(fr) CPU D5 -&gt; |03  26| &lt;- M2 (f)      
+(fr) CPU D0 -&gt; |04  25| -&gt; PRG A13 (r)
+(fr) CPU D4 -&gt; |05  24| &lt;- CPU A13 (f)
+(fr) CPU D1 -&gt; |06  23| -&gt; PRG A16 (r)
+        Gnd -- |07  22| -&gt; PRG /CE (r)
+(fr) CPU D3 -&gt; |08  21| -- +5V
+(fr) CPU D2 -&gt; |09  20| -&gt; CHR A13 (r)
+(f) /ROMSEL*-&gt; |10  19| -&gt; CHR A11 (r)
+    (f) R/W -&gt; |11  18| -&gt; CHR A10 (r)
+(r) CHR A15 &lt;- |12  17| &lt;- PPU A10 (f)
+(r) CHR A14 &lt;- |13  16| &lt;- PPU A11 (f)
+(r) CHR A12 &lt;- |14  15| &lt;- PPU A12 (f)
+               `------'
+
+10: on the Vs. System daughterboards, this is instead CPU /A15
+</pre>
+<p>No behavioral differences are known between the five different part numbers; <a rel="nofollow" class="external text" href="http://bootgod.dyndns.org:7777/profile.php?id=3247">several</a> <a rel="nofollow" class="external text" href="http://bootgod.dyndns.org:7777/profile.php?id=3185">games</a> were released on the same board with identical code and different mapper ICs.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Functional_Variations">Functional Variations</h2></div>
+<p>Many boards (and thus iNES mappers) redefined parts of the pinout for various extensions, mostly to increase the amount of addressable CHR ROM.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="3446">3446</h4></div>
+<p><a href="../item/mapper__ines-mapper-076.html" title="INES Mapper 076">Mapper 76</a>: Rewires CHR banking to be able to address more total CHR with coarser CHR banks.
+</p>
+<pre>(fr) CPU D2 -&gt; |09  20| -&gt; CHR <b>A14</b> (r)
+(f) /ROMSEL -&gt; |10  19| -&gt; CHR <b>A12</b> (r)
+    (f) R/W -&gt; |11  18| -&gt; CHR <b>A11</b> (r)
+(r) CHR <b>A16</b> &lt;- |12  17| &lt;- PPU <b>A11</b> (f)
+(r) CHR <b>A15</b> &lt;- |13  16| &lt;- PPU <b>A12</b> (f)
+(r) CHR <b>A13</b> &lt;- |14  15| &lt;- <b>+5V</b>
+               `------'
+
+      <b>(f) PPU A10 -&gt; CHR A10 (r)</b>
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="3433,_3443,_3453"><span id="3433.2C_3443.2C_3453"></span>3433, 3443, 3453</h4></div>
+<p>Mappers <a href="../item/mapper__ines-mapper-088.html" title="INES Mapper 088">88</a> and <a href="../item/mapper__ines-mapper-154.html" title="INES Mapper 154">154</a> connect (f) PPU A12 -&gt; CHR A16 (r), skipping the mapper IC altogether.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="3425">3425</h4></div>
+<p><a href="../item/mapper__ines-mapper-095.html" title="INES Mapper 095">Mapper 95</a>: Repurposes CHR A15 to control nametable banking
+</p>
+<pre><b>(f) CIRAM A10</b> &lt;- |12  17| &lt;- PPU A10 (f)
+  (r) CHR A14 &lt;- |13  16| &lt;- PPU A11 (f)
+  (r) CHR A12 &lt;- |14  15| &lt;- PPU A12 (f)
+                 `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Pirate_clones">Pirate clones</h2></div>
+<p>AX-24G, NTDEC8701, NCT1024: 28-pin 0.6" PDIP
+</p>
+<pre>               .--\/--.                                 .--\/--.           
+(r) PRG A13 &lt;- |01  28| &lt;- CPU A14 (f)            M2 -&gt; |01  28| -- +5V    
+(r) PRG A14 &lt;- |02  27| &lt;- CPU A13 (f)           R/W -&gt; |02  27| &lt;- RESET  
+(r) PRG A16 &lt;- |03  26| &lt;- CPU A0 (fr) MODE/CPU A14* -&gt; |03  26| &lt;- CPU D3*
+(r) PRG A15 &lt;- |04  25| -- VCC              CPU A13* -&gt; |04  25| -&gt; CHR A15
+(r) CHR A14 &lt;- |05  24| &lt;- /ROMSEL (f)       CPU D1* -&gt; |05  24| -&gt; CHR A14
+(r) CHR A11 &lt;- |06  23| -&gt; PRG /OE (r)       CPU D0* -&gt; |06  23| -&gt; CHR A13
+(r) CHR A13 &lt;- |07  22| &lt;- M2 (f)            /ROMSEL -&gt; |07  22| -&gt; CHR A12
+(r) CHR A12 &lt;- |08  21| &lt;- R/W (f)           CPU D4* -&gt; |08  21| -&gt; CHR A11
+(fr) CPU D2 -&gt; |09  20| &lt;- CPU-D0 (fr)        CPU A0 -&gt; |09  20| -&gt; CHR A10
+(fr) CPU D3 -&gt; |10  19| &lt;- CPU-D5 (fr)       PRG A16 &lt;- |10  19| &lt;- CPU D5*
+(fr) CPU D1 -&gt; |11  18| &lt;- CPU-D4 (fr)       PRG A15 &lt;- |11  18| &lt;- PPU A12
+        Gnd -- |12  17| &lt;- PPU-A12 (f)       PRG A14 &lt;- |12  17| &lt;- PPU A11
+(r) CHR A15 &lt;- |13  16| &lt;- PPU-A11 (f)       PRG A13 &lt;- |13  16| &lt;- PPU A10
+(r) CHR A10 &lt;- |14  15| &lt;- PPU-A10 (f)           GND -- |14  15| &lt;- CPU D2*
+               `------'                                 `------'           
+       AX-24G, NTDEC8701, AX5604P                        KS 204		
+
+
+               .-----v----.
+     CPU D2 -&gt; | 01    28 | -- VCC
+     CPU D1 -&gt; | 02    27 | &lt;- CPU D3
+     CPU D0 -&gt; | 03    26 | &lt;- CPU D4
+     CPU M2 -&gt; | 04    25 | &lt;- CPU D5
+CPU /ROMSEL -&gt; | 05    24 | &lt;- PPU A11
+     CPU A0 -&gt; | 06    23 | &lt;- PPU A12
+    CPU R/W -&gt; | 07    22 | &lt;- PPU A10
+    CHR A10 &lt;- | 08    21 | -&gt; CHR A13
+    CHR A11 &lt;- | 09    20 | -&gt; CHR A14
+    CHR A12 &lt;- | 10    19 | -&gt; CHR A15
+    CHR A13 &lt;- | 11    18 | &lt;- CPU A14
+    PRG A13 &lt;- | 12    17 | -&gt; PRG A17
+    PRG A14 &lt;- | 13    16 | -&gt; PRG A16
+        GND -- | 14    15 | -&gt; PRG A15
+               `----------`
+                 NCT1024 <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=26046">[1]</a>
+</pre>
+<p>KS204:
+</p>
+<ul><li>MODE: If pin 3 is low on a falling edge of RESET, it operates in N108 mode. If it's high, or before the first falling edge of RESET, it operates in VRC2 mode. <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=243166#p243166">[2]</a></li>
+<li>Pins marked with * change behavior in VRC2 mode</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Functional_variations_2">Functional variations</h3></div>
+<div class="mw-heading mw-heading4"><h4 id="KS7037">KS7037</h4></div>
+<p><a href="../item/mapper__nes-2-0-mapper-307.html" title="NES 2.0 Mapper 307">Mapper 307</a> (UNIF "KS7037"): repurpose CHR banking for nametable control. Moves second switchable bank.
+</p>
+<pre>             .--\/--.           
+       M2 -&gt; |01  28| -- +5V    
+      R/W -&gt; |02  27| &lt;- RESET  
+  CPU <b>A13</b> -&gt; |03  26| &lt;- CPU D3
+  CPU <b>A14</b> -&gt; |04  25| -&gt; <b>n/c</b>
+   CPU D1 -&gt; |05  24| -&gt; <b>n/c</b>
+   CPU D0 -&gt; |06  23| -&gt; <b>n/c</b>
+  /ROMSEL -&gt; |07  22| -&gt; <b>n/c</b>
+   CPU D4 -&gt; |08  21| -&gt; <b>n/c</b>
+   CPU A0 -&gt; |09  20| -&gt; <b>CIRAM A10</b>
+ PRG A16* &lt;- |10  19| &lt;- CPU D5
+  PRG A15 &lt;- |11  18| &lt;- <b>+5V</b>
+  PRG A14 &lt;- |12  17| &lt;- PPU A11
+  PRG A13 &lt;- |13  16| &lt;- PPU A10
+      GND -- |14  15| &lt;- CPU D2
+             `------'           
+              KS 204
+</pre>
+<p>External hardware further modifies the exact memory map.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Sachen_3009">Sachen 3009</h4></div>
+<p>Redundant variation of <a href="../item/mapper__ines-mapper-133.html" title="INES Mapper 133">mapper 133</a>: obfuscatory GNROM-style banking.
+</p>
+<pre>               .--\/--.                
+        <b>n/c</b> &lt;- |01  28| &lt;- CPU A14 (f) 
+        <b>n/c</b> &lt;- |02  27| &lt;- CPU A13 (f) 
+        <b>n/c</b> &lt;- |03  26| &lt;- CPU A0 (fr) 
+        <b>n/c</b> &lt;- |04  25| -- VCC         
+ <b>feedback#1</b> &lt;- |05  24| &lt;- /ROMSEL (f) 
+(r) <b>PRG A15</b> &lt;- |06  23| -&gt; PRG /OE (r) 
+(r) CHR <b>A14</b> &lt;- |07  22| &lt;- M2 (f)      
+(r) CHR <b>A13</b> &lt;- |08  21| &lt;- R/W (f)     
+(fr) CPU <b>D0</b> -&gt; |09  20| &lt;- CPU <b>D3</b> (fr) 
+(fr) CPU <b>D1</b> -&gt; |10  19| &lt;- CPU <b>D4</b> (fr) 
+(fr) CPU <b>D2</b> -&gt; |11  18| &lt;- CPU <b>D5</b> (fr) 
+        Gnd -- |12  17| &lt;- <b>Vcc</b>
+ <b>feedback#2</b> &lt;- |13  16| &lt;- <b>feedback#2</b>
+        <b>n/c</b> &lt;- |14  15| &lt;- <b>feedback#1</b>
+               `------'                
+                AX-24G
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sources">Sources</h2></div>
+<ul><li>AX-24G or NTDEC8701 [<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=210278#p210278">BBS</a>]</li>
+<li>KS 204 [<a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19251">BBS</a>]</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-206.html">INES Mapper 206</a></li>
+<li><a href="../item/mapper__ines-mapper-076.html">INES Mapper 076</a></li>
+<li><a href="../item/mapper__ines-mapper-088.html">INES Mapper 088</a></li>
+<li><a href="../item/mapper__ines-mapper-154.html">INES Mapper 154</a></li>
+<li><a href="../item/mapper__ines-mapper-095.html">INES Mapper 095</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-307.html">NES 2.0 Mapper 307</a></li>
+<li><a href="../item/mapper__ines-mapper-133.html">INES Mapper 133</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__ntdec8801-pinout.html">≪ 前: NTDEC8801 pinout</a></span><span><a href="../item/hardware__namcot-163-family-pinout.html">次: Namcot 163 family pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

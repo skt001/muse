@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Computer Network Adapter | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Family Computer Network Adapter</div>
+</header>
+<h1>Family Computer Network Adapter <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Family_Computer_Network_Adapter">Family Computer Network Adapter</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-22T08:14:37Z（rev 23764）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Family Computer Network Adapter</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Family Computer Network Adapter</a> (HVC-035) is an unreleased Famicom modem used with the <a href="../item/mapper__family-computer-disk-system.html" title="Family Computer Disk System">Family Computer Disk System</a> via the RAM adapter's <a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">expansion port</a>. A controller similar to the <a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network Controller</a> attaches directly to the adapter, and like the later-released <a href="../item/mapper__family-computer-network-system.html" class="mw-redirect" title="Famicom Network System">Famicom Network System</a>, the adapter provides kanji graphics for use by software. A speaker is also built in to the unit.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<p>The adapter uses the <a href="../item/hardware__fds-expansion-port-pinout.html" title="FDS expansion port pinout">FDS expansion port</a>, which is mapped to the low 7 bits of $4026 for writes and $4033 for reads. These bits are bidirectional and each side can pull them low. As such, to be able to receive data on a bit, the console must have first set that bit.
+</p>
+<pre>6 bit  0
+--- ----
+PDC ARWK
+||| ||||
+||| |||+- Kanji/controller data
+||| ||+-- Kanji index write clock, and
+||| ||    Kanji/controller read selector (0 = kanji, 1 = controller)
+||| |+--- Kanji/controller read clock
+||| +---- Adapter ready for packet transfer (0 = ready), and
+|||       Adapter packet transfer clock
+||+------ Console ready for packet transfer (0 = ready), and
+||        Console packet transfer clock
+|+------- Packet data
++-------- Packet available (0 = available)
+</pre>
+<p>Note below that all bits modified in the same step should be written in a single write.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Kanji_graphics">Kanji graphics</h3></div>
+<p>The adapter provides 4096 16x16 1-bit-per-pixel characters, presumed to be mostly kanji. The console writes a 12-bit index to the adapter and then reads the corresponding 32-byte character back. The tile order of the returned graphics is top left, bottom left, top right, bottom right.
+</p><p>To write the kanji index:
+</p>
+<ol><li>Set bit 2 and clear bit 1.</li>
+<li>Write index bit (low bit first) to bit 0.</li>
+<li>Set bit 1.</li>
+<li>Clear bit 1.</li>
+<li>Repeat from step 2 until 12-bit index is written.</li></ol>
+<p>To read the kanji data:
+</p>
+<ol><li>(Bit 2 should be set and bit 1 should be clear from writing the index.)</li>
+<li>Set bit 0.</li>
+<li>Clear bit 2.</li>
+<li>Read data bit (low bit first) from bit 0.</li>
+<li>Set bit 2.</li>
+<li>Repeat from step 3 until 32-byte data is read.</li></ol>
+<p>Available software converts Shift-JIS characters in the ranges $8000-9FFF and $E000-EBFF to adapter indices. Based on the resulting mapping, it appears the first half (128 KB) of the <a href="../item/mapper__family-computer-network-system.html#LH5323M1_Kanji_Graphic_ROM" class="mw-redirect" title="Famicom Network System">Network System's kanji ROM</a> is compatible.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Controller">Controller</h3></div>
+<p>The adapter uses a 23-button controller with a D-pad and keypad. Though its appearance and layout are similar to the <a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network Controller</a>, this controller differs in that it connects directly to the adapter and has a unique report.
+</p><p>To read the controller:
+</p>
+<ol><li>Set bit 2, clear bit 1, and set bit 0.</li>
+<li>Set bit 1.</li>
+<li>Clear bit 2.</li>
+<li>Read data bit from bit 0.</li>
+<li>Set bit 2.</li>
+<li>Repeat from step 3 until 24-bit report is read.</li></ol>
+<div class="mw-heading mw-heading4"><h4 id="Layout">Layout</h4></div>
+<pre>.------------------------------------------.
+| [&lt;]   [&gt;]  [1] [2] [3] [*] [C]   [END]   |
+|PREV _ NEXT                               |----------/////
+|   _| |_    [4] [5] [6] [#] [.]   [TOC]   |
+|  |_   _|                                 |
+|    |_|     [7] [8] [9] [  0  ]  [EXEC ]  |
+'------------------------------------------'
+</pre>
+<p>The controller's layout approximately matches that of the <a href="../item/controller__famicom-network-controller.html" title="Famicom Network Controller">Famicom Network Controller</a>, but it does not name A, B, select, or start buttons, and its equivalent of the B and A buttons are stacked vertically rather than horizontally. The button names are otherwise the same. The buttons themselves are square with raised round centers rather than simply being round. The cable enters the controller on the right side and is coiled, like that of a telephone handset. When not in use, the controller is stored face down in a recessed region on the front of the Network Adapter. The controller connects directly to the Network Adapter and can be detached, but nothing is known about its connector.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Report">Report</h4></div>
+<pre> 0 - 前ページ (Previous page)
+ 1 - 次ページ (Next page)
+ 2 - 1
+ 3 - 2
+ 4 - 3
+ 5 - *
+ 6 - C
+ 7 - 通信終了 (End communication)
+ 8 - Up
+ 9 - Right
+10 - 4
+11 - 5
+12 - 6
+13 - #
+14 - .
+15 - 目次 (Table of contents)
+16 - Left
+17 - Down
+18 - 7
+19 - 8
+20 - 9
+21 - 0
+22 - 実行 (Execute)
+23 - (Always 0)
+</pre>
+<p>The bit order appears to reflect the physical layout of the controller and is not compatible with the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>. It is not known what is returned after 24 reads. Available software nullifies the input if 2 or more buttons are down unless just D-pad directions are down.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Packets">Packets</h3></div>
+<p>A bidirectional interface is used to transfer packets between the console and adapter. These packets are terminated when byte value $1F is seen. The console software transfers in batches of up to 20 bytes at a time and picks up where it left off the next frame, as necessary. The format and functionality of these packets is not understood.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Send">Send</h4></div>
+<p>To send a packet to the adapter:
+</p>
+<ol><li>Verify bit 6 and bit 3 are set. If not, receive the pending packet, instead.</li>
+<li>Clear bit 4.</li>
+<li>Verify bit 6 and bit 3 are set. If not, set bit 4 and receive the pending packet, instead.</li>
+<li>Clear bit 6.</li>
+<li>Wait for bit 3 to toggle.
+<ul><li>If toggle does not occur soon enough, fail.</li></ul></li>
+<li>Toggle bit 4 and write data bit (low bit first) to bit 5.</li>
+<li>Repeat from step 5 until the last byte sent had value $1F.</li>
+<li>Wait for bit 3 to become clear.
+<ul><li>If clear does not occur soon enough, fail.</li></ul></li>
+<li>Set bit 6, set bit 5, and set bit 4.</li>
+<li>Wait for bit 3 to become set.
+<ul><li>If set does not occur soon enough, fail.</li></ul></li></ol>
+<p>If the send fails:
+</p>
+<ol><li>Set bit 6, set bit 5, and set bit 4.</li></ol>
+<div class="mw-heading mw-heading4"><h4 id="Receive">Receive</h4></div>
+<p>If bit 6 and bit 4 are both 0, the adapter is ready to send a packet. To receive a packet from the adapter:
+</p>
+<ol><li>Clear bit 4.</li>
+<li>Wait for bit 3 to toggle.
+<ul><li>If bit 6 becomes set while waiting, fail.</li>
+<li>If toggle does not occur soon enough, fail.</li></ul></li>
+<li>Read data bit (low bit first) from bit 5.</li>
+<li>Toggle bit 4.</li>
+<li>Repeat from step 2 until the last byte received had value $1F.</li>
+<li>Wait for bit 6 and bit 3 to be set.
+<ul><li>If both bits do not set soon enough, fail.</li></ul></li>
+<li>Set bit 4.</li></ol>
+<p>If the receive fails:
+</p>
+<ol><li>Set bit 4.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<dl><dd><ul><li><a rel="nofollow" class="external text" href="https://bigafrodogg.hatenablog.com/entry/2020/05/11/064428">BigAfroDogg's blog post with FCNA images</a></li></ul></dd></dl>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/hardware__fds-expansion-port-pinout.html">FDS expansion port pinout</a></li>
+<li><a href="../item/controller__famicom-network-controller.html">Famicom Network Controller</a></li>
+<li><a href="../item/mapper__family-computer-network-system.html">Family Computer Network System</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__family-computer.html">≪ 前: Family Computer</a></span><span><a href="../item/misc__fixed-bit-length-encoding.html">次: Fixed Bit Length Encoding ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

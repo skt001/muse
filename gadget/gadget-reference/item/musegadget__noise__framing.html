@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.noise.framing | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.noise.framing</div>
+</header>
+<h1>musegadget.noise.framing <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/noise/framing.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.noise.framing</div>
+<h2>説明</h2>
+<p class="none-note">この項目に、付随する説明コメントや docstring は出典ファイルにありません。定義そのものが意味の根拠です。</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>MAX_CHUNK_PAYLOAD</code></td><td><code>MAX_CHUNK_PAYLOAD = 65489</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_PENDING_ASSEMBLIES</code></td><td><code>MAX_PENDING_ASSEMBLIES = 16</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_TOTAL_CHUNKS</code></td><td><code>MAX_TOTAL_CHUNKS = 256</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_ASSEMBLY_BYTES</code></td><td><code>MAX_ASSEMBLY_BYTES = 16 * 1024 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ASSEMBLY_TTL_SECONDS</code></td><td><code>ASSEMBLY_TTL_SECONDS = 60</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>NoiseTransportFrame</code></td><td><code>class NoiseTransportFrame</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_noise_frame</code></td><td><code>encode_noise_frameframe: NoiseTransportFrame -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_noise_frame</code></td><td><code>decode_noise_framedata: bytes -&gt; NoiseTransportFrame</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_noise_frames</code></td><td><code>encode_noise_framesdata: bytes, chunk_id: Optional[int]=None -&gt; list</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>NoiseFrameDecoder</code></td><td><code>class NoiseFrameDecoder</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__noise__envelope.html">≪ 前: musegadget.noise.envelope</a></span><span><a href="../item/musegadget__noise__noise_xx.html">次: musegadget.noise.noise_xx ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

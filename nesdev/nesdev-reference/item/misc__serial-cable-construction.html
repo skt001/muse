@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serial Cable Construction | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Serial Cable Construction</div>
+</header>
+<h1>Serial Cable Construction <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Serial_Cable_Construction">Serial Cable Construction</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2014-01-19T04:06:02Z（rev 11174）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 3 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Serial Cable Construction</div>
+<h2>説明</h2>
+<p>This page describes how to construct a serial cable for connecting a NES/Famicom to a PC. See <a href="../item/misc__serial-cable-specification.html" title="Serial Cable Specification">Serial Cable Specification</a> for more about pin assignments and rationale.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Overview">Overview</h1></div>
+<p>RS-232 serial communication uses +12 and -12V signals, while the NES/Famicom console uses +5V and 0V, commonly referred to as TTL. Connecting RS-232 directly would damage the console, so the RS-232 levels must be translated to/from TTL. RS-232 is also inverted from normal, so a converter inverts the signals as well. Thus, a converter translates +12V to/from 0V, and -12V to/from +5V. There are a few ways to do this conversion, described below. There are also a few ways to connect the converted signals to the NES/Famicom consoles, described separately. A cable is a combination of a conversion method and connection method, so there are even more possibilities.
+</p><p>RS-232 signals are named TxD, RxD, CTS, and GND. Inverted TTL-level signals are named TX, RX, /CTS, GND, and +5V. The NES should <i>never</i> be connected directly to any RS-232 signals, except GND.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="RS-232-TTL_level_conversion">RS-232-TTL level conversion</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="FTDI_TTL-232R">FTDI TTL-232R</h2></div>
+<p>The FTDI TTL-232R cable plugs into a USB port on almost any computer and provides the necessary TTL signals for the NES. This cable is by far the simplest to use and has high-quality drivers for modern operating systems (Windows, OS X, Linux). It is well worth its cost. You'll also need a male header, 0.1 inch spacing, with 5 pins in a row (if more, you can cut off the extras). Cutting and stripping the wires is not recommended, because you might want to use the FTDI cable for other devices which have a header connector as well, like the popular Arduino microcontroller boards.
+</p><p><i>Do not</i> connect the red or green wires to anything. Also, <i>avoid</i> the TTL-232R-3V3 cable which uses 3.3V signals and will not work with the NES.
+</p>
+<pre>      ___
+     | _ |
+ GND ||_|| Black
+/CTS ||_|| Brown
+     ||_|| Red
+  TX ||_|| Orange
+  RX ||_|| Yellow
+     |'_'| Green
+     |___|
+ FTDI TTL-232R
+</pre>
+<p>TODO: mention the cheaper PL2303-based cables, even though they are nearly identical, just different wire colors.
+</p><p>TODO: mention 1K resistor between TX and NES to reduce current when NES is off but serial is plugged into USB.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MAX232">MAX232</h2></div>
+<p>The MAX232 level converter chip internally generates the RS-232 +/-12V, ensuring compatibility with any serial port. Pay close attention to the counter-intuitive capacitor polarities. If possible, also connect pins 1, 4, and 6 of the RS-232 connector together, which helps the PC determine that something is connected.
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:MAX232_RS-232-TTL_schematic">File:MAX232 RS-232-TTL schematic</a>]</p></span>
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Quantity</th>
+<th>Part</th>
+<th>Comments
+</th></tr>
+<tr>
+<td>1</td>
+<td>MAX232</td>
+<td>Could use variations, like MAX232A etc. See [<a rel="nofollow" class="external text" href="http://www.maxim-ic.com/datasheet/index.mvp/id/1798">| datasheet</a>]
+</td></tr>
+<tr>
+<td>5</td>
+<td>1 μF 16V or greater capacitor</td>
+<td>Polarized electrolytic or tantalum
+</td></tr></tbody></table>
+<pre>GND     TxD   RxD
+.-------------------.
+\ 5   4   3   2   1 /
+ \                 /
+  \ o   8   o   6 /
+   `-------------'
+       CTS
+
+9-pin RS-232 cable (female)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Cheap">Cheap</h2></div>
+<p>Two transistor-based inverters convert well enough to work with many current serial ports.
+</p><p>For a one-way PC to NES cable, construct an inverter that converts -12V to +5V and +12V to 0V (left-hand schematic). A diode prevents a -12V input from exceeding the transistor's reverse breakdown voltage, which would damage the transistor over time (note diode's orientation).  If possible, also connect pins 1, 4, and 6 of the RS-232 connector together, which helps the PC determine that something is connected.
+</p><p>For a two-way cable that allows NES to PC as well, additionally construct a second inverter on the NES output (right-hand schematic). While this only goes down to 0V instead of -12V, it works with many modern serial ports. This has worked on everything I've tried so far, including a few PL2303-based USB serial adaptors, and the built-in serial port on a Dell PC. It's only the NES to PC direction that doesn't follow the spec exactly; PC to NES will work with all serial ports.
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:RS-232_to_TTL_schematic">File:RS-232 to TTL schematic</a>]</p></span>
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:TTL_to_RS-232_schematic">File:TTL to RS-232 schematic</a>]</p></span>
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Quantity</th>
+<th>Part</th>
+<th>Comments
+</th></tr>
+<tr>
+<td>2</td>
+<td>2N3904 transistor</td>
+<td>Any general-purpose NPN transistor will do, like the 2N2222, etc.
+</td></tr>
+<tr>
+<td>2</td>
+<td>1k resistor</td>
+<td>1/4 or 1/8 watt, brown-black-red
+</td></tr>
+<tr>
+<td>2</td>
+<td>4k7 resistor</td>
+<td>1/4 or 1/8 watt, yellow-violet-red
+</td></tr>
+<tr>
+<td>1</td>
+<td>1N914 diode</td>
+<td>Other small-signal silicon diode will also work, like the 1N4148, etc.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading1"><h1 id="Connection_to_NES/Famicom"><span id="Connection_to_NES.2FFamicom"></span>Connection to NES/Famicom</h1></div>
+<p>The TTL signals from one of the above circuits can be connected to the NES via a controller cable, or the NES/Famicom via the expansion port. For clarity, unused pins are not numbered or labeled.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="NES_controller_cable">NES controller cable</h2></div>
+<p>The simplest method of connecting to a NES is through a normal controller cable. Colors are for standard NES controller cable, not third-party cables. Verify pin connections if possible.
+</p>
+<pre>              _
+             /1| GND (brown)
+(white) +5V |5.| 
+            |.3| RX and /CTS (orange)
+            |.4| TX (yellow)
+            '--'
+      NES controller cable
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Famicom_expansion_cable">Famicom expansion cable</h2></div>
+<p>The expansion port is the only way to connect on the Famicom. If desired, an external controller can still be connected at the same time as serial, as serial uses D4. A Neo-Geo controller extension cable can be used, as it has the same connector. A PC joystick connector <i>will not work</i>, due to having insufficient depth.
+</p>
+<pre>                   TX         GND
+-----------------------------------
+\  o   o   o   o   4   o   o   1  /
+ \                               /
+  \  15  o   o  12   o   o   o  /
+   `---------------------------'
+    +5V      RX &amp; /CTS  
+
+Famicom female expansion cable
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="NES_expansion_port">NES expansion port</h2></div>
+<p>Connecting to the expansion port avoids disruption of the second controller entirely, but connectors are hard to find, if they exist at all. Another option is to solder directly to the circuit board, and put the serial circuit inside the NES.
+</p>
+<pre>          ------- 
+         |  ___  | 
+     +5V | 1  48 | +5V
+     GND | 2  47 | GND
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [  43 | RX &amp; /CTS
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+(back)   | [   ] |   (front of NES)
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+      TX | 20  ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         | [   ] |
+         |  ---  |
+          -------
+NES expansion port on bottom of console
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__serial-cable-specification.html">Serial Cable Specification</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__serial-bootloader.html">≪ 前: Serial Bootloader</a></span><span><a href="../item/misc__serial-cable-routines.html">次: Serial Cable Routines ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

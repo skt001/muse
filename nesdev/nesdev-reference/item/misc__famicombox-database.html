@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FamicomBox database | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ FamicomBox database</div>
+</header>
+<h1>FamicomBox database <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FamicomBox_database">FamicomBox database</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-10T12:30:59Z（rev 24087）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FamicomBox database</div>
+<h2>説明</h2>
+<p>The FamicomBox menu cartridge contains a database of game checksums for games that do not have a <a href="../item/fileformat__nintendo-header.html" title="Nintendo header">Nintendo header</a>, allowing them to be detected by the menu software as valid (assuming they have a matching 3198 CIC) and displayed in the menu with an appropriate title. This enabled some games in this list to be released without any modification to the ROM, which could be expensive and invasive.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Format">Format</h2></div>
+<p>Each entry is 32 bytes long:
+</p>
+<ul><li><b>$00-$01</b> : Full PRG checksum. Big-endian sum of the largest region detected to contain unique data ($E000-$FFFF, $C000-$FFFF, or $8000-$FFFF).</li>
+<li><b>$02 </b> : Title length - 1 (1-15 = 2-16 bytes).</li>
+<li><b>$03-$12</b> : Title of the game, in ASCII, left-justified. Normally padded with spaces ($20).</li>
+<li><b>$13-$1C</b> : Padding. These are always padded in valid entries with spaces ($20).</li>
+<li><b>$1D-$1E</b> : Upper PRG checksum. If present, big-endian sum of $E000-$FFFF if that is the largest region with unique data, or of $C000-$FFFF otherwise. This allows just the upper half of the unique data to be checked, which can work around collisions or unreliable mapper power-on state.</li>
+<li><b>$1F</b> : Upper PRG checksum present (0 = present).</li></ul>
+<p>Invalid entries are filled with $FF.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Lookup_algorithm">Lookup algorithm</h2></div>
+<p>The FamicomBox software only falls back on a database lookup if it does not find a valid <a href="../item/fileformat__nintendo-header.html" title="Nintendo header">Nintendo header</a> at $FFE0-$FFF9 in the CPU address space. To generate a database checksum, it does the following steps:
+</p>
+<ol style="list-style-type:number">
+  <li>$00 is written to the first address containing $00 that it finds starting at $8000; this configures some mappers, such as UNROM and GNROM, to use bank 0. If there is no $00 value in $8000-$FFFF, address $0000 is harmlessly read then written.</li>
+  <li>Two checksums are produced: a "full-checksum" that includes all of the unique data and an "upper-checksum" that sums only $E000-$FFFF if that is the largest region with unique data or $C000-$FFFF otherwise.
+  <ol style="list-style-type:lower-alpha">
+    <li>First, it sums $C000-$DFFF for the full-checksum and $E000-$FFFF for the upper-checksum. While summing, each byte of the two regions is compared. If the regions are byte-for-byte identical, checksumming is complete and both checksums contain the sum of $E000-$FFFF.</li>
+    <li>Otherwise, it sums $8000-$BFFF for the full-checksum and $C000-$FFFF for the upper-checksum. If the regions are byte-for-byte identical, checksumming is complete and both checksums contain the sum of $C000-$FFFF.</li>
+    <li>Otherwise, it combines the full- and upper-checksums and stores the result as the full-checksum. The full-checksum contains the sum of $8000-$FFFF and the upper-checksum contains the sum of $C000-$FFFF.</li>
+  </ol></li>
+  <li>If the full-checksum is $FFFF, the database search is skipped and the cartridge is marked as valid with no title, and the process is complete.</li>
+  <li>The database is searched from the beginning ($A000).</li>
+  <ol style="list-style-type:lower-alpha">
+    <li>If byte $1F of the database entry is 0, bytes $1D-$1E are compared against the upper-checksum. If they match, the cart is valid and we use this entry for the title. If the low bytes differ, this database entry is skipped. If only the high byte differs, or if byte $1F isn't 0, it continues on to the full-checksum.</li>
+    <li>Bytes $00-$01 are compared against the full-checksum. If they match, the cart is valid and we use this entry for the title. Otherwise, we advance to the next entry.</li>
+    <li>If we advanced to $C000, the cart is not valid.</li>
+  </ol>
+</ol>
+<div class="mw-heading mw-heading2"><h2 id="Entries">Entries</h2></div>
+<p>The default sorting for this table is the order they appear in the database. Said ordering appears to consist of two blocks - one block for later game revisions and another block for earlier revisions, roughly in release date order. First-party titles in particular follow the exact release order<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> - the launch titles <i>Donkey Kong</i>, <i>Donkey Kong Jr.</i>, and <i>Popeye</i> are the first in each block.
+</p><p>There are empty entries with checksum $FFFF, which are noted as such. There are 82 more empty entries beyond "BABEL", the last valid entry, which are omitted from the table for brevity.
+</p>
+<table class="wikitable sortable">
+
+<tbody><tr>
+<th rowspan="2">Title</th>
+<th colspan="2">Checksum</th>
+<th rowspan="2">Game version</th>
+<th rowspan="2">Notes
+</th></tr>
+<tr>
+<th>Full</th>
+<th>Upper
+</th></tr>
+<tr>
+<td>DONKEY KONG
+</td>
+<td><span data-sort-value="4356">$1104</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong (World) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DONKEY KONG JR.
+</td>
+<td><span data-sort-value="63868">$F97C</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong Jr. (World) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>POPEYE
+</td>
+<td><span data-sort-value="12161">$2F81</span>
+</td>
+<td>
+</td>
+<td>Popeye (World) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MARIO BROS.
+</td>
+<td><span data-sort-value="43697">$AAB1</span>
+</td>
+<td>
+</td>
+<td>Mario Bros. (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MAH-JONG
+</td>
+<td><span data-sort-value="58112">$E300</span>
+</td>
+<td>
+</td>
+<td>Mahjong (Japan) (Rev 1), Mahjong (Japan) (Rev 2)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>GOMOKU-NARABE
+</td>
+<td><span data-sort-value="42315">$A54B</span>
+</td>
+<td>
+</td>
+<td>Gomoku Narabe (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SANSUU ASOBI
+</td>
+<td><span data-sort-value="687">$02AF</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong Jr. no Sansuu Asobi (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>EIGO ASOBI
+</td>
+<td><span data-sort-value="25307">$62DB</span>
+</td>
+<td>
+</td>
+<td>Popeye no Eigo Asobi (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BASEBALL
+</td>
+<td><span data-sort-value="30610">$7792</span>
+</td>
+<td>
+</td>
+<td>Baseball (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PINBALL
+</td>
+<td><span data-sort-value="27398">$6B06</span>
+</td>
+<td>
+</td>
+<td>Pinball (Japan, USA)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>TENNIS
+</td>
+<td><span data-sort-value="1898">$076A</span>
+</td>
+<td>
+</td>
+<td>Tennis (Japan, USA)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>WILD GUNMAN
+</td>
+<td><span data-sort-value="6019">$1783</span>
+</td>
+<td>
+</td>
+<td>Wild Gunman (World) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DUCK HUNT
+</td>
+<td><span data-sort-value="33377">$8261</span>
+</td>
+<td>
+</td>
+<td>Duck Hunt (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>GOLF
+</td>
+<td><span data-sort-value="44920">$AF78</span>
+</td>
+<td>
+</td>
+<td>Golf (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HOGAN'S ALLEY
+</td>
+<td><span data-sort-value="59466">$E84A</span>
+</td>
+<td>
+</td>
+<td>Hogan's Alley (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DONKEY KONG 3
+</td>
+<td><span data-sort-value="35935">$8C5F</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong 3 (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NUTS &amp; MILK
+</td>
+<td><span data-sort-value="40974">$A00E</span>
+</td>
+<td>
+</td>
+<td>Nuts &amp; Milk (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>LODE RUNNER
+</td>
+<td><span data-sort-value="25607">$6407</span>
+</td>
+<td>
+</td>
+<td>Lode Runner (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DEVIL WORLD
+</td>
+<td><span data-sort-value="2074">$081A</span>
+</td>
+<td>
+</td>
+<td>Devil World (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>YONIN-UCHI
+</td>
+<td><span data-sort-value="3457">$0D81</span>
+</td>
+<td>
+</td>
+<td>4 Nin Uchi Mahjong (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>F1 RACE
+</td>
+<td><span data-sort-value="37698">$9342</span>
+</td>
+<td>
+</td>
+<td>F1 Race (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>URBAN CHAMPION
+</td>
+<td><span data-sort-value="64316">$FB3C</span>
+</td>
+<td>
+</td>
+<td>Urban Champion (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CLU CLU LAND
+</td>
+<td><span data-sort-value="48010">$BB8A</span>
+</td>
+<td>
+</td>
+<td>Clu Clu Land (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>EXCITEBIKE
+</td>
+<td><span data-sort-value="42656">$A6A0</span>
+</td>
+<td>
+</td>
+<td>Excitebike (Japan, USA)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BALOON FIGHT
+</td>
+<td><span data-sort-value="48633">$BDF9</span>
+</td>
+<td>
+</td>
+<td>Balloon Fight (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ICE CLIMBER
+</td>
+<td><span data-sort-value="59152">$E710</span>
+</td>
+<td>
+</td>
+<td>Ice Climber (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BUNGELING BAY
+</td>
+<td><span data-sort-value="35996">$8C9C</span>
+</td>
+<td>
+</td>
+<td>Raid on Bungeling Bay (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CHAMPIONSHIP
+</td>
+<td><span data-sort-value="13955">$3683</span>
+</td>
+<td>
+</td>
+<td>Championship Lode Runner (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SOCCER
+</td>
+<td><span data-sort-value="64775">$FD07</span>
+</td>
+<td>
+</td>
+<td>Soccer (Japan, USA)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>FLAPPY
+</td>
+<td><span data-sort-value="14345">$3809</span>
+</td>
+<td>
+</td>
+<td>Flappy (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>STAR FORCE
+</td>
+<td><span data-sort-value="23508">$5BD4</span>
+</td>
+<td>
+</td>
+<td>Star Force (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>WRECKING CREW
+</td>
+<td><span data-sort-value="26933">$6935</span>
+</td>
+<td>
+</td>
+<td>Wrecking Crew (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SPARTAN X
+</td>
+<td><span data-sort-value="17008">$4270</span>
+</td>
+<td>
+</td>
+<td>Spartan X (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DOOR DOOR
+</td>
+<td><span data-sort-value="16670">$411E</span>
+</td>
+<td>
+</td>
+<td>Door Door (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ASTRO-ROBO SASA
+</td>
+<td><span data-sort-value="51556">$C964</span>
+</td>
+<td>
+</td>
+<td>Astro Robo Sasa (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>GEIMO
+</td>
+<td><span data-sort-value="42814">$A73E</span>
+</td>
+<td>
+</td>
+<td>Geimos (Japan)
+</td>
+<td>The title data contains "GEIMOS", but the title length is off by 1
+</td></tr>
+<tr>
+<td>POOYA
+</td>
+<td><span data-sort-value="37620">$92F4</span>
+</td>
+<td>
+</td>
+<td>Pooyan (Japan)
+</td>
+<td>The title data contains "POOYAN", but the title length is off by 1
+</td></tr>
+<tr>
+<td>SUPER MARIO
+</td>
+<td><span data-sort-value="17593">$44B9</span>
+</td>
+<td>
+</td>
+<td>Super Mario Bros. (World)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CHALLENGER
+</td>
+<td><span data-sort-value="44934">$AF86</span>
+</td>
+<td>
+</td>
+<td>Challenger (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PACHICON
+</td>
+<td><span data-sort-value="37140">$9114</span>
+</td>
+<td>
+</td>
+<td>Pachicom (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MACH RIDER
+</td>
+<td><span data-sort-value="5086">$13DE</span>
+</td>
+<td>
+</td>
+<td>Mach Rider (Japan, USA) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PORTPIA
+</td>
+<td><span data-sort-value="2158">$086E</span>
+</td>
+<td>
+</td>
+<td>Portopia Renzoku Satsujin Jiken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ONYANKO TOWN
+</td>
+<td><span data-sort-value="14649">$3939</span>
+</td>
+<td>
+</td>
+<td>Onyanko Town (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PENGUIN-KUN WARS
+</td>
+<td><span data-sort-value="33579">$832B</span>
+</td>
+<td>
+</td>
+<td>Penguin-kun Wars (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DOUGH BOY
+</td>
+<td><span data-sort-value="63993">$F9F9</span>
+</td>
+<td>
+</td>
+<td>Dough Boy (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>LUNAR BALL
+</td>
+<td><span data-sort-value="23599">$5C2F</span>
+</td>
+<td>
+</td>
+<td>Lunar Ball (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>EXED EXES
+</td>
+<td><span data-sort-value="20086">$4E76</span>
+</td>
+<td>
+</td>
+<td>Chou Fuyuu Yousai Exed Exes (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>LOT LOT
+</td>
+<td><span data-sort-value="64366">$FB6E</span>
+</td>
+<td>
+</td>
+<td>Lot Lot (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KARATEKA
+</td>
+<td><span data-sort-value="45212">$B09C</span>
+</td>
+<td>
+</td>
+<td>Karateka (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>1942
+</td>
+<td><span data-sort-value="591">$024F</span>
+</td>
+<td>
+</td>
+<td>1942 (Japan, USA)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SON SON
+</td>
+<td><span data-sort-value="48606">$BDDE</span>
+</td>
+<td>
+</td>
+<td>Son Son (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>VOL GUARD 2
+</td>
+<td><span data-sort-value="60404">$EBF4</span>
+</td>
+<td>
+</td>
+<td>Volguard II (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>THEXDER
+</td>
+<td><span data-sort-value="45387">$B14B</span>
+</td>
+<td>
+</td>
+<td>Thexder (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ZUNO-SENKAN GARU
+</td>
+<td><span data-sort-value="45604">$B224</span>
+</td>
+<td>
+</td>
+<td>Zunou Senkan Galg (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BOKOSUKA WARS
+</td>
+<td><span data-sort-value="1021">$03FD</span>
+</td>
+<td>
+</td>
+<td>Bokosuka Wars (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BINARYLAND
+</td>
+<td><span data-sort-value="33448">$82A8</span>
+</td>
+<td>
+</td>
+<td>Binary Land (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HATTORI-KUN
+</td>
+<td><span data-sort-value="10362">$287A</span>
+</td>
+<td>
+</td>
+<td>Ninja Hattori-kun - Ninja wa Syugyou de Gozaru no Maki (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BOMBER MAN
+</td>
+<td><span data-sort-value="48980">$BF54</span>
+</td>
+<td>
+</td>
+<td>Bomberman (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MAGMAX
+</td>
+<td><span data-sort-value="22755">$58E3</span>
+</td>
+<td>
+</td>
+<td>Magmax (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CIRCUS CHARLIE
+</td>
+<td><span data-sort-value="6030">$178E</span>
+</td>
+<td>
+</td>
+<td>Circus Charlie (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BALTRON
+</td>
+<td><span data-sort-value="43194">$A8BA</span>
+</td>
+<td>
+</td>
+<td>Baltron (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HYDLIDE SPECIAL
+</td>
+<td><span data-sort-value="16903">$4207</span>
+</td>
+<td>
+</td>
+<td>Hydlide Special (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DRAGON QUEST
+</td>
+<td><span data-sort-value="13486">$34AE</span>
+</td>
+<td>
+</td>
+<td>Dragon Quest (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEISAN-GAME 1
+</td>
+<td><span data-sort-value="14524">$38BC</span>
+</td>
+<td>
+</td>
+<td>Sansuu 1 Nen - Keisan Game (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEISAN-GAME 2
+</td>
+<td><span data-sort-value="62265">$F339</span>
+</td>
+<td>
+</td>
+<td>Sansuu 2 Nen - Keisan Game (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEISAN-GAME 3
+</td>
+<td><span data-sort-value="27983">$6D4F</span>
+</td>
+<td>
+</td>
+<td>Sansuu 3 Nen - Keisan Game (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUPAI VS SUPAI
+</td>
+<td><span data-sort-value="6785">$1A81</span>
+</td>
+<td>
+</td>
+<td>Spy vs Spy (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SECROSS
+</td>
+<td><span data-sort-value="2807">$0AF7</span>
+</td>
+<td>
+</td>
+<td>Seicross (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MIGHTY BOMB JACK
+</td>
+<td><span data-sort-value="50126">$C3CE</span>
+</td>
+<td>
+</td>
+<td>Mighty Bomb Jack (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>B-WING
+</td>
+<td><span data-sort-value="26227">$6673</span>
+</td>
+<td>
+</td>
+<td>B-Wings (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BIRD-WEEK
+</td>
+<td><span data-sort-value="33980">$84BC</span>
+</td>
+<td>
+</td>
+<td>Bird Week (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>STAR SOLDIER
+</td>
+<td><span data-sort-value="33621">$8355</span>
+</td>
+<td>
+</td>
+<td>Star Soldier (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>YIE AR KUNG-FU
+</td>
+<td><span data-sort-value="35864">$8C18</span>
+</td>
+<td>
+</td>
+<td>Yie Ar Kung-Fu (Japan) (Rev 1.2)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>EXERION
+</td>
+<td><span data-sort-value="29490">$7332</span>
+</td>
+<td>
+</td>
+<td>Exerion (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ELEVATOR ACTION
+</td>
+<td><span data-sort-value="52666">$CDBA</span>
+</td>
+<td>
+</td>
+<td>Elevator Action (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>GALAGA
+</td>
+<td><span data-sort-value="33764">$83E4</span>
+</td>
+<td><span data-sort-value="33764">$83E4</span>
+</td>
+<td>Galaga (Japan)
+</td>
+<td>Specifies checksums for both $8000-$BFFF and $C000-$FFFF
+</td></tr>
+<tr>
+<td>ZIPPY RACE
+</td>
+<td><span data-sort-value="59742">$E95E</span>
+</td>
+<td>
+</td>
+<td>Zippy Race (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ANTAR. ADVENTURE
+</td>
+<td><span data-sort-value="31577">$7B59</span>
+</td>
+<td>
+</td>
+<td>Kekkyoku Nankyoku Daibouken (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUPER ARABIAN
+</td>
+<td><span data-sort-value="40734">$9F1E</span>
+</td>
+<td>
+</td>
+<td>Super Arabian (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SPACE INVADERS
+</td>
+<td><span data-sort-value="12289">$3001</span>
+</td>
+<td>
+</td>
+<td>Space Invaders (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>XEVIOUS
+</td>
+<td><span data-sort-value="50857">$C6A9</span>
+</td>
+<td>
+</td>
+<td>Xevious (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CHACK'N POP
+</td>
+<td><span data-sort-value="48223">$BC5F</span>
+</td>
+<td>
+</td>
+<td>Chack'n Pop (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DIG DUG
+</td>
+<td><span data-sort-value="14149">$3745</span>
+</td>
+<td>
+</td>
+<td>Dig Dug (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>10-YARD FIGHT
+</td>
+<td><span data-sort-value="825">$0339</span>
+</td>
+<td>
+</td>
+<td>10-Yard Fight (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>NINJA-KUN
+</td>
+<td><span data-sort-value="63208">$F6E8</span>
+</td>
+<td>
+</td>
+<td>Ninja-kun - Majou no Bouken (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HYPER OLYMPIC
+</td>
+<td><span data-sort-value="42148">$A4A4</span>
+</td>
+<td>
+</td>
+<td>Hyper Olympic (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PAC-MAN
+</td>
+<td><span data-sort-value="11369">$2C69</span>
+</td>
+<td>
+</td>
+<td>Pac-Man (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>FIELD COMBAT
+</td>
+<td><span data-sort-value="61767">$F147</span>
+</td>
+<td>
+</td>
+<td>Field Combat (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>FORMATION Z
+</td>
+<td><span data-sort-value="18006">$4656</span>
+</td>
+<td>
+</td>
+<td>Formation Z (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>FRONT LINE
+</td>
+<td><span data-sort-value="4545">$11C1</span>
+</td>
+<td>
+</td>
+<td>Front Line (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MAPPY
+</td>
+<td><span data-sort-value="59689">$E929</span>
+</td>
+<td>
+</td>
+<td>Mappy (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ROAD FIGHTER
+</td>
+<td><span data-sort-value="51151">$C7CF</span>
+</td>
+<td>
+</td>
+<td>Road Fighter (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DRUAGA
+</td>
+<td><span data-sort-value="33764">$83E4</span>
+</td>
+<td><span data-sort-value="47245">$B88D</span>
+</td>
+<td>Druaga no Tou (Japan)
+</td>
+<td>Relies on $C000-$FFFF checksum because of collision with Galaga
+</td></tr>
+<tr>
+<td>BATTLE CITY
+</td>
+<td><span data-sort-value="16920">$4218</span>
+</td>
+<td>
+</td>
+<td>Battle City (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>WARPMAN
+</td>
+<td><span data-sort-value="2264">$08D8</span>
+</td>
+<td>
+</td>
+<td>Warpman (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HYPER SPORTS
+</td>
+<td><span data-sort-value="22016">$5600</span>
+</td>
+<td>
+</td>
+<td>Hyper Sports (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HONSHOGI
+</td>
+<td><span data-sort-value="39809">$9B81</span>
+</td>
+<td>
+</td>
+<td>Honshougi - Naitou 9 Dan Shougi Hiden (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CITY CONNECTION
+</td>
+<td><span data-sort-value="55534">$D8EE</span>
+</td>
+<td>
+</td>
+<td>City Connection (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>ROUTE-16 TURBO
+</td>
+<td><span data-sort-value="6262">$1876</span>
+</td>
+<td>
+</td>
+<td>Route-16 Turbo (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>PAC-LAND
+</td>
+<td><span data-sort-value="40283">$9D5B</span>
+</td>
+<td>
+</td>
+<td>Pac-Land (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BURGER TIME
+</td>
+<td><span data-sort-value="39832">$9B98</span>
+</td>
+<td>
+</td>
+<td>BurgerTime (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>JAJAMARU-KUN
+</td>
+<td><span data-sort-value="8274">$2052</span>
+</td>
+<td>
+</td>
+<td>Ninja Jajamaru-kun (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SKY DESTROYER
+</td>
+<td><span data-sort-value="30384">$76B0</span>
+</td>
+<td>
+</td>
+<td>Sky Destroyer (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>TWIN BEE
+</td>
+<td><span data-sort-value="768">$0300</span>
+</td>
+<td>
+</td>
+<td>TwinBee (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KINNIKUMAN
+</td>
+<td><span data-sort-value="32635">$7F7B</span>
+</td>
+<td>
+</td>
+<td>Kinnikuman - Muscle Tag Match (Japan) (Rev 1)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>STAR LUSTER
+</td>
+<td><span data-sort-value="34626">$8742</span>
+</td>
+<td>
+</td>
+<td>Star Luster (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>IKKI
+</td>
+<td><span data-sort-value="41683">$A2D3</span>
+</td>
+<td>
+</td>
+<td>Ikki (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>OBAKE-NO Q-TARO
+</td>
+<td><span data-sort-value="24022">$5DD6</span>
+</td>
+<td>
+</td>
+<td>Obake no Q Tarou - Wanwan Panic (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>MACROSS
+</td>
+<td><span data-sort-value="31673">$7BB9</span>
+</td>
+<td>
+</td>
+<td>Choujikuu Yousai - Macross (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>SPELUNKER
+</td>
+<td><span data-sort-value="39376">$99D0</span>
+</td>
+<td>
+</td>
+<td>Spelunker (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>GYRODINE
+</td>
+<td><span data-sort-value="7437">$1D0D</span>
+</td>
+<td>
+</td>
+<td>Gyrodine (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>MAKAIMURA
+</td>
+<td><span data-sort-value="47013">$B7A5</span>
+</td>
+<td>
+</td>
+<td>Makaimura (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>SUPER CHINESE
+</td>
+<td><span data-sort-value="59210">$E74A</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>This doesn't seem to match any configuration of banks for Super Chinese (Japan)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>
+</td>
+<td><span data-sort-value="65535">$FFFF</span>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>(Empty)
+</td></tr>
+<tr>
+<td>DONKEY KONG
+</td>
+<td><span data-sort-value="1004">$03EC</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DONKEY KONG JR.
+</td>
+<td><span data-sort-value="59332">$E7C4</span>
+</td>
+<td>
+</td>
+<td>Donkey Kong Jr. (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>POPEYE
+</td>
+<td><span data-sort-value="10576">$2950</span>
+</td>
+<td>
+</td>
+<td>Popeye (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MAH-JONG
+</td>
+<td><span data-sort-value="50246">$C446</span>
+</td>
+<td>
+</td>
+<td>Mahjong (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>WILD GUNMAN
+</td>
+<td><span data-sort-value="11990">$2ED6</span>
+</td>
+<td>
+</td>
+<td>Wild Gunman (Japan, USA) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DEVIL WORLD
+</td>
+<td><span data-sort-value="2043">$07FB</span>
+</td>
+<td>
+</td>
+<td>Devil World (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>YONIN-UCHI
+</td>
+<td><span data-sort-value="4538">$11BA</span>
+</td>
+<td>
+</td>
+<td>4 Nin Uchi Mahjong (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MACH RIDER
+</td>
+<td><span data-sort-value="3966">$0F7E</span>
+</td>
+<td>
+</td>
+<td>Mach Rider (Japan, USA) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BUNGELING BEY
+</td>
+<td><span data-sort-value="37128">$9108</span>
+</td>
+<td>
+</td>
+<td>Raid on Bungeling Bay (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CASTLE EXCELLENT
+</td>
+<td><span data-sort-value="48317">$BCBD</span>
+</td>
+<td>
+</td>
+<td>Castle Excellent (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MIGHTY BOMB JACK
+</td>
+<td><span data-sort-value="14199">$3777</span>
+</td>
+<td>
+</td>
+<td>Mighty Bomb Jack (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>A S
+</td>
+<td><span data-sort-value="34083">$8523</span>
+</td>
+<td>
+</td>
+<td>ASO - Armored Scrum Object (Japan)
+</td>
+<td>The title data contains "A S O", but the title length specifies only 3 bytes
+</td></tr>
+<tr>
+<td>SOROMON NO KAGI
+</td>
+<td><span data-sort-value="6780">$1A7C</span>
+</td>
+<td>
+</td>
+<td>Solomon no Kagi (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KING' KNIGHT
+</td>
+<td><span data-sort-value="13906">$3652</span>
+</td>
+<td>
+</td>
+<td>King's Knight (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HOKUTO NO KEN
+</td>
+<td><span data-sort-value="7999">$1F3F</span>
+</td>
+<td>
+</td>
+<td>Hokuto no Ken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>TERRA CRESTA
+</td>
+<td><span data-sort-value="16055">$3EB7</span>
+</td>
+<td>
+</td>
+<td>Terra Cresta (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>BANANA
+</td>
+<td><span data-sort-value="32798">$801E</span>
+</td>
+<td>
+</td>
+<td>Banana (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUPER PITFALL
+</td>
+<td><span data-sort-value="63421">$F7BD</span>
+</td>
+<td>
+</td>
+<td>Super Pitfall (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>GHOSTBUSTERS
+</td>
+<td><span data-sort-value="49354">$C0CA</span>
+</td>
+<td>
+</td>
+<td>Ghostbusters (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BOUKENJIMA
+</td>
+<td><span data-sort-value="32126">$7D7E</span>
+</td>
+<td>
+</td>
+<td>Takahashi Meijin no Bouken-jima (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SENJYO NO OHKAMI
+</td>
+<td><span data-sort-value="11055">$2B2F</span>
+</td>
+<td>
+</td>
+<td>Senjou no Ookami (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>SPACE HUNTER
+</td>
+<td><span data-sort-value="11164">$2B9C</span>
+</td>
+<td>
+</td>
+<td>Space Hunter (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>BUGGY POPPER
+</td>
+<td><span data-sort-value="37707">$934B</span>
+</td>
+<td>
+</td>
+<td>Buggy Popper (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>OTHELLO
+</td>
+<td><span data-sort-value="48269">$BC8D</span>
+</td>
+<td>
+</td>
+<td>Othello (Japan) (Rev 0)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUPER STAR FORCE
+</td>
+<td><span data-sort-value="57682">$E152</span>
+</td>
+<td>
+</td>
+<td>Super Star Force (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>TRANSFORMER
+</td>
+<td><span data-sort-value="30950">$78E6</span>
+</td>
+<td>
+</td>
+<td>Tatakae! Chou Robot Seimeitai Transformers - Convoy no Nazo (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEISAN GAME 4
+</td>
+<td><span data-sort-value="10451">$28D3</span>
+</td>
+<td>
+</td>
+<td>Sansuu 4 Nen - Keisan Game (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>KEISAN GAME 5-6
+</td>
+<td><span data-sort-value="40747">$9F2B</span>
+</td>
+<td>
+</td>
+<td>Sansuu 5 &amp; 6 Nen - Keisan Game (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>SUPER MONKEY
+</td>
+<td><span data-sort-value="37976">$9458</span>
+</td>
+<td>
+</td>
+<td>Ganso Saiyuuki - Super Monkey Daibouken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DAIVA
+</td>
+<td><span data-sort-value="53099">$CF6B</span>
+</td>
+<td>
+</td>
+<td>Daiva - Imperial of Nirsartia (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>IKARI
+</td>
+<td><span data-sort-value="35875">$8C23</span>
+</td>
+<td>
+</td>
+<td>Ikari (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>CAT IN BOOTS
+</td>
+<td><span data-sort-value="7323">$1C9B</span>
+</td>
+<td>
+</td>
+<td>Nagagutsu o Haita Neko - Sekai Isshuu 80 Nichi Daibouken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>MEIKYU-KUMIKYOKU
+</td>
+<td><span data-sort-value="45504">$B1C0</span>
+</td>
+<td>
+</td>
+<td>Meikyuu Kumikyoku - Milon no Daibouken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>AIGINA
+</td>
+<td><span data-sort-value="28892">$70DC</span>
+</td>
+<td>
+</td>
+<td>Aigina no Yogen - Balubalouk no Densetsu Yori (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>TIGER HELI.
+</td>
+<td><span data-sort-value="15935">$3E3F</span>
+</td>
+<td>
+</td>
+<td>Tiger-Heli (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>HOTTERMAN
+</td>
+<td><span data-sort-value="13470">$349E</span>
+</td>
+<td>
+</td>
+<td>Hottarman no Chitei Tanken (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>CRAZY CLIMBER
+</td>
+<td><span data-sort-value="61759">$F13F</span>
+</td>
+<td>
+</td>
+<td>Crazy Climber (Japan)
+</td>
+<td>Mapper 180 - Checksum is bank 0
+</td></tr>
+<tr>
+<td>TOKI NO TABIBITO
+</td>
+<td><span data-sort-value="36372">$8E14</span>
+</td>
+<td>
+</td>
+<td>Toki no Tabibito - Time Stranger (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>SHERLOCK HOLMES
+</td>
+<td><span data-sort-value="42190">$A4CE</span>
+</td>
+<td>
+</td>
+<td>Sherlock Holmes - Hakushaku Reijou Yuukai Jiken (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>SEIKIMATSU
+</td>
+<td><span data-sort-value="353">$0161</span>
+</td>
+<td>
+</td>
+<td>Seikima II - Akuma no Gyakushuu! (Japan)
+</td>
+<td>
+</td></tr>
+<tr>
+<td>DORAEMON
+</td>
+<td><span data-sort-value="38189">$952D</span>
+</td>
+<td>
+</td>
+<td>Doraemon (Japan)
+</td>
+<td>GNROM - Checksum is bank 0
+</td></tr>
+<tr>
+<td>TATAKAI NO BANKA
+</td>
+<td><span data-sort-value="20339">$4F73</span>
+</td>
+<td>
+</td>
+<td>Tatakai no Banka (Japan) (Rev 0)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>LAYLA
+</td>
+<td><span data-sort-value="3307">$0CEB</span>
+</td>
+<td>
+</td>
+<td>Layla (Japan)
+</td>
+<td>UNROM - Checksum is bank 0 + bank 7
+</td></tr>
+<tr>
+<td>SKYKID
+</td>
+<td><span data-sort-value="14087">$3707</span>
+</td>
+<td>
+</td>
+<td>Sky Kid (Japan)
+</td>
+<td>Mapper 206 (no banking) - Checksum is bank 0 + bank 1 + bank 2 + bank 3
+</td></tr>
+<tr>
+<td>SUPER CHINESE
+</td>
+<td><span data-sort-value="2838">$0B16</span>
+</td>
+<td>
+</td>
+<td>Super Chinese (Japan)
+</td>
+<td>Mapper 206 (no banking) - Checksum is bank 0 + bank 1 + bank 2 + bank 3
+</td></tr>
+<tr>
+<td>BABEL
+</td>
+<td><span data-sort-value="62664">$F4C8</span>
+</td>
+<td>
+</td>
+<td>Babel no Tou (Japan)
+</td>
+<td>Mapper 206 - Checksum is bank 0 + bank 0 + bank 2 + bank 3
+</td></tr></tbody></table>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://www.nintendo.com/jp/famicom/software/index.html">https://www.nintendo.com/jp/famicom/software/index.html</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/fileformat__nintendo-header.html">Nintendo header</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__famicom-3d-system.html">≪ 前: Famicom 3D System</a></span><span><a href="../item/misc__family-computer.html">次: Family Computer ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio drivers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ Audio drivers</div>
+</header>
+<h1>Audio drivers <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Audio_drivers">Audio drivers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-08-25T12:10:12Z（rev 22924）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Audio drivers</div>
+<h2>説明</h2>
+<p>An <b>audio driver</b> or <b>replayer</b> is a program that runs on a game console to play music.
+An audio driver for NES reads music sequences and instrument definitions from the ROM and writes to the <a href="../item/apu__apu.html" title="APU">APU</a> ports, usually once per frame.
+</p><p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Tracker_replayers">Tracker replayers</h2></div>
+<p>NSFs exported from FamiTracker and similar trackers contain replayers that can handle all tracker features, but they are not optimized for game use. They use a lot of ROM and RAM, CPU time, and can't handle sound effects. In addition, the embedded replayer may change in size/capability depending on the exported track's features (i.e., expansion audio support, bankswitching)
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://famitracker.com/">FamiTracker</a>
+<ul><li>Forks (different features / behaviors)
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/Dn-Programming-Core-Management/Dn-FamiTracker">Dn-FamiTracker</a></li>
+<li><a rel="nofollow" class="external text" href="https://github.com/HertzDevil/0CC-FT-NSF-Driver">0CC-FamiTracker</a></li></ul></li></ul></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="https://fo.aspekt.fi/">Musetracker</a></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/nt2/">Nerdtracker II</a></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="http://ppmck.web.fc2.com/ppmck.html">PPMCK/MML</a></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="https://famistudio.org/">Famistudio</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Game_replayers">Game replayers</h2></div>
+<p>Replayers intended for use in games have limits on the instrument, effect, and expansion features they can use.
+Most can't handle expansions at all, as NES games in an unmodified NES cannot use expansion audio.
+They usually operate by translating a text export into assembly language data files that are included into the game's source code.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Famistudio_music_engine">Famistudio music engine</h3></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=20825&amp;p=256016">Famistudio music engine</a> by bleubleu
+</p><p>Famistudio's driver is originally of FamiTone2 genealogy, but has been massively reworked. 
+Some of its key features is being highly configurable to cater for different needs, and extensive expansion audio support. 
+</p>
+<ul><li>Meant to go with its own music tool (Famistudio). Famitracker projects are importable.</li>
+<li>NESASM, CA65, ASM6 versions</li></ul>
+<p>Basic features:
+</p>
+<ul><li>Pulse channels, triangle channel, noise channels</li>
+<li>C0-B7 note range (96 notes)</li>
+<li>Instruments with duty cycle, volume, pitch and arpeggio envelopes</li>
+<li>Absolute and relative pitch envelopes</li>
+<li>Looping sections in envelopes</li>
+<li>Release points for volume envelopes</li>
+<li>Ability to change the speed (FamiTracker tempo mode only)</li>
+<li>Ability to loop over a portion of the song</li>
+<li>Up to 64 instruments per export, an export can consist of as little as 1 song, or as many as 17</li>
+<li>Can enable/disable features to save ROM and RAM</li>
+<li>VRC6, VRC7, FDS, Sunsoft 5B, Namco 163 support (only one at a time)</li>
+<li>PAL/NTSC playback</li>
+<li>DPCM</li>
+<li>Sound effect support (configurable number of streams)</li>
+<li>Blaarg Smooth Vibrato technique to eliminate "pops" on square channels (incompatible with SFX at the moment)</li>
+<li>FamiTracker/FamiStudio tempo mode.</li>
+<li>Volume track</li>
+<li>Fine pitch track</li>
+<li>Slide notes</li>
+<li>Vibrato effect</li>
+<li>Arpeggio effect (not arpeggio envelopes in instruments, which are always available)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="FamiTone2">FamiTone2</h3></div>
+<p><a rel="nofollow" class="external text" href="https://shiru.untergrund.net/code.shtml">FamiTone2</a> by Shiru
+</p>
+<ul><li>Notes limited to C-1 through D-6</li>
+<li>Instrument: volume, arpeggio, and pitch envelopes. Duty envelopes longer than 1 frame unsupported. Pitch limited to accumulated distance of 63 units in each direction. No release phase.</li>
+<li>No volume column</li>
+<li>DPCM for instrument 0 only</li>
+<li>Limit of 64 instruments, 17 songs, and 16 KiB of DPCM</li></ul>
+<p>Effects: 
+</p>
+<ul><li><code>Fxx</code> (speed / tempo)</li>
+<li><code>Dxx</code> (pattern cut / skip to next frame and start at xx)</li>
+<li><code>Bxx</code> (loop / jump to frame)</li></ul>
+<p>Requirements:
+</p>
+<ul><li>3 bytes ZP</li>
+<li>186 bytes other RAM</li>
+<li>1636 bytes ROM (source: README)</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="FamiTone_5.0">FamiTone 5.0</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/nesdoug/famitone5.0">FamiTone 5.0</a> by dougeff
+</p><p>Modification of FamiTone2 that adds
+</p>
+<ul><li>Adds volume column support</li>
+<li>Note range A0 - B7</li>
+<li>Duty cycle envelopes</li>
+<li>Sound effects that are bigger than 256 bytes</li></ul>
+<p>and adds effects:
+</p>
+<ul><li><code>1xx</code> (portamento up)</li>
+<li><code>2xx</code> (portamento down)</li>
+<li><code>3xx</code> (glissando)</li>
+<li><code>4xy</code> (vibrato)</li>
+<li><code>Qxx</code>  (slide up to note)</li>
+<li><code>Rxx</code>  (slide down to note)</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="GGSound">GGSound</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/gradualgames/ggsound">https://github.com/gradualgames/ggsound</a> by Gradual Games
+</p>
+<ul><li>NESASM3, ASM6, and ca65 syntax supported</li>
+<li>Note range: C0 - B7</li>
+<li>Instrument: volume, arpeggio, pitch, and duty envelopes, all looping</li>
+<li>SFX playback on up to two channels</li>
+<li>Pause / Unpause</li>
+<li>Note cuts</li>
+<li>128 instruments (each with its own set of envelopes)</li>
+<li>128 songs</li>
+<li>128 SFX</li></ul>
+<p>Effects:
+</p>
+<ul><li><code>Bxx</code> (loop / jump to frame).</li></ul>
+<p>Difference vs famitracker: Loops each channel individually, so must be placed in all channels
+for proper song looping.
+</p><p>Requirements:
+</p>
+<ul><li>66 bytes ZP (57 without DPCM)</li>
+<li>168 bytes other RAM (144 without DPCM)</li>
+<li>3048 bytes ROM (out of date, needs test on current version)</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Lizard_music_engine">Lizard music engine</h3></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=18957&amp;p=239567">Lizard music engine</a> by Rainwarrior
+</p><p>Features (subset of Famitracker):
+</p>
+<ul><li>Volume column supported</li>
+<li>No DPCM</li>
+<li>No Hi-Pitch macros (but regular pitch works)</li>
+<li>Tempo fixed at 150 (use Speed instead)</li>
+<li>SFX on square 1 and/or noise channel</li></ul>
+<p>Effects:
+</p>
+<ul><li><code>Bxx</code> (loop / jump to frame)</li>
+<li><code>D00</code> (Skip to next frame; no row support)</li>
+<li><code>F0x</code> (just speed, not tempo)</li></ul>
+<p>Requirements:
+</p>
+<ul><li>22 bytes ZP</li>
+<li>105 bytes other RAM</li>
+<li>2152 bytes of code and tables</li>
+<li>~1800 cycles per frame</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="NSD.Lib">NSD.Lib</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/Shaw02/nsdlib/">NSD.Lib</a>  by S.W.
+</p><p>Focuses on providing as many features as possible while providing low CPU and memory usage (including features many other drivers do not support). It should be noted that the driver defaults to A=442 tuning, although a <a rel="nofollow" class="external text" href="https://github.com/pinobatch/little-things-nes/tree/master/nsdl-tune">tuning table generator</a> exists if desired.
+</p><p>Best known for its application in games like <i>8Bit Music Power</i>, <i>Astro Ninja Man</i>, and <i>Kira Kira Star Night</i>.
+</p><p>Features:
+</p>
+<ul><li>Designed with low CPU usage and small code size in mind.</li>
+<li>Sequence data format optimized to minimize ROM space.</li>
+<li>Library functions callable from both Assembly and C (cc65 __fastcall__ convention).</li>
+<li>Can output either assembly source code for CA65 or NSF music files.</li>
+<li>Includes a C++ MML compiler that converts MML into sequence data usable by the driver.</li>
+<li>Provides a variety of effects and commands for expressive music creation.</li></ul>
+<p>Effects: 
+</p>
+<ul><li>Tempo (1-255)</li>
+<li>Note, Rest</li>
+<li>Octave (1-8)</li>
+<li>Volume (0-15)</li>
+<li>Detune(Pitch)</li>
+<li>Voice</li>
+<li>Envelope (Volume, Detune(Pitch), Note, Voice)</li>
+<li>Portamento</li>
+<li>Quantize</li>
+<li>Repeat</li>
+<li>Etc..</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Penguin">Penguin</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/pubby/penguin">Penguin</a> by pubby
+</p>
+<ul><li>Constant cycle count of 790, allowing use in a raster effect</li>
+<li>Plays sound effects without using additional cycles</li>
+<li>Famitracker Exported</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=205095#p205095">Allegedly</a> has similar features to FamiTone2, but also has duty envelopes</li>
+<li>No DPCM</li>
+<li>12 bytes ZP</li>
+<li>86 bytes other RAM</li>
+<li>Music data not particularly size-optimized</li>
+<li>Sound effects are expensive in terms of size</li>
+<li>Tempo fixed at 150 (use Speed instead)</li>
+<li>Minimum speed of 4</li></ul>
+<p>Effects:
+</p>
+<ul><li><code>D00</code> (terminate pattern)</li>
+<li>Sound effects support all effects</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="PUF_(NesFab)"><span id="PUF_.28NesFab.29"></span>PUF (NesFab)</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/pubby/nesfab">PUF</a> by pubby
+</p><p>This audio driver is included with the NesFab programming language, with built-in conversion support. It is likely too difficult to use outside of NesFab. The driver is based on the Penguin driver, also by pubby.
+</p>
+<ul><li>Low cycle count</li>
+<li>Plays sound effects without using many additional cycles</li>
+<li>Famitracker Exported</li>
+<li>Has similar features to FamiTone2, but also has duty envelopes</li>
+<li>Supports DPCM</li>
+<li>Supports MMC5 and Rainbow (VRC6) expansion audio</li>
+<li>Music data mildly optimized</li>
+<li>Sound effects are expensive in terms of size</li>
+<li>Tempo fixed at 150 (use Speed instead)</li>
+<li>Supports any speed, but speeds below 4 have a processing cost</li></ul>
+<p>Effects:
+</p>
+<ul><li><code>D00</code> (terminate pattern)</li>
+<li>Sound effects support all effects</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Pently">Pently</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/pinobatch/pently">Pently</a> by Damian Yerrick
+</p>
+<ul><li>Notes limited to A-0 through C-7; changeable at build time</li>
+<li>Instrument: volume, duty, and (absolute) arpeggio envelopes. Pitch envelopes unsupported. The volume envelope can't loop, and the duty and arpeggio envelopes stop at the end of the volume envelope. No release phase.</li>
+<li>Volume column limited to 4 levels</li>
+<li>No DPCM</li>
+<li>Limit of 51 instruments, 25 drums, and 255 patterns</li>
+<li>tempo ("Rows per minute" tempo model allows runtime correction for NTSC, PAL, and Dendy)</li></ul>
+<p>Effects: 
+</p>
+<ul><li><code>45x</code> (vibrato)</li>
+<li><code>3xx</code> (portamento)</li>
+<li><code>Sxx</code> grace note / delayed note</li>
+<li><code>Gxx</code> grace note / delayed cut</li>
+<li>legato (change note pitch without restarting envelope)</li>
+<li><code>0xy</code> (arpeggio with 1- or 2-tick scheme)</li></ul>
+<ul><li>and loop (<code>Bxx</code>)</li>
+<li>Vibrato and portamento use "linear pitch" model similar to that of <a rel="nofollow" class="external text" href="https://github.com/HertzDevil/0CC-FamiTracker">0CC-FamiTracker</a></li></ul>
+<p>Requirements:
+</p>
+<ul><li>32 bytes ZP</li>
+<li>112 bytes other RAM</li>
+<li>1918 bytes ROM</li>
+<li>Some effects are space-intensive and can be disabled at build time through a configuration file to reduce ROM and RAM size. <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=205093#p205093">A feature set comparable to FamiTone2</a> uses 1283 bytes of ROM.</li>
+<li>Compatible with ca65. In 2019, an experimental ASM6 port was added. Python 3 is used to preprocess the score and generate the RAM map.</li></ul>
+<p><br>
+The native input format ("Pently score") is inspired by MML and intended to be familiar to users of PPMCK or LilyPond.
+Conversion from FT text export is through <a rel="nofollow" class="external text" href="https://github.com/NovaSquirrel/ft2pently">ft2pently</a> by NovaSquirrel.
+As Pently score was originally intended for human writability, some features don't map well onto FamiTracker features, requiring manual configuration of ft2pently or manual editing of the Pently score it produces:
+</p>
+<ul><li>Pattern start has row granularity, allowing a pattern such as a drum fill to replace the end of another pattern.</li>
+<li>Pattern length is not fixed, allowing long melodic patterns and short drum loops.</li>
+<li>Patterns are shared among channels. Use this with delayed pattern start for 2-channel echo.</li>
+<li>Patterns can be transposed. Use this for parallel fourths, fifths, or octaves, or for gear changes like that in the <i>Mermaids of Atlantis</i> soundtrack.</li>
+<li>Drum channel instead of noise channel. Drums are played as pairs of sound effects that interrupt a note played on the same channel, making Tim Follin-style triangle+noise drums somewhat easier than with the fixed arpeggio that one would use in FT.</li>
+<li>Envelope divided into an attack phase, similar to FT envelopes, and a decay phase with a constant duty and decreasing volume, similar to NerdTracker II envelopes.</li>
+<li>"Attack track" mode, where the attack phase of a note on MMC5 channel 1 temporarily overrides the note on pulse channel 1. Useful for staccato ostinatos and occasionally 1-channel echo.</li>
+<li>Automatic conversion doesn't use the newest features (linear portamento and 2-frame arpeggio) due to converter author's unfamiliarity with 0CC-FamiTracker.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="OFGS">OFGS</h3></div>
+<p><a rel="nofollow" class="external free" href="http://offgao.net/ofgs/">http://offgao.net/ofgs/</a>
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sabre">Sabre</h3></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/CutterCross/Sabre">https://github.com/CutterCross/Sabre</a> by CutterCross
+</p><p>Features:
+</p>
+<ul><li>CA65 and ASM6 syntax supported</li>
+<li>Note range: A0-B7 (full pulse/tri note range)</li>
+<li>Note cuts</li>
+<li>Speed and tempo</li>
+<li>DPCM supported for music (not for SFX)</li>
+<li>Instrument envelopes: Volume, arpeggio (absolute), pitch (relative) and duty.</li>
+<li>Loop points for all supported envelope types</li>
+<li>63 instruments</li>
+<li>255 unique envelopes total shared between instruments.</li>
+<li>256 tracks</li>
+<li>256 SFX</li>
+<li>128 patterns per track</li>
+<li>1 pattern per SFX</li>
+<li>NTSC, PAL, Dendy tempo &amp; period adjustments</li>
+<li>Linear counter trill for Triangle channel</li>
+<li>Play / Pause / Stop Track routines</li>
+<li>Mute / Unmute channel routines</li></ul>
+<p>Effects supported:
+</p>
+<ul><li><code>Bxx</code> (loop / skip to frame)</li>
+<li><code>C00</code> (halt / end song)</li>
+<li><code>D00</code> (skip to next frame; specify row not supported)</li>
+<li><code>Fxx</code> (speed / tempo)</li>
+<li><code>Zxx</code> (set DPCM delta counter ($4011); affects tri, noise and DPCM volume)</li></ul>
+<p>Requirements:
+</p>
+<ul><li>42 bytes ZP</li>
+<li>121 bytes other RAM</li>
+<li>1749 bytes ROM</li></ul>
+<p>Notable usage notes:
+</p>
+<ul><li>Instruments share a common envelope set.</li>
+<li>Song format doesn't lay down redundant note period data if the instrument or length changes</li>
+<li>Loop/forward points should be in first channel, rather than all channels</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-period-table.html">≪ 前: APU period table</a></span><span><a href="../item/apu__epsm-audio.html">次: EPSM audio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

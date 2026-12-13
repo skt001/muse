@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 545 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 545</div>
+</header>
+<h1>NES 2.0 Mapper 545 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_545">NES 2.0 Mapper 545</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-26T00:52:37Z（rev 23190）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 545</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 545</b> denotes the <b>ST-80</b> PCB, used by the <i>壽石組合 4-in-1 Super Combo 1216k</i> multicart. It contains three 128K PRG-ROM+128K CHR-ROM <a href="../item/mapper__txrom.html" class="mw-redirect" title="TLROM">TLROM</a> games, plus one 256K+128K one (Super Mario Bros. 3). It mounts two PRG-ROM chips, a 512 KiB one, and a 128 KiB one. The first, 512 KiB, one contains the PRG-ROM data for the first three games that have 128 KiB of PRG-ROM per game, plus the <i>second</i> 128 KiB half of the game that has 256 KiB of PRG-ROM. The second, 128 KiB, PRG-ROM chip contains the <i>first</i> 128 KiB half of the game that has 256 KiB of PRG-ROM. The .NES file contains the 512 KiB of PRG-ROM of the first chip, followed by the 128 KiB of the second chip, for a total of 640 KiB of PRG-ROM.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Outer_bank_register">Outer bank register</h1></div>
+<pre>D~[.... DCBA] A~[1111 ...1 ..1. ....] (Address &amp; $F120)==$F120
+        ||++- PRG/CHR A18..A17 within first ROM chip
+        ++--- 0: force CHR A16 high
+        |     1: normal CHR A16 mode
+        +---- 0: 128 KiB PRG mode
+              1: 256 KiB PRG mode: Use second ROM chip if MMC3 A17=0
+Power-on value: $00
+</pre>
+<p>The "force CHR A16 high" business is only used during the menu.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__txrom.html">TxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-544.html">≪ 前: NES 2.0 Mapper 544</a></span><span><a href="../item/mapper__nes-2-0-mapper-546.html">次: NES 2.0 Mapper 546 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

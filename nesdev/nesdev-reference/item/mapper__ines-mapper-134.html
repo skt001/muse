@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 134 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 134</div>
+</header>
+<h1>INES Mapper 134 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_134">INES Mapper 134</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-08T13:28:39Z（rev 20085）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 134</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 134</b> denotes an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-clone-based multicart PCB referred to alternatively as <b>T4A54A</b>, <b>WX-KB4K</b>, or <b>BS-5652</b>.
+</p>
+<ul><li><i>2-in-1 Family Kid &amp; Aladdin 4</i></li>
+<li><i>Super Cool Boy 4-in-1 (CB-4034)</i> (commonly-available ROM file has been hacked to run as <a href="../item/mapper__ines-mapper-044.html" title="INES Mapper 044">INES Mapper 044</a>)</li>
+<li><i>Super Cool Boy 4-in-1 (CB-4035)</i></li>
+<li><i>Super 4-in-1 1998 (JH-274)</i></li>
+<li><i>1998 HIGH 4-in-1 (YH-463)</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($6000,_write)"><span id="Mode_Register_.28.246000.2C_write.29"></span>Mode Register ($6000, write)</h2></div>
+<pre>Mask: $E003
+
+D~7654 3210
+  ---------
+  LDcp C...
+  |||| +---- CHR-ROM banking mode
+  ||||        0: MMC3 (inner banks from $8000.0-$8000.5)
+  ||||        1: CNROM (8 KiB inner bank from $6002)
+  |||+------ PRG A19
+  ||+------- CHR A19
+  |+-------- CPU $8000-$FFFF mode
+  |           0: PRG-ROM
+  |           1: Read solder pad setting
+  +--------- $6xxx Register Lock (except $6002.0-1)
+              0: unlocked
+              1: locked, further writes ignored until reset
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6001,_write)"><span id="Outer_Bank_Register_.28.246001.2C_write.29"></span>Outer Bank Register ($6001, write)</h2></div>
+<pre>Mask: $E003
+
+D~7654 3210
+  ---------
+  NcCC npPP
+  |||| ||++- PRG A18..17
+  |||| |+--- Outer PRG Bank Size
+  |||| |      0: 256 KiB, PRG A17 from MMC3
+  |||| |      1: 128 KiB, PRG A17 from $6001 bit 0
+  |||| +---- PRG A14 mode in NROM mode ($6001 bit 7=1)
+  ||||        0: PRG A14=CPU A14 (NROM-256)
+  ||||        1: PRG A14=MMC3 PRG A14 (NROM-128)
+  ||++------ CHR A18..17
+  |+-------- Outer CHR Bank Size
+  |           0: 256 KiB, CHR A17 from MMC3
+  |           1: 128 KiB, CHR A17 from $6001 bit 4
+  +--------- PRG-ROM banking mode
+              0: MMC3
+              1: NROM
+</pre>
+<p>In NROM mode, the MMC3 clone's CPU A13 and A14 inputs are held low, so that MMC3 register 6 applies to the entire CPU $8000-$FFFF range, with PRG A13 substituted by CPU A13 and PRG A14 subject to $6001.3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CNROM_register_($6002,_write)"><span id="CNROM_register_.28.246002.2C_write.29"></span>CNROM register ($6002, write)</h2></div>
+<pre>Mask: $E003
+</pre>
+<p>Contains the 8 KiB CHR-ROM bank if $6000.3=1, masked to 128 or 256 KiB according to $6000.6. Bits 0-1 respond even if the "Lock" bit is set, while changes to bits 2-7 will be ignored if the "Lock" bit has been set.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Register_($6003,_write)"><span id="Unknown_Register_.28.246003.2C_write.29"></span>Unknown Register ($6003, write)</h2></div>
+<pre>Mask: $E003
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.29"></span>MMC3-compatible registers ($8000-$FFFF)</h2></div>
+<pre>Mask: $E001
+
+See <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-044.html">INES Mapper 044</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-133.html">≪ 前: INES Mapper 133</a></span><span><a href="../item/mapper__ines-mapper-136.html">次: INES Mapper 136 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

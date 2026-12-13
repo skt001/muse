@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Wi-Fi</div>
+</header>
+<h1>Wi-Fi <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Wi-Fi</div>
+<h2>説明</h2>
+<p>The phone and the gadget are on the same network (a gadget running Home Link has joined it already). The gadget (<code>CONFIG_MUSE_VIDEO_WIFI</code>) listens on TCP port 7766 (<code>CONFIG_MUSE_VIDEO_WIFI_PORT</code>) and, while its Phone camera view is open, announces itself over mDNS as <code>_musevideo._tcp</code>, instance name its BLE name (<code>MuseGadget-A1B2C3</code>), with TXT <code>version=1</code>, <code>width</code>, <code>height</code> and <code>round</code> (its display): a client browses for it until it appears (or connects to an address it knows). One client at a time; a client that vanished is dropped by TCP keepalive (about 11 s). See Trust below for who may connect and when.</p>
+<p>Each message on the connection is one of:</p>
+<ul><li><strong>a control message:</strong> <code>0x4A</code> (<code>J</code>), a <code>uint16</code> LE length, then that many bytes of a JSON object with a <code>"type"</code>;</li><li><strong>a frame</strong> (client to gadget only), starting with its <code>0x56</code> magic.</li></ul>
+<p>Messages, in the order they usually come:</p>
+<table><thead><tr><th>Type</th><th>From</th><th>Fields</th><th>Meaning</th></tr></thead><tbody><tr><td><code>hello</code></td><td>gadget, on connect</td><td><code>version</code> (1), <code>name</code>, <code>codecs</code> (<code>["h264"]</code>, <code>["h264","vp8"]</code> with <code>CONFIG_MUSE_VIDEO_VP8</code>), <code>display</code> {<code>width</code>, <code>height</code>, <code>round</code>}, <code>max</code> {<code>width</code>, <code>height</code>, <code>fps</code>}, <code>suggested</code> {<code>width</code>, <code>height</code>, <code>fps</code>, <code>kbps</code>}, <code>buffer</code> (ring bytes), <code>max_playout_ms</code>, <code>max_bands</code>, <code>band_split_pct</code></td><td>what it decodes and shows, and the stream it suggests</td></tr><tr><td><code>want</code></td><td>gadget</td><td><code>on</code></td><td>the user opened (true) or left (false) the Phone camera view; sent again after <code>hello</code> while the view is open. A client answers true with <code>start</code> only when its user started a stream to this gadget (the apps never start on <code>want</code> alone), false by stopping</td></tr><tr><td><code>start</code></td><td>client</td><td><code>codec</code> (<code>"h264"</code> or, where hello lists it, <code>"vp8"</code>), <code>width</code>, <code>height</code> (the picture after cropping), <code>fps</code>, <code>kbps</code>, optional <code>playout_ms</code>, <code>bands</code></td><td>starts a stream (replacing one that's on)</td></tr><tr><td><code>buffer</code></td><td>gadget</td><td><code>free</code>, <code>received</code>, <code>shown</code>, <code>dropped</code>, <code>decode_ms</code>, optional <code>last_frame</code>, <code>last_age_ms</code></td><td>credits and progress: after a start, and after each frame the decoder takes</td></tr><tr><td><code>error</code></td><td>gadget</td><td><code>for</code> (<code>"start"</code>), <code>reason</code> (<code>closed</code>, <code>busy</code>, <code>invalid</code>, <code>unsupported</code>)</td><td>the start was refused. <code>closed</code>: the Phone camera view isn't open, wait for <code>want</code>; <code>busy</code> (the screen still waking, another stream on): try again in a second; <code>invalid</code>: a value out of range or past <code>max</code></td></tr><tr><td><code>keyframe</code></td><td>gadget</td><td></td><td>make the next frame a keyframe (a frame lost, damaged or too big)</td></tr><tr><td><code>stop</code></td><td>either</td><td></td><td>the stream ends; the gadget stops decoding at once</td></tr><tr><td><code>status</code></td><td>client</td><td></td><td>asks for a <code>buffer</code> now; the apps also send it every 4 s while not streaming, to show they're still there</td></tr></tbody></table>
+<p>Unknown types and fields are ignored, so either side can add some.</p>
+<p><strong>Credits.</strong> <code>received</code> counts the frame bytes that have reached the ring since the start, modulo 2^32 (the client extends it against what it has sent), and <code>free</code> is the ring's room when the message was sent. The client keeps what it has sent but the gadget hasn't received under <code>free</code>: <code>sent - received + next &lt;= free</code>. TCP would hold it back anyway (the gadget stops reading when the ring is full), but bytes waiting in socket buffers are latency. For a live source it also starts a frame only while what the gadget hasn't decoded (<code>sent - received</code> plus <code>buffer - free</code>) is under about 3.5 frames, and skips camera frames otherwise.</p>
+<p><strong>Latency echo.</strong> <code>last_frame</code> and <code>last_age_ms</code> say which frame the panel finished drawing last and how long ago, so the phone measures capture-to-shown per frame (<code>LatencyMeter.java</code>).</p>
+<p><strong>Playout delay.</strong> With <code>playout_ms</code> (at most <code>max_playout_ms</code>) the gadget shows frame N at the first frame's arrival + <code>playout_ms</code> + N frame periods, so frames that arrive unevenly (a keyframe that takes several frame times) still show evenly; a frame later than its time shows at once and moves the schedule. For pre-recorded clips; live sources leave it 0.</p>
+<p><strong>Power.</strong> While a stream is on the gadget keeps Wi-Fi out of modem sleep (<code>muse_wifi_keep_awake()</code>): asleep, the access point holds every packet for the next beacon, up to 100 ms of extra latency and jitter.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__frames.html">≪ 前: Frames</a></span><span><a href="../item/video__trust.html">次: Trust ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

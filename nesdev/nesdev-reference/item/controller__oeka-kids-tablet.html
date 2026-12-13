@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oeka Kids tablet | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Oeka Kids tablet</div>
+</header>
+<h1>Oeka Kids tablet <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Oeka_Kids_tablet">Oeka Kids tablet</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-05-21T09:07:49Z（rev 23824）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pointing_devices">Category:Pointing devices</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Oeka Kids tablet</div>
+<h2>説明</h2>
+<p>The Oeka Kids tablet is a Famicom accessory from Bandai that resembles a drawing tablet, and plugs into the expansion port. There are two known games that use this peripheral, using <a href="../item/mapper__ines-mapper-096.html" title="INES Mapper 096">iNES Mapper 096</a>, both of which contain a variety of activities, such as painting, drawing lessons, hiragana lessons, and a variety of minigames such as mazes and sliding puzzles.
+</p><p>Very little information about this accessory is available, and only <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=19454#19454">basic reverse engineering</a> has been performed so far. As such, this information <b>may be incorrect</b>, but it seems to be acceptable for the two commercial games that use it and two test ROMs.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-little_things_oekakids_2-0" class="reference"><a href="#cite_note-little_things_oekakids-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxAS
+       ||
+       |+- Strobe (0 = Latch, 1 = Read mode)
+       +-- Advance to next bit
+</pre>
+<p>Bits can be read only while S is 1. It advances to the next bit when S is 1 and A transitions from 0 to 1.
+</p><p>It works to write $01 then $00, read the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controllers</a>, and then write $01 before reading the tablet.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx DSxx
+     ||
+     |+--- 1 if strobe is 0 or advance is 1, 0 otherwise
+     +---- 0 if strobe is 0, inverted report bit otherwise
+</pre>
+<p>To read one bit, the program must turn on advance ($4016=$03), wait for $4017 bit 2 to become 0, turn off advance ($4016=$01), and wait for $4017 bit 2 to become 1. If the game does not wait for the tablet's slow microcontroller to acknowledge each edge, the data is incorrect. The MCU can take upwards of 200 cycles to acknowledge each edge, and reading all 18 bits takes about 67 scanlines.<sup id="cite_ref-little_things_oekakids_2-1" class="reference"><a href="#cite_note-little_things_oekakids-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</p><p>The serial data is returned <i>most significant bit first</i>, and inverted (including the touch and click bits).
+</p>
+<pre>$4017.3
+   ^
+   |  &lt;-- &lt;-- &lt;-- &lt;--
+   XXXXXXXXYYYYYYYYBA
+   ||||||||||||||||||
+   |||||||||||||||||+- Click (gray "space bar" at bottom of tablet is held)
+   ||||||||||||||||+-- Stylus is touching tablet
+   ||||||||++++++++--- Stylus Y, scaled to 0-255
+   ++++++++----------- Stylus X, scaled to 0-239
+</pre>
+<p>The fact that X and Y are scaled backwards is <i>not</i> an error - the games which use this mapper rescale the coordinates by multiplying X by 256/240 and multiplying Y by 240/256.
+</p><p>Note that the Stylus X and Y values are nonsense when the stylus is not touching the tablet.
+</p><p>Small Y coordinates (less than $20 or so) correspond to regions under the bezel, with 7 demarcated touch regions. The exact bounding boxes have not yet been verified to be consistent across multiple different instances of the hardware.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://github.com/zorchenhimer/keytest/blob/master/tablet.asm">"keytest" by Zorchenhimer</a></span>
+</li>
+<li id="cite_note-little_things_oekakids-2"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-little_things_oekakids_2-0">2.0</a></sup> <sup><a href="#cite_ref-little_things_oekakids_2-1">2.1</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://github.com/pinobatch/little-things-nes/tree/master/oekakids">"Oeka Kids test" by Damian Yerrick</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=308617#p308617">"Oeka Kids tablet test"</a> by tepples et al. on NESdev</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=299893#p299893">https://forums.nesdev.org/viewtopic.php?p=299893#p299893</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/mapper__ines-mapper-096.html">INES Mapper 096</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__nes-classic-controller-for-wii.html">≪ 前: NES Classic Controller for Wii</a></span><span><a href="../item/controller__partytap.html">次: Partytap ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

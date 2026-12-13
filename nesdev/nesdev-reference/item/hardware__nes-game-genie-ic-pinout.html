@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES Game Genie IC pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ NES Game Genie IC pinout</div>
+</header>
+<h1>NES Game Genie IC pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_Game_Genie_IC_pinout">NES Game Genie IC pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-02-12T02:35:18Z（rev 8439）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES Game Genie IC pinout</div>
+<h2>説明</h2>
+<p>See also: <a href="../item/misc__game-genie.html" title="Game Genie">Game Genie</a>
+</p>
+<pre>                  .---\/---.  
+    CC PRG /CE &lt;- | 01  48 | &lt;- PPU A13 on NES
+ Genie ROM /CE &lt;- | 02  47 | -&gt; CHR A13 on CC
+       /ROMSEL -&gt; | 03  46 | &lt;- PPU /RD
+       CPU R/W -&gt; | 04  45 | &lt;- PPU  A2
+       CPU  A0 -&gt; | 05  44 | &lt;- PPU  A4
+       CPU  A1 -&gt; | 06  43 | &lt;- PPU  A5
+       CPU  A2 -&gt; | 07  42 | &lt;- PPU  A6
+       CPU  A3 -&gt; | 08  41 | &lt;- PPU  A7
+       CPU  A4 -&gt; | 09  40 | &lt;&gt; CPU  D0
+       CPU  A5 -&gt; | 10  39 | &lt;&gt; CPU  D1
+       CPU  A6 -&gt; | 11  38 | &lt;&gt; CPU  D2
+           GND -- | 12  37 | &lt;&gt; CPU  D3
+       CPU  A7 -&gt; | 13  36 | -- +5V
+       CPU  A8 -&gt; | 14  35 | &lt;&gt; CPU  D4
+       CPU  A9 -&gt; | 15  34 | &lt;&gt; CPU  D5
+       CPU A10 -&gt; | 16  33 | &lt;&gt; CPU  D6
+       CPU A11 -&gt; | 17  32 | &lt;&gt; CPU  D7
+       CPU A12 -&gt; | 18  31 | -&gt; PPU  D7
+       CPU A13 -&gt; | 19  30 | ?? NC
+       CPU A14 -&gt; | 20  29 | -&gt; PPU  D6
+        /RESET -- | 21  28 | -&gt; PPU  D5
+            NC ?? | 22  27 | -&gt; PPU  D4
+       PPU  D0 &lt;- | 23  26 | -&gt; PPU  D3
+       PPU  D1 &lt;- | 24  25 | -&gt; PPU  D2    
+                  '--------'	 
+</pre>
+<p>Pins 31–35 and 37–40 are connected to the CPU <tt>Dx</tt> lines via 200-ohm resistors. Their function is to prevent a bus conflict.
+</p><p><tt>CC M2</tt> is pulled low by resistor-diode logic when <tt>Genie ROM /CE</tt> is low.
+</p><p><tt>/RESET</tt> only detects power-on reset, not reset-button reset.
+</p><p>Pin 30 goes to an unpopulated location for a capacitor.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=12777">NESDev Forums – <i>Game Genie tracing/diagramming</i></a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/misc__game-genie.html">Game Genie</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__mask-rom-pinout.html">≪ 前: Mask ROM pinout</a></span><span><a href="../item/hardware__nes-cartridge-dimensions.html">次: NES cartridge dimensions ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

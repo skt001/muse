@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC5 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC5 pinout</div>
+</header>
+<h1>MMC5 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC5_pinout">MMC5 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-29T02:27:21Z（rev 24558）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC5 pinout</div>
+<h2>説明</h2>
+<pre>                                                   _____
+                                                  /     \
+                        Audio Amplifier Input -&gt; / 1 100 \ -&gt; Audio Amplifier Output
+                                   Audio DAC &lt;- / 2    99 \ -- AGnd
+                          Audio Pulse Waves &lt;- / 3  (*) 98 \ varies SL3
+                                  +5V AVcc -- / 4        97 \ varies CL3
+                              (fr) PPU A0 -&gt; / 5          96 \ -&gt; CHR A2 †
+                             (fr) PPU A1 -&gt; / 6            95 \ -&gt; CHR A1 †
+                            (fr) PPU A2 -&gt; / 7              94 \ -&gt; CHR A0 †
+                           (fr) PPU A3 -&gt; / 8                93 \ -&gt; PRG RAM A15 (R)
+                          (fr) PPU A4 -&gt; / 9                  92 \ &lt;- /Test Mode
+                         (fr) PPU A5 -&gt; / 10                   91 \ &lt;&gt; PPU D7 (fr)
+                        (fr) PPU A6 -&gt; / 11                     90 \ &lt;&gt; PPU D6 (fr)
+                       (fr) PPU A7 -&gt; / 12                       89 \ &lt;&gt; PPU D5 (fr)
+                      (fr) PPU A8 -&gt; / 13                         88 \ &lt;&gt; PPU D4 (fr)
+                     (fr) PPU A9 -&gt; / 14                           87 \ &lt;&gt; PPU D3 (fr)
+                    (r) CHR A10 &lt;- / 15                             86 \ &lt;&gt; PPU D2 (fr)
+                   (r) CHR A11 &lt;- / 16                               85 \ &lt;&gt; PPU D1 (fr)
+                  (r) CHR A12 &lt;- / 17                                 84 \ &lt;&gt; PPU D0 (fr)
+                 (r) CHR A13 &lt;- / 18                                   83 \ -&gt; /Internal Reset (PRG RAM +CE) (R)
+                (r) CHR A14 &lt;- / 19                                     82 \ &lt;- /External Reset
+               (r) CHR A15 &lt;- / 20                                       81 \ &lt;- +Use Internal Reset
+              (r) CHR A16 &lt;- / 21                                            \
+             (r) CHR A17 &lt;- / 22                                             /
+            (r) CHR A18 &lt;- / 23                                          80 / -- DGnd
+           (r) CHR A19 &lt;- / 24                                          79 / &lt;- M2 (f)
+          (f) PPU A10 -&gt; / 25                                          78 / &lt;- /ROMSEL (f)
+         (f) PPU A11 -&gt; / 26              Nintendo MMC5               77 / &lt;- CPU R/W (f)
+        (f) PPU A12 -&gt; / 27      Package QFP-100, 0.65mm pitch       76 / -&gt; PRG RAM /WE (R)
+      (f) PPU /A13 -&gt; / 28                (20mm × 14mm)             75 / -&gt; PRG RAM /CE (R)
+    Test Input 29 -&gt; / 29                                          74 / -&gt; PRG /CE (r)
+   Test Input 30 -&gt; / 30                                          73 / -&gt; PRG RAM A16 (R)
+                   /                                             72 / -&gt; PRG RAM 1 /CE (RAM/CE + RAM A15) (R)
+                   \                                            71 / -&gt; PRG RAM 0 /CE (RAM/CE + /RAM A15) (R)
+   (f) CIRAM /CE &lt;- \ 31                                       70 / -&gt; PRG RAM A14 (R)
+    (f) CIRAM A10 &lt;- \ 32                                     69 / -&gt; PRG RAM A13 (R)
+       (f) PPU /WR -&gt; \ 33                                   68 / &lt;- CPU A14 (f)        Orientation:
+        (f) PPU /RD -&gt; \ 34                                 67 / &lt;- CPU A13 (f)         --------------------
+            (f) /IRQ &lt;- \ 35                               66 / -&gt; PRG A19 (r)              80         51
+         (frR) CPU D0 &lt;&gt; \ 36                             65 / -&gt; PRG A18 (r)                |         |
+          (frR) CPU D1 &lt;&gt; \ 37                           64 / -&gt; PRG A17 (r)                .-----------.
+           (frR) CPU D2 &lt;&gt; \ 38                         63 / -&gt; PRG A16 (r)              81-| Nintendo o|-50
+            (frR) CPU D3 &lt;&gt; \ 39                       62 / -&gt; PRG A15 (r)                  | MMC5      |
+             (frR) CPU D4 &lt;&gt; \ 40                     61 / -&gt; PRG A14 (r)               100-|@          |-31
+              (frR) CPU D5 &lt;&gt; \ 41                   60 / -&gt; PRG A13 (r)                    \-----------'
+               (frR) CPU D6 &lt;&gt; \ 42                 59 / &lt;- CPU A12 (frR)                    |         |
+                (frR) CPU D7 &lt;&gt; \ 43               58 / &lt;- CPU A11 (frR)                   01         30
+                     +5V DVcc -- \ 44             57 / -- + Backup battery
+                  (frR) CPU A0 -&gt; \ 45           56 / -&gt; PRG RAM Vcc Output   Legend:
+                   (frR) CPU A1 -&gt; \ 46         55 / &lt;- CPU A10 (frR)         ------------------------------
+                    (frR) CPU A2 -&gt; \ 47       54 / &lt;- CPU A9 (frR)           --[MMC5]-- Power
+                     (frR) CPU A3 -&gt; \ 48  O  53 / &lt;- CPU A8 (frR)            -&gt;[MMC5]&lt;- MMC5 input
+                      (frR) CPU A4 -&gt; \ 49   52 / &lt;- CPU A7 (frR)             &lt;-[MMC5]-&gt; MMC5 output
+                       (frR) CPU A5 -&gt; \ 50 51 / &lt;- CPU A6 (frR)              &lt;&gt;[MMC5]&lt;&gt; Bidirectional
+                                        \     /                                   f      Famicom connection
+                                         \   /                                    r      ROM chip connection
+                                          \ /                                     R      RAM chip connection
+                                           V
+</pre>
+<p>† Default connections ("CL mode"):
+</p>
+<ul><li>Connect CHR-ROM A0 directly to PPU A0. (CL4)</li>
+<li>Connect CHR-ROM A1 directly to PPU A1. (CL5)</li>
+<li>Connect CHR-ROM A2 directly to PPU A2. (CL6)</li>
+<li>Leave output pins 94, 95 &amp; 96 disconnected on the MMC5.</li></ul>
+<p>For smooth vertical scrolling in vertical split mode ("SL mode"):
+</p>
+<ul><li>Connect CHR-ROM A0 only to pin 94 of the MMC5. (SL4)</li>
+<li>Connect CHR-ROM A1 only to pin 95 of the MMC5. (SL5)</li>
+<li>Connect CHR-ROM A2 only to pin 96 of the MMC5. (SL6)</li></ul>
+<p>"CL mode" passes the lowest PPU address bits straight to CHR ROM, while "SL mode" runs them through MMC5. SL mode allows the MMC5 to perform independent, scanline-precise vertical scrolling in vertical split mode on the side specified by register $5200. CL mode does not.
+All known MMC5 cartridges use CL mode. It is not known why SL mode was not used instead; possibly ROM speed issues.
+</p><p>CL3, SL3:
+</p>
+<ul><li>In letterless revision:
+<ul><li>97 (CL3) is an output, showing the inverse of status bit $5204.0 (read), which comes from a detection circuit that tracks the relation of M2 vs CPU A0.</li>
+<li>98 (SL3) is an input, and functionality is unknown.  Part of its functionality appears to be enabled when pin 92 is high.</li></ul></li>
+<li>In "A" revision, 97 and 98 are two GPIO, see <a href="../item/mapper__mmc5.html#CL3_/_SL3_Data_Direction_and_Output_Data_Source_(MMC5A:_$5207_write_only)" title="MMC5">MMC5 § CL3/SL3</a></li></ul>
+<p>Audio circuit topology for HVC-ExROM boards:
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc5-audio.html">≪ 前: MMC5 audio</a></span><span><a href="../item/mapper__mmc6.html">次: MMC6 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

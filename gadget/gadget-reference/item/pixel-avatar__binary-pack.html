@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary pack | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/pixel-avatar.html">ピクセルアバター</a> ／ Binary pack</div>
+</header>
+<h1>Binary pack <span class="tag">[ピクセルアバター]</span></h1>
+<div class="meta"><strong>分類:</strong> ピクセルアバター<br>
+<strong>出典ファイル:</strong> <code>protocols/PIXEL_AVATAR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Binary pack</div>
+<h2>説明</h2>
+<p>All integers and RGB565 palette entries are little-endian. CRCs are IEEE CRC32 (the value from Python <code>zlib.crc32</code>). Maximum total pack size is 65,536 bytes. Header is exactly 64 bytes:</p>
+<table><thead><tr><th>Offset</th><th>Field</th><th>Size</th><th>Rules</th></tr></thead><tbody><tr><td>0</td><td>magic</td><td>8</td><td><code>MSPIX01\0</code></td></tr><tr><td>8</td><td>total_size</td><td>u32</td><td>Exact file size; no trailing bytes</td></tr><tr><td>12</td><td>width</td><td>u16</td><td>16..128</td></tr><tr><td>14</td><td>height</td><td>u16</td><td>16..128</td></tr><tr><td>16</td><td>palette_count</td><td>u16</td><td>1..64</td></tr><tr><td>18</td><td>flags</td><td>u16</td><td>0; unknown flags rejected</td></tr><tr><td>20</td><td>capabilities</td><td>u32</td><td>15: generic breathing, bob, tap and state feedback; no face rig</td></tr><tr><td>24</td><td>source_key</td><td>32 bytes</td><td>Opaque SHA-256 asset-generation key. Default compiler key is SHA-256 of input bytes; the SDK installer uses the paired still's content key, a SHA-256 over the URL of the still copy the device fetched and that copy's strong ETag (not the identity's revision, so an identity edit such as a rename keeps the pack). Without avatar sync (the avatar face's stored picture is the source) it is a SHA-256 over the domain string <code>muse-pixel-face-v1</code> with its NUL terminator, then the stored JPEG's bytes, so a new picture hides the pack and the same picture keeps it. Installers treat the key as opaque: take it from <code>pixel.image</code>'s <code>source_key</code> or <code>pixel.assets</code>, never compute it. Never credentials.</td></tr><tr><td>56</td><td>payload_crc</td><td>u32</td><td>CRC32 of all bytes after offset 64</td></tr><tr><td>60</td><td>header_crc</td><td>u32</td><td>CRC32 of bytes 0..59</td></tr></tbody></table>
+<p>Payload: <code>palette_count * 2</code> RGB565 palette bytes; <code>width * height</code> one-byte palette indices; <code>width * height</code> alpha bytes. Every index must be smaller than palette_count, including fully transparent cells. At least one alpha cell must be nonzero. Black is an ordinary palette color, not a transparency key. Alpha is 0..255 and the runtime composites it onto the selected UI background. Pixels, palette and source_key are immutable. Package boundaries, source key, counts and CRCs are validated before publication.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/pixel-avatar.html">分類ページ: ピクセルアバター</a></li>
+<li><a href="../item/pixel-avatar__top.html">Pixel avatar asset contract (v1)</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__compiler.html">Compiler</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+<li><a href="../item/pixel-avatar__device-integration.html">Device integration</a> <span class="count">(protocols/PIXEL_AVATAR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/pixel-avatar__top.html">≪ 前: Pixel avatar asset contract (v1)</a></span><span><a href="../item/pixel-avatar__compiler.html">次: Compiler ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

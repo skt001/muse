@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode Battler | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Barcode Battler</div>
+</header>
+<h1>Barcode Battler <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Barcode_Battler">Barcode Battler</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T02:22:21Z（rev 24736）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Barcode Battler</div>
+<h2>説明</h2>
+<p>The <b><a href="https://en.wikipedia.org/wiki/Barcode_Battler" class="extiw" title="wikipedia:Barcode Battler">Barcode Battler</a></b> is a handheld electronic game released by Epoch Co. which uses a barcode scanner to generate ingame characters and items. A successor called the <b>Barcode Battler II</b> would later be released in Japan with an output port to interface with video game consoles such as the Famicom and Super Famicom. (This is the version released internationally as the Barcode Battler)
+</p><p>A Famicom <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> cable was bundled with the game <i>Barcode World</i> in order to interface with the device, which is what this page will describe.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Input_($4017_Read)"><span id="Input_.28.244017_Read.29"></span>Input ($4017 Read)</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xDxx
+      |
+      +---- Serial data
+</pre>
+<p>The transmission format appears to be level-shifted RS232 serial at 1200 baud:
+</p>
+<ul><li>1 Start bit (must be 1=LOW)</li>
+<li>8 Data bits (LSB first, 1=LOW=Zero, 0=HIGH=One)</li>
+<li>1 Stop bit (must be 0=HIGH)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Data_format">Data format</h2></div>
+<p>The data format is a 20-byte ASCII string consisting of a 13-character barcode followed by a 7-character ID.
+</p><p>Known barcode formats:
+</p>
+<ul><li><a href="https://en.wikipedia.org/wiki/EAN-13" class="extiw" title="wikipedia:EAN-13">EAN-13</a></li>
+<li><a href="https://en.wikipedia.org/wiki/EAN-8" class="extiw" title="wikipedia:EAN-8">EAN-8</a> (<i>leading</i> space padding)</li>
+<li><code>ERROR</code> (<i>trailing</i> space padding, denotes scanning error)</li></ul>
+<p>An emulator providing barcode inputs should pad smaller codes to 8 or 13 characters by prepending '0's  and then treating it as one of the above formats. This allows the <a href="https://en.wikipedia.org/wiki/UPC-A" class="extiw" title="wikipedia:UPC-A">UPC-A</a> and <a href="https://en.wikipedia.org/wiki/UPC-E" class="extiw" title="wikipedia:UPC-E">UPC-E</a> formats to be used in <i>Barcode World</i>, though tests with the Super Famicom interface indicate that UPC-E is not supported by the Barcode Battler hardware.
+</p><p><br>
+Known IDs:
+</p>
+<ul><li><code>EPOCH\r\n</code> - sent by hardware (i.e. CRLF line ending)</li>
+<li><code>SUNSOFT</code> - alternate string accepted by <i>Barcode World</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://snes.nesdev.org/wiki/Barcode_Battler_II_Interface">Barcode Battler II Interface</a> for Super Famicom</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://problemkaputt.de/everynes.htm#controllersbarcodebattlerbarcodereader">nocash's documentation</a> (covers FC &amp; SFC protocols)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__bandai-hyper-shot.html">≪ 前: Bandai Hyper Shot</a></span><span><a href="../item/controller__coconuts-japan-pachinko-controller.html">次: Coconuts Japan Pachinko Controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

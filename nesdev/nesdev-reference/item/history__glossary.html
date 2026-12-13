@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/history.html">歴史・用語</a> ／ Glossary</div>
+</header>
+<h1>Glossary <span class="tag">[歴史・用語]</span></h1>
+<div class="meta"><strong>分類:</strong> 歴史・用語<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Glossary">Glossary</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-04-13T23:54:21Z（rev 22604）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Glossary</div>
+<h2>説明</h2>
+<p>These terms are commonly used in technical discussions about the Nintendo Entertainment System and Nintendo Family Computer.
+Additional well-known computer science terms are listed at <a href="../item/misc__before-the-basics.html" title="Before the basics">Before the basics</a>, and terms specific to integrated circuits are at <a href="../item/misc__visual-circuit-tutorial.html#Terms" title="Visual circuit tutorial">Visual circuit tutorial#Terms</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="0">0</h2></div>
+<dl><dt>10NES</dt>
+<dd>The program running on the <a href="../item/hardware__cic-lockout-chip.html" title="CIC lockout chip">CIC</a>.</dd>
+<dt>60-pin</dt>
+<dd>Referring to Famicom cassettes. The Famicom and most famiclones for the Asian market use 60-pin cassettes, which have audio passthrough and no lockout chip.</dd>
+<dt>72-pin</dt>
+<dd>Referring to NES Game Paks. The NES and most famiclones for the North American and European markets use 72-pin Game Paks, which have expansion port passthrough and a different lockout chip for each market.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="A">A</h2></div>
+<dl><dt>Address decoding</dt>
+<dd>Translation of addresses on the console's address buses into chip enables and addresses for the various ROMs and RAMs in the cartridge. In most cartridges, this involves some form of bank switching.</dd>
+<dt>ASIC</dt>
+<dd>Application specific integrated circuit. Used with mappers involving complicated logic that the IC chip is made specific to this purpose.</dd>
+<dt>Attribute</dt>
+<dd>A part of video memory that selects which part of the palette is used for a given sprite or area of the background.</dd>
+<dt>Attribute table</dt>
+<dd>The 64-byte table of background tile attributes at the end of each of the four nametables.</dd>
+<dt>Audio Processing Unit (<a href="../item/apu__apu.html" title="APU">APU</a>)</dt>
+<dd>The hardware on the NES/Famicom that generates audio output.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="B">B</h2></div>
+<dl><dt>Background</dt>
+<dd>A grid of tiles (programmed using <a href="../item/ppu__ppu-nametables.html" class="mw-redirect" title="Nametable">nametables</a>).</dd>
+<dt>Backdrop</dt>
+<dd>Pixels which do not contain either an opaque background or opaque sprite pixel, which display either the color in entry 0 of palette RAM or the palette index inputted on the PPU's EXT pins (normally 0).</dd>
+<dt>Bank switching</dt>
+<dd>The primary function of a mapper. Because the CPU and PPU don't have enough address space to see the entire ROM at once, the ROM is conceptually divided into "pages" or "banks", where the most significant bits of the ROM address are treated as a page number. The CPU writes a page number to the mapper's port, and the mapper puts this number on the most significant bits of the ROM address to make the selected page visible to the rest of the system. More advanced mappers have "fine-grained bank switching", which makes separate banks available in separate windows of the address space.</dd>
+<dt>Battery RAM</dt>
+<dd>RAM made nonvolatile by the addition of a battery backup circuit. This is used to let the player save progress in games with more than one chapter. Almost all battery RAM in NES games is PRG RAM; a couple games on very uncommon mappers have battery-backed CHR RAM.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="C">C</h2></div>
+<dl><dt>Camera</dt>
+<dd>Abstraction for the part of a world that is displayed on the screen. The illusion of a moving camera is created by scrolling the background and moving all the sprites at once.</dd>
+<dt>Cassette</dt>
+<dd>
+<ol><li>Japanese term for "cartridge" that corresponds to the term "Game Pak" used in other markets.</li>
+<li>Philips <a href="https://en.wikipedia.org/wiki/Compact_Cassette" class="extiw" title="wikipedia:Compact Cassette">Compact Cassette</a>, the magnetic tape storage medium for the <a href="https://en.wikipedia.org/wiki/Famicom_Data_Recorder" class="extiw" title="wikipedia:Famicom Data Recorder">Famicom Data Recorder</a> and for homemade mix tapes of NES game background music.</li></ol></dd></dl>
+<dl><dt>cel</dt>
+<dd>a frame of animation</dd>
+<dt>CGRAM (Color Generator RAM)</dt>
+<dd>Used by Nintendo to mean Palette RAM.</dd>
+<dt>CHR (character)</dt>
+<dd>Another word for pattern tables, after the traditional name <a href="https://en.wikipedia.org/wiki/character_generator" class="extiw" title="wikipedia:character generator">character generator</a> for a tiled background plane.</dd>
+<dt>CHR RAM</dt>
+<dd>An SRAM on the cartridge, usually 8192 bytes, normally mapped at $0000-$1FFF and holding pattern tables.</dd>
+<dt>CHR ROM</dt>
+<dd>ROM in the cartridge which is connected to the PPU, normally mapped at $0000-$1FFF and holding pattern tables.</dd>
+<dt>CIC (Checking Integrated Circuit)</dt>
+<dd>Nintendo's term for what the public knows better as the lockout chip.</dd>
+<dt>CIC clone</dt>
+<dd>A microcontroller generating the same pseudorandom stream as the authentic CIC. Examples include Tengen's Rabbit and Kevin Horton's CIClone.</dd>
+<dt>CIC stun</dt>
+<dd>Freezing the CIC by using a charge pump to pulse negative voltage on the data pins.</dd>
+<dt>CIRAM (Console-Internal RAM)</dt>
+<dd>A 2 KiB SRAM in the NES, normally mapped at $2000-$3FFF on the PPU bus and used to hold nametables and attribute tables. The cartridge controls where and even if this is mapped. CIRAM may have originally stood for Character-Internal RAM, but this is rarely mapped in the pattern table region.</dd>
+<dt>CL</dt>
+<dd>Used on PCBs to refer to solder jumpers that are connected by default and must be cut to disconnect them.</dd>
+<dt>Collision</dt>
+<dd>The coincidence or overlapping of two "objects" which may be made of background tiles, one or more sprites, or a combination of these.  Collision detection is done by the software since the Famicom/NES hardware has no collision detection circuitry.</dd>
+<dt>Control Deck</dt>
+<dd>The console itself, into which the Game Pak is inserted and to which the controllers and outputs are connected.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="D">D</h2></div>
+<dl><dt>Dendy</dt>
+<dd>A brand name of clone Famicom consoles from Russia that use PAL signals but using timings to allow NTSC games to run.</dd>
+<dt>Discrete logic</dt>
+<dd>Mapper logic involving standard digital logic ICs such as 74xx series.</dd>
+<dt>Display list</dt>
+<dd>A set of data to be copied to video memory. On the NES, it is usual to prepare display lists for sprites and the background during draw time and copy them to video memory during vertical blank.</dd>
+<dt>DRAM</dt>
+<dd>Dynamic random access memory, or memory that needs to be periodically refreshed.</dd>
+<dt>Draw time</dt>
+<dd>Time outside vertical blanking, when the PPU is busy drawing the picture.</dd>
+<dt>Duty cycle</dt>
+<dd>The fraction of a cycle a signal stays high. For example, most input clock signals have a duty cycle of 50%. The <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse channels</a> in the APU have a variable duty cycle.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="E">E</h2></div>
+<dl><dt>Expansion audio</dt>
+<dd>Extra audio in the cartridge in several titles, used in Famicom only, not in NES.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="F">F</h2></div>
+<dl><dt>Famiclone</dt>
+<dd>A third-party clone of the Famicom and/or NES hardware. A few units have swapped <a href="../item/apu__apu-pulse.html" title="APU Pulse">APU duty cycles</a>, as 12.5, 50, 25 and 25 negated instead.</dd>
+<dt>Family Computer, Famicom, FC</dt>
+<dd>A video game console released by Nintendo in 1983 that would later be redesigned and rebranded as the Nintendo Entertainment System, or NES. There are a few key <a href="../item/misc__family-computer.html#Differences_from_the_NES" title="Family Computer">differences</a> between the two consoles.</dd>
+<dt>Fixed bank</dt>
+<dd>A window of address space that always points to the same bank, or the bank that appears in this window. Because a fixed bank is unaffected by bank switching. Often used to store interrupt handlers, code that accesses large amounts of data spread across several banks, or anything else that must always be available. Several mappers fix the last bank of the PRG ROM at $C000-$FFFF or $E000-$FFFF. Mappers that use outer bank switching will have a separate fixed bank for each outer bank.</dd>
+<dt>Flip</dt>
+<dd>Reflection of an image. For example, a "vertical flip" turns an M into a W as the pixels move vertically across a horizontal axis.</dd>
+<dt>Forced blanking</dt>
+<dd>Turning off the rendering circuitry by writing zero to <a href="../item/ppu__ppu-registers.html" title="PPU registers">$2001</a>. When bits 4 and 3 of this port are both clear (<code>xxx00xxx</code>), the CPU can access VRAM through the PPU ports outside the vertical blanking period.</dd>
+<dt>Front-loader</dt>
+<dd>NES-001, the original version of the 72-pin NES. It uses a pseudo-ZIF socket for Game Paks.</dd>
+<dt>Four screen</dt>
+<dd>A mapping of cartridge memory to the PPU bus that expands the memory available for nametables to 4K, thus allowing four distinct nametables.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="G">G</h2></div>
+<dl><dt><a href="../item/misc__game-genie.html" title="Game Genie">Game Genie</a></dt>
+<dd>A lock-on unit developed by Codemasters and distributed by Galoob that patches NES games with user-entered single-byte changes.</dd>
+<dt>Game Pak</dt>
+<dd>A cartridge for a Nintendo console. It contains ROMs, mappers, and possibly other circuitry.</dd>
+<dt><a href="https://en.wikipedia.org/wiki/Code_golf" class="extiw" title="wikipedia:Code golf">Golf</a></dt>
+<dd>Aggressive micro-optimization of a program for speed or size, often as a friendly competition to produce the fastest or smallest version of a particular routine. Compare the concept of "frame wars" in the tool-assisted speedrun community. In practice, <a href="https://en.wikipedia.org/wiki/Premature_optimization" class="extiw" title="wikipedia:Premature optimization">golf is far less necessary</a> on the NES than on the Atari 2600 except in a few cases. These include squeezing 17K of code into 16K for an <a href="../item/mapper__nrom.html" title="NROM">NROM</a>-128 release, squeezing a routine into a ROM hack of an already tightly packed game such as <i>Super Mario Bros.</i>, getting a routine to finish in one frame or one vertical blank, or producing a code library used by other programs that have a similar reason to be space or time efficient.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="I">I</h2></div>
+<dl><dt>IRQ (Interrupt Request)</dt>
+<dd>A maskable hardware interrupt. Used most often by external hardware to do split-screen scrolling or to trigger events (like disk-loading on the Famicom Disk System or ending a game on the NES-EVENT boards).</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="L">L</h2></div>
+<dl><dt>Left pattern table</dt>
+<dd>The pattern table at PPU $0000-$0FFF. So-called due to display conventions in debugging emulators.</dd>
+<dt>Lock-on</dt>
+<dd>Referring to a cartridge with two connectors: one to connect to the console and another to connect to another cartridge to use its CIC and/or to modify its program.</dd>
+<dt>Lockout chip</dt>
+<dd>Nintendo's scheme used in the front-loading NES to block the use of infringing copies of its games and to reassure retailers that the NES wouldn't have the flood of low-quality games seen on second-generation consoles. Nintendo was successfully sued in antitrust court over this and other practices. It consists of two 4-bit CIC microcontrollers, one in the Control Deck and one in each Game Pak, passing a stream of pseudorandom numbers back and forth.</dd>
+<dt>Lockout defeat</dt>
+<dd>Various ways of getting a program to run without an authentic CIC. These include CIC clone and CIC stun.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="M">M</h2></div>
+<dl><dt><a href="../item/mapper__mapper.html" title="Mapper">Mapper</a></dt>
+<dd>Circuitry on the Game Pak to perform address decoding and counting.</dd>
+<dt>Mapper hack</dt>
+<dd>A patch to a ROM that uses one mapper to make it work with a different kind of mapper.</dd>
+<dt>Memory Management Controller (MMC)</dt>
+<dd>Name for ASIC mappers made by Nintendo.</dd>
+<dt>Metatile</dt>
+<dd>A block of tile numbers written to the background as a unit. These blocks, often 2x2 tiles (16x16 pixels) in size, are common building blocks for area maps in NES games.</dd>
+<dt><a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a></dt>
+<dd>Presence of one memory area at more than one place in the memory map.  In the PPU memory, mirroring is used in the nametables to repeat the screen horizontally or vertically, thus the distinguishing terms "horizontal mirroring" and "vertical mirroring" are used.</dd>
+<dt><a href="../item/mapper__multicart.html" title="Multicart">Multicart</a></dt>
+<dd>A cartridge containing several otherwise unrelated programs.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="N">N</h2></div>
+<dl><dt><a href="../item/ppu__ppu-nametables.html" class="mw-redirect" title="Nametable">Nametable</a></dt>
+<dd>Any of four areas in VRAM (PPU addresses $2000-$23FF, $2400-$27FF, $2800-$2BFF, $2C00-$2FFF) specifying which tiles to display at which places in the background. Each is 32 by 30 tiles and ends with an attribute table.</dd>
+<dt>Nintendo Entertainment System, NES</dt>
+<dd>A video game console released by Nintendo in 1985 that was redesigned and rebranded from the Family Computer (Famicom).</dd>
+<dt>NMI</dt>
+<dd>Non-maskable interrupt. Used in NES/Famicom for vertical blank.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="O">O</h2></div>
+<dl><dt><a href="../item/ppu__ppu-oam.html" title="PPU OAM">Object Attribute Memory (OAM)</a></dt>
+<dd>A 256-byte DRAM inside the PPU holding the sprite display list.</dd>
+<dt><a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">Open bus</a></dt>
+<dd>A data bus that repeats the last read value when no memory or I/O circuit responds to a particular address.</dd>
+<dt>Outer bank</dt>
+<dd>A large bank that encompasses a complete set of smaller banks. A mapper supporting an outer bank has one set of ports for "normal" bank switching and a second set of ports that switches higher address lines to make completely separate programs appear. It usually even switches otherwise fixed banks. Used most commonly in multicarts.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="P">P</h2></div>
+<dl><dt>Palette</dt>
+<dd>A color lookup table.</dd>
+<dt>Palette RAM</dt>
+<dd>A 28-entry RAM inside the PPU specifying the colors used by the eight 4-color palettes.</dd>
+<dt>Pattern table</dt>
+<dd>Two 4096 byte areas of video memory, mapped at PPU $0000-$0FFF and $1000-$1FFF. Each contains 256 tiles.</dd>
+<dt>Picture Processing Unit (<a href="../item/ppu__ppu.html" title="PPU">PPU</a>)</dt>
+<dd>It generates the video signal.</dd>
+<dt>Piggyback</dt>
+<dd>Synonym for lock-on used by <a rel="nofollow" class="external text" href="http://www.consoledatabase.com/companies-organisations/hes/">Home Entertainment Suppliers (HES)</a>.</dd>
+<dt>Port</dt>
+<dd>An address mapped to input or output instead of ROM or RAM.</dd>
+<dt>PRG (program)</dt>
+<dd>Memory in the cartridge on the CPU bus.</dd>
+<dt>PRG RAM</dt>
+<dd>RAM in the cartridge on the CPU bus, in contrast to the internal RAM at $0000-$07FF which is usually called main RAM, system RAM, or just RAM. With few exceptions, PRG RAM is located at $6000-$7FFF and decoded with the equivalent of <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">a circuit like this</a> inside the mapper.</dd>
+<dt>PRG ROM</dt>
+<dd>ROM on the CPU's bus, containing a program to be executed and data for the program to use. In games using CHR RAM, it may also contain data to be copied to CHR RAM.</dd>
+<dt>Priority</dt>
+<dd>Which graphics appear in front of other graphics. In general, sprites earlier in OAM appear in front of later sprites, and a sprite may appear in front of or behind the background.</dd>
+<dt>Proportional font</dt>
+<dd>A font whose glyphs (character pictures) have different widths. These can fit more text onto the screen than the more common monospace (fixed-width) fonts but are rarely used on NES because of the processing overhead involved with drawing each line of text.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="R">R</h2></div>
+<dl><dt>Raster</dt>
+<dd>A horizontal line of the output picture. (Also: scanline)</dd>
+<dt>Ratchet scrolling</dt>
+<dd>Scrolling that is only allowed by the game engine to occur in one direction. <i>Super Mario Bros.</i> is a famous example of this.</dd>
+<dt>Rendering</dt>
+<dd>The video memory access and processing done by the PPU to produce a video signal. Rendering is enabled through bits 3 and 4 of $2001; disabling it is called forced blanking. Rendering is in progress if it is enabled and the PPU is not in vertical blanking.</dd>
+<dt>Right pattern table</dt>
+<dd>The pattern table at PPU $1000-$1FFF. So-called due to display conventions in debugging emulators.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="S">S</h2></div>
+<dl><dt>Scanline</dt>
+<dd>A horizontal line of the output picture. (Also: raster)</dd>
+<dt><a href="../item/ppu__ppu-scrolling.html" title="PPU scrolling">Scrolling</a></dt>
+<dd>Movement of the visible portion of a background.</dd>
+<dt>SL</dt>
+<dd>Used on PCBs to refer to solder jumpers that are not connected by default and must be soldered to connect them.</dd>
+<dt>Sliver</dt>
+<dd>An 8x1-pixel section of a tile. The PPU operates by fetching 2-byte slivers from pattern tables and passing them through shift registers.</dd>
+<dt><a href="https://en.wikipedia.org/wiki/Busy_waiting" class="extiw" title="wikipedia:Busy waiting">Spin</a></dt>
+<dd>To repeatedly read a particular address in a loop until its value changes. A program can spin on an input port or on a RAM address that is modified by an interrupt handler.</dd>
+<dt>Sprite</dt>
+<dd>An entry of 4 bytes in OAM, controlling a small block of 8x8 pixels that can be moved around on the screen. It has X and Y coordinates, a tile index into one of the pattern tables, vertical and horizontal flip switches, and priority.</dd>
+<dt>Sprite 0 hit</dt>
+<dd>A PPU feature that performs pixel-perfect collision detection between sprite 0 and the background. When a non-transparent pixel of the first sprite in OAM overlaps a non-transparent pixel of the background, bit 6 ($40) of PPU register $2002 is set to 1. This is commonly used to provide timing for split-screen scrolling when the cartridge doesn't have some kind of IRQ.</dd>
+<dt>Sprite limit</dt>
+<dd>The PPU cannot render more than eight sprite slivers on one scanline. Sprites beyond the eighth will drop out.</dd>
+<dt>SRAM</dt>
+<dd><a href="https://en.wikipedia.org/wiki/Static_random_access_memory" class="extiw" title="wikipedia:Static random access memory">Static random access memory</a> is memory made with latches, which does not need to be refreshed but takes four to six times as much die space as DRAM. PRG RAM and CHR RAM are generally SRAM. Occasionally, it stands for "save RAM", which means the same as battery RAM.</dd>
+<dt><a href="../item/misc__stack.html" title="Stack">Stack</a></dt>
+<dd>An area of memory used to store values in last-in, first-out (LIFO) manner, especially the area at $0100-$01FF used to store return addresses when a subroutine is called.</dd>
+<dt>Strobe</dt>
+<dd>A signal that defines sampling points for another signal. Think of a strobe light that captures the state of whatever it's shining on when it's on to get the analogy.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="T">T</h2></div>
+<dl><dt>Tile</dt>
+<dd>An 8x8 pixel piece of graphics. Tile data on the NES has 2 bits per pixel, and each pixel in a tile can have one of three colors or transparency.</dd>
+<dt>Top-loader</dt>
+<dd>NES-101, a 72-pin console released during the end of the NES's commercial era that takes cartridges in the top, like most other consoles. It has no lockout chip.</dd>
+<dt>Trainer</dt>
+<dd>In video games, a <a href="https://en.wikipedia.org/wiki/Trainer_(games)" class="extiw" title="wikipedia:Trainer (games)">trainer</a> is a patch to add a cheat menu. In <a href="../item/fileformat__ines.html" title="INES">iNES</a>, a "trainer" is an extra 512-byte segment of PRG ROM that can be used by a ROM image that has had a trainer added but is more commonly used by support routines used by mapper hacks for obsolete floppy-disk-based copiers.</dd>
+<dt>Transparent</dt>
+<dd>In the case of overlapping graphics, a transparent pixel means that pixels from the graphics behind this graphic show through.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="U">U</h2></div>
+<dl><dt>Unlicensed</dt>
+<dd>Referring to video games for the NES published outside of a contract with Nintendo. Most of these use a lockout defeat; a few use lock-on.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="V">V</h2></div>
+<dl><dt>Variable-width font (VWF)</dt>
+<dd>Synonym for proportional font.</dd>
+<dt>Vector</dt>
+<dd>One of three addresses at the end of the <a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">CPU memory map</a>, telling the CPU where to start executing instructions after an <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">interrupt</a> is asserted.</dd>
+<dt>Vertical blank</dt>
+<dd>The interval between video frames.</dd>
+<dt>VRAM</dt>
+<dd>Video RAM. This is a generic term for the PPU bus which encompasses memory for pattern tables, nametables, attributes tables, and palettes.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="W">W</h2></div>
+<dl><dt>Window</dt>
+<dd>A set of contiguous CPU or PPU addresses mapped to a particular bank of memory.</dd>
+<dt>Work RAM, WRAM</dt>
+<dd>See PRG RAM.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Z">Z</h2></div>
+<dl><dt><a href="../item/controller__zapper.html" title="Zapper">Zapper</a></dt>
+<dd>The <a href="https://en.wikipedia.org/wiki/light_gun" class="extiw" title="wikipedia:light gun">light gun</a> for NES.</dd></dl>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/history.html">分類ページ: 歴史・用語</a></li>
+<li><a href="../item/misc__before-the-basics.html">Before the basics</a></li>
+<li><a href="../item/misc__visual-circuit-tutorial.html">Visual circuit tutorial</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__game-genie.html">Game Genie</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__multicart.html">Multicart</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/ppu__ppu-scrolling.html">PPU scrolling</a></li>
+<li><a href="../item/misc__stack.html">Stack</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html">CPU memory map</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/history__forbidden-four.html">≪ 前: Forbidden Four</a></span><span><a href="../item/history__myths.html">次: Myths ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

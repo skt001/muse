@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What it must never carry | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/error-report.html">クラッシュ報告</a> ／ What it must never carry</div>
+</header>
+<h1>What it must never carry <span class="tag">[クラッシュ報告]</span></h1>
+<div class="meta"><strong>分類:</strong> クラッシュ報告<br>
+<strong>出典ファイル:</strong> <code>protocols/ERROR_REPORT.md</code></div>
+<h2>書式</h2>
+<div class="syntax">What it must never carry</div>
+<h2>説明</h2>
+<p>The report is sent without asking the owner each time, so it is limited to what describes the program and not the person or the place:</p>
+<ul><li>No logs, and no text that came from outside the program: an exception's message, a path, a URL, a command's parameters or output.</li><li>No network names or addresses, and no identifier of the device, its owner or its Muse. Muse already knows which device the stream belongs to.</li><li><code>fault.cause</code> and <code>fault.detail</code> come only from the program's own source: an exception's type, an assertion's text, a file name, a line, a function.</li></ul>
+<p>For anything more, Muse asks the owner first.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/error-report.html">分類ページ: クラッシュ報告</a></li>
+<li><a href="../item/error-report__top.html">How a gadget tells Muse that it crashed</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__the-message.html">The message</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__sending-it.html">Sending it</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+<li><a href="../item/error-report__compatibility.html">Compatibility</a> <span class="count">(protocols/ERROR_REPORT.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/error-report__the-message.html">≪ 前: The message</a></span><span><a href="../item/error-report__sending-it.html">次: Sending it ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

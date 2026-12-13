@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後続バイトの範囲とポインタの計算 | Shift_JIS リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">Shift_JIS リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 後続バイトの範囲とポインタの計算</div></header>
+<h1>後続バイトの範囲とポインタの計算 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.3.1 節（Shift_JIS 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>ポインタ = (先行 − 先行オフセット) × 188 + 後続 − オフセット</pre></div>
+<h2>説明</h2>
+<p>WHATWG Shift_JIS 復号器（12.3.1 節）では、後続バイトは <code>0x40</code>–<code>0x7E</code> または <code>0x80</code>–<code>0xFC</code> の範囲にあるときに2バイト文字として扱われます。</p>
+<p>ポインタは次のように求めます。先行オフセットは、先行バイトが <code>0x9F</code> 以下なら <code>0x81</code>、そうでなければ <code>0xC1</code> です。オフセットは、後続バイトが <code>0x7F</code> 未満なら <code>0x40</code>、そうでなければ <code>0x41</code> です。</p>
+<p>後続バイトとして読み取られたバイトは、単独の文字としては扱われません。後続バイトの値には ASCII の記号と同じ値が含まれます。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/rule-lead-byte.html">2バイト文字の先行バイトの範囲</a> <span class="count">規則</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-lead-byte.html">2バイト文字の先行バイトの範囲</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-eudc.html">EUDC 範囲（ポインタ 8836–10715）</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の Shift_JIS 復号器（12.3.1 節）と索引 jis0208（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 SHIFTJIS.TXT と CP932.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Genie | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Game Genie</div>
+</header>
+<h1>Game Genie <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Game_Genie">Game Genie</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-04-05T15:08:12Z（rev 21744）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 7 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Game Genie</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Game-Genie-NES.jpg">File:Game-Genie-NES.jpg</a>] Game Genie</p>
+<p>The <b>Game Genie</b> is a enhancement cart for the NES designed by <a href="https://en.wikipedia.org/wiki/Camerica" class="extiw" title="wikipedia:Camerica">Camerica</a> and distributed by <a href="https://en.wikipedia.org/wiki/Galoob" class="extiw" title="wikipedia:Galoob">Galoob</a> and Camerica. It functions as a pass-thru, with a <a href="../item/hardware__cartridge-connector.html#Pinout_of_72-pin_NES_consoles_and_cartridges" title="Cartridge connector">72-pin cartridge connector</a> connecting it to the NES, and a 72-pin cartridge slot for a game to be inserted into. When plugged in between a game and the NES and turned on, it provides a simple interface to enter up to three cheat codes, which then modify the behavior of the game.
+First revision were build using <a href="../item/hardware__nes-game-genie-ic-pinout.html" title="NES Game Genie IC pinout">ASIC blob chip</a> and 4 kB ROM, the latter one has both chips integrated into single epoxy blob. There even exist a console (<i>Geniecom Enhance Console video Game</i>) that has the Game Genie ASIC DIP CHIP (<i>GENIECOM-V1 BIC</i>) built it.
+</p><p>The Game Genie is not assigned a <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> number.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Game_Genie_Revision_1.5A_(PCB_Front).jpg">File:Game Genie Revision 1.5A (PCB Front).jpg</a>] PCB Front</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Game_Genie_Revision_1.5A_(PCB_Back).jpg">File:Game Genie Revision 1.5A (PCB Back).jpg</a>] PCB Back</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Game_genie_blob_top.jpg">File:Game genie blob top.jpg</a>] Blob Top</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Game_genie_blob_bottom.jpg">File:Game genie blob bottom.jpg</a>] Blob Bottom</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nesgenieformat.png">File:Nesgenieformat.png</a>] A diagram that explains the format of the codes.</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Technical">Technical</h2></div>
+<p>The Game Genie works by intercepting CPU reads and replacing the game cart's response with its own response. It can intercept any three addresses in CPU $8000…$FFFF and respond with a single replacement for each. To make the tool more compatible with <a href="../item/history__glossary.html#B" title="Glossary">bank-switching</a>, each of the three codes has an optional compare value which can be used to only replace the byte if the original byte matches the compare, hopefully limiting the cheat to functioning on the desired bank.
+</p><p>When first booted, the Game Genie presents its own 4-KiB <a href="../item/history__glossary.html#P" title="Glossary">PRG ROM</a> (mapped at $c000-$ffff and mirrored 4 times; $8000-$bfff is open bus) and a series of simple gates masquerading as a <a href="../item/history__glossary.html#C" title="Glossary">CHR ROM</a>. The included PRG ROM runs code to show a simple code entry user interface. When the user presses Start, the cheat values are written to memory-mapped registers, and then another register is written which switches the Game Genie into game mode, where the attached game cart's CHR and PRG is passed through, save whatever code replacements were defined. The Game Genie remains in game mode until power-cycled, and will respond to no further writes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Software_version">Software version</h2></div>
+<p>The only version known to exists is 1.5A (CRC32 = 1A3A22A1), present both in DIP chip version (with ROM chip marked as <b>GENIE V1.5A</b>) and single epoxy blob one).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Master_Control_($8000)"><span id="Master_Control_.28.248000.29"></span>Master Control ($8000)</h3></div>
+<pre>7  bit  0
+---- ----
+.DDD CCCE
+ ||| ||||
+ ||| |||+- Write 1 to switch into game mode
+ ||| +++-- Compare enable for each of the three codes
+ +++------ Disable each of the three codes
+</pre>
+<p>Bit 1 and 4 correspond to the code at $8001…$8004.
+</p><p>Game Genie writes first a value with bit 0 set and then writes 0x00 to this register. Because after the first write, the Game Genie logic switches into game mode, any further writes to range $8000–$ffff will cause the slave cartridge /ROMSEL to become low for that write cycle. As a result, the second write will be seen and interpreted by the hardware inside slave game cartridge.
+The reason for this write is unknown, maybe it initializes the bank select register for MMC3 games?
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Address_High_($8001,_$8005,_$8009)"><span id="Address_High_.28.248001.2C_.248005.2C_.248009.29"></span>Address High ($8001, $8005, $8009)</h3></div>
+<pre>7  bit  0
+---- ----
+.AAA AAAA
+ ||| ||||
+ +++-++++- Bits 8:14 of address for this cheat (bit 15 fixed to 1)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Address_Low_($8002,_$8006,_$800A)"><span id="Address_Low_.28.248002.2C_.248006.2C_.24800A.29"></span>Address Low ($8002, $8006, $800A)</h3></div>
+<pre>7  bit  0
+---- ----
+AAAA AAAA
+|||| ||||
+++++-++++- Bits 0:7 of address for this cheat
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Compare_($8003,_$8007,_$800B)"><span id="Compare_.28.248003.2C_.248007.2C_.24800B.29"></span>Compare ($8003, $8007, $800B)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC CCCC
+|||| ||||
+++++-++++- Compare value for this cheat (write 0 if unused?)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Replace_($8004,_$8008,_$800C)"><span id="Replace_.28.248004.2C_.248008.2C_.24800C.29"></span>Replace ($8004, $8008, $800C)</h3></div>
+<pre>7  bit  0
+---- ----
+RRRR RRRR
+|||| ||||
+++++-++++- Replacement value for this cheat
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Unknown_($FFF0,_$FFF1)"><span id="Unknown_.28.24FFF0.2C_.24FFF1.29"></span>Unknown ($FFF0, $FFF1)</h3></div>
+<p>The Game Genie rom writes 0 to $FFF0, $FFF1, $FFF0 in that sequence.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pattern_Tables">Pattern Tables</h2></div>
+<p>When game mode is inactive, the Game Genie generates <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">PPU pattern tables</a> through PPU $0000…$1FFF by the following method:
+</p>
+<ul><li>When PPU <tt>A2</tt> = 1:
+<ul><li>PPU <tt>A4</tt> → PPU <tt>D4</tt>…<tt>D7</tt></li>
+<li>PPU <tt>A5</tt> → PPU <tt>D0</tt>…<tt>D3</tt></li></ul></li>
+<li>When PPU <tt>A2</tt> = 0:
+<ul><li>PPU <tt>A6</tt> → PPU <tt>D4</tt>…<tt>D7</tt></li>
+<li>PPU <tt>A7</tt> → PPU <tt>D0</tt>…<tt>D3</tt></li></ul></li></ul>
+<p>This creates 16 distinct objects that are used to build the menu graphics:
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bugs">Bugs</h2></div>
+<p>Because of how the hardware is designed, there are some bugs or limitations of this device:
+</p>
+<ul><li>When a cartridge has something mapped at $4020–$7FFF (WRAM, PRG ROM) and a code for region $C020–$FFFF is added, the Game Genie will hold the slave cartridge's /ROMSEL at 1 when reading from that location. But then, the cartridge logic will see this read cycle as something below $8000, enabling the chip that is mapped here, causing bus conflict at this location and resulting in invalid data being returned to the CPU.<sup id="cite_ref-p230447_1-0" class="reference"><a href="#cite_note-p230447-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> Some codes rely on these bus conflicts. For example, in The Legend of Zelda, the code XYYYYL causes the sword beam to leave bait behind, but crashes instead if bus conflicts are not emulated.</li>
+<li>Cartridges that rely only on PPU /A13 when decoding CHR-ROM (like MMC5) will not display the the Game Genie menu properly, as the Game Genie ignores this line, causing bus conflict.<sup id="cite_ref-p230447_1-1" class="reference"><a href="#cite_note-p230447-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></li>
+<li>According to the Game Genie patent, the process of determining if a code with comparison should be enabled is asynchronous. This makes it impossible to apply multiple codes with the same address but different replace/compare values. The Game Genie allows entering such codes, but when it comes to sending them to the ASIC chip, only the first such code will be enabled.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-p230447-1"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-p230447_1-0">1.0</a></sup> <sup><a href="#cite_ref-p230447_1-1">1.1</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=230447#p230447">Forums: Game Genie - does it work for $e000-$ffff + WRAM?</a></span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/nesgg.txt">nesgg.txt</a> – <i>NES Game Genie Code Format DOC v0.71</i> by Benzene of Digital Emutations, 1997-07-10</li>
+<li><a rel="nofollow" class="external text" href="http://patents.google.com/patent/US5112051A/en">Patent US5112051A – <i>Interfacing device for a computer games system</i></a></li>
+<li><a rel="nofollow" class="external text" href="https://www.kevinselwyn.com/posts/game-genie-disassembly/">NES Game Genie ROM disassembly</a> by Kevin Selwyn (<a rel="nofollow" class="external text" href="http://github.com/kevinselwyn/game-genie-disassembly">GitHub page</a>)</li>
+<li><a rel="nofollow" class="external text" href="http://github.com/qalle2/nes-gg-disassembly">NES Game Genie ROM disassembly</a> by qalle</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/hardware__nes-game-genie-ic-pinout.html">NES Game Genie IC pinout</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/history__glossary.html">Glossary</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__full-palette-demo.html">≪ 前: Full palette demo</a></span><span><a href="../item/misc__game-bugs.html">次: Game bugs ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 180 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 180</div>
+</header>
+<h1>INES Mapper 180 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_180">INES Mapper 180</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-03-17T04:37:09Z（rev 19264）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 180</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>UxROM (inverted)</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nichibutsu
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=180">1 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>UNROM
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>128K/4096K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K fixed + 16K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>n/a
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">180</a>, <a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">002</a>, <a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">094</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=180">iNES 180</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><a class="mw-selflink selflink">INES Mapper 180</a> is used to represent an unusual configuration of the <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a> board used only for the game <i>Crazy Climber</i>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<p>It is similar in principle to the more common <a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">INES Mapper 002</a> configuration but uses AND logic (<a href="../item/hardware__7408.html" title="7408">74HC08</a>) instead of OR logic (<a href="../item/hardware__7432.html" title="7432">74HC32</a>), producing a fixed first bank at $8000 rather than a fixed last bank at $C000.
+</p><p>Crazy Climber had a special "climber stick" add-on that mounted a stick on top of the Famicom's directional pad.
+</p><p>For a similar mapper with additional mirroring control, see <a href="../item/mapper__ines-mapper-097.html" title="INES Mapper 097">iNES Mapper 097</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$BFFF: 16 KB PRG ROM bank, fixed to the first bank</li>
+<li>CPU $C000-$FFFF: 16 KB switchable PRG ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$FFFF)"><span id="Bank_select_.28.248000-.24FFFF.29"></span>Bank select ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xPPP
+      |||
+      +++-- Select 16 KB PRG ROM bank for CPU $C000-$FFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a></li>
+<li><a href="../item/programming__programming-unrom.html" title="Programming UNROM">Programming UNROM</a></li>
+<li>NES mapper list by Disch <a rel="nofollow" class="external autonumber" href="http://www.romhacking.net/documents/362/">[1]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-094.html">INES Mapper 094</a></li>
+<li><a href="../item/hardware__7408.html">7408</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/mapper__ines-mapper-097.html">INES Mapper 097</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-179.html">≪ 前: INES Mapper 179</a></span><span><a href="../item/mapper__ines-mapper-181.html">次: INES Mapper 181 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

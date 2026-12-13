@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNES controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ SNES controller</div>
+</header>
+<h1>SNES controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/SNES_controller">SNES controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-01-18T05:26:01Z（rev 21551）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Super_NES">Category:Super NES</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">SNES controller</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SNES-Controller-Flat.jpg">File:SNES-Controller-Flat.jpg</a>] Standard SNES controller</p>
+<p>The <b>Super NES Controller</b> (SHVC-005, SNS-005, SNS-102) is very similar to the NES's <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>, with a collection of digital inputs that are latched and read in series. With a <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">suitable adapter</a>, reading the SNES controller is like reading an NES controller with 4 extra buttons.
+</p><p>The 16 bit report will read, in order:
+</p>
+<pre> 0 - B
+ 1 - Y
+ 2 - Select
+ 3 - Start
+ 4 - Up
+ 5 - Down
+ 6 - Left
+ 7 - Right
+</pre>
+<pre> 8 - A
+ 9 - X
+10 - L
+11 - R
+12 - 0
+13 - 0
+14 - 0
+15 - 0
+</pre>
+<p>Note that the first 8 values map directly to the original NES controller's 8 inputs (SNES <b>B</b> = NES <b>A</b>, and SNES <b>Y</b> = NES <b>B</b>). The <a href="../item/controller__virtual-boy-controller.html" title="Virtual Boy controller">Virtual Boy controller</a> likewise returns button states in nearly the same order, with the right Control Pad corresponding to ABXY on the Super NES.
+</p><p>The last 4 bits will always read 0 from a standard SNES controller. Other values here may indicate other devices,<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> such as a <a href="../item/controller__mouse.html" title="Mouse">mouse</a> or a Virtual Boy controller.
+</p><p>After the 16 bit report, subsequent bits will read as 1.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Games">Games</h2></div>
+<p>An incomplete list of NES games with special support for SNES controllers:
+</p>
+<ul><li><i>Spook-O-Tron</i></li>
+<li><i>Nova the Squirrel</i><sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></li>
+<li><i>Full Quiet</i><sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">Controller port pinout</a></li>
+<li><a href="../item/controller__controller-reading.html" title="Controller reading">Controller reading</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<dl><dd><ul><li><a rel="nofollow" class="external text" href="https://snes.nesdev.org/wiki/Standard_controller">Standard controller</a> at SNESdev Wiki</li></ul></dd></dl>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://problemkaputt.de/fullsnes.htm#snescontrollershardwareidcodes">FullSNES:</a> SNES Controller Hardware ID Codes</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=198552#p198552">Nova the Squirrel (WIP)</a> - forum post discussing SNES controller support.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://twitter.com/ecmyers/status/1600574149092589569">Tweet by E.C. Myers</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/controller__virtual-boy-controller.html">Virtual Boy controller</a></li>
+<li><a href="../item/controller__mouse.html">Mouse</a></li>
+<li><a href="../item/controller__controller-reading.html">Controller reading</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__r-o-b-firmware.html">≪ 前: R.O.B. Firmware</a></span><span><a href="../item/controller__standard-controller.html">次: Standard controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

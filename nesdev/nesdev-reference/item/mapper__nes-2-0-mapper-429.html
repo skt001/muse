@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 429 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 429</div>
+</header>
+<h1>NES 2.0 Mapper 429 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_429">NES 2.0 Mapper 429</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-01T10:22:24Z（rev 23470）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 429</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">NES 2.0 Mapper 429</a> denotes both the Milowork FCFC1 flash cartridge (in A mode) and several similar multicart PCBs.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 512 KB (or 1024 KB, FCFC1 DIY)</li>
+<li>PRG ROM bank size: 32 KB</li>
+<li>PRG RAM: None</li>
+<li>CHR capacity: 32 KB RAM, optional battery-backup or FeRAM</li>
+<li>CHR bank size: 8 KB</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: vertical or horizontal selected by switch, or fixed (or Single-screen, FCFC1 DIY)</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: No (submapper 0-1), Yes (submapper 2)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($8000-$FFFF)"><span id="Bank_select_.28.248000-.24FFFF.29"></span>Bank select ($8000-$FFFF)</h3></div>
+<div class="mw-heading mw-heading4"><h4 id="Regular">Regular</h4></div>
+<pre>7  bit  0
+---- ----
+xpPP PPCC
+ ||| ||||
+ ||| ||++- Select 8 KB CHR RAM bank for PPU $0000-$1FFF, initial bank 0
+ +++-++--- Select 32 KB PRG ROM bank for CPU $8000-$FFFF, initial bank 1
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Submapper_#1"><span id="Submapper_.231"></span>Submapper #1</h4></div>
+<pre>7  bit  0
+---- ----
+MpPP PPCC
+|||| ||||
+|||| ||++- Select 8 KB CHR RAM bank for PPU $0000-$1FFF, initial bank 0
+|+++-++--- Select 32 KB PRG ROM bank for CPU $8000-$FFFF, initial bank 1
++--------- Same as <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Submapper_#2_(810831_PCB)"><span id="Submapper_.232_.28810831_PCB.29"></span>Submapper #2 (810831 PCB)</h4></div>
+<pre>7  bit  0
+---- ----
+.... BACC
+     ||||
+     ||++- CHR A14..A13
+     ++--- CHR A15=A*B; meaning 1 if A=1 and B=1, otherwise 0
+     ++--- Select 32 KB PRG ROM bank for CPU $8000-$FFFF, initial bank 0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="FCFC1_Details">FCFC1 Details</h2></div>
+<ul><li>The A mode of FCFC1 has compatibility with <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a>/<a href="../item/mapper__gxrom.html" title="GxROM">GxROM</a>, but the compatibility is fragile, some games will switch back to the page where the firmware is located, causing problems such as crashes.</li>
+<li>The B mode of FCFC1 is a <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a>/<a href="../item/mapper__axrom.html" title="AxROM">AxROM</a> with initial bank 4 and no <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a>, and has compatibility with <a href="../item/mapper__nrom.html" title="NROM">NROM</a>/<a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>.</li>
+<li>To simplify the circuit implementation, the actual location of the page in ROM is shuffled.</li>
+<li>It is recommended to save the preserved data to a page other than 0 of CHR RAM, as this avoids being overwritten by the kazzo programming process, and it can also make the bank selection play a role similar to the WRAM lock bit.</li>
+<li>Some FCFC1 sold as game carriers do not have switches, or the switches do not have the W position. These FCFC1 are not compatible with kazzo.</li></ul>
+<table class="wikitable">
+<tbody><tr>
+<th>Register value causes error</th>
+<th>CNROM (A)</th>
+<th>GxROM (A)</th>
+<th>NROM (B) (Except using CHR RAM)
+</th></tr>
+<tr>
+<td>Firmware 2.1 and before</td>
+<td>xxx1xx</td>
+<td>xxx1xx</td>
+<td>xxx1xx
+</td></tr>
+<tr>
+<td>Firmware 2.2 and after</td>
+<td>xx01xx</td>
+<td>xx01xx</td>
+<td>xx01xx
+</td></tr></tbody></table>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-428.html">≪ 前: NES 2.0 Mapper 428</a></span><span><a href="../item/mapper__nes-2-0-mapper-430.html">次: NES 2.0 Mapper 430 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

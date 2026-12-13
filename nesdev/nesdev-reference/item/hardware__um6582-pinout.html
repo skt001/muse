@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM6582 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ UM6582 pinout</div>
+</header>
+<h1>UM6582 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UM6582_pinout">UM6582 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-03-05T23:14:08Z（rev 12119）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UM6582 pinout</div>
+<h2>説明</h2>
+<p>United Microelectronics UM6582: 16-pin 0.3" PDIP (Used in the Stylandia's IQ-502 joypads)
+</p>
+<pre>           .---v---.
+  TURBO &lt;- |01   16| -&gt; TURBO/2
+     /B -&gt; |02   15| -&gt; TURBO/4
+ /START -&gt; |03   14| &lt;- /A
+/SELECT -&gt; |04   13| -- VCC
+  /DOWN -&gt; |05   12| -- GND
+ /RIGHT -&gt; |06   11| &lt;- STROBE
+    /UP -&gt; |07   10| &lt;- CLK
+  /LEFT -&gt; |08   09| -&gt; D0
+           '-------'
+</pre>
+<p>Notes:
+</p>
+<ul><li>TURBO, TURBO/2, TURBO/4 can be used as turbo input for button A/B (on the tested pad, TURBO was used and other pins were NC),</li>
+<li>They toggle on the every / every second / every fourth rising edge of the (CLK and not STROBE) signal respectively and there is around 82ns delay between the transition</li>
+<li>After 8 edges of CLK signal, D0 goes low (on most pads, it goes high)</li></ul>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:UM6582_waveforms.png">File:UM6582 waveforms.png</a>] Waveforms</p>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://maciejewski.com/pl/pegasus-stylandia-iq-502-z-gniazdem-sluchawkowym/">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__um6561-pinout.html">≪ 前: UM6561 pinout</a></span><span><a href="../item/hardware__v7021-pinout.html">次: V7021 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

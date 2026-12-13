@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming UNROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming UNROM</div>
+</header>
+<h1>Programming UNROM <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_UNROM">Programming UNROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-14T01:56:47Z（rev 24442）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming UNROM</div>
+<h2>説明</h2>
+<p><b>UNROM</b> is the common name for a discrete mapper found on the UNROM board as well as the less common <b>UOROM</b> board. UNROM has 64 KB or 128 KB PRG-ROM (divided into 8 16k banks) and CHR-RAM. The UOROM board works the same way and can take PRG-ROM up to 256 KB (16 banks). It is very easy to use once you know how to load CHR RAM.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="NES_2.0_header">NES 2.0 header</h2></div>
+<p>Below is an example <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header for mapper 2 on the UNROM and UOROM boards.
+It should be backward-compatible with emulators supporting only the older <a href="../item/fileformat__ines.html" title="INES">iNES</a> header format, but they may emulate <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">extra RAM at $6000-$7FFF</a>, whereas official boards have <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a> instead.
+</p>
+<pre>.segment "HEADER"
+  .byte "NES", $1A
+  .byte 8         ; UNROM has 8 x 16KiB PRG-ROM banks; change this to 4 or 16 as needed
+  .byte 0         ; No CHR-ROM
+  .byte $20       ; Mapper 2; No battery; Vertical arrangement ("Horizontal mirroring")
+  .byte $08       ; Mapper 2; NES 2.0 identifier
+  .byte $00       ; No submapper
+  .byte $00       ; PRG-ROM not 4 MiB or larger
+  .byte $00       ; No PRG-RAM
+  .byte $07       ; 8192 (64 * 2^7) bytes CHR-RAM
+  .byte $00       ; CPU/PPU timing: NTSC
+  .byte $00       ; Not a Vs. System or extended console type
+  .byte $00       ; No misc. ROMs
+  .byte $00       ; Default expansion device: Unspecified
+</pre>
+<p>To use horizontal arrangement ("vertical <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>") instead of vertical arrangement ("horizontal mirroring"), change the <code>.byte $20</code> to <code>.byte $21</code>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bankswitching">Bankswitching</h2></div>
+<p>UNROM has four or eight banks 16 KB in size; UOROM has 16 banks.  The last of these banks is fixed at $C000-$FFFF.  The rest (numbered 0-2, 0-6, or 0-14) are switchable at $8000-$BFFF.
+</p><p>Switching banks requires a write to $8000-$FFFF.  In UNROM, bits 0-2 of the byte written to $8000-$FFFF will select the bank; UOROM uses bits 0-3.  When writing to $8000-$FFFF, the value you are writing must match the value located at the destination address in ROM (see <a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflict</a>).  One way to ensure this is to have a bankswitch lookup table.  You can read from this table and then immediately write that value back to the table.
+</p>
+<pre>.segment "RODATA"
+banktable:              ; Write to this table to switch banks.
+  .byte $00, $01, $02, $03, $04, $05, $06
+  .byte $07, $08, $09, $0A, $0B, $0C, $0D, $0E
+  ; UNROM needs only the first line of this table (0-6)
+  ; but UOROM needs both lines (0-14).
+
+.segment "ZEROPAGE":    ; The mapper is write-only; need to track its state separately
+current_bank: .res 1
+
+.segment "CODE"
+bankswitch_y:
+  sty current_bank      ; save the current bank in RAM so the NMI handler can restore it
+bankswitch_nosave:
+  tya                   ; transfer the bank value to A
+  sta banktable, y      ; and write it to the corresponding entry, switching banks
+  rts
+</pre>
+<p>The lookup table and the bankswitching subroutine are normally located in the fixed bank ($C000-$FFFF).
+</p><p>To save 12 cycles per bankswitch at a cost of 5 bytes of ROM, the <code>bankswitch_y</code> subroutine can be made into a macro.
+</p><p>With the lookup table and bankswitching subroutine in place, switching banks is as easy as this:
+</p>
+<pre>  ldy #$02
+  jsr bankswitch_y     ;switch to bank 2
+</pre>
+<p>If you switch banks in the NMI handler, such as to run a sound engine, do not write to <code>current_bank</code>. Instead, do this at the end of the NMI handler just before pulling registers:
+</p>
+<pre>  ldy current_bank
+  jsr bankswitch_nosave
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Variants_with_non-consecutive_bank_numbers">Variants with non-consecutive bank numbers</h2></div>
+<p>Some mappers behave like UNROM except with non-consecutive PRG bank numbers.
+For example, they might not start the bank number at the least significant bit.
+For these, a program can arrange its bus conflict prevention table to map consecutive bank numbers to the format needed. This both permits the bus conflict prevention table to be contiguous, as well as to encode any other state needed for correct operation.
+</p><p>This requires a one-line change to the <code>bankswitch_y</code> routine.
+</p>
+<pre>bankswitch_y:
+  sty current_bank      ; save the current bank in RAM so the NMI handler can restore it
+bankswitch_nosave:
+  lda banktable, y      ; remap from the convenient banks numbered 0 through 6 to the value needed by the hardware
+  sta banktable, y      ; and write it to the corresponding entry, switching banks
+  rts
+</pre>
+<p>Some applications:
+</p>
+<div class="mw-heading mw-heading3"><h3 id="UN1ROM"><a href="../item/mapper__ines-mapper-094.html" title="INES Mapper 094">UN1ROM</a></h3></div>
+<pre>.segment "RODATA"
+banktable:
+  .byte $00, $04, $08, $0C, $10, $14, $18
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Sunsoft-3R"><a href="../item/mapper__ines-mapper-093.html" title="INES Mapper 093">Sunsoft-3R</a></h3></div>
+<pre>.segment "RODATA"
+banktable:
+  .byte $01, $11, $21, $31, $41, $51, $61
+</pre>
+<p>Sunsoft-3R requires the $01 or else it will disable its CHR RAM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Watermarking"><a href="../item/misc__watermarking.html" title="Watermarking">Watermarking</a></h3></div>
+<p>Even on ordinary UNROM, one could shuffle the contents of <code>banktable</code> to watermark the program.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a> technical reference</li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html#Switching_to_CHR_RAM" class="mw-redirect" title="CHR-ROM vs CHR-RAM">How to load CHR RAM</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/pinobatch/snrom-template">SNROM project template</a> by Damian Yerrick on GitHub: also covers UNROM and UOROM</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__ines-mapper-094.html">INES Mapper 094</a></li>
+<li><a href="../item/mapper__ines-mapper-093.html">INES Mapper 093</a></li>
+<li><a href="../item/misc__watermarking.html">Watermarking</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-nrom.html">≪ 前: Programming NROM</a></span><span><a href="../item/programming__programming-guide.html">次: Programming guide ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

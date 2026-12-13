@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VT02+ MMC3 Compatibility Registers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ VT02+ MMC3 Compatibility Registers</div>
+</header>
+<h1>VT02+ MMC3 Compatibility Registers <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VT02%2B_MMC3_Compatibility_Registers">VT02+ MMC3 Compatibility Registers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-23T21:06:21Z（rev 23929）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VT02+ MMC3 Compatibility Registers</div>
+<h2>説明</h2>
+<p>In OneBus mode, VT02+ consoles combine the Famicom cartridge connector's CPU and PPU address lines into one 32 MiB address space, with separate CPU and PPU bankswitch registers pointing to appropriately-placed code and picture data. The bankswitching scheme is based on, and indeed backwards-compatible to, the Nintendo MMC3's. Backwards compatibility is realized by way of forwarding CPU writes to $8000-$FFFF to the appropriate VT02+ register. V.R. Technology's data sheets call this the "old compatible mode". Forwarding can be disabled by setting register $401B bit 3 (FWEN).
+</p><p>When $410B bit 3 (FWEN) is cleared, the <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>'s registers are forwarded to VT02+ registers as follows:
+</p>
+<pre>MMC3 register   VT02+ register          Meaning
+-------------   --------------          -------
+$8000           $4105, except bit 5     MMC3 Index Register ("Pointer"), PRG A14 inversion, CHR A12 inversion
+$8001  reg
+        0       $2016                   1 KiB CHR Bank Number at PPU $0000-$03FF (AND $FE) and PPU $0400-$07FF (OR $01)
+        1       $2017                   1 KiB CHR Bank Number at PPU $0400-$07FF (AND $FE) and PPU $0800-$0FFF (OR $01)
+        2       $2012                   1 KiB CHR Bank Number at PPU $1000-$13FF
+        3       $2013                   1 KiB CHR Bank Number at PPU $1400-$17FF
+        4       $2014                   1 KiB CHR Bank Number at PPU $1800-$1BFF
+        5       $2015                   1 KiB CHR Bank Number at PPU $1C00-$1FFF
+        6       $4107                   8 KiB PRG Bank Number at CPU $8000-$9FFF
+        7       $4108                   8 KiB PRG Bank Number at CPU $A000-$BFFF
+$A000           $4106, only bit 0       Mirroring select
+$A001           not forwarded           WRAM Enable/Write Protect
+$C000           $4101                   IRQ Latch
+$C001           $4102                   Reload IRQ Counter
+$E000           $4103                   Disable/Acknowledge IRQ
+$E001           $4104                   Enable IRQ
+</pre>
+<p>Notes:
+</p>
+<ul><li>The table disregards mirrored MMC3 addresses.</li>
+<li>Writing a register number to the lower three bits of $4105 also decides which register is affected when writing data to $8001, as $4105 is indeed a mirror of $8000 (excluding bit 5) and vice-versa. EmuVT does not take this into account, resulting in glitches when running games such as <i>Mighty Bomb Jack</i> on the <i>D-CAT8</i> handheld's compilation(s).</li>
+<li>The JungleTac game <i>Bolt Fighter</i> on the <i>Classic Max Lite</i> handheld's compilation writes garbage data to the $8000-$FFFF range during gameplay. This would lead to inadvertent CHR bank changes, were it not for the fact that the menu sets FWEN to 1 to disable forwarding.</li>
+<li>As the VT02+ consoles themselves have no WRAM at $6000-$7FFF, there is no register to which a $A001 write could be forwarded.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__vt02-chr-rom-bankswitching.html">≪ 前: VT02+ CHR-ROM Bankswitching</a></span><span><a href="../item/misc__vt02-prg-rom-bankswitching.html">次: VT02+ PRG-ROM Bankswitching ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

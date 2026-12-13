@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venus Mini Doctor | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Venus Mini Doctor</div>
+</header>
+<h1>Venus Mini Doctor <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Venus_Mini_Doctor">Venus Mini Doctor</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-16T01:16:16Z（rev 23416）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Venus Mini Doctor</div>
+<h2>説明</h2>
+<p>The <b>Venus Mini Doctor</b> is a plug-through cartridge to play NROM and CNROM games loaded from 2.8" <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> diskettes without modification to the games' code, priced below a simple <a href="../item/misc__ram-cartridge.html#First_generation" title="RAM cartridge">Game Doctor 1M</a>. It is a plug-through device that is inserted into the cartridge port of a Nintendo Famicom, and takes the FDS' RAM Adapter into its own cartridge port. The games come on two types of FDS disks, those specific to the Venus Mini Doctor, and regular Game Doctor disks containing NROM or CNROM games.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Hardware">Hardware</h1></div>
+<p>The Venus Mini Doctor consists of a PAL (Models V40 and V64) and optional 32 KiB of CHR-RAM (Model V64 only). The PAL operates in two modes:
+</p><p>In <b>Load</b> mode, CPU address space is unaltered; all CPU blocks are loaded to DRAM at $6000-$DFFF, just as with normal FDS games, and CHR blocks are either loaded to the FDS RAM Adapter's write-enabled CHR-RAM (CHR bank 0) or to the Mini Doctor V64's 32 KiB of CHR-RAM (CHR banks 1-3). The CHR bank is selected by D0-D1 of the Mini Doctor's register at $43xx. For some odd reason, the CHR bank automatically resets to 0 after a few M2 cycles in Load mode, so $43xx must be written-to before every write to CHR-RAM banks 1-3. 
+</p><p>The Mini Doctor is switched into <b>Play</b> mode by a write to $41xx. In Play mode, the PAL modifies the address from the CPU such that the $E000-$FFFF bank is mapped to $6000-$7FFF. CHR-RAM is write-protected, a CNROM latch that responds to writes at $8000-$FFFF selects either the FDS RAM Adapter's CHR-RAM (latch=0) or three banks of the Mini Doctor V64's 32 KiB of CHR-RAM, if present (latch=1-3). On the model V40, selecting a CHR-RAM bank above 0 results in CHR pattern data coming from open bus, as the 32 KiB CHR-RAM chip is not installed.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Disk_Layouts">Disk Layouts</h1></div>
+<p>The simplest native Mini Doctor disks containing NROM games only contain blocks to populate 32 KiB of PRG-RAM, 8 KiB of CHR-RAM, a block that writes a single byte to the <a href="../item/mapper__family-computer-disk-system.html#FDS_Control_($4025)" title="Family Computer Disk System">FDS' Nametable Arrangement register</a>, and a final block that writes to address $41xx to put the Mini Doctor into Play mode. No license screen data or bypass setup is necessary, as the $41xx write automatically removes the FDS BIOS that would perform the <a href="../item/misc__fds-bios.html#Approval_check" title="FDS BIOS">approval check</a> from CPU address space. A soft reset is then required for the CPU to follow the game's reset vector, now mapped to CPU $FFFC.
+</p><p>Most native Mini Doctor disks contain their own loader that takes over reading the disk from the BIOS, reading PRG-RAM data as well as up to 32 KiB of CHR-RAM data, performing the necessary $43xx CHR bank switches as necessary, switching the Mini Doctor into Play mode, and finally jumping to the game's reset handler without needing the user to soft-reset the console.
+</p><p>A utility named <b>MiniLoad</b> (Loader for Venus Mini Doctor) allows playing NROM and CNROM games from disks in the standard <a href="../item/fileformat__game-doctor-magic-card-fds-format.html" title="Game Doctor/Magic Card FDS Format">Game Doctor/Magic Card FDS Format</a>. Trying to use the utility with a native Mini Doctor disk in the aforementioned format will produce an "incompatible disk" message, as the utility is only for regular Game Doctor/Magic Card disks.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/misc__ram-cartridge.html">RAM cartridge</a></li>
+<li><a href="../item/misc__fds-bios.html">FDS BIOS</a></li>
+<li><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">Game Doctor/Magic Card FDS Format</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__vtxx.html">≪ 前: VTxx</a></span><span><a href="../item/misc__videomation.html">次: Videomation ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

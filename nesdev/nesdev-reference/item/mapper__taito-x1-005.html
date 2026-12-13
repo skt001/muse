@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito X1-005 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Taito X1-005</div>
+</header>
+<h1>Taito X1-005 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_X1-005">Taito X1-005</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-15T17:45:59Z（rev 24449）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito X1-005</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>X1-005</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Taito
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=80">8 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>J9100240A, P3-034A, etc.
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/hardware__taito-x1-005-pinout.html" title="Taito X1-005 pinout">Taito X1-005 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8Kx3 + 8K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>128B
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>128B
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>2Kx2 + 1Kx4
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__taito-x1-005.html" class="mw-redirect" title="INES Mapper 080">080</a>, <a href="../item/mapper__ines-mapper-207.html" title="INES Mapper 207">207</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?unif_op=LIKE+`%25%40%25`&amp;unif=TAITO-X1-005">Taito X1-005</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><br>
+The <b>Taito X1-005</b> is a <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC mapper</a> used in a few of their games. This mapper also contains 128 bytes of mapper-internal WRAM and can be battery backed-up. Board wriring variant for single screen nametable arrangement exists and is allocated at <a href="../item/mapper__ines-mapper-207.html" title="INES Mapper 207">iNES Mapper 207</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Memory_map">Memory map</h2></div>
+<ul><li>CPU $7F00-$7F7F: 128 B internal RAM</li>
+<li>CPU $7F80-$7FFF: Mirror of $7F00-$7F7F</li>
+<li>CPU $8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switahable PRG-ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG-ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$07FF: 2 KiB switchable CHR bank</li>
+<li>PPU $0800-$0FFF: 2 KiB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The <b>Taito X1-005</b> provides total 11 registers for PRG bankings, CHR bankings, mirroring setup and RAM enable. All registers exist at $7EFx and mirrored at $7E7x because the CPU A7 line is ignored. All registers are write-only.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_bankings_($7EF0-$7EF5)"><span id="CHR_bankings_.28.247EF0-.247EF5.29"></span>CHR bankings ($7EF0-$7EF5)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC CCCc
+|||| ||||
+++++-++++- Set CHR bank
+</pre>
+<p>Each 6 registers affect on:
+</p>
+<ul><li>$7EF0: Switch bank at PPU $0000-$07FF</li>
+<li>$7EF1: Switch bank at PPU $0800-$0FFF</li>
+<li>$7EF2: Switch bank at PPU $1000-$13FF</li>
+<li>$7EF3: Switch bank at PPU $1400-$17FF</li>
+<li>$7EF4: Switch bank at PPU $1800-$1BFF</li>
+<li>$7EF5: Switch bank at PPU $1C00-$1FFF</li></ul>
+<p>Bit 0 of written bank number is ignored when switching 2K banks ($7EF0, $7EF1), just like other common mappers like <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, for example.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_arrangement_($7EF6)"><span id="Nametable_arrangement_.28.247EF6.29"></span>Nametable arrangement ($7EF6)</h3></div>
+<pre>7  bit  0
+---- ----
+.... ...M
+        |
+        +- Nametable arrangement (0: vertical (A11); 1: horizontal (A10))
+</pre>
+<p>This register is <b>not mirrored at $7EF7</b>. This register only works in <a href="../item/mapper__taito-x1-005.html" class="mw-redirect" title="INES Mapper 080">iNES Mapper 080</a>. <a href="../item/mapper__ines-mapper-207.html" title="INES Mapper 207">iNES Mapper 207</a> board handles mirroring differently and this register is ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Internal_RAM_permission_($7EF8)"><span id="Internal_RAM_permission_.28.247EF8.29"></span>Internal RAM permission ($7EF8)</h3></div>
+<pre>7  bit  0
+---- ----
+RRRR RRRR
+|||| ||||
+++++-++++- Enable read and write to internal RAM only when written value of this register is $A3
+</pre>
+<p>Writing $A3 here enables reading and writing to internal RAM, other values disable.
+</p><p>This register is mirrored at $7EF9. Writing to $7EF9 should make the same result as writing to $7EF8.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_bankings_($7EFA,_$7EFC,_$7EFE)"><span id="PRG_bankings_.28.247EFA.2C_.247EFC.2C_.247EFE.29"></span>PRG bankings ($7EFA, $7EFC, $7EFE)</h3></div>
+<pre>7  bit  0
+---- ----
+..PP PPPP
+  || ||||
+  ++-++++- Set PRG bank
+</pre>
+<p>Each 3 registers affect on:
+</p>
+<ul><li>$7EFA: Switch bank at CPU $8000-$9FFF</li>
+<li>$7EFC: Switch bank at CPU $A000-$BFFF</li>
+<li>$7EFE: Switch bank at CPU $C000-$DFFF</li></ul>
+<p>In addition, they are mirrored at right next respective addresses, i.e, $7EFB is the mirror of $7EFA, $7EFD is $7EFC's, so on.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Unknown-purpose $7EF7 register
+<ul><li>Currently unknown-purpose $7EF7 register doesn't seem to doanything with the /RAMSEL of the <a href="../item/hardware__taito-x1-005-pinout.html" title="Taito X1-005 pinout">chip</a>. Did not affect any behaviors even when tested with <a href="#Internal_RAM_permission_($7EF8)">$7EF8</a>.</li>
+<li>Reading from it returns <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open-bus</a>.</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__taito-x1-005-pinout.html">Taito X1-005 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__ines-mapper-207.html">INES Mapper 207</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__tlsrom.html">≪ 前: TLSROM</a></span><span><a href="../item/mapper__taito-x1-017.html">次: Taito X1-017 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

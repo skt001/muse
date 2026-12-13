@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 602 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 602</div>
+</header>
+<h1>NES 2.0 Mapper 602 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_602">NES 2.0 Mapper 602</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-02T00:23:39Z（rev 23370）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:UM6576/UM6578_mappers">Category:UM6576/UM6578 mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 602</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 602</b> denotes the Subor SB-2000 UM6576-based educational computer. The first 512 KiB of its PRG address space are PRG-ROM, the second 512 KiB are PRG-DRAM. There are 256 KiB of CHR-RAM, selectable via an outer bank register in 32 KiB amounts.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="PRG_address_space_layout">PRG address space layout</h1></div>
+<ul><li>First 512 KiB (4 KiB PRG bank# $00-$7F): PRG-ROM</li>
+<li>Second 512 KiB (4 KiB PRG bank# $80-$FF): DRAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Extra_Registers">Extra Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Floppy_Disk_Controller">Floppy Disk Controller</h2></div>
+<ul><li>$4202: Digital Output Register (R)</li>
+<li>$4204: Main Status Register (R)</li>
+<li>$4205: Data Register (R/W)</li>
+<li>$4207: Digital Input Register (R), Configuration Control Register (W)</li></ul>
+<p>The floppy disk controller is Intel 82077-compatible.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Miscellaneous">Miscellaneous</h2></div>
+<ul><li>$4300: Outer 32 KiB CHR-RAM bank (out of 256 KiB)</li>
+<li>$4301: Reset register: Writing $55 resets the UM6576 to normal NES-compatible mode. Used to run NES games from floppy disk.</li>
+<li>$4302: LPC speech chip, same bit assignents as in <a href="../item/mapper__nes-2-0-mapper-518.html#LPC_Speech_Chip_($5300)" title="NES 2.0 Mapper 518">mapper 518</a>.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-518.html">NES 2.0 Mapper 518</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-601.html">≪ 前: NES 2.0 Mapper 601</a></span><span><a href="../item/mapper__nes-2-0-mapper-682.html">次: NES 2.0 Mapper 682 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 117 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 117</div>
+</header>
+<h1>INES Mapper 117 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_117">INES Mapper 117</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-19T12:25:25Z（rev 24692）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 117</div>
+<h2>説明</h2>
+<p>iNES Mapper 117 is used for <i>Crayon Shin-Chan (Ch)</i> and <i>San Guo Zhi 4 - Chi Bi Feng Yun</i> by Future Media.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable PRG ROM bank.</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank.</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG ROM bank.</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank.</li></ul>
+<ul><li>PPU $0000-$03FF: 1 KiB switchable CHR bank.</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank.</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank.</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank.</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank.</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank.</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank.</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_bank_select_($8000/$8001/$8002,_write)"><span id="PRG_bank_select_.28.248000.2F.248001.2F.248002.2C_write.29"></span>PRG bank select ($8000/$8001/$8002, write)</h3></div>
+<pre>7  bit  0
+---- ----
+PPPP PPPP
+|||| ||||
+++++-++++- 8 KiB PRG bank number
+</pre>
+<ul><li>$8000: Select 8 KiB PRG bank at $8000-$9FFF</li>
+<li>$8001: Select 8 KiB PRG bank at $A000-$BFFF</li>
+<li>$8002: Select 8 KiB PRG bank at $C000-$DFFF</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="CHR_bank_select_($A000-$A007,_write)"><span id="CHR_bank_select_.28.24A000-.24A007.2C_write.29"></span>CHR bank select ($A000-$A007, write)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC CCCC
+|||| ||||
+++++-++++- 1 KB CHR bank number
+</pre>
+<ul><li>$A000: Select 1 KiB CHR bank at $0000-$03FF</li>
+<li>$A001: Select 1 KiB CHR bank at $0400-$07FF</li>
+<li>$A002: Select 1 KiB CHR bank at $0800-$0BFF</li>
+<li>$A003: Select 1 KiB CHR bank at $0C00-$0FFF</li>
+<li>$A004: Select 1 KiB CHR bank at $1000-$13FF</li>
+<li>$A005: Select 1 KiB CHR bank at $1400-$17FF</li>
+<li>$A006: Select 1 KiB CHR bank at $1800-$1BFF</li>
+<li>$A007: Select 1 KiB CHR bank at $1C00-$1FFF</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Unknown_($A008-$A00F,_write)"><span id="Unknown_.28.24A008-.24A00F.2C_write.29"></span>Unknown ($A008-$A00F, write)</h3></div>
+<p>Unknown. Writes should be ignored. <i>Crayon Shin-Chan (Ch)</i> constantly write $01 to all 8 registers here as a part of CHR bank initializing subroutine in NMI, but the purpose is currently unknown.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_latch_($C001,_write)"><span id="IRQ_latch_.28.24C001.2C_write.29"></span>IRQ latch ($C001, write)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC CCCC
+|||| ||||
+++++-++++- Relative scanline number
+</pre>
+<p>Writing to this register sets the scanline counter reload value.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Acknowledgement_($C002,_write)"><span id="IRQ_Acknowledgement_.28.24C002.2C_write.29"></span>IRQ Acknowledgement ($C002, write)</h3></div>
+<p>Writing any values to this register acknowledges the current pending IRQ.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_reload_($C003,_write)"><span id="IRQ_reload_.28.24C003.2C_write.29"></span>IRQ reload ($C003, write)</h3></div>
+<p>Writing any values to this register loads the current scanline counter with the reload value and enable counter.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_arrangement_select_($D000,_write)"><span id="Nametable_arrangement_select_.28.24D000.2C_write.29"></span>Nametable arrangement select ($D000, write)</h3></div>
+<pre>7  bit  0
+---- ----
+.... ...N
+        |
+        +- 0: Horizontal (PPU A10), 1: Vertical (PPU A11)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_control_($E000,_write)"><span id="IRQ_control_.28.24E000.2C_write.29"></span>IRQ control ($E000, write)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .??E
+      |||
+      ||+- 0: Disable, 1: Enable IRQ and counter
+      ++-- Unknown. <i>Crayon Shin-Chan (Ch)</i> keeps writing $06/$07
+</pre>
+<p>Writing to this register also acknowledges the current pending IRQ.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-116.html">≪ 前: INES Mapper 116</a></span><span><a href="../item/mapper__ines-mapper-118.html">次: INES Mapper 118 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

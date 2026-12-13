@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM6561 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ UM6561 pinout</div>
+</header>
+<h1>UM6561 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UM6561_pinout">UM6561 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-12-18T23:03:29Z（rev 12114）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UM6561 pinout</div>
+<h2>説明</h2>
+<p>80-pin QFP
+</p>
+<pre>                                    _____
+                         PPU D0 &lt;&gt; /01 80\ -&gt; PPU A13
+                        PPU D7 &lt;&gt; /02   79\ -&gt; PPU A0
+                       PPU D1 &lt;&gt; /03 (o) 78\ -&gt; PPU A12
+                      PPU D6 &lt;&gt; /04       77\ -&gt; PPU A1 
+                     PPU D2 &lt;&gt; /05         76\ -&gt; PPU A11
+                    PPU D5 &lt;&gt; /06           75\ -&gt; PPU A2
+                   PPU D3 &lt;&gt; /07             74\ -&gt; PPU A10
+                  PPU D4 &lt;&gt; /08               73\ -- GND
+                  XTAL1 -&gt; /09                 72\ -&gt; PPU A3
+                 XTAL2 -&gt; /10                   71\ -&gt; PPU A9
+                  +5V -- /11                     70\ -&gt; PPU A4
+           VIDEO OUT &lt;- /12                       69\ -&gt; PPU A8	
+      AUDIO AMP OUT &lt;- /13                         68\ -&gt; PPU A5
+      AUDIO AMP IN -&gt; /14                           67\ -&gt; PPU A7
+        AUDIO OUT &lt;- /15                             66\ -&gt; PPU A6
+             GND -- /16                               65\ -&gt; PPU /A13
+         /RESET -&gt; /17                                64/ &lt;- CIRAM A10
+            ?? -&gt; /18                                63/ &lt;- CIRAM /CS
+     $4016 D2 -&gt; /19         UM6561                 62/ -&gt; PPU /RD
+    $4016 D0 -&gt; /20                                61/ -&gt; PPU /WE
+   $4017 D0 -&gt; /21                                60/ -- GND
+  $4017 D1 -&gt; /22                                59/ &lt;- /IRQ
+$4016 CLK &lt;- /23                                58/ -&gt; CPU /ROMSEL
+$4017 D2 -&gt; /24                                57/ -&gt; CPU R/W
+$4016 D1 -&gt; \25                               56/ &lt;&gt; CPU D0
+ $4017 D3 -&gt; \26                             55/ -&gt; CPU A0
+      OUT0 &lt;- \27                           54/ &lt;&gt; CPU D1
+   $4017 D4 -&gt; \28                         53/ -&gt; CPU A1
+        OUT1 &lt;- \29                       52/ &lt;&gt; CPU D2
+         OUT2 &lt;- \30                     51/ -&gt; CPU A2
+     $4017 CLK -&gt; \31                   50/ &lt;&gt; CPU D3
+            +5V -- \32                 49/ -&gt; CPU A3
+         CPU A11 &lt;- \33               48/ &lt;&gt; CPU D4
+           CPU M2 &lt;- \34             47/ -&gt; CPU A4
+           CPU A10 &lt;- \35           46/ &lt;&gt; CPU D5  
+            CPU A12 &lt;- \36         45/ -&gt; CPU A5
+              CPU A9 &lt;- \37       44/ &lt;&gt; CPU D6   
+              CPU A13 &lt;- \38     43/ -&gt; CPU A6
+                CPU A8 &lt;- \39   42/ &lt;&gt; CPU D7
+                CPU A14 &lt;- \40 41/ -&gt; CPU A7  
+                            \   /
+                             \ /
+</pre>
+<p>Notes:
+</p>
+<ul><li>UM6561AF-2: Dendy (50 Hz)</li>
+<li>UM6561F-1: NTSC <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18984">[1]</a></li>
+<li>UM6561F-2: Dendy (50Hz) <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=15342#p187941">[2]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__um6558-and-um6559-pinout.html">≪ 前: UM6558 and UM6559 pinout</a></span><span><a href="../item/hardware__um6582-pinout.html">次: UM6582 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

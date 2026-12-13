@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDS RAM adaptor cable pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ FDS RAM adaptor cable pinout</div>
+</header>
+<h1>FDS RAM adaptor cable pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FDS_RAM_adaptor_cable_pinout">FDS RAM adaptor cable pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-18T06:41:01Z（rev 24285）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FDS RAM adaptor cable pinout</div>
+<h2>説明</h2>
+<table class="metadata plainlinks mbox mbox-caution" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> This article is pending updates to verify the pin functions (based on documentation for other devices using QD drives) and the FDS register mappings. </td>
+</tr>
+</tbody></table>
+<p>The <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> RAM adapter requires a cable to be connected to the disk drive (physical or emulated) in order to facilitate disk transfers.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Diagram">Diagram</h2></div>
+<p>Open-end view of the RAM adapter's disk drive connector.
+</p>
+<pre> ████████████████████████████████
+ ████████████████████████████████
+ ███  1   3   5   7   9   11  ███
+ ███                          ███
+ ███  2   4   6   8   10  12  ███
+ \██████████████████████████████/
+  \████████████████████████████/
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Pin_meanings">Pin meanings</h2></div>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>pin #</th>
+<th>2C33 register</th>
+<th>*<a href="../item/hardware__rp2c33-pinout.html" title="RP2C33 pinout">2C33 pin</a></th>
+<th>*RAM pins</th>
+<th>I/O</th>
+<th>signal description
+</th></tr>
+<tr>
+<td>1</td>
+<td>$4025.2</td>
+<td>50</td>
+<td>5 (green)</td>
+<td>Output</td>
+<td>/write gate (TODO: active low or high?)
+</td></tr>
+<tr>
+<td>2</td>
+<td>-</td>
+<td>64</td>
+<td>12 (cyan)</td>
+<td>Output</td>
+<td>VCC (+5VDC)
+</td></tr>
+<tr>
+<td>3</td>
+<td>$4025.1</td>
+<td>48</td>
+<td>7 (violet)</td>
+<td>Output</td>
+<td>/motor on
+</td></tr>
+<tr>
+<td>4</td>
+<td>-</td>
+<td>32</td>
+<td>1 (brown)</td>
+<td>Output</td>
+<td>VEE (ground)
+</td></tr>
+<tr>
+<td>5</td>
+<td>$4024<sup id="cite_ref-shiftreg_1-0" class="reference"><a href="#cite_note-shiftreg-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></td>
+<td>52</td>
+<td>3 (orange)</td>
+<td>Output</td>
+<td>/write data (TODO: active low or high?)
+</td></tr>
+<tr>
+<td>6</td>
+<td>$4033.7</td>
+<td>37</td>
+<td>11 (pink)</td>
+<td>Input</td>
+<td>busy
+</td></tr>
+<tr>
+<td>7</td>
+<td>$4032.2</td>
+<td>47</td>
+<td>8 (grey)</td>
+<td>Input</td>
+<td>write protect (TODO: active low or high?)
+</td></tr>
+<tr>
+<td>8</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+<td>Input</td>
+<td>motor VCC†
+</td></tr>
+<tr>
+<td>9</td>
+<td>$4031<sup id="cite_ref-shiftreg_1-1" class="reference"><a href="#cite_note-shiftreg-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></td>
+<td>51</td>
+<td>4 (yellow)</td>
+<td>Input</td>
+<td>read data
+</td></tr>
+<tr>
+<td>10</td>
+<td>$4032.0</td>
+<td>45</td>
+<td>10 (black)</td>
+<td>Input</td>
+<td>/media set
+</td></tr>
+<tr>
+<td>11</td>
+<td>$4032.1</td>
+<td>46</td>
+<td>9 (white)</td>
+<td>Input</td>
+<td>/ready
+</td></tr>
+<tr>
+<td>12</td>
+<td>$4025.0</td>
+<td>49</td>
+<td>6 (blue)</td>
+<td>Output</td>
+<td>/reset
+</td></tr></tbody></table>
+<pre>notes on symbols
+----------------
+I/O: input/output
+/ : Indicates a signal which is active on a low (0) condition.
+* :	These are corresponding pinouts for the 2C33 I/O chip, and the other  end  
+of the RAM adaptor cable, which both are located inside the RAM adaptor.
+† :	The RAM adaptor does not use this signal (there is no wire in the cable 
+to carry the signal). An electronically controlled 5-volt power supply 
+inside the disk drive unit generates the power that appears here. This power 
+is also shared with the drive's internal electric motor. Therefore, the 
+motor only comes on when there is voltage on this pin.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_Descriptions">Signal Descriptions</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Pin_1_(Output)_/write_gate_($4025.2)"><span id="Pin_1_.28Output.29_.2Fwrite_gate_.28.244025.2.29"></span>Pin 1 (Output) /write gate ($4025.2)</h3></div>
+<p>While active, this signal indicates that data appearing on the "/write data" pin is to be written to the storage media.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_3_(Output)_/motor_on_($4025.1)"><span id="Pin_3_.28Output.29_.2Fmotor_on_.28.244025.1.29"></span>Pin 3 (Output) /motor on ($4025.1)</h3></div>
+<p>This signal controls the drive motor by default.
+</p><p>TODO: If "/write gate" is active, $4025.D0 ("/reset"?) seems to forcefully stop the motor and disable the write logic.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_5_(Output)_/write_data"><span id="Pin_5_.28Output.29_.2Fwrite_data"></span>Pin 5 (Output) /write data</h3></div>
+<p>This is the serial data the RAM adaptor issues to be written to the storage media on the "/write gate" condition.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_6_(Input)_busy_($4033.7)"><span id="Pin_6_.28Input.29_busy_.28.244033.7.29"></span>Pin 6 (Input) busy ($4033.7)</h3></div>
+<p>After the RAM adaptor issues a "/motor on" signal, the BIOS will check the status of this input to see if the disk drive motor has turned on. If this input is found to be inactive, the BIOS interprets this as the disk drive's batteries having failed. Essentially, this signal's operation is identical to the above mentioned "motor VCC" signal, except that this is a TTL signal version of it.
+</p><p>TODO: This signal may be controlling the drive LED as well?
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_7_(Input)_write_protect_($4032.2)"><span id="Pin_7_.28Input.29_write_protect_.28.244032.2.29"></span>Pin 7 (Input) write protect ($4032.2)</h3></div>
+<p>When active, this signal indicates to the RAM adaptor that the current media is write protected.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_9_(Input)_read_data"><span id="Pin_9_.28Input.29_read_data"></span>Pin 9 (Input) read data</h3></div>
+<p>When "/motor on" is active, data that is progressively read off the storage media is expected to appear here.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_10_(Input)_/media_set_($4032.0)"><span id="Pin_10_.28Input.29_.2Fmedia_set_.28.244032.0.29"></span>Pin 10 (Input) /media set ($4032.0)</h3></div>
+<p>Also called "/media sw (switch)". When active, this signal indicates the presence of storage media.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_11_(Input)_/ready_($4032.1)"><span id="Pin_11_.28Input.29_.2Fready_.28.244032.1.29"></span>Pin 11 (Input) /ready ($4032.1)</h3></div>
+<p>The falling edge of this signal would indicate to the RAM adaptor that the disk drive has acknowledged the "/motor on" signal, and the disk drive head is currently at the beginning of the disk (most outer track). While this signal remains active, this indicates that the disk head is advancing across the disk's surface, and appropriate data can be transferred to/from the disk. This signal would then go inactive if the head advances to the end of the disk (most inner track), or if the "/motor on" signal becomes inactive.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_12_(Output)_/reset_($4025.0)"><span id="Pin_12_.28Output.29_.2Freset_.28.244025.0.29"></span>Pin 12 (Output) /reset ($4025.0)</h3></div>
+<p>While active, this instructs the storage media pointer to be reset (and stay reset) at the beginning of the media. When inactive, the media pointer is to be advanced at a constant rate, and data progressively transferred to/from the media (via the media pointer).
+</p><p>TODO: The "/reset" logic specified in devices like the Yamaha MDF1 seems simpler than this "media pointer" nonsense. It probably just stops the motor, blocks the write logic, and makes "/ready" go inactive.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-shiftreg-1"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-shiftreg_1-0">1.0</a></sup> <sup><a href="#cite_ref-shiftreg_1-1">1.1</a></sup></span> <span class="reference-text">Parallel/serial conversion is done via a pair of shift registers inside 2C33</span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=26678">Forum thread</a>: FDS/Mitsumi Quick Disk Drive</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/hardware__rp2c33-pinout.html">RP2C33 pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__expansion-port.html">≪ 前: Expansion port</a></span><span><a href="../item/hardware__fds-expansion-port-pinout.html">次: FDS expansion port pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

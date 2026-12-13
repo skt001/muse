@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 266 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 266</div>
+</header>
+<h1>NES 2.0 Mapper 266 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_266">NES 2.0 Mapper 266</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-12T19:02:12Z（rev 24667）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 266</div>
+<h2>説明</h2>
+<p><i><b>NES 2.0 Mapper 266</b></i> is used by <i>City Fighter IV</i>, a hack of <i>Master Fighter II</i> that adds (very grungy) PCM speech output. Given that its resolution (four bits) is worse than the NES/Famicom's own DAC at $4011 (seven bits), it's not immediately obvious what the purpose of including its own DAC is, other than perhaps the possibility of low-pass filtering the 3.5 kHz-sampled PCM data on the circuit board. Its UNIF board name is <b>UNL-CITYFIGHT</b>.
+</p><p>The circuit board mounts a <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> clone (A2/A3) with two of its higher CPU address lines mixed up:
+</p>
+<ul><li>CPU A3  -&gt; VRC4 CPU Ax (pin 03)</li>
+<li>CPU A2  -&gt; VRC4 CPU Ay (pin 04)</li>
+<li>CPU A13 -&gt; VRC4 CPU A14 (pin 02)</li>
+<li>CPU A14 -&gt; VRC4 CPU A13 (pin 01)</li></ul>
+<p>... and two additional registers that are decoded seperately.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_Control_($9000)"><span id="Mirroring_Control_.28.249000.29"></span>Mirroring Control ($9000)</h3></div>
+<p>Mask: $F00C
+</p><p>See <a href="../item/mapper__vrc2-and-vrc4.html" title="VRC2 and VRC4">VRC4 description</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Higher_Address_Select_($900C)"><span id="PRG_Higher_Address_Select_.28.24900C.29"></span>PRG Higher Address Select ($900C)</h3></div>
+<p>Mask: $F80C
+</p>
+<pre>7  bit  0 
+---- ----
+.... PP..
+     ||
+     ++--- PRG A16..A15
+</pre>
+<p>Although this strongly suggests a 32 KiB PRG banking that overrides VRC4's PRG banking, like <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">INES Mapper 189</a> did, the PRG A13 and A14 are still connected to VRC4, allowing VRC4 to select 8 KiB inner banks with its own register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="DAC_Output_($980C)"><span id="DAC_Output_.28.24980C.29"></span>DAC Output ($980C)</h3></div>
+<p>Mask: $F80C
+</p>
+<pre>7  bit  0
+---- ----
+.... DDDD
+     ||||
+     ++++- 4-bit unsigned DAC value
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_($A00x/$B00x/$D00x/$E00x)"><span id="CHR_Select_.28.24A00x.2F.24B00x.2F.24D00x.2F.24E00x.29"></span>CHR Select ($A00x/$B00x/$D00x/$E00x)</h3></div>
+<p>Mask: $F00C
+</p>
+<ul><li>$D000/$D004 (LSB/MSB): Select 1 KiB CHR bank at PPU $0000-$03FF</li>
+<li>$D008/$D00C (LSB/MSB): Select 1 KiB CHR bank at PPU $0400-$07FF</li>
+<li>$A000/$A004 (LSB/MSB): Select 1 KiB CHR bank at PPU $0800-$0BFF</li>
+<li>$A008/$A00C (LSB/MSB): Select 1 KiB CHR bank at PPU $0C00-$0FFF</li>
+<li>$B000/$B004 (LSB/MSB): Select 1 KiB CHR bank at PPU $1000-$13FF</li>
+<li>$B008/$B00C (LSB/MSB): Select 1 KiB CHR bank at PPU $1400-$17FF</li>
+<li>$E000/$E004 (LSB/MSB): Select 1 KiB CHR bank at PPU $1800-$1BFF</li>
+<li>$E008/$E00C (LSB/MSB): Select 1 KiB CHR bank at PPU $1C00-$1FFF</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Control_($F00x)"><span id="IRQ_Control_.28.24F00x.29"></span>IRQ Control ($F00x)</h2></div>
+<p>Mask: $F00C
+</p><p>See <a href="../item/mapper__vrc2-and-vrc4.html#IRQ_Control_.28.24F00x.29_VRC4" title="VRC2 and VRC4">VRC4 description</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:City_fighter_4_dac_audio.png">File:City fighter 4 dac audio.png</a>] Captured waveform of the audio speech when using R-2R as DAC</p>
+<p>The game uses the VRC4's pseudo-scanline mode during speech output. FCEUX only emulates a downward-counting CPU cycle counter, counting on every other cycle, causing speech to be played at too low a pitch compared to hardware.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=21522">[1]</a>: krzysiobal's board analsys</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__ines-mapper-189.html">INES Mapper 189</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-265.html">≪ 前: NES 2.0 Mapper 265</a></span><span><a href="../item/mapper__nes-2-0-mapper-267.html">次: NES 2.0 Mapper 267 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

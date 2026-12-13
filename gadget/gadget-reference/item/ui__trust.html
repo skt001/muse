@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ Trust</div>
+</header>
+<h1>Trust <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Trust</div>
+<h2>説明</h2>
+<p>A UI stream rides the gadget's Muse link, as video over BLE does ([<code>VIDEO.md</code>](VIDEO.md), Trust): the link is neither bonded nor encrypted. On a set-up gadget a UI stream needs the connection's token proof (<code>mgcommands.h</code>, Token proof), which a relay in range can forward (its known limit); a gadget that isn't set up takes one from any phone that connects. A nearby sniffer can read the streamed screen. Touch events go only to the connection that turned them on (<code>touch_enable</code>), unencrypted like the frames; HID reports need an encrypted, bonded link (HID, below). Stream a screen only in a trusted environment.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__top.html">≪ 前: UI streaming: a phone's picture on a gadget, and the gadget's touch back</a></span><span><a href="../item/ui__the-picture.html">次: The picture ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

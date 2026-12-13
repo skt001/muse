@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 Unsupported Opcodes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 Unsupported Opcodes</div>
+</header>
+<h1>Visual6502wiki/6502 Unsupported Opcodes <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_Unsupported_Opcodes">Visual6502wiki/6502 Unsupported Opcodes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-11T01:27:43Z（rev 19147）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 Unsupported Opcodes</div>
+<h2>説明</h2>
+<p>The 6502 is famous for doing interesting and sometimes useful things when the program includes invalid (or unspecified) opcodes.
+</p><p>For a list of all opcodes and some explanation of what they do, see <a href="../item/cpu__visual6502wiki-6502-all-256-opcodes.html" title="Visual6502wiki/6502 all 256 Opcodes">Visual6502wiki/6502 all 256 Opcodes</a>.
+</p><p>The visual6502 simulator can help when investigating what these opcodes do, and why - see below for a few cases and pointers for exploration.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="examples">examples</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=16&amp;a=5555&amp;d=44&amp;a=0&amp;d=af5555ea&amp;loglevel=2&amp;logmore=dpc3_SBX,dpc23_SBAC,plaOutputs,DPControl">LAX</a> will load both A and X - notice signals SBX and SBAC which control the writes to X and to A.</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=26&amp;a=0&amp;d=ea42eaea&amp;loglevel=2">KIL</a> will put the T-state counter into an unrecoverable state</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=26&amp;a=0&amp;d=a9ffa2f08b5aeaea&amp;loglevel=2&amp;logmore=DPControl">XAA #$5A</a> (also known as ANE) with A=FF
+<ul><li>and <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=26&amp;a=0&amp;d=a900a2f08b5aeaea&amp;loglevel=2&amp;logmore=DPControl">with A=00</a> shows A is OR with 00 before AND with X and the immediate value</li>
+<li>for more detail see the explanation page: <a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html" title="Visual6502wiki/6502 Opcode 8B (XAA, ANE)">Visual6502wiki/6502 Opcode 8B (XAA, ANE)</a></li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="some_background">some background</h2></div>
+<p>Beware: different revisions of 6502 and versions from different manufacturers may have different behaviours.
+</p><p>For some of these opcodes, the chip does something logically predictable and our model has the same behaviour. But there may be opcodes which are not logically predictable, because they cause marginal voltages on the chip as different drivers fight one another, or a node which is undriven is sampled at a later time. In those cases, our visual6502 simulator, which is just a switch-level simulator with a couple of coarse heuristics for modelling contention and charge storage, won't do the same as a chip.
+</p><p>In fact, as some opcodes produce results which vary from one chip to another, no deterministic simulator could be 'accurate'.  (A simulator could let you know that something is amiss)
+</p><p>But note that the underlying circuit data which we now have includes transistor strengths and an approximation of capacitative load: it could easily be extended for resistance and more accurate capacitance. So a more refined (lower level) simulation might shed more light on these undocumented opcodes. In fact, <a rel="nofollow" class="external text" href="https://github.com/pmonta/FPGA-netlist-tools">the FPGA model</a> works differently - it moves charge from one node to another - and it might be more accurate for the difficult cases.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="resources">resources</h2></div>
+<ul><li>back to parent page <a href="../item/cpu__visual6502wiki-6502observations.html" title="Visual6502wiki/6502Observations">Visual6502wiki/6502Observations</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.youtube.com/watch?v=N9DYmlprCKA#t=5m20">Michael Steil's presentation at 27C3</a> youtube link direct to section on illegal opcodes</li>
+<li><a rel="nofollow" class="external text" href="http://www.pagetable.com/?p=39">How MOS 6502 Illegal Opcodes really work</a> on Michael Steil's blog</li>
+<li><a rel="nofollow" class="external text" href="http://www.viceteam.org/plain/64doc.txt">64doc.txt</a> by VICE team</li>
+<li><a rel="nofollow" class="external text" href="http://www.ffd2.com/fridge/docs/6502-NMOS.extra.opcodes">Extra Instructions Of The 65XX Series CPU</a> by Adam Vardy</li>
+<li><a rel="nofollow" class="external text" href="http://members.chello.nl/taf.offenga/illopc31.txt">6502 Undocumented Opcodes</a> by Freddy Offenga</li>
+<li><a rel="nofollow" class="external text" href="http://www.oxyron.de/html/opcodes02.html">6502/6510/8500/8502 Opcode matrix</a> by "Graham"</li>
+<li><a rel="nofollow" class="external text" href="http://bbc.nvg.org/doc/6502OpList.txt">Full 6502 Opcode List Including Undocumented Opcodes</a> by J.G.Harston</li>
+<li><a rel="nofollow" class="external text" href="http://www.pagetable.com/?p=517">Michael Steil's presentation at 27C3</a> (pagetable.com links to 6 sections on youtube)</li>
+<li><a rel="nofollow" class="external text" href="http://www.viceteam.org/plain/BUGS">Vice BUGS document</a> mentions XAA being used in a Mastertronic loader</li>
+<li><a rel="nofollow" class="external text" href="http://www.atlantis-prophecy.org/recollection/?load=online&amp;issue=1&amp;sub=article&amp;id=4">An examination of an early tape loader</a> by Fungus/Nostalgia/Onslaught</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-all-256-opcodes.html">Visual6502wiki/6502 all 256 Opcodes</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html">Visual6502wiki/6502 Opcode 8B (XAA, ANE)</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502observations.html">Visual6502wiki/6502Observations</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-timing-of-interrupt-handling.html">≪ 前: Visual6502wiki/6502 Timing of Interrupt Handling</a></span><span><a href="../item/cpu__visual6502wiki-6502-all-256-opcodes.html">次: Visual6502wiki/6502 all 256 Opcodes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

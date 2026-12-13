@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC7 audio | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC7 audio</div>
+</header>
+<h1>VRC7 audio <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC7_audio">VRC7 audio</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-25T13:30:29Z（rev 24131）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC7 audio</div>
+<h2>説明</h2>
+<p>The <a href="../item/mapper__vrc7.html" title="VRC7">Konami VRC7</a>, in addition to being a mapper chip, also produces 6 channels of 2-operator FM Synthesis Audio. It is a derivative of the Yamaha YM2413 OPLL, implementing a subset of its features and containing a custom fixed patch set.
+</p><p>VRC7 audio was only used in one game, <i>Lagrange Point</i>. The chip also appears in <i>Tiny Toon Adventures 2</i>, but this cart does not use the audio, and its board lacks required additional audio mixing circuitry.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Audio_Reset_($E000)"><span id="Audio_Reset_.28.24E000.29"></span>Audio Reset ($E000)</h3></div>
+<pre>7  bit  0
+---- ----
+RSxx xxMM
+ |
+ +-------- Reset expansion sound
+</pre>
+<p>Setting this bit will silence the expansion audio and clear its registers (including tremolo LFO state, but not including vibrato LFO state).<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>Writes to $9010 and $9030 are disregarded while this bit is set.
+</p><p>Other bits in this register control mirroring and WRAM. See <a href="../item/mapper__vrc7.html#Mirroring_Control_($E000)" title="VRC7">VRC7: Mirroring Control ($E000)</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Audio_Register_Select_($9010)"><span id="Audio_Register_Select_.28.249010.29"></span>Audio Register Select ($9010)</h3></div>
+<pre>7  bit  0
+---- ----
+VVVV VVVV
+|||| ||||
+++++-++++- The 8-bit internal register to select for use with $9030
+</pre>
+<p>This register is write-only.
+</p><p>After writing to this register, the program must not write to $9030 (or $9010 again) for at least 6 CPU clock cycles while the VRC7 internally sets up the address.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Audio_Register_Write_($9030)"><span id="Audio_Register_Write_.28.249030.29"></span>Audio Register Write ($9030)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- The 8-bit value to write to the internal register selected with $9010
+</pre>
+<p>This register is write-only.
+</p><p>After writing to this register, the program must not write to $9010 (or $9030 again) for at least 42 CPU clock cycles while the VRC7 internally handles the write.
+</p><p>Addresses $9010 and $9030 differ in bit A5. This signal corresponds to A0 (pin 10) of a YM2413.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Register_Write_Delay">Register Write Delay</h3></div>
+<p>Lagrange Point uses the following delay routine after writes to $9010 and $9030 to ensure enough time passes between writes:
+</p>
+<pre>wait_9030:          ; JSR to this label immediately after writing to $9030
+    STX $82         ; stores X temporarily (address is arbitrary)
+    LDX #$08
+@wait_loop:
+    DEX
+    BNE @wait_loop
+    LDX $82         ; restores X
+wait_9010:          ; JSR to this label immediately after writing to $9010
+    RTS
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Internal_Audio_Registers">Internal Audio Registers</h3></div>
+<p>The VRCVII appears to have 26 internal registers.
+Registers $00-$07 define a custom patch that can be played on any channel set to use instrument $0.
+Registers $10-$15, $20-25, and $30-35 control 6 channels for FM synthesis.
+</p><p>Other register values are ignored, except $0F which is a test register with a few special functions.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Custom_Patch">Custom Patch</h4></div>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$00</td>
+<td><tt>TVSK MMMM</tt></td>
+<td>Modulator tremolo (T), vibrato (V), sustain (S), key rate scaling (K), multiplier (M)
+</td></tr>
+<tr>
+<td>$01</td>
+<td><tt>TVSK MMMM</tt></td>
+<td>Carrier tremolo (T), vibrato (V), sustain (S), key rate scaling (K), multiplier (M)
+</td></tr>
+<tr>
+<td>$02</td>
+<td><tt>KKOO OOOO</tt></td>
+<td>Modulator key level scaling (K), output level (O)
+</td></tr>
+<tr>
+<td>$03</td>
+<td><tt>KK-Q WFFF</tt></td>
+<td>Carrier key level scaling (K), unused (-), carrier waveform (Q), modulator waveform (W), feedback (F)
+</td></tr>
+<tr>
+<td>$04</td>
+<td><tt>AAAA DDDD</tt></td>
+<td>Modulator attack (A), decay (D)
+</td></tr>
+<tr>
+<td>$05</td>
+<td><tt>AAAA DDDD</tt></td>
+<td>Carrier attack (A), decay (D)
+</td></tr>
+<tr>
+<td>$06</td>
+<td><tt>SSSS RRRR</tt></td>
+<td>Modulator sustain (S), release (R)
+</td></tr>
+<tr>
+<td>$07</td>
+<td><tt>SSSS RRRR</tt></td>
+<td>Carrier sustain (S), release (R)
+</td></tr></tbody></table>
+<p>The patch defines a 2-operator FM unit with a single modulator and carrier. The carrier produces the output tone, and the output of the modulator modulates its frequency. The patch has the following parameters:
+</p>
+<ul><li><b>$00/$01 T</b> Tremolo applies amplitude modulation at a predefined rate.</li>
+<li><b>$00/$01 V</b> Vibrato applies pitch modulation at a predefined rate.</li>
+<li><b>$00/$01 S</b> Sustain determines whether the operator uses the sustain section of the envelope or not.</li>
+<li><b>$00/$01 K</b> Key rate scaling adjusts the ADSR envelope speed, faster for high frequencies, slower for low ones.</li>
+<li><b>$00/$01 MMMM</b> Multiplier is a multiplier on the operator's frequency according to a lookup table (see below).</li>
+<li><b>$02/$03 KK</b> Key level scaling attenuates the operator at higher frequencies $0 = none, $3 = most.</li>
+<li><b>$02 OOOOOO</b> Modulator output level, this value reduces the modulator volume in 0.75db increments.</li>
+<li><b>$03 Q/W</b> Operator waveform, 0 = sine, 1 = half-wave rectified sine (where sine values less than 0 are clipped to 0).</li>
+<li><b>$03 FFF</b> Feedback applied to modulator according to a lookup table (see below).</li>
+<li><b>$04/$05 AAAA</b> Attack is the speed of the attack fade in after key-on. $0 = halt, $1 = slowest, $F = fastest.</li>
+<li><b>$04/$05 DDDD</b> Decay is the speed of the decay fade to sustain after attack. $0 = halt, $1 = slowest, $F = fastest.</li>
+<li><b>$06/$07 SSSS</b> Sustain is the attenuation after decay, in 3db increments. $0 = highest volume, $F = lowest.</li>
+<li><b>$06/$07 RRRR</b> Release is the speed of the release fade to silent after sustain. $0 = halt, $1 = slowest, $F = fastest.</li></ul>
+<p>If a note is released before the attack or decay finishes, release begins from the current volume level.
+If the sustain bit is not set in <b>$00/$01 S</b>, release begins immediately after decay.
+</p><p>If the sustain bit is set in the channel control register <b>$2X S</b> (see <i>Channels</i> section below), the release value in the patch
+is ignored and replaced with $5.
+</p><p>The modulator's sustain bit (<b>$00 S</b>) also disables the release section of its envelope.
+If its sustain bit is set, the Attack, Decay, and Sustain portions of the envelope are used, but when the note is released the modulator will continue to sustain while the carrier releases.
+The carrier does not behave this way: its envelope always enters release when the note is released.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$00/$01 MMMM</th>
+<th>$0</th>
+<th>$1</th>
+<th>$2</th>
+<th>$3</th>
+<th>$4</th>
+<th>$5</th>
+<th>$6</th>
+<th>$7</th>
+<th>$8</th>
+<th>$9</th>
+<th>$A</th>
+<th>$B</th>
+<th>$C</th>
+<th>$D</th>
+<th>$E</th>
+<th>$F
+</th></tr>
+<tr>
+<th scope="row">Multiplier
+</th>
+<td>1/2</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>10</td>
+<td>12</td>
+<td>12</td>
+<td>15</td>
+<td>15
+</td></tr></tbody></table>
+<table class="tabular">
+<tbody><tr>
+<th>$03 FFF</th>
+<th>$0</th>
+<th>$1</th>
+<th>$2</th>
+<th>$3</th>
+<th>$4</th>
+<th>$5</th>
+<th>$6</th>
+<th>$7
+</th></tr>
+<tr>
+<th scope="row">Modulation Index
+</th>
+<td>0</td>
+<td>π/16</td>
+<td>π/8</td>
+<td>π/4</td>
+<td>π/2</td>
+<td>π</td>
+<td>2π</td>
+<td>4π
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading4"><h4 id="Channels">Channels</h4></div>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$10-$15</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel low 8 bits of frequency
+</td></tr>
+<tr>
+<td>$20-$25</td>
+<td><tt>--ST OOOH</tt></td>
+<td>Channel sustain (S), trigger (T), octave (O), high bit of frequency (H)
+</td></tr>
+<tr>
+<td>$30-$35</td>
+<td><tt>IIII VVVV</tt></td>
+<td>Channel instrument (I), volume (V)
+</td></tr></tbody></table>
+<p>Each channel <b>X</b> is controlled by three registers at <b>$1X</b>, <b>$2X</b>, and <b>$3X</b>.
+</p><p>The 8 bits of <b>$1X</b> with a 9th bit from bit 0 of <b>$2X</b> create a 9-bit frequency value (<i>freq</i>).
+This is combined with a 3-bit octave value from <b>$2X</b> (<i>octave</i>) to define the output frequency (<i>F</i>):
+</p>
+<pre>     49716 Hz * freq
+F = -----------------
+     2^(19 - octave)
+</pre>
+<p>The VRC7 is clocked by an external ceramic oscillator running at 3.58 MHz (roughly twice the NTSC NES CPU <a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">clock rate</a>, but not synchronized with it), and it takes 72 internal clock cycles to update all of its channels, which means each channel is updated with a frequency of 49716 Hz (or roughly 36 NES CPU clocks). During these 72 cycles, the channels are output in series rather than mixed (like <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco's 163</a>), but because the frequency is so high it is not audibly different from mixed output.
+</p><p>Writing to register <b>$2X</b> can begin a key-on or key-off event, depending on the value in the trigger bit (T).
+If the trigger bit changes from 0 to 1 (key-on), a new note begins. If it changes from 1 to 0 (key-off), it will begin the release portion of its envelope which will eventually silence the channel (unless release is $0). If the trigger bit does not change, no new key-on or key-off will be generated.
+</p><p>Using the sustain bit (S) in <b>$2X</b> overrides the normal release value for the patch with a value of $5.
+</p><p>Register <b>$3X</b> selects the instrument patch to use, and chooses a volume. Note that volume value is inverted:
+$F is the lowest volume and $0 is the highest. There is no silent volume value; its output scale is logarithmic in 3db increments.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Test_Register_$0F"><span id="Test_Register_.240F"></span>Test Register $0F</h4></div>
+<p>At $0F is an additional test register that responds to the low 4 bits.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<ul><li>Bit 0: The envelope generators are replaced with constant 0 output (full volume) for both modulator and carrier. The envelopes are still running while their output is overridden.</li>
+<li>Bit 1: Hold LFO phase at zero. This halts, disables, and resets both the tremolo and vibrato LFO.</li>
+<li>Bit 2: Holds and resets waveform phase to zero. The envelopes are not halted, though the output will be silent.</li>
+<li>Bit 3: Update tremolo and vibrato LFOs every sample instead of once every several samples. (Tremolo is 64x faster, and vibrato is 1024x faster.)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Internal_patch_set">Internal patch set</h2></div>
+<p>There are 16 different instrument patches available on the VRC7. With the exception of instrument $0, which
+can be controlled by registers $00-$07 (see above), these are hardwired into the chip and cannot be altered.
+</p><p>Exact values for the fixed patch were dumped using the VRC7 rewired into a debug mode<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>:
+</p>
+<pre>   | 00 01 02 03 04 05 06 07 | Name
+---+-------------------------+----------------
+ 0 | -- -- -- -- -- -- -- -- | (Custom Patch)
+ 1 | 03 21 05 06 E8 81 42 27 | Buzzy Bell
+ 2 | 13 41 14 0D D8 F6 23 12 | Guitar
+ 3 | 11 11 08 08 FA B2 20 12 | Wurly
+ 4 | 31 61 0C 07 A8 64 61 27 | Flute
+ 5 | 32 21 1E 06 E1 76 01 28 | Clarinet
+ 6 | 02 01 06 00 A3 E2 F4 F4 | Synth
+ 7 | 21 61 1D 07 82 81 11 07 | Trumpet
+ 8 | 23 21 22 17 A2 72 01 17 | Organ
+ 9 | 35 11 25 00 40 73 72 01 | Bells
+ A | B5 01 0F 0F A8 A5 51 02 | Vibes
+ B | 17 C1 24 07 F8 F8 22 12 | Vibraphone
+ C | 71 23 11 06 65 74 18 16 | Tutti
+ D | 01 02 D3 05 C9 95 03 02 | Fretless
+ E | 61 63 0C 00 94 C0 33 F6 | Synth Bass
+ F | 21 72 0D 00 C1 D5 56 06 | Sweep
+</pre>
+<p>The VRC7 instrument ROM dump also shows 3 drum patches.  It is believed that these additional patches are an artifact from the YM2413 and are not playable on the VRC7.  Curiously, byte $07 of the snare drum ($68) differs from YM2413 ($48):
+</p>
+<pre>   | 01 01 18 0F DF F8 6A 6D | Bass Drum
+   | 01 01 00 00 C8 D8 A7 68 | Snare Drum / Hi-Hat
+   | 05 01 00 00 F8 AA 59 55 | Tom / Top Cymbal
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Debug_Mode">Debug Mode</h2></div>
+<p>Pin 15 of the VRC7 is an active-low input that enables a debug mode.  In debug mode, it is possible to dump instrument patches from internal ROM, read and write the DAC value, and access serial data similar to the Yamaha YM2413 and other related synthesizers.  The VRC7 uses the normal CPU data bus for reading and writing data in this mode, but uses a modified pinout to select the data.  The modified pinout is not compatible with the normal Famicom connections in a cartridge.  Since the /Debug pin will be tied high in a cartridge, this mode is not normally accessible without physical modification.
+</p><p>Pins 2 and 47 select a high-level mode, while pins 4, 16, and 28 change meaning depending on which mode is selected.
+</p>
+<table class="wikitable">
+<caption>VRC7 Debug Mode Inputs
+</caption>
+<tbody><tr>
+<th>Mode
+</th>
+<th style="width: 80px;">Pin 15
+</th>
+<th style="width: 80px;">Pin 47
+</th>
+<th style="width: 80px;">Pin 2
+</th>
+<th style="width: 80px;">Pin 28
+</th>
+<th style="width: 80px;">Pin 4
+</th>
+<th style="width: 80px;">Pin 16
+</th></tr>
+<tr>
+<th>VRC7
+</th>
+<th>/DEBUG</th>
+<th>CPU M2</th>
+<th>PPU A13</th>
+<th>CPU A13</th>
+<th>CPU R/W</th>
+<th>CPU A5
+</th></tr>
+<tr>
+<td>Normal usage
+</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x
+</td></tr>
+<tr>
+<th>YM2413
+</th>
+<th>/DEBUG</th>
+<th>MODE0</th>
+<th>MODE1</th>
+<th>/CS</th>
+<th>/WR</th>
+<th>A0</th>
+<th>Data bus
+</th></tr>
+<tr>
+<td>No operation</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x
+</td></tr>
+<tr>
+<td>Write Address</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0
+</td></tr>
+<tr>
+<td>Write Data</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1
+</td></tr>
+<tr>
+<td>Read Serial</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td><tt>---- --DF</tt>
+</td></tr>
+<tr>
+<td>No operation</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1
+</td></tr>
+<tr>
+<th>DAC Test
+</th>
+<th>/DEBUG</th>
+<th>MODE0</th>
+<th>MODE1</th>
+<th>/CS</th>
+<th>/WR</th>
+<th>A0</th>
+<th>Data bus
+</th></tr>
+<tr>
+<td>No operation</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x
+</td></tr>
+<tr>
+<td>Override DAC</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td>Lower 8 bits
+</td></tr>
+<tr>
+<td>No operation</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x
+</td></tr>
+<tr>
+<th>DAC Query
+</th>
+<th>/DEBUG</th>
+<th>MODE0</th>
+<th>MODE1</th>
+<th>/CS</th>
+<th>/WR</th>
+<th>A0</th>
+<th>Data bus
+</th></tr>
+<tr>
+<td>Read DAC</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td style="background: #ececec; color: #2C2C2C; font-size: smaller; vertical-align: middle; text-align: center;" class="unknown table-unknown">x</td>
+<td>Upper 8 bits
+</td></tr>
+<tr>
+<th>Instrument Query
+</th>
+<th>/DEBUG</th>
+<th>MODE0</th>
+<th>MODE1</th>
+<th>/A2</th>
+<th>/A1</th>
+<th>/A0</th>
+<th>Data bus
+</th></tr>
+<tr>
+<td>Read InstROM 0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td><tt>SSSS RRRR</tt>
+</td></tr>
+<tr>
+<td>Read InstROM 1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td><tt>AAAA DDDD</tt>
+</td></tr>
+<tr>
+<td>Read InstROM 2</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td><tt>MMMM --KK</tt>
+</td></tr>
+<tr>
+<td>Read InstROM 3</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td><tt>-FFF TVSK</tt>
+</td></tr>
+<tr>
+<td>Read InstROM 4</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td><tt>OOOO OOQW</tt>
+</td></tr>
+<tr>
+<td>Read 0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="text-align:right">(<a href="#Custom_Patch">legend</a>)
+</td></tr>
+<tr>
+<td>Read 0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1
+</td></tr>
+<tr>
+<td>Read 0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-yes">1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-no">0
+</td></tr></tbody></table>
+<p>When /DEBUG (pin 15) is low, CPU A12 (pin 27) acts as an active-low Reset signal (instead of the active-high signal in register $E000) for the YM2413, meaning that it must be high at all times for the audio circuit to be driven.
+</p><p>In "Read Serial" mode, data is returned on the CPU data bus as follows:
+</p>
+<ul><li>CPU D0: lower 9 bits of phase and envelope amplitude, as seen in the normal self-test mode of the YM2413</li>
+<li>CPU D1: DAC value</li>
+<li>CPU D2-D7: logic 0</li></ul>
+<p>In "Override DAC" mode, the lower 8 bits of the DAC are instead driven with the contents of the external data bus. The DAC goes back to normal as soon as this mode is exited.
+</p><p>In "Read InstROM" mode, the current operator's parameters are returned, using the same legend as used above in <a href="#Custom_Patch">§Custom Patch</a>. Any bit marked with "-" reads as 0.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Rhythm_Register_$0E"><span id="Rhythm_Register_.240E"></span>Rhythm Register $0E</h4></div>
+<p>In normal operation, <a rel="nofollow" class="external text" href="https://www.smspower.org/maxim/Documents/YM2413ApplicationManual#iii17">the "rhythm mode" bit in register $0E</a> is treated as though it were always enabled, resulting only six audible FM channels. The VRC7 has no rhythm DAC, so the 5 rhythm channels are always inaudible.
+</p><p>In debug mode, the rhythm mode bit can be disabled, permitting 9 channels of OPLL audio. (It can also be enabled, but without the rhythm DAC, there is almost no utility in doing so)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Differences_from_OPLL">Differences from OPLL</h2></div>
+<p>The synthesis core is related to the Yamaha YM2413 OPLL, which is itself a cost-reduced version of the YM3182 OPL2 chip made popular by AdLib and SoundBlaster sound cards.
+</p>
+<ul><li>Register layout is the same.</li>
+<li>VRC7 has 6 channels, OPLL has 9.</li>
+<li>VRC7 has no rhythm channels, OPLL does (the last 3 channels are either FM or Rhythm on OPLL).</li>
+<li>VRC7 built-in instruments are not the same as OPLL instruments.</li>
+<li>VRC7 has no readily-accessible status register, under normal circumstances it is write-only; OPLL has an undocumented, 2-bit 'internal state' register.</li>
+<li>VRC7 has one DAC and output pin for audio, multiplexed for all 6 channels; OPLL has two DACs and output pins, one for FM and one for Rhythm.</li></ul>
+<p>A recording comparing the fixed patches of VRC7(left) and YM2413(right) is available here: <a href="https://www.nesdev.org/wiki/File:VRC7_and_YM2413_on_FAMICOM_LP_intro.ogg" title="File:VRC7 and YM2413 on FAMICOM LP intro.ogg">File:VRC7 and YM2413 on FAMICOM LP intro.ogg</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>VRC7 chip info by Kevin Horton: <a rel="nofollow" class="external text" href="http://kevtris.org/nes/vrcvii.txt">http://kevtris.org/nes/vrcvii.txt</a></li>
+<li>YM2413 datasheets: <a rel="nofollow" class="external text" href="http://www.datasheetarchive.com/YM2413-datasheet.html">http://www.datasheetarchive.com/YM2413-datasheet.html</a></li>
+<li>VRC7 audio test program: <a rel="nofollow" class="external text" href="http://zzo38computer.org/nes_program/vrc7test.zip">http://zzo38computer.org/nes_program/vrc7test.zip</a></li>
+<li>VRC7 patch set revisions 2012, 2017, 2018: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=6&amp;t=9141">http://forums.nesdev.org/viewtopic.php?f=6&amp;t=9141</a></li>
+<li>Discussion of modulator sustain: <a rel="nofollow" class="external text" href="http://famitracker.com/forum/posts.php?id=6804">http://famitracker.com/forum/posts.php?id=6804</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=224897#p224897">Forum post:</a> VRC7 and 5B amplifier investigation, and function of silence bit.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236371#p236371">VRC7 test register described</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://siliconpr0n.org/archive/doku.php?id=vendor:yamaha:opl2#vrc7_instrument_rom_dump">siliconpr0n: VRC7 Instrument ROM Dump</a></span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.smspower.org/maxim/Documents/YM2413ApplicationManual">Programmer's guide to the YM2413 from SMSPower</a></li>
+<li><a rel="nofollow" class="external text" href="https://docs.google.com/Doc?id=dd8kqn9f_13cqjkf4gp">How logsin and exp tables work in OPL2</a></li>
+<li><a rel="nofollow" class="external text" href="http://gendev.spritesmind.net/forum/viewtopic.php?t=386">Yamaha FM internal bit depths</a></li>
+<li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=9102">VRC7 discussion on NESdev BBS</a></li>
+<li><a rel="nofollow" class="external text" href="https://siliconprawn.org/map/konami/vrc-vii-053982/mcmaster_mz_mit20x/">siliconpr0n VRC7 decapsulation photographs</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc7.html">VRC7</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc7.html">≪ 前: VRC7</a></span><span><a href="../item/mapper__vrc7-pinout.html">次: VRC7 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming MMC1 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming MMC1</div>
+</header>
+<h1>Programming MMC1 <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_MMC1">Programming MMC1</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-05-17T04:32:33Z（rev 22664）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming MMC1</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> was Nintendo's first ASIC mapper for the NES.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Quick_setup_for_UNROM_style">Quick setup for UNROM style</h2></div>
+<p>If you are using the <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SGROM">SGROM</a> or <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SNROM">SNROM</a> board to provide an environment similar to <a href="../item/programming__programming-unrom.html" title="Programming UNROM">UNROM</a>, with 8 KB of CHR RAM, a fixed PRG ROM bank at $C000, and a 16 KB switchable PRG ROM bank at $8000, do this in your init code after the mapper has been reset:
+</p>
+<pre>  lda #$0E   ; vertical mirroring, fixed $C000, 8 KB CHR pages
+  sta $8000  ; (use $0F instead for horizontal mirroring)
+  lsr a
+  sta $8000
+  lsr a
+  sta $8000
+  lsr a
+  sta $8000
+  lsr a
+  sta $8000
+</pre>
+<p>Games that use CHR RAM switch to another PRG bank before they <a href="../item/misc__chr-rom-vs-chr-ram.html#Switching_to_CHR_RAM" class="mw-redirect" title="CHR-ROM vs CHR-RAM">copy tile data into CHR RAM</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG_banks">PRG banks</h2></div>
+<p>Some revisions of the MMC1 IC might power up in a mode other than fixed-$C000, requiring that the vectors and the start of the <a href="../item/programming__init-code.html" title="Init code">init code</a> be placed in all banks, much as in <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BxROM">BxROM</a> or <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a> or <a href="../item/mapper__gxrom.html" title="GxROM">GxROM</a>.
+Other revisions guarantee that the fixed bank is loaded at power on.
+To make sure your code works on all MMC1 revisions, put the following code in the last 16 bytes of each 16384 byte bank. (<i>Barbie</i> uses almost identical code.)
+</p>
+<pre>reset_stub:
+  sei
+  ldx #$FF
+  txs        ; set the stack pointer
+  stx $8000  ; reset the mapper
+  jmp reset  ; must be in $C000-$FFED
+  .addr nmiHandler, reset_stub, irqHandler
+</pre>
+<p>Then to switch PRG ROM banks, load the bank number (0-15) into A and call this subroutine:
+</p>
+<pre>mmc1_load_prg_bank:
+  sta $E000
+  lsr a
+  sta $E000
+  lsr a
+  sta $E000
+  lsr a
+  sta $E000
+  lsr a
+  sta $E000
+  rts
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Interrupts">Interrupts</h2></div>
+<p>If an NMI or IRQ can interrupt a series of writes, it is not easy to know what state the serial register was in before the interruption. 
+</p><p>One technique for coping with this problem involves using a flag variable to indicate that a serial write should be retried<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>:
+</p>
+<ol><li>The normal serial write routine should have an "interrupted" flag:
+<ul><li>Clear the flag before beginning the series of writes.</li>
+<li>When completed, check the flag. If an interrupt is indicated, reset the serial register, clear the interrupted flag and begin the serial writes again.</li></ul></li>
+<li>If the NMI or IRQ needs to switch banks, it should reset the serial register and set the "interrupted" flag to indicate that it has done this.</li></ol>
+<p>Another technique involves saving the bank number and resetting the mapper before every bankswitch to guarantee the correct bank is switched in after an interrupt. However, this forces the mode to be fixed-$C000<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>:
+</p>
+<ol><li>The normal serial write routine should save the current bank number and reset the mapper before writing to the shift register.</li>
+<li>The interrupt handler should do one of the following:
+<ul><li>A. Save the current bank number on entry. Restore the current bank number, bankswitch, then reset the mapper before exiting.</li>
+<li>B. If interrupts are guaranteed to never be nested, it can bankswitch without saving the bank number (but still resetting the mapper). Load the current bank number and bankswitch before exiting.</li></ul></li></ol>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> technical reference</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=132577#p132577">forum post</a>: thefox describes MMC1 interrupt technique used in STREEMERZ</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25500">forum post</a>: foobles' thread-safe MMC1 bankswap without checks</span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/pinobatch/snrom-template">SNROM project template</a> by Damian Yerrick on GitHub</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-basics.html">≪ 前: Programming Basics</a></span><span><a href="../item/programming__programming-mmc3.html">次: Programming MMC3 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

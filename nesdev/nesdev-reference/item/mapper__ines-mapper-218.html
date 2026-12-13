@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 218 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 218</div>
+</header>
+<h1>INES Mapper 218 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_218">INES Mapper 218</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-12T08:52:27Z（rev 24794）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 218</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 218</b> is used by the homebrew game <i>Magic Floor</i>. Excluding the <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a>, the cartridge board only contains a single PRG-<a href="../item/misc__rom.html" title="ROM">ROM</a> chip (up to 32KiB). 
+</p><p>There is no <a href="../item/misc__chr-rom-vs-chr-ram.html" title="CHR ROM vs. CHR RAM">CHR-ROM or CHR-RAM</a> on the cartridge. Instead, the console's internal 2KiB nametable RAM is mapped as CHR-RAM. This RAM is permanently selected (CIRAM /CE wired to GND), and can be used in four configurations by wiring CIRAM A10 to one of the PPU A10..A13 address lines:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>CIRAM A10 connection</th>
+<th>Effect on <a href="../item/ppu__ppu-nametables.html" title="PPU nametables">PPU nametables</a></th>
+<th>Effect on <a href="../item/ppu__ppu-pattern-tables.html" title="PPU pattern tables">PPU pattern tables</a></th>
+<th><a href="../item/fileformat__ines.html#Flags_6" title="INES">iNES Flags 6</a></th>
+<th><a href="../item/fileformat__unif.html" title="UNIF">UNIF</a> "MIRR" bit 7-0
+</th></tr>
+<tr>
+<td>PPU A10</td>
+<td>Two-screen, <b>Horizontal arrangement</b> ("Vertical mirroring")</td>
+<td>2KiB (128 tiles) CHR-RAM, also mapped to nametable data</td>
+<td>$A1 (0001)</td>
+<td>$01
+</td></tr>
+<tr>
+<td>PPU A11</td>
+<td>Two-screen, <b>Vertical arrangement</b> ("Horizontal mirroring")</td>
+<td>2KiB (128 tiles) CHR-RAM, also mapped to nametable data</td>
+<td>$A0 (0000)</td>
+<td>$00
+</td></tr>
+<tr>
+<td>PPU A12</td>
+<td>Single-screen arrangement</td>
+<td><b>BLK0</b>: 1KiB (64 tiles) CHR-RAM, "swappable" via <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a></td>
+<td>$A8 (1000)</td>
+<td>$02
+</td></tr>
+<tr>
+<td>PPU A13</td>
+<td>Single-screen arrangement</td>
+<td><b>BLK1</b>: 1KiB (64 tiles) CHR-RAM</td>
+<td>$A9 (1001)</td>
+<td>$03
+</td></tr></tbody></table>
+<p>Notes:
+</p>
+<ul><li>The "alternative nametable layout" (bit 3) in <a href="../item/fileformat__ines.html#Flags_6" title="INES">Flags 6</a> of the iNES header is used to denote the two Single-screen configurations.</li>
+<li>If reads/writes to mirrored addresses are avoided, software for this mapper can also be made compatible with <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a> ($A8,$A9), <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BxROM">BxROM</a> ($A0,A1), <a href="../item/mapper__nrom.html" title="NROM">NROM</a> + CHR-RAM, or other suitable mappers. <i>Magic Floor</i> itself is well behaved enough to be emulated as AxROM or NROM + CHR-RAM with vertical mirroring.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Software">Software</h2></div>
+<p>Games:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://problemkaputt.de/magicflr.htm"><i>Magic Floor</i></a> ($A8)</li>
+<li><a rel="nofollow" class="external text" href="https://problemkaputt.de/starfigh.htm"><i>Starfight</i></a> ($A8)</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=311210#p311210">All the entries to the 2026 Lofi Jam</a>, including all four memory arrangements</li></ul>
+<p>Tests:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=232238#p232238">OAM corruption stress test ROM</a> ($A0)</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=292020&amp;sid=34b6a67d955fbe3625158d12f209effd#p292020">Coredump tool v1.7</a> ($A8)</li></ul>
+<p>Miscellaneous:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/bitcores/nesmon">Port of Apple 1 Woz Monitor</a> ($A9)</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/bitcores/msbasic">Port of Microsoft BASIC</a> ($A9)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=9342">nesdev forum, Post subject: Single Chip Cartridge</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=5156">nesdev forum, Post subject: Using the NES's PPU RAM as CHR RAM?</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/misc__chr-rom-vs-chr-ram.html">CHR ROM vs. CHR RAM</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__unif.html">UNIF</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-217.html">≪ 前: INES Mapper 217</a></span><span><a href="../item/mapper__ines-mapper-219.html">次: INES Mapper 219 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

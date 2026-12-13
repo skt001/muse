@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC3 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC3 pinout</div>
+</header>
+<h1>VRC3 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC3_pinout">VRC3 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-06-07T11:42:23Z（rev 12421）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC3 pinout</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__vrc3.html" title="VRC3">VRC3</a>: 18-pin PDIP (<b>mapper 73</b>)
+</p>
+<pre>r: connects to PRG ROM
+f: connects to Famicom
+w: connects to PRG RAM
+                 .-\_/-.
+  (r) PRG A16 &lt;- |01 18| -- +5V
+  (r) PRG /CE &lt;- |02 17| -&gt; WRAM /CE (w)
+  (r) PRG A14 &lt;- |03 16| &lt;- R/W      (wfr)
+  (r) PRG A15 &lt;- |04 15| &lt;- CPU D3   (wfr)
+  (f)      M2 -&gt; |05 14| &lt;- CPU D0   (wfr)
+(wfr) CPU A12 -&gt; |06 13| &lt;- CPU D1   (wfr)
+ (rf) CPU A13 -&gt; |07 12| &lt;- CPU D2   (wfr)
+  (f) CPU A14 -&gt; |08 11| &lt;- /ROMSEL  (f)
+          Gnd -- |09 10| -&gt; /IRQ     (f)
+                 '-----'
+</pre>
+<p>Kaiser seems to have made a subtle upgrade of the VRC3:
+</p><p>National Semiconductor KS202: 20-pin PDIP (canonically <a href="../item/mapper__ines-mapper-142.html" title="INES Mapper 142">iNES Mapper 142</a>)
+</p>
+<pre>                 .-\_/-.
+(wfr) CPU A12 -&gt; |01 20| -&gt; WRAM /CE (w)
+  (f) CPU A13 -&gt; |02 19| &lt;- CPU D3   (wfr)
+  (f) CPU A14 -&gt; |03 18| &lt;- R/W      (wfr)
+          +5V -- |04 17| &lt;- CPU D0   (wfr)
+  (f)      M2 -&gt; |05 16| &lt;- CPU D1   (wfr)
+  (r) PRG A14 &lt;- |06 15| &lt;- CPU D2   (wfr)
+  <b>(r) PRG A13</b> &lt;- |07 14| -- GND
+  (r) PRG A15 &lt;- |08 13| &lt;- <b>RESET</b>
+  (r) PRG A16 &lt;- |09 12| &lt;- /ROMSEL  (f)
+  (r) PRG /CE &lt;- |10 11| -&gt; /IRQ     (f)
+                 '-----'
+</pre>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=19314#p242678">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc3.html">VRC3</a></li>
+<li><a href="../item/mapper__ines-mapper-142.html">INES Mapper 142</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc3.html">≪ 前: VRC3</a></span><span><a href="../item/mapper__vrc5-pinout.html">次: VRC5 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

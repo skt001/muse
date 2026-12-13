@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namcot 163 family pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Namcot 163 family pinout</div>
+</header>
+<h1>Namcot 163 family pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Namcot_163_family_pinout">Namcot 163 family pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-17T10:08:20Z（rev 24684）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Namcot 163 family pinout</div>
+<h2>説明</h2>
+<p>The Namcot 129, 160, and 163 seem to have identical pinning.
+The Namcot 175 and 340 have minor but vital differences.
+</p><p><a href="../item/mapper__ines-mapper-019.html" class="mw-redirect" title="Namco 163">Namcot 129, 160, and 163</a>: 48-pin QFP (canonically <a href="../item/mapper__ines-mapper-019.html" title="INES Mapper 019">iNES Mapper 019</a>)
+</p>
+<pre>                             _____
+                            /     \
+           (f) SOUND   &lt;-  / 1  48 \ -&gt; CHR A14 (r)
+          (r) CHR A13 &lt;-  / 2    47 \ -&gt; CHR A15 (r)
+         (r) CHR A12 &lt;-  / 3   O  46 \ -&gt; CHR A16 (r)
+        (r) CHR A11 &lt;-  / 4        45 \ -&gt; CHR A17 (r)
+      (fr)*CHR A10 &lt;-  / 5          44 \ -&gt; $F000.6,7
+              GND --  / 6            43 \ -- +5Vcc
+     (r) PRG A18 &lt;-  / 7              42 \ -&gt; CIRAM /CE (f)
+    (r) PRG A17 &lt;-  / 8                41 \ -&gt; CHR ROM /CE (r)
+   (r) PRG A16 &lt;-  / 9                  40 \ -&gt; WRAM /CE (w)
+  (r) PRG A15 &lt;-  / 10                   39 \ +&gt; /IRQ (f)
+ (r) PRG A14 &lt;-  / 11        NAMCO        38 \ &lt;- PPU A10 (f)
+(r) PRG A13 &lt;-  / 12    129/163/175/340    37 \ &lt;- PPU A11 (f)
+               /                               \
+               \        Package QFP-48,        /
+(fr)  CPU D7 &lt;&gt; \ 13      0.8mm pitch      36 / &lt;- PPU A12 (f)
+ (fr)  CPU D6 &lt;&gt; \ 14                     35 / &lt;- PPU A13 (f)
+  (fr)  CPU D5 &lt;&gt; \ 15                   34 / &lt;- 1: apply pin 33 to pin 42 as well
+   (fr)  CPU D4 &lt;&gt; \ 16                 33 / &lt;- PPU /RD (f) or GND (see below)
+    (fr)  CPU D3 &lt;&gt; \ 17               32 / &lt;- /RESET
+     (fr)  CPU D2 &lt;&gt; \ 18             31 / -- GND
+             +5Vcc -- \ 19           30 / &lt;- M2 (f)
+       (fr)  CPU D1 &lt;&gt; \ 20         29 / &lt;- R/W (fw)
+        (fr)  CPU D0 &lt;&gt; \ 21       28 / &lt;- /ROMSEL (f)
+             /$E000.7 &lt;&gt; \ 22     27 / &lt;- CPU A14 (f)
+          (r) PRG /CE  &lt;- \ 23   26 / &lt;- CPU A13 (f)
+          (fr) CPU A11  -&gt; \ 24 25 / &lt;- CPU A12 (fr)
+                            \     /
+                             \   /
+                              \ /
+                               V
+
+01 Some Namcot 163 games use expansion audio, which uses a common mixing circuit:
+           From N163------------------+
+           (N163.1)                   |
+                        R1            |
+           From 2A03---/\/\/---+------+--------To RF
+           (Cart.45)           |               (Cart.46)
+                              --- C1
+                              ---
+                               |
+                              GND
+   R1 appears to be a set of values which may vary in each board (4.7k, 10k, 15k, 22k, 33k).
+   C1 may or may not be present in each board. The boards that do have C1 present seem to be a set of values which may vary (1n, 1.6n).
+   Note that caps in other games are only noted to be present, with its value not yet measured.
+
+05 also connects to CIRAM A10.
+19,32,43 Some boards connect a battery (through a standard diode switch) to this pin to make the waveform memory nonvolatile:
+                                            VCC
+                                            |E
+                           +--330k--------|&lt; PNP
+                           |                |C
+           GND---3.3VBAT---+--10k---|&gt;|-+   +-- N163 pin 32
+                                        |
+           VCC----------------------|&gt;|-+--VBB (N163 pins 19 &amp; 43, WRAM pin 28)
+   The role of transistor is to cut off the pin 32 from VCC when voltage is below battery level.
+
+22 When register $E000 bit 7 is set, outputs GND; when clear, the state of this pin is reflected to $5800.7 read.
+30 Pull-down resistor present on boards with battery for low-power mode.
+32 /Reset when low configures the CHR and PRG banking outputs high-impedance and may have other effects
+33 Ground this pin if CHR's /OE and /CS lines are separate - see pin 41
+34 If this pin is high, pin 33 is applied to the CIRAM /CE output also. Unclear when this would be useful; if pin 33 is PPU /RD it would write-protect CIRAM.
+41 pin 33 ORed with internal signal
+42 pin 33 ANDed with pin 34, then ORed with internal signal
+44 PPU A12, A13, and bits 6 and 7 in register $F000 control this pin. Unclear how to use this.
+
+(r) - this pin connects to the ROM chips
+(f) - this pin connects to the Famicom connector
+(w) - this pin connects to the WRAM
+
+Internal Vcc Connections:
+19 ------- 43
+32 --|&gt;|-- 19/43 (0.7V diode drop)
+Powering only 19/43 does not allow any digital operation.
+</pre>
+<p>Namcot 175: 48-pin QFP (canonically <a href="../item/mapper__ines-mapper-210.html" title="INES Mapper 210">iNES Mapper 210</a>)
+</p>
+<pre>01 sound was removed
+05 CIRAM A10 is hardwired to PPU A10 or A11 as appropriate
+39 does not provide IRQs
+42 does not allow for ROM nametables
+</pre>
+<p>Namcot 340: 48-pin QFP (also <a href="../item/mapper__ines-mapper-210.html" title="INES Mapper 210">iNES Mapper 210</a>)
+</p>
+<pre> 42\ -&gt; <b>?</b>
+  41\ -&gt; <b>?</b>
+   40\ -&gt; <b>CHR /CE (r)</b>
+    39\ -&gt; <b>CIRAM A10 (f)</b>
+01 sound was also removed.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://docs.google.com/spreadsheets/d/12qGAqMeQFleSPEIZFlxrPzH3MTRKXEa1LIQPXSFD4tk">plgDavid's N163 cartridge details related to audio</a> - a table which lists values of expansion audio circuit components in most N163 games.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-019.html">INES Mapper 019</a></li>
+<li><a href="../item/mapper__ines-mapper-210.html">INES Mapper 210</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__namcot-108-family-pinout.html">≪ 前: Namcot 108 family pinout</a></span><span><a href="../item/hardware__nantettatte-baseball-pinout.html">次: Nantettatte!! Baseball pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multicart | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Multicart</div>
+</header>
+<h1>Multicart <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Multicart">Multicart</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-07-13T09:47:25Z（rev 24035）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Multicart</div>
+<h2>説明</h2>
+<p>A <b>multicart</b> is a ROM cartridge containing several independent games. Although a small number of multicarts from official copyright holders exist, most multicarts are made by third parties for-profit. Most multicarts include a menu from which the individual games are selected; based on the choice made there, the menu code sets up the multicart's banking registers to switch in the desired game and transfers control to it.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Multicart_mapper_requirements">Multicart mapper requirements</h1></div>
+<p>The typical multicart modifies the code of individual games as little as possible for the purpose of multicart inclusion. Instead, the multicart's circuit board switches between games in such a way that each game's code can run in the same memory environment as its original single-game cartridge. To make this happen, a multicart mapper must be able to switch ...
+</p>
+<ul><li>the PRG ROM area at CPU $8000-$FFFF, in particular, the reset and interrupt vectors at $FFFA-$FFFF;</li>
+<li>the CHR area at PPU $0000-$1FFF;</li>
+<li>the nametable mirroring type between Horizontal, Vertical, or Single-Screen, as needed by each game.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="NROM-based_multicarts">NROM-based multicarts</h2></div>
+<p>These tasks are simple to implement when only <a href="../item/mapper__nrom.html" title="NROM">NROM</a> games are to be included. A multicart-based mapper for NROM games only must be able to switch ...
+</p>
+<ul><li>between several 16 KiB PRG banks if NROM-128 games are to be switched;</li>
+<li>between several 32 KiB PRG banks if NROM-256 games are to be switched;</li>
+<li>be able to switch between NROM-128 and NROM-256 mode <i>if</i> both types of games are to be included;</li>
+<li>be able to switch between several 8 KiB CHR banks;</li>
+<li>be able to switch between mirroring types <i>if</i> games of different mirroring are to be included, otherwise the multicart can use hard-wired mirroring just like the original individual games.</li></ul>
+<p>Switching between NROM-128 and NROM-256 PRG modes means in technical terms that the PRG ROM chip's A14 line can be selected to be driven 'either' from a PRG bank bit in the multicart's banking register (NROM-128 mode) or from the CPU A14 line (NROM-256 mode), as the CPU A14 line is the address that changes between the $8000-$BFFF and $C000-$FFFF CPU address range. This is a fundamental principle in almost all multicart mappers: PRG ROM address lines ("PRG A0" to "PRG A<i>xx</i>") almost always either relayed directly from the cartridge connector (called "CPU A0" to "CPU A14") or from mapper logic such as a bank register.
+</p><p>The simplest NROM-based multicart mappers use the same register bits to select the 16/32 KiB PRG and the 8 KiB CHR bank; see <a href="../item/mapper__ines-mapper-200.html" title="INES Mapper 200">INES Mapper 200</a> as an example as that. Slightly more involved multicart mappers use different register bits to select the 16/32 KiB PRG and the 8 KiB CHR banks; doing so will allow the mapper to include one or more <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> games; a common example of this is <a href="../item/mapper__ines-mapper-058.html" title="INES Mapper 058">INES Mapper 058</a>. Depending on how the CHR bank switch is implemented, the CNROM games' bankswitching routines will require appropriate modification of the bankswitching mechanism and the bank number "offset", meaning the number of the first of their several CHR banks.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Inner_and_outer_banks">Inner and outer banks</h2></div>
+<p>To reduce the burden of modifying individual CNROM games for multicart inclusion, a multicart mapper switching CNROM-based games can separate the CHR bank number into an "inner bank", meaning the CHR bank that is modified by the individual game's code, and an "outer bank" that is only switched by the multicart menu's code. These two bank numbers will then occupy separate hardware registers, with the inner bank typically occupying the same address range ($8000-$FFFF) as an original <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> circuit board to minimize the need for modifying the game's code. The "inner CHR bank" in such cases typically selects between four 8 KiB CHR banks per game (meaning "it selects CHR A13 to A14"), while the "outer CHR bank" typically selects between 32 KiB CHR "super banks" from game to game (meaning "it selects CHR A15 and above"). Some multicart mappers allow switching between NROM, 16 KIB CNROM and 32 KIB CNROM modes; in such cases, both the inner and outer bank registers will have bits for CHR A13 (the "8 KiB bank") and CHR A14 (the "16 KiB bank"), with the banking mode bit(s) selecting whether CHR A13/A14 will be decided by the respective bit in the inner or outer bank register. See <a href="../item/mapper__nes-2-0-mapper-332.html" title="NES 2.0 Mapper 332">NES 2.0 Mapper 332</a> for an example of such functionality.
+</p><p>The separation of inner and outer bank then allows for the inclusion of games that switch PRG banks in-game as well. A common example are <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>-based games: they switch between eight 16 KiB banks in the CPU $8000-$BFFF range (i.e. when CPU A14=0) while having a fixed last bank in the $C000-$FFFF range (i.e. when CPU A14=1) that includes the important interrupt vectors. Putting several UNROM games on one multicart without modification of the individual games' code therefore requires two bank registers: an UNROM latch that responds to writes in the CPU $8000-$FFFF range that switches PRG A13..A16 when CPU A14=0 and forces CPU A13..A16 to 1 if CPU A14=1; this UNROM latch becomes the "inner bank register" in the multicart context, and an "outer bank register" that switches PRG A17 and higher for the entire $8000-$FFFF address range so that the "fixed" bank of each game with its interrupt vectors is switched as well. 
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Example_multicarts">Example multicarts</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Official">Official</h2></div>
+<p>Multicarts authorized by the games' copyright owners have been released on these boards:
+</p>
+<ul><li><a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> (Donkey Kong Classics)</li>
+<li><a href="../item/mapper__gxrom.html" class="mw-redirect" title="MHROM">MHROM</a> (Super Mario Bros./Duck Hunt)</li>
+<li><a href="../item/mapper__nes-event.html" title="NES-EVENT">NES-EVENT</a> (Nintendo World Championships)</li>
+<li><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SFROM</a> (Super Mario Bros./Duck Hunt/World Class Track Meet)</li>
+<li><a href="../item/mapper__ines-mapper-037.html" title="INES Mapper 037">PAL-ZZ</a> (Super Mario Bros./Tetris/Nintendo World Cup)</li>
+<li><a href="../item/mapper__ines-mapper-047.html" title="INES Mapper 047">NES-QJ</a> (Nintendo World Cup/Super Spike V'Ball)</li>
+<li><a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a> board (<i>Sunday Funday</i>, etc.)</li>
+<li><a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">Codemasters Quattro series</a></li>
+<li><a href="../item/mapper__ines-mapper-041.html" title="INES Mapper 041">Caltron 6-in-1</a></li>
+<li><a href="../item/mapper__ines-mapper-234.html" title="INES Mapper 234">Maxi 15</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Pirate">Pirate</h2></div>
+<p>Most pirate multicarts have several <a href="../item/mapper__nrom.html" title="NROM">NROM</a> games because it's really easy to switch them, even in mappers as simple as <a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a> or the <a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a> board.
+</p>
+<ul><li><a href="../item/mapper__ines-mapper-015.html" title="INES Mapper 015">iNES Mapper 015</a> (100-in-1 Contra Function 16)</li>
+<li>SNROM (<a href="../item/history__forbidden-four.html" title="Forbidden Four">Forbidden Four</a>)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Homebrew">Homebrew</h2></div>
+<p>After the NES's commercial era, some homebrew games were released in limited quantities on multicarts.
+</p>
+<ul><li><a href="https://www.nesdev.org/wiki/User:Sivak/2-in-1_Geminim/Siamond" title="User:Sivak/2-in-1 Geminim/Siamond">2-in-1 Geminim/Siamond</a></li>
+<li><a rel="nofollow" class="external text" href="http://nerdlypleasures.blogspot.com/2016/02/the-nes-garage-cart-father-of-nes.html">Garage Cart</a> series</li>
+<li><a href="../item/misc__action-53.html" title="Action 53">Action 53</a> a series of homebrew compilation releases</li>
+<li><a href="../item/mapper__nes-2-0-mapper-342.html" class="mw-redirect" title="COOLGIRL">COOLGIRL</a></li></ul>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<ul><li><a href="https://www.nesdev.org/wiki/Category:Multicart_mappers" title="Category:Multicart mappers">Category:Multicart mappers</a></li></ul>
+<div class="mw-heading mw-heading1"><h1 id="External_links">External links</h1></div>
+<ul><li><a href="http://community.fandom.com/wiki/c:bootleggames:Multicarts" class="extiw" title="wikia:c:bootleggames:Multicarts">Multicart on BootlegGames</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__ines-mapper-200.html">INES Mapper 200</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__ines-mapper-058.html">INES Mapper 058</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-332.html">NES 2.0 Mapper 332</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__nes-event.html">NES-EVENT</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__ines-mapper-037.html">INES Mapper 037</a></li>
+<li><a href="../item/mapper__ines-mapper-047.html">INES Mapper 047</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+<li><a href="../item/mapper__ines-mapper-232.html">INES Mapper 232</a></li>
+<li><a href="../item/mapper__ines-mapper-041.html">INES Mapper 041</a></li>
+<li><a href="../item/mapper__ines-mapper-234.html">INES Mapper 234</a></li>
+<li><a href="../item/mapper__ines-mapper-015.html">INES Mapper 015</a></li>
+<li><a href="../item/history__forbidden-four.html">Forbidden Four</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-342.html">NES 2.0 Mapper 342</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mapper-208-pinout.html">≪ 前: Mapper 208 pinout</a></span><span><a href="../item/mapper__nes-2-0-mapper-256.html">次: NES 2.0 Mapper 256 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

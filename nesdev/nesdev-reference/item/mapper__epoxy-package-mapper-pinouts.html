@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epoxy package mapper pinouts | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Epoxy package mapper pinouts</div>
+</header>
+<h1>Epoxy package mapper pinouts <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Epoxy_package_mapper_pinouts">Epoxy package mapper pinouts</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-05-12T21:53:00Z（rev 21122）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Epoxy package mapper pinouts</div>
+<h2>説明</h2>
+<p><br>
+When looking at PCB with unknown epoxy blob mapper, trying to map its pin-out with any existing one can help recognizing the mapper chip. 
+</p><p><br>
+Notes:
+</p>
+<ul><li>pins are numbered counter-clockwise (like in ordinary QFP and DIL chips)</li>
+<li>first pin is the one appearing after VCC, so that VCC is last pin (if there are multiple VCCs, the choice is arbitrary)</li>
+<li>pin-outs shown bellow contain the maximum (full) pin-out that was ever observed; if some pins are not used in a particular board (for example: epoxy MMC3 + 128kB PRG + 128kB CHR, no WRAM), there won't be wires coming into the blob (in that example: PRG A17, PRG A18, CHR A17, WRAM +CE, WRAM /CE, WRAM /WE are omitted);</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Mapper_090">Mapper 090</h1></div>
+<pre>               /-------\
+         M2 -&gt; |  1 56 | -- VCC
+    CHR /CE &lt;- |  2 55 | &lt;- CPU A11
+CPU /ROMSEL -&gt; |  3 54 | -&gt; PRG A20
+    CPU A12 -&gt; |  4 53 | -&gt; PRG A19
+    CPU A13 -&gt; |  5 52 | -&gt; PRG A18
+    CPU A14 -&gt; |  6 51 | -&gt; PRG A17
+     CPU A0 -&gt; |  7 50 | -&gt; PRG A16
+     CPU A1 -&gt; |  8 49 | -&gt; PRG A15
+     CPU A2 -&gt; |  9 48 | -&gt; PRG A14
+    PRG /CE &lt;- | 10 47 | -&gt; PRG A13
+   WRAM /CE &lt;- | 11 46 | -&gt; /IRQ
+     CPU D0 &lt;&gt; | 12 45 | -&gt; CIRAM A10
+     CPU D1 &lt;&gt; | 13 44 | -&gt; CHR A18
+     CPU D2 &lt;&gt; | 14 43 | &lt;- CPU R/W
+     CPU D3 &lt;&gt; | 15 42 | &lt;- PPU /RD
+     CPU D4 &lt;&gt; | 16 41 | -&gt; CHR A17
+     CPU D5 &lt;&gt; | 17 40 | -&gt; CHR A16
+     CPU D6 &lt;&gt; | 18 39 | -&gt; CHR A15
+     CPU D7 &lt;&gt; | 19 38 | -&gt; CHR A14
+    PPU A10 -&gt; | 20 37 | -&gt; CHR A13
+    PPU A11 -&gt; | 21 36 | -&gt; CHR A12
+    PPU A12 -&gt; | 22 35 | -&gt; CHR A11
+    PPU A13 -&gt; | 23 34 | -&gt; CHR A10
+    CHR A19 &lt;- | 24 33 | -&gt; CIRAM /CE
+     PPU A3 -&gt; | 25 32 | &lt;- PPU A9
+     PPU A4 -&gt; | 26 31 | &lt;- PPU A8
+     PPU A5 -&gt; | 27 30 | &lt;- PPU A7
+        GND -- | 28 29 | &lt;- PPU A6
+               \-------/
+</pre>
+<p>Sample games:
+</p>
+<ul><li><i>Super Mario World (demo)</i> - does not use CPU A11 <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=201">[1]</a></li>
+<li><i>45 in 1</i> <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=241">[2]</a></li>
+<li><i>WarioLand</i> - the only known game using WRAM /CE pin</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Mapper_091">Mapper 091</h1></div>
+<pre>           /-------\
+     M2 -&gt; |  1    |  
+ CPU D0 -&gt; |  2 35 | -- VCC
+ CPU D1 -&gt; |  3 34 | -&gt; PRG /CE
+ CPU D2 -&gt; |  4 33 | -&gt; CHR A18
+ CPU D3 -&gt; |  5 32 | -&gt; CHR A17
+ CPU D4 -&gt; |  6 31 | -&gt; CHR A16
+ CPU D5 -&gt; |  7 30 | -&gt; CHR A15
+ CPU D6 -&gt; |  8 29 | -&gt; CHR A14
+ CPU D7 -&gt; |  9 28 | -&gt; CHR A13
+ CPU A0 -&gt; | 10 27 | -&gt; CHR A12
+ CPU A1 -&gt; | 11 26 | -&gt; CHR A11
+   /IRQ &lt;- | 12 25 | -&gt; PRG A16
+ CPU A2 -&gt; | 13 24 | -&gt; PRG A15
+CPU A12 -&gt; | 14 23 | -&gt; PRG A14
+CPU A13 -&gt; | 15 22 | -&gt; PRG A13
+CPU A14 -&gt; | 16 21 | &lt;- CPU /ROMSEL
+PPU A11 &lt;- | 17 20 | &lt;- CPU R/W
+PPU A12 &lt;- | 18 19 | -- GND
+           \-------/
+</pre>
+<p>Sample games:
+</p>
+<ul><li><i>Dragon Ball Z - Super Butouden 2</i>  <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=230">[3]</a></li>
+<li><i>Super Mario Sonik 2</i> - CHR A18/A17 are repurposed to select mirroring <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=548">[4]</a></li>
+<li><i>Street Fighter 3</i> - discrete version <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=274">[5]</a></li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Mapper_221">Mapper 221</h1></div>
+<pre>           /-------\
+PRG A19 &lt;- |  1 28 | -- VCC
+PRG A18 &lt;- |  2 27 | &lt;- /RESET
+PRG A17 &lt;- |  3 26 | &lt;- PPU A10
+PRG A16 &lt;- |  4 25 | &lt;- PPU A11
+PRG A15 &lt;- |  5 24 | &lt;- PPU /WE
+PRG A14 &lt;- |  6 23 | &lt;- CPU A14
+CPU A10 -&gt; |  7 22 | &lt;- CPU R/W
+ CPU A9 -&gt; |  8 21 | &lt;- CPU /ROMSEL
+ CPU A8 -&gt; |  9 20 | -&gt; CIRAM A10
+ CPU A7 -&gt; | 10 19 | &lt;- CPU A3
+ CPU A6 -&gt; | 11 18 | &lt;- CPU A2
+ CPU A5 -&gt; | 12 17 | &lt;- CPU A1
+PRG /CE &lt;- | 13 16 | &lt;- CPU A0
+    GND -- | 14 15 | -&gt; CHR /WE
+           \-------/
+
+</pre>
+<p>Sample games:
+</p>
+<ul><li><i>400 in 1</i> <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=33">[6]</a></li>
+<li><i>400 in 1</i> - discrete version <a rel="nofollow" class="external autonumber" href="http://krzysiobal.com/carts/?action=view&amp;id=32">[7]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__dxrom.html">≪ 前: DxROM</a></span><span><a href="../item/mapper__exrom.html">次: ExROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

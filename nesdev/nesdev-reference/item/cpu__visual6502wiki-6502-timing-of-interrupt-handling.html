@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 Timing of Interrupt Handling | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 Timing of Interrupt Handling</div>
+</header>
+<h1>Visual6502wiki/6502 Timing of Interrupt Handling <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_Timing_of_Interrupt_Handling">Visual6502wiki/6502 Timing of Interrupt Handling</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-11T01:25:59Z（rev 19145）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 Timing of Interrupt Handling</div>
+<h2>説明</h2>
+<p>This page contains some as-yet unpolished extracts from postings by user Hydrophilic on commodore128.org, material used by permission.
+</p><p>This page contains work in progress and unanswered questions, which should be answered by reference to visual6502 simulation URLs.
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Interrupt_handling_sequence">Interrupt handling sequence</h3></div>
+<p>The 6502 performs an interrupt as a 7-cycle instruction sequence which starts with an instruction fetch. (Is this true when the interrupted instruction is a branch?)  The fetched instruction is substituted by a BRK in the IR.
+</p>
+<ol><li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=2&amp;steps=50&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;irq0=15&amp;irq1=30&amp;logmore=irq&amp;a=0014&amp;d=78">IRQ during INC</a> showing the latest point at which an IRQ will affect the next instruction.</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=2&amp;steps=50&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;irq0=19&amp;irq1=100&amp;logmore=irq&amp;a=0014&amp;d=78">IRQ during SEI</a> which does take effect before the I bit is set</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=2&amp;steps=50&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;irq0=20&amp;irq1=100&amp;logmore=irq&amp;a=0014&amp;d=78">IRQ one half-cycle later during SEI</a> which does not take effect: I has been set and masks the interrupt</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Interrupts_colliding">Interrupts colliding</h3></div>
+<ul><li>this needs to be studied and verified. Observations by Hydrophilic follow</li></ul>
+<p><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=1&amp;logmore=Execute,nmi,~NMIP,irq,480,629,INTG&amp;steps=88&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;nmi0=26&amp;nmi1=31&amp;irq0=12&amp;irq1=74&amp;a=0014&amp;d=78">This simulation</a> shows a lost NMI. NMI is brought low when doing an IRQ acknowledge.  Specifically, 1/2 cycle before fetching the IRQ vector (cycle 13 phase 2).  NMI remains low for 2.5 cycles.  NMI returns high on cycle 16 phase 1.  
+</p><p>The NMI is never serviced.  This *might* be due #NMIP being automatically cleared after fetching PC high during any interrupt response...
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Interrupts_and_changes_to_I_mask_bit">Interrupts and changes to I mask bit</h3></div>
+<p>Instructions such as SEI and CLI affect the status register during the following instruction, due the the 6502 pipelining. Therefore the masking of the interrupt does not take place until the following instruction is already underway.  However, RTI restores the status register early, and so the restored I mask bit already is in effect for the next instruction.
+</p>
+<ol><li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=2&amp;steps=50&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;irq0=3&amp;irq1=20&amp;logmore=irq">IRQ during CLI</a> (IRQ has no effect on following instruction, interrupt occurs on the one after that.) Described as "effect of CLI is delayed by one opcode"</li></ol>
+<div class="mw-heading mw-heading3"><h3 id="Interrupts_during_branches">Interrupts during branches</h3></div>
+<div class="mw-heading mw-heading3"><h3 id="Some_simulations_for_discussion">Some simulations for discussion</h3></div>
+<ol><li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=1&amp;logmore=Execute,nmi,~NMIP,irq,480,629,INTG&amp;steps=88&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;nmi0=25&amp;nmi1=27&amp;irq0=12&amp;irq1=64&amp;a=0014&amp;d=78">late NMI</a> (NMI during IRQ handling, causing NMI vector to be fetched and followed.)</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=1&amp;logmore=Execute,nmi,~NMIP,irq,480,629,INTG&amp;steps=88&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;nmi0=26&amp;irq0=12&amp;irq1=74&amp;a=0014&amp;d=78">later NMI</a> (NMI during IRQ handling, just prior to vector fetch, too late to usurp the IRQ, does not even interrupt the first instruction of the IRQ handler, but the second one.)</li></ol>
+<pre> Perhaps this is because 'doIRQ' (line 480) is not set during the last vector fetch; that is, during cycle 15 when fetching $FFFF, 'doIRQ' is still false.  I don't know why, considering both INTG and 'normal' (line 629) have 'standard' values and there is NMI pending.
+ After starting to work on INX, 'doIRQ' finally gets set correctly so that 'normal' and INTG get triggered at the end of its execution (cycle 18).  And then finally (cycle 19) the NMI is processed
+</pre>
+<ol><li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=1&amp;logmore=Execute,nmi,~NMIP,irq,480,629,INTG&amp;steps=88&amp;a=0011&amp;d=58&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;nmi0=26&amp;nmi1=31&amp;irq0=12&amp;irq1=74&amp;a=0014&amp;d=78">lost NMI</a> (NMI during IRQ handling, showing that 2.5 cycles is too short for an NMI to be serviced if it falls during this critical time of fetching the IRQ vector)</li>
+<li><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;loglevel=1&amp;logmore=Execute,nmi,%23NMIP,irq,480,629,INTG&amp;steps=88&amp;a=0010&amp;d=58e8&amp;a=fffe&amp;d=2000&amp;a=0020&amp;d=e840&amp;r=0010&amp;nmi0=26&amp;nmi1=31&amp;irq0=11&amp;irq1=74&amp;a=0012&amp;d=d0fe&amp;a=0014&amp;d=78">IRQ delayed by branch</a>. As can be seen from previous simulations, the CPU will normally examine 'do IRQ' on the last cycle of an instruction and if it is set, will clear 'normal' (line 629) and set INTG.</li></ol>
+<p>However, in the last cycle of BNE (branch taken, no page cross), although the IRQ has been asserted and 'do IRQ' has been set true (cycle 6), the 'normal' and INTG lines are not updated.  So the CPU continues with the next instruction, also BNE. Again 'do IRQ' is examined and the 'normal' and INTG are updated, but not during the last cycle of the instruction (as per MOS Tech specs) but actually during the next-to-last cycle (see cycle 13).  Note if the branch were not taken, it would be the last cycle of the instruction.
+</p><p>Perhaps the designers considered cycle 2 of any branch instruction to be the 'natural' end and check 'do IRQ' there... and only there... unless a page boundary is crossed.
+</p><p>Now that I think of it, the fact that INTG is set on the second cycle of any branch instruction (regardless if branch is taken or not), means this line is set 1 cycles earlier than normal if the branch does get taken, and 2 cycles earlier than normal if the branch crosses a page boundary.
+</p><p>(The above commentary, as a pastebomb, should be revisited and tidied up and reconciled with other sources. If we fail to explain, we can remove our explanations and leave only our evidence.)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Resources">Resources</h3></div>
+<ul><li>back to parent page <a href="../item/cpu__visual6502wiki-6502observations.html" title="Visual6502wiki/6502Observations">Visual6502wiki/6502Observations</a></li>
+<li><a rel="nofollow" class="external text" href="http://forum.6502.org/viewtopic.php?t=1634">A taken branch delays interrupt handling by one instruction</a> forum thread on 6502.org</li>
+<li><a rel="nofollow" class="external text" href="http://www.atariage.com/forums/topic/168550-a-taken-branch-before-nmi-delays-nmi-execution-by-one-full-instruction/">A Taken branch before NMI delays NMI execution by one full instruction</a> forum thread on AtariAge</li>
+<li><a rel="nofollow" class="external text" href="http://www.commodore128.org/index.php?topic=3863">CLI - My 8502 is defective ???</a> forum thread on commodore128.org</li>
+<li><a rel="nofollow" class="external text" href="http://forum.6502.org/viewtopic.php?t=1817">Effects of SEI and CLI delayed by one opcode?</a> forum thread on 6502.org</li>
+<li><a rel="nofollow" class="external text" href="http://www.atariage.com/forums/topic/148595-how-can-pokey-irq-timers-mess-up-nmi-timing/page__st__100__p__1816157#entry1816157">How can POKEY IRQ Timers mess up NMI timing?</a> forum thread on AtariAge (missed NMI)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502observations.html">Visual6502wiki/6502Observations</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-timing-states.html">≪ 前: Visual6502wiki/6502 Timing States</a></span><span><a href="../item/cpu__visual6502wiki-6502-unsupported-opcodes.html">次: Visual6502wiki/6502 Unsupported Opcodes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

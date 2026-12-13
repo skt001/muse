@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacing | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ Pacing</div>
+</header>
+<h1>Pacing <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Pacing</div>
+<h2>説明</h2>
+<p>Both phones send a change frame only when the picture changed, and:</p>
+<ul><li><strong>from frame start to frame start:</strong> at most every 1000/15 ms, counted from the previous change frame's start (not from when its encode ended); while the last change was small (2 KB or less) every 1000/30 ms;</li><li><strong>while the previous one still goes out:</strong> the next picture is taken and encoded once 2 KB or less of the previous frame is still on the phone (the sender's credit and backlog limits are unchanged);</li><li><strong>only while the gadget keeps up:</strong> at most one frame sent and not yet shown, by the gadget's buffer_update echo of the last frame it drew (no echo for 300 ms: nothing is held back). A faster rate so never queues pictures on the gadget: the rate follows its decode and draw.</li></ul>
+<p>Measured on the ESP-Mosaico with a running clock page, glass to glass with a camera (phone screen to gadget screen, ~240 frames each):</p>
+<table><thead><tr><th></th><th>before (15 fps from encode end, link idle)</th><th>after</th></tr></thead><tbody><tr><td>Android (S22)</td><td>median 140 ms, p90 190; 10.9 fps</td><td>median 90 ms, p90 140; 24 fps</td></tr><tr><td>iPhone 17 Pro Max</td><td>median 100 ms, p90 150; ~13 fps</td><td>median 90 ms, p90 130; ~26 fps</td></tr><tr><td>Android tap on the gadget -&gt; shown</td><td>median 157 ms, p90 200</td><td>median 115 ms, p90 120</td></tr></tbody></table>
+<p>The old rule stays for comparisons: Android <code>--ez uilegacy true</code>, iPhone <code>-uilegacy YES</code> (the fast rate: <code>--ei uifast N</code> / <code>-uifast N</code>, 15 or less turns it off).</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__the-encoder-policy.html">≪ 前: The encoder policy</a></span><span><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">次: Still patches and the gadget's frame buffer ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

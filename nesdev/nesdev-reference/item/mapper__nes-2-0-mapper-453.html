@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 453 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 453</div>
+</header>
+<h1>NES 2.0 Mapper 453 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_453">NES 2.0 Mapper 453</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-04-02T14:52:23Z（rev 19315）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 453</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 453</b> denotes the <b>Realtec 8042</b> multicart circuit board, used for the <i>3-in-1 1995 World Competitive Champion Edition (DG-002)</i> multicart. It supports both AOROM and UNROM banking modes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Data_Latch_($8000-$FFFF),_write"><span id="Data_Latch_.28.248000-.24FFFF.29.2C_write"></span>Data Latch ($8000-$FFFF), write</h2></div>
+<pre>D~[.PpM .BBB]
+    |||  +++- PRG A16..A14 in UNROM mode,
+    |||       PRG A17..A15 in AOROM mode
+    ||+------ Mirroring
+    ||         0=V, 1=H in UNROM mode,
+    ||         CIRAM A10 in AOROM mode
+    ++------- Lock Pp if either bit is set
+    |+------- PRG A17 in UNROM mode
+    +-------- PRG A18
+    +-------- PRG banking mode
+               0=UNROM, 1=AOROM
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-452.html">≪ 前: NES 2.0 Mapper 452</a></span><span><a href="../item/mapper__nes-2-0-mapper-454.html">次: NES 2.0 Mapper 454 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

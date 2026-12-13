@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Vision | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Demo Vision</div>
+</header>
+<h1>Demo Vision <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Demo_Vision">Demo Vision</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-24T23:41:55Z（rev 20154）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Demo Vision</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Demo Vision</a>, also branded as <b>Demo Boy II</b>, is a specialized NES console used in Game Boy kiosks. It does not have a cartridge slot nor controllers. Instead, an attached Game Boy supplies video and audio to the system.
+</p><p>This system has not yet been thoroughly reverse engineered.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Design">Design</h2></div>
+<p>The Demo Vision uses two pairs of standard, 8 KiB CHR-RAM (32 KiB total) to hold Game Boy screen data. Each pair is used as a screen buffer. The active pair is read by the PPU to render the screen, while Game Boy screen data is written into the inactive pair. Their roles can be swapped at any time by firmware software running on the NES CPU. An additional 8 KiB of CHR-ROM is present, used to hold the screen border graphics.
+</p><p>An MMC5 or MMC5A mapper is built into the system, allowing any of the active 24 KiB of CHR data to be used anywhere on the screen. The active screen buffer is available as the first 16 KiB of CHR, followed immediately by the CHR-ROM. The inactive screen buffer is not mapped.
+</p><p>The firmware is contained in 8 KiB of PRG-ROM. This software sets up the mapper, nametables, attributes, and palettes for displaying the Game Boy screen data and border, and is responsible for controlling /reset in the Game Boy unit, which it enables after completing setup. The firmware is also responsible for switching screen buffers. This is done in an interrupt handler, but rather than using NMIs at the NES frame rate, an IRQ at the Game Boy frame rate is used, ensuring the active buffer always contains a complete Game Boy frame. However, there is still visible tearing because the swap can happen at any time in the NES frame.
+</p><p>The CPU address space features 8 KiB of RAM at $0000-1FFF, rather than the standard 2 KiB.
+</p><p>There are 6 DIP switches available for software use. The firmware uses switches 1-3 for a gameplay timer. If configured with a time, the firmware will reset the Game Boy after the timer expires by toggling its /reset input. The other 3 are unused.
+</p><p>Demo Vision systems were available in 6 variations: domestic, Europe, and UK, each in single and dual varieties. Domestic versions use an NTSC CPU and PPU and Europe versions use a PAL CPU and PPU. The UK variant has not been documented. The dual systems are believed to use two identical Demo Vision boards with no logical connections between them except some kind of shared 2-pin reset cable.
+</p><p>While initially available with just the original Game Boy, kiosks could later be used with Game Boy Pockets. Functionally, these differ in the behavior of the handheld's power switch. The power switch on the Game Boy controls power for the handheld as normal, while the Game Boy Pocket's switch controls power for just the screen, allowing the kiosk to continue to function with the handheld's switch in the off position.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="$4016_write"><span id=".244016_write"></span>$4016 write</h3></div>
+<pre>7  bit  0
+---- ----
+.... ..BP
+       ||
+       |+- Game Boy /reset (0 = hold in reset, 1 = run)
+       +-- Active screen buffer
+</pre>
+<ul><li>Game Boy /reset should be set to 1 once the system is configured and ready. The Game Boy can be reset by clearing this to 0 for at least 2 PPU frames and then setting it back to 1.</li>
+<li>Active screen buffer swaps which 16 KiB of CHR-RAM is accessible to the PPU as the first 16 KiB of CHR and which is being filled with Game Boy screen data. It is not known if the active CHR-RAM can be written by the PPU.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="$4016_read"><span id=".244016_read"></span>$4016 read</h3></div>
+<pre>7  bit  0
+---- ----
+..65 4321
+  || ||||
+  ++-++++- DIP switches 6-1 (0 = off/up, 1 = on/down)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="IRQ">IRQ</h2></div>
+<p>The CPU /IRQ is believed to be asserted at some point during every Game Boy vblank. It is asserted for a limited time and does not require an ack. The firmware software's IRQ handler includes a 1281 cycle wait loop, and the handler takes 1322 cycles in total, which should be taken as an upper bound on the IRQ length.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="DIP_switches">DIP switches</h2></div>
+<p>There are 6 DIP switches. They are software-readable and have no other hardware function. They read as 0 in the off/up position and 1 in the on/down position.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Software">Software</h3></div>
+<ul><li>1: Gameplay time</li>
+<li>2: Gameplay time</li>
+<li>3: Gameplay time</li>
+<li>4: Unused</li>
+<li>5: Unused</li>
+<li>6: Unused</li></ul>
+<table class="wikitable">
+
+<tbody><tr>
+<th rowspan="2" valign="top">SW3
+</th>
+<th rowspan="2" valign="top">SW2
+</th>
+<th rowspan="2" valign="top">SW1
+</th>
+<th colspan="2">Gameplay Time
+</th></tr>
+<tr>
+<th>Demo Boy II
+</th>
+<th>Demo Vision
+</th></tr>
+<tr>
+<td>0
+</td>
+<td>0
+</td>
+<td>0
+</td>
+<td>1 minute
+</td>
+<td>1 minute
+</td></tr>
+<tr>
+<td>0
+</td>
+<td>0
+</td>
+<td>1
+</td>
+<td>3 minutes
+</td>
+<td>3 minutes
+</td></tr>
+<tr>
+<td>0
+</td>
+<td>1
+</td>
+<td>0
+</td>
+<td>5 minutes
+</td>
+<td>5 minutes
+</td></tr>
+<tr>
+<td>0
+</td>
+<td>1
+</td>
+<td>1
+</td>
+<td>7 minutes
+</td>
+<td>7 minutes
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>0
+</td>
+<td>0
+</td>
+<td>12 minutes
+</td>
+<td>12 minutes
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>0
+</td>
+<td>1
+</td>
+<td>18374 seconds*
+</td>
+<td>Unlimited
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>1
+</td>
+<td>0
+</td>
+<td>Unlimited
+</td>
+<td>Unlimited
+</td></tr>
+<tr>
+<td>1
+</td>
+<td>1
+</td>
+<td>1
+</td>
+<td>65481 seconds*
+</td>
+<td>Unlimited
+</td></tr>
+</tbody></table>
+<p>*Note: The Demo Boy II revision A firmware allows the timer to run for switch values %101 and %111, but does not define timer values for these settings. Instead, the code following the timer value table is interpreted as timer values.
+</p><p>If the Demo Vision firmware detects that switches 1-3 have changed, it resets the Game Boy and sets the timer with the new time. The Demo Boy II rev A firmware only reads the DIP switch value on reset.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Firmware">Firmware</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Power-on">Power-on</h3></div>
+<p>The Demo Boy II revision A firmware requires one or two resets to reliably enter stable operation, and Demo Boy II documentation instructs that 2 resets should be performed. This issue is fixed in the Demo Vision firmware. The Demo Vision firmware duplicates the reset code, running it twice with no other significant changes compared to the Demo Boy II. The reset code disables rendering, waits for at least 4 frames, sets up the palettes, nametables, attributes, MMC5, scroll, and timer, releases the Game Boy from reset, and enables rendering. It is not currently known why executing this twice prevents the problem.
+</p><p>The observed behavior is that onscreen graphics are corrupted, either displaying a blank border and garbage in the Game Boy screen area, or showing correct graphics but with nametable corruption exhibiting a checkboard pattern. It is suspected that MMC5 ExRAM is being initialized properly, but CIRAM is not.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Unused_code">Unused code</h3></div>
+<p>The Demo Boy II revision A firmware contains unused code that is incompatible with the finalized hardware. A joypad-reading function is present that targets standard controllers, but keeps OUT1 set, suggesting that OUT1 may have originally controlled Game Boy reset. Another function reads Game Boy screen pixel data from $8000-A3FF, separates it into bitplanes, and copies it into CHR-RAM, but in the finalized hardware, all of this is automated, there are two screen buffers, and the Game Boy screen data is not believed to be mapped into the CPU address space.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinouts">Pinouts</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Power_connector_(P1)"><span id="Power_connector_.28P1.29"></span>Power connector (P1)</h3></div>
+<pre>Demo Vision
+   +---+  
+   | 2 | -- GND
+   | 1 | -- +5V
+   +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Game_Boy_connector_(P2)"><span id="Game_Boy_connector_.28P2.29"></span>Game Boy connector (P2)</h3></div>
+<pre>          Demo Vision
+           +-------+
+           |       |
+      S -&gt; |01   02| &lt;- CPL
+     ST -&gt; |03   04| &lt;- CP 
+    LD1 -&gt;  05   06  &lt;- LD0
+speaker -&gt; |07   08| -&gt; /reset
+    +5V -- |09   10| -- GND
+           |       |
+           +-------+
+</pre>
+<p>Pinout is as viewed into the port, pin 1 on the top right. Note that while this is keyed the same on both sides, the PCB partially blocks the keyhole on the bottom side, preventing the cable from being fully inserted upside-down.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Game_Boy_(DMG)_connections"><span id="Game_Boy_.28DMG.29_connections"></span>Game Boy (DMG) connections</h4></div>
+<pre>cable |  | Game Boy
+--------------------------
+   01 |&lt;-| P3.12 (S)
+   02 |&lt;-| P3.18 (CPL)
+   03 |&lt;-| P3.17 (ST)
+   04 |&lt;-| P3.14 (CP)
+   05 |&lt;-| P3.15 (LD1)
+   06 |&lt;-| P3.16 (LD0)
+   07 |&lt;-| P3.20 (speaker)
+   08 |-&gt;| SW1.3 (/reset)
+   09 |--| SW1.1 (+5V)
+   10 |--| P3.01 (GND)
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="Game_Boy_Pocket_(MGB)_connections"><span id="Game_Boy_Pocket_.28MGB.29_connections"></span>Game Boy Pocket (MGB) connections</h4></div>
+<pre>cable |  | Game Boy Pocket
+--------------------------
+   01 |&lt;-| S
+   02 |&lt;-| CPL
+   03 |&lt;-| ST
+   04 |&lt;-| P2-CP
+   05 |&lt;-| LD1
+   06 |&lt;-| P2-LD0
+   07 |&lt;-| U3.3 (speaker)
+   08 |-&gt;| P1.30 RES
+   09 |--| SW1-VCC
+   10 |--| P1.32 GND
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware_configurations">Hardware configurations</h2></div>
+<p>Demo Boy II:
+</p>
+<ul><li>Board:
+<ul><li>Rev A (green PCB)</li>
+<li>Rev B (green PCB)</li></ul></li>
+<li>Chipsets:
+<ul><li>RP2A03G / RP2C02G-0</li>
+<li>RP2A07A / RP2C07-0 (Europe)</li></ul></li></ul>
+<p>Demo Vision:
+</p>
+<ul><li>Board:
+<ul><li>Rev B (blue PCB)</li></ul></li>
+<li>Chipsets:
+<ul><li>RP2A03G / RP2C02G-0 (domestic)</li>
+<li>RP2A07A / RP2C07-0 (Europe)</li></ul></li></ul>
+<p>The Demo Boy II rev B and Demo Vision boards are suspected to be the same aside from color.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__delay-code.html">≪ 前: Delay code</a></span><span><a href="../item/misc__don-t-hardcode-oam-addresses.html">次: Don't hardcode OAM addresses ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

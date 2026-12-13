@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Doctor/Magic Card FDS Format | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ Game Doctor/Magic Card FDS Format</div>
+</header>
+<h1>Game Doctor/Magic Card FDS Format <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Game_Doctor/Magic_Card_FDS_Format">Game Doctor/Magic Card FDS Format</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-01-29T10:45:28Z（rev 20318）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Game Doctor/Magic Card FDS Format</div>
+<h2>説明</h2>
+<p>The Front Fareast (Super) Magic Card, Bung (Super) Game Doctor/Game Master and Venus Game Doctor <a href="../item/misc__ram-cartridge.html" title="RAM cartridge">RAM cartridges</a> load games from the same 2.8" floppy disk media as the <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="Famicom Disk System">Famicom Disk System</a>. The basic header/block structure is identical to the <a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">FDS disk format</a>, with the Doctor Header file having a special significance.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Doctor_Header_file">Doctor Header file</h2></div>
+<ul><li>Address: CPU $43FF or $4FFF</li>
+<li>Size: 8 bytes</li></ul>
+<p>Game Doctor/Magic Card disks are run by placing the device between the FDS RAM Adapter and the console.
+By the default, the Game Doctor/Magic Card merely passes through all signals, so that the normal FDS BIOS screen is shown.
+</p><p>The FDS BIOS boots the disk and tries to store the first data byte of the Doctor Header file to $43FF or $4FFF.
+This operation switches the Game Doctor/Magic Card from Pass-through into Load mode, switching-in its replacement BIOS at $E000-$FFFF.
+Since the FDS BIOS' instruction that stores bytes read from disk is at offset $E53A, the entry point into the Game Doctor/Magic Card BIOS is offset $E53C.
+</p><p>The Game Doctor BIOS will read and interpret the Doctor Header file and all subsequent blocks as well as prompt for the insertion of additional disks. All blocks must have valid CRC fields, and the gap length between blocks is like on any regular FDS disk.
+</p><p>The Front Fareast Super Magic Card is different in that it displays its own GUI at power-on from which Magic Card disks may be run, but can be set to pass-through mode via a menu choice ("RUN IC CARD" or "RUN NTD 2.8").
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Front_Fareast_Magic_Card_1M/2M/4M_disks"><span id="Front_Fareast_Magic_Card_1M.2F2M.2F4M_disks"></span>Front Fareast Magic Card 1M/2M/4M disks</h3></div>
+<pre>Offset Meaning
+$0     Flag byte        
+       1TMM ....
+       ||++------ 0: Not a Magic Card 4M game
+       ||         1: Magic Card 4M game, 128+256 KiB data
+       ||         2: Magic Card 4M game, 256+128 KiB data
+       ||         3: Magic Card 4M game, 256+256 KiB data
+       |+-------- 1: Trainer present
+       |          0: No trainer present
+       +--------- 1: Magic Card disk (if offset $7=0 as well)
+               
+$1     Mode byte
+       This byte is written to register $42FF.
+
+$2-$6  Catalogue number
+       Can be in ASCII or FDS BIOS tile numbers.
+
+$7     Must be $00 to indicate Magic Card 1M/2M/4M disk
+
+</pre>
+<ul><li>A Magic Card disk is identified by having byte $0 bit 7 set, and byte $7=00.</li>
+<li>The number of expected disk sides is:
+<ul><li>If byte $0 bit 4 or 5 is set, 6 sides if one of the two bits is set, or 8 sides if both are set.</li>
+<li>Otherwise, it is derived from bits 5-7 of byte $1:
+<ul><li>0: 2 sides (UNROM)</li>
+<li>1-3: 4 sides (UOROM)</li>
+<li>4: 3 sides (GNROM)</li>
+<li>5-7: 1 side (CNROM/NROM)</li></ul></li></ul></li>
+<li>If byte $0 bit 6 is set, following all the files on the first side, there must be a block type $5 containing 512 bytes of trainer data to be loaded to $7000, and an RTS-returning Init routine at $7003 that will be called by BIOS prior to JMPing to the game's Reset handler.</li>
+<li>No data loaded to RAM prior to encountering the Doctor Header file can be assumed to remain present.</li>
+<li>"128+256 KiB data" on Magic Card 4M games means that the first 128 KiB of data are loaded to the beginning of the 512 KiB PRG-RAM, then there is a 128 KiB hole, followed by the remaining 256 KiB of data. The second 256 KiB will contain CHR pattern data that is copied from PRG-RAM to the 32 KiB of CHR-RAM as needed by the Trainer program.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Front_Fareast_Super_Magic_Card_disks">Front Fareast Super Magic Card disks</h3></div>
+<pre>Offset Meaning
+$0     Flag byte        
+       1T.. ....
+       |+-------- 1: Trainer present
+       |          0: No trainer present
+       +--------- 1: Super Magic Card disk (if offset $7=$AA as well)
+
+$1     Mode byte
+       This byte is written to register $42FF.
+
+$2     Trainer address MSB 
+$3     Number of 8 KiB PRG banks 
+$4     Number of 8 KiB CHR banks
+$5     8 KiB PRG bank number to be initially mapped to $E000-$FFFF
+$6     Number of disk sides minus 1
+$7     Must be $AA to indicate Super Magic Card disk
+
+</pre>
+<ul><li>A Super Magic Card disk is identified by having byte $0 bit 7 set, and byte $7=$AA.</li>
+<li>If byte $0 bit 6 is set, a 512-byte trainer must have been loaded to CPU RAM at $0600 prior to encountering the Doctor Header file. BIOS will move it to the address specified at Doctor Header byte $2, and JMP to it <i>instead</i> of JMPing to the game's Reset handler.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Bung_Super_Game_Doctor_disks">Bung Super Game Doctor disks</h3></div>
+<pre>Offset Meaning
+$0     Flag byte        
+       1T.. ....
+       |+-------- 1: Trainer present
+       |          0: No trainer present
+       +--------- 1: Super Game Doctor disk (if offset $7 !=0 as well)
+
+$1     Mode byte
+       This byte is written to register $42FF.
+
+$2-$6  Catalogue number
+       Can be in ASCII or FDS BIOS tile numbers.
+
+$7     Number of disk sides minus 1.   
+
+</pre>
+<ul><li>A Super Game Doctor disk is identified by having byte $0 bit 7 set, and byte $7 !=0 (and not $AA).</li>
+<li>If byte $0 bit 6 is set, an RTS-returning Init routine at $7003 that will be called by BIOS prior to JMPing to the game's Reset handler. This trainer data must have been loaded to $7000 as a normal FDS file prior to encountering the Doctor Header file.</li>
+<li>A game disk is furthermore free to load data to any other address between $6000-$7FFF, or even CPU RAM at $0000-$07FF, prior to encountering the Doctor Header file, and JMPing or JSRing to it from the normal game code.</li>
+<li>A special value $FE of byte $0 is used by the Makko Copy Master. In its presence, BIOS keeps the Super Game Doctor in Load mode and just JMPs to $6000 after loading all files from the first disk side.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Venus_Turbo_Game_Doctor_disks">Venus Turbo Game Doctor disks</h3></div>
+<pre>Offset Meaning
+$0     Flag byte        
+       0TL. ....
+       ||+------- 1: Special load hooks present
+       |+-------- 1: Trainer present
+       |          0: No trainer present
+       +--------- 0: Turbo Game Doctor disk
+
+$1     Mode byte
+       This byte is written to register $42FF.
+
+$2-$6  Catalogue number
+       Can be in ASCII or FDS BIOS tile numbers.
+ 
+$7     Number of disk sides minus 1.
+
+</pre>
+<ul><li>A Turbo Game Doctor disk is identified by having byte $0 bit 7 clear.</li>
+<li>If byte $0 bit 6 is set, an RTS-returning Init routine at $7003 that will be called by BIOS prior to JMPing to the game's Reset handler. This trainer data must have been loaded to $7000 as a normal FDS file prior to encountering the Doctor Header file.</li>
+<li>If byte $0 bit 5 is set, BIOS will JMP to certain RAM addresses during the load process. The code must have been loaded to $0400 as a normal FDS file prior to encountering the Doctor Header file.
+<ul><li>$0400   ... after reading block type 2 of sides B and later. It must JMP to $E569 to continue with BIOS.</li>
+<li>$0403   ... after encountering Doctor Header file. It must JMP to $E55F to continue with BIOS.</li>
+<li>$0406   ... before JMPing to ($FFFC). It must RTS or JMP to ($FFFC) by itself.</li></ul></li>
+<li>A game disk is furthermore free to load data to any other address between $6000-$7FFF, or even CPU RAM at $0000-$07FF, prior to encountering the Doctor Header file, and JMPing or JSRing to it from the normal game code.</li>
+<li>A special value $FE of byte $0 is used by the Makko Copy Master. In its presence, BIOS keeps the Turbo Game Doctor in Load mode and just JMPs to $6000 after loading all files from the first disk side.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="File_Header_(block_type_3)/File_Data_(block_type_4)"><span id="File_Header_.28block_type_3.29.2FFile_Data_.28block_type_4.29"></span>File Header (block type 3)/File Data (block type 4)</h2></div>
+<p>As with normal FDS disks, file data is stored as pairs of File Header (block type 3) and File Data (block type 4) blocks.
+</p>
+<ul><li>Magic Card and Super Game Doctor disks ignore the address and size fields of the File Header block, only paying attention to bit 0 of the file type (CPU/PPU) byte. CPU files are always assumed to have a size of 32768 bytes, and PPU bytes 8192, 16384 or 32768 bytes depending on byte $1 of the Doctor Header file, each being loaded sequentially into the Magic Card/Game Doctor's own RAM. The target address is then automatically incremented. The File Header block thereby containing potentially incorrect file sizes serves as a simple copy protection method.</li>
+<li>Super Magic Card disks faithfully obey the address and size fields of the File Header block, and use the file ID (offset $1 in block type 3) as PRG A13-A18/CHR A10-A17.</li>
+<li>Turbo Game Doctor disks faithfully obey the address and size fields of the File Header block, and use bits 1-7 of the file type byte as higher target address bits:</li></ul>
+<pre> File Header byte $E:
+ .PPP P..0
+  ||| |  +- Denote CPU address space
+  +++-+---- PRG A18..A15
+  
+ ...C CC.1
+    | || +- Denote PPU address space
+    +-++--- CHR A17..A15
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hidden_file">Hidden file</h2></div>
+<p>The Bung Game Doctor 1M and the Venus Game Converter 1M expect a hidden file, meaning an additional block type 3/block type 4 pair, after the file count denoted in block type 2.
+Content, size and address do not matter. Later Game Doctors have no such requirement.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Magic_Card_Trainer_(block_type_5)"><span id="Magic_Card_Trainer_.28block_type_5.29"></span>Magic Card Trainer (block type 5)</h2></div>
+<p>On Magic Card 1M/2M/4M games only, if the Doctor Header file's byte $0 has bit 6 set, a block type 5 must be follow the file blocks denoted in block type 2. The block type 5 byte is followed
+directly by 512 bytes of Trainer data to be stored at CPU $7000, followed by a standard CRC word.
+</p><p>This method of storing Trainer data is unique to Magic Card 1M/2M/4M disks; Super and Turbo Game Doctor disks store Trainers as regular FDS files prior to the Doctor Header file.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/misc__ram-cartridge.html">RAM cartridge</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html">FDS disk format</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__family-basic-data-recorder.html">≪ 前: Family BASIC Data Recorder</a></span><span><a href="../item/fileformat__ines.html">次: INES ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

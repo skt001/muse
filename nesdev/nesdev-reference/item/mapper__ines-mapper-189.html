@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 189 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 189</div>
+</header>
+<h1>INES Mapper 189 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_189">INES Mapper 189</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-08-19T22:22:27Z（rev 22901）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 189</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 189</a> is used for unlicensed <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> games that bank PRG-ROM in 32 KiB amounts, like <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>, <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> and <a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a>. Known games:
+</p>
+<ul><li><i>Thunder Warrior - 轰天至尊</i> from TXC Corporation with its variant <i>Gluk the Thunder Warrior</i></li>
+<li><i>Street Fighter II: The World Warrior</i> from Yoko Soft and its many variants named <i>Super Fighter II´</i>, <i>Master Fighter II</i>, <i>Master Fighter III</i>, <i>Mario Fighter III'</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="32_KiB_PRG-ROM_Bank_Register">32 KiB PRG-ROM Bank Register</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Original_Board">Original Board</h3></div>
+<pre>D~[..PP ....] A~[010. ...1 .... ....] (Address &amp; $E100)==$4100
+     ++- PRG A16..15
+</pre>
+<p>The original board variants switch four 32 KiB PRG-ROM banks based on bits 4 and 5 on writes to CPU $4100-$5FFF (address bit 9 must be set).
+</p>
+<ul><li><i>Thunder Warrior - 轰天至尊</i>: TXC <b>01-22017-000</b> 60-pin PCB</li>
+<li><i>Gluk the Thunder Warrior</i>: TXC <b>01-22018-400</b> 72-pin PCB</li>
+<li><i>Street Fighter II: The World Warrior</i>, <i>Master Fighter II: The World Warrior</i>, <i>Super Fighter II´</i>: <b>FC-001EM</b> (DIP)/<b>FC-001EMC</b> (COB) PCB</li></ul>
+<p><i>Thunder Warrior</i> uses the 28-pin version of the <a href="../item/hardware__pt8154-pinout.html" title="PT8154 pinout">PT8154</a> ASIC, which is a stripped-down MMC3 without any IRQ functionality; <i>Street Fighter II: The World Warrior</i> however needs a fully functional MMC3 clone, as the IRQ feature is utilized, and use a combination of a 40-pin PT8154 and another 40-pin PT8159.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Oversize_Board">Oversize Board</h3></div>
+<pre>D~[.PPP ....] A~[01.. ...1 .... ....] (Address &amp; $C100)==$4100
+    +++- PRG A17..15
+</pre>
+<p>The oversize board (PCB name <b>自動車床控制板 MACP 811023</b>) was only used for the hack <i>Mario Fighter III</i>, which increases the PRG-ROM size to 256 KiB, and so needs an additional bank bit. Although the address mask was broadened, so that the register now responds to writes to CPU $4100-$7FFF (address bit 9 must be set), the actual game still writes to the original $4132 address.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Generic_Pirate_Boards">Generic Pirate Boards</h3></div>
+<p><b>A-37</b>/<b>810809-C</b>
+</p>
+<pre>D~[..PP ....] A~[011. .... .... ....] (Address &amp; $E000)==$6000, MMC3's $A001 bit 7 set
+     ++- PRG A16..15
+</pre>
+<p><b>K-3086/810836-C</b>
+</p>
+<pre>D~[.... ....] A~[011. .... .... ..PP] (Address &amp; $E000)==$6000, MMC3's $A001 bit 7 set
+                                  ++- PRG A16..15
+</pre>
+<p>There are countless pirated variants of the (already unauthorized) <i>Street Fighter II</i> 8-bit backport. Most of them connect the PRG-ROM Bank Register to the MMC3's PRG-RAM interface, which simplifies address decoding. However, doing so requires modifying the PRG-ROM content to change the write address, and to enable the PRG-RAM interface by writing $80 to the MMC3's $A001 register. Some of these respond to data bits 4 and bits 5, just like the original PCB; others respond to  address bits 0 and 1, instead.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Generalized_definition_for_emulation">Generalized definition for emulation</h3></div>
+<p>To run all board variants without having to distinguish them, the long-standing practice in emulators has been to respond to all writes to $4020-$7FFF, perform a bitwise OR of the upper and lower nibble of the data byte being written, and use the result as the 32 KiB PRG-ROM bank number. This works even for the K-3086 board variant since it writes the bank number both in A0/A1 and D0/D1. To discard the generic pirate boards and only run the original and oversized board variants, respond to writes to $4100-$5FFF with address bit 9 set, and only use the upper nibble of the data byte being written.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=28&amp;t=17124">First thread with board pictures</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=20419">Second thread with board pictures</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/hardware__pt8154-pinout.html">PT8154 pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-188.html">≪ 前: INES Mapper 188</a></span><span><a href="../item/mapper__ines-mapper-190.html">次: INES Mapper 190 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

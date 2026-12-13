@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 093 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 093</div>
+</header>
+<h1>INES Mapper 093 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_093">INES Mapper 093</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:40:21Z（rev 24542）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 093</div>
+<h2>説明</h2>
+<p>This is part of a family of Sunsoft mappers used by Japanese games: (<a href="../item/mapper__ines-mapper-089.html" title="INES Mapper 089">iNES Mapper 089</a>, <a class="mw-selflink selflink">iNES Mapper 093</a>, <a href="../item/mapper__ines-mapper-184.html" title="INES Mapper 184">iNES Mapper 184</a>)
+</p><p>This mapper represents the <a href="../item/hardware__sunsoft-2-pinout.html" title="Sunsoft 2 pinout">Sunsoft-2 IC</a> on the Sunsoft-3R board. It is used by <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3142/shanghai">Shanghai</a>, as well as <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3858/fantasy-zone">Fantasy Zone</a> whose program is compatible with both this board and a different one that used the <a href="../item/hardware__sunsoft-1-pinout.html" title="Sunsoft 1 pinout">Sunsoft-1 IC</a>.
+</p><p><a href="../item/mapper__ines-mapper-089.html" title="INES Mapper 089">Mapper 89</a> uses the same Sunsoft-2 IC but on the Sunsoft-3 board and so differs in that it has mapper-controlled one-screen mirroring and CHR ROM banking. Note that the CHR bank lines are still hooked up to the RAM, explaining the RAM enable bit. For homebrew and hacks, games with CHR ROM should use 89's banking behavior with fixed mirroring.
+</p><p>Despite the mapper existing as a single IC, its functionality <a href="../item/hardware__sunsoft-2-pinout.html" title="Sunsoft 2 pinout">is describable</a> using just a <a href="../item/hardware__74377.html" title="74377">74377</a> and a <a href="../item/hardware__7432.html" title="7432">7432</a> and should probably be considered discrete logic.
+</p><p>Here is the documentation in <a href="../item/mapper__ines-mapper-dischdocs.html" title="INES Mapper DischDocs">disch's original style</a>:  
+</p>
+<pre> Registers **BUS CONFLICTS**:
+ --------------------------
+   
+   $8000-$FFFF:  [.PPP ...E]
+     P = PRG Reg  (16k @ $8000)
+     E = CHR RAM enable:
+         0 = RAM is disabled; writes are ignored and reads are open bus
+             (like <a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 185">iNES Mapper 185</a> except no games use this)
+         1 = normal operation.
+ 
+ 
+ PRG Setup:
+ --------------------------
+ 
+       $8000   $A000   $C000   $E000  
+     +---------------+---------------+
+     |     $8000     |     { -1}     |
+     +---------------+---------------+
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-089.html">INES Mapper 089</a></li>
+<li><a href="../item/mapper__ines-mapper-184.html">INES Mapper 184</a></li>
+<li><a href="../item/hardware__sunsoft-2-pinout.html">Sunsoft 2 pinout</a></li>
+<li><a href="../item/hardware__sunsoft-1-pinout.html">Sunsoft 1 pinout</a></li>
+<li><a href="../item/hardware__74377.html">74377</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/mapper__ines-mapper-dischdocs.html">INES Mapper DischDocs</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-092.html">≪ 前: INES Mapper 092</a></span><span><a href="../item/mapper__ines-mapper-094.html">次: INES Mapper 094 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

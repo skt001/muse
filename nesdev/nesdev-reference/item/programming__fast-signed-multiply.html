@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast signed multiply | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Fast signed multiply</div>
+</header>
+<h1>Fast signed multiply <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Fast_signed_multiply">Fast signed multiply</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-03-06T22:25:27Z（rev 3005）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Arithmetic">Category:Arithmetic</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Fast signed multiply</div>
+<h2>説明</h2>
+<p>The following code multiplies two 8-bit signed integers, of range (-64..+64). The output is a signed 16-bit result, in range (-4096..4096). It uses a 256 byte lookup table, but is quite fast.
+</p>
+<pre>;Fast table driven signed multiply routine
+;It multiplies Y with A, and relies on the mathematical fact (a+b)^2-(a-b)^2 = 4*a*b
+;Also both inputs and outputs are SIGNED and are never supposed to be outside of the range (-64; +64)
+;Return with YA = 4*A*Y (result can be shifted as necessary)
+
+Multiply
+	sty Temp
+	pha
+	clc
+	adc Temp	;Add two multiplicands together
+	bpl +
+	eor #$ff
+	clc
+	adc #$01	;If result is negative, force it to be positive
++	asl A
+	tax		;The square of a negative number is equal to its pos counterpart anyways
+
+	pla
+	sec
+	sbc Temp       ;Compute difference of two multiplicands
+	bpl +
+	eor #$ff       ;Again, force the result to be positive
+	clc
+	adc #$01
++	asl A
+	tay
+
+	lda SquareTbl,X
+	sec
+	sbc SquareTbl,Y    ;Compute (a+y)^2-(a-y)^2
+	pha
+	lda SquareTbl+1,X
+	sbc SquareTbl+1,Y
+	tay
+	pla
+	rts
+
+;This is a square table for the multiply routine
+;Note that this macro is for WLA-DX, but can be adapted
+;For most assemblers
+
+SquareTbl
+.def i = 0
+.rept 128
+	.dw i^2			;Create a square table with 128 word entries
+	.redef i i+1
+.endr
+.ends
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__division-by-a-constant-integer.html">≪ 前: Division by a constant integer</a></span><span><a href="../item/programming__hextodecimal-8.html">次: HexToDecimal.8 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 submappers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 submappers</div>
+</header>
+<h1>NES 2.0 submappers <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_submappers">NES 2.0 submappers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-15T18:28:38Z（rev 24451）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 submappers</div>
+<h2>説明</h2>
+<p><b>Submapper</b> is a term used in the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header for 4-bit codes designating functionally distinct variants of iNES mappers that cannot be distinguished by the memory size fields alone.
+Most emulators using <a href="../item/fileformat__ines.html" title="INES">iNES</a> format distinguish these using CRC, SHA-1, or other hashes of the PRG ROM and CHR ROM, but this works only for games published prior to 1997, not for fan translations or ROM hacks, and not for new games on the same mapper.
+</p><p>Submapper 0 represents the default iNES behavour, so that backward compatibility is maintained with existing ROMs.
+</p><p>Submapper allocations that are listed as "deprecated" were assigned by kevtris' original proposal, but have no known use cases. The deprecation reserves these unused allocations to maintain continuity and compatibility.
+</p><p><b>This document is a living specification. Proposals for new submappers should be made at:</b> <a href="../item/mapper__nes-2-0-submappers-proposals.html" title="NES 2.0 submappers/Proposals">Proposals</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="001:_MMC1"><a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">001</a>: <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a></h2></div>
+<p>Most <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">MMC1 boards</a> are compatible with the standard mapper 1 behavior (submapper <a href="#001:_0">0</a>).
+</p><p>Boards with CHR-RAM usually reuse the CHR banking lines to address other things.
+</p>
+<ul><li>SUROM, SOROM, and SXROM implement extra PRG-ROM and PRG-RAM banking (<i>deprecated</i> submappers <a href="#001:_1,_2,_4_=_SUROM,_SOROM,_SXROM">1, 2, 4</a>).</li>
+<li>SNROM implements a redundant PRG-RAM enable (no assigned submapper).</li></ul>
+<p>The variant MMC1A chip was assigned to <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 155">mapper 155</a> (<i>deprecated</i> submapper <a href="#001:_3">3</a>).
+</p><p>Most boards with 32k of PRG-ROM have no PRG banking: SEROM, SHROM, SH1ROM (submapper <a href="#001:_5_Fixed_PRG">5</a>).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="001:_0">001: 0</h3></div>
+<p>Normal behavior.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="001:_1,_2,_4_=_SUROM,_SOROM,_SXROM"><span id="001:_1.2C_2.2C_4_.3D_SUROM.2C_SOROM.2C_SXROM"></span>001: 1, 2, 4 = SUROM, SOROM, SXROM</h3></div>
+<p><b>Deprecated.</b>
+</p><p>These submappers are a redundancy. The difference between these boards and the "normal" MMC1 implementation is exclusively dependent on the sizes of CHR, PRG RAM, and PRG ROM. Because of this, the addition of PRG RAM to the NES 2.0 specification was enough to make these compatible with submapper 0.
+</p><p>These three boards used 8k CHR RAM, and reused the CHR banking bits to bank PRG ROM and RAM instead. The specific boards can be detected by these sizes, or simply emulated together in submapper 0:
+</p>
+<pre>$A000 and $C000:
+4bit0
+-----
+EDCBA
+|||||
+||||+- CHR A12
+|||+-- CHR A13 if CHR &gt;= 16k
+||+--- CHR A14 if CHR &gt;= 32k; and PRG RAM A13 if PRG RAM = 32k (submapper 4)
+|+---- CHR A15 if CHR &gt;= 64k; and PRG RAM A13 if PRG RAM = 16k (submapper 2)
+|                              or PRG RAM A14 if PRG RAM = 32k (submapper 4)
++----- CHR A16 if CHR = 128k; and PRG ROM A18 if PRG ROM = 512k (submappers 1, 4)
+</pre>
+<p>The following games are on SUROM (submapper 1):
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1273">Dragon Warrior III</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1276">Dragon Warrior IV</a></i> / <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1526">Dragon Quest IV</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1531">Ninjara Hoi!</a></i></li></ul>
+<p>SOROM (submapper 2):
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/919">Genghis Khan</a></i> / <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1528">Aoki Ookami to Shiroki Mejika: Genghis Khan</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/497">Nobunaga's Ambition</a></i> / <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1529">Nobunaga no Yabou: Zenkokuban</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/730">Romance of the Three Kingdoms</a></i> / <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3170">Sangokushi</a></i></li></ul>
+<p>SXROM (submapper 4):
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3642">Final Fantasy I &amp; II</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3757">The Best Play Pro Yakyuu Special</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=22&amp;t=7231">PR8</a></i>. If extra RAM is missing, it gives a <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=7629">"DOES NOT WORK IN THIS EMULATOR" error</a>.</li></ul>
+<p>If any NES 2.0 ROMs are found using these deprecated submappers, the CHR, PRG RAM, and PRG ROM sizes must appropriately match to be a valid header.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="001:_3">001: 3</h3></div>
+<p><b>Deprecated.</b>
+</p><p>This originally described a submapper that was already implemented as <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 155">iNES Mapper 155</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="001:_5_Fixed_PRG">001: 5 Fixed PRG</h3></div>
+<p><a href="../item/mapper__mmc1.html" class="mw-redirect" title="SEROM">SEROM</a>, <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SHROM">SHROM</a>, <a href="https://www.nesdev.org/w/index.php?title=SH1ROM&amp;action=edit&amp;redlink=1" class="new" title="SH1ROM (page does not exist)">SH1ROM</a> use a fixed 32k PRG ROM with no banking support. (This is distinct from <a href="https://www.nesdev.org/w/index.php?title=SIROM&amp;action=edit&amp;redlink=1" class="new" title="SIROM (page does not exist)">SIROM</a> which has 32k of bankable PRG ROM.)
+</p><p>PRG ROM A14 is connected directly to CPU A14 (and MMC1 A14 input) instead of MMC1 A14 output.
+</p><p>Existing games are compatible with submapper 0 if $8000-BFFF is initialized to the low bank, and $C000-FFFF is initialized to the high bank. These boards were used in several games: <a rel="nofollow" class="external text" href="https://nescartdb.com/search/basic?keywords=serom&amp;kwtype=pcb">SEROM</a> <a rel="nofollow" class="external text" href="https://nescartdb.com/search/basic?keywords=shrom&amp;kwtype=pcb">SHROM</a> <a rel="nofollow" class="external text" href="https://nescartdb.com/search/basic?keywords=sh1rom&amp;kwtype=pcb">SH1ROM</a>
+</p><p>Test ROM:
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="http://forums.nesdev.org/download/file.php?id=3753">serom.zip</a></i> - validates non-existence of PRG banking control. (<a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=153298#p153298">forum post</a>)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="001:_6_=_2ME"><span id="001:_6_.3D_2ME"></span>001: 6 = 2ME</h3></div>
+<p>The 2ME board is a Famicom Network System MMC1B variant used by <i>JRA-PAT</i> revisions FCN027-04 and later. It supports 64 big-endian 16-bit words of EEPROM and up to 32 KiB of battery-backed PRG-RAM banked like SXROM. Because the Network System does not expose the PPU bus to the software card, all CHR-related outputs are repurposed to support this storage. See <a href="../item/mapper__mmc1.html#2ME" title="MMC1">MMC1 2ME</a> for full details.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="002,_003,_007,_011:_UxROM,_CNROM,_AxROM,_Color_Dreams"><span id="002.2C_003.2C_007.2C_011:_UxROM.2C_CNROM.2C_AxROM.2C_Color_Dreams"></span><a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">002</a>, <a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 003">003</a>, <a href="../item/mapper__axrom.html" class="mw-redirect" title="INES Mapper 007">007</a>, <a href="../item/mapper__color-dreams.html" class="mw-redirect" title="INES Mapper 011">011</a>: <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a>, <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a>, <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>, <a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a></h2></div>
+<p>Mappers 2, 3, 7, and 11 describe <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers" title="Category:Discrete logic mappers">discrete logic mappers</a> that are usually subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>. Most of these games are programmed in a way that does not rely on the bus conflict behaviour, but software bugs may expose the difference (e.g. <i>Cybernoid</i><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>). Because these differences are obscure, the default iNES implementation for mappers 2 and 3 has been inconsistent across emulators, some with bus conflicts, some without. Mappers 7 and 11 are normally emulated without bus conflicts, the former because of a small number of games using the <a href="../item/mapper__axrom.html" class="mw-redirect" title="ANROM">ANROM</a> board which rely on this, and the latter because of at least one prototype board.
+</p><p>Two submappers allow this ambiguity to be resolved, by selecting a specific behaviour:
+</p><p>0: Default iNES behaviour (Emulators should warn the user and/or enforce bus conflicts for mappers 2 and 3, and should warn the user and/or fail to enforce bus conflicts for mapper 7)<br>
+1: Bus conflicts do not occur<br>
+2: Bus conflicts occur, producing the bitwise AND of the written value and the value in ROM
+</p><p>Although all Nintendo-manufactured games using normal CNROM (mapper 3), normal UxROM (mapper 2), and inverted UxROM (mapper 180) had bus conflicts, apparently several unlicensed games require their absence, as does the updated version of <i>Donkey Kong</i> with the pie factory level<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>.
+</p><p>AxROM (mapper 7) is the only known licensed discrete logic mapper to unreliably come with <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a> prevention circuitry. While no game documented in NesCartDB was released in one region on multiple board variants, several games did change boards when localized.
+</p><p>New ROMs are encouraged to specify submapper 2 to verify correct behaviour with bus conflicts.
+</p><p>CNROM with only 8 KiB of CHR-ROM (mapper 185) has a different set of submapper definitions.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="002:_0,_1,_2_UxROM"><span id="002:_0.2C_1.2C_2_UxROM"></span>002: 0, 1, 2 <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a></h3></div>
+<p>Test ROMs: (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=157804#p157804">forum post</a>)
+</p>
+<ul><li><i>2_test_0.nes</i> - Unspecified.</li>
+<li><i>2_test_1.nes</i> - No bus conflicts.</li>
+<li><i>2_test_2.nes</i> - AND bus conflicts.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="003:_0,_1,_2_CNROM"><span id="003:_0.2C_1.2C_2_CNROM"></span>003: 0, 1, 2 <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a></h3></div>
+<p>Test ROMs: (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=154555#p154555">forum post</a>)
+</p>
+<ul><li><i>3_test_0.nes</i> - Unspecified.</li>
+<li><i>3_test_1.nes</i> - No bus conflicts.</li>
+<li><i>3_test_2.nes</i> - AND bus conflicts.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="007:_0,_1,_2_AxROM"><span id="007:_0.2C_1.2C_2_AxROM"></span>007: 0, 1, 2 <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a></h3></div>
+<p>Test ROMs: (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=157804#p157804">forum post</a>)
+</p>
+<ul><li><i>7_test_0.nes</i> - Unspecified.</li>
+<li><i>7_test_1.nes</i> - No bus conflicts.</li>
+<li><i>7_test_2.nes</i> - AND bus conflicts.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="004:_MMC3"><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">004</a>: <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a></h2></div>
+<p><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">iNES Mapper 004</a> represents the most common boards using these four ICs: early <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, late MMC3, MC-ACC, and <a href="../item/mapper__mmc6.html" title="MMC6">MMC6</a>.
+</p><p>There are three known kinds of IRQ:
+</p>
+<ol><li>NEC MMC3: IRQ is asserted on A12 rise, and loading the latch with 0 disables IRQ. At least one unlicensed game relies on this "old style" behavior.</li>
+<li>Sharp MMC3: IRQ is asserted on A12 rise, and loading the latch with 0 produces an IRQ on every scanline. MMC6 also behaves this way. Some later games rely on this "new style" behavior.</li>
+<li>MC-ACC: IRQ is asserted on A12 fall, typically four pixels later than Sharp MMC3. Interrupts can be produced every scanline, like the Sharp MMC3.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></li></ol>
+<p>There are two known kinds of PRG RAM enable:
+</p>
+<ol><li>MMC3: One set of enable bits controls the entire chip.</li>
+<li>MMC6: The first and second enables control the first and second half of PRG RAM, and an additional enable in bit 5 of $8000 controls the whole PRG RAM.</li></ol>
+<p>The <a href="../item/mapper__txrom.html" title="TxROM">TEROM and TFROM</a> boards have two jumpers that can respectively disable IRQs and force hard-wired mirroring. It is believed that nothing was ever released that used them.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="004:_0_Sharp_MMC3">004: 0 Sharp MMC3</h3></div>
+<p>Normal.
+</p>
+<ul><li><i>Star Trek 25th Anniversary</i></li></ul>
+<p>If the header is not using <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a>, an implementation without PRG-RAM write protection might be desired instead of a full MMC3. See: <a href="../item/mapper__mmc3.html#iNES_Mapper_004_and_MMC6" title="MMC3">iNES Mapper 004 and MMC6</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="004:_1_MMC6">004: 1 MMC6</h3></div>
+<p><a href="../item/mapper__mmc6.html" title="MMC6">MMC6</a> has an alternative PRG-RAM enable and write protection scheme designed for its internal 1k PRG RAM. Uses Sharp MMC3 IRQ behavior.
+</p>
+<ul><li><i>StarTropics</i></li>
+<li><i>StarTropics 2</i></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="004:_2">004: 2</h3></div>
+<p>This describes MMC3C with hard-wired mirroring. No licensed games are known to require this, but a number of hacks and plug-and-play console extracts depend on it, and it is a valid configuration of the NES-TFROM circuit board.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="004:_3_MC-ACC">004: 3 MC-ACC</h3></div>
+<p>MC-ACC 
+</p><p>The MC-ACC is found in <a rel="nofollow" class="external text" href="https://nescartdb.com/search/basic?keywords=MC-ACC&amp;kwtype=pcb">13 second-source PCBs manufactured by Acclaim</a>:
+</p>
+<ul><li><i>Alien³</i></li>
+<li><i>George Foreman's KO Boxing</i></li>
+<li><i>The Incredible Crash Dummies</i></li>
+<li><i>Mickey's Safari in Letterland</i></li>
+<li><i>Roger Clemens' MVP Baseball</i></li>
+<li><i>Rollerblade Racer</i></li>
+<li><i>The Simpsons: Bart vs. The World</i></li>
+<li><i>The Simpsons: Bartman Meets Radioactive Man</i></li>
+<li><i>Spider-Man: Return of the Sinister Six</i></li>
+<li><i>T&amp;C Surf Designs 2: Thrilla's Surfari</i></li>
+<li><i>T2: Terminator 2: Judgment Day</i></li>
+<li><i>WWF King of the Ring</i></li>
+<li><i>WWF WrestleMania: Steel Cage Challenge</i></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="004:_4_NEC_MMC3">004: 4 NEC MMC3</h3></div>
+<p>Loading the latch with 0 disables IRQ.
+</p>
+<ul><li>SuperGame's <i>Aladdin</i> (Mapper 4 version)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="004:_5_T9552">004: 5 T9552</h3></div>
+<p>Indicates the presence of a <a href="../item/misc__t9552.html#ROM_file_bank_order" title="T9552">T9552</a> scrambling chip.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="016:_Bandai_FCG_board"><a href="../item/mapper__ines-mapper-016.html" title="INES Mapper 016">016</a>: Bandai FCG board</h2></div>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3"><a href="../item/mapper__ines-mapper-016-submapper-table.html" title="INES Mapper 016/Submapper table">INES Mapper 016 submapper table</a>
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Meaning</th>
+<th>Note
+</th></tr>
+<tr>
+<td>0</td>
+<td>Unspecified</td>
+<td>Emulate both FCG-1/2 and LZ93D50 chips in their respective CPU address ranges.
+</td></tr>
+<tr>
+<td><i>1</i></td>
+<td><i>LZ93D50 with 128 byte serial EEPROM (24C01)</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>2</i></td>
+<td><i>Datach Joint ROM System</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>3</i></td>
+<td><i>8 KiB of WRAM instead of serial EEPROM</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a> instead.</i>
+</td></tr>
+<tr>
+<td>4</td>
+<td>FCG-1/2</td>
+<td>Responds only in the CPU $6000-$7FFF address range; IRQ counter is not latched.
+</td></tr>
+<tr>
+<td>5</td>
+<td>LZ93D50 with no or 256-byte serial EEPROM (24C02)</td>
+<td>Responds only in the CPU $8000-$FFFF address range; IRQ counter is latched.
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="019:_Namco_129/163"><span id="019:_Namco_129.2F163"></span><a href="../item/mapper__ines-mapper-019.html" title="INES Mapper 019">019</a>: Namco 129/163</h2></div>
+<p>The NES 2.0 submapper is used to specify the mixing resistor that determines the relative volume of the expansion audio channels against the APU's audio channels:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3"><a href="../item/mapper__ines-mapper-019-submapper-table.html" title="INES Mapper 019/Submapper table">INES Mapper 019 submapper table</a>
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Meaning</th>
+<th>Note
+</th></tr>
+<tr>
+<td>0</td>
+<td>Default</td>
+<td>Expansion sound volume unspecified
+</td></tr>
+<tr>
+<td><i>1</i></td>
+<td><i>Deprecated</i></td>
+<td>Internal 128b RAM is battery backed, no external PRG-RAM is present.
+<p>No expansion sound.
+(Equivalent to submapper 2 with 0 in PRG-NVRAM field.)
+</p>
+</td></tr>
+<tr>
+<td>2</td>
+<td>No expansion sound</td>
+<td>
+</td></tr>
+<tr>
+<td>3</td>
+<td>N163 expansion sound: <b>11.0-13.0 dB</b> louder than NES APU</td>
+<td>
+</td></tr>
+<tr>
+<td>4</td>
+<td>N163 expansion sound: <b>16.0-17.0 dB</b> louder than NES APU</td>
+<td>
+</td></tr>
+<tr>
+<td>5</td>
+<td>N163 expansion sound: <b>18.0-19.5 dB</b> louder than NES APU</td>
+<td>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="021,_023,_025:_VRC2_/_VRC4"><span id="021.2C_023.2C_025:_VRC2_.2F_VRC4"></span><a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 021">021</a>, <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 023">023</a>, <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 025">025</a>: <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> / <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a></h2></div>
+<p>These three mappers collect various configurations of <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> and <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a> boards.
+</p><p>VRC2 is mostly a subset of VRC4, with differences including:
+</p>
+<ul><li>VRC2 has a serial EEPROM interface which no Konami game ever connected an actual EEPROM to, but one PCB is wired so that it functions as a single bit of memory mapped at $6000-6FFF<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></li>
+<li>VRC4 supports horizontal, vertical and one-screen nametable mirroring while VRC2 supports only horizontal and vertical mirroring<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup></li>
+<li>VRC4 supports two PRG ROM banking modes, similar to MMC3's. VRC2 only has one PRG ROM banking mode.</li>
+<li>VRC4 has an interrupt device that VRC2 does not.</li></ul>
+<p>Additionally, different boards connect the address lines for the registers in various arrangements. The three iNES mappers 21, 23, and 25 each combine multiple boards whose addresses overlap. This is enough for game compatibility, but it creates an ugly combination that does not accurately describe the original hardware of either board.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Submapper_assignment">Submapper assignment</h3></div>
+<p>Konami's <a href="../item/mapper__vrc2-and-vrc4.html" title="VRC2 and VRC4">VRC2 and VRC4</a> mappers have several variations of how the board connects low CPU address lines among A7-A0 to the port select lines of the mapper.
+Mappers <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 021">21</a>, <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 021">23</a> and <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 021">25</a> each combine two non-overlapping addressing variations, and neglect to specify VRC2 vs VRC4.
+</p><p>Mapper <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="INES Mapper 021">22</a> is related, but only supports one variation (VRC2a) and has a different CHR banking arrangement than the others. It does not require submapper disambiguation.
+</p><p>There are three variations of the <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> boards, and five of <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>:
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th colspan="7">VRC2
+</th></tr>
+<tr>
+<th>Nickname</th>
+<th>PCB</th>
+<th>A0</th>
+<th>A1</th>
+<th>Registers</th>
+<th>iNES mapper</th>
+<th>submapper
+</th></tr>
+<tr>
+<td>VRC2a</td>
+<td>351618</td>
+<td>A1</td>
+<td>A0</td>
+<td>$x000, $x002, $x001, $x003</td>
+<td>22</td>
+<td>0
+</td></tr>
+<tr>
+<td>VRC2b</td>
+<td>many<a href="#VRC2bPCB">†</a></td>
+<td>A0</td>
+<td>A1</td>
+<td>$x000, $x001, $x002, $x003</td>
+<td>23</td>
+<td>3
+</td></tr>
+<tr>
+<td>VRC2c</td>
+<td>351948</td>
+<td>A1</td>
+<td>A0</td>
+<td>$x000, $x002, $x001, $x003</td>
+<td>25</td>
+<td>3
+</td></tr></tbody></table>
+<table class="wikitable sortable">
+<tbody><tr>
+<th colspan="7">VRC4
+</th></tr>
+<tr>
+<th>Nickname</th>
+<th>PCB</th>
+<th>A0</th>
+<th>A1</th>
+<th>Registers</th>
+<th>iNES mapper</th>
+<th>submapper
+</th></tr>
+<tr>
+<td>VRC4a</td>
+<td>352398</td>
+<td>A1</td>
+<td>A2</td>
+<td>$x000, $x002, $x004, $x006</td>
+<td>21</td>
+<td>1
+</td></tr>
+<tr>
+<td>VRC4b</td>
+<td>351406</td>
+<td>A1</td>
+<td>A0</td>
+<td>$x000, $x002, $x001, $x003</td>
+<td>25</td>
+<td>1
+</td></tr>
+<tr>
+<td>VRC4c</td>
+<td>352889</td>
+<td>A6</td>
+<td>A7</td>
+<td>$x000, $x040, $x080, $x0C0</td>
+<td>21</td>
+<td>2
+</td></tr>
+<tr>
+<td>VRC4d</td>
+<td>352400</td>
+<td>A3</td>
+<td>A2</td>
+<td>$x000, $x008, $x004, $x00C</td>
+<td>25</td>
+<td>2
+</td></tr>
+<tr>
+<td>VRC4e</td>
+<td>352396</td>
+<td>A2</td>
+<td>A3</td>
+<td>$x000, $x004, $x008, $x00C</td>
+<td>23</td>
+<td>2
+</td></tr>
+<tr>
+<td>VRC4f</td>
+<td>-</td>
+<td>A0</td>
+<td>A1</td>
+<td>$x000, $x001, $x002, $x003</td>
+<td>23</td>
+<td>1
+</td></tr></tbody></table>
+<dl><dd>† <span id="VRC2bPCB"></span> The VRC2b PCBs include: 350603, 350636, 350926, 351179</dd></dl>
+<p>This submapper assigment uses the following symmetrical arrangement:
+</p>
+<ul><li>0. Both addressing</li>
+<li>1. Lower addressing, VRC4</li>
+<li>2. Higher addressing, VRC4</li>
+<li>3. Lower addressing, VRC2 <i>(no known examples for mapper 21)</i></li>
+<li>4. <i>Higher addressing, VRC2 (no known examples)</i></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="021_/_023_/_025:_0"><span id="021_.2F_023_.2F_025:_0"></span>021 / 023 / 025: 0</h3></div>
+<p>The default implementation acts as a VRC4 (mostly compatible superset of VRC2), and responds to register writes in one or more configurations simultaneously (supporting both boards at once).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="021_/_023_/_025:_1,_2_VRC4"><span id="021_.2F_023_.2F_025:_1.2C_2_VRC4"></span>021 / 023 / 025: 1, 2 VRC4</h3></div>
+<p>These allocations each request a single specific addressing scheme for VRC4, rather than the combined version used by submapper 0.
+</p>
+<ul><li>021: 1 VRC4a</li>
+<li>025: 1 VRC4b</li>
+<li>021: 2 VRC4c</li>
+<li>025: 2 VRC4d</li>
+<li>023: 2 VRC4e</li>
+<li>023: 1 VRC4f</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="023:_1_VRC4f">023: 1 VRC4f</h3></div>
+<p>Some unlicensed games used a second-source VRC4 clone with register addressing identical to VRC2b (the simplest contiguous in-order interpretation: 0,1,2,3). This was used in <i>World Hero</i>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="023:_3_VRC2b">023: 3 VRC2b</h3></div>
+<p>Games on PCB 350926 (and its chip-on-board equivalents) rely on a single bit of RAM mapped in the region from $6000-$6FFF. Prior to NES 2.0, these games were supported by implementing WRAM in this region (despite this board not having WRAM). This board was used in <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3986">Contra (J)</a></i>, <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1568">Ganbare Goemon 2</a></i> and <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2274">Konami Wai Wai World</a></i>.
+</p><p>There are other VRC2 boards with the same register addressing as 350926 but without this feature ($6000-$6FFF is effectively open bus on them), but no game relies on the <i>lack</i> of the single bit of memory, so a separate submapper has not been allocated for them. These boards were used in <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3802">Dragon Scroll</a></i>, <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2276">Getsu Fuuma Den</a></i>, and <i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2278">Jarinko Chie</a></i>.
+</p><p>Since this submapper represents VRC2, it should not implement the VRC4-only one-screen mirroring, PRG ROM banking modes, or IRQ capabilities. Wai Wai World depends on the lack of one-screen mirroring; it will have corrupt backgrounds in the vertically-scrolling stages and the ending if emulated with VRC4 capabilities.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="025:_3_VRC2c">025: 3 VRC2c</h3></div>
+<p><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3823">Ganbare Goemon Gaiden: Kieta Ougon Kiseru</a></i> uses the same register addressing as VRC4b, but is VRC2, so this submapper should not implement VRC4-only capabilities.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Test_ROMs">Test ROMs</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=203716#p203716">VRC2/4 test program</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="032:_Irem_G101"><a href="../item/mapper__ines-mapper-032.html" title="INES Mapper 032">032</a>: Irem G101</h2></div>
+<p>A variation of this mapper requires hardwired one-screen mirroring and entirely ignores writes to $9000.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="032:_0">032: 0</h3></div>
+<p>Normal (H/V mapper-controlled mirroring)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="032:_1_Major_League">032: 1 Major League</h3></div>
+<p>CIRAM A10 is tied high (fixed one-screen mirroring) and PRG banking style is fixed as 8+8+16F
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3800">Major League</a></i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="034:_BNROM_/_NINA-001"><span id="034:_BNROM_.2F_NINA-001"></span><a href="../item/mapper__ines-mapper-034.html" title="INES Mapper 034">034</a>: <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> / <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="NINA-001">NINA-001</a></h2></div>
+<p>This iNES mapper unfortunately combines the unrelated <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> and <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="NINA-001">NINA-001</a> mappers.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="034:_0">034: 0</h3></div>
+<p>Normal.
+</p><p>To disambiguate the two mappers, emulators have taken various approaches:
+</p>
+<ul><li>The presense of CHR larger than 8 KiB unambiguously requires NINA-001, as BNROM has no CHR banking.</li>
+<li>The presence of CHR-RAM is taken to imply BNROM, because both extant BNROM games use CHR-RAM.</li>
+<li>CRC tests may be used to select a mapper for previously known ROMs.</li>
+<li>Implement both mappers simultaneously. This is compatible with existing games.</li></ul>
+<p>Selecting a single implementation based on CHR results in greater accuracy, since no game was ever intended for the combined definition.
+</p><p>New programs should not attempt to use a combined BNROM + NINA-001 mapper because this is not reliably available across emulators. Unusual combinations like NINA-001 with CHR-RAM are theoretically possible, but unlikely to be emulated consistently.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="034:_1_NINA-001">034: 1 NINA-001</h3></div>
+<p><a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="NINA-001">NINA-001</a> only.
+</p><p>Test ROM: (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=153334#p153334">forum post</a>)
+</p>
+<ul><li><i>34_test_1.nes</i> - NINA-001 with CHR ROM.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="034:_2_BNROM">034: 2 BNROM</h3></div>
+<p><a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> only.
+</p><p>Some unlicensed boards by Union Bond were a variation of BNROM that included PRG RAM. These may also use this submapper if PRG RAM is specified in the NES 2.0 header.
+</p><p>Test ROM: (<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=153334#p153334">forum post</a>)
+</p>
+<ul><li><i>34_test_2.nes</i> - BNROM with CHR RAM.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="068:_Sunsoft_4"><a href="../item/mapper__ines-mapper-068.html" title="INES Mapper 068">068</a>: Sunsoft 4</h2></div>
+<p>In addition to its normal function, the Sunsoft 4 IC was used in <i>Nantettatte!! Baseball</i>, which allowed a second expansion cartridge to be plugged into it.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="068:_0">068: 0</h3></div>
+<p>0: Normal (max 256KiB PRG)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="068:_1_Dual_Cartridge_System">068: 1 Dual Cartridge System</h3></div>
+<p>1: Sunsoft Dual Cartridge System a.k.a. NTB-ROM (max 128KiB PRG, licensing IC present, external option ROM of up to 128KiB should be selectable by a second menu)
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2265"><i>Nantettatte!! Baseball</i></a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="071:_Codemasters"><a href="../item/mapper__ines-mapper-071.html" title="INES Mapper 071">071</a>: Codemasters</h2></div>
+<p>Some games use this with 1-screen <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>, where the mapper's mirroring control bit is wired directly to CIRAM A10. Others have hardwired horizontal or vertical mirroring.
+</p><p>Another variation of this mapper was used in the <i>Quattro</i> multicarts, but these have been reassigned to <a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">mapper 232</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="071:_0">071: 0</h3></div>
+<p>Hardwired horizontal or vertical mirroring.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="071:_1_Fire_Hawk">071: 1 Fire Hawk</h3></div>
+<p>Mapper controlled single-screen mirroring.
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/733">Fire Hawk</a></i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="078:_Cosmo_Carrier_/_Holy_Diver"><span id="078:_Cosmo_Carrier_.2F_Holy_Diver"></span><a href="../item/mapper__ines-mapper-078.html" title="INES Mapper 078">078</a>: Cosmo Carrier / Holy Diver</h2></div>
+<p>This mapper unfortunately combines two games with incompatible mirroring control.
+</p><p>One game uses this with 1-screen <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>, where the mapper's mirroring control bit is wired directly to CIRAM A10. The other can switch between horizontal and vertical mirroring, using a multiplexer between PPU A10 and PPU A11 whose output is sent to CIRAM A10.
+</p><p>Historically, pre-NES 2.0 ROM image headers set the 4-screen VRAM flag for Holy Diver and cleared it for Cosmo Carrier.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="078:_0">078: 0</h3></div>
+<p>Unspecified.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="078:_1_Cosmo_Carrier">078: 1 Cosmo Carrier</h3></div>
+<p>Single-screen mirroring (nibble-swapped <a href="../item/mapper__ines-mapper-152.html" title="INES Mapper 152">mapper 152</a>).
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3968">Uchuusen: Cosmo Carrier</a></i></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="078:_2">078: 2</h3></div>
+<p><b>Deprecated.</b>
+</p><p>This described a variation with fixed vertical mirroring, and WRAM. There is no known use case.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="078:_3_Holy_Diver">078: 3 Holy Diver</h3></div>
+<p>Mapper-controlled H/V mirroring.
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/4038">Holy Diver</a></i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="085:_Konami_VRC7"><a href="../item/mapper__vrc7.html" class="mw-redirect" title="INES Mapper 085">085</a>: Konami VRC7</h2></div>
+<ul><li>VRC7b uses A3 to select registers ($x008), used in Tiny Toon Adventures (Submapper 1).</li>
+<li>VRC7a uses A4 to select registers ($x010), used in Lagrange Point (Submapper 2).</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="091:_Super_Fighter_III"><a href="../item/mapper__ines-mapper-091.html" title="INES Mapper 091">091</a>: Super Fighter III</h2></div>
+<ul><li>Submapper 0: YY830624C/JY830848C (J.Y. Company clone board)</li>
+<li>Submapper 1: EJ-006-1 (original <i>Super Fighter III</i> board).</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="114:_Sugar_Softec/Hosenkan,_fixed_MMC3_scrambling_pattern"><span id="114:_Sugar_Softec.2FHosenkan.2C_fixed_MMC3_scrambling_pattern"></span><a href="../item/mapper__ines-mapper-114.html" title="INES Mapper 114">114</a>: Sugar Softec/Hosenkan, fixed MMC3 scrambling pattern</h2></div>
+<p>Registers at $6000 (and $6001, although not used for effect by existing games)
+</p>
+<ul><li>Submapper 0: The Lion King, Aladdin</li>
+<li>Submapper 1: Boogerman (different scrambling pattern)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="178.1:_Gameinis_Infrared_Sensor"><a href="../item/mapper__ines-mapper-178.html" title="INES Mapper 178">178</a>.1: Gameinis Infrared Sensor</h2></div>
+<ul><li>Submapper 0: No infrared sensor present</li>
+<li>Submapper 1: Gameinis Infrared Sensor present</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="185:_CNROM_used_to_selectively_disable_CHR-ROM"><a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 185">185</a>: CNROM used to selectively disable CHR-ROM</h2></div>
+<p>A few NROM-like games were released on CNROM boards where all four bits of the latch were solely used as an anti-piracy measure. Games would check that CHR-ROM is disabled unless the latch holds the correct one of the four possible bank values. See this <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=16700">thread</a> for test ROMs and example implementation code.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="185:_0">185: 0</h3></div>
+<p>Correct bank value unknown. A heuristic that works with all known games that use this mapper is to return $FF on the first two reads from CPU $2007 after a reset.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="185:_4">185: 4</h3></div>
+<p>Enable CHR-ROM if bits 0..1 of the latch hold the value 0, otherwise disable CHR-ROM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="185:_5">185: 5</h3></div>
+<p>Enable CHR-ROM if bits 0..1 of the latch hold the value 1, otherwise disable CHR-ROM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="185:_6">185: 6</h3></div>
+<p>Enable CHR-ROM if bits 0..1 of the latch hold the value 2, otherwise disable CHR-ROM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="185:_7">185: 7</h3></div>
+<p>Enable CHR-ROM if bits 0..1 of the latch hold the value 3, otherwise disable CHR-ROM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="206:_Namco_118_PCB_variants"><a href="../item/mapper__ines-mapper-206.html" title="INES Mapper 206">206</a>: Namco 118 PCB variants</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="206:_0">206: 0</h3></div>
+<p>Namcot 118 ASIC with normal PRG banking
+</p>
+<div class="mw-heading mw-heading3"><h3 id="206:_1">206: 1</h3></div>
+<p>Namcot <b>3407</b>, <b>3417</b> and <b>3451</b> PCBs with unbanked 32 KiB PRG-ROM.
+</p>
+<ul><li><i>Family Jockey</i></li>
+<li><i>Metro-Cross</i></li>
+<li><i>Sky Kid</i></li>
+<li><i>Super Chinese</i></li>
+<li><i>Super Sky Kid</i></li>
+<li><i>Valkyrieの冒険꞉ 時の鍵伝説</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="210:_Namco_175_and_340"><a href="../item/mapper__ines-mapper-210.html" title="INES Mapper 210">210</a>: Namco 175 and 340</h2></div>
+<p><a href="../item/mapper__ines-mapper-210.html" title="INES Mapper 210">Mapper 210</a> doesn't distinguish between the 175's hardwired mirroring and 340's 1/H/V mirroring.
+</p><p>Also, previous confusion and compatibility code used by Namco when they were developing games means that many 175- and 340- using games are incorrectly tagged as <a href="../item/mapper__ines-mapper-019.html" title="INES Mapper 019">mapper 19</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="210:_0">210: 0</h3></div>
+<p>Namco 175 if the header specifies PRG RAM or if the battery flag is set in a NES 1.0 header; Namco 340 otherwise. Luckily none of the 175-using games actually depends on the hardwired mirroring; all of them write the correct mirroring bits to work on a 340.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="210:_1_N175">210: 1 N175</h3></div>
+<p>Namco 175. Hardwired mirroring, no IRQ.
+</p>
+<ul><li><i>Chibi Maruko-chan: Uki Uki Shopping</i></li>
+<li><i>Famista '91</i></li>
+<li><i>Family Circuit '91</i></li>
+<li><i>Heisei Tensai Bakabon / Genius Bakabon</i></li>
+<li><i>Splatterworld: Rick to Kyoufu no Daiou</i> (unreleased)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="210:_2_N340">210: 2 N340</h3></div>
+<p>Namco 340. 1/H/V mirroring, no IRQ, no internal or external RAM.
+</p>
+<ul><li><i>Dream Master</i></li>
+<li><i>Famista '92</i></li>
+<li><i>Famista '93</i></li>
+<li><i>Famista '94</i></li>
+<li><i>Splatterhouse: Wanpaku Graffiti</i></li>
+<li><i>Top Striker</i></li>
+<li><i>Wagyan Land 2</i></li>
+<li><i>Wagyan Land 3</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="215:_Sugar_Softec,_selectable_MMC3_scrambling_pattern"><span id="215:_Sugar_Softec.2C_selectable_MMC3_scrambling_pattern"></span><a href="../item/mapper__ines-mapper-215.html" title="INES Mapper 215">215</a>: Sugar Softec, selectable MMC3 scrambling pattern</h2></div>
+<p>Registers at $5000-$5007.
+</p>
+<ul><li>Submapper 0: UNL-8237 (two non-overlapping outer bank bits for PRG/CHR each)</li>
+<li>Submapper 1: UNL-8237A  (three overlapping outer bank bits for PRG/CHR each)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="232:_Quattro"><a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">232</a>: Quattro</h2></div>
+<p>Similar to #71 above, with a separate register controlling which 64 KiB outer bank of the PRG ROM is used. This is used for the <a rel="nofollow" class="external text" href="https://nescartdb.com/search/basic?keywords=quattro&amp;kwtype=game">Quattro multicarts</a>.
+</p><p>The Aladdin Deck Enhancer version of these multicarts used a different banking scheme.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="232:_0">232: 0</h3></div>
+<p>0: Normal
+</p>
+<div class="mw-heading mw-heading3"><h3 id="232:_1_Aladdin_Deck_Enhancer">232: 1 Aladdin Deck Enhancer</h3></div>
+<p>Aladdin Deck Enhancer variation. Swap the bits of the outer bank number.
+</p>
+<ul><li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/553">Quattro Adventure</a> (Aladdin Deck Enhancer)</i></li>
+<li><i><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/550">Quattro Sports</a> (Aladdin Deck Enhancer)</i></li>
+<li><i>Pegasus 4-in-1</i></li>
+<li><i>Super Adventure Quests</i> (European release of <i>Quattro Adventure</i>)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="NES_2.0_Mapper_256"><a href="../item/mapper__nes-2-0-mapper-256.html" title="NES 2.0 Mapper 256">NES 2.0 Mapper 256</a></h2></div>
+<p>Several plug-and-play consoles use a simple protection scheme intended to prevent interchanging the ROM data between different consoles. The protection scheme works by simply swapping the addresses of the bankswitch registers. Some patterns only change the VTxx-native register addresses, others apply to the MMC3 compatibility registers as well. 
+</p><p>Other plug-and-play consoles, in particular those by Jungletac, scramble CPU opcode bytes (and only those) by swapping bits. These consoles power-on with opcode scrambling enabled, but allow it to be disabled --- for example, to run a pirated licensed NES game without modifying it --- by writing to a register.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th rowspan="2">Submapper #</th>
+<th rowspan="2">Name</th>
+<th colspan="12">PPU bank affected by ...</th>
+<th colspan="4">CPU bank affected by ...</th>
+<th rowspan="2">CPU opcode bytes
+</th></tr>
+<tr>
+<th>$2012</th>
+<th>$2013</th>
+<th>$2014</th>
+<th>$2015</th>
+<th>$2016</th>
+<th>$2017</th>
+<th>$8000.0</th>
+<th>$8000.1</th>
+<th>$8000.2</th>
+<th>$8000.3</th>
+<th>$8000.4</th>
+<th>$8000.5</th>
+<th>$4107</th>
+<th>$4108</th>
+<th>$8000.6</th>
+<th>$8000.7
+</th></tr>
+<tr>
+<td>0</td>
+<td>Normal</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>1</td>
+<td>Waixing VT03</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>2</td>
+<td>Power Joy Supermax</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>none
+</td></tr>
+<tr>
+<td>3</td>
+<td>Zechess/Hummer Team</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>4</td>
+<td>Qishenglong</td>
+<td>$1800</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$0000</td>
+<td>$1C00</td>
+<td>$1400</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>5</td>
+<td>Waixing VT02</td>
+<td>$1400</td>
+<td>$1000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>none
+</td></tr>
+<tr>
+<td>11</td>
+<td>Vibes</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D7&lt;-&gt;D6, D1&lt;-&gt;D2 swapped, switched via $411C.6; D5&lt;-&gt;D4 swapped, switched via $411C.1
+</td></tr>
+<tr>
+<td>12</td>
+<td>Cheertone</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D7&lt;-&gt;D6, D1&lt;-&gt;D2 swapped, switched via $411C.6
+</td></tr>
+<tr>
+<td>13</td>
+<td>Taikee</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D1 and D4 swapped, switched via $4169
+</td></tr>
+<tr>
+<td>14</td>
+<td>Karaoto</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D6 and D7 swapped, switched via $411C
+</td></tr>
+<tr>
+<td>15</td>
+<td>Jungletac</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$0000</td>
+<td>$0800</td>
+<td>$1000</td>
+<td>$1400</td>
+<td>$1800</td>
+<td>$1C00</td>
+<td>$8000</td>
+<td>$A000</td>
+<td>$8000</td>
+<td>$A000
+</td>
+<td>D5 and D6 swapped, switched via $4169
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="268:_Coolboy/Mindkids"><span id="268:_Coolboy.2FMindkids"></span><a href="../item/mapper__nes-2-0-mapper-268.html" title="NES 2.0 Mapper 268">268</a>: Coolboy/Mindkids</h2></div>
+<ul><li>Submapper 0: Coolboy (outer bank registers at $6000-$6003)</li>
+<li>Submapper 1: Mindkids (outer bank registers $5000-$5003)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://blog.kevtris.org/blogfiles/nes/submappers.txt">Original submapper list by kevtris</a></li>
+<li><a rel="nofollow" class="external text" href="http://blog.kevtris.org/blogfiles/nes/">Other definitions by kevtris</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=7273">NESDev post</a> explaining Cybernoid's bugs.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.nintendoage.com/forum/messageview.cfm?catid=22&amp;threadid=44613">Nintendoage thread</a> discussing Donkey Kong Pie Factory.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=128148#p128148">MC-ACC IRQ test results</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?t=8274">http://forums.nesdev.org/viewtopic.php?t=8274</a> VRC2 memory bit at $6000-$6FFF</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?t=13473">http://forums.nesdev.org/viewtopic.php?t=13473</a> VRC2 mirroring selection tested on hardware</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers-proposals.html">NES 2.0 submappers/Proposals</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc6.html">MMC6</a></li>
+<li><a href="../item/mapper__txrom.html">TxROM</a></li>
+<li><a href="../item/misc__t9552.html">T9552</a></li>
+<li><a href="../item/mapper__ines-mapper-016.html">INES Mapper 016</a></li>
+<li><a href="../item/mapper__ines-mapper-016-submapper-table.html">INES Mapper 016/Submapper table</a></li>
+<li><a href="../item/mapper__ines-mapper-159.html">INES Mapper 159</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+<li><a href="../item/mapper__ines-mapper-153.html">INES Mapper 153</a></li>
+<li><a href="../item/mapper__ines-mapper-019.html">INES Mapper 019</a></li>
+<li><a href="../item/mapper__ines-mapper-019-submapper-table.html">INES Mapper 019/Submapper table</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__ines-mapper-032.html">INES Mapper 032</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__ines-mapper-068.html">INES Mapper 068</a></li>
+<li><a href="../item/mapper__ines-mapper-071.html">INES Mapper 071</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__ines-mapper-232.html">INES Mapper 232</a></li>
+<li><a href="../item/mapper__ines-mapper-078.html">INES Mapper 078</a></li>
+<li><a href="../item/mapper__ines-mapper-152.html">INES Mapper 152</a></li>
+<li><a href="../item/mapper__vrc7.html">VRC7</a></li>
+<li><a href="../item/mapper__ines-mapper-091.html">INES Mapper 091</a></li>
+<li><a href="../item/mapper__ines-mapper-114.html">INES Mapper 114</a></li>
+<li><a href="../item/mapper__ines-mapper-178.html">INES Mapper 178</a></li>
+<li><a href="../item/mapper__ines-mapper-206.html">INES Mapper 206</a></li>
+<li><a href="../item/mapper__ines-mapper-210.html">INES Mapper 210</a></li>
+<li><a href="../item/mapper__ines-mapper-215.html">INES Mapper 215</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-256.html">NES 2.0 Mapper 256</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-268.html">NES 2.0 Mapper 268</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-682.html">≪ 前: NES 2.0 Mapper 682</a></span><span><a href="../item/mapper__nes-2-0-submappers-proposals.html">次: NES 2.0 submappers/Proposals ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

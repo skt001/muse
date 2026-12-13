@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zapper | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Zapper</div>
+</header>
+<h1>Zapper <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Zapper">Zapper</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-19T08:43:07Z（rev 24469）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Zapper</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nintendo-Entertainment-System-NES-Zapper-Gray-R.jpg">File:Nintendo-Entertainment-System-NES-Zapper-Gray-R.jpg</a>] NES Zapper (gray)</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Family-Computer-Kousenjuu-Series-Gun-L.jpg">File:Family-Computer-Kousenjuu-Series-Gun-L.jpg</a>] Famicom Kousenjuu Series Gun</p>
+<p>The <b>Zapper</b> is a light gun, often associated with the game <i>Duck Hunt</i>.
+It reads light from a CRT SDTV and sends the brightness of the area where it is pointed on the controller port.
+</p><p>The Zapper can be used in either <a href="../item/misc__input-devices.html" title="Input devices">controller port</a>, though most games will only allow you to use it in controller port #2, leaving port #1 for a standard controller used for navigating through options, moving the view, changing weapons, etc.
+</p><p>The Famicom Zapper is logically compatible, but can only be plugged into the <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="Famicom expansion port pinout">Famicom expansion port</a> and so only read from $4017 (i.e. controller port #2). The Vs. System Zapper is not compatible<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> (see below).
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Output_($4016/$4017_read)"><span id="Output_.28.244016.2F.244017_read.29"></span>Output ($4016/$4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxT WxxS
+   | |  |
+   | |  +- Serial data (Vs.)
+   | +---- Light sensed at the current scanline (0: detected; 1: not detected) (NES/FC)
+   +------ Trigger (0: released or fully pulled; 1: half-pulled) (NES/FC)
+</pre>
+<p>There are three hardware variants:
+</p>
+<dl><dt>NES</dt>
+<dd>Light sense and trigger are output on bit 3 and 4 of $4016 or $4017, depending on the port.</dd>
+<dt>Famicom</dt>
+<dd>Light sense and trigger are output on bit 3 and 4 of $4017, as if the Zapper were plugged into port 2 of the NES. The pins for bits 3 and 4 in an AV Famicom's controller ports are normally not connected, but there is a published hardware modification to use an NES Zapper.</dd>
+<dt>Vs. System</dt>
+<dd>This Zapper communicates with the same protocol as the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>, returning an 8-bit report after being strobed:
+<dl><dd>0, 0, 0, 0, 1, 0, Light sense (inverted), Trigger</dd></dl></dd>
+<dd>The "light sense" status corresponds to Left and the "trigger" to Right, and Up is always pressed.</dd>
+<dd>Unlike the NES/Famicom Zapper, the Vs. Zapper's "light sense" is 1 when detecting and 0 when not detecting.</dd></dl>
+<p>Tests in the Zap Ruder test ROM show that the photodiode stays on for about 26 scanlines with pure white, 24 scanlines with light gray, or 19 lines with dark gray.
+For an emulator developer, one useful model of the light sensor's behavior is that luminance is collected as voltage into a capacitor, whose voltage drains out exponentially over the course of several scanlines, and the light bit is active while the voltage is above a threshold.
+</p><p>The official Zapper's trigger returns 0 while the trigger is fully open, 1 while it is halfway in, and 0 again after it has been pulled all the way to where it goes clunk.
+The large capacitor (10µF) inside the Zapper when combined with the 10kΩ pullup inside the console means that it will take approximately 100ms to change to "released" after the trigger has been half-pulled.
+</p><p>Some clone zappers, like the Tomee Zapp Gun implement a simpler switch that returns 1 while the trigger is not pulled, and 0 when it is pulled. This works with most existing zapper games which usually fire on a transition from 1 to 0.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Light_Sensor">Light Sensor</h3></div>
+<p>The light sensor in the NES Zapper has a filter tuned approimately to the CRT scanline frequency (~15 kHz). This helps filter out more slowly changing light signals (e.g. light bulbs), but unfortunately will strongly attenuate the light signal from many modern televisions (e.g. LCD based). Some clone zappers (e.g. Tomee Zapp Gun, or Simba's Jr) have a much weaker filter that responds more readily to these slower changing light sources.
+</p><p>Light gun games also tend to expect no effective delay from the CRT, allowing the sensor to give a reading immediately as the picture is being drawn on the TV screen. This is also a problem for most modern televisions, which tend to have inherent delay (display lag).
+</p><p>A combination of clone hardware with a weaker filter, and a software patch to compensate for the display lag delay can be effective for getting some zapper games to work with a modern television.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Sequence_of_operations">Sequence of operations</h3></div>
+<p>The common way to implement Zapper support in a game is as follows:
+</p>
+<ol><li>Each frame, check if the player has pulled the trigger. Keep running the game loop and remain in this step until the trigger is pulled.</li>
+<li>During vertical blanking, verify that the light gun is <i>not</i> detecting light, to ensure that the player is actually pointing the gun at the screen. If bit 3 is false during vblank, a <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> is probably plugged in. Do this near the end of your vertical blank code to let the light "drain out" if the gun happens to be pointed near the bottom of the screen. If you are using sprite 0 hit, a good time to read it is right after the sprite 0 hit flag turns off.</li>
+<li>Optional: Turn the entire screen white or display white boxes on all targets, and use timed code or a scanline IRQ handler to wait for the Zapper to start detecting light in order to see how far down the screen the Zapper is pointed. This can narrow the set of targets that must be checked in the next step.</li>
+<li>For each target the player may hit, display a black screen with a single white ($20) or light colored ($31-$3C) box at the target's location. Wait the entire frame to check if the light sense bit goes low. The sensor may turn on and off in 10 to 25 scanlines, so continue to check throughout a whole frame. If any of the targets is hit, register a 'hit' within the game; if not, move on to the next target or, if there are no additional targets, register a 'miss'.</li>
+<li>Restore the screen to its original state.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Trivia">Trivia</h2></div>
+<p>In <i>Wild Gunman</i> (mode: GAME A: 1 OUTLAW), game's engine does not check what light gun is pointing at but just the time when trigger is pressed. As a result, this title is good choice nowadays for (partial) test of Zapper, where analog CRT TVs are quite rare to find.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_Links">External Links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=13021">Forum post:</a> Zapper test ROMs</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=8108">Forum post:</a> Zap Ruder: The Zapper test ROM project</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=11169">Forum post:</a> Zapruder calibration</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=10138">Forum post:</a> Detecting screen (X,Y) location for the NES Zapper</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=9917">Forum post:</a> VS zapper info?</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=225882#p225882">NES zapper + LCD</a>: forum thread discussing the "NES LCD Mod" project.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/misc__input-devices.html">Input devices</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__yuxing-mouse.html">≪ 前: Yuxing Mouse</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

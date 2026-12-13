@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 432 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 432</div>
+</header>
+<h1>NES 2.0 Mapper 432 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_432">NES 2.0 Mapper 432</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-02T13:08:06Z（rev 23472）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 432</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 432</b> denotes a series of MMC3-based Realtec multicart circuit boards.
+</p>
+<ul><li>Submapper 0: Realtec 8043, 8086, 8090, GN-30C PCB</li>
+<li>Submapper 1: Realtec 8023 PCB</li>
+<li>Submapper 2: Realtec 8085 PCB</li>
+<li>Submapper 3: Realtec 8145 PCB</li>
+<li>Submapper 4: 940702 PCB</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_Enable_Register_($6000-$7FFE,_even)"><span id="Solder_Pad_Enable_Register_.28.246000-.247FFE.2C_even.29"></span>Solder Pad Enable Register ($6000-$7FFE, even)</h2></div>
+<pre>Mask: $E001
+
+D~7654 3210
+  ---------
+  .... ...S
+          +- 1=Replace PRG-ROM with solder pad value
+               in the CPU $8000-$FFFF address range
+</pre>
+<ul><li>Submapper 1 selects the solder pad via 6001.5 instead, and this register has no function.</li>
+<li>Submapper 4 just disables PRG-ROM when S=1 and the solder pad is connected.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6001-$7FFF,_odd)"><span id="Outer_Bank_Register_.28.246001-.247FFF.2C_odd.29"></span>Outer Bank Register ($6001-$7FFF, odd)</h2></div>
+<pre>Mask: $E001
+
+D~7654 3210
+  ---------
+  pNQP CmMb
+  |||| |||+- PRG/CHR A17 if M=1
+  |||| ||+-- PRG A17 mode
+  |||| ||     0: from MMC3 (256 KiB inner bank)
+  |||| ||     1: from b (128 KiB inner bank)
+  |||| |+--- CHR A17 mode
+  |||| |      0: from MMC3 (256 KiB inner bank)
+  |||| |      1: from b (128 KiB inner bank)
+  |||| +---- CHR A18
+  |||+------ PRG A18
+  ||+------- Submapper-specific functionality
+  ||         Submapper 0: PRG+CHR A19
+  ||         Submapper 1: Read solder pad
+  ||         Submapper 2: NROM-256 mode
+  ||         Submapper 3: 512 KiB MMC3 CHR mode (like <a href="../item/mapper__ines-mapper-197.html" title="INES Mapper 197">INES Mapper 197</a> Submapper 2)
+  |+-------- NROM-128 mode (1=enabled)
+  +--------- Submapper 0/1: NROM-256 mode
+             Submapper 2/3: Lock Outer Bank register
+</pre>
+<p>As it uses the MMC3 clones's WRAM interface, writing to the outer bank register requires enabling and not write-protecting WRAM in the MMC's $A001 register.
+NROM-128 mode forces the MMC3 clone's CPU A14 input low, causing MMC3 register 6 to select both the bank at $8000 and $C000, and register 7 to select both the bank at $A000 and $E000.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.29"></span>MMC3-compatible registers ($8000-$FFFF)</h2></div>
+<p>Mask: $E001
+</p><p>See <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-197.html">INES Mapper 197</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-431.html">≪ 前: NES 2.0 Mapper 431</a></span><span><a href="../item/mapper__nes-2-0-mapper-433.html">次: NES 2.0 Mapper 433 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC5 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC5 pinout</div>
+</header>
+<h1>VRC5 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC5_pinout">VRC5 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-02-22T19:23:52Z（rev 12452）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC5 pinout</div>
+<h2>説明</h2>
+<p>Konami VRCV: 80-pin QFP (canonically <a href="../item/mapper__nes-2-0-mapper-547.html" title="NES 2.0 Mapper 547">mapper 547</a>)
+</p>
+<pre>                                  _____
+                       CPU A8 -&gt; /01 80\ ? (goes to QTA 39, maybe PRG RAM A14?)
+                         VCC -- /02   79\ &lt;&gt; CPU D0
+                     CPU A9 -&gt; /03 (o) 78\ &lt;&gt; CPU D1
+                   CPU A10 -&gt; /04       77\ &lt;&gt; CPU D2
+                  CPU A11 -&gt; /05         76\ &lt;&gt; CPU D3
+                 CPU A12 -&gt; /06           75\ &lt;&gt; CPU D4
+                CPU A13 -&gt; /07             74\ &lt;&gt; CPU D5
+               CPU A14 -&gt; /08               73\ -- VCC
+              CPU R/W -&gt; /09                 72\ &lt;&gt; CPU D6
+           CPU /RMSL -&gt; /10                   71\ &lt;&gt; CPU D7
+                 M2 -&gt; /11                     70\ &lt;- PPU /WE
+               GND -- /12                       69\ &lt;- PPU /RD
+             /IRQ &lt;- /13                         68\ ? (goes to QTA 18, maybe PRG RAM A13?)
+         CIR A10 &lt;- /14                           67\ -&gt; PRG RAM A12
+    CHR RAM A12 &lt;- /15                             66\ -&gt; EXT PRG ROM0 /CE
+        PPU A3 -&gt; /16                               65\ -&gt; EXT PRG ROM1 /CE
+       PPU D0 &lt;&gt; /17                                64/ -&gt; EXT PRG ROM2 /CE
+      PPU D1 &lt;&gt; /18                                63/ -- GND
+     PPU D2 &lt;&gt; /19         VRC 5                  62/ -&gt; INT PRG ROM /CE
+    PPU D3 &lt;&gt; /20                                61/ -&gt; PRG A17
+   PPU D4 &lt;&gt; /21                                60/ -&gt; PRG A16
+  PPU D5 &lt;&gt; /22                                59/ -&gt; PRG A15
+    GND -- /23                                58/ -&gt; PRG A14
+PPU D6 &lt;&gt; /24                                57/ -&gt; PRG A13
+PPU D7 &lt;&gt; \25                               56/ -&gt; QTRAM /WE
+ PPU A7 -&gt; \26                             55/ -&gt; INT PRG RAM /CE
+  PPU A8 -&gt; \27                           54/ -&gt; EXT PRG RAM /CE
+   PPU A9 -&gt; \28                         53/ -&gt; CHR ROM A16
+   PPU A10 -&gt; \29                       52/ -- GND
+    PPU A11 -&gt; \30                     51/ -&gt; CHR ROM A15
+     PPU A12 -&gt; \31                   50/ -&gt; CHR ROM A14
+      PPU A13 -&gt; \32                 49/ -&gt; CHR ROM A13
+           VCC -- \33               48/ -&gt; CHR ROM A12
+      CIRAM /CE &lt;- \34             47/ -&gt; CHR ROM A11
+       QTRAM +CE &lt;- \35           46/ &lt;&gt; QTRAM D7
+      CHR ROM /CS &lt;- \36         45/ &lt;&gt; QTRAM D6
+       CHR RAM /CS &lt;- \37       44/ &lt;&gt; QTRAM D5
+           QTRAM D0 &lt;&gt; \38     43/ &lt;&gt; QTRAM D4
+            QTRAM D1 &lt;&gt; \39   42/ -- GND
+             QTRAM D2 &lt;&gt; \40 41/ &lt;&gt; QTRAM D3
+                          \   /
+                           \ /
+</pre>
+<p><b>Notes:</b>
+</p>
+<ul><li>CPU R/W (pin 9) and CPU /RMSL (pin 10) might be reversed</li></ul>
+<p><b>Source:</b>
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=19237&amp;start=15#p242297">BBS</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-547.html">NES 2.0 Mapper 547</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc3-pinout.html">≪ 前: VRC3 pinout</a></span><span><a href="../item/mapper__vrc6.html">次: VRC6 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

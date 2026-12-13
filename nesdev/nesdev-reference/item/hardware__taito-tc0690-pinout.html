@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito TC0690 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Taito TC0690 pinout</div>
+</header>
+<h1>Taito TC0690 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_TC0690_pinout">Taito TC0690 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-08-02T07:11:41Z（rev 11668）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito TC0690 pinout</div>
+<h2>説明</h2>
+<p>Taito TC0690: 64-pin 1.0mm pitch QFP (Canonically <a href="../item/mapper__ines-mapper-048.html" title="INES Mapper 048">iNES Mapper 048</a>)
+</p>
+<pre>                             _____
+                     n/c -- /01 64\ -- n/c
+                    n/c -- /02   63\ -- n/c
+               CHR A15 &lt;- /03 (o) 62\ -&gt; CHR A16
+              PPU /RD -&gt; /04       61\ -&gt; CHR A11
+             CHR A18 &lt;- /05         60\ -- n/c
+            CHR A10 &lt;- /06           59\ -- GND
+          PPU A12* -&gt; /07             58\ &lt;- CPU D3
+          PPU A11 -&gt; /08               57\ -- VCC
+             VCC -- /09                 56\ &lt;- CPU D2
+        PPU A10 -&gt; /10                   55\ &lt;- CPU D4
+           GND -- /11                     54\ &lt;- CPU D1
+      CHR A13 &lt;- /12                       53\ &lt;- CPU D5
+    PPU A13* -&gt; /13    TAITO TC0690FMI      52\ -- n/c
+    CHR A14 &lt;- /14                          51/ -- n/c
+   CHR A12 &lt;- /15                          50/ -- n/c
+CIRAM A10 &lt;- /16                          49/ -- n/c
+ CHR A17 &lt;- /17                          48/ &lt;- CPU D0
+    n/c -- /18                          47/ &lt;- CPU A1
+   n/c -- /19                          46/ &lt;- CPU D6
+   n/c -- \20                         45/ &lt;- CPU A0
+   /IRQ &lt;- \21                       44/ &lt;- CPU D7
+ /ROMSEL -&gt; \22                     43/ -- GND
+  PRG /CE &lt;- \23                   42/ -&gt; CHR /CE
+   CPU R/W -&gt; \24                 41/ -- VCC
+        VCC -- \25               40/ &lt;- M2
+     PRG A15 &lt;- \26             39/ -- n/c
+          GND -- \27           38/ -&gt; PRG A17
+       PRG A13 &lt;- \28         37/ &lt;- CPU A13
+        CPU A14 -&gt; \29       36/ -&gt; PRG A18
+         PRG A16 &lt;- \30     35/ -&gt; PRG A14
+              n/c -- \31   34/ -- n/c
+               n/c -- \32 33/ -- n/c
+                       \   /
+                        \ / 
+</pre>
+<p>Pins marked n/c appear to have no internal connection.
+</p><p>PPU A12 and A13 go through a multiplexer serving as a transparent latch, only permitting changes while PPU /RD is high.
+</p><p>Source: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=241376#p241376">krzysiobal on the forum</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-048.html">INES Mapper 048</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__taito-tc0350-pinout.html">≪ 前: Taito TC0350 pinout</a></span><span><a href="../item/hardware__taito-x1-005-pinout.html">次: Taito X1-005 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

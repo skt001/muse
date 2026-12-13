@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action 53 mapper | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ Action 53 mapper</div>
+</header>
+<h1>Action 53 mapper <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Action_53_mapper">Action 53 mapper</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-09-21T01:01:57Z（rev 21316）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:CPLD_mappers">Category:CPLD mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Action 53 mapper</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>Action 53</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>InfiniteNESLives
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>CPLD
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>8M (512K/256K inner)
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>32K or 16K/16K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, or 1-screen switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__action-53-mapper.html" class="mw-redirect" title="INES Mapper 028">028</a>
+</td></tr></tbody></table>
+</div>
+<p>The <b>Action 53 mapper</b> allows making a multicart of games that use multiple discrete mappers. It was assigned to <a href="../item/mapper__action-53-mapper.html" class="mw-redirect" title="INES Mapper 028">iNES Mapper 028</a>.
+</p><p>Examples:
+</p>
+<ul><li><i><a href="../item/misc__action-53.html" title="Action 53">STREEMERZ: Action 53 Function 16 Volume One</a></i></li>
+<li><i><a href="../item/misc__action-53.html" title="Action 53">Double Action 53</a></i></li>
+<li><i><a href="../item/misc__action-53.html" title="Action 53">Action 53 Vol. 3: Revenge of the Twins</a></i></li></ul>
+<p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<dl><dt>$5000-$5FFF</dt>
+<dd>Register select</dd>
+<dt>$8000-$FFFF</dt>
+<dd>Register value</dd></dl>
+<p>There are no bus conflicts.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$5000:_Register_select"><span id=".245000:_Register_select"></span>$5000: Register select</h3></div>
+<pre>7654 3210
+S       R
+|       +- Select register
++--------- 0: User registers; 1: Supervisor registers
+</pre>
+<p>In a multicart, registers $00 and $01 change the bank within a game, and registers $80 and $81 remain constant throughout a given game's execution.
+Games ported from <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SGROM or SNROM</a> may rewrite register $80, usually to change mirroring.
+Games ported from SUROM may change register $81's value to access the first or second 256 KiB of the ROM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$00:_CHR_bank"><span id=".2400:_CHR_bank"></span>$00: CHR bank</h3></div>
+<pre>7654 3210
+   M   BB
+   |   ++- Set CHR RAM A14-A13
+   +------ Set mirroring mode bit 0 if H/V mirroring is disabled
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$01:_Inner_bank"><span id=".2401:_Inner_bank"></span>$01: Inner bank</h3></div>
+<pre>7654 3210
+   M BBBB
+   | ++++- Set current PRG ROM bank
+   +------ Set mirroring mode bit 0 if H/V mirroring is disabled
+</pre>
+<p>If the current mirroring mode is one of the 1-screen modes (0 or 1), writes to registers $00 and $01 change bit 0 of the mirroring mode to D4 of the written value.
+(This simulates the mirroring control of <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>.)
+If the current mirroring mode is vertical or horizontal (2 or 3), D4 is ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$80:_Mode"><span id=".2480:_Mode"></span>$80: Mode</h3></div>
+<pre>7654 3210
+  SS PPMM
+  || ||++- Nametable mirroring mode
+  || ++--- PRG bank mode
+  ++------ PRG outer bank size
+</pre>
+<table class="tabular">
+<caption>Mirroring modes
+</caption>
+<tbody><tr>
+<th>Mode</th>
+<th>Effect</th>
+<th>A10 output</th>
+<th>Effect of write to register $00 or $01
+</th></tr>
+<tr>
+<td>0</td>
+<td>1-screen lower bank</td>
+<td>0</td>
+<td>D4 changes bit 0 of the mirroring mode
+</td></tr>
+<tr>
+<td>1</td>
+<td>1-screen upper bank</td>
+<td>1</td>
+<td>D4 changes bit 0 of the mirroring mode
+</td></tr>
+<tr>
+<td>2</td>
+<td>Vertical</td>
+<td>PPU A10</td>
+<td>D4 is ignored
+</td></tr>
+<tr>
+<td>3</td>
+<td>Horizontal</td>
+<td>PPU A11</td>
+<td>D4 is ignored
+</td></tr></tbody></table>
+<p>While the mirroring mode is 0 or 1 (1-screen), bit 0 can be written in three places: bit 0 of $80, bit 4 of $00, or bit 4 of $01.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Multi-discrete_PRG_bank.png">File:Multi-discrete PRG bank.png</a>] Logic table, with o = $81 value and i = $01 value</p>
+<table class="tabular">
+<caption>PRG bank mode
+</caption>
+<tbody><tr>
+<th>Mode</th>
+<th>Simulates</th>
+<th>Effect
+</th></tr>
+<tr>
+<td>0, 1</td>
+<td>BNROM/AOROM</td>
+<td>Current 32 KiB bank in $8000-$FFFF
+</td></tr>
+<tr>
+<td>2</td>
+<td>UNROM (#180)</td>
+<td>Fixed bottom half of outer bank in $8000-$BFFF<br>Current bank in $C000-$FFFF
+</td></tr>
+<tr>
+<td>3</td>
+<td>UNROM (#2)</td>
+<td>Current bank in $8000-$BFFF<br>Fixed top half of outer bank in $C000-$FFFF
+</td></tr></tbody></table>
+<p>When the fixed bank ($8000-$BFFF in mode 2 or $C000-$FFFF in mode 3) is accessed, it treats accesses to the fixed bank the same way as accesses in mode 0 with 32K: the outer bank bits are passed straight through.
+For example, this would allow the fixed $C000 bank in mode 3 128K to be set to 16K bank 7 (as in mapper 2) or 1, 3, or 5.
+In mode 2 128K, the fixed $8000 bank could be configured as 16K bank 0 (as in mapper 180) or 2, 4, or 6.
+</p>
+<table class="tabular">
+<caption>PRG outer bank size
+</caption>
+<tbody><tr>
+<th>Size</th>
+<th>Effect
+</th></tr>
+<tr>
+<td>0</td>
+<td>A15 and up controlled by outer bank (32 KiB)
+</td></tr>
+<tr>
+<td>1</td>
+<td>A16 and up controlled by outer bank (64 KiB)
+</td></tr>
+<tr>
+<td>2</td>
+<td>A17 and up controlled by outer bank (128 KiB)
+</td></tr>
+<tr>
+<td>3</td>
+<td>A18 and up controlled by outer bank (256 KiB)
+</td></tr></tbody></table>
+<p>Again, when a fixed bank is being accessed, this is temporarily forced to 32K, allowing all outer bank bits to come through.
+</p><p>These are the outputs on A22-A14 in each of the 12 combinations of mode and size, with <b>o</b> used for outer bank bits and <b>i</b> used for inner bank bits:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Mode value</th>
+<th>PRG bank mode</th>
+<th>Outer bank size</th>
+<th>Bank in $8000</th>
+<th>Bank in $C000
+</th></tr>
+<tr>
+<td>$00-$07</td>
+<td>32 KiB</td>
+<td>32 KiB</td>
+<td><code>oooooooo<span style="background:#FF6">0</span></code></td>
+<td><code>oooooooo<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$08-$0B</td>
+<td>Fixed $8000</td>
+<td>32 KiB</td>
+<td><code>oooooooo<span style="background:#FF6">0</span></code></td>
+<td><code>ooooooooi</code>
+</td></tr>
+<tr>
+<td>$0C-$0F</td>
+<td>Fixed $C000</td>
+<td>32 KiB</td>
+<td><code>ooooooooi</code></td>
+<td><code>oooooooo<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$10-$17</td>
+<td>32 KiB</td>
+<td>64 KiB</td>
+<td><code>oooooooi<span style="background:#FF6">0</span></code></td>
+<td><code>oooooooi<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$18-$1B</td>
+<td>Fixed $8000</td>
+<td>64 KiB</td>
+<td><code>oooooooo<span style="background:#FF6">0</span></code></td>
+<td><code>oooooooii</code>
+</td></tr>
+<tr>
+<td>$1C-$1F</td>
+<td>Fixed $C000</td>
+<td>64 KiB</td>
+<td><code>oooooooii</code></td>
+<td><code>oooooooo<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$20-$27</td>
+<td>32 KiB</td>
+<td>128 KiB</td>
+<td><code>ooooooii<span style="background:#FF6">0</span></code></td>
+<td><code>ooooooii<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$28-$2B</td>
+<td>Fixed $8000</td>
+<td>128 KiB</td>
+<td><code>oooooooo<span style="background:#FF6">0</span></code></td>
+<td><code>ooooooiii</code>
+</td></tr>
+<tr>
+<td>$2C-$2F</td>
+<td>Fixed $C000</td>
+<td>128 KiB</td>
+<td><code>ooooooiii</code></td>
+<td><code>oooooooo<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$30-$37</td>
+<td>32 KiB</td>
+<td>256 KiB</td>
+<td><code>oooooiii<span style="background:#FF6">0</span></code></td>
+<td><code>oooooiii<span style="background:#FF6">1</span></code>
+</td></tr>
+<tr>
+<td>$38-$3B</td>
+<td>Fixed $8000</td>
+<td>256 KiB</td>
+<td><code>oooooooo<span style="background:#FF6">0</span></code></td>
+<td><code>oooooiiii</code>
+</td></tr>
+<tr>
+<td>$3C-$3F</td>
+<td>Fixed $C000</td>
+<td>256 KiB</td>
+<td><code>oooooiiii</code></td>
+<td><code>oooooooo<span style="background:#FF6">1</span></code>
+</td></tr></tbody></table>
+<p>For all of these cases, the "o"s come from the <b>topmost</b> outer bank bits and the "i"s come from the <b>bottommost</b> inner bank bits.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$81:_Outer_bank"><span id=".2481:_Outer_bank"></span>$81: Outer bank</h3></div>
+<pre>7654 3210
+BBBB Bbbb
+++++-++++- Set outer PRG ROM bank
+</pre>
+<p>When the outer bank size is set greater than 32K, the least significant bits are ignored.
+</p><p>Bits 7 through 3 always control PRG ROM A22 through A18. Bits 2-0 control A17-A15 only when the outer bank size is small enough to require them.
+</p><p>Many implementations recognize only the lower 4 or 6 bits for two reasons: memory cost and the practical limit of 2 MiB PRG ROM in an <a href="../item/fileformat__ines.html" title="INES">iNES</a> ROM image.
+The PowerPak uses only the low 4 bits, as it has only 512 KiB of RAM for PRG ROM.
+And by the 2010s, 5-volt 8-bit parallel flash memories larger than 2Mx8 had become hard to find.
+An implementation supporting <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0 large ROMs</a> should <a href="../item/misc__oversize.html" title="Oversize">recognize all bits</a> for a maximum of 8 MiB.
+</p><p>One document about this mapper describes a register at $4444 with unknown purpose. The released hardware does not respond to this address.<sup id="cite_ref-everynes_1-0" class="reference"><a href="#cite_note-everynes-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Power_up_state">Power up state</h2></div>
+<p>At power on, the last 16 KiB of the ROM is mapped into $C000-$FFFF.
+The rest of the state is unspecified.
+The mapper state is unchanged on reset.
+</p><p><i>Non-normative:</i>
+Once a program boots, it may set reg $81 = $FF and reg $80 = $02 to get into oversize-BNROM mode in the last bank.
+</p><p><i>Non-normative:</i>
+If desired, games in a multicart can be patched with an appropriate reset stub to allow returning to the menu.
+The Action 53 build tool does this semi-automatically for NROM games.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Configurations">Configurations</h2></div>
+<dl><dt>NROM-128 (<a href="../item/mapper__nrom.html" class="mw-redirect" title="INES Mapper 000">#0</a>)</dt>
+<dd>Outer bank size 0, PRG mode 2 or 3, mirroring H or V, select $01</dd>
+<dt>NROM-256 (<a href="../item/mapper__nrom.html" class="mw-redirect" title="INES Mapper 000">#0</a>)</dt>
+<dd>Outer bank size 0, PRG mode 0, mirroring H or V, select $01</dd>
+<dt>CNROM (<a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 003">#3</a>)</dt>
+<dd>Outer bank size 0, PRG mode 0, mirroring H or V, select $00</dd>
+<dt>BNROM (<a href="../item/mapper__ines-mapper-034.html" title="INES Mapper 034">#34</a>)</dt>
+<dd>Outer bank size 1-3, PRG mode 0, mirroring H or V, select $01</dd>
+<dt>BNROM oversize (<a href="../item/mapper__ines-mapper-034.html" title="INES Mapper 034">#34</a> as emulated)</dt>
+<dd>Outer bank size 0, PRG mode 0, mirroring H or V, select $81, and modify bus-conflict-avoidance table for position within multicart</dd>
+<dt>UNROM (common) (<a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">#2</a>)</dt>
+<dd>Outer bank size 1-3, PRG mode 3, mirroring H or V, select $01</dd>
+<dt>UNROM (Crazy Climber and MGC 2011) (<a href="../item/mapper__ines-mapper-180.html" title="INES Mapper 180">#180</a>)</dt>
+<dd>Outer bank size 1-3, PRG mode 2, mirroring H or V, select $01</dd>
+<dt>AOROM (<a href="../item/mapper__axrom.html" class="mw-redirect" title="INES Mapper 007">#7</a>)</dt>
+<dd>Outer bank size 1-3, PRG mode 0, mirroring 1-screen, select $01</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Reference_implementations">Reference implementations</h2></div>
+<p>See <a href="../item/mapper__action-53-mapper-reference-implementations.html" title="Action 53 mapper/Reference implementations">Action 53 mapper/Reference implementations</a> for functions in Python and 6502 assembly language that calculate the bank number output to PRG ROM A20-A14 as described above. These may be used to verify emulator or hardware implementations.
+</p><p>Supported in the following emulators:
+</p>
+<ul><li>FCEUX (2.2.2; bugs prior to 2.3.0)</li>
+<li>Bizhawk <a rel="nofollow" class="external text" href="https://github.com/TASVideos/BizHawk/commit/c217768871617ba9d6343896a47123f7027e392d">c217768</a></li>
+<li>Nintendulator</li>
+<li>Mesen</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware_implementations"><span id="Verilog_Code">Hardware implementations</span></h2></div>
+<p>Two <a href="../item/mapper__action-53-mapper-verilog.html" title="Action 53 mapper/Verilog">implementations in Verilog</a> are designed for use on a CPLD.
+One has been tested on a PowerPak as <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=102718#p102718">MAP1C.MAP</a>.
+</p><p>The MiSTer FPGA computer includes an <a rel="nofollow" class="external text" href="https://github.com/Kitrinx/NES_MiSTer/blob/7d1a94b38817a1eede8bfbbb5bfbc7b76b823824/rtl/mappers/generic.sv#L958-L1164">implementation in SystemVerilog</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Implementation_notes">Implementation notes</h2></div>
+<p>Input pins: 2 power, 16 signal
+</p>
+<ul><li>Power and ground</li>
+<li>CPU D7, D5-D0 (D6 used only in 4-8 MB version)</li>
+<li>CPU A14-A12, /PRGSEL, M2, R/W</li>
+<li>PPU A12-A10</li></ul>
+<p>Output pins: 12 signal
+</p>
+<ul><li>CHR RAM A14-A13</li>
+<li>CIRAM A10</li>
+<li>PRG ROM A20-A14, /CE</li>
+<li>Optional PRG RAM enable ($6000-$7FFF)</li></ul>
+<p>A CPLD requires one macrocell per bit of state and one for each output pin controlled by a multiplexer, plus possibly a couple more for more complex operations.
+Depending on maximum PRG ROM size (512 KiB to 8 MiB), this mapper requires 18 to 22 bits of state and 7 multiplexed outputs, which fits comfortably in a 32- or 36-cell CPLD.
+</p>
+<ul><li>Register select: 2 bits</li>
+<li>Register $00: 2 bits (D4 is directed to register $80)</li>
+<li>Register $01: 4 bits (D4 is directed to register $80)</li>
+<li>Register $80: 6 bits</li>
+<li>Register $81: 4, 6, or 8 bits</li>
+<li>A17-A14: 4 multiplexed outputs</li>
+<li>CIRAM A10: 1 multiplexed output</li>
+<li>PRG ROM /CE: 1 multiplexed output</li>
+<li>PRG RAM /CE: 1 multiplexed output</li></ul>
+<p>After synthesizing a 2 MiB design and laying fitting within a XC9536XL CPLD, 27/36 Macrocells were consumed (75%).
+Additionally this design requires 25/34 available pins on the XC9536XL.
+</p><p>Adding WRAM control requires 2 Macrocells and 2 pins.
+</p><p>Lowering to 1 MB by shaving off PRG ROM A20 would save 1 Macrocell and 1 pin, if desired.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/misc__action-53-manual.html" title="Action 53 manual">Action 53 manual</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-everynes-1"><span class="mw-cite-backlink"><a href="#cite_ref-everynes_1-0">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://problemkaputt.de/everynes.htm#mapper28action53homebrewxin1">Everynes</a> mentions a $4444 write. The menu program's author has used writes to $4444 for debugging purposes, without any associated hardware functionality related to this mapper.</span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/pinobatch/action53">action53 github</a> - build tool to create multi-game ROM</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=215345#p215345">test28</a>, a comprehensive test ROM</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=101111#p101111">Forum post announcing reservation of #28</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=101970#p101970">Forum post announcing implementation in NESICIDE</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/misc__oversize.html">Oversize</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-180.html">INES Mapper 180</a></li>
+<li><a href="../item/mapper__action-53-mapper-reference-implementations.html">Action 53 mapper/Reference implementations</a></li>
+<li><a href="../item/mapper__action-53-mapper-verilog.html">Action 53 mapper/Verilog</a></li>
+<li><a href="../item/misc__action-53-manual.html">Action 53 manual</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__6-in-1-mmc3-cnrom-nrom.html">≪ 前: 6 in 1 (MMC3 + CNROM + NROM)</a></span><span><a href="../item/mapper__action-53-mapper-reference-implementations.html">次: Action 53 mapper/Reference implementations ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

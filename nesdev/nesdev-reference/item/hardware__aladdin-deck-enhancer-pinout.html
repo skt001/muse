@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aladdin deck enhancer pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Aladdin deck enhancer pinout</div>
+</header>
+<h1>Aladdin deck enhancer pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Aladdin_deck_enhancer_pinout">Aladdin deck enhancer pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-04-16T10:36:20Z（rev 21047）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Aladdin deck enhancer pinout</div>
+<h2>説明</h2>
+<pre>                 Deck | CART | Deck
+                       ------ 
+                NC    |01  36| -- +5V
+                NC    |02  35| &lt;- $C000.2 OR CPU A14
+$C000.3 OR CPU A14 -&gt; |03  34| &lt;- $C000.1 OR CPU A14
+                NC    |04  33| &lt;- ROM /OE
+                NC    |05  32| &lt;- ROM /CE
+            CPU A0 -&gt; |06  31| -&gt; CPU D0
+            CPU A1 -&gt; |07  30| -&gt; CPU D1
+            CPU A2 -&gt; |08  29| -&gt; CPU D2
+            CPU A3 -&gt; |09  28| -&gt; CPU D3
+            CPU A4 -&gt; |10  27| -&gt; CPU D4
+            CPU A5 -&gt; |11  26| -&gt; CPU D5
+            CPU A6 -&gt; |12  25| -&gt; CPU D6
+            CPU A7 -&gt; |13  24| -&gt; CPU D7
+            CPU A8 -&gt; |14  23| &lt;- $C000.0 OR CPU A14
+            CPU A9 -&gt; |15  22| &lt;- CPU A13
+           CPU A10 -&gt; |16  21| &lt;- CPU A12
+           CPU A11 -&gt; |17  20| &lt;- $8000.4
+               GND -- |18  19| &lt;- $8000.3
+                       ------ 
+               2x18 pin 0.1" edge connector
+</pre>
+<p>Notes:
+</p>
+<ul><li>Pins 01-18 are on the label side (01 = leftmost)</li>
+<li>ROM /OE is logically <tt>(not CPU R/W) or CPU /ROMSEL</tt></li>
+<li>ROM /CE is grounded in Aladdin Deck Enhancer 1.1 and driven by PIC16C54 in 2.0</li>
+<li>Single game cartridges wire ROM as: PRG A17 = $C000.3, PRG A16 = $C000.2, PRG A15 = $C000.1, PRG A14 = $C000.0</li>
+<li>Quattro cartridges wire ROM as: PRG A17 = $8000.3, PRG A16 = $8000.4, PRG A15 = $C000.1, PRG A14 = $C000.0</li>
+<li>All Aladdin Deck Enhancer games use vertical mirroring, as there is no mirroring control on this port</li></ul>
+<p>Source:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=19781&amp;p=273471#p273471">BBS - Aladdin Deck Enhancer / CCU_v2.00 CF30288 pinouts</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__8000m-pinout.html">≪ 前: 8000M pinout</a></span><span><a href="../item/hardware__bu3266-bu3270-pinout.html">次: BU3266 / BU3270 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

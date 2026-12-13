@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.ble_setup | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.ble_setup</div>
+</header>
+<h1>musegadget.ble_setup <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/ble_setup.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.ble_setup</div>
+<h2>説明</h2>
+<p>BLE setup commands: the protocol logic behind the GATT characteristics.</p>
+<p>Independent of BlueZ: a transport delivers reassembled writes and sends framed notifications. Messages are handled one at a time on a worker thread, in arrival order, and every send happens under one lock so encrypted record counters reach the phone in order.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SENSITIVE_ACTIONS</code></td><td><code>SENSITIVE_ACTIONS = frozenset({'provision', 'provision_v2', 'wifi_scan', 'ota', 'device.ota', 'unpair', 'set_wifi', 'set_auth'})</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PLAINTEXT_STATUSES</code></td><td><code>PLAINTEXT_STATUSES = frozenset({'error_encryption_required', 'error_pairing_invalid_hello', 'error_pairing_unavailable', 'error_pairing_decrypt'})</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DISCONNECT_AFTER_ERROR_S</code></td><td><code>DISCONNECT_AFTER_ERROR_S = 0.3</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Transport</code></td><td><code>class Transport(Protocol)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Network</code></td><td><code>class Network(Protocol)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Credentials</code></td><td><code>class Credentials</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>VM_ID_MAX</code></td><td><code>VM_ID_MAX = 64</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>preferred_vm</code></td><td><code>preferred_vmvalue: object -&gt; str</code></td><td><p>provision_v2's <code>preferred_vm_id</code> when it is a VM id, else "".</p>
+<p>A VM id is 1 to 64 printable ASCII characters with no spaces, as on the ESP32. It is only a hint, so anything else is dropped rather than refusing the setup.</p></td></tr>
+<tr><td>クラス</td><td><code>ProvisionFailed</code></td><td><code>class ProvisionFailed(Exception)</code></td><td><p>Setup could not finish; <code>status</code> is what the app is told.</p></td></tr>
+<tr><td>クラス</td><td><code>SetupController</code></td><td><code>class SetupController</code></td><td><p>Handles one BLE setup client at a time.</p>
+<p><code>provision</code> runs on its own thread with the saved credentials. It must verify them and persist them through <code>commit</code> (which runs under the pairing lock), raising :class:<code>ProvisionFailed</code> on failure.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__ble_server.html">≪ 前: musegadget.ble_server</a></span><span><a href="../item/musegadget__cli.html">次: musegadget.cli ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

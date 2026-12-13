@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sizes and bitrates | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Sizes and bitrates</div>
+</header>
+<h1>Sizes and bitrates <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Sizes and bitrates</div>
+<h2>説明</h2>
+<p><strong>ESP32-S3</strong> (Waveshare S3 1.75C, 240 MHz, octal PSRAM, the decoder from cache): 232 px, shown two times upscaled. A Galaxy S22 a few metres from the board on the same access point, x264, the xiph 4CIF soccer and crew clips looped through the camera path (<code>tools/livebench</code>, 20 s each, fixed bitrate). PSNR is what the panel shows inside the circle, a skipped frame counting as the one before it still on screen:</p>
+<table><thead><tr><th>kb/s</th><th>decode, ms</th><th>frames skipped</th><th>frame in to shown, median</th><th>PSNR soccer / crew</th></tr></thead><tbody><tr><td>600</td><td>21-23</td><td>0-4 of 600</td><td>59-66 ms</td><td>34.0 / 34.8 dB</td></tr><tr><td>800</td><td>24-25</td><td>3</td><td>66-71 ms</td><td>33.6 / 35.8 dB</td></tr><tr><td>1000</td><td>25-27</td><td>0-10</td><td>69-77 ms</td><td>35.2 / 35.9 dB</td></tr><tr><td>1500</td><td>31-33</td><td>13-31</td><td>99-144 ms</td><td>33.1 / 34.3 dB</td></tr><tr><td>2000</td><td>34-37</td><td>58-82</td><td>163-181 ms</td><td>28.2 / 31.3 dB</td></tr></tbody></table>
+<p>So the S3 suggests 1000 kb/s: about 1 dB over 600 at 30 fps; past that the decoder falls behind, frames are skipped and the latency climbs. The camera itself, adaptive bitrate, settles at 1000-1150 kb/s, 28-30 fps, 155 ms from the sensor to the panel (90 of them in the phone's camera and encoder, 60 on the link and the board). The decode task takes 75-80% of the first core and the panel's sends about 25% of the second. With BLE advertising beside the stream (before the radio hold above), the same 1000 kb/s run showed 22-26 fps with 110-140 ms on the link, and the camera's adaptive bitrate fell to its 200 kb/s floor.</p>
+<p><strong>ESP-Mosaico</strong> (ESP32-S31; build <code>MUSE_VIDEO=1 tools/muse/board.sh build mosaico</code>, <code>esp32/devices/README.md</code>): one decoder can't keep 480 px at 30 fps (QEMU instruction counts: 10.3 M instructions a frame at 600 kb/s, 12-13 M at the 95th percentile), so the picture goes as two bands, each its own 480 px wide H.264 stream from its own x264 at a share of the bitrate. With 60/40 bands both decode in 22-24 ms. Panel PSNR (RGB, against the 480 px source; crew / soccer, 150 frames, 30 fps):</p>
+<table><thead><tr><th>picture</th><th>400 kb/s</th><th>500 kb/s</th><th>600 kb/s</th></tr></thead><tbody><tr><td>480, one stream</td><td>28.3 / 29.3</td><td>29.0 / 30.1</td><td>29.5 / 30.7</td></tr><tr><td>480, two bands</td><td>28.1 / 29.2</td><td>28.8 / 30.0</td><td>29.3 / 30.5</td></tr><tr><td>400, scaled 1.2x</td><td></td><td></td><td>29.6 / 30.3</td></tr><tr><td>320, 3/2</td><td></td><td></td><td>29.6 / 30.0</td></tr><tr><td>240, 2x</td><td></td><td></td><td>29.0 / 29.0</td></tr></tbody></table>
+<p>At 600 kb/s 480 px matches 320-400 px on the crowd scene and beats them on fast motion, and beats 240 px by 0.5-1.6 dB; at 750 kb/s it gains about another 1 dB (crew 32.6 -&gt; 33.6, soccer 33.0 -&gt; 34.0). Bands cost 0.13-0.2 dB. Over Wi-Fi the S31 suggests 1000 kb/s at 480 px, a little over what it decoded in time over BLE (750 kb/s in 24 ms); not yet measured over Wi-Fi.</p>
+<p><strong>Decoder-friendly motion vectors.</strong> Most of what's left is motion compensation, and the positions with both components fractional cost the most (6-tap filters both ways). Muse Gadgets Test's x264 can keep its motion search off them (<code>mv-cheap=2</code>, added to x264 at build time by <code>../android/musegadgetstest/jni/x264_mvcheap.py</code>; on by default past 240 px): 25% fewer decode instructions (10.3 -&gt; 7.8 M at 480 px, 600 kb/s) for 0.18-0.23 dB.</p>
+<p><strong>Motion compensation on the S31's SIMD</strong> (<code>CONFIG_MUSE_VIDEO_SIMD_MC</code>, off by default): correct (it passes its first-use check on the board) but slower than the C there, 40 ms a 480 px frame in two bands against 28, so experimental.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__vp8.html">≪ 前: VP8</a></span><span><a href="../item/video__checking-a-change.html">次: Checking a change ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

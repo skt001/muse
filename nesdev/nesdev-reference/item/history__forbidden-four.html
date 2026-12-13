@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forbidden Four | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/history.html">歴史・用語</a> ／ Forbidden Four</div>
+</header>
+<h1>Forbidden Four <span class="tag">[歴史・用語]</span></h1>
+<div class="meta"><strong>分類:</strong> 歴史・用語<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Forbidden_Four">Forbidden Four</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-11-14T08:52:03Z（rev 23269）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Homebrew">Category:Homebrew</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Forbidden Four</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:ForbiddenFour.png">File:ForbiddenFour.png</a>] Screenshot of menu</p>
+<p><b>Double Crossing: The Forbidden Four</b> is a multicart engine based on <i>The Legend of Zelda</i> and designed to accommodate the four hardest-to-obtain NES games in the first-generation <i><a href="https://en.wikipedia.org/wiki/Animal_Crossing_(video_game)" class="extiw" title="wikipedia:Animal Crossing (video game)">Animal Crossing</a></i> games.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Background">Background</h2></div>
+<p><i>Animal Crossing</i>, a social simulator for Nintendo GameCube, included NES consoles with built-in games as collectible furniture items. The player could play these games through <i>AC'</i>s built-in emulator. There were several ways to receive games:
+</p>
+<ul><li>Common games
+<ul><li>Buy them from Tom Nook or Redd when he has them in stock</li>
+<li>Enter a "universal code" created with a code generator in Tom Nook's store</li></ul></li>
+<li>Uncommon games
+<ul><li>A neighbor announces on the bulletin board that he has buried one of these in some part of town; use a shovel, find the star mark denoting a buried item, and dig it up</li>
+<li>Enter a "universal code" created with a code generator in Tom Nook's store</li></ul></li>
+<li>Rare games*
+<ul><li>Enter a code in the letter and send it to a neighbor</li>
+<li>Connect a Game Boy Advance system and do a particular trading sequence on the island</li>
+<li>Enter a trade code, given to a specific player name in a specific town name, in Tom Nook's store as the right player in the right town (most commonly for <i><a href="../item/mapper__mmc2.html" title="MMC2">Punch-Out!!</a></i>)</li>
+<li>Enter a "universal code" created with a code generator in Tom Nook's store</li></ul></li>
+<li>Forbidden games
+<ul><li>Receive one of these games at a Nintendo trade show</li>
+<li>Scan a particular e-Reader card (for Mario Bros and Ice Climber)</li>
+<li>Use Action Replay to change the ID number of a furni in your inventory</li></ul></li></ul>
+<p>The forbidden games are <i>Mario Bros.</i>, <i>Ice Climber</i>, <i>Super Mario Bros.</i>, and <i>The Legend of Zelda</i>.
+The code for Tom Nook's store is specifically designed to reject universal codes that refer to the ID numbers of these games. These games are also completely missing from <i>Dōbutsu no Mori e+</i>, an upgraded version of the Japanese GameCube release.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p><i>Animal Crossing: Wild World</i> didn't have NES games because it was too soon after the release of Famicom Mini/Classic NES Series on GBA. Later games on Nintendo platforms (<i>City Folk</i> and <i>New Leaf</i>) didn't have NES games because they would compete with Virtual Console games from Wii Shop Channel/Nintendo eShop. <i>Pocket Camp</i> runs on hardware whose input device differs too much from that of the NES. NES furniture items would finally return (along with the addition of other Nintendo consoles) in the version 3.0 update for <i>New Horizons</i>, though playing them requires an active Nintendo Switch Online subscription.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p><p>* None of them from <a href="../item/misc__rare.html" title="Rare">the developer of <i>Battletoads</i></a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Instructions">Instructions</h2></div>
+<ol><li>Install 7-Zip. (Windows version on 7-Zip.org; under Ubuntu, <code>sudo apt-get install p7zip</code> to add .7z support to the File Roller archive manager.)</li>
+<li>Download and unpack <a rel="nofollow" class="external text" href="http://pics.pineight.com/nes/ForbiddenFour.7z">Forbidden Four</a>.</li>
+<li>Put two <a href="../item/mapper__nrom.html" title="NROM">NROM</a>-128 games in <a href="../item/fileformat__ines.html" title="INES">iNES</a> format named "bros.nes" and "ice.nes" (not included) in the same folder as "menu.nes".</li>
+<li>Put one NROM-256 game named "smb1.nes" (not included) in the same folder.</li>
+<li>(Optional) Use a nametable editor to edit the names of the games in dxinglogo.nam and use CC65 to recompile the menu binary.</li>
+<li>Put The <i>Legend of Zelda</i> (or possibly other select games) named "loz.nes" in the same folder.</li>
+<li>(On systems other than Windows) Recompile the ROM builder 'buildf4'.</li>
+<li>Run "Build Multicart.bat", or on systems other than Windows, run tools/buildf4.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="How_it_works">How it works</h2></div>
+<p>Forbidden Four is a multicart engine that can take any four NES ROMs that fit the following criteria:
+</p>
+<ul><li>Any NROM-128 game, called "Bros"</li>
+<li>A second NROM-128 game, called "Ice"</li>
+<li>Any NROM-256 game, called "SMB1"</li>
+<li>The <i>Legend of Zelda</i>, called "LoZ", or any other 1 Mbit <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SNROM">SNROM</a> game with the same init code</li></ul>
+<p>Two further restrictions: The NROM code must not write to ROM $8000-$9FFF or $E000-$FFFF, as this will trigger an unexpected bankswitch on the <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> and probably crash the game.  The NROM-128 games also must not depend on values read from the ROM <a href="../item/ppu__mirroring.html" title="Mirroring">mirror</a> at $8000-$BFFF because this ROM mirror does not exist in the multicart.
+</p><p>This SNROM has 256 KiB of PRG ROM, 8 KiB of CHR RAM, and 8 KiB of battery-backed PRG RAM.  The ROM of any MMC1 based game is divided into 16 KiB banks.  There are sixteen such banks in Forbidden Four:
+</p>
+<pre> 0  LoZ PRG 0
+ 1  LoZ PRG 1
+ 2  LoZ PRG 2
+ 3  LoZ PRG 3
+ 4  LoZ PRG 4
+ 5  LoZ PRG 5
+ 6  LoZ PRG 6
+ 7  LoZ PRG 7
+ 8  SMB1 PRG 0
+ 9  SMB1 PRG 1
+10  Bros CHR and SMB1 CHR
+11  Bros PRG
+12  Ice CHR and menu CHR
+13  Ice PRG
+14  Menu PRG
+15  LoZ PRG 7 (duplicate for vectors)
+</pre>
+<p>The last bank of LoZ PRG is duplicated because the game expects to find it in both bank 7 and the MMC1's fixed bank.
+</p><p>The first 256 bytes of Menu contain
+</p>
+<ol><li>a jump table with four entries,</li>
+<li>code to copy a CHR RAM loader and a jump table manager into RAM at $0300, and</li>
+<li>the CHR RAM loader and jump table manager.</li></ol>
+<p>The four entries in the jump table specify which CHR page to load, which PRG page to load, how to set up the memory mapping and the mirroring, and where to put the program counter.
+</p><p>From the mapper init code of LoZ:
+</p>
+<pre>setMMC1CTRL = $FF98
+setMMC1PRG = $FFAC
+$FF76:A9 0F     LDA #$0F
+$FF78:20 98 FF  JSR setMMC1CTRL
+; Omitted code: set CHR bank to 0
+$FF90:A9 07     LDA #$07
+$FF92:20 AC FF  JSR setMMC1PRG
+$FF95:4C 40 E4  JMP $E440
+</pre>
+<p>So in order to intercept Zelda's boot sequence, we need to change the start bank and start address to point to our boot sequence at $8020, and make sure it ends up at ctrl=$0F bank=$07 PC=$E440 by the time Zelda starts.
+</p>
+<pre>$FF91: 0E
+$FF96: 20
+$FF97: 80
+</pre>
+<p>This passes control to the first 256 bytes of Menu, which sets up CPU RAM and starts the menu using a mechanism similar to the jump table.  This is done because the first 256 bytes of Menu are designed to run from $8000-$80FF, so that LoZ can pass control to it, while the rest of Menu runs from $C100-$FFFF, so that it can take over the vertical blank NMI for display timing.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Further_developments">Further developments</h2></div>
+<p>If you are building this on top of an SNROM base game other than LoZ, you will need to change the addresses a bit in buildf4.c and then use GCC to rebuild buildf4.exe.
+If you have a patch to buildf4.c to support hooking other 1 Mbit SNROM games' init code, <a href="https://www.nesdev.org/w/index.php?title=Talk:Forbidden_Four&amp;action=edit&amp;redlink=1" class="new" title="Talk:Forbidden Four (page does not exist)">talk</a> about it.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage_in_Animal_Crossing">Usage in <i>Animal Crossing</i></h2></div>
+<p><i>AC</i> contains a blank NES/<a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="Disk System">Disk System</a> furniture item that can be obtained through rare events (or more commonly with cheats), which seemingly does not function when interacted with. However, it was discovered several years after release that it attempts to load formatted NES ROMs or <a href="../item/fileformat__qd.html" title="QD">QD</a> images from the same memory card as town/save data.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> It is possible to encode games such as Forbidden Four into the required format, insert the data into a memory card, and have it loaded by the blank NES item in-game.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>
+</p><p>The original Nintendo 64 release of <i>Dōbutsu no Mori</i> was also discovered to contain a similar feature using bankswitched controller paks (used officially for a limited giveaway of <i>Ice Climber</i>), making game injections also possible in this version.<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_Links">External Links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=3087">Project thread</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">"<a rel="nofollow" class="external text" href="https://nookipedia.com/wiki/Forbidden_Four">Forbidden Four</a>" on Nookipedia</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://youtu.be/7nODHyw3lgs&amp;t=580">"Animal Crossing: New Horizons – Nintendo Switch 2 Edition &amp; Free Update – Announcement Trailer" by Nintendo of America</a> (12 minutes) - "Nintendo crossover items" timestamped at 9:40.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text">"<a rel="nofollow" class="external text" href="https://nookipedia.com/wiki/Item:NES_(Animal_Crossing)">NES (Animal Crossing)</a>" on Nookipedia</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://youtu.be/2w0U_evVEd4">"Injecting NES / Famicom Disk System Games into Animal Crossing" by Hunter R.</a> (11 minutes)</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://youtu.be/rZZsNrOC4Bo">"Forbidden Four multicart &amp; AccuracyCoin in Dōbutsu no Mori e+" by TakuikaNinja</a> (7 minutes)</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://hunter-r.com/posts/ice-climber-pak/">Replicating Nintendo's Ice Climber Controller Pak for Doubutsu no Mori (N64)</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/history.html">分類ページ: 歴史・用語</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+<li><a href="../item/misc__rare.html">Rare</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/fileformat__qd.html">QD</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/history__accuracy.html">≪ 前: Accuracy</a></span><span><a href="../item/history__glossary.html">次: Glossary ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

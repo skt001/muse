@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 236 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 236</div>
+</header>
+<h1>INES Mapper 236 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_236">INES Mapper 236</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-12-05T14:11:07Z（rev 18875）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 236</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 236</b> denotes the Realtec <b>8031</b> and <b>8155</b> circuit boards, used for a number of multicarts with 128 KiB PRG-ROM and 64 KiB CHR-ROM:
+</p>
+<ul><li><i>35-in-1 (HM5511)</i></li>
+<li><i>56-in-1 (NT-009)</i></li>
+<li><i>68-in-1 (HM5511)</i></li>
+<li><i>70-in-1</i></li></ul>
+<p>The Realtec <b>8099</b> PCB has twice the ROM size:
+</p>
+<ul><li><i>智慧大全 12-in-1</i></li></ul>
+<p>A variant of this circuit board (Realtec <b>8106</b> PCB) with 512 KiB PRG-ROM and 8 KiB of unbanked CHR-RAM <a rel="nofollow" class="external text" href="https://github.com/SourMesen/Mesen/blob/master/Core/Bmc70in1.h">is emulated under the same mapper number</a>:
+</p>
+<ul><li><i>800-in-1</i></li></ul>
+<p>Due to the presence of four solder pads that select one of sixteen displayed game counts, the same ROM is bound to exist with different cartridge codes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Lower_Address_Latch_($8000-$BFFF,_write)"><span id="Lower_Address_Latch_.28.248000-.24BFFF.2C_write.29"></span>Lower Address Latch ($8000-$BFFF, write)</h2></div>
+<pre>Mask: $C000
+
+Variant with CHR-ROM:
+A~FEDC BA98 7654 3210
+  -------------------
+  10.. .... ..M. CCCC
+              |  ++++- CHR A16..A13
+              +------- Nametable mirroring
+                        0: Vertical
+                        1: Horizontal
+
+Variant with CHR-RAM:
+A~FEDC BA98 7654 3210
+  -------------------
+  10.. .... ..M. .PPP
+              |   +++- PRG A19..A17
+              +------- Nametable mirroring
+                        0: Vertical
+                        1: Horizontal
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Upper_Address_Latch_($C000-$FFFF,_write)"><span id="Upper_Address_Latch_.28.24C000-.24FFFF.2C_write.29"></span>Upper Address Latch ($C000-$FFFF, write)</h2></div>
+<pre>Mask: $C000
+
+Variant with CHR-ROM:
+A~FEDC BA98 7654 3210
+  -------------------
+  11.. .... ..SS PPPP
+              || ++++- PRG A17..A14
+              ++------ PRG Mode
+                        0: UNROM (PRG A14..16=111 when CPU A14=1)
+                        1: Read Solder Pad (like SS=0, plus
+                           PRG A0..A3=solder pad value)
+                        2: NROM-256 (PRG A14=CPU A14)
+                        3: NROM-128
+
+Variant with CHR-RAM:
+A~FEDC BA98 7654 3210
+  -------------------
+  11.. .... ..SS .PPP
+              ||  +++- PRG A16..A14
+              ++------ PRG Mode
+                        0: UNROM (PRG A14..16=111 when CPU A14=1)
+                        1: Read Solder Pad (like SS=0, plus
+                           PRG A0..A3=solder pad value)
+                        2: NROM-256 (PRG A14=CPU A14)
+                        3: NROM-128
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-235.html">≪ 前: INES Mapper 235</a></span><span><a href="../item/mapper__ines-mapper-237.html">次: INES Mapper 237 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

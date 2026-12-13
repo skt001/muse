@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPSM audio | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ EPSM audio</div>
+</header>
+<h1>EPSM audio <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/EPSM_audio">EPSM audio</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-20T11:59:29Z（rev 24697）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">EPSM audio</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">Expansion Port Sound Module (EPSM)</a></b> consists of a <a href="https://en.wikipedia.org/wiki/Yamaha_OPN#OPN3" class="extiw" title="wikipedia:Yamaha OPN">Yamaha YMF288 (OPN3-L)</a>, which is a low-power CMOS variant of <a href="https://en.wikipedia.org/wiki/Yamaha_YM2608" class="extiw" title="wikipedia:Yamaha YM2608">Yamaha YM2608 (OPNA)</a> that removes the ADPCM unit, CSM functionality, configuable clock divider and GPIO pins. It generates six 4-OP FM channels, three <a href="https://en.wikipedia.org/wiki/General_Instrument_AY-3-8910#Variants" class="extiw" title="wikipedia:General Instrument AY-3-8910">SSG</a> channels and synthesized rhythm channels (often called "Drum Kit"), clocked at <b>8 MHz</b> master clock.
+</p>
+<table class="metadata plainlinks mbox mbox-caution" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> This page is in <b>work-in-progress</b> state. </td>
+</tr>
+</tbody></table>
+<p><br>
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<dl><dd><i>This page focuses on describing the internal registers with operations and the register access method described below is based on <a href="../item/misc__expansion-port-sound-module.html#Mapper-specific_access" title="Expansion Port Sound Module">mapper-specific access</a>. For the other accessing method, see <a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">Expansion Port Sound Module</a>.</i></dd></dl>
+<p><b>TODO</b>: better explaination for the accessing method.
+</p><p><span id="addrReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Register_Select_($401C_/_$401E,_write)"><span id="Register_Select_.28.24401C_.2F_.24401E.2C_write.29"></span>Register Select ($401C / $401E, write)</h2></div>
+<pre>7  bit  0
+---- ----
+AAAA AAAA
+|||| ||||
+++++-++++- Internal register index
+</pre>
+<p>This latch specifies the internal register for use with <a href="#dataReg">$401D/$401F</a>.
+</p><p>Each banks has independent address latches.
+</p>
+<ul><li>$401C: Bank A address latch</li>
+<li>$401E: Bank B address latch</li></ul>
+<p><span id="dataReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Data_Write_($401D_/_$401F,_write)"><span id="Data_Write_.28.24401D_.2F_.24401F.2C_write.29"></span>Data Write ($401D / $401F, write)</h2></div>
+<pre>7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- Write to the internal register selected by the address latch
+</pre>
+<ul><li>$401D: Bank A data port</li>
+<li>$401F: Bank B data port</li></ul>
+<p><span id="intReg"></span>
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Internal_Registers">Internal Registers</h1></div>
+<p>The YMF288 provides 235 registers split across two "banks", called "bank A" and "bank B". Bank A has registers for the first three <a href="#fmReg">FM channels</a>, <a href="#ssgReg">SSG registers</a>, <a href="#rhythmReg">Rhythm unit registers</a> and the <a href="#controlReg">global control registers</a>, and bank B contains registers for the last three <a href="#fmReg">FM channels</a>.
+</p><p>All register accesses <i>including <a href="#addrReg">latching address</a></i> requires up to 4 M2 cycles to finish their internal operations (some of registers have even longer cycles and noted, see below). Until then, no operations should be performed.
+</p><p><span id="ssgReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="SSG_Registers_(Bank_A_$00-$0D)"><span id="SSG_Registers_.28Bank_A_.2400-.240D.29"></span>SSG Registers (Bank A $00-$0D)</h2></div>
+<p><b>SSG (Software-controlled Sound Generator)</b> consists of three square-wave generators, and one noise generator. By manipulating these 14 registers to control the frequency, envelope, and level of the output waveforms, it is possible to produce three square-wave tones and one noise tone simultaneously.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$00</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel A Period LSB
+</td></tr>
+<tr>
+<td>$01</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel A Period MSB
+</td></tr>
+<tr>
+<td>$02</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel B Period LSB
+</td></tr>
+<tr>
+<td>$03</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel B Period MSB
+</td></tr>
+<tr>
+<td>$04</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel C Period LSB
+</td></tr>
+<tr>
+<td>$05</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel C Period MSB
+</td></tr>
+<tr>
+<td>$06</td>
+<td><tt>---P PPPP</tt></td>
+<td>Noise Period
+</td></tr>
+<tr>
+<td>$07</td>
+<td><tt>--CB Acba</tt></td>
+<td>Noise Disable on Channels <b>C</b>/<b>B</b>/<b>A</b>, Tone Disable on Channels <b>c</b>/<b>b</b>/<b>a</b>
+</td></tr>
+<tr>
+<td>$08</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel A Envelope Enable (<b>E</b>), Volume (<b>V</b>)
+</td></tr>
+<tr>
+<td>$09</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel B Envelope Enable [<b>E</b>), Volume (<b>V</b>)
+</td></tr>
+<tr>
+<td>$0A</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel C Envelope Enable [<b>E</b>), Volume (<b>V</b>)
+</td></tr>
+<tr>
+<td>$0B</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Envelope Rate Period LSB
+</td></tr>
+<tr>
+<td>$0C</td>
+<td><tt>HHHH HHHH</tt></td>
+<td>Envelope Rate Period MSB
+</td></tr>
+<tr>
+<td>$0D</td>
+<td><tt>---- CAaH</tt></td>
+<td>Envelope Reset and Shape: Continue (<b>C</b>), Attack (<b>A</b>), Alternate (<b>a</b>), Hold (<b>H</b>)
+</td></tr></tbody></table>
+<p>For the description of internal operations, see <a href="../item/apu__sunsoft-5b-audio.html#Sound" title="Sunsoft 5B audio">Sunsoft 5B audio</a>. Note that the master clock rate of EPSM's SSG unit is effectively <b>4 MHz</b> when compared to the <a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">M2 clock rate</a> used in Sunsoft 5B (and thus the same period will sound 14 semitones higher on EPSM than 5B).
+</p><p><span id="rhythmReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Rhythm_Unit_Registers_(Bank_A_$10-$1D)"><span id="Rhythm_Unit_Registers_.28Bank_A_.2410-.241D.29"></span>Rhythm Unit Registers (Bank A $10-$1D)</h2></div>
+<p>The rhythm unit (aka "drum kit") consists of 6 independent hardfixed ADPCM channels. Each channels has unique sample that cannot be changed, for Kick, Snare, Top-cymbals, Hi-hat, Tom and Rim-shot.
+</p><p>These ADPCM channels can pronounce tones of the rhythm musical instruments that the sound making is difficult with easy software in the FM sound source. Moreover, the rhythm tone can comparatively sample easily because of the attenuation sound by a little memory, and secure the envelope from the generation of the sound to the disappearance naturally.
+</p><p>Each tone can individually set the level, the accent processing to say nothing of the balance adjustments of each musical instrument can be freely done. The control registers of the rhythm unit is composed of $10-$1D
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$10</td>
+<td><tt>D.RT HTSK</tt></td>
+<td>Dump (<b>D</b>),<br>Rim-shot (<b>R</b>), Tom (<b>T</b>), Hi-hat (<b>H</b>), Top-cymbals (<b>T</b>), Snare (<b>S</b>), Kick (<b>K</b>)<br><br>Note: Writing to this register requires 41 M2 cycles to finish its internal operation. Program should not perform write operation for anything until then.
+</td></tr>
+<tr>
+<td>$11</td>
+<td><tt>..TT TTTT</tt></td>
+<td>Rhythm Unit Master Total Level
+</td></tr>
+<tr>
+<td>$18</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Kick <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr>
+<tr>
+<td>$19</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Snare <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr>
+<tr>
+<td>$1A</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Top-cymbals <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr>
+<tr>
+<td>$1B</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Hi-hat <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr>
+<tr>
+<td>$1C</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Tom <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr>
+<tr>
+<td>$1D</td>
+<td><tt>LR.T TTTT</tt></td>
+<td>Rim-shot <b>L</b>eft/<b>R</b>ight Channel Enable, Total Level (<b>T</b>)
+</td></tr></tbody></table>
+<p><span id="controlReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Global_Control_(Bank_A_$20-$29)"><span id="Global_Control_.28Bank_A_.2420-.2429.29"></span>Global Control (Bank A $20-$29)</h2></div>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$20</td>
+<td><tt>.... ..NS</tt></td>
+<td>"New" Mode (<b>N</b>): 0 = YM2608B Compatibility Mode, 1 = YMF288 Mode<br>Standby Mode (<b>S</b>)<br><br>Note 1: Standby mode is only available in "new" mode.<br>Note 2: <big>DO <b>NOT</b> ENABLE STANDBY MODE BIT</big> in 2026 or earlier EPSM revisions. Due to hardware design error, this can short a circuit of one pin.
+</td></tr>
+<tr>
+<td>$21</td>
+<td><tt>???? ????</tt></td>
+<td><span style="color: gray;"><i>LSI Test Register</i></span>
+</td></tr>
+<tr>
+<td>$22</td>
+<td><tt>.... EFFF</tt></td>
+<td><a href="#lfo">LFO</a> Enable (<b>E</b>),<br><a href="#lfo">LFO</a> Oscillation Frequency (<b>F</b>):
+<table class="wikitable">
+
+<tbody><tr>
+<th>Value</th>
+<th>LFO Speed (Hz)
+</th></tr>
+<tr>
+<td>0</td>
+<td>3.98
+</td></tr>
+<tr>
+<td>1</td>
+<td>5.56
+</td></tr>
+<tr>
+<td>2</td>
+<td>6.02
+</td></tr>
+<tr>
+<td>3</td>
+<td>6.37
+</td></tr>
+<tr>
+<td>4</td>
+<td>6.88
+</td></tr>
+<tr>
+<td>5</td>
+<td>9.63
+</td></tr>
+<tr>
+<td>6</td>
+<td>48.1
+</td></tr>
+<tr>
+<td>7</td>
+<td>72.2
+</td></tr></tbody></table>
+</td></tr>
+<tr>
+<td>$24</td>
+<td><tt>LLLL LLLL</tt></td>
+<td><a href="#timer">Timer-A</a> Counter Reload Value LSB
+<ul><li>Interval Period = 72 * (1024 - NA) / f<sub>CLK</sub>
+<ul><li>NA: 10-bit Timer A Counter Value</li>
+<li>f<sub>CLK</sub>: YMF288 master clock (<b>8 MHz</b> in <a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">EPSM</a>)</li></ul></li></ul>
+</td></tr>
+<tr>
+<td>$25</td>
+<td><tt>.... ..HH</tt></td>
+<td><a href="#timer">Timer-A</a> Counter Reload Value MSB
+</td></tr>
+<tr>
+<td>$26</td>
+<td><tt>CCCC CCCC</tt></td>
+<td><a href="#timer">Timer-B</a> Counter Reload Value
+<ul><li>Interval Period = 1152 * (256 - NB) / f<sub>CLK</sub>
+<ul><li>NB: 8-bit Timer B Counter Value</li>
+<li>f<sub>CLK</sub>: YMF288 master clock (<b>8 MHz</b> in <a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">EPSM</a>)</li></ul></li></ul>
+</td></tr>
+<tr>
+<td>$27</td>
+<td><tt>.3cC eElL</tt></td>
+<td><a href="#3CH">3CH</a> Mode (<b>3</b>)<br><a href="#timer">Timer-A/B</a> Reset (<b>c</b>/<b>C</b>): Clear the timer overflow flag if this bit is written set<br><a href="#timer">Timer-A/B</a> Enable (<b>e</b>/<b>E</b>): 1 = Set timer overflow flag when timer overflows, 0 = Timer overflow flag unchanged when timer overflows<br><a href="#timer">Timer-A/B</a> Load (<b>l</b>/<b>L</b>): 1 = Reload timer and enable counting, 0 = Disable counting
+</td></tr>
+<tr>
+<td>$28</td>
+<td><tt>4321 .CCC</tt></td>
+<td><a href="#operators">Operator</a> <b>1</b>/<b>2</b>/<b>3</b>/<b>4</b> Key On / Off<br>Target Channel (<b>C</b>): 0-2 = FM1-FM3, 4-6 = FM4-FM6<br><br>Note: Writing to register this register requires 43 M2 cycles to finish its internal operation. Program should not perform write operation for anything until then.
+</td></tr>
+<tr>
+<td>$29</td>
+<td><tt>S... ..BA</tt></td>
+<td>Enable FM4-FM6 (<b>S</b>): 0 = YM2203 Compatibility Mode, 1 = YM2608 Mode<br>Allow <a href="../item/misc__irq.html" title="IRQ">IRQ</a> Generation from <a href="#timer">Timer</a>-<b>A</b>/<b>B</b> Overflow Flag
+</td></tr>
+<tr>
+<td>$2A</td>
+<td><tt>???? ????</tt></td>
+<td><span style="color: gray;"><i>LSI Test Register</i></span>
+</td></tr>
+<tr>
+<td>$2B</td>
+<td><tt>???? ????</tt></td>
+<td><span style="color: gray;"><i>LSI Test Register</i></span>
+</td></tr>
+<tr>
+<td>$2C</td>
+<td><tt>???? ????</tt></td>
+<td><span style="color: gray;"><i>LSI Test Register</i></span>
+</td></tr></tbody></table>
+<p><span id="fmReg"></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="FM_Channels_(Bank_A/B_$30-$B6)"><span id="FM_Channels_.28Bank_A.2FB_.2430-.24B6.29"></span>FM Channels (Bank A/B $30-$B6)</h2></div>
+<p>The registers for six <a href="#operators">4-OP</a> FM channels are split into the two banks; bank A controls FM1-FM3 and bank B controls FM4-FM6. Each of the FM channels contains 4 <a href="#operators">operators</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Channels_(Bank_A/B_$A0-$B6)"><span id="Channels_.28Bank_A.2FB_.24A0-.24B6.29"></span>Channels (Bank A/B $A0-$B6)</h3></div>
+<p>The lowest two bits of the register address bit selects between the three FM channels within the bank, where 0 means FM1/FM4, 1 means FM2/FM5 and 2 for FM3/FM6. Table below describes registers for the first channel of the bank.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$A0</td>
+<td><tt>LLLL LLLL</tt></td>
+<td><a href="#F-Number_and_Block">F-Number</a> LSB
+</td></tr>
+<tr>
+<td>$A4</td>
+<td><tt>..BB BHHH</tt></td>
+<td><a href="#F-Number_and_Block">Block</a> (<b>B</b>), <a href="#F-Number_and_Block">F-Number</a> MSB (<b>H</b>)<br><br>Note: <b>Write is not registered</b> and latched temporary until $A0 is written too.
+</td></tr>
+<tr>
+<td>$B0</td>
+<td><tt>..FF FCCC</tt></td>
+<td>Self-Feedback Amount (<b>F</b>):
+<table class="wikitable">
+
+<tbody><tr>
+<th>Value</th>
+<th>Modulation Level
+</th></tr>
+<tr>
+<td>0</td>
+<td><span style="color: gray;"><i>Off</i></span>
+</td></tr>
+<tr>
+<td>1</td>
+<td>π / 16
+</td></tr>
+<tr>
+<td>2</td>
+<td>π / 8
+</td></tr>
+<tr>
+<td>3</td>
+<td>π / 4
+</td></tr>
+<tr>
+<td>4</td>
+<td>π / 2
+</td></tr>
+<tr>
+<td>5</td>
+<td>π
+</td></tr>
+<tr>
+<td>6</td>
+<td>2 * π
+</td></tr>
+<tr>
+<td>7</td>
+<td>4 * π
+</td></tr></tbody></table>
+Operator Connection Algorithm (<b>A</b>):<pre>0:                          1:                          2:                          3:                          
++-----+                     +-----+                      +-----+                    +-----+                     
+|     |                     |     |                      |     |                    |     |                     
++-[1]-+-[2]-[3]-[4]-- OUT   +-[1]-+-+-[3]-[4]-- OUT      +-[1]-+-+                  +-[1]-+-[2]-+               
+   M     M   M   C             M    |  M   C                M    +-[4]-- OUT           M     M  +-[4]-- OUT     
+                              [2]---+                   [2]-[3]--+  C                       [3]-+  C            
+                               M                         M   M                               M                  
+
+4:                          5:                          6:                          7:
++-----+                     +-----+ +-[2]-+                +--+                        +--+
+|     |                     |     | |  C  |                |  |                        |  |  C   C   C
++-[1]-+-[2]-+               +-[1]-+-+-[3]-+-- OUT       M [1] |                     C [1] | [2] [3] [4]
+   M     C  +-- OUT            M    |  C  |                |  |                        |  |  |   |   |
+  [3]---[4]-+                       +-[4]-+                +--+                        +--+--+---+---+-- OUT
+   M     C                             C                   |   C   C
+                                                        C [2] [3] [4]
+                                                           |   |   |
+                                                           +---+---+-- OUT
+M = Modulator Operator
+C = Carrier Operator
+</pre>
+</td></tr>
+<tr>
+<td>$B4</td>
+<td><tt>LRAA .PPP</tt></td>
+<td><b>L</b>eft/<b>R</b>ight Channel Enable,<br><a href="#Amplitude_Modulation">Amplitude Modulation</a> Depth (<b>A</b>):
+<table class="wikitable">
+
+<tbody><tr>
+<th>Value</th>
+<th>AMS Depth (dB)
+</th></tr>
+<tr>
+<td>0</td>
+<td>0
+</td></tr>
+<tr>
+<td>1</td>
+<td>1.4
+</td></tr>
+<tr>
+<td>2</td>
+<td>5.9
+</td></tr>
+<tr>
+<td>3</td>
+<td>11.8
+</td></tr></tbody></table>
+<p><a href="#Phase_Modulation">Phase Modulation</a> Depth (<b>P</b>):
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Value</th>
+<th>PMS Depth (Cents)
+</th></tr>
+<tr>
+<td>0</td>
+<td>0
+</td></tr>
+<tr>
+<td>1</td>
+<td>3.4
+</td></tr>
+<tr>
+<td>2</td>
+<td>6.7
+</td></tr>
+<tr>
+<td>3</td>
+<td>10
+</td></tr>
+<tr>
+<td>4</td>
+<td>14
+</td></tr>
+<tr>
+<td>5</td>
+<td>20
+</td></tr>
+<tr>
+<td>6</td>
+<td>40
+</td></tr>
+<tr>
+<td>7</td>
+<td>80
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading4"><h4 id="F-Number_and_Block">F-Number and Block</h4></div>
+<p>The channel pitch is determined by <b>F-Number</b> and <b>Block</b> where F-Number determines the period within an octave and Block specifies <i>the</i> octave. When the period in one octave is made from F-Number, and octave is set through Block, the music scale of eight octaves can be easily made.
+</p><p>With:
+</p>
+<ul><li>f<sub>note</sub>: Target frequency</li>
+<li>f<sub>CLK</sub>: YMF288 master clock (<b>8 MHz</b> in <a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">EPSM</a>)</li>
+<li>B: Block</li></ul>
+<p>The formula for getting F-Number is:
+</p>
+<ul><li>F-Number = (144 * f<sub>note</sub> * 2<sup>20</sup> / f<sub>CLK</sub>) / 2<sup>B-1</sup></li></ul>
+<p>The respective registers set F-Number and the Block data. F-Number is 11-bit a value and Block is a 3-bit value. This data is used as common data to the channel. The four <a href="#operators">operators</a> are given the same information (FM3 additionally can have independent frequency registers for the 4 operators, see: <i><a href="#3CH">3CH Mode</a></i>).
+</p><p><span id="lfo"></span>
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Amplitude_Modulation">Amplitude Modulation</h4></div>
+<p>A periodic change can be given at operator's output level. The respective register sets depth and the amplitude modulation degree of the modulation of each channel. The effect on the sound at the amplitude modulation caused by LFO is given in operator's role. It becomes a change in the volume, and/or the tone changes in modulator when the carrier is modulated.
+</p><p>In musical term, this is often called a "<a href="https://en.wikipedia.org/wiki/Tremolo" class="extiw" title="wikipedia:Tremolo">Tremolo</a>".
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Phase_Modulation">Phase Modulation</h4></div>
+<p>To frequency (phase) value set with <a href="#F-Number_and_Block">F-Number/Block</a>, by adding LFO, it can add a periodic change to the channel frequency. The respective register sets depth and the phase modulation degree of the modulation of each channel.
+</p><p>In musical term, this is often called a "<a href="https://en.wikipedia.org/wiki/Vibrato" class="extiw" title="wikipedia:Vibrato">Vibrato</a>".
+</p><p><span id="operators"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Operators_(Bank_A/B_$30-$9E)"><span id="Operators_.28Bank_A.2FB_.2430-.249E.29"></span>Operators (Bank A/B $30-$9E)</h3></div>
+<p>Each of the FM channels contains 4 operators whose parameters have the same register format across the all operators:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$3x</td>
+<td><tt>.DDD MMMM</tt></td>
+<td>Detune (<b>D</b>), Multiplier (<b>M</b>)
+</td></tr>
+<tr>
+<td>$4x</td>
+<td><tt>.TTT TTTT</tt></td>
+<td>Total Level
+</td></tr>
+<tr>
+<td>$5x</td>
+<td><tt>KK.A AAAA</tt></td>
+<td>Key Scale (<b>K</b>), Attack Rate (<b>A</b>)
+</td></tr>
+<tr>
+<td>$6x</td>
+<td><tt>A..D DDDD</tt></td>
+<td>Enable <a href="#Amplitude_Modulation">Amplitude Modulation</a> (<b>A</b>), Decay Rate (<b>D</b>)
+</td></tr>
+<tr>
+<td>$7x</td>
+<td><tt>...S SSSS</tt></td>
+<td>Sustain Decay (Decay 2) Rate
+</td></tr>
+<tr>
+<td>$8x</td>
+<td><tt>SSSS RRRR</tt></td>
+<td>Sustain Level (<b>S</b>), Release Rate (<b>R</b>)
+</td></tr>
+<tr>
+<td>$9x</td>
+<td><tt>.... EAaH</tt></td>
+<td>SSG-Type Envelope Enable (<b>E</b>) and Shape: Attack (<b>A</b>), Alternate (<b>a</b>), Hold (<b>H</b>)
+</td></tr></tbody></table>
+<p>Where the lower nybble selects the destination operator of one of the three channels selected by bank:
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th scope="col">Channel
+</th>
+<th scope="col">OP1
+</th>
+<th scope="col">OP2
+</th>
+<th scope="col">OP3
+</th>
+<th scope="col">OP4
+</th></tr>
+<tr>
+<th scope="row">FM1 (Bank A)<br>FM4 (Bank B)
+</th>
+<td>$x0
+</td>
+<td>$x8
+</td>
+<td>$x4
+</td>
+<td>$xC
+</td></tr>
+<tr>
+<th scope="row">FM2 (Bank A)<br>FM5 (Bank B)
+</th>
+<td>$x1
+</td>
+<td>$x9
+</td>
+<td>$x5
+</td>
+<td>$xD
+</td></tr>
+<tr>
+<th scope="row">FM3 (Bank A)<br>FM6 (Bank B)
+</th>
+<td>$x2
+</td>
+<td>$xA
+</td>
+<td>$x6
+</td>
+<td>$xE
+</td></tr></tbody></table>
+<p><span id="3CH"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="3CH_Mode_(Bank_A_$27,_$A2-$AE)"><span id="3CH_Mode_.28Bank_A_.2427.2C_.24A2-.24AE.29"></span>3CH Mode (Bank A $27, $A2-$AE)</h3></div>
+<p>The FM3 chanenl additionally has a mode that allows each of 4 operators has independent frequency value. It can be turned on using the bit 6 of register <a href="#controlReg">$27</a>.
+</p><p>When 3CH mode is turned on, each of the frequency value of the FM3 channel's four operators is set using different registers.
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th scope="col">Operators
+</th>
+<th scope="col"><a href="#F-Number_and_Block">F-Number LSB</a>
+</th>
+<th scope="col"><a href="#F-Number_and_Block">F-Number MSB<br>and Block</a>
+</th></tr>
+<tr>
+<th scope="row"><a href="#operators">OP1</a>
+</th>
+<td>$A9
+</td>
+<td>$AD
+</td></tr>
+<tr>
+<th scope="row"><a href="#operators">OP2</a>
+</th>
+<td>$AA
+</td>
+<td>$AE
+</td></tr>
+<tr>
+<th scope="row"><a href="#operators">OP3</a>
+</th>
+<td>$A8
+</td>
+<td>$AC
+</td></tr>
+<tr>
+<th scope="row"><a href="#operators">OP4</a>
+</th>
+<td>*$A2
+</td>
+<td>*$A6
+</td></tr></tbody></table>
+<p>*: Note that the frequency registers of the last <a href="#operators">operator</a> borrows the frequency register of FM3 channel.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Register_Table">Register Table</h3></div>
+<p>Whether it manipulates the first or the last FM 3 channels is determined by bank.
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th scope="col" rowspan="2" style="background: linear-gradient(to left bottom, transparent 49.5%, #aaa 49.5%, #aaa 50.5%, transparent 50.5%); position: relative; min-width: 100px;">
+<div style="text-align: right; padding-right: 5px;"><a href="#operators">Operators</a></div>
+<div style="text-align: left; padding-left: 5px; margin-top: 5px;">Parameters</div>
+</th>
+<th scope="col" colspan="4">FM1 / FM4
+</th>
+<th scope="col" colspan="4">FM2 / FM5
+</th>
+<th scope="col" colspan="4">FM3 / FM6
+</th></tr>
+<tr>
+<th scope="col">OP1
+</th>
+<th scope="col">OP3
+</th>
+<th scope="col">OP2
+</th>
+<th scope="col">OP4
+</th>
+<th scope="col">OP1
+</th>
+<th scope="col">OP3
+</th>
+<th scope="col">OP2
+</th>
+<th scope="col">OP4
+</th>
+<th scope="col">OP1
+</th>
+<th scope="col">OP3
+</th>
+<th scope="col">OP2
+</th>
+<th scope="col">OP4
+</th></tr>
+<tr>
+<th scope="row">Detune / Multiplier
+</th>
+<td>$30
+</td>
+<td>$34
+</td>
+<td>$38
+</td>
+<td>$3C
+</td>
+<td>$31
+</td>
+<td>$35
+</td>
+<td>$39
+</td>
+<td>$3D
+</td>
+<td>$32
+</td>
+<td>$36
+</td>
+<td>$3A
+</td>
+<td>$3E
+</td></tr>
+<tr>
+<th scope="row"><a href="#operators">Operator</a> Total Level
+</th>
+<td>$40
+</td>
+<td>$44
+</td>
+<td>$48
+</td>
+<td>$4C
+</td>
+<td>$41
+</td>
+<td>$45
+</td>
+<td>$49
+</td>
+<td>$4D
+</td>
+<td>$42
+</td>
+<td>$46
+</td>
+<td>$4A
+</td>
+<td>$4E
+</td></tr>
+<tr>
+<th scope="row">Key Scale / Attack
+</th>
+<td>$50
+</td>
+<td>$54
+</td>
+<td>$58
+</td>
+<td>$5C
+</td>
+<td>$51
+</td>
+<td>$55
+</td>
+<td>$59
+</td>
+<td>$5D
+</td>
+<td>$52
+</td>
+<td>$56
+</td>
+<td>$5A
+</td>
+<td>$5E
+</td></tr>
+<tr>
+<th scope="row">AM Enable / Decay
+</th>
+<td>$60
+</td>
+<td>$64
+</td>
+<td>$68
+</td>
+<td>$6C
+</td>
+<td>$61
+</td>
+<td>$65
+</td>
+<td>$69
+</td>
+<td>$6D
+</td>
+<td>$62
+</td>
+<td>$66
+</td>
+<td>$6A
+</td>
+<td>$6E
+</td></tr>
+<tr>
+<th scope="row">Sustain Decay
+</th>
+<td>$70
+</td>
+<td>$74
+</td>
+<td>$78
+</td>
+<td>$7C
+</td>
+<td>$71
+</td>
+<td>$75
+</td>
+<td>$79
+</td>
+<td>$7D
+</td>
+<td>$72
+</td>
+<td>$76
+</td>
+<td>$7A
+</td>
+<td>$7E
+</td></tr>
+<tr>
+<th scope="row">Sustain Level / Release
+</th>
+<td>$80
+</td>
+<td>$84
+</td>
+<td>$88
+</td>
+<td>$8C
+</td>
+<td>$81
+</td>
+<td>$85
+</td>
+<td>$89
+</td>
+<td>$8D
+</td>
+<td>$82
+</td>
+<td>$86
+</td>
+<td>$8A
+</td>
+<td>$8E
+</td></tr>
+<tr>
+<th scope="row">SSG-Type Envelope
+</th>
+<td>$90
+</td>
+<td>$94
+</td>
+<td>$98
+</td>
+<td>$9C
+</td>
+<td>$91
+</td>
+<td>$95
+</td>
+<td>$99
+</td>
+<td>$9D
+</td>
+<td>$92
+</td>
+<td>$96
+</td>
+<td>$9A
+</td>
+<td>$9E
+</td></tr>
+<tr>
+<th scope="row"><a href="#F-Number_and_Block">F-Number LSB</a>
+</th>
+<td align="center" colspan="4">$A0
+</td>
+<td align="center" colspan="4">$A1
+</td>
+<td align="center" colspan="4">$A2
+</td></tr>
+<tr>
+<th scope="row"><a href="#F-Number_and_Block">F-Number MSB</a> / <a href="#F-Number_and_Block">Block</a>
+</th>
+<td align="center" colspan="4">$A4
+</td>
+<td align="center" colspan="4">$A5
+</td>
+<td align="center" colspan="4">$A6
+</td></tr>
+<tr>
+<th scope="row"><a href="#3CH">3CH</a> <a href="#F-Number_and_Block">F-Number LSB</a>
+</th>
+<td align="center" colspan="8"><span style="color: gray;"><i>n/a</i></span>
+</td>
+<td>*$A9
+</td>
+<td>*$A8
+</td>
+<td>*$AA
+</td>
+<td>*$A2
+</td></tr>
+<tr>
+<th scope="row"><a href="#3CH">3CH</a> <a href="#F-Number_and_Block">F-Number MSB</a> / 3CH <a href="#F-Number_and_Block">Block</a>
+</th>
+<td align="center" colspan="8"><span style="color: gray;"><i>n/a</i></span>
+</td>
+<td>*$AD
+</td>
+<td>*$AC
+</td>
+<td>*$AE
+</td>
+<td>*$A6
+</td></tr>
+<tr>
+<th scope="row">Self-Feedback / Algorithm
+</th>
+<td align="center" colspan="4">$B0
+</td>
+<td align="center" colspan="4">$B1
+</td>
+<td align="center" colspan="4">$B2
+</td></tr>
+<tr>
+<th scope="row">L/R Channel / <a href="#Amplitude_Modulation">AM</a>, <a href="#Phase_Modulation">PM</a> Rate
+</th>
+<td align="center" colspan="4">$B4
+</td>
+<td align="center" colspan="4">$B5
+</td>
+<td align="center" colspan="4">$B6
+</td></tr></tbody></table>
+<p>*: These registers are only available at bank A.
+</p><p><span id="timer"></span>
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Timer_Operation">Timer Operation</h1></div>
+<p>The timer is composed of the timer controller of two kinds of presettable timers and flags, which start, stop, and set the timer values. Timer information sets up“1” in timer flags
+(D1,D0) of status 0 and 1 when the time set to the timer passes, and generates IRQ for
+CPU. 
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_Also">See Also</h1></div>
+<ul><li><a href="../item/misc__expansion-port-sound-module.html" title="Expansion Port Sound Module">Expansion Port Sound Module</a>: Device Information (Mother Page)</li>
+<li><a rel="nofollow" class="external autonumber" href="https://theretroweb.com/chip/documentation/ym2608-applicatin-manual-jp-67b9ef528ddcb605215687.pdf">[1]</a>: Original Japanese Yamaha YM2608 (OPNA) Application Manual</li>
+<li><a rel="nofollow" class="external autonumber" href="https://theretroweb.com/chip/documentation/ym2608-data-sheet-jp-67b9ef528c27f117349120.pdf">[2]</a>: Original Japanese Yamaha YM2608 (OPNA) Datasheet</li>
+<li><a rel="nofollow" class="external autonumber" href="https://www.vgmpf.com/Wiki/images/d/de/YM2608_Manual_%28Translated%29.pdf">[3]</a>: English-translated YM2608 (OPNA) Application Manual</li>
+<li><a rel="nofollow" class="external autonumber" href="https://www.quarter-dev.info/archives/yamaha/YMF288.pdf">[4]</a>: Original Japanese YMF288 (OPN3-L) Datasheet</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/misc__expansion-port-sound-module.html">Expansion Port Sound Module</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__audio-drivers.html">≪ 前: Audio drivers</a></span><span><a href="../item/apu__fds-audio.html">次: FDS audio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

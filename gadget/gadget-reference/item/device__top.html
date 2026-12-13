@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a gadget describes itself to Muse | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/device.html">デバイスの自己記述</a> ／ How a gadget describes itself to Muse</div>
+</header>
+<h1>How a gadget describes itself to Muse <span class="tag">[デバイスの自己記述]</span></h1>
+<div class="meta"><strong>分類:</strong> デバイスの自己記述<br>
+<strong>出典ファイル:</strong> <code>protocols/DEVICE.md</code></div>
+<h2>書式</h2>
+<div class="syntax">How a gadget describes itself to Muse</div>
+<h2>説明</h2>
+<p>A gadget tells Muse what it is in <code>link.register</code>, and how to use it through the <code>device.guide</code> command. This is the contract for both. The ESP32 firmware (<code>../esp32</code>) and the Linux client (<code>../linux</code>) follow it, and so should a client of your own.</p>
+<table><thead><tr><th>Where</th><th>How to set it</th></tr></thead><tbody><tr><td>ESP32</td><td><code>CONFIG_MUSE_DEVICE_MODEL_ID</code>, <code>CONFIG_MUSE_DEVICE_MODEL_NAME</code> and <code>CONFIG_MUSE_DEVICE_GUIDE</code> in the board's overlay (<code>../esp32/AGENTS.md</code>, Describe your device)</td></tr><tr><td>Linux</td><td><code>model_id</code>, <code>model_name</code> and <code>guide</code> of <code>DeviceDescription</code> (<code>../linux/AGENTS.md</code>, Building a gadget)</td></tr></tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/device.html">分類ページ: デバイスの自己記述</a></li>
+<li><a href="../item/device__identity-in-link-register.html">Identity in link.register</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__device-guide.html">device.guide</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__guides-in-this-repository.html">Guides in this repository</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__validation-and-compatibility.html">Validation and compatibility</a> <span class="count">(protocols/DEVICE.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/device__identity-in-link-register.html">次: Identity in link.register ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

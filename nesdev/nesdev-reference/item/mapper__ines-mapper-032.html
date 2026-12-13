@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 032 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 032</div>
+</header>
+<h1>INES Mapper 032 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_032">INES Mapper 032</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-01T10:27:26Z（rev 23869）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 032</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 032</a> represents games using Irem's G-101 mapper IC. It came in a <a href="../item/hardware__irem-g-101-pinout.html" title="Irem G-101 pinout">52-pin DIP</a> package.
+</p><p>Example Games:
+</p>
+<ul><li>Image Fight</li>
+<li>Major League</li>
+<li>Kaiketsu Yanchamaru 2</li>
+<li>Paaman - Enban o Torikaese!!</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$9FFF (or $C000-$DFFF): 8 KiB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF (or $8000-$9FFF): 8 KiB PRG ROM bank, fixed to the second-to-last bank</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_0_($8000-$8FFF)"><span id="PRG_Select_0_.28.248000-.248FFF.29"></span>PRG Select 0 ($8000-$8FFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---------
+...P PPPP
+   | ||||
+   +-++++- Select 8 KB PRG ROM at $8000-$9FFF or $C000-$DFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_Control,_PRG_Mode_($9000-$9FFF)"><span id="Mirroring_Control.2C_PRG_Mode_.28.249000-.249FFF.29"></span>Mirroring Control, PRG Mode ($9000-$9FFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---------
+.... ..PM
+       ||
+       |+- <a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a>  (0: Vertical; 1: Horizontal)
+       +-- PRG Mode
+</pre>
+<p>When 'P' is clear:
+</p>
+<ul><li>the 8 KiB page at $8000 is controlled by the $800x register</li>
+<li>the 8 KiB page at $C000 is fixed to the second-to-last 8 KiB in the ROM</li></ul>
+<p>When 'P' is set:
+</p>
+<ul><li>the 8 KiB page at $8000 is fixed to the second-to-last 8 KiB in the ROM</li>
+<li>the 8 KiB page at $C000 is controlled by the $800x register</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_1_($A000-$AFFF)"><span id="PRG_Select_1_.28.24A000-.24AFFF.29"></span>PRG Select 1 ($A000-$AFFF)</h3></div>
+<p>Mask: $F000
+</p>
+<pre>7  bit  0
+---------
+...P PPPP
+   | ||||
+   +-++++- Select 8 KB PRG ROM at $A000-$BFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR-ROM_Bank_Select_($B000-$BFFF)"><span id="CHR-ROM_Bank_Select_.28.24B000-.24BFFF.29"></span>CHR-ROM Bank Select ($B000-$BFFF)</h3></div>
+<p>Mask: $F007
+</p>
+<pre>7  bit  0
+---------
+CCCC CCCC
+|||| ||||
+++++-++++- Select 1 KiB CHR bank
+</pre>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="1">Write to CPU addresses
+</th>
+<th rowspan="1">1KB CHR bank affected
+</th></tr>
+<tr>
+<td>$B000</td>
+<td>$0000-$03FF
+</td></tr>
+<tr>
+<td>$B001</td>
+<td>$0400-$07FF
+</td></tr>
+<tr>
+<td>$B002</td>
+<td>$0800-$0BFF
+</td></tr>
+<tr>
+<td>$B003</td>
+<td>$0C00-$0FFF
+</td></tr>
+<tr>
+<td>$B004</td>
+<td>$1000-$13FF
+</td></tr>
+<tr>
+<td>$B005</td>
+<td>$1400-$17FF
+</td></tr>
+<tr>
+<td>$B006</td>
+<td>$1800-$1BFF
+</td></tr>
+<tr>
+<td>$B007</td>
+<td>$1C00-$1FFF
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Major League wants hardwired 1-screen mirroring. (CIRAM A10 is tied to +5V on this game). Additionally, the register at $9000 is entirely disabled: the game can only request "PRG mode 0". An <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> <a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">submapper</a> has been assigned for this difference, otherwise you'll have to use a hash check.</li>
+<li>Naruko says that only the game "愛先生の OSHIETE 私の星" uses PRG mode 1, which is why it was documented incorrectly for so long.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">NES Mapper List</a> by Disch</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information about mapper's initial state is inaccurate.</li>
+<li>Naruko's notes: <a rel="nofollow" class="external autonumber" href="http://w.livedoor.jp/famicomcartridge/d/Irem%20G-101">[1]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__irem-g-101-pinout.html">Irem G-101 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-031.html">≪ 前: INES Mapper 031</a></span><span><a href="../item/mapper__ines-mapper-033.html">次: INES Mapper 033 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

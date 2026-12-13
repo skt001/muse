@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 048 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 048</div>
+</header>
+<h1>INES Mapper 048 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_048">INES Mapper 048</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-04-11T10:52:38Z（rev 22585）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 048</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 048</a> represents Taito's <a href="../item/hardware__taito-tc0690-pinout.html" title="Taito TC0690 pinout">TC0690</a>. It also represents a superset of the abilities provided the <a href="../item/hardware__taito-tc0190-pinout.html" title="Taito TC0190 pinout">TC0190+PAL16R4</a> boards (which have no interrupts).
+</p><p>To the best of our knowledge, the following six games require this mapper:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2255/bakushou-jinsei-gekijou-3">Bakushou!! Jinsei Gekijou 3</a></li>
+<li>Bubble Bobble 2 (J)</li>
+<li><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/4519/don-doko-don-2">Don Doko Don 2</a></li>
+<li>Captain Saver (J)</li>
+<li>Jetsons, The - Cogswell's Caper! (J)</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=241376#p241376">Flintstones, The - The Rescue of Dino &amp; Hoppy (J)</a></li></ul>
+<pre> Notes:
+ --------------------------
+ Most dumps of mapper 048 games floating around are erroneously labelled as <a href="../item/mapper__ines-mapper-033.html" title="INES Mapper 033">mapper 033</a>.  Mapper 033 does not
+ have IRQs, mapper 048 does, and mirroring on each is handled a bit differently.  Apart from that, the two are
+ very similar.
+ 
+ This mapper is very similar to <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> in a lot of ways, including how the IRQ counter operates.
+ 
+ 
+ Registers:
+ --------------------------
+ 
+ Range,Mask:   $8000-FFFF, $E003
+ 
+   $8000:    PRG Reg 0 (8k @ $8000)
+   $8001:    PRG Reg 1 (8k @ $A000)
+ 
+   $8002:    CHR Reg 0 (2k @ $0000)
+   $8003:    CHR Reg 1 (2k @ $0800)
+   $A000:    CHR Reg 2 (1k @ $1000)
+   $A001:    CHR Reg 3 (1k @ $1400)
+   $A002:    CHR Reg 4 (1k @ $1800)
+   $A003:    CHR Reg 5 (1k @ $1C00)
+ 
+   $C000:    IRQ Reload
+   $C001:    IRQ Clear
+   $C002:    IRQ Enable
+   $C003:    IRQ Acknowledge
+ 
+   $E000: [.M.. ....]   Mirroring
+     0 = Vert
+     1 = Horz
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+       $8000   $A000   $C000   $E000  
+     +-------+-------+-------+-------+
+     | $8000 | $8001 | { -2} | { -1} |
+     +-------+-------+-------+-------+
+ 
+ 
+ CHR Setup:
+ ---------------------------
+ 
+       $0000   $0400   $0800   $0C00   $1000   $1400   $1800   $1C00 
+     +---------------+---------------+-------+-------+-------+-------+
+     |     $8002     |     $8003     | $A000 | $A001 | $A002 | $A003 |
+     +---------------+---------------+-------+-------+-------+-------+
+ 
+ 
+ 
+ IRQs:
+ ---------------------------
+ 
+ IRQs on this mapper seem to behave exactly like MMC3's IRQs, with 2 exceptions:
+ 
+  1)  The written reload value is inverted.  EG:  Writing $06 to the reload reg on this mapper would be like
+ writing $F9 on MMC3.  You can simply XOR the writes with $FF and it will work just like MMC3.
+ 
+  2)  The IRQ seems to trip a little later than it does on MMC3.  It looks like about a 4 CPU cycle delay from
+ the normal MMC3 IRQ time.  Failure to put in this delay results in shaking and other graphical quirks in some
+ games.
+ 
+ 
+ The registers on this mapper corespond directly to regs on the MMC3:
+ 
+   048  -  MMC3
+ ---------------
+  $C000   $C000   (XOR written value with $FF)
+  $C001   $C001
+  $C002   $E001
+  $C003   $E000
+ 
+ 
+ For details on MMC3 IRQ operation, see mapper 004.
+</pre>
+<p>Note that unlike the MMC3, the value written for the two 2 KiB CHR banks do not drop the LSB; the number written specifies the offset into CHR as a multiple of 2 KiB. Furthermore, it turns out the MSB of the register is implemented (even if no games ever used it) and the two 2 KiB CHR banks can address a full 512 KiB of CHR. (The four 1 KiB CHR banks are limited to the first 256 KiB of CHR)
+</p><p>Different games seem to require subtly different IRQ timing. Because the cartridges are so rare, it's unclear but possible that there's actually yet another ASIC that we have not yet documented. <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=18277">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__taito-tc0690-pinout.html">Taito TC0690 pinout</a></li>
+<li><a href="../item/hardware__taito-tc0190-pinout.html">Taito TC0190 pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-033.html">INES Mapper 033</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-047.html">≪ 前: INES Mapper 047</a></span><span><a href="../item/mapper__ines-mapper-049.html">次: INES Mapper 049 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

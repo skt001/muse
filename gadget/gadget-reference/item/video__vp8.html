@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VP8 | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ VP8</div>
+</header>
+<h1>VP8 <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">VP8</div>
+<h2>説明</h2>
+<p>VP8 is the second codec: no patent pool charges royalties for it, and libvpx, its reference code, is BSD-3-Clause with the WebM project's patent grant. A gadget built with <code>CONFIG_MUSE_VIDEO_VP8</code> (on with <code>CONFIG_MUSE_VIDEO</code>) lists it in hello, and the client picks it in start (Muse Gadgets Test: the Codec row, <code>--es codec vp8</code> on Android, <code>-codec vp8</code> on iPhone). Frames, bands, credits and keyframe requests work as with H.264; two bands are two VP8 streams.</p>
+<ul><li><strong>Decoder:</strong> libvpx v1.16.0's (<code>../xplat/libvpx_vp8</code>), C only and trimmed, with bit-exact speed-ups (one-pass sub-pixel prediction, early-out loop filters, skipped zero DC blocks, an inlined bool decoder, and on the S3 bilinear prediction on its SIMD) and the same row progress as tinyh264, so drawing starts before the frame is done. It matches stock libvpx byte for byte on 933 test streams. Four frame buffers in PSRAM (0.55 MB at 240 px, 1.8 MB at 480), about 45 KB of flash.</li><li><strong>Encoder:</strong> libvpx on the phone (<code>jni/build_vpx.sh</code>, not in this repository: it builds your libvpx checkout), its good-quality mode with no lag, version 1 (bilinear prediction: cheap to decode), no loop filter, one thread (two cost 4-15% more bits at 232 px). Up to 240 px cpu-used 1 and every motion vector, about 19 ms a frame on a Galaxy S22 core; past it cpu-used 2 and motion vectors with at most one fractional component (<code>jni/libvpx_mg.py</code>), two bands encoded side by side. Clips: the same, VBR inside a 300 ms buffer.</li><li><strong>Against H.264</strong> (the x264 settings above), bench clips (xiph.org's crew, soccer, city, ice), BD-rate at the same PSNR: at 480 px -37%, -10%, +1%, -20%; at 232 px -24%, -4%, +14%, -5%. Decode in QEMU (S31 base ISA, 480 px, 600 kb/s): 6.0 M instructions a frame against tinyh264's 7.5 M; 1.8 M against 2.7 M at 240 px.</li><li><strong>On the Waveshare S3 1.75C over Wi-Fi</strong> (the default build: decoders from flash; 232 px at the suggested 1000 kb/s, fixed; the same clips through <code>tools/livebench</code>, two passes each, Galaxy S22):</li></ul>
+<table><thead><tr><th></th><th>H.264 (x264)</th><th>VP8</th></tr></thead><tbody><tr><td>decode, mean of crew / soccer / city / ice</td><td>34 / 33 / 32 / 23 ms</td><td>24 / 24 / 25 / 20 ms</td></tr><tr><td>capture to shown, median</td><td>146 / 110 / 129 / 69 ms</td><td>77 / 75 / 82 / 67 ms</td></tr><tr><td>encoded picture (PSNR at the panel's size)</td><td>37.18 / 35.65 / 32.25 / 39.07 dB</td><td>37.43 / 35.61 / 32.15 / 39.08 dB</td></tr></tbody></table>
+<p>At the same bitrate the pictures match (within 0.25 dB), but tinyh264 needs more than a frame period at 1000 kb/s, so frames queue and the latency doubles; VP8 decodes inside it. At 350 kb/s (decoders in IRAM) VP8 took 13-15 ms against tinyh264's 13-20.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__decoding-on-the-esp32.html">Decoding on the ESP32</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__decoding-on-the-esp32.html">≪ 前: Decoding on the ESP32</a></span><span><a href="../item/video__sizes-and-bitrates.html">次: Sizes and bitrates ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

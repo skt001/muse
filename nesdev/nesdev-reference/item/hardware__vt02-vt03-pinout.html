@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VT02 / VT03 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ VT02 / VT03 pinout</div>
+</header>
+<h1>VT02 / VT03 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VT02_/_VT03_pinout">VT02 / VT03 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-27T19:52:09Z（rev 22163）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VT02 / VT03 pinout</div>
+<h2>説明</h2>
+<pre>                             _______
+                            /    91 \ -- GND
+                   /CS0 &lt;- / 1    90 \ -&gt; CPU A5
+                  /CS1 &lt;- / 2      89 \ &lt;&gt; CPU D6
+               CPU D5 &lt;&gt; / 3        88 \ -&gt; CPU A6
+             CPU A14 &lt;- / 4          87 \ &lt;&gt; CPU D7
+             CPU D3 &lt;&gt; / 7            86 \ -&gt; CPU A7
+            CPU A2 &lt;- / 8              85 \ -&gt; CPU A14
+           CPU D2 &lt;&gt; / 9                84 \ -&gt; CPU A8
+          CPU A1 &lt;- / 10                 83 \ -&gt; CPU A13
+            GND -- / 11                   82 \ -&gt; CPU A9
+        CPU D1 &lt;&gt; / 12                     81 \ -&gt; CPU A12
+       CPU A0 &lt;- / 13                       80 \ -&gt; CPU A10
+      CPU D0 &lt;&gt; / 14                         79 \ &lt;- CPU CLK (1.8MHz)
+        R/W &lt;- / 15                           78 \ -- VCC
+   /ROMSEL &lt;- / 16                             77 \ -&gt; CPU A11
+     /IRQ -&gt; / 17                               76 \ &lt;- $4016.0
+ PPU R/W &lt;- / 18                                 75 \ &lt;&gt; IOCLK1
+    VDE &lt;- / 19                                   74 \ &lt;&gt; IO2
+    VCC -- \ 20                                    73 \ -&gt; IO1
+     ERS &lt;- \ 21                                    72 \ &lt;- $4017.4
+CIRAM A10 -&gt; \ 22                                    71 \ -&gt; IO0
+    PPU A6 &lt;- \ 23                                    70 \ &lt;- $4017.3
+     PPU A7 &lt;- \ 24                                    69 \ &lt;- $4016.1
+      PPU A5 &lt;- \ 25                                    68 \ &lt;- $4017.2
+       PPU A8 &lt;- \ 26                                    67 \ &lt;&gt; IOCLK0
+        PPU A4 &lt;- \ 27                                    66 \ &lt;- $4017.1
+         PPU A9 &lt;- \ 28                                    65 \ &lt;- /FH
+          PPU A3 &lt;- \ 29                                   64 / -- VCC
+          PPU A10 &lt;- \ 30                                 63 / &lt;- /BTS
+            PPU A2 &lt;- \ 31                               62 / &lt;- $4017.0
+            PPU A11 &lt;- \ 32                             61 / -&gt; Crystal Out
+                 VCC -- \ 33                           60 / &lt;- Crystal In
+               PPU A1 &lt;- \ 34                         59 / &lt;- /IJSE
+               PPU A12 &lt;- \ 35                       58 / &lt;- /16B
+                 PPU A0 &lt;- \ 36                     57 / &lt;- OBS
+                    /ERS -- \ 37                   56 / -- GND
+                   /SFCCS -- \ 38                 55 / -&gt; Audio Out 1
+                    PPU D0 &lt;&gt; \ 39               54 / -&gt; Audio Out 0
+                     PPU D7 &lt;&gt; \ 40             53 / &lt;- /RST
+                      PPU D1 &lt;&gt; \ 41           52 / &lt;- Test Pin
+                       PPU D6 &lt;&gt; \ 42         51 / -&gt; VOUT
+                        PPU D2 &lt;&gt; \ 43       50 / &lt;- REG0
+                         PPU D5 &lt;&gt; \ 44     49 / &lt;- REG1
+                          PPU D3 &lt;&gt; \ 45   48 / &lt;- /LCDEN
+                           PPU D4 &lt;&gt; \ 46 47 / -- GND
+                                      \_____/
+</pre>
+<ul><li>/CS0: /CS for $6000 - $7FFF</li>
+<li>/CS1: /CS for $8000 - $FFFF</li>
+<li>VDE: Video Data Output Enable; I/O in OneBus Mode</li>
+<li>ERS: External ROM chip selector / Power on Indicator / I/O in OneBus Mode</li>
+<li>/SFCCS: Swap the function of /CS0 and /CS1 when low</li>
+<li>/LCDEN: Enable LCD Output for Testing</li>
+<li>REGx: Region Selector. All 0 = NTSC, All 1 = PAL</li>
+<li>OBS: OneBus Mode Enable</li>
+<li>/16B: 16 bits data bus selector in OneBus Mode. A0 will decide the low byte or high byte of data on CPU D0-7</li>
+<li>/IJSE: Internal Joystick Enable when XJOYSEL = 0</li>
+<li>/BTS: Bus tristate enable</li>
+<li>/FH: Force /CS0 and /CS1 High</li>
+<li>IOCLKx: Clock of I/O or XCUP47, can be video extention address</li>
+<li>IOx: I/O interface Output pins or Video extention address</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Sources">Sources</h3></div>
+<ul><li>VT02 Datasheet: <a rel="nofollow" class="external free" href="http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT02%20Data%20Sheet%20RevisionA5_ENG__1.pdf">http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT02%20Data%20Sheet%20RevisionA5_ENG__1.pdf</a></li>
+<li>VT03 Datasheet: <a rel="nofollow" class="external free" href="http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT03%20Data%20Sheet%20RevisionA6_ENG.pdf">http://www.vrt.com.tw/old_site/admin/upload/datasheet/VT03%20Data%20Sheet%20RevisionA6_ENG.pdf</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__vt01-pinout.html">≪ 前: VT01 Pinout</a></span><span><a href="../item/hardware__vs-system.html">次: Vs. System ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

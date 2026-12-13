@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSFDRV | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ NSFDRV</div>
+</header>
+<h1>NSFDRV <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NSFDRV">NSFDRV</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-03-10T06:41:51Z（rev 23613）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NSFDRV</div>
+<h2>説明</h2>
+<p><b>NSFDRV</b> is an 8-byte header ID in the ROM of an <a href="../item/apu__nsf.html" title="NSF">NSF</a> file used to identify the sound driver used.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Usage_and_applications">Usage and applications</h2></div>
+<ul><li>NSF players can use this ID to identify old sound drivers developed with inaccurate emulation, and therefore patch the drivers accordingly.</li></ul>
+<ul><li>Authors can assert that their NSF is original (i.e. NSF is not ripped from a ROM).</li></ul>
+<ul><li>In sound driver bug reporting, the developer can use this ID to identify the driver version.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="File_Format">File Format</h2></div>
+<p>The tag consists of 8 bytes on the actual program data of the NSF file.
+</p><p>Since the program data follows immediately after the NSF header, these 8 bytes are defined as follows:
+</p>
+<pre>Offset          Bytes   Function
+-------------------------------------------------
+$0000 - $007F   128     NSF Header
+$0080 - $0085   6       Sound driver ID
+$0086           1       Major version number
+$0087           1       Minor version number
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="List_of_NSFDRV_sound_driver_IDs">List of NSFDRV sound driver IDs</h2></div>
+<ul><li>OFGS (<a rel="nofollow" class="external free" href="http://offgao.no-ip.org/ofgs/">http://offgao.no-ip.org/ofgs/</a>)</li></ul>
+<pre>ASCII  :      "OFGS  "
+Binary :      $4F $46 $47 $53 $20 $20
+</pre>
+<ul><li>FamiTracker NSF Driver (<a rel="nofollow" class="external free" href="http://www.famitracker.com">http://www.famitracker.com</a>)</li></ul>
+<pre>ASCII  :      "FTDRV "
+Binary :      $46 $54 $44 $52 $56 $20
+</pre>
+<ul><li>NES Sound Driver &amp; Library (<a rel="nofollow" class="external free" href="https://github.com/Shaw02/nsdlib">https://github.com/Shaw02/nsdlib</a>)</li></ul>
+<pre>ASCII  :      "NSDL  "
+Binary :      $4E $53 $44 $4C $20 $20
+</pre>
+<p>A blank NSFDRV ID may be used for sound drivers under development.
+</p>
+<pre>ASCII  :      "      "
+Binary :      $20 $20 $20 $20 $20 $20
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Player_implementations">Player implementations</h2></div>
+<p>The following players implement NSFDRV identification:
+</p>
+<ul><li><a href="../item/misc__tns-hfc.html#TNS-HFC4" title="TNS-HFC">TNS-HFC4</a></li>
+<li>hoot</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/apu__nsf.html">NSF</a></li>
+<li><a href="../item/misc__tns-hfc.html">TNS-HFC</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__nes-2-0-header-for-cc65.html">≪ 前: NES 2.0 header for cc65</a></span><span><a href="../item/fileformat__nintendo-header.html">次: Nintendo header ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

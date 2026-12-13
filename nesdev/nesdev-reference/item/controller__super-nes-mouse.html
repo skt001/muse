@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super NES Mouse | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Super NES Mouse</div>
+</header>
+<h1>Super NES Mouse <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Super_NES_Mouse">Super NES Mouse</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-27T19:04:34Z（rev 23962）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pointing_devices">Category:Pointing devices</a>, <a href="https://www.nesdev.org/wiki/Category:Super_NES">Category:Super NES</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Super NES Mouse</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:SNES-Mouse-and-Pad.jpg">File:SNES-Mouse-and-Pad.jpg</a>] SNES mouse</p>
+<p>The <b>Super NES Mouse</b> (SNS-016) is a peripheral for the Super NES that was originally bundled with <i>Mario Paint</i>.
+It can be used with an NES through an adapter, made from an NES controller extension cord and a Super NES controller extension cord, that <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">connects the respective power, ground, clock, latch, and data pins</a>.
+The <b>Hyper Click Retro Style Mouse</b> by Hyperkin is an optical mouse mostly compatible with software for the Super NES Mouse, with some behavior quirks.
+</p><p>As with the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>, the mouse is read by turning the latch ($4016.d0) on and off, and then reading bit 0 or bit 1 of $4016 or $4017 several times, but its report is 32 bits long as opposed to 8 bits.
+</p><p>On an NES or AV Famicom, the mouse may be connected to bit 0 through the front controller ports. On the original Famicom, it would normally have to be connected to bit 1 instead through the expansion port.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Report">Report</h2></div>
+<p>The report is divided functionally into four bytes. The most significant bit is delivered first:
+</p>
+<pre>76543210  First byte
+++++++++- Always zero: 00000000
+
+76543210  Second byte
+||||++++- Signature: 0001
+||++----- Current sensitivity (0: low; 1: medium; 2: high)
+|+------- Left button (1: pressed)
++-------- Right button (1: pressed)
+
+76543210  Third byte
+|+++++++- Vertical displacement since last read
++-------- Direction (1: up; 0: down)
+
+76543210  Fourth byte
+|+++++++- Horizontal displacement since last read
++-------- Direction (1: left; 0: right)
+</pre>
+<p>After the fourth byte, subsequent bits will read as all 1, though the Hyperkin clone mouse instead reads a single 1 then all 0s. <sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>The Hyper Click mouse will not give a stable report if it is read too fast. Between each read and the next, there should be at least 14 CPU cycles. Between the 2nd and 3rd byte (16th and 17th bit) of the report should be at least 28 CPU cycles. Reading faster than this will result in corrupted values.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Motion">Motion</h2></div>
+<p>Motion of the mouse is given as a displacement since the last mouse read, delivered in the third and fourth bytes of the report.
+</p><p>The displacements are in <a href="https://en.wikipedia.org/wiki/Signed_number_representations#Sign-and-magnitude_method" class="extiw" title="wikipedia:Signed number representations">sign-and-magnitude</a>, not <a href="https://en.wikipedia.org/wiki/Signed_number_representations#Two.27s_complement" class="extiw" title="wikipedia:Signed number representations">two's complement</a>.
+For example, $05 represents five mickeys (movement units) in one direction and $85 represents five mickeys in the other.
+To convert these to two's complement, use <a href="../item/misc__synthetic-instructions.html#Negate_A" title="Synthetic instructions">negation</a>:
+</p>
+<pre>  ; Convert to two's complement
+  lda third_byte
+  bpl :+
+  eor #$7F
+  sec
+  adc #$00
+:
+  sta y_velocity
+
+  lda fourth_byte
+  bpl :+
+  eor #$7F
+  sec
+  adc #$00
+:
+  sta x_velocity
+</pre>
+<p>When the magnitude of motion is 0, the reported sign will repeat the last used sign value for that coordinate.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sensitivity">Sensitivity</h2></div>
+<p>The mouse can be set to low, medium, or high sensitivity.
+</p><p>On the original SNES mouse this can be changed by sending a clock while the latch ($4016.d0) is turned on:
+</p>
+<pre>  ldy #1
+  sty $4016
+  lda $4016
+  dey
+  sty $4016
+</pre>
+<p>Some revisions of the mouse's microcontroller power up in an unknown state and may return useless values before the sensitivity is changed for the first time.<sup id="cite_ref-fullsnes_3-0" class="reference"><a href="#cite_note-fullsnes-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</p><p>The Hyper Click mouse will not cycle its sensitivity this way. Instead it has a manual button on the underside that must be pressed by the user to cycle sensitivity. It will always report 0 for sensitivity, regardless of its manual setting. For this reason, it is not advised to use the software sensitivity cycling to automatically detect the presence of a mouse.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</p><p>On the original SNES mouse, sensitivity setting 0 responds linearly to motion, at a rate of 50 counts per inch<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>. Values range from 0 to 63, but values higher than 25 are increasingly difficult to produce. <sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</p><p>Sensitivity settings 1 and 2 appear to remap the equivalent setting 0 values 0-7 to a table, and clamping at the highest value. (Rarely, however, other values may be seen in settings 1 and 2.)
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Sensitivity
+</th>
+<th colspan="11">Value
+</th></tr>
+<tr>
+<th>0
+</th>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>...
+</td></tr>
+<tr>
+<th>1
+</th>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>8</td>
+<td>10</td>
+<td>12</td>
+<td>21</td>
+<td>21</td>
+<td>21</td>
+<td>...
+</td></tr>
+<tr>
+<th>2
+</th>
+<td>0</td>
+<td>1</td>
+<td>4</td>
+<td>9</td>
+<td>12</td>
+<td>20</td>
+<td>24</td>
+<td>28</td>
+<td>28</td>
+<td>28</td>
+<td>...
+</td></tr></tbody></table>
+<p>The Hyper Click's two manually selected sensitivities both scale linearly with motion speed. Low sensitivity produces 0-31, and high sensitivity produces 0-63. The magnitude of the result is not dependent on the rate of polling, so it appears to report the current speed rather than the distance travelled since the last poll. The maximum value (31/63) at either sensitivity appears to correspond roughly to a speed of 8 inches per second. (This mouse should be used on a surface with a visible texture.)<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Other_notes">Other notes</h2></div>
+<p>Using more than two mice on an AV Famicom is not recommended for two reasons:
+</p>
+<ul><li>A mouse draws 50 mA, which is much more current than the standard controller draws. Drawing too much current is likely to cause the voltage regulator to overheat.</li>
+<li>Changing player 1's sensitivity also affects player 3's, and changing player 2's sensitivity also affects player 4's.</li></ul>
+<p>Some documents about interfacing with the mouse recommend reading the first 16 bits at one speed, delaying a while, and reading the other 16 bits at another speed, following logic analyzer traces from a Super NES console.
+However, these different speeds are merely an artifact of the main loop of <i>Mario Paint</i>, and the authentic mouse will give a correct report when read at any reasonable speed.
+For example, a program could read 8 bits, wait a couple thousand cycles, and then read the other 24.
+The Hyper Click needs a delay after the first 16 bits, though not nearly as much as these documents recommend.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="DPCM-safe_code">DPCM-safe code</h2></div>
+<p><a href="../item/controller__controller-reading-code.html#DPCM_Safety" title="Controller reading code">Reading controllers while DPCM is playing</a> can result in bits being lost on non-PAL consoles. This is often solved by <a href="../item/controller__controller-reading-code.html#DPCM_Safety_using_Repeated_Reads" title="Controller reading code">reading the controller repeatedly</a>, but this solution is not compatible with the mouse because the mouse returns a delta since its last read, so reading it changes its state. The mouse also cannot be read fast enough to work with repeated reads. Therefore, DPCM-safe mouse reads require that the <a href="../item/controller__controller-reading-code.html#DPCM_Safety_using_OAM_DMA" title="Controller reading code">reads be synced with OAM DMA</a> so that they never occur on the same cycle as DMC DMA. See <a href="../item/programming__dma.html" title="DMA">DMA</a> and especially <a href="../item/programming__dma.html#Register_conflicts" title="DMA">register conflicts</a> for more information.
+</p><p>The following code can safely read both the mouse (official or Hyperkin) and either an NES or SNES controller. It requires 5 or 6 zero page variables and its branches must not cross a page boundary. This code must not be interrupted by an NMI or IRQ.
+</p>
+<pre>CONFIG_JOYPAD_SIZE = 2        ; Report size in bytes. 1 for NES controller or 2 for SNES controller.
+CONFIG_MOUSE_SENSITIVITY = 1  ; 1: Allow mouse sensitivity to be clocked. 0: Disable.
+
+; This code assumes fixed ports for the mouse and joypad. You can swap them here. If you want to be able
+; to support both in the same game, it's recommended to make two copies of this function, one for each
+; configuration, and then call the correct copy for the configuration you detected. These must not be
+; the same register.
+CONFIG_JOYPAD_REGISTER = $4016
+CONFIG_MOUSE_REGISTER = $4017
+
+; These zero page variables MUST be in zero page; the code relies on zero page timing.
+.segment "ZEROPAGE"
+
+mouse: .res 4 + CONFIG_JOYPAD_SIZE
+  kMouseZero = 0  ; The mouse's 0 signature is written here. Can be replaced with joypad 1 state after.
+  kMouseButtons = 1
+  kMouseY = 2
+  kMouseX = 3
+joypad1_down := mouse+4  ; This must immediately follow the mouse variables.
+
+; This mask tells the code which register bit to use for reading the mouse. The idea is that the game
+; will detect which bit the mouse is using at power-on and then set that bit to 1 in here, with all the
+; other bits 0. When using an NES controller port, this will normally have just bit 0 set (#$01). When
+; using a Famicom expansion port, this will normally have just bit 1 set (#$02).
+mouse_mask: .res 1
+
+
+.segment "BSS"
+
+.if CONFIG_MOUSE_SENSITIVITY &lt;&gt; 0
+; If non-zero, tells the mouse reading code to clock the mouse sensitive once. The variable is then
+; cleared. Sensitivity clocking works with the official mouse, but not the Hyperkin mouse.
+advance_sensitivity: .res 1
+.endif  ; CONFIG_MOUSE_SENSITIVITY
+
+
+.segment "CODE"
+
+; Performs OAM DMA and reads a mouse and one controller.
+.proc OamDmaAndJoypads
+  ; Strobe the joypads.
+  ldx #$00
+  ldy #$01
+  sty mouse
+  sty JOYPAD1
+
+ .if CONFIG_MOUSE_SENSITIVITY &lt;&gt; 0
+  ; Clock official mouse sensitivity.
+  lda advance_sensitivity
+  beq :+
+  lda CONFIG_MOUSE_REGISTER
+  stx advance_sensitivity
+ :
+ .endif  ; CONFIG_MOUSE_SENSITIVITY
+
+  stx JOYPAD1
+
+  ; Do OAM DMA.
+  lda #&gt;oam_buffer
+  sta OAM_DMA
+
+  ; Desync cycles: 432, 576, 672, 848, 432*2-4 (860)
+
+  ; DMC DMA:                  ; PUT GET PUT GET        ; Starts: 0
+
+mouse_loop:
+  lda mouse_mask              ; get put get*     *576  ; Starts: 4, 158, 312, 466, [620]
+  and CONFIG_MOUSE_REGISTER   ; put get put GET
+  cmp #$01                    ; put get
+  rol mouse, x                ; put get put get* PUT GET  *432
+  bcc mouse_loop              ; put get (put)          ; Must not cross page boundary.
+
+  inx                         ; put get
+  cpx #$04                    ; put get
+  sty mouse, x                ; put get put GET
+  bne mouse_loop              ; put get (put)          ; Must not cross page boundary.
+
+standard_loop1:
+  lda CONFIG_JOYPAD_REGISTER  ; put get put GET        ; Starts: 619
+  and #$03                    ; put get*         *672
+  cmp #$01                    ; put get
+  rol joypad1_down            ; put get put get put    ; This can desync, but we finish before it matters.
+  bcc standard_loop1          ; get put (get)          ; Must not cross page boundary.
+
+  ; Next cycle: 746
+
+  ; For the SNES controller, we read another byte.
+ .if CONFIG_JOYPAD_SIZE &gt; 1
+  sty joypad1_down+1          ; get put get
+  nop                         ; put get
+standard_loop2:
+  lda CONFIG_JOYPAD_REGISTER  ; put get* put GET *848  ; Starts: 751, [879]
+  and #$03                    ; put get
+  cmp #$01                    ; put get
+  rol joypad1_down+1          ; put get put get put    ; This can desync, but we finish before it matters.
+  bcc standard_loop2          ; get* put (get)   *860  ; Must not cross page boundary.
+
+  ; Next cycle: 878
+ .endif  ; CONFIG_JOYPAD_SIZE
+
+  ; -- Reads are finished and we no longer need to be synced. Now we can calculate button presses here. --
+  
+  rts
+.endproc
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Example_games">Example games</h2></div>
+<p>Games
+</p>
+<ul><li><i><a href="https://www.nesdev.org/wiki/User:Tepples/Thwaite" title="User:Tepples/Thwaite">Thwaite</a></i></li>
+<li><i><a href="../item/misc__action-53.html" title="Action 53">Sliding Blaster</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://rainwarrior.itch.io/nesert-golfing">NESert Golfing</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://khangames.itch.io/nescape">NESCape!</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://mazionach.itch.io/stee">Steel Moons</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://straynus.itch.io/cronelasmansion">Cronela's Mansion</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://kandowontu.itch.io/famidash">Famidash</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://ninjadynamics.itch.io/summer-island">Summer Island Battle Tactics</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://somethingnerdy.com/former-dawn-playable-demo-downloads/">Former Dawn</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://www.romhacking.net/hacks/7718/">Maniac Mansion ROM hack</a></i></li>
+<li><i><a rel="nofollow" class="external text" href="https://www.romhacking.net/hacks/7742/">Shadowgate ROM hack</a></i></li></ul>
+<p>Applications
+</p>
+<ul><li><i><a href="../item/misc__action-53.html" title="Action 53">Theremin</a></i></li>
+<li><a href="../item/apu__audio-drivers.html#Pently" title="Audio drivers">Pently Sound Effects Editor</a></li>
+<li>The menu of any <i><a href="../item/misc__action-53.html" title="Action 53">Action 53</a></i> volume including a game or application with mouse support</li></ul>
+<p>Tests
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/pinobatch/little-things-nes/tree/master/meece">Meece</a>, the first</li>
+<li><a href="../item/misc__emulator-tests.html#Input_Tests" class="mw-redirect" title="Emulator Tests">allpads</a></li>
+<li><a rel="nofollow" class="external text" href="https://github.com/pinobatch/240p-test-mini">240p Test Suite</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<dl><dd><ul><li><a rel="nofollow" class="external text" href="https://snes.nesdev.org/wiki/Mouse">Mouse</a> at SNESdev Wiki</li></ul></dd></dl>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=231607#p231607">forum post</a>: Hyperkin SNES mouse investigation</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236484#p236484">forum post</a>: Hyperkin mouse reads have a speed limit</span>
+</li>
+<li id="cite_note-fullsnes-3"><span class="mw-cite-backlink"><a href="#cite_ref-fullsnes_3-0">↑</a></span> <span class="reference-text">Martin Korth. "<a rel="nofollow" class="external text" href="https://problemkaputt.de/fullsnes.htm#snescontrollersmousetwobuttonmouse">Fullsnes: SNES Controllers Mouse Two Button Mouse</a>".</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=231600#p231600">forum post</a>: Hyperkin SNES Mouse cannot software-cycle sensitivity</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://problemkaputt.de/fullsnes.htm#snescontrollersmousetwobuttonmouse">FullSNES</a> - Nocash SNES Mouse documentation</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=232667#p232667">forum post</a>: SNES Mouse sensitivity measurements</span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=232668#p232668">forum post</a>: Hyperkin Mouse sensitivity measurements</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/misc__synthetic-instructions.html">Synthetic instructions</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/apu__audio-drivers.html">Audio drivers</a></li>
+<li><a href="../item/misc__emulator-tests.html">Emulator tests</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__super-famicom-ntt-data-keypad.html">≪ 前: Super Famicom NTT Data Keypad</a></span><span><a href="../item/controller__tv-net-rank-2-controller.html">次: TV-NET Rank 2 controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

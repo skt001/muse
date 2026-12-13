@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIC lockout chip | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ CIC lockout chip</div>
+</header>
+<h1>CIC lockout chip <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CIC_lockout_chip">CIC lockout chip</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-19T02:31:55Z（rev 24095）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CIC lockout chip</div>
+<h2>説明</h2>
+<p>The frontloading NES has a <b>CIC Lockout Chip</b>, a microcontroller that performs a proprietary handshake, as an anticompetitive measure. The <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">Famicom</a> and toploading NES consoles do not contain this chip. The abbreviation CIC is short for "Checking Integrated Circuit" according to Nintendo's patents.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<p>Both the lockout chip inside the NES and the one on the cartridge are the same IC. The one inside the NES acts as a lock and the one in the cartridge a key. The difference is how they are hooked up. The system is wired so that the output of one CIC is connected to the input of other and vice versa. LOCK/KEY is pulled to +5V inside the NES and grounded on the Cart. Both share the same 4MHZ clock on pin 6. The RESET pin on the key is connected to SLAVE CIC RESET on the lock. The lock's RESET pin is connected to the system reset bus. This can be demonstrated by inserting a game with the system already on. The NES will not work until you press the reset button which will reset the lock CIC, which in turn resets the key. /CPU &amp; PPU RESET is not connected on the key, on the lock it is connected to the CPU and PPU reset pins. Pins 11-15 are grounded on both CIC's in an NES; these are actually used in multi-game systems so that multiple CICs may be addressed within one system. Finally VCC goes to +5V.
+</p><p>Once the system comes out of power-on or reset, the Lock sends the appropriate reset and initialization signals to the key. The key must then return the correct response, otherwise the lock will pull the /CPU &amp; PPU RESET line low with a 1Hz square wave. Since both share the same clock and the lock is able to reset the key, both CIC's stay in sync with each other.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Regions">Regions</h2></div>
+<p>One purpose of the CIC was to restrict the usage of NES consoles and games to the regions they were distributed in, in order to combat out-of-region imports. This was especially important for the PAL and Asian regions since third-parties such as Mattel, ASD, and Bandai were responsible for distributing the NES in those regions before Nintendo subsidiaries were created.
+</p><p>The table below summaries the CIC regions used in 72-pin cartridges. (The <a href="../item/mapper__family-computer-network-system.html" class="mw-redirect" title="Famicom Network System">Famicom Network System</a> contains CICs but does not use 72-pin connectors)
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>CIC Code</th>
+<th>CIC Region
+</th></tr>
+<tr>
+<td>3193</td>
+<td>NTSC
+</td></tr>
+<tr>
+<td>6113</td>
+<td>NTSC
+</td></tr>
+<tr>
+<td>3197</td>
+<td>PAL-A
+</td></tr>
+<tr>
+<td>3195</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>3196</td>
+<td>Asia
+</td></tr>
+<tr>
+<td>3198</td>
+<td><a href="../item/mapper__famicombox.html" title="FamicomBox">FamicomBox</a>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Determining_cartridge_CIC_regions">Determining cartridge CIC regions</h3></div>
+<p>It may be useful to identify the CIC region of a game without physical access to a frontloader NES, screwdriver, or the cartridge itself. To determine the CIC region of a licensed NES game:
+</p>
+<ol><li>Inspect the cartridge's front label. If it contains an ID code (e.g. <i>NES-SM-USA</i> for the USA release of <i>Super Mario Bros.</i>) or only a region code, then look up the region code in the table below.
+<ul><li>Some PAL games may specify PAL-A/B on the front label.</li>
+<li>FamicomBox cartridges have yellow labels with no ID code, and are upside-down compared to standard NES cartridges.</li></ul></li>
+<li>If the ID code is not present (such as in early first-party releases), check the rear label, box, or manual for possible region codes.</li>
+<li>Otherwise, open the cartridge using the correct screwdriver and inspect the CIC itself.</li></ol>
+<p><br>
+The table below maps the known region codes to their respective CIC regions.
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Region Code
+</th>
+<th>Meaning
+</th>
+<th>CIC Region
+</th></tr>
+<tr>
+<td>USA
+</td>
+<td>United States of America
+</td>
+<td>NTSC
+</td></tr>
+<tr>
+<td>CAN
+</td>
+<td>Canada
+</td>
+<td>NTSC
+</td></tr>
+<tr>
+<td>AUS
+</td>
+<td>Australia
+</td>
+<td>PAL-A
+</td></tr>
+<tr>
+<td>GBR
+</td>
+<td>Great Britain
+</td>
+<td>PAL-A
+</td></tr>
+<tr>
+<td>ITA
+</td>
+<td>Italy
+</td>
+<td>PAL-A
+</td></tr>
+<tr>
+<td>UKV
+</td>
+<td>United Kingdom
+</td>
+<td>PAL-A
+</td></tr>
+<tr>
+<td>EEC
+</td>
+<td>European Economic Community
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>ESP
+</td>
+<td>España (Spain)
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>FRA
+</td>
+<td>France
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>FRG
+</td>
+<td>Federal Republic of Germany
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>GPS
+</td>
+<td>Multiple countries (English box with local-language sticker &amp; manual)
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>HOL
+</td>
+<td>Holland (Netherlands)
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>KOR
+</td>
+<td>Korea (Hyundai Comboy)
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>NOE
+</td>
+<td>Nintendo of Europe
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>SCN
+</td>
+<td>Scandinavia (Denmark, Norway, Sweden, Finland, Iceland)
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>SWE
+</td>
+<td>Sweden
+</td>
+<td>PAL-B
+</td></tr>
+<tr>
+<td>ASI
+</td>
+<td>Asia
+</td>
+<td>Asia
+</td></tr>
+<tr>
+<td>HKG
+</td>
+<td>Hong Kong
+</td>
+<td>Asia
+</td></tr></tbody></table>
+<p>Codes which only appear on boxes/manuals (TODO: CIC regions):
+</p>
+<ul><li>GRE - Greece</li>
+<li>ISR - Israel</li></ul>
+<p>Codes which only appear on rear cartridge labels (usually to denote languages):
+</p>
+<ul><li>ASD - logo for Audio Sound Distribution (distributor of early FRA releases, later merged/replaced by Bandai)</li>
+<li>DAS - Deutsch (German) &amp; Spanish</li>
+<li>EAI - England, Australia (Oceania), Italy</li>
+<li>FAH - French &amp; Hollands (Dutch)</li></ul>
+<p>Officially rebranded regional variants (TODO: verify console CICs):
+</p>
+<ul><li>Playtronic (Brazil) - NTSC (<a href="https://en.wikipedia.org/wiki/PAL-M" class="extiw" title="wikipedia:PAL-M">PAL-M video</a> conversion is handled by an additional board)</li>
+<li>Samurai (India) - Asia</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Disabling">Disabling</h2></div>
+<p>Disabling the CIC is a popular after-market modification which allows out-of-region games to boot on the frontloader NES, though game compatibility is not guaranteed. This is especially useful on PAL units due to the A/B region split.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Two-wire_method">Two-wire method</h3></div>
+<p>Using just two wires, the CIC can be held in reset and the console's reset button can directly control the CPU and PPU's /RESET inputs instead. Compared to the pin 4 method, this has the advantage of being reversible while still being fairly simple to do. It is done by connecting the lock CIC's pin 7 (CIC RESET in) to the 74HCU04 inverter's pin 1 (oscillator), and the 74HCU04 inverter's pin 2 to the lock CIC's pin 9 (CPU and PPU /RESET in).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_4_method">Pin 4 method</h3></div>
+<p>When communication between the two CICs fails, it is only the lock, not the key, the asserts its reset output. Therefore, configuring the CIC in the console as a key prevents it from resetting. This can be done by disconnecting the console CIC's pin 4 from the board. Optionally, this disconnected pin can be tied to ground, but the CIC has internal pulldowns that make the pin read as 0 even if left floating.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Defeating">Defeating</h2></div>
+<p>Boards made by <a href="https://en.wikipedia.org/wiki/Camerica" class="extiw" title="wikipedia:Camerica">Camerica</a>, <a href="https://en.wikipedia.org/wiki/Color_Dreams" class="extiw" title="wikipedia:Color Dreams">Color Dreams</a>, <a href="https://en.wikipedia.org/wiki/American_Video_Entertainment" class="extiw" title="wikipedia:American Video Entertainment">AVE</a>, and <a href="https://en.wikipedia.org/wiki/American_Game_Cartridges" class="extiw" title="wikipedia:American Game Cartridges">AGCI</a>, as well as older Famicom to NES adapters, contain a charge pump to create waveforms involving -5V, which freezes the CIC. Later runs of frontloading NES consoles have diodes to protect against out-of-spec voltages on the CIC data pins, but not on the reset pins.
+</p><p>In late 2006, Tengen's "Rabbit" chip was completely reverse-engineered and a <a href="https://en.wikipedia.org/wiki/PIC_microcontroller" class="extiw" title="wikipedia:PIC microcontroller">PIC</a>-based <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=1219">clone</a> was successfully made.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinout">Pinout</h2></div>
+<ul><li><a href="../item/hardware__cic-lockout-chip-pinout.html" title="CIC lockout chip pinout">CIC lockout chip pinout</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Reference">Reference</h2></div>
+<ul><li>The CIC is explained in US patents 4,799,635 and 5,070,479.</li>
+<li>A CIC stun circuit/IC is patented in US patent 5,004,232. Chips based on this patent were used in <a href="../item/mapper__ines-mapper-034.html#NINA-001/NINA-002" title="INES Mapper 034">NINA-001/NINA-002</a>.</li>
+<li><a rel="nofollow" class="external free" href="https://www.thelegendofnes.com/ntsc-pal">https://www.thelegendofnes.com/ntsc-pal</a></li>
+<li><a rel="nofollow" class="external free" href="https://www.thelegendofnes.com/id-codes">https://www.thelegendofnes.com/id-codes</a></li>
+<li><a rel="nofollow" class="external free" href="https://www.thelegendofnes.com/brazil">https://www.thelegendofnes.com/brazil</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/mapper__family-computer-network-system.html">Family Computer Network System</a></li>
+<li><a href="../item/mapper__famicombox.html">FamicomBox</a></li>
+<li><a href="../item/hardware__cic-lockout-chip-pinout.html">CIC lockout chip pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__ccu-v2-00-cf30288-pinout.html">≪ 前: CCU v2.00 CF30288 pinout</a></span><span><a href="../item/hardware__cic-lockout-chip-pinout.html">次: CIC lockout chip pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

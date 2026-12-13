@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite cel streaming | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Sprite cel streaming</div>
+</header>
+<h1>Sprite cel streaming <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sprite_cel_streaming">Sprite cel streaming</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-01-06T02:06:20Z（rev 19053）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sprite cel streaming</div>
+<h2>説明</h2>
+<p><b>Sprite cel streaming</b> is a method of animating sprites in games using CHR RAM.
+When the game wants to change to a new cel (frame of animation), the game copies the cel from PRG ROM to CHR RAM during vertical blanking.
+Normally, about 8 tiles (128 bytes) can be copied this way in a single NTSC vblank.
+</p><p>Games known to use streaming:
+</p>
+<ul><li><i>Battletoads</i> streams the player 1 and 2 sprites and turns rendering on late to increase bandwidth to CHR RAM.</li>
+<li><i>Solstice</i> not only streams the sprites of Shadax but also clips them against the shape of the background in software.</li>
+<li><i>Haunted: Halloween '85</i> reserves two 16-tile buffers for each of six actors, one for the current frame and one for the next. Whenever the video memory transfer buffer isn't in use, the game predicts the next frame for each sprite based on the current one. For example, the most common frame in a walk is the next in the same walk cycle, and the most common frame after a punch or other attack is the next attack in the combo. Thus if most changes are predicted accurately, there's less of a bottleneck in loading the frame when prediction occasionally fails.</li>
+<li><i>Astérix</i></li>
+<li><i>The Lion King</i></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__software-serial-routine.html">≪ 前: Software Serial Routine</a></span><span><a href="../item/misc__sprite-overflow-games.html">次: Sprite overflow games ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

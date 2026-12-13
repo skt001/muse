@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 072 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 072</div>
+</header>
+<h1>INES Mapper 072 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_072">INES Mapper 072</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:39:59Z（rev 24541）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 072</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 072</a> describes games released on Jaleco's JF-17 board.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 128 KiB (256KiB for <a href="../item/mapper__ines-mapper-092.html" title="INES Mapper 092">mapper 92</a>)</li>
+<li>PRG ROM bank size: 16 KiB</li>
+<li>PRG RAM: None</li>
+<li>CHR capacity: 128 KiB ROM</li>
+<li>CHR bank size: 8 KiB</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Cuttable trace selects vertical or horizontal mirroring</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: Yes</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Bank_select_($8000-$FFFF,_128s_bit)"><span id="PRG_Bank_select_.28.248000-.24FFFF.2C_128s_bit.29"></span>PRG Bank select ($8000-$FFFF, 128s bit)</h3></div>
+<pre> 7  bit  0
+ Pxxx DDDD
+ |    ||||
+ |    |+++- 16 KB PRG ROM bank for CPU $8000-$BFFF
+ |    +---- Required by <a href="../item/mapper__ines-mapper-092.html" title="INES Mapper 092">mapper 92</a> games only
+ +--------- When a 1 is written after a 0 was previously written, load the bank specified by D
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Bank_select_($8000-$FFFF,_64s_bit)"><span id="CHR_Bank_select_.28.248000-.24FFFF.2C_64s_bit.29"></span>CHR Bank select ($8000-$FFFF, 64s bit)</h3></div>
+<pre> 7  bit  0
+ xCxx DDDD
+  |   ||||
+  |   ++++- 8 KB CHR ROM bank for PPU $0000-$1FFF
+  +-------- When a 1 is written after a 0 was previously written, load the bank specified by D
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Audio_playback_control_($8000-$FFFF,_32s_and_16s_bits)"><span id="Audio_playback_control_.28.248000-.24FFFF.2C_32s_and_16s_bits.29"></span>Audio playback control ($8000-$FFFF, 32s and 16s bits)</h3></div>
+<pre> 15   11 address   0  7 data  0
+ ---- ---- ---- ----  ---- ----
+ 1... .... ...A AAAA  xxRS ....
+              | ||||    ||
+              | ||||    |+------ While 0 and no previous sound is playing, start playing
+              | ||||    |        sound specified by A.
+              | ||||    +------- While 0, the µPD7756C sound IC is held in reset and unable
+              | ||||             to make sound.  Hold this low for at least 34 cycles.
+              +-++++------------ The sound to play when triggered by S bit
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<ul><li>A <a href="../item/hardware__74161.html" title="74161">74161</a> is attached to the top 4 bits of the data bus, in the exact same way as in all of Nintendo's discrete logic mappers.</li>
+<li>The top two output bits of the '161 connect to the CLOCK pins of two different <a href="../item/hardware__74174.html" title="74174">74174s</a>.</li>
+<li>The '174 latches the contents of the bottom 4 bits of the data bus when its CLOCK pin goes from 0 to 1.</li>
+<li>Three of a <a href="../item/hardware__7432.html" title="7432">7432</a>'s OR gates are used to make the PRG act like <a href="../item/mapper__uxrom.html" title="UxROM">UNROM</a>. (The last is used to allow for a 28-pin 128kB CHR ROM)</li>
+<li>The bottom two output bits of the '161 connect to the /RESET and /START pins of the µPD7756C sound IC.</li></ul>
+<p>A design that replaced the '161 with a <a href="../item/hardware__74139.html" title="74139">74139</a> could have the side effect of preventing bus conflicts. However, the <a href="../item/mapper__ines-mapper-086.html#References" title="INES Mapper 086">µPD7756</a> requires that its /RESET signal be low for at least 19µs and its /START timing requirements may also be too strict for the NES, so Jaleco used a latch instead of a demultiplexer.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Three games are known to use this mapper:
+<ul><li>Moero!! Juudou Warriors</li>
+<li>Moero!! Pro Tennis — with expansion sound</li>
+<li>Pinball Quest — occasionally induces bus conflicts on bits that end up not mattering</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="In_Disch&#x27;s_style"><span id="In_Disch.27s_style"></span>In Disch's style</h2></div>
+<pre> ========================
+ =  Mapper 072          =
+ ========================
+ 
+ Example Games:
+ --------------------------
+ Pinball Quest (J)
+ Moero!! Pro Tennis
+ Moero!! Juudou Warriors
+ 
+ 
+ Registers (**BUS CONFLICTS**):
+ ---------------------------
+ 
+   $8000-FFFF:  [PCRS DDDD]
+     P = When a 1 is written after a 0 was previously written,
+         the bottom three bits of the data bus are copied to the PRG bank select
+     C = When a 1 is written after a 0 was previously written,
+         the bottom four bits of the data bus are copied to the CHR bank select
+     R = For games that have add-on sound, while 0,
+         the ADPCM playback IC is held in reset and unable to make sound
+     S = For games that have add-on sound, when the value written here changes
+          (direction unknown because the datasheet contradicts itself), 
+         the sound specified by the bottom 5 bits of the address bus is played.
+         Leaving the value at 0 will probably result in erratic audio playback.
+     D = the three- or four- bit bank number to switch to, as appropriate.
+ 
+ 
+ Notes:
+ ---------------------------
+ 
+ Commands pass through a latch.  Rather than writing to the regs directly, you write the
+ desired page number and command to the latch, then send another command that readies it for the next time.
+ 
+    Commands (PC bits together):
+      %00 = Do nothing (prepare for next write)
+      %01 = Set CHR Page
+      %10 = Set PRG page
+      %11 = Set both simultaneously
+ 
+    Example:
+      If a game wanted to select CHR page 3, it would first write $43, then $03.  The $43 fills the latch with command 
+      bits $4, which instruct bank $3 to be used for CHR; then the write of $03 prepares for the next write by
+      resetting the command bits to $0. The $03 should be able to be any value from $00 to $0F, because the command
+      bits are what is crucial.
+ 
+ No current theory explains why games go to any effort to put the bank's nybble in the second byte, although perhaps
+ it has to do with not disturbing the bank registers while the logic propagates.
+ 
+ CHR Setup:
+ ---------------------------
+ 
+       $0000   $0400   $0800   $0C00   $1000   $1400   $1800   $1C00 
+     +---------------------------------------------------------------+
+     |                            CHR Reg                            |
+     +---------------------------------------------------------------+
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+       $8000   $A000   $C000   $E000  
+     +---------------+---------------+
+     |    PRG Reg    |     { -1}     |
+     +---------------+---------------+
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-092.html">INES Mapper 092</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__74174.html">74174</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-071.html">≪ 前: INES Mapper 071</a></span><span><a href="../item/mapper__ines-mapper-074.html">次: INES Mapper 074 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74193 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74193</div>
+</header>
+<h1>74193 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74193">74193</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-13T10:51:50Z（rev 24436）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74193</div>
+<h2>説明</h2>
+<p>The <b>74193</b> is a 74-series synchronous 4-bit binary up/down counter.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinout">Pinout</h2></div>
+<pre>74193 Pinout  
+ 
+                          .--__--. 
+                     D1 -&gt;|01  16|-- VCC 
+                     Q1 &lt;-|02  15|&lt;- D0 
+                     Q0 &lt;-|03  14|&lt;- +Clear 
+                   Down -&gt;|04  13|-&gt; Borrow Out 
+                     Up -&gt;|05  12|-&gt; Carry Out 
+                     Q2 &lt;-|06  11|&lt;- /Load
+                     Q3 &lt;-|07  10|&lt;- D2 
+                    GND --|08  09|&lt;- D3 
+                          '------' 
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<ul><li>VCC, GND: power supply</li>
+<li>D0-D3: data inputs</li>
+<li>Q0-Q3: counter outputs</li>
+<li>/Load: copy the current content of D to Q when this pin is low</li>
+<li>Up, Down: count up or down the Q at the <b>rising edge</b> of these pins</li>
+<li>+Clear: set all Q contents to 0 when this pin is high</li>
+<li>Carry Out, Borrow Out: <b>normally high</b>, becomes low when the counter was at 15 (Carry Out) or 0 (Borrow Out) and the <b>falling edge</b> of Up/Down happens, <b>stays low</b> until the <b>rising edge</b> of Up/Down</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Signal_diagram">Signal diagram</h2></div>
+<pre>Q0-Q3 (dec) 00000  1   2   1   0     15...   0          1     0  15         14
+            |||||  |   |   |   |     |||||   |          |     |  |          |
+D0-D3 (dec) xxxxx  x   x   x   x     15...   x          x     x  x          x
+            |||||  |   |   |   |     |||||   |          |     |  |          |
+Up          xxxxx__/^\_/^\___________xxxxx___/^^^\______/^^^\_________________
+Down        xxxxx__________/^\_/^\___xxxxx____________________/\_/^^^\______/^
+
+Carry Out   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\______/^^^^^^^^^^^^^^^^^^^^^
+Borrow Out  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\______/^
+
+/Load       xxxxx^^^^^^^^^^^^^^^^^^^^\___/^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++Clear      ^^^^^\____________________________________________________________
+
+_ = low
+^ = high
+/ = rising edge
+\ = falling edge
+x = doesn't matter
+</pre>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://www.futurlec.com/Datasheet/74ls/74LS193.pdf">[1]</a>
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74174.html">≪ 前: 74174</a></span><span><a href="../item/hardware__7427.html">次: 7427 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

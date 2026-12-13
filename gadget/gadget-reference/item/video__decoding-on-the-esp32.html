@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoding on the ESP32 | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/video.html">ビデオストリーミング</a> ／ Decoding on the ESP32</div>
+</header>
+<h1>Decoding on the ESP32 <span class="tag">[ビデオストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> ビデオストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/VIDEO.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Decoding on the ESP32</div>
+<h2>説明</h2>
+<p><code>tinyh264</code> (AOSP h264bsd via udevbe/tinyh264), with bit-exact changes (406 test streams match upstream and ffmpeg byte for byte): an inlined bit reader, coefficient clears only for coded blocks, a faster start code search, and deblocking per macroblock while the pixels are in cache (15-37% less PSRAM traffic); and, outside what clean streams reach, error recovery (each access unit on its own, kept parameter sets: Trust, above). <code>CONFIG_MUSE_VIDEO_DECODER_IRAM</code> puts its hot code in IRAM: about 44 KB, which on the S3 comes out of the heap a Wi-Fi and UI build needs, so it's off there and the decoder runs from cache.</p>
+<p><code>muse_video.c</code>:</p>
+<ul><li><strong>Two picture slots and two tasks.</strong> The decode task (first core) takes a frame, claims a free slot and hands it to the show task before it decodes; the show task (the UI core) draws picture N while N + 1 decodes.</li><li><strong>Draw while decoding.</strong> The decoder reports rows as they become final (<code>h264bsdSetProgress</code>), and the show task draws them as they come: the top of the picture is on the panel while the bottom is still decoding (received-to-shown 49 -&gt; 30 ms on the StopWatch).</li><li><strong>Straight to the panel.</strong> LVGL is paused while video plays; <code>muse_lcd_bands_frame</code> sets one window for the frame and sends it as Memory Write / Write Continue pieces, each converted from YUV (<code>muse_yuv.c</code>, the S3's SIMD in <code>muse_yuv_pie.S</code>, the S31's in <code>muse_yuv_pie_s31.S</code>) and scaled straight into a free DMA buffer while the one before is on the wire: two times (232 to 464, or 240 to 480 cropped to a round 466 px panel), 3/2 (320 to 480), one to one, or any other factor.</li><li><strong>Playout pacing</strong> (clips): the decoder works up to a frame ahead and the show task keeps the time, so a slow frame borrows the time a quick one left.</li><li><strong>Late live frames are skipped.</strong> A live picture that's late, or whose successor is already decoded whole, isn't drawn (it's still decoded: the next one predicts from it).</li><li><strong>Tearing effect.</strong> On panels whose TE line is wired (the Waveshare 1.75C and 1.75, GPIO13; the ESP-Mosaico, GPIO43) each frame starts at a moment its write stays clear of the panel's scan, so it shows no tear line (<code>muse_lcd_bands_set_te</code>). A whole 466 px frame takes 26 ms to write, longer than the panel's 16.8 ms refresh, so it can start only in the first 6 ms or so of a scan: at most 29.8 fps, and live pictures reach the panel 20-25 ms later than unsynchronised ones (51-61 ms from in to shown on the 1.75C instead of about 31; 0.35% of frames still meet the scan).</li><li><strong>Bands, one per core.</strong> On chips fast enough for big pictures (the S31) the bottom band decodes on the UI core while the top decodes on the first; the gadget asks for uneven bands (<code>band_split_pct</code> 60) because the UI core also converts and sends.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/video.html">分類ページ: ビデオストリーミング</a></li>
+<li><a href="../item/video__top.html">Video streaming to a gadget: how it works and why</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-pieces.html">The pieces</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__frames.html">Frames</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__wi-fi.html">Wi-Fi</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__trust.html">Trust</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__ble-mgcommands.html">BLE (mgcommands)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__the-budget-2.html">The budget</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__on-the-wire.html">On the wire</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__latency-and-quality.html">Latency and quality</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__measured-over-ble.html">Measured over BLE</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-the-camera-live.html">Encoding the camera (live)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__encoding-clips-pre-recorded-video.html">Encoding clips (pre-recorded video)</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__vp8.html">VP8</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__sizes-and-bitrates.html">Sizes and bitrates</a> <span class="count">(protocols/VIDEO.md)</span></li>
+<li><a href="../item/video__checking-a-change.html">Checking a change</a> <span class="count">(protocols/VIDEO.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/video__encoding-clips-pre-recorded-video.html">≪ 前: Encoding clips (pre-recorded video)</a></span><span><a href="../item/video__vp8.html">次: VP8 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

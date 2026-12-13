@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandai LZ93D50 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Bandai LZ93D50 pinout</div>
+</header>
+<h1>Bandai LZ93D50 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Bandai_LZ93D50_pinout">Bandai LZ93D50 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-05-08T17:38:36Z（rev 21114）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Bandai LZ93D50 pinout</div>
+<h2>説明</h2>
+<p><br>
+</p>
+<pre>           .---\/---.                      
+        ?? |  1  52 | -- +5V                                       PPU A10 -&gt; /  1  52 \ -&gt; CHR A12? (=EXT PRG P31)
+        ?? |  2  51 | -&gt; PRG RAM /CS                              PPU A11 -&gt; /  2    51 \ -&gt; CHR A15?
+PRG /CE &lt;- |  3  50 | ?? ?                               PPU A12? (=GND) -&gt; /  3      50 \ &lt;- PPU /RD? (=GND)
+    +5V ?? |  4  49 | ?? +5V                            PPU A13? (=GND) -&gt; /  4        49 \ &lt;- CPU R/W
+     M2 -&gt; |  5  48 | ?? ?                                           ? ?? /  5          48 \ &lt;- CPU D2
+CPU A13 -&gt; |  6  47 | -&gt; PRG A17                                  GND -- /  6            47 \ &lt;- CPU D1
+CPU A14 -&gt; |  7  46 | -&gt; PRG A15                                 SDA ?? /  7              46 \ &lt;- CPU D0
+ CPU A3 -&gt; |  8  45 | -&gt; PRG A14                            SCL INT &lt;- /  8                45 \ &lt;- CPU /ROMSEL
+ CPU A2 -&gt; |  9  44 | -&gt; PRG A16                          ? (=GND) -&gt; /  9                  44 \ &lt;- CPU A0
+ CPU A1 -&gt; | 10  43 | &lt;- CPU D7                          CHR /CE? &lt;- / 10                    43 \ &lt;- CPU A1
+ CPU A0 -&gt; | 11  42 | &lt;- CPU D6                         CHR A10? &lt;- / 11                      42 \ &lt;- CPU A2
+/ROMSEL -&gt; | 12  41 | &lt;- CPU D5                        CHR A16? &lt;- / 12                        41 \ &lt;- CPU A3
+ CPU D0 -&gt; | 13  40 | &lt;&gt; CPU D4            CHR A11? (=6264 P1) &lt;- / 13                          40 \ ?? ?
+ CPU D1 -&gt; | 14  39 | &lt;- CPU D3            CHR_A13? (=SCL_EXT) &lt;- \ 14                          39 / &lt;- CPU A14
+ CPU D2 -&gt; | 15  38 | -&gt; /IRQ                          CHR A14? &lt;- \ 15                        38 / &lt;- CPU A13
+    R/W -&gt; | 16  37 | -&gt; CIRAM A10                      CHR A17? &lt;- \ 16                      37 / &lt;- M2
+PPU /RD -&gt; | 17  36 | -&gt; CHR A17                        CIRAM A10 &lt;- \ 17                    36 / ?? ?
+CHR A15 &lt;- | 18  35 | -&gt; CHR A14                                 ? ?? \ 18                  35 / -&gt; PRG /CE (=EXT ROM /RD)
+CHR A12 &lt;- | 19  34 | -&gt; CHR A13                               /IRQ &lt;- \ 19                34 / ?? ?
+PPU A10 -&gt; | 20  33 | -&gt; CHR A11                              CPU D3 -&gt; \ 20              33 / -- GND
+PPU A11 -&gt; | 21  32 | -&gt; CHR A16                               CPU D4 -&gt; \ 21            32 / -- VCC
+PPU A12 -&gt; | 22  31 | -&gt; CHR A10                                CPU D5 -&gt; \ 22          31 / -&gt; /$6000-$7FFF (=74368's/OE)
+PPU A13 -&gt; | 23  30 | -&gt; CHR /CE                                 CPU D6 -&gt; \ 23        30 / ?? ?
+    GND -- | 24  29 | &lt;- **                                       CPU D7 -&gt; \ 24      29 / ?? ?
+      ? ?? | 25  28 | -&gt; I²C SCL                                  PRG A16 &lt;- \ 25    28 / -&gt; PRG A17
+    GND -- | 26  27 | &lt;&gt; I²C SDA                                   PRG A14 &lt;- \ 26  27 / -&gt; PRG A15
+           '--------'                         
+Bandai LZ93D50: 52-pin shrink PDIP                                 Bandai LZ93D50P: QFP52 0.65mm pitch
+(Canonically <a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">iNES Mapper 159</a>)                                   (Canonically <a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">iNES Mapper 157</a>)                                      
+                                                         
+** Grounded on BA-JUMP2. Floating on other games.         * This chip is used only in Datach Joint System Adapter with
+   Seems likely to be an enable for reading I²C from        non-canonical connections (marked as =...)
+   $6000-$7fff (internal pullup, normally floating)       * Behaviour of pins ending with "?" is not confirmed, but it
+                                                            is suggested by their location identical to PDIP version 
+</pre>
+<p>Bandai's variants of the LZ93D50 are almost as bad as <a href="../item/mapper__mmc1-pinout.html" title="MMC1 pinout">MMC1</a>.
+</p><p><a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">BA-JUMP2</a>: supports PRG RAM instead of I²C, replaces banked CHR-ROM with unbanked CHR-RAM, and increases PRG max to 512KiB:
+</p>
+<pre>PPU /RD -&gt; | 17  36 | -&gt; <b>n/c</b>
+    <b>n/c</b> &lt;- | 18  35 | -&gt; <b>n/c</b>
+    <b>n/c</b> &lt;- | 19  34 | -&gt; <b>n/c</b>
+PPU A10 -&gt; | 20  33 | -&gt; <b>n/c</b>
+PPU A11 -&gt; | 21  32 | -&gt; <b>n/c</b>
+    <b>GND</b> -&gt; | 22  31 | -&gt; <b>PRG A18</b>
+    <b>GND</b> -&gt; | 23  30 | -&gt; <b>n/c</b>
+    GND -- | 24  29 | &lt;- <b>GND</b>
+      ? ?? | 25  28 | -&gt; <b>PRG RAM +CS</b>
+    GND -- | 26  27 | &lt;&gt; <b>n/c</b>
+           '--------'
+</pre>
+<p><a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">Datach Joint ROM System</a>: Two separate I²C clocks, replaces banked CHR-ROM with unbanked CHR-RAM, and external barcode reader.
+</p><p>This IC is actually a 52-pin QFP, with a slightly different pin order from the PDIP instantiation. The pertinent changes:
+</p>
+<ul><li>I²C SCL is only for the internal EEPROM</li>
+<li>CHR A13 is External I²C SCL</li>
+<li>WRAM /CS drives a tristateable buffer that connects barcode data to CPU D3.</li></ul>
+<p>See also:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="http://seesaawiki.jp/famicomcartridge/d/Bandai%20Datach">http://seesaawiki.jp/famicomcartridge/d/Bandai%20Datach</a></li>
+<li><a rel="nofollow" class="external free" href="http://seesaawiki.jp/famicomcartridge/d/Bandai%20LZ93D50%20standard">http://seesaawiki.jp/famicomcartridge/d/Bandai%20LZ93D50%20standard</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-159.html">INES Mapper 159</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+<li><a href="../item/mapper__mmc1-pinout.html">MMC1 pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-153.html">INES Mapper 153</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__bandai-karaoke-studio-pinout.html">≪ 前: Bandai Karaoke Studio pinout</a></span><span><a href="../item/hardware__bandai-m60001-0115p-pinout.html">次: Bandai M60001-0115P pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

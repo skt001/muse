@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP pins | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ EXP pins</div>
+</header>
+<h1>EXP pins <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/EXP_pins">EXP pins</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-15T10:17:30Z（rev 22128）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">EXP pins</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">EXP pins</a> are expansion pins present on the 72-pin NES cartridge connector and which connect to the expansion port on the bottom of the NES-001 console. These pins were not used by any officially released consumer device, but are used by various unlicensed devices and the <a href="../item/mapper__famicombox.html" title="FamicomBox">FamicomBox</a> hotel console.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Pin_summary">Pin summary</h2></div>
+<table class="tabular sortable">
+
+<tbody><tr>
+<th>Device
+</th>
+<th class="unsortable">EXP0
+</th>
+<th class="unsortable">EXP1
+</th>
+<th class="unsortable">EXP2
+</th>
+<th class="unsortable">EXP3
+</th>
+<th class="unsortable">EXP4
+</th>
+<th class="unsortable">EXP5
+</th>
+<th class="unsortable">EXP6
+</th>
+<th class="unsortable">EXP7
+</th>
+<th class="unsortable">EXP8
+</th>
+<th class="unsortable">EXP9
+</th>
+<th>Type
+</th></tr>
+<tr>
+<th style="text-align: left"><a href="#Broke_Studio_discrete_mapper_cartridges">Broke Studio discrete mapper cartridges</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Broke_Studio_MMC_mapper_cartridges">Broke Studio MMC mapper cartridges</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Broke_Studio_Rainbow_mapper_cartridges">Broke Studio Rainbow mapper cartridges</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#CopyNES">CopyNES</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Console
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="../item/misc__everdrive-n8.html" title="Everdrive N8">Everdrive N8</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="../item/misc__everdrive-n8-pro.html" title="Everdrive N8 Pro">Everdrive N8 Pro</a>
+</th>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Expansion_Port_Sound_Module_(EPSM)">Expansion Port Sound Module (EPSM)</a>
+</th>
+<td>
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#ExROM_(MMC5)">ExROM (MMC5)</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Extended_NES_I/O_(ENIO)">Extended NES I/O (ENIO)</a>
+</th>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Famicom-to-NES_adapter">Famicom-to-NES adapter</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪*
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪*
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#FamicomBox">FamicomBox</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Console
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#INL_cartridges">INL cartridges</a>
+</th>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">✓*
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">
+</td>
+<td style="text-align: center">
+</td>
+<td style="text-align: center">♪
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#INL_Expansion_Audio_Dongle_Slim">INL Expansion Audio Dongle Slim</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">~
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Muramasa_NES_FDS">Muramasa NES FDS</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#NES_Hub">NES Hub</a>
+</th>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~♪
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~♪
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~♪
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#NES-21G-CPU-72P">NES-21G-CPU-72P</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#PowerPak">PowerPak</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">♪
+</td>
+<td style="text-align: center">~
+</td>
+<td style="text-align: center">~
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#PowerPak_Lite">PowerPak Lite</a>
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Cartridge
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="#Simple_Famicom_Expansion_Audio_Module_(SFEAM)">Simple Famicom Expansion Audio Module (SFEAM)</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪*
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪*
+</td>
+<td>Expansion
+</td></tr>
+<tr>
+<th style="text-align: left"><a href="https://www.nesdev.org/w/index.php?title=TinyNES&amp;action=edit&amp;redlink=1" class="new" title="TinyNES (page does not exist)">TinyNES</a>
+</th>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td style="text-align: center">♪
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Console
+</td></tr></tbody></table>
+<p>✓ : This pin is used.<br>
+♪ : This pin is used for expansion audio output (cartridge) or input (expansion device or console).<br>
+* : This pin is used by some, but not all such devices.<br>
+~ : This pin is connected, but lacks a specific function.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pin_notes">Pin notes</h2></div>
+<table class="wikitable">
+
+<tbody><tr>
+<th rowspan="2">Pin
+</th>
+<th colspan="2">Pin exists on:
+</th>
+<th rowspan="2">Notes
+</th></tr>
+<tr>
+<th>NES-001
+</th>
+<th>NES-101
+</th></tr>
+<tr>
+<th>EXP0
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Some modern cartridges connect EXP0 to ground, likely because of the presence of a ground pin on the Famicom's cartridge connector in the region where the EXP pins are placed on the NES' connector. This provides no benefit because consoles don't put ground there, and it adds risk because a console or expansion port signal could be unexpectedly shorted to ground. For example, inserting such a cartridge into the FamicomBox can short 5V to ground through this pin, causing damage to the cartridge or console.
+</td></tr>
+<tr>
+<th>EXP1
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP2
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>EXP2 is used by some Famicom-to-NES adapters for expansion audio, but no cartridges are known to use it for this purpose.
+</td></tr>
+<tr>
+<th>EXP3
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP4
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP5
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP6
+</th>
+<td style="text-align: center">✓
+</td>
+<td>
+</td>
+<td>EXP6 has become the standard console input for expansion audio and is used by flash carts, modern homebrew, and modern Famicom-to-NES adapters.
+</td></tr>
+<tr>
+<th>EXP7
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP8
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>
+</td></tr>
+<tr>
+<th>EXP9
+</th>
+<td style="text-align: center">✓
+</td>
+<td style="text-align: center">✓
+</td>
+<td>Because EXP6 is not present on the NES-101, EXP9 is often used as a secondary audio output so the NES-101 can be modified to use it.
+</td></tr></tbody></table>
+<p><b>Note</b>: On the NES-101, the EXP pins that don't exist are not even present on the cartridge slot; that is, there is no metal making contact with those cartridge pins, preventing their use. The other EXP pins connect to the board, but are not routed anywhere, so they are available for console modifications.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Devices">Devices</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Broke_Studio_discrete_mapper_cartridges">Broke Studio discrete mapper cartridges</h3></div>
+<p>Broke Studio's NROM, BNROM, and UNROM512 boards use EXP0 and EXP5 for programming and ROM and CIC, respectively.
+</p>
+<pre>   Programmer     |      Cart       |     Programmer
+                   -----------------
+                         ...
+                  |20 EXP4
+                  |19 EXP3   EXP5 55| &lt;- ATtiny13 AVR reset
+                  |18 EXP2   EXP6 54|
+                  |17 EXP1   EXP7 53|
+   PRG-ROM /WE -&gt; |16 EXP0   EXP8 52|
+                             EXP9 51|
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Broke_Studio_MMC_mapper_cartridges">Broke Studio MMC mapper cartridges</h3></div>
+<p>Broke Studio's MMC board uses EXP5 for programming the CIC and outputs expansion audio on both EXP6 and EXP9. These audio outputs are tied together.
+</p>
+<pre> Programmer or                           Programmer or
+ Expansion port   |      Cart       |    Expansion Port
+                   -----------------
+                         ...
+                  |20 EXP4
+                  |19 EXP3   EXP5 55| &lt;- ATtiny13 AVR reset
+                  |18 EXP2   EXP6 54| -&gt; audio
+                  |17 EXP1   EXP7 53|
+                  |16 EXP0   EXP8 52|
+                             EXP9 51| -&gt; audio
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Broke_Studio_Rainbow_mapper_cartridges">Broke Studio Rainbow mapper cartridges</h3></div>
+<p>Broke Studio's Rainbow mapper board uses EXP5 for programming the CIC and is capable of outputting <i>different</i> expansion audio on each of EXP6 and EXP9. The Rainbow mapper itself produces just one audio stream, which software can choose to output on either or both of these pins. However, the cartridge pins connect to separate FPGA pins, and so another mapper implemented on the same board could output unique audio on each.
+</p>
+<pre> Programmer or                           Programmer or
+ Expansion port   |      Cart       |    Expansion Port
+                   -----------------
+                         ...
+                  |20 EXP4
+                  |19 EXP3   EXP5 55| &lt;- ATtiny13 AVR reset
+                  |18 EXP2   EXP6 54| -&gt; audio 1
+                  |17 EXP1   EXP7 53|
+                  |16 EXP0   EXP8 52|
+                             EXP9 51| -&gt; audio 2
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CopyNES">CopyNES</h3></div>
+<p>The <a href="../item/hardware__copynes.html" title="CopyNES">CopyNES</a> allows the 2A03 to control EXP0. It's used to write to RAM carts, such as the PowerPak Lite.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Expansion_Port_Sound_Module_(EPSM)"><span id="Expansion_Port_Sound_Module_.28EPSM.29"></span>Expansion Port Sound Module (EPSM)</h3></div>
+<p>The <a href="../item/misc__expansion-port-sound-module.html" class="mw-redirect" title="EPSM">EPSM</a> can be written through either a cart-agnostic universal access mode or a mapper-specific mode, where the cartridge decodes the address and passes chip enable and address bits via EXP pins. It also accepts expansion audio input on EXP2, EXP6, and EXP9, to support as wide a variety of cartridges as possible.
+</p>
+<pre>Expansion Port    |      Cart       |    Expansion Port
+                   -----------------
+                          ...
+       EPSM A1 &lt;- |20 EXP4
+     EPSM /CE2 &lt;- |19 EXP3   EXP5 55|
+         audio &lt;- |18 EXP2   EXP6 54| -&gt; audio
+     EPSM /CE1 &lt;- |17 EXP1   EXP7 53| -&gt; EPSM A0
+                  |16 EXP0   EXP8 52| -&gt; EPSM CE3
+                             EXP9 51| -&gt; audio
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="ExROM_(MMC5)"><span id="ExROM_.28MMC5.29"></span>ExROM (MMC5)</h3></div>
+<p>ExROM boards, using <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>, are configured for expansion audio output on EXP6, though the boards must also have the appropriate resistors and capacitors populated for this to function. EXP5, which is pulled low in the cart, is used as a PRG-RAM read disable.
+</p>
+<pre>Expansion Port    |      Cart       |    Expansion Port
+                   -----------------
+                          ...
+                  |20 EXP4
+                  |19 EXP3   EXP5 55| &lt;- PRG-RAM /OE
+                  |18 EXP2   EXP6 54| -&gt; audio
+                  |17 EXP1   EXP7 53|
+                  |16 EXP0   EXP8 52|
+                             EXP9 51|
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Extended_NES_I/O_(ENIO)"><span id="Extended_NES_I.2FO_.28ENIO.29"></span>Extended NES I/O (ENIO)</h3></div>
+<p>The <a href="../item/misc__extended-nes-i-o.html" class="mw-redirect" title="ENIO">ENIO</a> CPU board can be accessed through either a cart-agnostic compatibility mode or a direct addressing mode, where the cartridge decodes the address and passes R/W and /CE to the ENIO via EXP pins. EXP5 and EXP7-9 are passed to the CPU board, handling R/W, /CE, and presumably other currently-undocumented functionality. EXP6 is used as an expansion audio input. EXP0-4 are routed to an unpopulated header for expansion use.
+</p>
+<pre>      Expansion Port    |      Cart       |    Expansion Port
+                         -----------------
+                                ...
+ENIO J4 header pin 7 ?? |20 EXP4
+ENIO J4 header pin 8 ?? |19 EXP3   EXP5 55| ?? unknown (ENIO CPU board)
+ENIO J4 header pin 5 ?? |18 EXP2   EXP6 54| -&gt; audio
+ENIO J4 header pin 6 ?? |17 EXP1   EXP7 53| -&gt; ENIO R/W
+ENIO J4 header pin 3 ?? |16 EXP0   EXP8 52| -&gt; ENIO /CE
+                                   EXP9 51| ?? unknown (ENIO CPU board)
+                                ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Famicom-to-NES_adapter">Famicom-to-NES adapter</h3></div>
+<p>Some Famicom-to-NES adapters connect expansion audio to an EXP pin. If connected, modern adapters typically use EXP6, though EXP2 has been observed due to its proximity to the audio-to-RF pin on the Famicom cartridge connector.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="FamicomBox">FamicomBox</h3></div>
+<p>The <a href="../item/mapper__famicombox.html" title="FamicomBox">FamicomBox</a> uses the EXP pins primarily to indicate slot ID to the cartridge's 3198 CIC. 9 of the pins are tied to some combination of ground and 5V, which can cause damage to non-FamicomBox cartridges that use EXP pins. One additional pin provides A15, which is not used by any contemporary game. Unlike the NES-001, the FamicomBox does not route any of these pins to any external port for expansion use.
+</p>
+<pre> FamicomBox    |      Cart       |    FamicomBox
+                -----------------
+                       ...
+    CPU A15 -&gt; |20 EXP4
+/SlotIndex3 -&gt; |19 EXP3   EXP5 55| -- GND
+/SlotIndex2 -&gt; |18 EXP2   EXP6 54| -- GND
+/SlotIndex1 -&gt; |17 EXP1   EXP7 53| -- GND
+/SlotIndex0 -&gt; |16 EXP0   EXP8 52| -- +5V
+                          EXP9 51| -- +5V
+                       ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="INL_cartridges">INL cartridges</h3></div>
+<p>Infinite NES Lives cartridges use EXP pins for various purposes, though not universally across all boards. EXP6 and EXP9 are used to output expansion audio to the console. Newer boards use EXP0 as PRG-ROM /WE for writing the cartridges, with a pullup on the board. Some boards use EXP0-3 (and EXP4 on dual-CPLD boards) for a JTAG interface. When an ATtiny13 is used for the CIC, EXP5 acts as AVR reset. The ATtiny13 is configured for high voltage power supply (HVPS) programming at 12v.
+</p>
+<pre> Programmer or                           Programmer or
+ Expansion port   |      Cart       |    Expansion Port
+                   -----------------
+                          ...
+                  |20 EXP4
+                  |19 EXP3   EXP5 55|
+                  |18 EXP2   EXP6 54| -&gt; audio
+                  |17 EXP1   EXP7 53|
+   PRG-ROM /WE -&gt; |16 EXP0   EXP8 52|
+                             EXP9 51| -&gt; audio
+                          ...
+</pre>
+<pre> Programmer or                           Programmer or
+ Expansion port   |      Cart       |    Expansion Port
+                   -----------------
+                         ...
+CPLD2 JTAG TCK -&gt; |20 EXP4
+CPLD1 JTAG TCK -&gt; |19 EXP3   EXP5 55| &lt;- ATtiny13 AVR reset
+      JTAG TMS -&gt; |18 EXP2   EXP6 54| -&gt; audio
+      JTAG TDI -&gt; |17 EXP1   EXP7 53|
+      JTAG TDO -&gt; |16 EXP0   EXP8 52|
+                             EXP9 51| -&gt; audio
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="INL_Expansion_Audio_Dongle_Slim">INL Expansion Audio Dongle Slim</h3></div>
+<p>This expansion port adapter enables expansion audio input on EXP6. While it only has pins on EXP6 and audio mix input by default, pins can be added to it on EXP9 and audio output, though they aren't routed anywhere on the board. Because EXP6 is the default for expansion audio output and the NES-001 is the only console with this expansion port, connecting to EXP9 is unlikely to be useful.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Muramasa_NES_FDS">Muramasa NES FDS</h3></div>
+<p>Because the NES-001 doesn't easily allow a cartridge to connect with another device via an external cable, Muramasa's NES FDS connects the RAM adapter cartridge and disk drive via the EXP pins.
+</p>
+<pre>            Expansion Port    |      Cart       |    Expansion Port
+                               -----------------
+                                      ...
+                serial out &lt;- |20 EXP4
+            (R/W) $4034.W2 &lt;- |19 EXP3   EXP5 55| &lt;- serial in
+ (transfer reset) $4035.W1 &lt;- |18 EXP2   EXP6 54| -&gt; audio
+(write protected) $4032.R2 -&gt; |17 EXP1   EXP7 53| -&gt; $4025.W0 (motor control)
+    (disk /ready) $4032.R1 -&gt; |16 EXP0   EXP8 52| &lt;- $4032.R0 (disk /inserted)
+                                         EXP9 51| &lt;- battery
+                                      ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="NES_Hub">NES Hub</h3></div>
+<p>The <a href="https://www.nesdev.org/w/index.php?title=NES_Hub&amp;action=edit&amp;redlink=1" class="new" title="NES Hub (page does not exist)">NES Hub</a> can be configured with DIP switches to use any combination of EXP2, EXP6, and EXP9 for expansion audio. It also exposes all 10 EXP signals on a mini DisplayPort connector for use by other devices. Note that the pins are different on the source (NES Hub) and destination (EXP addon) side; the pinout below uses source/destination for pins.
+</p>
+<pre>                             Expansion Port    |      Cart       |    Expansion Port
+                                                -----------------
+                                                       ...
+                        EXP addon pin 11/15 ?? |20 EXP4
+                        EXP addon pin 09/17 ?? |19 EXP3   EXP5 55| ?? EXP addon pin 03/12
+EXP addon pin 10/05, and (optionally) audio &lt;? |18 EXP2   EXP6 54| ?&gt; EXP addon pin 01/08, and (optionally) audio
+                        EXP addon pin 12/03 ?? |17 EXP1   EXP7 53| ?? EXP addon pin 05/10
+                        EXP addon pin 15/11 ?? |16 EXP0   EXP8 52| ?? EXP addon pin 06/06
+                                                          EXP9 51| ?&gt; EXP addon pin 04/04, and (optionally) audio
+                                                       ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="NES_modem">NES modem</h3></div>
+<p>The NES modem is an unreleased official expansion device that would have allowed online access. It is highly likely this device uses the EXP pins, but no specifics are known.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="NES-21G-CPU-72P">NES-21G-CPU-72P</h3></div>
+<p>The <a href="https://www.nesdev.org/wiki/User:Lidnariq/NES-21G-CPU-72P" title="User:Lidnariq/NES-21G-CPU-72P">NES-21G-CPU-72P</a> board is used in some Nintendo test cartridges and uses the EXP pins to interact with an unknown device. The last value written to $6000 is outputted over 8 EXP pins, with the high bit also signaling whether the M2 and the system clock inputs are not functioning. EXP6 indicates when $6000 is being read, and it is speculated that this would cause the expansion device to drive the latched data onto the CPU data lines. EXP5 is used, but its effect is currently unknown; it may control the PRG-ROM's /OE.
+</p>
+<pre>Expansion Port    |      Cart       |    Expansion Port
+                   -----------------
+                          ...
+      $6000.R4 &lt;- |20 EXP4
+      $6000.R3 &lt;- |19 EXP3   EXP5 55| &lt;- unknown
+      $6000.R2 &lt;- |18 EXP2   EXP6 54| -&gt; $6000 /read
+      $6000.R1 &lt;- |17 EXP1   EXP7 53| -&gt; $6000.R7 OR clocks bad
+      $6000.R0 &lt;- |16 EXP0   EXP8 52| -&gt; $6000.R6
+                             EXP9 51| -&gt; $6000.R5
+                          ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PowerPak">PowerPak</h3></div>
+<p>The <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a> uses EXP0 to allow the CopyNES to program the boot ROM. EXP1-8 are connected to the FPGA and can be used, but only EXP6 has been (for expansion audio output). EXP9 is not connected, and some users have bridged it with EXP6 to enable expansion audio on NES-101 consoles.
+</p>
+<pre>  Expansion Port    |      Cart       |    Expansion Port
+                     -----------------
+                            ...
+     FPGA pin 22 ?? |20 EXP4
+     FPGA pin 20 ?? |19 EXP3   EXP5 55| ?? FPGA pin 19
+     FPGA pin 27 ?? |18 EXP2   EXP6 54| -&gt; audio (FPGA pin 23)
+     FPGA pin 12 ?? |17 EXP1   EXP7 53| ?? FPGA pin 94
+boot ROM program -&gt; |16 EXP0   EXP8 52| ?? FPGA pin 41
+                               EXP9 51|
+                            ...
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PowerPak_Lite">PowerPak Lite</h3></div>
+<p>The <a href="https://www.nesdev.org/w/index.php?title=PowerPak_Lite&amp;action=edit&amp;redlink=1" class="new" title="PowerPak Lite (page does not exist)">PowerPak Lite</a> is programmed with settings for the current game by a CopyNES via EXP0.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Simple_Famicom_Expansion_Audio_Module_(SFEAM)"><span id="Simple_Famicom_Expansion_Audio_Module_.28SFEAM.29"></span>Simple Famicom Expansion Audio Module (SFEAM)</h3></div>
+<p>This expansion port adapter enables expansion audio input on EXP2, EXP6, or EXP9. It comes with a resistor populated only for EXP6 audio, leaving EXP2 and EXP9 disconnected by default.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__famicombox.html">FamicomBox</a></li>
+<li><a href="../item/misc__everdrive-n8.html">Everdrive N8</a></li>
+<li><a href="../item/misc__everdrive-n8-pro.html">Everdrive N8 Pro</a></li>
+<li><a href="../item/hardware__copynes.html">CopyNES</a></li>
+<li><a href="../item/misc__expansion-port-sound-module.html">Expansion Port Sound Module</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/misc__extended-nes-i-o.html">Extended NES I/O</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__diy-dumper-from-scratch.html">≪ 前: DIY dumper from scratch</a></span><span><a href="../item/hardware__exp283-pinout.html">次: EXP283 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

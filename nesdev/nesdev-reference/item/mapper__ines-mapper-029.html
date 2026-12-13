@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 029 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 029</div>
+</header>
+<h1>INES Mapper 029 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_029">INES Mapper 029</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-07-21T11:59:34Z（rev 4093）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 029</div>
+<h2>説明</h2>
+<p>This mapper was allocated on 15-nov-2013 to implement some homebrew games, including Glider. FCEUX acquired support on r3029.
+</p><p>The example board in question was marked as follows: "Sealie Computing", "RET-CUFROM revD", "2/29/08"
+</p><p>The board includes 4x banks worth of full 8KB CHR ram, and 8x 16KB PRG banks. 
+</p><p>It is hard-wired for vertical mirroring, and contains 8KB of WRAM mounted in the usual place. There is no battery, but pads are present and suitable for such a purpose if anyone were so inclined. There are no bus conflicts.
+</p><p>The board contains logic designed for reprogramming from a CopyNES. If EXP0 and R/W go low, /WR reaches the flash ROM. When EXP0 is high, the internal bankswitching register gets accessed.
+</p>
+<pre> Registers:
+ ---------------------------
+ 
+ Range,Mask:   $8000-FFFF, $8000
+ 
+   $8000:  [...P PPCC]
+     C = CHR RAM bank
+     P = PRG ROM bank
+ 
+ PRG Setup:
+ ---------------------------
+      $8000   $A000   $C000   $E000  
+     +-------------------------------+
+     |     $8000     |     { -1}     |
+     +---------------+---------------+
+ 
+ CHR Setup:
+ ---------------------------
+       $0000   $1000   
+     +-------+-------+
+     |     $8000     |
+     +-------+-------+
+</pre>
+<p>Here's a schematic of the board:
+</p>
+<pre>377 O0 --- CRAM A13
+
+377 O1 --- CRAM A14
+             ____
+A14 ---------\    \
+              )    &gt;--- ROM A14
+377 O2 ------/____/
+
+             ____
+A14 ---------\    \
+              )    &gt;--- ROM A15
+377 O3 ------/____/
+
+             ____
+A14 ---------\    \
+              )    &gt;--- ROM A16
+377 O4 ------/____/
+
+             ____
+EXP0 --------\    \
+              )    &gt;--- ROM /WE
+R/W ---------/____/
+
+          ,--------------- 377 CLK
+          |
+          +--------------- ROM /CE
+          |   ____
+/ROMSEL --+--|    \
+             |     )--,
+M2 ----------|____/   |
+          ,-----------'
+          |   ____
+          `--|    `-.
+             |       \
+A14 ---------|        )o-- RAM /CE
+             |       /
+A13 ---------|____,-'
+
+              ____
+EXP0 --------|    `-.
+             |       \
++5V ---------|        )o-- 377 /G
+             |       /
+      ,------|____,-'
+      |
+      `------------------,
+              ____       |
++5V ------+--|    `-.    +-- RAM /OE
+          |  |       \   |
+          `--|        )o-+-- ROM /OE
+             |       /
+R/W ------+--|____,-'
+          |
+          `--------------- RAM /WE
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-027.html">≪ 前: INES Mapper 027</a></span><span><a href="../item/mapper__ines-mapper-031.html">次: INES Mapper 031 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

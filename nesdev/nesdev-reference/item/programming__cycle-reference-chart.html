@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle reference chart | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Cycle reference chart</div>
+</header>
+<h1>Cycle reference chart <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Cycle_reference_chart">Cycle reference chart</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-12T22:49:53Z（rev 24433）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Cycle reference chart</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Clock_rates">Clock rates</h2></div>
+<p>The <b>clock rate</b> of various components in the NES differs between consoles in the USA and Europe due to the different television standards used (NTSC M vs. PAL B). The color encoding method used by the NES (see <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a>) requires that the master clock frequency be six times that of the color subcarrier, but this frequency is about 24% higher on PAL than on NTSC. In addition, PAL has more scanlines per field and fewer fields per second than NTSC.
+Furthermore, the PAL CPU's master clock could have been divided by 15 to preserve the ratio between CPU and PPU speeds, but Nintendo chose to keep the <a href="https://en.wikipedia.org/wiki/Ring_counter" class="extiw" title="wikipedia:Ring counter">Johnson counter</a> structure, which always has an even period, and divide by 16 instead.
+</p><p>So the main differences between the NTSC and PAL PPUs are depicted in the following table:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Property
+</th>
+<th>NTSC (2C02)
+</th>
+<th>PAL (2C07)
+</th>
+<th>"Dendy" PAL Famiclone
+</th>
+<th>RGB (2C03/4/5)
+</th>
+<th>Brazil Famiclone
+</th>
+<th>Argentina Famiclone
+</th></tr>
+<tr>
+<td>Master clock speed
+</td>
+<td>21.477272 MHz ± 40 Hz<br>236.25 MHz ÷ 11 by definition
+</td>
+<td>26.601712 MHz ± 50 Hz<br>26.6017125 MHz by definition
+</td>
+<td>Like PAL
+</td>
+<td>Like NTSC
+</td>
+<td>21.453671 MHz<br>3.067875 GHz ÷ 143 by definition
+</td>
+<td>21.492338 MHz<br>42.984675 MHz ÷ 2 by definition
+</td></tr>
+<tr>
+<td>CPU
+</td>
+<td>Ricoh 2A03
+</td>
+<td>Ricoh 2A07
+</td>
+<td>UMC UA6527P
+</td>
+<td>Ricoh 2A03
+</td>
+<td colspan="2">UMC UA6527
+</td></tr>
+<tr>
+<td>CPU clock speed
+</td>
+<td>21.47~ MHz ÷ 12 = 1.789773 MHz
+</td>
+<td>26.60~ MHz ÷ 16 = 1.662607 MHz
+</td>
+<td>26.60~ MHz ÷ 15 = 1.773448 MHz
+</td>
+<td>Like NTSC
+</td>
+<td>21.45~ MHz ÷ 12 = 1.787806 MHz
+</td>
+<td>21.49~ MHz ÷ 12 = 1.791028 MHz
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a> rate
+</td>
+<td>60.00 Hz
+</td>
+<td>50.00 Hz<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</td>
+<td>59.46 Hz<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</td>
+<td>Like NTSC
+</td>
+<td>59.94 Hz
+</td>
+<td>60.04 Hz
+</td></tr>
+<tr>
+<td>PPU
+</td>
+<td>Ricoh 2C02
+</td>
+<td>Ricoh 2C07
+</td>
+<td>UMC UA6538
+</td>
+<td>Ricoh 2C03, 2C04, 2C05
+</td>
+<td>UMC UA6548
+</td>
+<td>UMC UA6528P
+</td></tr>
+<tr>
+<td>Master clocks per PPU dot
+</td>
+<td>4
+</td>
+<td>5
+</td>
+<td>5
+</td>
+<td>4
+</td>
+<td colspan="2" align="center">4
+</td></tr>
+<tr>
+<td>PPU dots per CPU cycle
+</td>
+<td>3
+</td>
+<td>3.2
+</td>
+<td colspan="4" align="center">Like NTSC
+</td></tr>
+<tr>
+<td>CPU cycles per scanline
+</td>
+<td>341 × 4÷12 = 113<sup>2</sup>⁄<sub>3</sub>
+</td>
+<td>341 × 5÷16 = 106<sup>9</sup>⁄<sub>16</sub>
+</td>
+<td>341 × 5÷15 = 113<sup>2</sup>⁄<sub>3</sub>
+</td>
+<td colspan="3" align="center">Like NTSC
+</td></tr>
+<tr>
+<td>Height of picture
+</td>
+<td>240 scanlines
+</td>
+<td>239 scanlines
+</td>
+<td>Like PAL
+</td>
+<td>Like NTSC
+</td>
+<td>thought to be like NTSC
+</td>
+<td>thought to be like PAL
+</td></tr>
+<tr>
+<td>Nominal visible picture height (see <a href="../item/misc__overscan.html" title="Overscan">Overscan</a>)
+</td>
+<td>224 scanlines
+</td>
+<td>268 scanlines
+</td>
+<td>Like PAL
+</td>
+<td>Like NTSC
+</td>
+<td>Like NTSC
+</td>
+<td>Like PAL
+</td></tr>
+<tr>
+<td>"Post-render" blanking lines between end of picture and <a href="../item/programming__nmi.html" title="NMI">NMI</a>
+</td>
+<td>1 scanline
+</td>
+<td>1 scanline
+</td>
+<td>51 scanlines
+</td>
+<td>1 scanline
+</td>
+<td>1 scanline
+</td>
+<td>51 scanlines
+</td></tr>
+<tr>
+<td>Length of vertical blanking after NMI
+</td>
+<td>20 scanlines (≈ 2273 CPU cycles)
+</td>
+<td>70 scanlines (≈ 7459 CPU cycles)
+</td>
+<td colspan="4" align="center">Like NTSC
+</td></tr>
+<tr>
+<td>Time during which <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">OAM</a> can be written
+</td>
+<td>Vertical or forced blanking
+</td>
+<td>Only during first 24 scanlines after NMI (≈2557 CPU cycles)
+</td>
+<td>Like NTSC
+</td>
+<td colspan="3" align="center">Like NTSC
+</td></tr>
+<tr>
+<td>"Pre-render" lines between vertical blanking and next picture
+</td>
+<td colspan="6" align="center">1 scanline
+</td></tr>
+<tr>
+<td>Total number of dots per frame
+</td>
+<td>341 × 261 + 340.5 = 89341.5<br>(pre-render line is one dot shorter in every odd frame)
+</td>
+<td>341 × 312 = 106392
+</td>
+<td>Like PAL
+</td>
+<td>341 × 262 = 89342
+</td>
+<td>unknown<br>either like NTSC or RGB
+</td>
+<td>Like PAL
+</td></tr>
+<tr>
+<td>Total number of CPU cycles per frame
+</td>
+<td>89341.5 ÷ 3 = 29780.5
+</td>
+<td>106392 ÷ 3.2 = 33247.5
+</td>
+<td>106392 ÷ 3 = 35464
+</td>
+<td>89342 ÷ 3 = 29780<sup>2</sup>⁄<sub>3</sub>
+</td>
+<td>unknown<br>either like NTSC or RGB
+</td>
+<td>Like PAL famiclone
+</td></tr>
+<tr>
+<td>Frame rate (vertical scan rate)
+</td>
+<td>60.0988 Hz
+</td>
+<td>50.0070 Hz
+</td>
+<td>Like PAL
+</td>
+<td>60.0985 Hz
+</td>
+<td>60.03 Hz
+</td>
+<td>50.5027 Hz
+</td></tr>
+<tr>
+<td>Color of top border
+</td>
+<td colspan="6" align="center">Always black ($0E)
+</td></tr>
+<tr>
+<td><a href="../item/misc__ntsc-video.html" title="NTSC video">Side and bottom borders</a>
+</td>
+<td><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">Palette</a> entry at $3F00
+</td>
+<td>Always black ($0E), <a href="../item/misc__overscan.html#PAL" title="Overscan">intruding on left and right 2 pixels and top 1 pixel of picture</a>
+</td>
+<td>Like PAL<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</td>
+<td>Like NTSC<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</td>
+<td>Unknown
+</td>
+<td>Unknown, probably like PAL
+</td></tr>
+<tr>
+<td>Color emphasis<br>(with correlating bit in <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a>)
+</td>
+<td>Blue (D7), green (D6), red (D5)
+</td>
+<td>Blue (D7), red (D6), green (D5)
+</td>
+<td>Like PAL
+</td>
+<td>Blue, green, red (full scale)
+</td>
+<td colspan="2">Unknown
+</td></tr>
+<tr>
+<td>Other quirks
+</td>
+<td>Early revisions cannot read back sprite or palette memory
+</td>
+<td>
+</td>
+<td>
+</td>
+<td>Many
+</td>
+<td colspan="2">poorly-researched
+</td></tr></tbody></table>
+<p>Some frequencies in the above table are rounded.
+</p><p>The 2C03, 2C04, and 2C05 PPUs were all found in Nintendo's <a href="https://en.wikipedia.org/wiki/Nintendo_VS._System" class="extiw" title="wikipedia:Nintendo VS. System">Vs. System</a> and <a href="https://en.wikipedia.org/wiki/PlayChoice-10" class="extiw" title="wikipedia:PlayChoice-10">PlayChoice-10</a> (a.k.a. PC10 or PC-10) arcade systems.
+Famicom Titler, Famicom TVs, and RGB-modded NES consoles would use either the 2C03 or a 2C05 with glue logic to unswap $2000 and $2001.
+(Later RGB mods used a 2C02 in output mode and faked out all palette logic.)
+</p><p>The color emphasis bits on the PAL NES have their red and green bits in <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a> swapped
+</p><p>The authentic NES sold in Brazil is an NTSC NES with an adapter board to turn the NTSC video into <a href="https://en.wikipedia.org/wiki/PAL-M" class="extiw" title="wikipedia:PAL-M">PAL-M video</a>, a variant of PAL using NTSC frequencies but PAL's color modulation.
+</p><p>Micro Genius is a clone of the Famicom, manufactured by TXC Corporation of Taiwan and sold under various brand names in the 50 Hz market.<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>
+Among the best known brands is <a href="https://en.wikipedia.org/wiki/Dendy_(console)" class="extiw" title="wikipedia:Dendy (console)">Dendy</a>, distributed in Russia by Steepler, and the attention given by Russian reverse engineers to this clone has led to "Dendy" becoming a common name for all PAL Micro Genius-type famiclones.
+Its chipset (UA6527P+UA6538) is designed for compatibility with Famicom games, including games with CPU cycle counting mappers (e.g. <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>) and games that use a cycle-timed NMI handler (e.g. <i>Balloon Fight</i>).
+This explains the faster CPU divider and longer post-render period vs. the authentic PAL NES.
+</p><p>To compensate for these differences, you can <a href="../item/programming__detect-tv-system.html" title="Detect TV system">detect the TV system</a> at power-on.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CPU_cycle_counts">CPU cycle counts</h2></div>
+<p>To make things easier for those programming on the NES, the below chart provides the number of CPU cycles that a particular PPU-oriented trait takes.
+</p>
+<table class="wikitable" style="width:35%">
+<tbody><tr>
+<th>Property
+</th>
+<th>NTSC
+</th>
+<th>PAL
+</th>
+<th>Dendy
+</th></tr>
+<tr>
+<td>Scanline (341 pixels)
+</td>
+<td>113<sup>2</sup>⁄<sub>3</sub>
+</td>
+<td>106<sup>9</sup>⁄<sub>16</sub>
+</td>
+<td>113<sup>2</sup>⁄<sub>3</sub>
+</td></tr>
+<tr>
+<td>HBlank (85 pixels)
+</td>
+<td>28<sup>1</sup>⁄<sub>3</sub>
+</td>
+<td>26<sup>9</sup>⁄<sub>16</sub>
+</td>
+<td>28<sup>1</sup>⁄<sub>3</sub>
+</td></tr>
+<tr>
+<td>NMI to start of rendering
+</td>
+<td>2273<sup>1</sup>⁄<sub>3</sub>
+</td>
+<td>7459<sup>3</sup>⁄<sub>8</sub>
+</td>
+<td>2273<sup>1</sup>⁄<sub>3</sub>
+</td></tr>
+<tr>
+<td>Frame
+</td>
+<td>29780.5*
+</td>
+<td>33247.5
+</td>
+<td>35464
+</td></tr>
+<tr>
+<td>PPU dots ÷ CPU cycles
+</td>
+<td>3
+</td>
+<td>3.2
+</td>
+<td>3
+</td></tr>
+<tr>
+<td>OAM DMA
+</td>
+<td colspan="3">513 (+1 if starting on CPU <a href="../item/programming__dma.html#Cadence" title="DMA">get cycles</a>)
+</td></tr></tbody></table>
+<p>* NTSC frame timing is 29780.5 cycles if rendering is enabled during the 20th scanline; 29780<sup>2</sup>⁄<sub>3</sub> otherwise.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/ppu__ppu-frame-timing.html" title="PPU frame timing">PPU frame timing</a></li>
+<li><a href="../item/ppu__ppu-rendering.html" title="PPU rendering">PPU rendering</a></li>
+<li><a href="../item/programming__cycle-counting.html" title="Cycle counting">Cycle counting</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">nesdev forum post by thefox: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=160349#p160349">http://forums.nesdev.org/viewtopic.php?p=160349#p160349</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text">nesdev forum post by Eugene.S: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=174970#p174970">http://forums.nesdev.org/viewtopic.php?p=174970#p174970</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text">nesdev forum post by Eugene.S: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=173764#p173764">https://forums.nesdev.org/viewtopic.php?p=173764#p173764</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text">nesdev forum post by lidnariq: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=179705#p179705">https://forums.nesdev.org/viewtopic.php?p=179705#p179705</a></span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text">Post by feos at <a rel="nofollow" class="external text" href="http://tasvideos.org/forum/viewtopic.php?p=467169#467169">TASVideos</a> and <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=216078#p216078">NESdev</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/misc__ntsc-video.html">NTSC video</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/misc__overscan.html">Overscan</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/programming__detect-tv-system.html">Detect TV system</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/ppu__ppu-frame-timing.html">PPU frame timing</a></li>
+<li><a href="../item/ppu__ppu-rendering.html">PPU rendering</a></li>
+<li><a href="../item/programming__cycle-counting.html">Cycle counting</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__cycle-counting.html">≪ 前: Cycle counting</a></span><span><a href="../item/programming__dma.html">次: DMA ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

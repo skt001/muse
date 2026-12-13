@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 451 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 451</div>
+</header>
+<h1>NES 2.0 Mapper 451 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_451">NES 2.0 Mapper 451</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-05T02:06:01Z（rev 24353）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_flash_save">Category:Mappers with flash save</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 451</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 451</b> is used for the homebrew game <i>Haratyler HG/MP</i>. It is basically a homebrew TLROM-like circuit board that implements the MMC3 register's in an unusual fashion, and saves the high score to flash ROM. The game executes the AMIC A29040B flash ROM chip's "Software ID" command; if the manufacturer and model ID do not match the expected values ($37 and $86), or it detects that WRAM exists, the game replaces the first level with an unwinnable boss fight. <i>Haratyler MP</i> additionally provides MP3 playback from a built-in microSD card, similar to <a href="../item/mapper__gtrom.html#GTMP3" title="GTROM">GTMP3</a>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB fixed PRG ROM bank $00</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG ROM bank $10+x</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG ROM bank $20+x</li>
+<li>CPU $E000-$FFFF: 8 KiB fixed PRG ROM bank $30</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR RAM bank from 16 KiB total</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="MP3_Playback_Controller_($6000-$7FFF)"><span id="MP3_Playback_Controller_.28.246000-.247FFF.29"></span>MP3 Playback Controller ($6000-$7FFF)</h2></div>
+<p>Sending a byte to the MP3 Playback Controller:
+</p>
+<ul><li>Initiate the transfer by reading from $6003 and wait for 1000 CPU cycles</li>
+<li>Send eight bits, MSB-&gt;LSB, by sending a 1 bit by *not* reading from $6003, a 0 bit by *reading* from $6003 *and* reading a status byte, and in both cases, by waiting for 1000 CPU cycles</li>
+<li>Terminate the transfer by one final read from $6003.</li></ul>
+<p>The following commands are used:
+</p>
+<ul><li>$00: Return eight status bytes. Only the upper 4 bits are used; the lower four bits are always 0.
+<ul><li>1st: Unknown, ignored</li>
+<li>2nd: Must be $A, checked by Haratyler MP</li>
+<li>3rd: Must be $2, checked by Haratyler MP</li>
+<li>4th: Current equalizer setting (0-5)</li>
+<li>5th: Current volume (0-30) bits 0-3</li>
+<li>6th: Current volume (0-30) bit 4</li>
+<li>7th: Current folder (0-15)</li>
+<li>8th: Unknown, ignored</li></ul></li>
+<li>$01-$BF?: Play song 1-191?, named 001.mp3-191.mp3, from current SD card folder</li>
+<li>$C0-$DE: Set volume to 0-30</li>
+<li>$E0-$E5: Set EQ to 0-5</li>
+<li>$F0-$FC?: Set folder number minus one. The folders must be named 01, 02, ..., 13 for values $0..$C.</li>
+<li>$FD: Unkonwn, possibly "load status bytes with actual settings"?</li>
+<li>$FF: Silence/reset.</li></ul>
+<p>The circuit board says "FC-ARDUINO MP3 KIT", and although the technical specifications are very similar to the <a rel="nofollow" class="external text" href="https://www.dfrobot.com/product-1121.html?srsltid=AfmBOoqMGB50dDCBha6DEKBAd4pd0pcvWO6b4Pg6xrz1AjMFrwPc4Qx3">DFPlayer Mini MP3 Player</a>, the communications protocol and commands are much simpler.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring_Register_($A000-$BFFF)"><span id="Mirroring_Register_.28.24A000-.24BFFF.29"></span>Mirroring Register ($A000-$BFFF)</h2></div>
+<pre>A~[101. .... .... ...M]
+                     +- 0: Vertical, 1: Horizontal
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Register_($C000-$DFFF)"><span id="IRQ_Register_.28.24C000-.24DFFF.29"></span>IRQ Register ($C000-$DFFF)</h2></div>
+<pre>A~[110. .... VVVV VVVV]
+</pre>
+<p>A write to this register amounts to the following writes on a normal MMC3:
+</p>
+<ul><li>$C000=VVVVVVVV -1</li>
+<li>$C001=0</li>
+<li>If V=$FF: $E000, otherwise $E001</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Bank_Register_($E000-$FFFF)"><span id="Bank_Register_.28.24E000-.24FFFF.29"></span>Bank Register ($E000-$FFFF)</h2></div>
+<pre>A~[111. .... .... ..BA]
+                    |+- PRG/CHR A13
+                    +-- PRG A16
+</pre>
+<p>This means effectively:
+</p>
+<pre>BA    CPU $A000   CPU $C000   PPU $0000
+ 0        $10         $20        0
+ 1        $11         $21        1
+ 2        $18         $28        0
+ 3        $19         $29        1
+</pre>
+<p>Together with the fixed banks, this means that only PRG ROM banks $00/$10/$11/$18/$19/$20/$21/$28/$29/$30 are accessible. The rest serve as padding for the flash ROM chip's 64 KiB sector size.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__gtrom.html">GTROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-450.html">≪ 前: NES 2.0 Mapper 450</a></span><span><a href="../item/mapper__nes-2-0-mapper-452.html">次: NES 2.0 Mapper 452 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU addressing modes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU addressing modes</div>
+</header>
+<h1>CPU addressing modes <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_addressing_modes">CPU addressing modes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-08-18T21:40:11Z（rev 1274）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU addressing modes</div>
+<h2>説明</h2>
+<p>The NES CPU is a second-source version of MOS Technology 6502, manufactured by Ricoh.
+Addressing modes and instruction timings are the same as those in the standard 6502.
+</p><p>This page summarizes the 6502 addressing modes and explains some cases where certain modes might be useful.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Indexed_addressing">Indexed addressing</h2></div>
+<p>Indexed addressing modes use the X or Y register to help determine the address.
+The 6502 has six main indexed addressing modes:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Abbr</th>
+<th>Name</th>
+<th>Formula</th>
+<th>Cycles
+</th></tr>
+<tr>
+<td>d,x</td>
+<td>Zero page indexed</td>
+<td>val = PEEK((arg + X) % 256)</td>
+<td>4
+</td></tr>
+<tr>
+<td>d,y</td>
+<td>Zero page indexed</td>
+<td>val = PEEK((arg + Y) % 256)</td>
+<td>4
+</td></tr>
+<tr>
+<td>a,x</td>
+<td>Absolute indexed</td>
+<td>val = PEEK(arg + X)</td>
+<td>4+
+</td></tr>
+<tr>
+<td>a,y</td>
+<td>Absolute indexed</td>
+<td>val = PEEK(arg + Y)</td>
+<td>4+
+</td></tr>
+<tr>
+<td>(d,x)</td>
+<td>Indexed indirect</td>
+<td>val = PEEK(PEEK((arg + X) % 256) + PEEK((arg + X + 1) % 256) * 256)</td>
+<td>6
+</td></tr>
+<tr>
+<td>(d),y</td>
+<td>Indirect indexed</td>
+<td>val = PEEK(PEEK(arg) + PEEK((arg + 1) % 256) * 256 + Y)</td>
+<td>5+
+</td></tr></tbody></table>
+<p>Notes:
+</p>
+<ul><li>Abbreviations for addressing modes are those used in WDC's 65C816 data sheets.</li>
+<li>+ means add a cycle for write instructions or for page wrapping on read instructions, called the "oops" cycle below.</li></ul>
+<p>The 6502 has one 8-bit ALU and one 16-bit upcounter (for PC). To calculate a,x or a,y addressing in an instruction other than sta, stx, or sty, it uses the 8-bit ALU to first calculate the low byte while it fetches the high byte. If there's a carry out, it goes "oops", applies the carry using the ALU, and repeats the read at the correct address. Store instructions always have this "oops" cycle: the CPU first reads from the partially added address and then writes to the correct address. The same thing happens on (d),y indirect addressing.
+</p><p>The (d),y mode is used far more often than (d,x).
+The latter implies a table of addresses on zero page.
+On computers like the Apple II, where the BASIC interpreter uses up most of zero page, (d,x) is rarely used.
+But the NES has far more spare room in zero page, and music engine might use X = 0, 4, 8, or 12 to match <a href="../item/apu__apu.html" title="APU">APU</a> register offsets.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Other_addressing">Other addressing</h2></div>
+<table class="tabular">
+<tbody><tr>
+<th>Abbr</th>
+<th>Name</th>
+<th>Notes
+</th></tr>
+<tr>
+<td></td>
+<td>Implicit</td>
+<td>Instructions like <i>RTS</i> or <i>CLC</i> have no address operand, the destination of results are implied.
+</td></tr>
+<tr>
+<td>A</td>
+<td>Accumulator</td>
+<td>Many instructions can operate on the accumulator, e.g. <i>LSR A</i>. Some assemblers will treat no operand as an implicit <i>A</i> where applicable.
+</td></tr>
+<tr>
+<td>#v</td>
+<td>Immediate</td>
+<td>Uses the 8-bit operand itself as the value for the operation, rather than fetching a value from a memory address.
+</td></tr>
+<tr>
+<td>d</td>
+<td>Zero page</td>
+<td>Fetches the value from an 8-bit address on the zero page.
+</td></tr>
+<tr>
+<td>a</td>
+<td>Absolute</td>
+<td>Fetches the value from a 16-bit address anywhere in memory.
+</td></tr>
+<tr>
+<td>label</td>
+<td>Relative</td>
+<td>Branch instructions (e.g. <i>BEQ</i>, <i>BCS</i>) have a relative addressing mode that specifies an 8-bit signed offset relative to the current PC.
+</td></tr>
+<tr>
+<td>(a)</td>
+<td>Indirect</td>
+<td>The <i>JMP</i> instruction has a special indirect addressing mode that can jump to the address stored in a 16-bit pointer anywhere in memory.
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-test-mode.html">≪ 前: CPU Test Mode</a></span><span><a href="../item/cpu__cpu-interrupts.html">次: CPU interrupts ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

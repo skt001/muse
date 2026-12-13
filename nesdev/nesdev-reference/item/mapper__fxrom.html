@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FxROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ FxROM</div>
+</header>
+<h1>FxROM <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FxROM">FxROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-04-07T06:23:58Z（rev 3173）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FxROM</div>
+<h2>説明</h2>
+<p>The generic designation <b>FxROM</b> refers to cartridge boards made by Nintendo that use the <a href="../item/mapper__mmc4.html" title="MMC4">Nintendo MMC4</a> mapper.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Board_Types">Board Types</h2></div>
+<p>The following FxROM boards are known to exist:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Board</th>
+<th>PRG ROM</th>
+<th>PRG RAM</th>
+<th>CHR
+</th></tr>
+<tr>
+<td>FJROM</td>
+<td>128 / 256 KB</td>
+<td>8 KB</td>
+<td>16 / 32 / 64 KB ROM
+</td></tr>
+<tr>
+<td>FKROM</td>
+<td>128 / 256 KB</td>
+<td>8 KB</td>
+<td>128 KB ROM
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: up to 256 KB</li>
+<li>PRG ROM bank size: 16 KB</li>
+<li>PRG RAM: 8 KB plus optional battery</li>
+<li>CHR capacity: up to 128 KB ROM</li>
+<li>CHR bank size: 4 KB</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Controlled by mapper</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: No</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_config">Solder Pad config</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Battery_backup">Battery backup</h3></div>
+<ul><li>PRG RAM with data retention : 'SL' disconnected, D1, D2, R1, R2, R3 present.</li>
+<li>PRG RAM without data retention : 'SL' connected, D1, D2, R1, R2, R3 not present.</li></ul>
+<p>On the FKROM board, battery backup appears to be compulsory unless there is a hidden solder pad below the MM1026 chip.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The FKROM board uses a <a rel="nofollow" class="external text" href="http://www.mitsumi.co.jp/latest/Catalog/ic/common/stop/MM1026_1245_1080_1134_e.pdf">Mitsumi MM1026</a> chip dedicated to safe battery backup. It's the only Nintendo board to use a specific chip dedicated to safe battery backup.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc4.html" title="MMC4">Nintendo MMC4</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc4.html">MMC4</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__family-computer-network-system.html">≪ 前: Family Computer Network System</a></span><span><a href="../item/mapper__gtrom.html">次: GTROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

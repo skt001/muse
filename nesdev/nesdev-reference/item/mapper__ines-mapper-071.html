@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 071 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 071</div>
+</header>
+<h1>INES Mapper 071 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_071">INES Mapper 071</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-04-08T08:03:44Z（rev 21755）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 071</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 071</b> is assigned to games developed by Codemasters and published by Camerica.
+It's largely a clone of <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>, and Camerica games were initially emulated under <a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">iNES Mapper 002</a> before 071 was assigned.
+</p><p>Example Games:
+</p>
+<ul><li><i>MiG 29 - Soviet Fighter</i></li>
+<li><i>Fire Hawk</i></li>
+<li><i>The Fantastic Adventures of Dizzy</i></li>
+<li><i>Bee 52</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 128 or 256 KiB</li>
+<li>PRG ROM bank size: 16 KiB inner; ( 64 KiB outer in <a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">iNES Mapper 232</a> )</li>
+<li>PRG RAM: None</li>
+<li>CHR capacity: 8 KiB RAM</li>
+<li>CHR bank size: Not bankswitched</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Hardwired H or V (most) or mapper controlled 1-screen (Fire Hawk)</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: No</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>$8000-$BFFF: Switchable</li>
+<li>$C000-$FFFF: Fixed to last bank</li>
+<li>$8000-$FFFF: In the "Quattro" games, A16 and A17 are controlled by a separate register, allowing 64 KiB super-banks.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Outer_bank_select_($8000-$BFFF)_(Only_on_iNES_Mapper_232)"><span id="Outer_bank_select_.28.248000-.24BFFF.29_.28Only_on_iNES_Mapper_232.29"></span>Outer bank select ($8000-$BFFF) (Only on <a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">iNES Mapper 232</a>)</h3></div>
+<p>This register is present only on the Quattro carts, which use the <a href="../item/hardware__camerica-bf909x-pinout.html" title="Camerica BF909x pinout">BF9096 IC</a>, and on the CCU in the Aladdin adapter (per <a rel="nofollow" class="external text" href="http://kevtris.org/mappers/camerica/aladdin.html">KH</a>)
+</p>
+<pre>7  bit  0
+---- ----
+xxxB Bxxx
+   | |
+   +-+--- Select 64 KiB PRG ROM bank for CPU $8000-$FFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Mirroring_($8000-$9FFF)"><span id="Mirroring_.28.248000-.249FFF.29"></span>Mirroring ($8000-$9FFF)</h3></div>
+<p>This register is present only on <i>Fire Hawk</i>, which uses the <a href="../item/hardware__camerica-bf909x-pinout.html" title="Camerica BF909x pinout">BF9097 IC</a>. <a href="../item/mapper__nes-2-0-submappers.html#071:_1_Fire_Hawk" title="NES 2.0 submappers">A submapper</a> has been allocated for this difference.
+</p><p><i>Fire Hawk</i> only writes this register at the address $9000, and other games like <i>Micro Machines</i> and <i>Ultimate Stuntman</i> write $00 to $8000 on startup. For compatibility without using a submapper, FCEUX begins all games with fixed mirroring, and applies single screen mirroring only once $9000-9FFF is written, ignoring writes to $8000-8FFF.
+</p>
+<pre>7  bit  0
+---- ----
+xxxM xxxx
+   |
+   +----- Select 1 KiB CIRAM bank for PPU $2000-$2FFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Bank_select_($C000-$FFFF)"><span id="Bank_select_.28.24C000-.24FFFF.29"></span>Bank select ($C000-$FFFF)</h3></div>
+<p>This register is present on all games: <a href="../item/hardware__camerica-bf909x-pinout.html" title="Camerica BF909x pinout">BF9093</a> (most common), BF9096, BF9097, and CCU. The number of bits available vary: 4 for the BF9093, 3 for the BF9097, and 2 for the BF9096.
+</p>
+<pre>7  bit  0
+---- ----
+xxxx PPPP
+     ||||
+     ++++- Select 16 KiB PRG ROM bank for CPU $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CIC_stun_control_($E000-$FFFF)"><span id="CIC_stun_control_.28.24E000-.24FFFF.29"></span>CIC stun control ($E000-$FFFF)</h3></div>
+<p>This register is present on all games.
+A0 controls a latch going to the <a rel="nofollow" class="external text" href="http://kevtris.org/mappers/lockout/camerica.html">CIC stun circuit</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<p>This mapper covers several Camerica/Codemasters boards.
+Most boards have fixed vertical or horizontal mirroring, but the <i>Fire Hawk</i> board differs in that it has mapper controlled 1-screen mirroring.
+These variants can be distinguished by <a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a>.
+</p><p>Some of these games are like <i>Battletoads</i> in that they're very <a href="https://www.nesdev.org/wiki/Tricky-to-emulate_games" title="Tricky-to-emulate games">picky</a> about timing and use some seldom used aspects of the NES, despite the mapper itself being as simple as the discrete logic mappers.
+</p><p>In particular:
+</p>
+<ul><li><i>Bee 52</i> uses the sprite overflow flag ($2002.5)</li>
+<li><i>MiG 29</i> uses DMC IRQs, and is VERY PICKY about their timing.  If your DMC IRQ timing isn't spot on (or at least very close), this game will glitch a lot.</li></ul>
+<p>This mapper also involves a custom lockout defeat circuit which is mostly unimportant for emulation purposes.
+Details will not be mentioned here, but are outlined in Kevtris' Camerica Mappers documentation.
+</p><p><i>Fire Hawk</i> does some strange timing code when changing the mirroring mode.
+It is unknown whether or not any special timing is required.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://kevtris.org/mappers/camerica/index.html">Camerica Mappers by Kevin Horton</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">NES Mapper list</a> by Disch.</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\. Information on mapper's initial state is innacurate.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-232.html">INES Mapper 232</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__camerica-bf909x-pinout.html">Camerica BF909x pinout</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-070.html">≪ 前: INES Mapper 070</a></span><span><a href="../item/mapper__ines-mapper-072.html">次: INES Mapper 072 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

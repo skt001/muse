@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.voice_gate | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.voice_gate</div>
+</header>
+<h1>musegadget.voice_gate <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/voice_gate.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.voice_gate</div>
+<h2>説明</h2>
+<p>Provider-audio fencing after local or server-side interruption.</p>
+<p>CAVD provider IDs, not mapper response.created IDs, identify stale PCM. A new caller's matching turn admits its reply and later continuations. Output without lineage after a confirmed turn is indistinguishable from that turn's continuation. Transcript text names no provider response. It belongs to the latest response.created and goes with the audio of the providers first heard since: it plays while any of them plays, waits while one waits, and is dropped once all of them are. Before that response has audio, words get the verdict a new provider ID would. Each response.created starts a new group, even if its ID repeats or is missing. Held words keep that group when the next response.created arrives. A replacement drops them only once their group has providers and all are stale. After an interruption, words stay dropped until the next response.created.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>MAX_IDS</code></td><td><code>MAX_IDS = 128</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>identifier</code></td><td><code>identifiervalue</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>provider_id</code></td><td><code>provider_idevent</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ReplyGate</code></td><td><code>class ReplyGate</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__voice_call.html">≪ 前: musegadget.voice_call</a></span><span><a href="../item/musegadget__voice_video.html">次: musegadget.voice_video ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

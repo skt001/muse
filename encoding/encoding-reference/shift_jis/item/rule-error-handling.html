@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誤りとなるバイト列の扱い | Shift_JIS リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">Shift_JIS リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 誤りとなるバイト列の扱い</div></header>
+<h1>誤りとなるバイト列の扱い <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.3.1 節（Shift_JIS 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>0xFD–0xFF の単独バイト、後続バイトの範囲外、終端途切れ</pre></div>
+<h2>説明</h2>
+<p>WHATWG Shift_JIS 復号器（12.3.1 節）が誤り（error）を返すのは、主に次の場合です。先行バイトを持たない状態で <code>0xFD</code>–<code>0xFF</code> を受け取った場合。先行バイトの後に後続バイトの範囲（0x40–0x7E、0x80–0xFC）にないバイトが来た場合。先行バイトを保持したまま入力が終わった場合です。</p>
+<p>後続バイトの範囲外のバイトが ASCII バイトである場合は、そのバイトをキューに戻して再処理します。このとき2バイト文字は成立せず、誤りが1回返されます。</p>
+<p>誤りを返したときに上位の復号手順が置換文字 U+FFFD を出力するかどうかは、WHATWG Encoding Standard の第7章の復号手順（replacement モード）が定めます。本リファレンスの対応表には、誤りとなるバイト列の対応は収めていません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/rule-lead-byte.html">2バイト文字の先行バイトの範囲</a> <span class="count">規則</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-index-lookup.html">索引 jis0208 の参照</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-encoder-asymmetry.html">符号化器における非対称な対応</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の Shift_JIS 復号器（12.3.1 節）と索引 jis0208（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 SHIFTJIS.TXT と CP932.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The encoder policy | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ The encoder policy</div>
+</header>
+<h1>The encoder policy <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">The encoder policy</div>
+<h2>説明</h2>
+<p>From an offline study of synthetic UI (text, settings, a dashboard, a clock, a web page, scrolling) at both panel sizes, with the gadgets' own decoder built for a host and counting instructions:</p>
+<ul><li><strong>H.264 for changes, then a lossless still patch.</strong> QP 18 is visually lossless for grey text (45 dB on glyph pixels), and P frames beat lossless dirty rectangles on every change (a clock tick 1.3 KB against 3.75 KB, a scroll frame 1.0 against 1.35 KB). But H.264 Baseline is 4:2:0: one colour per 2x2 pixels, whatever the QP. On coloured edges (coloured text, icons, badges on a coloured background) that alone limits a picture to 20-24 dB (PSNR over pixels where the source's colour changes sharply), against 41-46 dB for the exact RGB565 the panel can show; QP 18 costs only 0.1-0.3 dB more, and a finer gadget conversion moves it by +-1 dB. So with Sharp quality the last refinement is a lossless patch instead (Still patches, below).</li><li><strong>A change</strong> goes out at the finest of QP 20, 24, 28 and 32 whose frame fits 0.3 s of the link (about 11 KB at 300 kb/s), never coarser than 32. The phone estimates the frame from how many 16x16 blocks changed times the bytes per block it has seen at each QP.</li><li><strong>Refinement</strong> while the picture holds still: to QP 24 at 0.3 s (skipped when the change was already 24 or finer), then with Sharp quality (the default) the still patches at 0.6 s; with Fast quality, or a gadget without still patches, to QP 18 at 1 s (and with Sharp on such a gadget, QP 12 at 2 s); a frame at 20 or finer needs no QP 18. Refining a dense text page to QP 24 takes as long as one QP 24 keyframe would (721 against 710 ms at 360 px and 300 kb/s) and shows the page about 25% sooner.</li><li><strong>Deblocking off:</strong> it costs a small gadget's decoder 2.2-2.6x the decode work on keyframes and doesn't help text.</li><li><strong>One band by default</strong> at 466: two cut decode per core 1.5-1.9x but save only ~40 ms of first view (the link dominates) and cost 65% more bytes on scrolling.</li><li><strong>Warped motion</strong> costs 6-7x the bytes of flat scrolling, so the warp is best for mostly still content; while it moves the coarse QP and the credits keep the rate down.</li><li><strong>x264 detail:</strong> in constant-QP mode x264 pulls a forced per-frame QP back towards the constant, so refinements stayed coarse. The phones use CRF with adaptive quantization off and force the QP on each picture, with fast P-skip and DCT decimation off so refinements code their small residuals. Hardware encoders can't turn deblocking off or force a QP per frame.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">≪ 前: HID (the gadget as a Bluetooth touchscreen or pointer)</a></span><span><a href="../item/ui__pacing.html">次: Pacing ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

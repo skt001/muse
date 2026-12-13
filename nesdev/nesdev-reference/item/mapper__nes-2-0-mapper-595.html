@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 595 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 595</div>
+</header>
+<h1>NES 2.0 Mapper 595 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_595">NES 2.0 Mapper 595</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-12T14:58:29Z（rev 22979）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 595</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 595</b> denotes the <b>NES-4MROM-512</b> circuit board.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB of unbanked PRG-RAM</li>
+<li>CPU $8000-$BFFF: 16 KiB switchable window into 512 KiB of PRG-ROM</li>
+<li>CPU $C000-$FFFF: 16 KiB fixed window into the last 16 KiB of 512 KiB of PRG-ROM</li>
+<li>PPU $0000-$3FFF: 16 KiB of unbanked RAM (CHR-RAM and four nametables)</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Flash_ROM_Write_($8000-$BFFF,_write)"><span id="Flash_ROM_Write_.28.248000-.24BFFF.2C_write.29"></span>Flash ROM Write ($8000-$BFFF, write)</h2></div>
+<p>The Flash ROM write sequence is identical to that of <a href="../item/mapper__unrom-512.html#Flash_ROM_Save" title="UNROM 512">UNROM-512</a>, the chip is likewise an SST39SF040 with 4 KiB sectors. Writing anything here has no effect on the shift register.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_($C000-$FFFF,_write)"><span id="PRG-ROM_Bank_.28.24C000-.24FFFF.2C_write.29"></span>PRG-ROM Bank ($C000-$FFFF, write)</h2></div>
+<pre>D~[.... ...B] (Address AND $C000) = $C000
+           +-- Serial shift register data
+</pre>
+<p>Somewhat similarly to an <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>, writing to this register shifts the written bit 0 into the highest bit of a five-bit shift register. Unlike MMC1, there is no reset bit, and the register is continuously updated on each write, so that after five writes, the register is guaranteed to hold a valid five-bit number even if a previous write sequence was interrupted. This implies that undesirable banks will be temporarily switched in between the first and fifth writes, meaning that the code performing the writes must execute either only from the fixed bank, or must be replicated in every possible switchable bank at the same address. There is only one register, which has this format:
+</p>
+<pre>  [PPPPP]
+   +++++- PRG A18..A14 for CPU $8000-$BFFF
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__unrom-512.html">UNROM 512</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-594.html">≪ 前: NES 2.0 Mapper 594</a></span><span><a href="../item/mapper__nes-2-0-mapper-600.html">次: NES 2.0 Mapper 600 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

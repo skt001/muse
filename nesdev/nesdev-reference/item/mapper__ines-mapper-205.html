@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 205 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 205</div>
+</header>
+<h1>INES Mapper 205 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_205">INES Mapper 205</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-01-06T02:06:12Z（rev 5566）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 205</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 205          =
+ ========================
+ 
+ 
+ Example Games:
+ --------------------------
+ 15-in-1 (can be set via solder pad to show a 3-in-1 menu, with different games than the other 3-in-1 cart)
+ 3-in-1
+ 
+ 
+ Registers:
+ ---------------------------
+ Regs at $6000-7FFF means no SRAM
+ 
+   $6000-7FFF:   [.... ..MM]  Game Mode / Block
+ 
+   $8000-FFFF:   <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>
+ 
+ 
+ Notes:
+ ---------------------------
+ These multicarts select the game mode by writing to $6000-7FFF, the individual games then use traditional
+ MMC3 style regs at $8000-FFFF.  The MMC3 regs only swap to pages *within* the block specifed by the game
+ mode.  This can be easily emulated by ANDing the page numbers written to MMC3 with certain values, and then
+ ORing them with other values, based on the selected block.
+ 
+ Chart below to illustrate:
+ 
+   Block    PRG-AND     PRG-OR    CHR-AND    CHR-OR
+   -------------------------------------------------
+    0         $1F        $00        $FF       $000
+    1         $1F        $10        $FF       $080
+    2         $0F        $20        $7F       $100
+    3         $0F        $30        $7F       $180
+ 
+ 
+ For details on MMC3, see <a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">mapper 004</a>
+</pre>
+<p>This mapper is extremely similar to <a href="../item/mapper__ines-mapper-037.html" title="INES Mapper 037">iNES Mapper 037</a>. Q1 directly connects to PRG A18 and CHR A18, and both ROMs' A17 pins are <tt>Q0 + A17·/Q1</tt> or <tt>NAND(NAND(Q0,Q0),NAND(A17,NAND(Q1,Q1)))</tt>
+</p><p>The PCB (UNIF board name <b>BMC-JC-016-2</b>) furthermore has a solder pad that can be set to force block 1, which nonsensically would select a PRG-AND of $1F but also with a PRG-OR of $10 and is therefore not used for any game on the multicart, to block 3. The 15-in-1's multicart menu writes a block value of 1, checks whether block 1 or block 3 is actually active, and shows a different menu depending on the result. The other 3-in-1 cartridge executes that same checking code, but shows the same menu regardless of the result.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-037.html">INES Mapper 037</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-204.html">≪ 前: INES Mapper 204</a></span><span><a href="../item/mapper__ines-mapper-206.html">次: INES Mapper 206 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

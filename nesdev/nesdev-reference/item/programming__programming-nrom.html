@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming NROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Programming NROM</div>
+</header>
+<h1>Programming NROM <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Programming_NROM">Programming NROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-23T02:06:18Z（rev 23174）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Programming NROM</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__nrom.html" title="NROM">NROM</a> and the other boards that make up <b>mapper 0</b> are the simplest of all NES cartridge boards.
+All address decoding and chip enable handling are handled by the NES hardware; the only integrated circuits on the board are the PRG-ROM, CHR-ROM, and (in 72-pin carts) the <a href="../item/hardware__cic-lockout-chip.html" class="mw-redirect" title="CIC">CIC</a>. This simplicity lends itself well to small-scale, beginner-level tutorials and projects.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Configuration">Configuration</h2></div>
+<p>NROM has two major board configurations:
+</p>
+<ul><li>NROM-256 with 32KiB PRG-ROM and 8KiB CHR-ROM</li>
+<li>NROM-128 with 16KiB PRG-ROM and 8KiB CHR-ROM</li></ul>
+<p>Your program is mapped into $8000-$FFFF (NROM-256) or <a href="../item/ppu__mirroring.html" title="Mirroring">both</a> $8000-$BFFF and $C000-$FFFF (NROM-128).
+Most NROM-128 games actually run in $C000-$FFFF rather than $8000-$BFFF because it makes the program easier to assemble and link.
+Some kinds of data used by the NES CPU, such as the interrupt vectors and <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM samples</a>, have to be in $C000-$FFFF, and it simplifies the linker script if everything is in the same memory region.
+There are probably a few games that rely on the mirroring, but experiments with <a href="../item/history__forbidden-four.html" title="Forbidden Four">a multicart engine</a> show that most can run with garbage in $8000-$BFFF.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="NES_2.0_header">NES 2.0 header</h2></div>
+<p>Below is an example <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header for NROM boards. It should be backward-compatible with emulators supporting only the older <a href="../item/fileformat__ines.html" title="INES">iNES</a> header format, but they may emulate <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">extra RAM at $6000-$7FFF</a>, whereas official boards (except for <i>Family BASIC</i>) have <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a> instead.
+</p>
+<pre>.segment "HEADER"
+  .byte "NES", $1A
+  .byte 2         ; PRG-ROM size: 1 or 2 x 16KiB for NROM-128 or NROM-256 respectively
+  .byte 1         ; CHR-ROM size: 1 x 8KiB
+  .byte $00       ; Mapper 0; No battery; Vertical arrangement ("Horizontal mirroring")
+  .byte $08       ; Mapper 0; NES 2.0 identifier
+  .byte $00       ; No submapper
+  .byte $00       ; PRG-ROM not 4 MiB or larger
+  .byte $00       ; No PRG-RAM
+  .byte $00       ; No CHR-RAM
+  .byte $00       ; CPU/PPU timing: NTSC
+  .byte $00       ; Not a Vs. System or extended console type
+  .byte $00       ; No misc. ROMs
+  .byte $00       ; Default expansion device: Unspecified
+</pre>
+<p>To use horizontal arrangement ("vertical <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>") instead of vertical arrangement ("horizontal mirroring"), change the first <code>.byte $00</code> after the CHR-ROM size field to <code>.byte $01</code>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Common_problems">Common problems</h2></div>
+<p>Here are some common problems encountered in NROM (or similar discrete logic mapper) projects and their associated workarounds:
+</p>
+<ul><li>No on-board <a href="../item/misc__irq.html" title="IRQ">IRQ</a> source for scroll splits or other raster effects - Use <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="Sprite-0 hit">Sprite-0 hit</a>. <a href="../item/apu__apu-dmc.html#Usage_of_DMC_for_syncing_to_video" title="APU DMC">DMC IRQ</a>, <a href="../item/ppu__ppu-registers.html#Sprite_overflow_flag" title="PPU registers">Sprite overflow</a>, and/or <a href="../item/programming__cycle-counting.html" title="Cycle counting">cycle-timed code</a> can also work but are trickier to get right.</li>
+<li>No CHR-ROM banking for tile animations - Use <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a> bits 4-3 as a "poor man's <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a>" by swapping the pattern table access between PPU $0000 and $1000.</li>
+<li>No game save capabilities (outside of <i>Family BASIC</i>) - Use a password system.</li></ul>
+<p>More advanced requirements, such as fine-grained PRG/CHR bankswitching, nametable arrangement switching at runtime, or IRQ generation, will necessitate a mapper change (sometimes to an ASIC mapper). The project scope and budget should be evaluated beforehand if this is the case, especially if <a href="../item/misc__publishers-and-boardmakers.html" title="Publishers and boardmakers">publishers and boardmakers</a> are involved. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Example_programs">Example programs</h2></div>
+<p>CA65:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="https://github.com/pinobatch/nrom-template">https://github.com/pinobatch/nrom-template</a> - Contains linker configurations for both NROM-128 and NROM-256.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/history__forbidden-four.html">Forbidden Four</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/programming__cycle-counting.html">Cycle counting</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/misc__publishers-and-boardmakers.html">Publishers and boardmakers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-mmc3.html">≪ 前: Programming MMC3</a></span><span><a href="../item/programming__programming-unrom.html">次: Programming UNROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

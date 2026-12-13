@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T9552 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ T9552</div>
+</header>
+<h1>T9552 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/T9552">T9552</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-01-18T19:10:58Z（rev 20254）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">T9552</div>
+<h2>説明</h2>
+<p><b>T9552</b> is the silkscreen name of a chip on early Waixing cartridge circuit boards that scrambles the order of PRG and CHR address bits. Register $5000 selects the scrambling pattern:
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Scrambling_Pattern_Select_($5000,_write)"><span id="Scrambling_Pattern_Select_.28.245000.2C_write.29"></span>Scrambling Pattern Select ($5000, write)</h2></div>
+<pre>Mask: $F000
+
+D~[.... .pPP]
+         |++-- PRG scrambling pattern (0-3)
+         +++-- CHR scrambling pattern (0-7)
+
+Power-on value: $00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Scrambling_Patterns">PRG Scrambling Patterns</h2></div>
+<pre>$5000 value
+0/4             1/5             2/6             3/7
+PRG A16         PRG A17         PRG A14         PRG A15
+PRG A17         PRG A16         PRG A15         PRG A14
+PRG A15         PRG A14         PRG A16         PRG A17
+PRG A14         PRG A15         PRG A17         PRG A16
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_Scrambling_Patterns">CHR Scrambling Patterns</h2></div>
+<pre>$5000 value
+0               1               2               3               4               5               6               7
+CHR A15         CHR A14         CHR A12         CHR A16         CHR A15         CHR A14         CHR A13         CHR A12
+CHR A12         CHR A15         CHR A13         CHR A14         CHR A13         CHR A12         CHR A16         CHR A15
+CHR A16         CHR A13         CHR A14         CHR A12         CHR A17         CHR A15         CHR A14         CHR A16
+CHR A17         CHR A12         CHR A15         CHR A13         CHR A16         CHR A16         CHR A15         CHR A17
+CHR A14         CHR A17         CHR A16         CHR A17         CHR A12         CHR A17         CHR A12         CHR A13
+CHR A13         CHR A16         CHR A17         CHR A15         CHR A14         CHR A13         CHR A17         CHR A14
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="ROM_file_bank_order">ROM file bank order</h2></div>
+<p>iNES Mapper <b>249</b> was originally assigned to indicate that the PRG/CHR banks are stored in the file as they appear when $5000=00. iNES Mapper <b>4, submapper 5</b> indicates that the PRG/CHR banks are stored in the files as they appear when $5000=02. This resembles the unscrambled bank order, as all known games choose this value, and later re-releases of the games using common TKROM-compatible boards use the same bank order. Because all known games using the T9552 chip immediately write $02 to $5000, scrambling effectively does not strictly need to be emulated for mapper 4 submapper 5 ROM files for the games to run, though accurate emulation would boot them with scrambled banks according to pattern 0. As $5000 value $02 is thought to represent the true on-die bank order, the assignment of mapper 4.5 effectively deprecates mapper 249.
+</p><p>To use the above tables in emulation, choose the column whose heading corresponds to the current $5000 value. Then, for every MMC3 output address signal, locate the corresponding row within that column. Within that row, pick either column 0 if the ROM header indicates mapper 249, or column 2 if the ROM header indicates mapper 4 submapper 5. For example, if mapper=249, $5000=02 and PRG ROM bank $02 (PRG A14) is selected, PRG A14 becomes PRG A16, so PRG Bank $08 in the ROM file it is.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=24314">Forum thread</a>: Waixing mapper 249</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__synthetic-instructions.html">≪ 前: Synthetic instructions</a></span><span><a href="../item/misc__tas.html">次: TAS ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hori Track | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Hori Track</div>
+</header>
+<h1>Hori Track <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Hori_Track">Hori Track</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-29T11:08:32Z（rev 24564）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pointing_devices">Category:Pointing devices</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Hori Track</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Hori-track.png">File:Hori-track.png</a>] Top view of trackball</p>
+<p>The <a class="mw-selflink selflink">Hori Track</a> (<b>TRK-7</b>) is a <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">Famicom</a> trackball controller released by Hori. 
+A prototype U.S. version was <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=15184&amp;p=183787#p183787">exhibited behind glass in Nintendo World</a>, but it never reached stores.
+</p><p>Supported games:
+</p>
+<ul><li><i>Big Challenge! Go! Go! Bowling</i> (FDS)</li>
+<li><i>Moero!! Pro Soccer</i></li>
+<li><i>Operation Wolf</i> (also supports the <a href="../item/controller__zapper.html" title="Zapper">zapper</a>)</li>
+<li><i>Putt Putt Golf</i> (FDS)</li>
+<li><i>Quarter Back Scramble</i></li>
+<li><i>US Championship V'Ball</i></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Protocol">Protocol</h2></div>
+<p>Report byte 1 is the embedded <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>.
+</p><p>Byte 2, MSB first:
+</p>
+<pre>7654 3210
+|||| ++++- Axis 2, signed 4 bit, XOR with $F
+++++------ Axis 1, signed 4 bit, XOR with $F
+</pre>
+<p>Byte 3, MSB first:
+</p>
+<pre>7654 3210
+|||| ++++- Unknown (read and unused by games)
+||++------ ID bits (1 or 2 depending on version)
+|+-------- Speed switch (0: Hi, 1: Lo)
++--------- Rotation mode switch (0: R, 1: L)
+</pre>
+<p>In rotation mode L, Up on the Control Pad points up, axis 1 points down, and axis 2 points right.
+In rotation mode R, Up on the Control Pad points right, axis 1 points left, and axis 2 points down.
+</p><p>Unlike the rotation mode switch, the speed switch will alter the axis values before they are presented to the console.
+</p><p>The ID bits are in the same place as those of the <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a> hub, which is also based on a Hori design.
+It is speculated that axis 2 can be used to distinguish them.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://github.com/TakuikaNinja/HoriTracker">Hori Tracker</a> - Input display program.</li>
+<li><a rel="nofollow" class="external text" href="https://youtu.be/GSIAxqK0UgE">Video demonstrating the Hori Track in <i>Operation Wolf</i></a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=25358">Forum discussion</a></li>
+<li><a rel="nofollow" class="external text" href="https://problemkaputt.de/everynes.htm#controllerstrackballandmouse">nocash's documentation</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__four-player-adapters.html">≪ 前: Four player adapters</a></span><span><a href="../item/controller__infrared-controllers.html">次: Infrared controllers ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 324 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 324</div>
+</header>
+<h1>NES 2.0 Mapper 324 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_324">NES 2.0 Mapper 324</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:42:24Z（rev 24547）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 324</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 324 is used for Farid's homebrew 8-in-1 UNROM multicart board. It consists of an UNROM latch with an additional outer bank register. Mirroring is hard-wired. Its UNIF board name is <b>FARID_UNROM_8-IN-1</b>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bank_Register_($8000-$FFFF,_write)"><span id="Bank_Register_.28.248000-.24FFFF.2C_write.29"></span>Bank Register ($8000-$FFFF, write)</h2></div>
+<pre>Mask: $8000
+
+D~7654 3210  **BUS CONFLICTS**
+  ---------
+  Cooo kIII
+  |||| ||||
+  |||| |+++- Standard UNROM inner bank (select 16K at $8000-$BFFF)
+  |||| +---- 1=Lock Outer Bank
+  |+++------ Select 128 KiB outer PRG-ROM bank
+  +--------- Clock Generator ("oook" bits latched only when this changes from 0 to 1 if k had been 0)
+</pre>
+<p>The middle four bits ($78, lowercase) are one 74'161; their contents are explicitly zeroed on power-up or reset.
+The outer four bits ($87, uppercase) are the other 74'161; their contents are NOT.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="UNROM_latch_($8000-$FFFF)"><span id="UNROM_latch_.28.248000-.24FFFF.29"></span>UNROM latch ($8000-$FFFF)</h2></div>
+<p>See <a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">INES Mapper 002</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=11099">NesDev discussion</a></li>
+<li><a href="../item/mapper__ines-mapper-072.html" title="INES Mapper 072">Mapper 72</a> uses a similar "one latch's output clocks another latch" structure.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-072.html">INES Mapper 072</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-323.html">≪ 前: NES 2.0 Mapper 323</a></span><span><a href="../item/mapper__nes-2-0-mapper-325.html">次: NES 2.0 Mapper 325 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

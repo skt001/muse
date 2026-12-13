@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-in-1 multicart | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ 4-in-1 multicart</div>
+</header>
+<h1>4-in-1 multicart <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/4-in-1_multicart">4-in-1 multicart</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:33:20Z（rev 24532）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers">Category:Mappers</a><br>
+<strong>画像:</strong> 4 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">4-in-1 multicart</div>
+<h2>説明</h2>
+<p>4-in-1 multicart (<a href="../item/mapper__nes-2-0-mapper-271.html" title="NES 2.0 Mapper 271">NES 2.0 Mapper 271</a>)
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:4-in-1_menu.png">File:4-in-1 menu.png</a>] 4-in-1 menu</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:4-in-1_top.jpg">File:4-in-1 top.jpg</a>] 4-in-1 top</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:4-in-1_bottom.jpg">File:4-in-1 bottom.jpg</a>] 4-in-1 bottom</p> <p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:4-in-1_schematic.png">File:4-in-1 schematic.png</a>] 4-in-1 schematic</p>
+<p>This cartridge contains 4 CNROM games:
+</p>
+<ul><li>Puzzle</li>
+<li>F-15 City War</li>
+<li>Volley Ball</li>
+<li>PokeBlock</li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB switchable PRG ROM bank</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring">Mirroring</h2></div>
+<p>H/V (selected by software)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Subject_to_bus_conflicts">Subject to bus conflicts</h2></div>
+<p>Yes
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Mask: $8000
+</p>
+<pre>$8000: [..pP CCCC]
+          || ||||
+          || ++++- select 8 KiB CHR bank at $0000-$1FFF
+          ++------ select 32 KiB PRG-ROM bank at $8000-$FFFF
+          +------- select mirroring (0=H, 1=V)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Quirks">Quirks</h2></div>
+<ul><li>Multicart register overlaps <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> register and multicart register is not protected from writes after game is selected, so all games' bankswitching routines had to be patched.</li>
+<li>The register is not initialized on powerup or reset, so all games' reset vector had to be patched.</li>
+<li>DIP28 1 Mibit mask roms are used both for PRG and CHR (pin 22, which is normally used as /OE in DIP28 EEPROMS is utilized as A16).</li>
+<li>This is basically identical to <a href="../item/mapper__gxrom.html" title="GxROM">GxROM</a> but one bit also determines nametable mirroring as well as PRG bank.</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-271.html">NES 2.0 Mapper 271</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__4-in-1-multicart-unrom-anrom.html">次: 4-in-1 multicart (UNROM/ANROM) ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

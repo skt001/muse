@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ Session</div>
+</header>
+<h1>Session <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Session</div>
+<h2>説明</h2>
+<p>Open the board's console at its configured baud rate (normally 115200 for UART) without a reset: the viewer sets DTR before opening, as POSIX raises it first, then clears both lines. Send four <code>FF</code> bytes, wait 500 ms, then send <code>\n&gt;mirror\n</code>. The FF bytes end an old session; they are not an electrical BREAK. The leading <code>&gt;</code> is required by Muse's console. Bare <code>mirror</code> would invoke the console's single-character commands.</p>
+<p><code>&gt;mirror=N</code> asks a UART console to run the session at N baud: 230400, 460800 or 921600. The board writes the same reply at the console's own speed, changes its speed once the reply has left, and waits 150 ms before it sends anything else; the viewer changes its side when it has read the reply. The console returns to its own speed when the session ends. A native USB console and any other N keep the speed and still start the session.</p>
+<p>The board replies with <code>00 4d 49 52 52 4f 52 31 0a</code> (<code>\0MIRROR1\n</code>). The viewer waits up to five seconds. From that point board-to-host messages have this envelope:</p>
+<table><thead><tr><th>Field</th><th>Bytes</th></tr></thead><tbody><tr><td>Sync</td><td><code>A5 5A</code></td></tr><tr><td>Length</td><td>u32, payload size</td></tr><tr><td>Payload</td><td>length bytes</td></tr><tr><td>CRC32</td><td>u32, over length bytes followed by payload</td></tr></tbody></table>
+<p>CRC32 matches <code>zlib.crc32(length_bytes + payload)</code> and chained <code>esp_rom_crc32_le</code> with seed zero. A payload of <code>R</code> gives <code>a55a010000005275ee277e</code>. The viewer accepts 1..65536 payload bytes and checks CRC before applying them. Corrupt lengths, CRC failures and a frame incomplete after three seconds cause resynchronization and an <code>R</code> refresh.</p>
+<p>Host-to-board messages use <code>length:u32 + payload</code>, without sync or CRC. The limit is 1024 bytes. Apart from <code>S</code>, the firmware drains and ignores payloads larger than 64 bytes. Header completion and payload reads each have a two-second deadline. Six seconds without a complete host message ends the session; the viewer sends <code>02</code> after about five idle seconds.</p>
+<p>The mirror task owns input processing and sends. Its RX queue holds 32 messages. Repeated pointer motion may be dropped when full; edges and key messages wait up to three seconds. Disconnect releases held keys and queues a pointer release. The console reader waits for the final queued BYE to be consumed, drains trailing input, then restores its log hook and normal command processing. Normal end sends <code>E</code>; failed TX may prevent it.</p>
+<p>Each frame and formatted ESP_LOG record shares a TX mutex. Writes use at most 128 bytes and advance by the accepted count. Logging waits at most 50 ms for that mutex and has a separate 50 ms TX budget. Dropped log records are counted. ROM output and direct <code>printf</code> bypass the hook and can corrupt a frame. The viewer prints timestamped console lines and can append them with <code>--log FILE</code>.</p>
+<p>The native USB driver has timed writes. Muse's UART adapter has no TX ring or hardware flow control; each write waits for wire time. On a UART the board keeps a screen message to about 250 ms of wire time (2880 bytes at 115200 baud), so sound and the viewer's key releases are not held up behind it; the rest of an update follows in the next messages.</p>
+<p>A viewer that sends <code>Z</code> takes deflated messages. The board then sends a screen message of 256 bytes or more as <code>Z</code> followed by the raw deflate stream (RFC 1951, no zlib header) of the whole message, its <code>F</code> included, when that is shorter. The viewer inflates at most 65536 bytes and handles the result as the message it is. Each <code>Z</code> stands alone: no dictionary is carried between messages, so a lost one costs nothing after it. The board uses the compressor in the chip's ROM.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__top.html">Cable mirror protocol</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-payloads.html">Board payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__host-payloads.html">Host payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__sound.html">Sound</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__esp-iris.html">ESP-Iris</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__top.html">≪ 前: Cable mirror protocol</a></span><span><a href="../item/mirror__board-metadata.html">次: Board metadata ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

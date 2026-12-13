@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 556 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 556</div>
+</header>
+<h1>NES 2.0 Mapper 556 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_556">NES 2.0 Mapper 556</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:42:07Z（rev 24749）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Multi-ASIC_mappers">Category:Multi-ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 556</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 556 is used for the for the 超强小新2+瑪莉家族 7-in-1 (JY-215) multicart and an unknown 50-in-1 MMC3+VRC4+NROM multicart, which has VRC4 compatibility to support Crayon Shin-Chan (hack of Bio Miracle Bokutte Upa) and Goal 2 (VRC4 hack of JPN version). 
+</p><p>The multicart's game select register functions similar to <a href="../item/mapper__ines-mapper-045.html" title="INES Mapper 045">iNES Mapper 045</a>, but is moved to $5000 and repurposed a bit in the second write to select MMC3/VRC4 mode. The VRC4 mode seems to behave like the VRC4e variant (A2/A3 connected to VRC4 A0/A1). 
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="CHR-OR_LSB_($5000_#0,_write)"><span id="CHR-OR_LSB_.28.245000_.230.2C_write.29"></span>CHR-OR LSB ($5000 #0, write)</h2></div>
+<pre>Mask: Unknown
+
+D~7654 3210
+  ---------
+  CCCC CCCC
+  ++++-++++- Select CHR A10-A17
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-OR_LSB_($5000_#1,_write)"><span id="PRG-OR_LSB_.28.245000_.231.2C_write.29"></span>PRG-OR LSB ($5000 #1, write)</h2></div>
+<pre>Mask: Unknown
+
+D~7654 3210
+  ---------
+  pPPP PPPP
+  |+++-++++- Select PRG A13-A19
+  +--------- Select PRG A20, CHR A20
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-AND,_CHR-OR/PRG-OR_MSB_($5000_#2,_write)"><span id="CHR-AND.2C_CHR-OR.2FPRG-OR_MSB_.28.245000_.232.2C_write.29"></span>CHR-AND, CHR-OR/PRG-OR MSB ($5000 #2, write)</h2></div>
+<pre>Mask: Unknown
+
+D~7654 3210
+  ---------
+  MPCC cccc
+  |||| ++++- Select number of CHR bits from MMC3
+  ||||       ($F: 256 KiB, $E: 128 KiB ... $7-$0: 1 KiB)
+  ||++------ Select CHR A18-A19
+  |+-------- Select PRG A21, CHR A21
+  +--------- ASIC compatibility mode
+             (0=<a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, 1=<a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-AND,_register_lock_($5000_#3,_write)"><span id="PRG-AND.2C_register_lock_.28.245000_.233.2C_write.29"></span>PRG-AND, register lock ($5000 #3, write)</h2></div>
+<pre>Mask: Unknown
+
+D~7654 3210
+  ---------
+  L-PP PPPP
+  | ++ ++++- Select PRG-AND mask (inverted)
+  |          ($00: 512 KiB, $20: 256 KiB...)
+  +--------- 1=Lock outer bank registers
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=301711#p301711">Pictures and analysis for the 50-in-1 multicart</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-045.html">INES Mapper 045</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-555.html">≪ 前: NES 2.0 Mapper 555</a></span><span><a href="../item/mapper__nes-2-0-mapper-557.html">次: NES 2.0 Mapper 557 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

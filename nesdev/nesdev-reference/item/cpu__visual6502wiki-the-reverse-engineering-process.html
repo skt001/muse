@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/The reverse engineering process | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/The reverse engineering process</div>
+</header>
+<h1>Visual6502wiki/The reverse engineering process <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/The_reverse_engineering_process">Visual6502wiki/The reverse engineering process</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-11-24T19:55:52Z（rev 23291）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/The reverse engineering process</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<p>To help explain which state each of our projects is at, here's a description of the steps we follow:
+</p>
+<ul><li>Get a chip, usually just one of a particular kind but sometimes more</li>
+<li>Depackage the chip
+<ul><li>Chips with a metal lid or a ceramic sandwich <a href="https://en.wikipedia.org/wiki/Dual_in-line_package" class="extiw" title="wikipedia:Dual in-line package">package</a> are preferable since these have no plastic in contact with the die.</li>
+<li>Chips packaged in plastic must be treated with very hot, very nasty acids which we do at a local laboratory with proper equipment</li></ul></li>
+<li>Photograph the exposed surface of the chip through a microscope
+<ul><li>Many separate photographs must be taken to cover the surface at high enough resolution</li></ul></li>
+<li>Stitch the photographs into a single large image
+<ul><li>Alignment data is used to correct individual photographs for optical distortions</li></ul></li>
+<li>Usually, de-layer the chip to reveal hidden or obscured lower features</li>
+<li>Photograph and stitch each layer image</li>
+<li>Align all layer images to each other</li>
+<li>Create polygon models of each part of the chip based on the aligned images</li>
+<li>Convert the polygon data into a description we can simulate</li>
+<li>Investigate the behaviour of the chip by simulation</li>
+<li>Investigate the layout and logic design</li>
+<li>Write up our results on this wiki</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Microphotography">Microphotography</h2></div>
+<p>Based on our own work and advice from several professionals in the field
+</p>
+<ul><li>A 20x objective is great, while 100x is overkill and difficult to work with
+<ul><li>10x is sometimes adequate for chips with 4 um to 6 um feature sizes, but its better to shoot at higher magnification and downsample the result.</li></ul></li>
+<li>Useful whole-chip images are typically 6000 to 10000 pixels on a side</li>
+<li>Use an X-Y table to ensure no rotation between the successive images
+<ul><li>A position readout is not needed, and position information from the microscope is not used to stitch images</li></ul></li>
+<li>Try to get the chip dead level so its entire surface is in the focal plane
+<ul><li>A tip-tilt stage with micrometer drive is essential for this, unless you are very patient</li></ul></li>
+<li>Use a manual fixed exposure, zoom, and white balance for all images
+<ul><li>Microscopes with a variable zoom are not helpful and could waste a lot of your time later on</li></ul></li>
+<li>Save images in RAW format if possible at the highest quality</li>
+<li>Aim for at least 200 pixels of overlap between adjacent images</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="De-layering">De-layering</h2></div>
+<p>Stripping away individual layers of a chip to reveal the parts and features below can be one of the most difficult and even hazardous procedures owing to the chemicals involved and their byproducts.
+</p>
+<ul><li>Some labs may use repeated mechanical or chemical-mechanical polishing and photography to image successive layers
+<ul><li>This is more common for modern devices, especially those that have been planarized during manufacture</li>
+<li>It may be riskier and costlier for the older chips we study which have only a single metal layer and whos surfaces are very irregular</li></ul></li>
+<li>Plasma etching and various chemicals can be used to remove all the material of a particular layer at once</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Resources">Resources</h2></div>
+<p>Labs:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://www.rawscience.co.uk/decapsulation-examination.asp">Raw Science</a> a lab in the UK who deprocessed and photographed the Spectrum ULA</li>
+<li><a rel="nofollow" class="external text" href="http://www.3gforensics.co.uk/content.php/203">3g forensics</a> a lab in the UK who deprocessed the Tube ULA</li>
+<li><a rel="nofollow" class="external autonumber" href="http://mefas.com/failure.html">[1]</a> MEFAS, a failure analysis lab mentioned in <a rel="nofollow" class="external text" href="http://www.atariage.com/forums/topic/136706-internal-antic-and-gtia-schematics/page__view__findpost__p__1651531?s=de4cd5a79909d3bcb06b0384e3039745">this posting</a> by Henry of reactivemicro.com on AtariAge forums</li></ul>
+<p>Papers and websites:
+</p>
+<ul><li><a rel="nofollow" class="external autonumber" href="http://visual6502.org/downloads.html">[2]</a> Visual6502's PDFs relating to Greg James' presentation at SIGGRAPH 2010</li>
+<li><a rel="nofollow" class="external text" href="http://www.degate.org/">Degate</a>, GPL software to recover netlist from layout, especially of cell-based designs</li>
+<li><a rel="nofollow" class="external text" href="http://www.usenix.org/events/sec08/tech/nohl.html">Reverse-Engineering a Cryptographic RFID Tag</a> Usenix paper by Nohl, Evans, Starbug and Plötz</li>
+<li><a rel="nofollow" class="external text" href="http://www.pmonta.com/calculators/hp-35/">Reverse-engineering the HP-35</a> website by Peter Monta</li>
+<li><a rel="nofollow" class="external text" href="http://guru.mameworld.info/decap/index.html">The Decapping Project</a> website on ROM dumping for MAME</li>
+<li><a rel="nofollow" class="external text" href="https://siliconpr0n.org/">Silicon Pr0n</a> "A Reverse Engineering Wiki"</li></ul>
+<p>Mailing lists, blogs and forum postings:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://lists.cloud9.co.uk/pipermail/bbc-micro/2010-October/009437.html">Reversing the Tube ULA (destructively)</a> post and thread on the BBC-Micro mailing list. Also found <a rel="nofollow" class="external text" href="http://mdfs.net/Archive/BBCMicro/2010/10/29/182154.htm">here</a></li>
+<li><a rel="nofollow" class="external text" href="http://lists.cloud9.co.uk/pipermail/bbc-micro/2010-October/009443.html">post</a> containing Christian Sattler's advice on photography</li>
+<li><a rel="nofollow" class="external text" href="http://decap.mameworld.info/">The Decapping Project WIP Page: A Blog About Decapping For MAME</a></li></ul>
+<p>See also our <a href="../item/cpu__visual6502wiki-educational-resources.html" title="Visual6502wiki/Educational Resources">Visual6502wiki/Educational Resources</a> page
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-educational-resources.html">Visual6502wiki/Educational Resources</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-the-chipsim-simulator.html">≪ 前: Visual6502wiki/The ChipSim Simulator</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

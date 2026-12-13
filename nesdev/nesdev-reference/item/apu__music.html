@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ Music</div>
+</header>
+<h1>Music <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Music">Music</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-10-03T00:27:39Z（rev 19889）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Music</div>
+<h2>説明</h2>
+<p>Music is available for the NES. It is most often stored in NSF files, which package the data for one or more songs along with 6502 machine code to play it back. NSF files can be played on a NES or on a PC with an appropriate player which emulates the NES sound hardware and CPU.
+</p><p>The music from a large number of NES games has been "ripped" into NSF format, and people are actively creating <a rel="nofollow" class="external text" href="http://www.2a03.org/">new NES music</a> with sequencing tools.
+</p><p>Refer to the <a href="https://www.nesdev.org/wiki/Tools#Music_tools" title="Tools">Music tools</a> wiki page for details.
+</p><p>Some of these general-purpose music engines are designed for making NSFs where the only thing executing is the music player.
+This means they can be fairly large, and in an <a href="../item/mapper__nrom.html" title="NROM">NROM</a> game, their features might not justify their size.
+</p><p>If you want to write your own music engine that targets the NES <a href="../item/apu__apu.html" title="APU">APU</a>, you'll first need a lookup table for the note periods.
+This means you'll need the frequencies that correspond to various pitches. See <a href="../item/apu__apu-period-table.html" title="APU period table">APU period table</a>, <a href="https://en.wikipedia.org/wiki/Pitch_(music)" class="extiw" title="wikipedia:Pitch (music)">Wikipedia:Pitch (music)</a>, <a href="https://en.wikipedia.org/wiki/Semitone" class="extiw" title="wikipedia:Semitone">Wikipedia:Semitone</a>, and <a href="https://en.wikipedia.org/wiki/Equal_temperament" class="extiw" title="wikipedia:Equal temperament">Wikipedia:Equal temperament</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="NES_Audio">NES Audio</h2></div>
+<ul><li><a href="../item/apu__apu.html" class="mw-redirect" title="NES APU">NES APU</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__m50805-pinout.html">≪ 前: M50805 pinout</a></span><span><a href="../item/apu__nsf.html">次: NSF ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 083 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 083</div>
+</header>
+<h1>INES Mapper 083 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_083">INES Mapper 083</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-30T13:09:43Z（rev 24580）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_large_PRG_RAM">Category:Mappers with large PRG RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 083</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 83</b> and <b>NES 2.0 Mapper 264</b> are used for games by Cony, also known as Yoko. The distinction between mappers 83 and 264 as well as NES 2.0 Submappers denote different printed circuit boards that all incorporate the same chip-on-board ASIC.
+</p>
+<ul><li><b>Mapper 83.0</b>: Standard single-game variant, 256 KiB of CHR-ROM maximum: <i>Street Fighter II Pro</i> and variants, <i>Fatal Fury 2</i>.</li>
+<li><b>Mapper 83.1</b>: <b>NC-24/82-07-17J</b> PCB. Large CHR single-game variant, 512 KiB of CHR-ROM maximum: <i>World Heroes 2'</i>, <i>Super Blaster VII Turbo 28</i>.</li>
+<li><b>Mapper 264</b>: <b>NC-14/82-05-26J</b> PCB. Large CHR 2-in-1 multicart variant: <i>Mortal Kombat II/V Pro</i>, <i>Master Fighter VI</i>. UNIF MAPR: <b>UNL-YOKO</b>.</li>
+<li><b>Mapper 83.2</b>: <b>N-C88-1603/83-08-19J</b> PCB. 4-in-1 256 KiB PRG+256 KiB CHR+32 KiB PRG-NVRAM multicart variant: <i>Dragon Ball Party</i>.</li>
+<li><b>Mapper 83.3</b>: <b>N-C44/82-08-24J</b> PCB. 4-in-1 128 KiB PRG+128 KiB+no PRG-RAM multicart variant: <i>1994 超強 20合1</i>.</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB switchable window into 32 KiB PRG-NVRAM (Mapper <b>83.2</b>)/into PRG-ROM (all others)</li>
+<li>CPU $8000-$FFFF. 2x16 KiB or 4x8 KiB switchable windows into PRG-ROM</li>
+<li>PPU $0000-$1FFF: 4x2 KiB (Mappers <b>83.1</b> and <b>264</b>)/8x1 KiB (all others) switchable windows into CHR-ROM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>Only mapper 83's addresses given. Mapper 264 connects CPU A11.A10 to the ASIC's A9..A8 inputs, so all addresses change accordingly:
+</p>
+<pre>Mapper 83  Mappper 264
+$5100      $5400 
+$8100      $8400
+$8200      $8800
+$8300      $8C00
+$8318      $8C18
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Base_($8000,_write)"><span id="PRG_Base_.28.248000.2C_write.29"></span>PRG Base ($8000, write)</h2></div>
+<pre>D~[PPPP PPPP] (Address AND $8300)=$8000  <b>Mapper 83.0, 83.1, 264</b>
+   ++++-++++-- PRG A21..A14
+</pre>
+<pre>D~[RRQQ PPPP] (Address AND $8300)=$8000  <b>Mapper 83.2</b>
+   |||| ++++-- PRG A17..A14
+   ||++------- PRG/CHR A19..A18
+   ++--------- PRG-RAM A14..A13
+</pre>
+<pre>D~[CCPP PPPP] (Address AND $8300)=$8000  <b>Mapper 83.3</b>
+   ||++ ++++-- PRG A19..A14
+   ++--------- CHR-ROM A19..A18
+</pre>
+<p>The bits from the PRG Base register are modified according to the <a href="#Mode_Register_($8100,_write)">PRG banking mode</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($8100,_write)"><span id="Mode_Register_.28.248100.2C_write.29"></span>Mode Register ($8100, write)</h2></div>
+<pre>D~[CD6P P.NN] (Address AND $8300)=$8100
+   |||| | ++-- Nametable arrangement
+   |||| |       0: Horizontal (Vertical mirroring)
+   |||| |       1: Vertical (Horizontal mirroring)
+   |||| |       2: Single screen 0
+   |||| |       3: Single screen 1
+   |||+-+----- <a href="#PRG_Base_($8000,_write)">PRG Base</a> bits modification (PRG banking mode)
+   |||          0: PRG A17/A16..A14=1 if CPU A14=1 (UxROM)
+   |||          1: None (NROM-128)
+   |||          2: PRG A17/A16..A13 from 4x8 KiB PRG registers
+   |||          3: Same as 2
+   ||+-------- 1: Map 8 KiB PRG-ROM bank to CPU $6000
+   |+--------- 0: IRQ counter increments, 1: IRQ counter decrements
+   +---------- 1: IRQ counting enabled on next reload
+</pre>
+<ul><li>PRG Base A17 is only modified on mappers <b>83.0</b>, <b>83.1</b> and <b>83.2</b>, and not on <b>83.3</b> and <b>264</b>. In other words, the former have a 256 KiB inner PRG bank, and the latter a 128 KiB inner PRG bank.</li>
+<li>The <b>6</b> bit has no effect on mapper <b>83.2</b>, as the circuit board hardware around the ASIC forces CPU $6000-$7FFF to PRG-RAM instead.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Counter_($8200-$8201,_write)"><span id="IRQ_Counter_.28.248200-.248201.2C_write.29"></span>IRQ Counter ($8200-$8201, write)</h2></div>
+<pre>D~[LLLL LLLL] (Address AND $8301)=$8200
+   ++++-++++- IRQ Counter LSB
+D~[MMMM MMMM] (Address AND $8301)=$8201
+   ++++-++++- IRQ Counter MSB
+</pre>
+<p>Writing directly changes the current counter value. Writing to the LSB acknowledges a pending IRQ; writing to the MSB enables counting if bit <b>C</b> in the <a href="#Mode_Register_($8100,_write)">Mode register</a> was previously set.
+</p><p>The counter can be <a href="#IRQ_Counter_Source_($8318,_write)">clocked by a CPU M2 cycle or by a rising edge of PPU A12</a>. When counting is enabled and the counter is not zero, the counter is incremented or decremented according to the <a href="#Mode_Register_($8100,_write)">Mode register</a>'s <b>D</b> bit. If the counter is then zero, counting is disabled, and an IRQ is raised.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="8_KiB_PRG-ROM_Bank_($8300-$8303,_write)"><span id="8_KiB_PRG-ROM_Bank_.28.248300-.248303.2C_write.29"></span>8 KiB PRG-ROM Bank ($8300-$8303, write)</h2></div>
+<pre>D~[...p PPPP] A~[1... ..11 .... 00RR] (Address AND $8310)=$8300
+      | ||||                      ++- Apply to which 8 KiB CPU window ($8000/$A000/$C000/$6000)
+      +-++++------------------------- PRG-ROM A17/A16..A13
+</pre>
+<p>The <b>p</b> bit (PRG A17) has no effect on mappers <b>83.3</b> and <b>264</b>. Register $8303 applies to the $6000-$7FFF window, if enabled in the Mode register; the $E000-$FFFF window is hard-wired to the last (inner) bank.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="1_KiB_CHR-ROM_Bank_($8310-$8317,_write)"><span id="1_KiB_CHR-ROM_Bank_.28.248310-.248317.2C_write.29"></span>1 KiB CHR-ROM Bank ($8310-$8317, write)</h2></div>
+<pre>D~[CCCC CCCC] A~[1... ..11 ...1 0RRR] (Address AND $8318)=$8310
+   |||| ||||                     +++- Apply to which 1 KiB PPU bank ($0000/$0400/$0800/$0C00/$1000/$1400/$1800/$1C00)
+   ++++-++++------------------------- CHR-ROM A17..A10
+</pre>
+<p>Mappers <b>83.1</b> and <b>264</b> increase the CHR-ROM size from 256 to 512 KiB by connecting CHR-ROM A10 to PPU A10 and CHR-ROM A11..A18 to the mapper ASIC's A10..A17 outputs, similar to <a href="../item/mapper__ines-mapper-197.html" title="INES Mapper 197">INES Mapper 197</a>. More precisely:
+</p>
+<pre>Pin            Connected to
+PPU A10        CHR-ROM A10
+PPU A11        ASIC PA10
+PPU A12        ASIC PA11 and PA12
+ASIC CHR A10   CHR-ROM A11
+    :             :
+ASIC CHR A17   CHR-ROM A18
+</pre>
+<p>causing the ASIC to see the following addresses:
+</p>
+<pre>Real PPU Addr  ASIC PPU Addr
+$0000          $0000 -&gt; reg 0
+$0400          $0000 -&gt; reg 0
+$0800          $0400 -&gt; reg 1
+$0C00          $0400 -&gt; reg 1
+$1000          $1800 -&gt; reg 6
+$1400          $1800 -&gt; reg 6
+$1800          $1C00 -&gt; reg 7
+$1C00          $1C00 -&gt; reg 7
+</pre>
+<p>As a result, CHR-ROM is banked in 2 KiB rather than 1 KiB amounts, using on the the four CHR bank registers 0, 1, 6 and 7.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Counter_Source_($8318,_write)"><span id="IRQ_Counter_Source_.28.248318.2C_write.29"></span>IRQ Counter Source ($8318, write)</h2></div>
+<pre>D~[???? ????] A~[1... ..11 ...1 1???] (Address AND $8318)=$8318
+   ++++-++++- 1=PPU A12 rising edge, 0=CPU M2
+</pre>
+<p>The default value $00 selects CPU M2 cycles as the source of the IRQ counter, and a value of $FF selects unfiltered PPU A12 rising edges as the source, clocking the counter eight times per rendered scanline. It's not known which of the eight data bits is decisive.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Solder_pad_($5000,_read)"><span id="Solder_pad_.28.245000.2C_read.29"></span>Solder pad ($5000, read)</h2></div>
+<pre>D~[.... ..PP] (Address AND $F100)=$5000
+          ++- Solder pad value
+</pre>
+<p>Several games display different names (<i>Street Fighter</i> versus <i>Street Blaster</i>) depending on the solder pad value. <i>Master Fighter VI</i> uses it to select NTSC or PAL timing routines. Yet others will just display a garbled title screen at some pad values, and the "good" value is not always 0 or 3.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Scratch_RAM_($5100-$5103,_read/write)"><span id="Scratch_RAM_.28.245100-.245103.2C_read.2Fwrite.29"></span>Scratch RAM ($5100-$5103, read/write)</h2></div>
+<pre>D~[VVVV VVVV] A~[0101 ..01 .... 00AA] (Address AND $8310)=$8300
+   |||| ||||                      ++- Scratch RAM address A1..A0
+   ++++-++++------------------------- Scratch RAM value
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-197.html">INES Mapper 197</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-081.html">≪ 前: INES Mapper 081</a></span><span><a href="../item/mapper__ines-mapper-084.html">次: INES Mapper 084 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

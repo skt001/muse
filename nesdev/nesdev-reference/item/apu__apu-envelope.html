@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Envelope | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Envelope</div>
+</header>
+<h1>APU Envelope <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Envelope">APU Envelope</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-19T03:49:36Z（rev 23446）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Envelope</div>
+<h2>説明</h2>
+<p>In a synthesizer, an <a href="https://en.wikipedia.org/wiki/ADSR_envelope" class="extiw" title="wikipedia:ADSR envelope">envelope</a> is the way a sound's parameter changes over time.
+The NES <a href="../item/apu__apu.html" title="APU">APU</a> has an envelope generator that controls the volume in one of two ways: it can generate a decreasing saw envelope (like a decay phase of an <a rel="nofollow" class="external text" href="http://en.wikipedia.org/wiki/Synthesizer#ADSR_envelope">ADSR</a>) with optional looping, or it can generate a constant volume that a more sophisticated software envelope generator can manipulate. Volume values are practically linear (see: <a href="../item/apu__apu-mixer.html" title="APU Mixer">APU Mixer</a>).
+</p><p>Each volume envelope unit contains the following: start flag, <a href="../item/apu__apu.html" class="mw-redirect" title="APU Misc">divider</a>, and decay level counter.
+</p>
+<pre>                                   Loop flag
+                                        |
+               Start flag  +--------.   |   Constant volume
+                           |        |   |        flag
+                           v        v   v          |
+Quarter frame clock --&gt; Divider --&gt; Decay --&gt; |    | 
+                           ^        level     |    v
+                           |                  | Select --&gt; Envelope output
+                           |                  |
+        Envelope parameter +----------------&gt; |                   
+</pre>
+<table class="wikitable">
+<tbody><tr>
+<th>Address</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td><b>$4000</b></td>
+<td><tt>ddLC.VVVV</tt></td>
+<td><b><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse channel 1</a></b> duty and volume/envelope (write)
+</td></tr>
+<tr>
+<td><b>$4004</b></td>
+<td><tt>ddLC.VVVV</tt></td>
+<td><b><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse channel 2</a></b> duty and volume/envelope (write)
+</td></tr>
+<tr>
+<td><b>$400C</b></td>
+<td><tt>--LC.VVVV</tt></td>
+<td><b><a href="../item/apu__apu-noise.html" title="APU Noise">Noise channel</a></b> volume/envelope (write)
+</td></tr>
+<tr>
+<td>bit 5</td>
+<td><tt>--L- ----</tt></td>
+<td><a href="../item/apu__apu-length-counter.html" title="APU Length Counter">APU Length Counter</a> halt flag/envelope loop flag
+</td></tr>
+<tr>
+<td>bit 4</td>
+<td><tt>---C ----</tt></td>
+<td>Constant volume flag (0: use volume from envelope; 1: use constant volume)
+</td></tr>
+<tr>
+<td>bits 3-0</td>
+<td><tt>---- VVVV</tt></td>
+<td>Used as the volume in constant volume (C set) mode. Also used as the reload value for the envelope's divider (the period becomes V + 1 quarter frames).
+</td></tr>
+<tr>
+<td colspan="3"> 
+</td></tr>
+<tr>
+<td><b>$4003</b></td>
+<td><tt>LLLL.Lttt</tt></td>
+<td><b><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse channel 1</a></b> <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter load</a> and <a href="../item/apu__apu.html" class="mw-redirect" title="APU Misc">timer</a> (write)
+</td></tr>
+<tr>
+<td><b>$4007</b></td>
+<td><tt>LLLL.Lttt</tt></td>
+<td><b><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse channel 2</a></b> <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter load</a> and <a href="../item/apu__apu.html" class="mw-redirect" title="APU Misc">timer</a> (write)
+</td></tr>
+<tr>
+<td><b>$400F</b></td>
+<td><tt>LLLL.L---</tt></td>
+<td><b><a href="../item/apu__apu-noise.html" title="APU Noise">Noise channel</a></b> <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter load</a> (write)
+</td></tr>
+<tr>
+<td colspan="2">Side effects</td>
+<td>Sets start flag
+</td></tr></tbody></table>
+<p>When clocked by the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">frame counter</a>, one of two actions occurs: if the start flag is clear, the divider is clocked, otherwise the start flag is cleared, the decay level counter is loaded with 15, and the divider's period is immediately reloaded.
+</p><p>When the divider is clocked while at 0, it is loaded with V and clocks the decay level counter. Then one of two actions occurs: If the counter is non-zero, it is decremented, otherwise if the loop flag is set, the decay level counter is loaded with 15.
+</p><p>The envelope unit's volume output depends on the constant volume flag: if set, the envelope parameter directly sets the volume, otherwise the decay level is the current volume. The constant volume flag has no effect besides selecting the volume source; the decay level will still be updated when constant volume is selected.
+</p><p>Each of the three envelope units' output is fed through additional gates at the <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep unit</a> (pulse only), waveform generator (<a href="../item/apu__apu.html#Glossary" title="APU">sequencer</a> or LFSR), and <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a>.
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a class="mw-selflink selflink">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-dmc-register-table.html">≪ 前: APU DMC/Register table</a></span><span><a href="../item/apu__apu-frame-counter.html">次: APU Frame Counter ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

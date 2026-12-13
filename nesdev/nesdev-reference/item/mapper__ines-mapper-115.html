@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 115 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 115</div>
+</header>
+<h1>INES Mapper 115 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_115">INES Mapper 115</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-02-17T14:21:17Z（rev 21614）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 115</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 115</b> denotes the 卡聖 (Kǎshèng) SFC-02B/-03/-004 boards, bearing an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-clone with a 256 KiB outer CHR-ROM bank register and an NROM-like PRG-ROM register that can override the MMC3 clone's PRG-ROM bank. Used by:
+</p>
+<ul><li><i>A.V. 究極麻將 II</i> (<i>A.V. Jiūjí Májiàng II</i>, Kǎshèng re-release, originally released by 哥德 (Gouder) on <a href="../item/mapper__ines-mapper-116.html" title="INES Mapper 116">INES Mapper 116</a>)</li>
+<li><i>包青天</i> (<i>Bāo Qīngtiān</i>, Justice Pao)</li>
+<li><i>餓狼伝説 Special</i> (<i>Garō Densetsu Special</i>, Kǎshèng re-release, originally released by 哥德 (Gouder) on <a href="../item/mapper__ines-mapper-116.html" title="INES Mapper 116">INES Mapper 116</a>)</li>
+<li><i>雷電 II - Thunderbolt Fighting Plane</i> (<i>Léidiàn II</i>)</li>
+<li><i>三國春秋: 四川省</i> (<i>Sānguó Chūnqiū: Sìchuān Shěng</i>)</li>
+<li><i>幽☆遊☆白書 Final</i> (<i>Yū Yū Hakusho Final</i>, both Chinese and English versions)</li>
+<li><i>1997 Super HiK 16-in-1</i> multicart</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mode/NROM_Bank_Register_($6000,_write)"><span id="Mode.2FNROM_Bank_Register_.28.246000.2C_write.29"></span>Mode/NROM Bank Register ($6000, write)</h2></div>
+<pre>Mask: $E003
+
+D~[MPN. PPPp]
+   |||  ++++- If M=1: PRG A17..A14
+   ||+------- 0: If M=1: PRG A14=p (NROM-128)
+   ||         1: If M=1: PRG A14=CPU 14 (NROM-256)
+   |+-------- PRG A18
+   +--------- 0: MMC3 mode, PRG A17..A14=MMC3 PRG A17..A14
+              1: NROM mode, PRG A17..A14=PPPp and "N" bit applies
+Power-on value: $00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Outer_CHR-ROM_Bank_Register_($6001,_write)"><span id="Outer_CHR-ROM_Bank_Register_.28.246001.2C_write.29"></span>Outer CHR-ROM Bank Register ($6001, write)</h2></div>
+<pre>Mask: $E003
+
+D~[.... ...C]
+           +- CHR A18
+Power-on value: $00
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_Register_($6002,_read)"><span id="Solder_Pad_Register_.28.246002.2C_read.29"></span>Solder Pad Register ($6002, read)</h2></div>
+<pre>Mask: $E003
+
+D~[.... .VVV]
+         +++- Solder Pad value
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.29"></span>MMC3-compatible registers ($8000-$FFFF)</h2></div>
+<p>Mask: $E001, see <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Unlike many similar mappers, the $600x registers are not connected to the MMC3 clone's WRAM interface and thus function regardless of whether WRAM is enabled or not.</li>
+<li>IRQ behavior resembles "Sharp" behavior, i.e. a latch value of zero causes an IRQ on every scanline, on which the Chinese version of 幽☆遊☆白書 Final (Yuu Yuu Hakusho Final) depends.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Similar_Mappers">Similar Mappers</h1></div>
+<ul><li><a href="../item/mapper__ines-mapper-114.html" title="INES Mapper 114">INES Mapper 114</a> has the same $6000 and $6001 registers, but additionally scrambles MMC3 register addresses and indices. Also, Mapper 114's IRQ behavior resembles "NEC" behavior, i.e. a latch value of zero disables IRQ.</li>
+<li><a href="../item/mapper__ines-mapper-187.html" title="INES Mapper 187">INES Mapper 187</a> has a similar NROM override register, placed at $5000</li>
+<li><a href="../item/mapper__ines-mapper-248.html" title="INES Mapper 248">INES Mapper 248</a> is a duplicate of Mapper 115.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-116.html">INES Mapper 116</a></li>
+<li><a href="../item/mapper__ines-mapper-114.html">INES Mapper 114</a></li>
+<li><a href="../item/mapper__ines-mapper-187.html">INES Mapper 187</a></li>
+<li><a href="../item/mapper__ines-mapper-248.html">INES Mapper 248</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-114.html">≪ 前: INES Mapper 114</a></span><span><a href="../item/mapper__ines-mapper-116.html">次: INES Mapper 116 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

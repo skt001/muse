@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still patches and the gadget's frame buffer | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ Still patches and the gadget's frame buffer</div>
+</header>
+<h1>Still patches and the gadget's frame buffer <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Still patches and the gadget's frame buffer</div>
+<h2>説明</h2>
+<p>A gadget that lists <code>mg_stream_video_capability_ui_still</code> takes frames with <code>mg_video_frame_still</code> in a UI stream: a rectangle of exact RGB565 (big-endian, the panels' own order), zlib-compressed. The panel shows those pixels until the decoded picture changes there.</p>
+<ul><li><strong>Gadget:</strong> UI pictures go through an RGB565 frame buffer of the picture's size. Each decoded picture is compared with the last one, macroblock by macroblock; only those that changed are converted and redrawn (a clock's second redraws a few macroblocks, not the panel), with their unchanged neighbours that no patch holds: the chroma blend reaches one pixel into the next macroblock, so a neighbour's edge depends on what changed (left stale, a scrolled list measured 34.8 dB against the phone's picture instead of 43.2). A patch is written into the frame buffer and drawn, so it stays wherever later pictures don't change. The conversion for UI pictures is the fine one: bilinear chroma centred as the phones average it, BT.601 limited range with rounding, and a 4x4 ordered dither into RGB565 (the plain video path takes one colour per 2x2 and truncates). Rows that don't start on 16 bytes go the scalar way in muse_yuv.c: the S3's vector stores drop an address's low bits, so the vector colour conversion would store every odd row of a 466 px picture (932-byte rows) 2 pixels to the left and text would look doubled. A panel dump (<code>&gt;ui.dump</code>) of a text page: 15.5 dB against the phone's picture with the vector path on those rows, 52.4 dB with the scalar one. The ESP32-S31's vector conversion has the same rule, and its 480 px rows (960 and 240 bytes) are aligned anyway; its panel matches the fine conversion of the decoded picture bit for bit, in one band or two.</li><li><strong>Phone:</strong> it knows the gadget's decoded picture exactly (x264's reconstruction, with deblocking off: what tinyh264 decodes, bit for bit). A macroblock is dirty when that reconstruction changed (the gadget then redraws it from the decoded picture) or when the source changed since its last patch. 0.6 s after a change (after the QP 24 refinement), the dirty macroblocks go as patches, one rectangle per run of rows. Patches over 120 KB in all (photos) are skipped for the QP 18 refinement.</li><li><strong>Sizes</strong>, a whole 466 px screen as RGB565 zlib: settings 9 KB, clock 13, text 19, dashboard 19, web page 46-52, a photo 94-118 (skipped). The whole H.264 ladder for the same screens is 15-35 KB.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__pacing.html">≪ 前: Pacing</a></span><span><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">次: The gadget's menu, panning and controls ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

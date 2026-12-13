@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIS23C01 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ DIS23C01 pinout</div>
+</header>
+<h1>DIS23C01 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/DIS23C01_pinout">DIS23C01 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-10T15:58:15Z（rev 24659）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">DIS23C01 pinout</div>
+<h2>説明</h2>
+<p>DAOU ROM CONTROLLER DIS23C01 Daou 245 (<a href="../item/mapper__ines-mapper-156.html" title="INES Mapper 156">Mapper 156</a>)
+</p>
+<pre>                                   _____
+                                  /     \                             Orientation:
+                     NC (cut) -- / 1  64 \ -- NC (cut)                --------------------
+                     GND (*) -- / 2    63 \ &lt;- CPU A1                     51         33
+                     CPU A2 -&gt; / 3  (o) 62 \ &lt;- CPU A0                     |         |
+                    CPU A3 -&gt; / 4        61 \ ?? always low               .-----------.
+                   CPU A4 -&gt; / 5          60 \ ?? always low           52-|o DAOU    o|-32
+                 CPU R/W -&gt; / 6            59 \ -- VCC                    |  DIS23C01 |
+                    GND -- / 7              58 \ ?? alway high (cut)   64-|o DaOU 245 |-20
+               CPU A14 -&gt; / 8                57 \ ?? always high          \-----------'
+                  GND -- / 9                  56 \ ?? always high          |         |
+             CIR A10 &lt;- / 10                   55 \ ?? always high       01         19
+            PRG /CE &lt;- / 11                     54 \ ?? always high
+ /IRQ (always low) &lt;- / 12                       53 \ ?? always high
+          PRG A14 &lt;- / 13                         52 \ ?? always high
+         PRG A15 &lt;- / 14      DAOU DIS23C01       51 / ?? always high
+        PRG A16 &lt;- / 15      Package QFP-64      50 / &lt;- CPU D7
+       PRG A17 &lt;- / 16        1.00mm pitch      49 / &lt;- CPU D6
+      PRG A18 &lt;- / 17         (20mm × 14mm)    48 / &lt;- CPU D5
+     PRG A19 &lt;- / 18                          47 / &lt;- CPU D4
+    PRG A20 &lt;- / 19                          46 / &lt;- CPU D3
+    CHR A10 &lt;- \ 20                         45 / &lt;- CPU D2
+         GND -- \ 21                       44 / &lt;- CPU D1
+      CHR A11 &lt;- \ 22                     43 / &lt;- CPU D0
+       CHR A12 &lt;- \ 23                   42 / -- GND       
+        CHR A13 &lt;- \ 24                 41 / &lt;- M2         
+             VCC -- \ 25               40 / &lt;- PPU A12     
+always high (cut) ?? \ 26             39 / &lt;- PPU A11      
+           CHR A14 &lt;- \ 27           38 / &lt;- PPU A10       
+            CHR A15 &lt;- \ 28         37 / -- GND            
+             CHR A16 &lt;- \ 29       36 / &lt;- CPU /ROMSEL     
+              CHR A17 &lt;- \ 30     35 / -- GND            
+               CHR A18 &lt;- \ 31   34 / -- VCC             
+                CHR A19 &lt;- \ 32 33 / ?? always high                 
+                            \     /                      
+                             \   /                       
+                              \ /                        
+                               V
+</pre>
+<p>Notes:
+</p>
+<ul><li>pins 1, 64 - no internal connection; externally cut from the package (NC)</li>
+<li>pin  2 - no external con, internally connected to other ground pins</li>
+<li>pins 26, 58 - externally cut</li>
+<li>PRG A pins reflect the bank being set only when M2 is high; when M2 is low, they always go high</li>
+<li>CIRAM A10 is not connected to mapper (premanently wired to GND) on this board (Koko Adventure)</li>
+<li>IRQ pin seems to be non-functional (it is always low)</li>
+<li>This board uses weird pinouts for PRG/CHR eproms (32 holes, pin 2 and 24 both shorted and connected to PRG/CHR A16 respectively), but eproms have pins 24 cut and not soldered to anything (floating)</li>
+<li>A lot of not used pins (but showing signs of internal connection) suggests that this chip maybe some kind of PLD instead of ASIC (just like <a href="../item/hardware__camerica-bf909x-pinout.html" title="Camerica BF909x pinout">BF909x</a> from Codemasters)</li></ul>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=24076">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-156.html">INES Mapper 156</a></li>
+<li><a href="../item/hardware__camerica-bf909x-pinout.html">Camerica BF909x pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__copynes.html">≪ 前: CopyNES</a></span><span><a href="../item/hardware__diy-dumper-from-scratch.html">次: DIY dumper from scratch ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

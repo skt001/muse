@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunsoft 4 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Sunsoft 4 pinout</div>
+</header>
+<h1>Sunsoft 4 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sunsoft_4_pinout">Sunsoft 4 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-08-02T08:42:50Z（rev 22856）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sunsoft 4 pinout</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__ines-mapper-068.html" title="INES Mapper 068">Sunsoft 4</a>: 40-pin 0.6" PDIP
+</p>
+<pre>             .---\/---.
+       M2 -&gt; | 01  40 | -- +5V
+  /ROMSEL -&gt; | 02  39 | &lt;- R/W
+  CPU A14 -&gt; | 03  38 | &lt;- CPU D6
+  CPU A13 -&gt; | 04  37 | &lt;- CPU D5
+  CPU A12 -&gt; | 05  36 | &lt;- CPU D4
+ PPU /A13 -&gt; | 06  35 | &lt;- CPU D3
+  PPU A12 -&gt; | 07  34 | &lt;- CPU D2
+  PPU A11 -&gt; | 08  33 | &lt;- CPU D1
+  PPU A10 -&gt; | 09  32 | &lt;- CPU D0
+     ?GND -&gt; | 10  31 | &lt;- OR A (PPU /RD)
+  PRG /CE &lt;- | 11  30 | &lt;- OR B (SS4 /CHRSEL)
+  CHR A17 &lt;- | 12  29 | -&gt; OR Y (CHR /CS)
+  CHR A16 &lt;- | 13  28 | -&gt; CIRAM /CS
+  CHR A15 &lt;- | 14  27 | -&gt; SS4 /CHRSEL
+  CHR A14 &lt;- | 15  26 | -&gt; WRAM /CE
+  CHR A13 &lt;- | 16  25 | -&gt; PRG A14
+  CHR A12 &lt;- | 17  24 | -&gt; PRG A15
+  CHR A11 &lt;- | 18  23 | -&gt; PRG A16
+  CHR A10 &lt;- | 19  22 | -&gt; PRG A17
+      GND -- | 20  21 | -&gt; WRAM +CE
+             `--------'
+
+10 probably actually some control, not a supply pin
+19 also connects to CIRAM A10
+29,30,31 actually just an OR gate; for use with a 28-pin 128KB CHR-ROM
+</pre>
+<p>Reference: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=106818#p106818">Naruko's notes</a>
+</p><p>"NEC 65006-389" is legible on the die, indicating that this is a µPD65006 NEC CMOS-4A 1.5µ gate array with 504 pairs of 2P+2N MOSFETs.
+</p><p>Tengen's Sunsoft-4 seems to have a little modified pinout: <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/326/after-burner">[1]</a>
+</p>
+<pre>.. |
+31 | &lt;- OR A (PPU /RD)
+30 | &lt;- OR B (PPU A13)
+29 | -&gt; (NC?)
+28 | -&gt; CIRAM /CS
+27 | -&gt; (NC?)
+26 | -&gt; goes to NOR gate CHR roms decoder
+.. |
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-068.html">INES Mapper 068</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sunsoft-3-pinout.html">≪ 前: Sunsoft 3 pinout</a></span><span><a href="../item/hardware__sunsoft-5-pinout.html">次: Sunsoft 5 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

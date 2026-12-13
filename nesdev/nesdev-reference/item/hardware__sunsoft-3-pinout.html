@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunsoft 3 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Sunsoft 3 pinout</div>
+</header>
+<h1>Sunsoft 3 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sunsoft_3_pinout">Sunsoft 3 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-21T08:09:17Z（rev 24294）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sunsoft 3 pinout</div>
+<h2>説明</h2>
+<p>Sunsoft-3: 42-pin 0.6" shrink DIP (Canonically <a href="../item/mapper__ines-mapper-067.html" title="INES Mapper 067">mapper 67</a>)
+</p>
+<pre>                   .---\/---.
+     delayed M2 -&gt; | 01  42 | -- VCC                
+   (f)       M2 -&gt; | 02  41 | &lt;- EXT /IRQ (n/c)
+   (fr) CPU A11 -&gt; | 03  40 | &lt;- CPU D7  (fr)
+   (fr) CPU A12 -&gt; | 04  39 | &lt;- CPU D6  (fr)
+   (fr) CPU A13 -&gt; | 05  38 | &lt;- CPU D5  (fr)
+   (f)  CPU A14 -&gt; | 06  37 | &lt;- CPU D4  (fr)
+   (f)  /ROMSEL -&gt; | 07  36 | &lt;- CPU D3  (fr)
+   (f)  CPU R/W -&gt; | 08  35 | &lt;- CPU D2  (fr)
+(f) PRG ROM /CE &lt;- | 09  34 | &lt;- CPU D1  (fr)
+   (f)CIRAM A10 &lt;- | 10  33 | &lt;- CPU D0  (fr)
+   (r)  CHR /CE &lt;- | 11  32 | -&gt; PRG RAM /CE  (n/c)
+   (fr) PPU A10 -&gt; | 12  31 | -&gt; PRG RAM +CE  (n/c)
+   (f)  PPU A11 -&gt; | 13  30 | &lt;- PPU A13 (f)       
+   (f)  PPU A12 -&gt; | 14  29 | &lt;- PPU /RD (f)          
+   (r)  CHR A16 &lt;- | 15  28 | -&gt; /IRQ    (f)    
+   (r)  CHR A15 &lt;- | 16  27 | -&gt; PRG A14 (r) 
+   (r)  CHR A14 &lt;- | 17  26 | -&gt; PRG A15 (r) 
+   (r)  CHR A13 &lt;- | 18  25 | -&gt; PRG A16 (r) 
+   (r)  CHR A12 &lt;- | 19  24 | -&gt; PRG A17 (n/c) 
+   (r)  CHR A11 &lt;- | 20  23 | -&gt; /PRG A17 (n/c)      
+        GND     -- | 21  22 | -&gt; $f800.4 (n/c)
+                   '--------'
+</pre>
+<p>Notes:
+</p>
+<ul><li>1 is delayed by roughly 80ns by an external RC</li>
+<li>1 and 2 must both be high to access registers or drive the RAM enables, and a rising edge of this combined signal clocks the IRQ counter.</li>
+<li>7 is CPU /A15 in the Vs. System</li>
+<li>28 combines (bitwise AND) the internal IRQ with pin 41; as far as we know 28 is still push-pull</li></ul>
+<p>Source: [<a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=19759">Krzysiobal</a>]
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-067.html">INES Mapper 067</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sunsoft-2-pinout.html">≪ 前: Sunsoft 2 pinout</a></span><span><a href="../item/hardware__sunsoft-4-pinout.html">次: Sunsoft 4 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

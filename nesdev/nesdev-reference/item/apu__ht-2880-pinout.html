@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HT-2880 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ HT-2880 pinout</div>
+</header>
+<h1>HT-2880 pinout <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/HT-2880_pinout">HT-2880 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-31T17:38:19Z（rev 20984）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">HT-2880 pinout</div>
+<h2>説明</h2>
+<p><b>HT-2880</b> contains 8 pre-programmed audio samples and was used in Casel Zapper (only KEY1 was utilized, as rifle sound).
+</p>
+<pre>          .---v---.
+   GND -- |01   18| &lt;&gt; TEST3
+   +5V -&gt; |02   17| &lt;&gt; TEST2
+ TEST1 &lt;&gt; |03   16| &lt;- LEVEL HOLD
+ AUDIO &lt;- |04   15| -- OSC2 --[R=150k]-+
+/AUDIO &lt;- |05   14| -- OSC1 -----------+
+  KEY8 -&gt; |06   13| &lt;- KEY1
+  KEY7 -&gt; |07   12| &lt;- KEY2
+  KEY6 -&gt; |08   11| &lt;- KEY3
+  KEY5 -&gt; |09   10| &lt;- KEY4
+          `-------`
+           HT-2880
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=18519">What's goin on with the Casel Zapper?</a> – forums</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__fds-audio.html">≪ 前: FDS audio</a></span><span><a href="../item/apu__m50805-pinout.html">次: M50805 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

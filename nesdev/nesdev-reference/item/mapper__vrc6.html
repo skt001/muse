@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC6 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC6</div>
+</header>
+<h1>VRC6 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC6">VRC6</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-03-26T05:28:09Z（rev 23687）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_ROM_nametables">Category:Mappers with ROM nametables</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC6</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>VRC6</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Konami
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=24">3 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>351951, 351949A
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__vrc6-pinout.html" title="VRC6 pinout">VRC6 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 8K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, or 1, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td><a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">Yes</a>
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__vrc6.html" class="mw-redirect" title="INES Mapper 024">024</a>, <a href="../item/mapper__vrc6.html" class="mw-redirect" title="INES Mapper 026">026</a>
+</td></tr></tbody></table>
+</div>
+<p>Konami's <b>VRC6</b> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> comes in two variants:
+</p>
+<ul><li><b>VRC6a</b> - <b>iNES Mapper 024</b> used for <i>Akumajou Densetsu</i> (Konami PCB 351951).</li>
+<li><b>VRC6b</b> - <b>iNES Mapper 026</b> used for <i>Madara</i> and <i>Esper Dream 2</i> (Konami PCB 351949A).</li></ul>
+<p>The A0 and A1 lines are swapped between the two variants. The registers described on this page are for mapper 24, but for mapper 26 the register addresses must be adjusted ($x001 becomes $x002 and vice versa).
+</p><p>See <a href="../item/mapper__vrc6-pinout.html" title="VRC6 pinout">VRC6 pinout</a> for the chip pinout.
+</p><p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="CPU">CPU</h3></div>
+<ul><li>$6000-$7FFF: 8 KB PRG-RAM bank, fixed</li>
+<li>$8000-$BFFF: 16 KB switchable PRG ROM bank</li>
+<li>$C000-$DFFF: 8 KB switchable PRG ROM bank</li>
+<li>$E000-$FFFF: 8 KB PRG ROM bank, fixed to the last bank</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="PPU">PPU</h3></div>
+<ul><li>$0000-$03FF: 1 KB switchable CHR ROM bank</li>
+<li>$0400-$07FF: 1 KB switchable CHR ROM bank</li>
+<li>$0800-$0BFF: 1 KB switchable CHR ROM bank</li>
+<li>$0C00-$0FFF: 1 KB switchable CHR ROM bank</li>
+<li>$1000-$13FF: 1 KB switchable CHR ROM bank</li>
+<li>$1400-$17FF: 1 KB switchable CHR ROM bank</li>
+<li>$1800-$1BFF: 1 KB switchable CHR ROM bank</li>
+<li>$1C00-$1FFF: 1 KB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Only address lines 0, 1, and 12-15 are used for registers, therefore mirrors can be found by ANDing the address with $F003 ($DE6A mirrors $D002)
+</p><p>The addresses described here are for mapper 24. The registers for mapper 26 can be found by swapping bits 0 and 1 of the address.
+</p>
+<pre>    variant   lines     registers                       Mapper Number
+    =================================================================
+    VRC6a:    A0, A1    $x000, $x001, $x002, $x003      024
+    VRC6b:    A1, A0    $x000, $x002, $x001, $x003      026
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="16k_PRG_Select_($8000-$8003)"><span id="16k_PRG_Select_.28.248000-.248003.29"></span>16k PRG Select ($8000-$8003)</h3></div>
+<pre>7  bit  0
+---------
+.... PPPP
+     ||||
+     ++++- Select 16 KB PRG ROM bank at $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="8k_PRG_Select_($C000-$C003)"><span id="8k_PRG_Select_.28.24C000-.24C003.29"></span>8k PRG Select ($C000-$C003)</h3></div>
+<pre>7  bit  0
+---------
+...P PPPP
+   | ||||
+   +-++++- Select 8 KB PRG ROM bank at $C000-$DFFF
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PPU_Banking_Style_($B003)"><span id="PPU_Banking_Style_.28.24B003.29"></span>PPU Banking Style ($B003)</h3></div>
+<pre>7  bit  0
+---------
+W.PN MMDD
+| || ||||
+| || ||++- PPU banking mode; see below
+| || ++--- <a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a> varies by banking mode, see below
+| |+------ 1: Nametables come from CHRROM, 0: Nametables come from CIRAM
+| +------- CHR A10 is 1: subject to further rules 0: according to the latched value
++--------- PRG RAM enable
+</pre>
+<p>The VRC6 supports the use of a larger RAM to provide more nametables. However, the three commercial VRC6 games neither provided extra nametable RAM, nor used ROM nametables. As a result these games only ever write the values $20, $24, $28, $2C, $A0, $A4, $A8, and $AC to this register.
+</p><p>CIRAM A10 is always connected to CHR A10, and bit 5 affects the behaviour of this signal (see below for details). The commercial games always left this bit set.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Select_0…7_($Dxxx,_$Exxx)"><span id="CHR_Select_0.E2.80.A67_.28.24Dxxx.2C_.24Exxx.29"></span>CHR Select 0…7 ($Dxxx, $Exxx)</h3></div>
+<p>For brevity, we refer to the registers at $D000 through $D003 and $E000 through $E003 as R0 through R7.
+</p><p>The lower 3 bits of the $B003 register affect where the registers are used:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $03 →</th>
+<th style="width:2em;">0</th>
+<th style="width:2em;">1</th>
+<th>2 or 3
+</th></tr>
+<tr>
+<th>CHR bank</th>
+<th colspan="3">Register used
+</th></tr>
+<tr>
+<td>$0000-$03FF</td>
+<td>R0</td>
+<td rowspan="2">R0</td>
+<td>R0
+</td></tr>
+<tr>
+<td>$0400-$07FF</td>
+<td>R1</td>
+<td>R1
+</td></tr>
+<tr>
+<td>$0800-$0BFF</td>
+<td>R2</td>
+<td rowspan="2">R1</td>
+<td>R2
+</td></tr>
+<tr>
+<td>$0C00-$0FFF</td>
+<td>R3</td>
+<td>R3
+</td></tr>
+<tr>
+<td>$1000-$13FF</td>
+<td>R4</td>
+<td rowspan="2">R2</td>
+<td rowspan="2">R4
+</td></tr>
+<tr>
+<td>$1400-$17FF</td>
+<td>R5
+</td></tr>
+<tr>
+<td>$1800-$1BFF</td>
+<td>R6</td>
+<td rowspan="2">R3</td>
+<td rowspan="2">R5
+</td></tr>
+<tr>
+<td>$1C00-$1FFF</td>
+<td>R7
+</td></tr></tbody></table>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $07 →</th>
+<th>0, 6, or 7</th>
+<th style="width:4em;">1 or 5</th>
+<th>2, 3, or 4
+</th></tr>
+<tr>
+<th>Nametable bank</th>
+<th colspan="3">Register used
+</th></tr>
+<tr>
+<td>$2000-$23FF</td>
+<td>R6</td>
+<td>R4</td>
+<td>R6
+</td></tr>
+<tr>
+<td>$2400-$27FF</td>
+<td>R6</td>
+<td>R5</td>
+<td>R7
+</td></tr>
+<tr>
+<td>$2800-$2BFF</td>
+<td>R7</td>
+<td>R6</td>
+<td>R6
+</td></tr>
+<tr>
+<td>$2C00-$2FFF</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7
+</td></tr></tbody></table>
+<p>When bit 5 of $B003 is clear, CHR/CIRAM A10 will be controlled directly by the register LSB, causing 2 KiB banks to have duplicate 1 KiB halves.
+Existing Konami games did not use this configuration. This was intended for a different PCB (never used) where PPU A10 directly controls CHR A10 instead, permitting 512 KiB of CHR-ROM.
+</p><p>When bit 5 of $B003 is set, 2 KiB pattern table banks pass PPU A10 through (ignoring the LSB of the register). Nametables apply different rules at the same time: see below.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Mirroring">Mirroring</h4></div>
+<p>With $B003:5 set, there are four different modes corresponding to $B003 &amp; 3 that each have 4 nametable mirroring settings. Only mode 0 was used by Konami's commercial games.
+</p>
+<div class="mw-heading mw-heading5"><h5 id="Mode_0">Mode 0</h5></div>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$0</th>
+<th>$4</th>
+<th>$8</th>
+<th>$C
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td>vertical</td>
+<td>horizontal</td>
+<td>1-screen A</td>
+<td>1-screen B
+</td></tr>
+<tr>
+<th>CIRAM A10
+</th>
+<td>PPU A10</td>
+<td>PPU A11</td>
+<td>Ground (0)</td>
+<td>Vcc (1)
+</td></tr></tbody></table>
+<p>This mode was not intended for use with ROM nametables ($B003:4 set), because it overrides the LSB of the nametable registers with the signal intended for CIRAM A10.
+Because R6 and R7 are already in use to control the pattern banks, this is not very suitable if combined with ROM nametables (<a href="#Mode_3">Mode 3</a> is designed for that instead).
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$0</th>
+<th>$4</th>
+<th>$8</th>
+<th>$C
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td>horizontal pairs<br> 2 KiB spread</td>
+<td>vertical pairs<br> 2 KiB spread</td>
+<td>horizontal mirroring<br> 1 KiB (even only)</td>
+<td>vertical mirroring<br> 1 KiB (odd only)
+</td></tr>
+<tr>
+<th>$2000-$23FF
+</th>
+<td>R6 even</td>
+<td>R6 even</td>
+<td>R6 even</td>
+<td>R6 odd
+</td></tr>
+<tr>
+<th>$2400-$27FF
+</th>
+<td>R6 odd</td>
+<td>R7 even</td>
+<td>R6 even</td>
+<td>R7 odd
+</td></tr>
+<tr>
+<th>$2800-$2BFF
+</th>
+<td>R7 even</td>
+<td>R6 odd</td>
+<td>R7 even</td>
+<td>R6 odd
+</td></tr>
+<tr>
+<th>$2C00-$2FFF
+</th>
+<td>R7 odd</td>
+<td>R7 odd</td>
+<td>R7 even</td>
+<td>R7 odd
+</td></tr>
+<tr>
+<th>Mode 3 equivalent
+</th>
+<td>$7</td>
+<td>$3</td>
+<td>$F</td>
+<td>$B
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading5"><h5 id="Mode_1">Mode 1</h5></div>
+<p>Mode 1 uses R4-R7 to directly control 4-screen mapping. This is very effective with ROM nametables ($B003:4 set), but the LSB of each register still applies when using CIRAM.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$1</th>
+<th>$5</th>
+<th>$9</th>
+<th>$D
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td colspan="4">4-screen
+</td></tr>
+<tr>
+<th>$2000-$23FF
+</th>
+<td colspan="4">R4
+</td></tr>
+<tr>
+<th>$2400-$27FF
+</th>
+<td colspan="4">R5
+</td></tr>
+<tr>
+<th>$2800-$2BFF
+</th>
+<td colspan="4">R6
+</td></tr>
+<tr>
+<th>$2C00-$2FFF
+</th>
+<td colspan="4">R7
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading5"><h5 id="Mode_2">Mode 2</h5></div>
+<p>Mode 2 uses R6-R7 to select two ROM pages for horizontal or vertical mirroring. If using CIRAM, the LSB of each register applies.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$2</th>
+<th>$6</th>
+<th>$A</th>
+<th>$E
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td>vertical</td>
+<td>horizontal</td>
+<td>vertical</td>
+<td>horizontal
+</td></tr>
+<tr>
+<th>$2000-$23FF
+</th>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6
+</td></tr>
+<tr>
+<th>$2400-$27FF
+</th>
+<td>R7</td>
+<td>R6</td>
+<td>R7</td>
+<td>R6
+</td></tr>
+<tr>
+<th>$2800-$2BFF
+</th>
+<td>R6</td>
+<td>R7</td>
+<td>R6</td>
+<td>R7
+</td></tr>
+<tr>
+<th>$2C00-$2FFF
+</th>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading5"><h5 id="Mode_3">Mode 3</h5></div>
+<p>This mode is intended for ROM nametables ($B003:4 set) but the nametable banking is extended to 2 KiB pages by forcing the LSB as a 0 (even) or 1 (odd) in different configurations.
+</p><p>This can be used to spread 2 adjacent ROM pages each across a pair of nametables.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$3</th>
+<th>$7</th>
+<th>$B</th>
+<th>$F
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td>vertical pairs<br> 2 KiB spread</td>
+<td>horizontal pairs<br> 2 KiB spread</td>
+<td>vertical mirroring<br> 1 KiB (odd only)</td>
+<td>horizontal mirroring<br> 1 KiB (even only)
+</td></tr>
+<tr>
+<th>$2000-$23FF
+</th>
+<td>R6 even</td>
+<td>R6 even</td>
+<td>R6 odd</td>
+<td>R6 even
+</td></tr>
+<tr>
+<th>$2400-$27FF
+</th>
+<td>R7 even</td>
+<td>R6 odd</td>
+<td>R7 odd</td>
+<td>R6 even
+</td></tr>
+<tr>
+<th>$2800-$2BFF
+</th>
+<td>R6 odd</td>
+<td>R7 even</td>
+<td>R6 odd</td>
+<td>R7 even
+</td></tr>
+<tr>
+<th>$2C00-$2FFF
+</th>
+<td>R7 odd</td>
+<td>R7 odd</td>
+<td>R7 odd</td>
+<td>R7 even
+</td></tr>
+<tr>
+<th>Mode 0 equivalent
+</th>
+<td>$4</td>
+<td>$0</td>
+<td>$C</td>
+<td>$8
+</td></tr></tbody></table>
+<p>The nametable configurations are redundant with <a href="#Mode_0">Mode 0</a>, but in a different order; however, the reuse of R6 and R7 as pattern banks makes mode 0 ineffective for ROM nametables.
+</p>
+<div class="mw-heading mw-heading5"><h5 id="Other">Other</h5></div>
+<p>With $B003:5 clear, CHR/CIRAM A10 always directly uses the LSB of the register used to map that range, rather than having it overridden for mirroring control. (See nametable bank table above.)
+</p><p>This setting was intended to be used with a different PCB that would have connected PPU A10 directly to CHR A10, enabling 512 KiB CHR-ROM (with mode 1 having 2 KiB banks).
+The actual behaviour here is a leftover consequence of being run on the wrong board:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>[$B003] &amp; $F</th>
+<th>$0</th>
+<th>$1</th>
+<th>$2</th>
+<th>$3</th>
+<th>$4</th>
+<th>$5</th>
+<th>$6</th>
+<th>$7</th>
+<th>$8</th>
+<th>$9</th>
+<th>$A</th>
+<th>$B</th>
+<th>$C</th>
+<th>$D</th>
+<th>$E</th>
+<th>$F
+</th></tr>
+<tr>
+<th>Mirroring
+</th>
+<td>H</td>
+<td>4</td>
+<td colspan="3">V</td>
+<td>4</td>
+<td colspan="3">H</td>
+<td>4</td>
+<td colspan="3">V</td>
+<td>4</td>
+<td colspan="2">H
+</td></tr>
+<tr>
+<th>$2000-$23FF
+</th>
+<td>R6</td>
+<td>R4</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R4</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R4</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R4</td>
+<td>R6</td>
+<td>R6
+</td></tr>
+<tr>
+<th>$2400-$27FF
+</th>
+<td>R6</td>
+<td>R5</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R5</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R5</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R5</td>
+<td>R6</td>
+<td>R6
+</td></tr>
+<tr>
+<th>$2800-$2BFF
+</th>
+<td>R7</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R6</td>
+<td>R7</td>
+<td>R7
+</td></tr>
+<tr>
+<th>$2C00-$2FFF
+</th>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7</td>
+<td>R7
+</td></tr></tbody></table>
+<p>Using ROM nametables on the hypothetical board mentioned above would transform all of the "H" layouts into "horizontal pairs 2 KiB spread", and all of the "V" and "4" layouts would have disjoint 256 KiB halves for the left two and right two nametables.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_control_($F00x)"><span id="IRQ_control_.28.24F00x.29"></span>IRQ control ($F00x)</h3></div>
+<p>For details on IRQ operation, see <a href="../item/misc__vrc-irq.html" title="VRC IRQ">VRC IRQs</a>. Many VRC mappers use the same IRQ system.
+</p><p>The VRC6 IRQ can be used to count either CPU cycles, or scanlines as a multiple of CPU cycles.
+</p>
+<pre>       7  bit  0
+       ---------
+$F000: LLLL LLLL - IRQ Latch
+$F001: .... .MEA - IRQ Control
+$F002: .... .... - IRQ Acknowledge
+</pre>
+<ul><li>L - reload value for latch</li>
+<li>M - mode (1=cycle, 0=scanline)</li>
+<li>E - enable IRQ</li>
+<li>A - acknowledge bit</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Sound_($900x,_$A00x,_$B000-$B002)"><span id="Sound_.28.24900x.2C_.24A00x.2C_.24B000-.24B002.29"></span>Sound ($900x, $A00x, $B000-$B002)</h3></div>
+<p>For details on sound information, see <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6 audio</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Revisions">Revisions</h2></div>
+<p>Three revisions of the VRC6 chip are known to exist:
+</p>
+<ul><li>053328 - pin 1 is GND</li>
+<li>053329 - pin 1 appears to be an input</li>
+<li>053330 - based on the SLA7340 CMOS gate array, pin 1 is GND</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>Official VRC6 documentation: <a rel="nofollow" class="external free" href="http://www.assemblergames.com/forums/showthread.php?48390-Several-Famicom%28NES%29-misc-dev-documents-from-Nintendo-and-Konami">http://www.assemblergames.com/forums/showthread.php?48390-Several-Famicom%28NES%29-misc-dev-documents-from-Nintendo-and-Konami</a></li>
+<li>Naruko's explanation of the $B003 register according to the VRC6 documentation: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?f=11&amp;t=10628">http://forums.nesdev.org/viewtopic.php?f=11&amp;t=10628</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/vrcvi.txt">VRCVI Chip Info</a> by Kevin Horton (audio only)</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/vrc6-j.txt">VRCVI</a> by goroh (sound info is inaccurate)</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information about mapper's initial state is inaccurate.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=11028">VRC6 mirroring test ROM</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc6-pinout.html">VRC6 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__vrc-irq.html">VRC IRQ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc5-pinout.html">≪ 前: VRC5 pinout</a></span><span><a href="../item/mapper__vrc6-audio.html">次: VRC6 audio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

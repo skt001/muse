@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Gadget リファレンス | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs">Muse Gadget リファレンス</div>
+</header>
+<h1>Muse Gadget リファレンス</h1>
+<p>Muse Gadget SDK のプロトコル文書 (protocols/) と Linux Device SDK の Python 実装 (linux/) を、項目ごとにまとめたリファレンスです。各項目は 「書式／説明」[と「値の一覧」または「公開シンボル」]「関連項目」で構成されます。</p>
+<div class="credit"><strong>出典とクレジット:</strong> 出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。<p>仕様の最新版・正本は SDK リポジトリ <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> です。このページはその protocols/ と linux/ を取得し、再構成したものです。SDK に無い仕様は補っていません。</p></div>
+<p>取り込み範囲: <strong data-total-count="280">280 項目</strong>（下記 10 分類）。生成日: 2026-12-12。</p>
+<h2>分類一覧</h2>
+<ul class="item-list">
+<li data-category-count="overview:7"><a href="category/overview.html">プロトコル概要</a> <span class="count">(7 項目) — protocols/README.md</span></li>
+<li data-category-count="device:5"><a href="category/device.html">デバイスの自己記述</a> <span class="count">(5 項目) — protocols/DEVICE.md</span></li>
+<li data-category-count="error-report:5"><a href="category/error-report.html">クラッシュ報告</a> <span class="count">(5 項目) — protocols/ERROR_REPORT.md</span></li>
+<li data-category-count="mirror:8"><a href="category/mirror.html">ケーブルミラー</a> <span class="count">(8 項目) — protocols/MIRROR.md</span></li>
+<li data-category-count="pixel-avatar:4"><a href="category/pixel-avatar.html">ピクセルアバター</a> <span class="count">(4 項目) — protocols/PIXEL_AVATAR.md</span></li>
+<li data-category-count="ui:12"><a href="category/ui.html">UI ストリーミング</a> <span class="count">(12 項目) — protocols/UI.md</span></li>
+<li data-category-count="video:17"><a href="category/video.html">ビデオストリーミング</a> <span class="count">(17 項目) — protocols/VIDEO.md</span></li>
+<li data-category-count="ble-commands:153"><a href="category/ble-commands.html">BLE コマンド (mgcommands.h)</a> <span class="count">(153 項目) — protocols/mgcommands.h</span></li>
+<li data-category-count="linux-guide:21"><a href="category/linux-guide.html">Linux SDK ガイド</a> <span class="count">(21 項目) — linux/README.md</span></li>
+<li data-category-count="linux-sdk:48"><a href="category/linux-sdk.html">Linux SDK 実装モジュール</a> <span class="count">(48 項目) — linux/src/musegadget/</span></li>
+</ul>
+<p><a href="all-items.html"><strong>索引（全項目・アルファベット順）へ</strong></a> — 項目名から探す場合はこちら。</p>
+<h2>このリファレンスの見方</h2>
+<ul><li><strong>書式</strong>: 項目の見出し (Markdown 文書) / <code>MG_ENUM</code>・<code>#define</code> の定義 (mgcommands.h) / モジュール名 (Linux SDK) です。</li><li><strong>説明</strong>: 出典ファイルの本文・コメント・docstring をそのまま載せています。意味の補足は加えていません。</li><li><strong>値の一覧</strong>: enum の列挙子と値、直前の出典コメントの機械的な一覧です。</li><li><strong>公開シンボル</strong>: Python モジュールの公開トップレベル定義の一覧です。説明は docstring、無ければ直前のコメントです。</li><li><strong>関連項目</strong>: 同じ出典ファイルの項目と、分類ページへのリンクです。本文中の SDK 内リンクは、対応する項目ページへ付け替えています。</li></ul>
+<h2>取り込み範囲と除外範囲</h2>
+<p>取り込んだのは protocols/ の Markdown 文書 7 件と mgcommands.h、linux/README.md と linux/src/musegadget/data/guide.md、linux/src/musegadget 配下の Python モジュールです。取り込んでいないのは android/、esp32/、ios/、zephyr/、xplat/、web-flasher/、avatar_pixel/、skills/ のデバイススキル、protocols/test-vectors/、linux/tests/、linux/examples/、linux/docs/、linux/wakeword/ と SDK ルートの文書です。除外範囲の詳細はこの一式の README.md を参照してください。</p>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

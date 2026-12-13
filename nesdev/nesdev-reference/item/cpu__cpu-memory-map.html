@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU memory map | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU memory map</div>
+</header>
+<h1>CPU memory map <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_memory_map">CPU memory map</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-15T02:41:12Z（rev 24447）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU memory map</div>
+<h2>説明</h2>
+<table class="tabular">
+<tbody><tr>
+<th>Address range</th>
+<th>Size</th>
+<th>Device
+</th></tr>
+<tr>
+<td>$0000–$07FF</td>
+<td>$0800</td>
+<td>2 KB internal RAM
+</td></tr>
+<tr>
+<td>$0800–$0FFF</td>
+<td>$0800</td>
+<td rowspan="3"><a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">Mirrors</a> of $0000–$07FF
+</td></tr>
+<tr>
+<td>$1000–$17FF</td>
+<td>$0800
+</td></tr>
+<tr>
+<td>$1800–$1FFF</td>
+<td>$0800
+</td></tr>
+<tr>
+<td>$2000–$2007</td>
+<td>$0008</td>
+<td><a href="../item/ppu__ppu-registers.html" title="PPU registers">NES PPU registers</a>
+</td></tr>
+<tr>
+<td>$2008–$3FFF</td>
+<td>$1FF8</td>
+<td>Mirrors of $2000–$2007 (repeats every 8 bytes)
+</td></tr>
+<tr>
+<td>$4000–$4017</td>
+<td>$0018</td>
+<td><a href="../item/apu__apu.html" title="APU">NES APU</a> and <a href="../item/cpu__2a03.html" title="2A03">I/O registers</a>
+</td></tr>
+<tr>
+<td>$4018–$401F</td>
+<td>$0008</td>
+<td>APU and I/O functionality that is normally disabled. See <a href="../item/cpu__cpu-test-mode.html" title="CPU Test Mode">CPU Test Mode</a>.
+</td></tr>
+<tr>
+<td>$4020–$FFFF<br><i>• $6000–$7FFF<br>• $8000–$FFFF</i></td>
+<td>$BFE0<br><i>$2000<br>$8000</i></td>
+<td>Unmapped. Available for cartridge use.<br><i>Usually cartridge RAM, when present.<br>Usually cartridge ROM and <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> registers.</i>
+</td></tr></tbody></table>
+<ul><li>Some parts of the 2 KiB of internal RAM at $0000–$07FF have predefined purposes dictated by the 6502 architecture:
+<ul><li>$0000-$00FF: The zero page, which can be accessed with fewer bytes and cycles than other addresses</li>
+<li>$0100–$01FF: The page containing the stack, which can be located anywhere here, but typically starts at $01FF and grows downward</li></ul></li></ul>
+<dl><dd>Games may divide up the rest however the programmer deems useful. See <a href="../item/misc__sample-ram-map.html" title="Sample RAM map">Sample RAM map</a> for an example allocation strategy for this RAM. Most commonly, $0200-$02FF is used for the OAM buffer to be copied to PPU OAM during vblank.</dd></dl>
+<ul><li>The unmapped space at $4020-$FFFF can be used by cartridges for any purpose, such as ROM, RAM, and registers. Many common mappers place ROM and save/work RAM in these locations:
+<ul><li>$6000–$7FFF: Battery-backed save or work RAM (usually referred to as WRAM or PRG-RAM)</li>
+<li>$8000–$FFFF: ROM and mapper registers (see <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> and <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a> for examples)</li></ul></li></ul>
+<dl><dd>The cartridge is able to passively observe reads from and writes to any address in the CPU address space, even outside this unmapped space, except for reads from $4015, the only readable register that is internal to the CPU. The cartridge can map writable registers anywhere, but its readable memory can only be placed where it does not interfere with other readable hardware, which would produce a <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a>. While cartridges can map readable memory at $4000-$4014 and $4018-$401F, a quirk in the 2A03's register decoding can cause DMA to misbehave if the CPU is halted while reading from $4000-$401F, so it is recommended that cartridges only map readable memory from $4020-$FFFF.</dd></dl>
+<ul><li>If using <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM playback</a>, samples are limited to the following practical range:
+<ul><li>$C000–$FFF0: DPCM sample data</li></ul></li></ul>
+<dl><dd>Sample playback wraps around from $FFFF to $8000. The highest sample starting address is $FFC0 and longest sample is $FF1 bytes, so the full DPCM range is $C000-$FFFF and $8000-$8FB0, but making use of the wraparound is challenging because of banking and the presence of the CPU vectors.</dd></dl>
+<ul><li>The CPU expects interrupt vectors in a fixed place at the end of the unmapped space:
+<ul><li>$FFFA–$FFFB: NMI vector, which points at an <a href="../item/programming__nmi.html" title="NMI">NMI</a> handler</li>
+<li>$FFFC–$FFFD: Reset vector, which points at <a href="../item/programming__init-code.html" title="Init code">code to initialize the NES chipset</a></li>
+<li>$FFFE–$FFFF: IRQ/BRK vector, which may point at a mapper's <a href="../item/misc__irq.html" title="IRQ">interrupt</a> handler (or, less often, a handler for APU interrupts)</li></ul></li></ul>
+<dl><dd>These vectors are supplied by the cartridge. Unless a mapper fixes $FFFA–$FFFF to some known bank (normally by fixing an entire bank-sized region at the top of the address space, such as $C000-$FFFF, to a specific bank) or uses some sort of reset detection, the vectors (and a suitable reset code stub) must be present in all banks.</dd></dl>
+<ul><li>Reading from memory that is not mapped to anything normally returns <a href="../item/hardware__open-bus-behavior.html" title="Open bus behavior">open bus</a>. The cartridge hardware may affect open bus behavior across the entire CPU address space, such as by pulling bits high or low.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/cpu__2a03.html">2A03</a></li>
+<li><a href="../item/cpu__cpu-test-mode.html">CPU Test Mode</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__sample-ram-map.html">Sample RAM map</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-interrupts.html">≪ 前: CPU interrupts</a></span><span><a href="../item/cpu__cpu-pinout.html">次: CPU pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

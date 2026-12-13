@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 190 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 190</div>
+</header>
+<h1>INES Mapper 190 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_190">INES Mapper 190</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-15T11:44:49Z（rev 22728）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 190</div>
+<h2>説明</h2>
+<p><br>
+<i><b>iNES Mapper 190</b></i>  is assigned to the unlicensed game <i>Magic Kid Googoo</i> released by Zemina. 
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB RAM</li>
+<li>CPU $8000-$BFFF: 16 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG ROM bank, fixed to the first bank</li>
+<li>PPU $0000-$07FF: 2 KiB switchable CHR ROM bank</li>
+<li>PPU $0800-$0FFF: 2 KiB switchable CHR ROM bank</li>
+<li>PPU $1000-$17FF: 2 KiB switchable CHR ROM bank</li>
+<li>PPU $1800-$1FFF: 2 KiB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="CHR-ROM_Bank_Select_($A000-$BFFF)"><span id="CHR-ROM_Bank_Select_.28.24A000-.24BFFF.29"></span>CHR-ROM Bank Select ($A000-$BFFF)</h3></div>
+<pre>A~[101. .... .... ..bb] D~[CCCC CCCC]
+                    ||     |||| ||||
+                    ||     ++++-++++--- Select 2 KiB CHR bank ...
+                    ++----------------- for PPU address starting at bb*$800
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PRG-ROM_Bank_Select_($8000-$9FFF,_$C000-$DFFF)"><span id="PRG-ROM_Bank_Select_.28.248000-.249FFF.2C_.24C000-.24DFFF.29"></span>PRG-ROM Bank Select ($8000-$9FFF, $C000-$DFFF)</h3></div>
+<pre>A~[1P0. .... .... ....] D~[.... .PPP]
+    |                            |||
+    +----------------------------+++--- Select 16 KiB PRG bank at $8000-$BFFF
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-189.html">≪ 前: INES Mapper 189</a></span><span><a href="../item/mapper__ines-mapper-191.html">次: INES Mapper 191 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

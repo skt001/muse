@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74153 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74153</div>
+</header>
+<h1>74153 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74153">74153</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-07-13T01:28:16Z（rev 157）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74153</div>
+<h2>説明</h2>
+<p>The <b>74153</b> (variants 74LS153, 74HC153) is a 74-series logic IC with two 4-input multiplexers sharing the same select lines.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74153_Pinout">74153 Pinout</h2></div>
+<pre>       .--\/--.
+/1E -&gt; |01  16| -- +5V
+ S1 -&gt; |02  15| &lt;- /2E
+1I3 -&gt; |03  14| &lt;- S0
+1I2 -&gt; |04  13| &lt;- 2I3
+1I1 -&gt; |05  12| &lt;- 2I2
+1I0 -&gt; |06  11| &lt;- 2I1
+ 1Y &lt;- |07  10| &lt;- 2I0
+Gnd -- |08  09| -&gt; 2Y
+       `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>If /nE is high, then nY outputs low.
+Otherwise, nY copies the value of the pin nIx where x is chosen with S1 (msbit) and S0 (lsbit).
+</p><p>Many unlicensed multicarts used this IC as two independent one-of-two multiplexers via clever wiring of the inputs. If nI3 and nI2 are connected to one signal, and nI1 and nI0 are connected to another, then the output is selected by just the S1 pin. Similarly, if nI3 and nI1 are connected to one signal, and nI2 and nI0 are connected to another, then the output is selected by just the S0 pin.
+</p><p>Unlicensed multicarts almost always used this to select between H and V <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a> and between 16KiB and 32KiB PRG games.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74139.html">≪ 前: 74139</a></span><span><a href="../item/hardware__74157.html">次: 74157 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

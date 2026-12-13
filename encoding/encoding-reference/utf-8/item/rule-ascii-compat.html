@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII との互換性 | UTF-8 リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">UTF-8 リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ ASCII との互換性</div></header>
+<h1>ASCII との互換性 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> RFC 3629 第1節
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>U+0000–U+007F はオクテット 00–7F に対応します</pre></div>
+<h2>説明</h2>
+<p>RFC 3629 第1節によれば、U+0000–U+007F（US-ASCII の範囲）はオクテット 00–7F に対応します。その帰結として、プレーンな ASCII 文字列はそのまま有効な UTF-8 文字列です。</p>
+<p>また US-ASCII のオクテット値は、UTF-8 で符号化された文字の流れの中で他の場所に現れることはありません。これにより、US-ASCII 値で解析するファイルシステムやソフトウェアとの互換性が保たれます（同節）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/abnf-1.html">ABNF の生成 UTF8-1</a> <span class="count">規則</span></li><li><a href="../item/range-1byte.html">U+0000–U+007F の符号化（1バイト）</a> <span class="count">範囲表</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-cesu8.html">CESU-8 との違い</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-whatwg-decoder.html">WHATWG UTF-8 復号器との関係</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc3629.txt">RFC 3629</a>（UTF-8, a transformation format of ISO 10646、第3節の表と第4節の ABNF）。このリファレンスの正本は RFC 3629 です。WHATWG Encoding Standard（<a href="https://encoding.spec.whatwg.org/">https://encoding.spec.whatwg.org/</a>）の UTF-8 復号器との関係は規則の項目に記します。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74161 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74161</div>
+</header>
+<h1>74161 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74161">74161</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-14T23:04:18Z（rev 20125）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74161</div>
+<h2>説明</h2>
+<p>The <b>74161</b> (common variants 74LS161, 74HC161) is a 74-series logic 4-bit latch and upwards counter.
+</p><p>The <a href="../item/hardware__74377.html" title="74377">74377</a> octal D flip-flop can be used instead where an 8-bit latch is needed.
+</p><p>Several discrete logic <a href="../item/mapper__mapper.html" title="Mapper">mappers</a> use it as a latch.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74161_Pinout">74161 Pinout</h2></div>
+<pre>              .--\/--.
+     /Clear -o|01  16|-- +5V
+      Clock --|02  15|-- CarryOut
+         D0 --|03  14|-- Q0
+         D1 --|04  13|-- Q1
+         D2 --|05  12|-- Q2
+         D3 --|06  11|-- Q3
+CountEnable --|07  10|-- CarryIn
+        Gnd --|08  09|o- /Load
+              `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>While /Clear is low, Q is reset to 0.
+</p><p>When CountEnable and CarryIn are both high, a low-to-high transition on Clock increases the value of Q by 1, wrapping from 15 to 0.
+</p><p>CarryOut is high when CarryIn is high and Q is 15.
+</p><p>/Load causes Q to be set to the value of D on a low-to-high transition of Clock.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Latch_Implementation">Latch Implementation</h2></div>
+<pre>74HC161     -- NES
+-----------------------
++5V         -- +5V
+/Clear      -- +5V
+Clock       -- /ROMSEL
+/Load       -- CPU R/W
+D0-D3       -- CPU D0-D3 (or any arbitrary selection)
+Q0-Q3       -- (PRG or CHR chip high address lines)
+CountEnable -- GND
+CarryIn     -- GND
+GND         -- GND
+</pre>
+<p>In most discrete logic mappers, the 74161 is used as a latch.
+</p>
+<ul><li><b>/Clear</b> high, <b>CountEnable</b> low, and <b>CarryIn</b> low.</li>
+<li><b>/Load</b> is connected to <b>CPU R/W</b>, which goes low in preparation for a write.</li>
+<li><b>Clock</b> is connected to <b>/ROMSEL</b>, which goes high when the CPU address is $8000 or above (A15) and stable/ready (M2).</li></ul>
+<p>Additionally, a <a href="../item/hardware__7402.html" title="7402">7402</a> is sometimes used to disable the PRG ROM during writes, preventing <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>.
+</p><p>See: <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">Cartridge connector</a>
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/hardware__74377.html">74377</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/hardware__7402.html">7402</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74157.html">≪ 前: 74157</a></span><span><a href="../item/hardware__74174.html">次: 74174 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

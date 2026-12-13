@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8000M pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 8000M pinout</div>
+</header>
+<h1>8000M pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/8000M_pinout">8000M pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-11-17T21:12:49Z（rev 22222）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">8000M pinout</div>
+<h2>説明</h2>
+<p>8000M or 8000M-1: 28-pin 0.6" PDIP. (Canonically <a href="../item/mapper__ines-mapper-227.html" title="INES Mapper 227">iNES Mapper 227</a>)
+</p>
+<pre>                .---\/---.
+     PPU /WE -&gt; |1     28| -- VCC
+    CPU M2(*)-&gt; |2     27| &lt;- CPU A14     
+      CPU A7 -&gt; |3     26| &lt;- CPU R/W     
+      CPU A6 -&gt; |4     25| &lt;- CPU A8      
+      CPU A5 -&gt; |5     24| &lt;- CPU A9      
+      CPU A4 -&gt; |6     23| &lt;- PPU A11     
+      CPU A3 -&gt; |7     22| -&gt; (**)        
+      CPU A2 -&gt; |8     21| &lt;- PPU A10     
+      CPU A1 -&gt; |9     20| &lt;- CPU /ROMSEL 
+      CPU A0 -&gt; |10    19| -&gt; CHR /WE     
+     PRG A14 &lt;- |11    18| -&gt; CIRAM A10   
+     PRG A15 &lt;- |12    17| -&gt; PRG A19 (***)	
+     PRG A16 &lt;- |13    16| -&gt; PRG A18
+         GND -- |14    15| -&gt; PRG A17     
+                `--------'
+</pre>
+<p>This chip appears either in PDIP or epoxy blob package. Cartridges with blob package have often GG1 markings near the mapper blob.				 
+</p><p><i>Notes:</i>
+</p>
+<ul><li>Pin 2 is in fact positive reset. Cartridges connect CPU M2 signal here via 2.2k resistor. There must be large capacitance inside as probing this pin during cartidge operation shows triangle wave instead of square.</li>
+<li>Pin 17 for cartridges with &lt; 1MB drives 74157 which switches what connects A3..A0 to PRG ROM (CPU A via some fixed solder pad)</li>
+<li>Pin 22 is output that changes its value after some M2 cycles (probably output of restored reset signal, not used in any of analyzed cartridges)</li></ul>
+<p>Sources:
+</p>
+<ul><li>BBS: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=24115">https://forums.nesdev.org/viewtopic.php?t=24115</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-227.html">INES Mapper 227</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__7486.html">≪ 前: 7486</a></span><span><a href="../item/hardware__aladdin-deck-enhancer-pinout.html">次: Aladdin deck enhancer pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite overflow games | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Sprite overflow games</div>
+</header>
+<h1>Sprite overflow games <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sprite_overflow_games">Sprite overflow games</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-04-10T03:27:55Z（rev 11213）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sprite overflow games</div>
+<h2>説明</h2>
+<p>The following is a list of games which rely on putting more than 8 sprites on a scanline.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Use_of_sprite_overflow_flag">Use of sprite overflow flag</h2></div>
+<p>The sprite overflow flag is rarely used, mainly due to bugs when exactly 8 sprites are present on a scanline. No games rely on the buggy behavior. See <a href="../item/ppu__ppu-sprite-evaluation.html#Sprite_overflow_bug" title="PPU sprite evaluation">sprite overflow bug</a> for more details.
+</p><p>Nonetheless, games can intentionally place 9 or more sprites in a scanline to trigger the overflow flag consistently, as long as no previous scanlines have exactly 8 sprites.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Commercial">Commercial</h3></div>
+<ul><li><i>Bee 52</i>: At the title screen, the game splits the screen with sprite overflow (at scanline 165), then splits the screen with a sprite 0 hit (at scanline 207). If sprite overflow is not emulated, the game will crash at a solid blue-purple screen.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Homebrew">Homebrew</h3></div>
+<ul><li>blargg's <a rel="nofollow" class="external text" href="https://github.com/christopherpow/nes-test-roms/tree/master/sprite_overflow_tests">sprite overflow test ROMs</a>: tests behavior of sprite overflow, including the buggy behavior.</li>
+<li><i>City Trouble</i> uses both the sprite overflow flag and the sprite 0 flag to make two scroll splits.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Use_of_excess_sprites_for_masking_effects">Use of excess sprites for masking effects</h2></div>
+<p>Some games intentionally place multiple blank sprites early in the <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">OAM</a> at the same Y position so that other sprites on those scanlines are hidden.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Commercial_2">Commercial</h3></div>
+<ul><li><i>Castlevania II: Simon's Quest</i> (a.k.a. <i>Dracula 2</i>): When Simon enters a swamp, the lower half of his body should be hidden.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></li>
+<li><i>Felix the Cat</i>: When entering or exiting a bag.</li>
+<li><i>Gimmick!</i>: When entering a level.  Also used to keep extra sprites out of the status bar.</li>
+<li><i>Gremlins 2 - The New Batch</i>: Uses multiple blank sprites to mask rows during cutscenes.</li>
+<li><i>Majou Densetsu II: Daimashikyou Galious</i>: When entering a doorway, Popolon's body should gradually disappear (to imitate walking down stairs).<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></li>
+<li><i>Ninja Gaiden 1, 2 and 3</i>: All sprites in all cutscenes should be confined inside the black background borders.</li>
+<li><i>The Legend of Zelda</i> (a.k.a. <i>Zelda 1</i>, <i>Zeruda no Densetsu</i>): On the top or bottom of dungeon screens.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Homebrew_2">Homebrew</h3></div>
+<ul><li><i>Lizard</i> hides sprites overlapping the pause overlay while the game is paused.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Detecting_masking_effects">Detecting masking effects</h3></div>
+<p>Games will place 8 consecutive sprites with the same Y coordinate and same tile number. If you see this, then that is a sign that the game is using a masking effect, and the 8-sprite limit should be enforced for that area.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Misc">Misc</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Commercial_3">Commercial</h3></div>
+<ul><li><i>Solstice</i>: during the intro cutscene, there are stray sprites on the screen beyond the 8 per scanline, but the NES won't display the excess sprites.  This is not a masking effect, it is merely the hardware covering up a mistake that wasn't caught by the original programmers.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=136304#p136304">BBS topic</a> with screenshots of <i>Castlevania II: Simon's Quest</i>.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"> <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=9XHXYhb_gDo">Youtube video</a> demonstrating the effect on <i>Majou Densetsu II: Daimashikyou Galious</i>.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/ppu__ppu-sprite-evaluation.html">PPU sprite evaluation</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__sprite-cel-streaming.html">≪ 前: Sprite cel streaming</a></span><span><a href="../item/misc__sprite-size.html">次: Sprite size ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

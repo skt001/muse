@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 522 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 522</div>
+</header>
+<h1>NES 2.0 Mapper 522 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_522">NES 2.0 Mapper 522</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-04-18T16:49:42Z（rev 8112）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 522</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 522 is used for Whirlwind Manu's cartridge conversion of the Famicom Disk System game 風雲 少林拳 (Fūun Shōrinken). Its UNIF board name is <b>UNL-LH10</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB PRG-ROM, hard-wired to second-to-last bank</li>
+<li>CPU $8000-$9FFF: 8 KiB PRG-ROM, switchable</li>
+<li>CPU $A000-$BFFF: 8 KiB PRG-ROM, switchable</li>
+<li>CPU $C000-$DFFF: 8 KiB PRG-RAM</li>
+<li>CPU $E000-$FFFF: 8 KiB PRG-ROM, hard-wired to last bank</li>
+<li>PPU $0000-$1FFF: 8 KiB of unbanked CHR-RAM</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="$8000-$9FFE_(even)"><span id=".248000-.249FFE_.28even.29"></span>$8000-$9FFE (even)</h2></div>
+<p>Select bank register number
+</p>
+<pre>$0-$5: No function
+$6: Select 8 KiB PRG-ROM bank at CPU $8000-$9FFF
+$7: Select 8 KiB PRG-ROM bank at CPU $A000-$BFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="$8001-$9FFF_(odd)"><span id=".248001-.249FFF_.28odd.29"></span>$8001-$9FFF (odd)</h2></div>
+<p>Data for bank register selected by $8000-$9FFE (even).
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Mirroring is hard-wired (to Vertical in Fūun Shōrinken's case).</li>
+<li>The register layout indicates that an MMC3 clone is being used, connected in a restricted manner.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-521.html">≪ 前: NES 2.0 Mapper 521</a></span><span><a href="../item/mapper__nes-2-0-mapper-523.html">次: NES 2.0 Mapper 523 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

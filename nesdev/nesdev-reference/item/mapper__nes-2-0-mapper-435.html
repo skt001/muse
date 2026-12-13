@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 435 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 435</div>
+</header>
+<h1>NES 2.0 Mapper 435 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_435">NES 2.0 Mapper 435</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-03-08T20:33:27Z（rev 19228）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 435</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 435</b> denotes the <b>F-1002</b> multicart circuit board mounting 2 MiB of PRG-ROM plus 8 KiB of unbanked CHR-RAM. It is basically a larger version of <a href="../item/mapper__nes-2-0-mapper-380.html" title="NES 2.0 Mapper 380">NES 2.0 Mapper 380</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_Latch_($8000-$FFFF,_write)"><span id="Address_Latch_.28.248000-.24FFFF.2C_write.29"></span>Address Latch ($8000-$FFFF, write)</h2></div>
+<pre>[A~1... CQOQ .QQP PpMS]
+        ||||  ||| |||+-0: PRG A14=CPU A14
+        ||||  ||| |||  1: PRG A14=p
+        ||||  ||| ||+- 0: Vertical mirroring
+        ||||  ||| ||   1: Horizontal mirroring
+        ||||  ||+-++-- PRG A16..A14 (inner bank)
+        |+|+--++------ PRG A20..A17 (outer bank)
+        | +----------- 0: When CPU A14=1: PRG A16..14=111 (UNROM)
+        |              1: When CPU A14=1: PRG A16..14=PPp (NROM)
+        +------------- 0: CHR-RAM writeable
+                       1: CHR-RAM write-protected
+Power-on value: 0
+</pre>
+<p>Effective meaning:
+</p>
+<pre>Bit 9   Bit 0   Meaning
+$200s   $001s
+ (O)     (S)
+  0       ?     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM)
+  1       0     Switchable 32 KiB inner bank PP at CPU $8000-$FFFF (NROM-256)
+  1       1     Switchable 16 KiB inner bank PPp at CPU $8000-$BFFF, mirrored at CPU $C000-$FFFF (NROM-128)
+</pre>
+<p>Because all bits are cleared on reset, CPU $8000-$BFFF is set to 16 KiB bank #0, and $C000-$FFFF is set to 16 KiB bank #7 on reset.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html">NES 2.0 Mapper 380</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-434.html">≪ 前: NES 2.0 Mapper 434</a></span><span><a href="../item/mapper__nes-2-0-mapper-436.html">次: NES 2.0 Mapper 436 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

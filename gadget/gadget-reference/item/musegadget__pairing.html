@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.pairing | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.pairing</div>
+</header>
+<h1>musegadget.pairing <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/pairing.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.pairing</div>
+<h2>説明</h2>
+<p>Device side of Muse Gadget BLE pairing, protocol version 5.</p>
+<p>Community mode only: <code>pairing_auth</code> is <code>"none"</code> (no manufacturer proof) and the policy is <code>confirm_app</code>, so a valid client-finished record confirms the session without a physical button. The wire format, transcript, key schedule and record encryption match the ESP32 reference firmware so the existing Muse apps pair with it unchanged.</p>
+<p>Community pairing protects setup secrets from passive observers. It does not authenticate the ECDH peer, so it cannot stop an active man-in-the-middle.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>PAIRING_VERSION</code></td><td><code>PAIRING_VERSION = 5</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PAIRING_MODEL</code></td><td><code>PAIRING_MODEL = 'hatch_link'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PAIRING_SUITE</code></td><td><code>PAIRING_SUITE = 'p256-hkdf-sha256-aes-gcm-v1'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>POLICY_BUTTON</code></td><td><code>POLICY_BUTTON = 'confirm_press'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>POLICY_APP</code></td><td><code>POLICY_APP = 'confirm_app'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>AUTH_OFFICIAL</code></td><td><code>AUTH_OFFICIAL = 'fleet_ecdsa_p256_v1'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>AUTH_COMMUNITY</code></td><td><code>AUTH_COMMUNITY = 'none'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>BUTTON_CONFIRM_TIMEOUT_S</code></td><td><code>BUTTON_CONFIRM_TIMEOUT_S = 60</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RECORD_LABEL</code></td><td><code>RECORD_LABEL = 'hatch-link ble setup v1'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SESSION_ID_LABEL</code></td><td><code>SESSION_ID_LABEL = b'hatch-link session id v1'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CLIENT_FINISHED_TIMEOUT_S</code></td><td><code>CLIENT_FINISHED_TIMEOUT_S = 60</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>CONFIRMED_TIMEOUT_S</code></td><td><code>CONFIRMED_TIMEOUT_S = 120</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PROVISIONING_TIMEOUT_S</code></td><td><code>PROVISIONING_TIMEOUT_S = 120</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ERROR_INVALID_HELLO</code></td><td><code>ERROR_INVALID_HELLO = 'error_pairing_invalid_hello'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ERROR_DECRYPT</code></td><td><code>ERROR_DECRYPT = 'error_pairing_decrypt'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>PairingError</code></td><td><code>class PairingError(Exception)</code></td><td><p>A handshake step failed; <code>status</code> is the wire error to report.</p></td></tr>
+<tr><td>クラス</td><td><code>PairingState</code></td><td><code>class PairingState(enum.Enum)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>b64url_encode</code></td><td><code>b64url_encodedata: bytes -&gt; str</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>b64url_decode</code></td><td><code>b64url_decodetext: object, max_chars: int=_MAX_B64_CHARS -&gt; bytes</code></td><td><p>Decode unpadded base64url, rejecting anything the firmware rejects.</p></td></tr>
+<tr><td>関数</td><td><code>parse_counter</code></td><td><code>parse_countertext: object -&gt; int</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>build_transcript</code></td><td><code>build_transcript*, community: bool, auth_epoch: int, policy: str, device_id: str, node_id: str, mac: str, firmware_version: str, mobile_pub: str, device_pub: str, mobile_nonce: str, device_nonce: str -&gt; str</code></td><td><p>Canonical v5 transcript; SHA-256 of it is the <code>transcript_hash</code>.</p></td></tr>
+<tr><td>関数</td><td><code>derive_session_keys</code></td><td><code>derive_session_keysecdh_secret: bytes, mobile_nonce: bytes, device_nonce: bytes, transcript_hash: bytes -&gt; tuple[bytes, bytes, bytes]</code></td><td><p>Return <code>(mobile_tx_key, mobile_rx_key, session_id)</code>.</p>
+<p><code>mobile_tx_key</code> decrypts records the device receives and <code>mobile_rx_key</code> encrypts records it sends.</p></td></tr>
+<tr><td>関数</td><td><code>record_nonce</code></td><td><code>record_noncedirection: int, counter: int -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>record_aad</code></td><td><code>record_aadsession_id_b64: str, direction: int, counter: int -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>PairingSession</code></td><td><code>class PairingSession</code></td><td><p>One device's pairing state; safe to call from several threads.</p>
+<p>Methods that advance the handshake return a nonzero <em>generation</em> token. Deferred work (Wi-Fi joins, provisioning) should hold on to it and check :meth:<code>is_current</code> before acting, so work from an abandoned attempt can't act on a newer one.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__pair.html">≪ 前: musegadget.pair</a></span><span><a href="../item/musegadget__reaper.html">次: musegadget.reaper ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC IRQ | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ VRC IRQ</div>
+</header>
+<h1>VRC IRQ <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC_IRQ">VRC IRQ</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-13T17:56:51Z（rev 22720）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC IRQ</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<p>Konami's <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC4">VRC4</a>, <a href="../item/mapper__vrc6.html" title="VRC6">VRC6</a>, and <a href="../item/mapper__vrc7.html" title="VRC7">VRC7</a> share the same IRQ system.
+</p><p>This system is fairly unique, in that it is driven by CPU cycles, yet it can imitate a scanline counter.  It does this by having a prescaler that divides the cycles by 113⅔, the number of cycles in each scanline on <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">Famicom, NTSC NES, and Dendy-style PAL famiclones</a>. The scanline on an authentic PAL NES is slightly shorter (106⁵⁄₁₆); if PAL games were to use a VRC, scanline counts would need to be rescaled by ¹⁵/₁₆.  Since it is a CPU cycle counter and not a true scanline counter, when enabled it will run even during VBlank, or even when PPU rendering is disabled.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>There are 3 control registers for VRC IRQs:  <b>IRQ Latch</b>, <b>IRQ Control</b>, and <b>IRQ Acknowledge</b> (see desired mapper page for which addresses correspond to which register).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch">IRQ Latch</h3></div>
+<pre>7  bit  0
+---------
+LLLL LLLL
+|||| ||||
+++++-++++- IRQ Latch (reload value)
+</pre>
+<p>Note that on VRC4, this register is split across two addresses:  one for the high 4 bits, and one for the low 4 bits.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Control">IRQ Control</h3></div>
+<pre>7  bit  0
+---------
+.... .MEA
+      |||
+      ||+- IRQ Enable after acknowledgement (see <b>IRQ Acknowledge</b>)
+      |+-- IRQ Enable (1 = enabled)
+      +--- IRQ Mode (1 = cycle mode, 0 = scanline mode)
+</pre>
+<p>Any write to this register will acknowledge the pending IRQ and reset the prescaler.  If this register is written to with 'E' set, the IRQ counter is reloaded with the latch value.  If 'E' is clear, the IRQ counter remains unchanged.  The 'A' bit here has no immediate effect, and remains unused until <b>IRQ Acknowledge</b> is written to. It can be used to distinguish a one-shot IRQ from a repeated IRQ.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Acknowledge">IRQ Acknowledge</h3></div>
+<pre>7  bit  0
+---------
+.... ....
+</pre>
+<p>Any write to this register will acknowledge the pending IRQ.  In addition, the 'A' control bit is copied to the 'E' control bit, enabling or disabling IRQs.  Writes to this register do not affect the current state of the IRQ counter or prescaler.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Operation">Operation</h2></div>
+<p>When in scanline mode ('M' bit clear), a prescaler divides the passing CPU cycles by 114, 114, then 113 (and repeats that order).  This approximates 113+2/3 CPU cycles, which is one NTSC scanline.  When the prescaler is reset (by writing to the <b>IRQ Control</b> register with 'E' set), the sequence is reset and it will be 114 CPU cycles before the IRQ counter will be clocked.
+</p><p>A simple way to emulate this behavior is to have the prescaler start at 341 and subtract 3 every CPU cycle.  When it drops to or below 0, increment it by 341 and clock the IRQ counter.
+</p><p>When in cycle mode ('M' bit set), the prescaler is effectively bypassed, and the IRQ counter gets clocked every CPU cycle.
+</p><p>When the IRQ counter is clocked:
+</p>
+<ul><li>If IRQ counter is $FF, reload IRQ counter with latch value 'L', trip IRQ</li>
+<li>otherwise, increment IRQ counter by 1</li></ul>
+<p>If IRQs are disabled ('E' bit clear), neither the prescaler nor IRQ counter gets clocked.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/mapper__vrc6.html">VRC6</a></li>
+<li><a href="../item/mapper__vrc7.html">VRC7</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__unif-to-nes-2-0-mapping.html">≪ 前: UNIF to NES 2.0 Mapping</a></span><span><a href="../item/misc__vt01-stn-palette.html">次: VT01 STN Palette ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

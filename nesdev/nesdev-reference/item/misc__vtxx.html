@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTxx | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ VTxx</div>
+</header>
+<h1>VTxx <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VTxx">VTxx</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-22T15:09:09Z（rev 24705）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VTxx</div>
+<h2>説明</h2>
+<p>VTxx refers to V.R. Technology's "NES-on-a-chip" Famiclones, some of which having greatly extended capabilities. These capabilities are described in separate articles:
+</p>
+<ul><li><a href="../item/misc__vt01-stn-palette.html" title="VT01 STN Palette">VT01 STN Palette</a></li>
+<li><a href="../item/misc__vt02-prg-rom-bankswitching.html" title="VT02+ PRG-ROM Bankswitching">VT02+ PRG-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-video-modes.html" title="VT02+ Video Modes">VT02+ Video Modes</a></li>
+<li><a href="../item/misc__vt02-chr-pattern-data-layout.html" title="VT02+ CHR Pattern Data Layout">VT02+ CHR Pattern Data Layout</a></li>
+<li><a href="../item/misc__vt02-chr-rom-bankswitching.html" title="VT02+ CHR-ROM Bankswitching">VT02+ CHR-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-mmc3-compatibility-registers.html" title="VT02+ MMC3 Compatibility Registers">VT02+ MMC3 Compatibility Registers</a></li>
+<li><a href="../item/misc__vt03-enhanced-palette.html" title="VT03+ Enhanced Palette">VT03+ Enhanced Palette</a></li>
+<li><a href="../item/misc__vt02-sound.html" title="VT02+ Sound">VT02+ Sound</a></li>
+<li><a href="../item/misc__vt02-registers.html" title="VT02+ Registers">VT02+ Registers</a></li>
+<li><a href="https://www.nesdev.org/w/index.php?title=VT02%2B_Cartridge_Connector&amp;action=edit&amp;redlink=1" class="new" title="VT02+ Cartridge Connector (page does not exist)">VT02+ Cartridge Connector</a></li></ul>
+<p>The progression of features as well as backwards-compatibility is contiguous until the VT09. The VT31 and VT368 are the lower- and higher-end enhancements to the VT09, are not compatible with each other, but are backwards-compatible to the VT09 except in the format of the enhanced palette and the absence of the second APU.
+</p><p>V.R.T.'s website has datasheets for VT16 and VT18 chips that are VT09s with an RNG (present in both), an ADC and an LCD controller respectively. It is unknown if those features were already present in the VT09, which has no public datasheet. Jncota uses a VT38, based on a VT33, and their features are unknown.
+</p><p>The VT168, VT1682 and VT268 are not NES-compatible, even as their designs are inspired by it.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Memory_Map">Memory Map</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="(Main)_CPU_Memory_Map"><span id=".28Main.29_CPU_Memory_Map"></span>(Main) CPU Memory Map</h2></div>
+<pre>CPU $0000-$07FF: 2 KiB of internal RAM
+CPU $0800-$0FFF: VT01-VT03: Mirror of CPU $0000-$07FF, VT09+: Further 2 KiB of internal RAM
+CPU $1000-$1FFF: VT01-VT32: Mirror of CPU $0000-$0FFF, VT369: Embedded 4 KiB ROM
+CPU $2000-$2007: RP2C02-compatible PPU registers
+CPU $2010-$201F: VT02+: New PPU registers
+CPU $2020-$207F: VT369: Newer PPU registers
+CPU $3000-$3FFF: VT369: Mirror of PPU $2000-$2FFF, allowing direct nametable access
+CPU $4000-$401F: RP2A03-compatible APU, DMA and I/O registers
+CPU $4020-$403F: VT02+: New APU, DMA and I/O registers
+CPU $4100-$41FF: VT02+: New miscellaneous registers
+CPU $4800-$4FFF: VT369: 2 KiB of RAM shared with sound CPU
+CPU $5000-$53FF: VT369: Mirror of PPU $3C00-$3FFF, allowing direct palette access
+CPU $6000-$7FFF: Optional WRAM, if present on cartridge, VT369: Optional ROM bank
+CPU $8000-$FFFF (write): VT02+: When forwarding is enabled (register $410B bit 3 "FWEN" =0):
+                         MMC3-compatible registers that are forwarded to $4101-$4108)
+CPU $8000-$FFFF (read): <a href="../item/misc__vt02-prg-rom-bankswitching.html" title="VT02+ PRG-ROM Bankswitching">Four 8 KiB PRG-ROM banks</a>.
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sound_CPU_Memory_Map_(VT369)"><span id="Sound_CPU_Memory_Map_.28VT369.29"></span>Sound CPU Memory Map (VT369)</h2></div>
+<pre>CPU $0000-$07FF: 2 KiB of scratch RAM
+CPU $1800-$1FFF: 2 KiB of RAM shared with main CPU
+CPU $2000-$2FFF: Sound registers
+CPU $4000-$4FFF: Embedded 4 KiB ROM
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PPU_Memory_Map">PPU Memory Map</h2></div>
+<pre>PPU $0000-$1FFF: CHR-ROM, all modes: CHR pattern data, bit planes 0 and 1
+PPU $2000-$2FFF: NTRAM (2 KiB, selectable mirroring)
+PPU $3C00-$3EFF: VT369: CGRAM in 8bpp modes
+PPU $3F00-$3F1F: CGRAM in 2bpp modes, entries $3F10/$3F14/$3F18/$3F01 mirrors of $3F00/$3F04/$3F08/$3F0C.
+                 VT03+: Also CGRAM in 4bpp modes, bits 0 to 5, of colors 00-1F; same mirroring of address bit 4 applies.
+PPU $3F20-$3F7F: VT03+: CGRAM in 4bpp modes, bits 0 to 5, of colors 20-7F; no mirroring of address bit 4.
+PPU $3F80-$3FFF: VT03+: CGRAM in 4bpp modes, bits 6 to 11, of colors 00-7F; no mirroring of address bit 4.
+PPU $4000-$5FFF: CHR-ROM, 4bpp modes: CHR pattern data, bit planes 2 and 3 (VT03+)
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="List_of_VTxx_consoles">List of VTxx consoles</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="VT01">VT01</h2></div>
+<p>The VT01 is V.R. Technology's first Famiclone. Its only enhancement is the ability to drive an <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Super-twisted_nematic_display">STN display</a> directly using a <a href="../item/misc__vt01-stn-palette.html" title="VT01 STN Palette">modified palette</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="VT02">VT02</h2></div>
+<p>The first of the V.R. Technology Famiclones to add major enhancements:
+</p>
+<ul><li>OneBus mode: PRG and CHR data come from the same address space. The cartridge connector's PPU Address lines are repurposed as higher-order Address lines.</li>
+<li>Integrated <a href="../item/misc__vt02-mmc3-compatibility-registers.html" title="VT02+ MMC3 Compatibility Registers">MMC3-compatible</a> bankswitching by the console, active when in OneBus mode.</li>
+<li>Ability to use NTRAM as CHR-RAM.</li>
+<li>Choice of PPU A12 and HBLANK as a source for clocking the scanline interrupt.</li>
+<li>Automatic X/Y light gun position determination.</li>
+<li>Integrated RS232 interface.</li>
+<li>Direct NTSC/PAL and 50/60 Hz identification.</li>
+<li>Automatic per-attribute-tile background and per-sprite sprite bankswitching.</li>
+<li>DMA can be used to transfer data to PPU memory (via $2007) in addition to the normal transferring of data to OAM memory (via $2004).</li>
+<li>A second APU doubling the number of sound channels.</li>
+<li>Raw PCM output using full eight bits of resolution.</li>
+<li>DMA-driven raw PCM output.</li>
+<li>Data for DMA-driven DPCM/PCM output can be placed anywhere in CPU address space, not just within the $C000-$FFFF range.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT02S">VT02S</h2></div>
+<ul><li>Removes the second APU and the RS232 interface.</li>
+<li>Adds a mechanism to automatically turn off the system after a set amount of time.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT03">VT03</h2></div>
+<p>Based on the original VT02. The VT03 greatly enhances the graphical capabilities of the original RP2C02:
+</p>
+<ul><li>Sprites can be 16 pixels wide.</li>
+<li>Graphics can use four bits-per-pixel, so that together with two attribute data bits, sixty-four rather than 16 colors each for background and sprites may be chosen.</li>
+<li>Enhanced color palette with twelve bits rather than six bits per color.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT09">VT09</h2></div>
+<p>Low-cost replacement for VT03. Knowledge of its functions was reverse engineered using the VT16 and VT18 datasheets.
+</p>
+<ul><li>Internal CPU RAM is 4 KiB rather than just 2 KiB, removing the need for additional WRAM for many applications.</li>
+<li>4 bpp pattern data can be arranged in an alternative pattern that allows a single 16-bit fetch to retrieve two planes' data, allowing the use of slower ROM chips.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT31">VT31</h2></div>
+<p>Current major enhancement of the VT09 line.
+</p>
+<ul><li>Hardware multiplier and divider.</li>
+<li>Enhanced palette format changed from the VT03's saturation-luminance-hue-based to a simpler 12-bit (4-4-4) RGB format.</li>
+<li>Second APU is removed.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT32">VT32</h2></div>
+<p>Popular revision of the VT31 with a new two-channel (AD)PCM engine, allowing playback independently of normal PRG banking.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="VT368">VT368</h2></div>
+<p>Final enhancement of the VT09. Strictly this is not part of the VTxx line and instead of the VTxxx line, but it is backwards-compatible with the VTxx line.
+</p>
+<ul><li>Hardware multiplier and divider.</li>
+<li>5.37 MHz CPU mode.</li>
+<li>8 bits-per-plane video modes.</li>
+<li>30 fps video mode for slow ROM chips.</li>
+<li>16x 8-bits-per-plane 16x16 sprites per scanline.</li>
+<li>Enhanced palette format changed from the VT03's saturation-luminance-hue-based to a simpler 15-bit (5-5-5) RGB format.</li>
+<li>Additional sound CPU for arbitrarily-encoded multi-channel (AD)PCM playback.</li>
+<li>Second APU is removed.</li>
+<li>Additional <i>additive</i> outer bank register called "relative bank" that applies to all CPU/PPU ROM accesses.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT369">VT369</h2></div>
+<p>Revision of the VT368; the additions that the chip was meant for are unconfirmed. Additions only confirmed to exist on this chip include:
+</p>
+<ul><li>SD card support.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="VT389">VT389</h2></div>
+<p>High-resolution version of the VT369, with a 512x480 video mode.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="References">References</h1></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.vrt.com.tw/datasheet.htm">Publicly-available datasheets</a> on V.R. Technology's website</li>
+<li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20140501144450/http://www.vrt.com.tw/">Archived copy of old V.R. Technology website</a> containing VT31 information</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__vt01-stn-palette.html">VT01 STN Palette</a></li>
+<li><a href="../item/misc__vt02-prg-rom-bankswitching.html">VT02+ PRG-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-video-modes.html">VT02+ Video Modes</a></li>
+<li><a href="../item/misc__vt02-chr-pattern-data-layout.html">VT02+ CHR Pattern Data Layout</a></li>
+<li><a href="../item/misc__vt02-chr-rom-bankswitching.html">VT02+ CHR-ROM Bankswitching</a></li>
+<li><a href="../item/misc__vt02-mmc3-compatibility-registers.html">VT02+ MMC3 Compatibility Registers</a></li>
+<li><a href="../item/misc__vt03-enhanced-palette.html">VT03+ Enhanced Palette</a></li>
+<li><a href="../item/misc__vt02-sound.html">VT02+ Sound</a></li>
+<li><a href="../item/misc__vt02-registers.html">VT02+ Registers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__vt03-enhanced-palette.html">≪ 前: VT03+ Enhanced Palette</a></span><span><a href="../item/misc__venus-mini-doctor.html">次: Venus Mini Doctor ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

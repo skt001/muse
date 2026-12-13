@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Standard controller</div>
+</header>
+<h1>Standard controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Standard_controller">Standard controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-28T10:13:35Z（rev 23466）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Standard controller</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:NES-Controller-Flat.jpg">File:NES-Controller-Flat.jpg</a>] Standard NES controller</p>
+<p>All NES units come with at least one standard controller - without it, you wouldn't be able to play any games!
+</p><p>Standard controllers can be used in both controller ports, or in a <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four score">Four score</a> accessory.
+</p>
+<dl><dd><i>For code examples, see: <a href="../item/controller__controller-reading-code.html" title="Controller reading code">Controller reading code</a></i></dd></dl>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Report">Report</h2></div>
+<p>The standard NES controller will report 8 bits on its data line:
+</p>
+<pre>0 - A
+1 - B
+2 - Select
+3 - Start
+4 - Up
+5 - Down
+6 - Left
+7 - Right
+</pre>
+<p>After 8 bits are read, all subsequent bits will report 1 on a standard NES controller, but third party and other controllers may report other values here.
+</p><p>If using DPCM audio samples, read conflicts must be corrected with a software technique. The most common symptom of this is spurious Right presses as the DPCM
+conflict deletes one bit of the report, and an extra 1 bit appears in the Right press position. See: <a href="../item/controller__controller-reading.html#DPCM_conflict" title="Controller reading">Controller reading: DPCM conflict</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxS
+        |
+        +- Controller shift register strobe
+</pre>
+<p>While S (<a href="../item/history__glossary.html" title="Glossary">strobe</a>) is high, the shift registers in the controllers are continuously reloaded from the button states, and reading $4016/$4017 will keep returning the current state of the first button (A). Once S goes low, this reloading will stop. Hence a 1/0 write sequence is required to get the button states, after which the buttons can be read back one at a time.
+</p><p>(Note that bits 2-0 of $4016/write are stored in internal latches in the 2A03/07.)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Output_($4016/$4017_read)"><span id="Output_.28.244016.2F.244017_read.29"></span>Output ($4016/$4017 read)</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xMES
+      |||
+      ||+- Primary controller status bit
+      |+-- Expansion controller status bit (Famicom)
+      +--- Microphone status bit (Famicom, $4016 only)
+</pre>
+<p>Though both are polled from a write to $4016, controller 1 is read through $4016, and controller 2 is separately read through $4017.
+</p><p>Each read reports one bit at a time through D0. The first 8 reads will indicate which buttons or directions are pressed (1 if pressed, 0 if not pressed).
+All subsequent reads will return 1 on official Nintendo brand controllers but may return 0 on third party controllers such as the <a href="https://www.nesdev.org/w/index.php?title=U-Force&amp;action=edit&amp;redlink=1" class="new" title="U-Force (page does not exist)">U-Force</a>.
+</p><p>Status for each controller is returned as an 8-bit report in the following order: A, B, Select, Start, Up, Down, Left, Right.
+</p><p>In the NES and Famicom, the top three (or five) bits are not driven, and so retain the bits of the previous byte on the bus. Usually this is the most significant byte of the address of the controller port—0x40. Certain games (such as Paperboy) rely on this behavior and require that reads from the controller ports return exactly $40 or $41 as appropriate. <i>See: <a href="../item/controller__controller-reading.html#Unconnected_data_lines_and_open_bus" title="Controller reading">Controller reading: unconnected data lines</a>.</i>
+</p><p>When no controller is connected, the corresponding status bit will report 0. This is due to the presence of internal pull-up resistors, and the internal inverter. (See: <a href="../item/controller__controller-reading.html" title="Controller reading">Controller reading</a>)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Famicom">Famicom</h3></div>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nintendo-Famicom-Controller-II-FL.jpg">File:Nintendo-Famicom-Controller-II-FL.jpg</a>] Famicom second-player controller</p>
+<p>The original <a href="../item/misc__family-computer.html" class="mw-redirect" title="Famicom">Famicom</a>'s hard-wired second controller (II) is missing the Select and Start buttons. Its corresponding bits will read as 0, so Famicom games must not rely on the second player being able to push Start or Select.
+</p><p>This hard-wired second controller also contains a microphone, which gives an immediate 1-bit report at $4016 D2 whenever it is read. It was common for Famicom games to track when the report changes its state (0 to 1 and vice versa), rather than relying on a specific state representing microphone activity. (TODO: There appears to have been cases where the report was inverted on some units, possibly due to the microphone being installed backwards?) As a result, the microphone report is most useful for detecting noisy audio sources such as a player blowing into the microphone. The microphone audio itself is mixed with the <a href="../item/apu__apu.html" title="APU">APU</a> output before being sent to the <a href="../item/hardware__cartridge-connector.html#Pinout_of_60-pin_Famicom_consoles_and_cartridges" title="Cartridge connector">cartridge edge</a>. (i.e. before <a href="https://www.nesdev.org/wiki/List_of_games_with_expansion_audio" title="List of games with expansion audio">expansion audio</a> is mixed in by the cartridge)
+</p><p>The later AV Famicom used detachable controllers, with connectors identical to the NES. Its second controller was the same as the first, with Select and Start present, and no microphone.
+</p><p>The expansion port of the Famicom could be used to connect external controllers. These gave the same standard 8-bit report, but through D1 instead of D0. It was common for Famicom games to combine D1 and D0 (logical OR) when reading to permit players to use expansion controllers instead, though several games do not support this<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>. Alternatively, these could be used as extra controllers for <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">4-player</a> games.
+</p>
+<div style="clear: both"></div>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The <a href="../item/hardware__4021.html" title="4021">4021 IC</a> is an 8-bit parallel-to-serial shift register. This allows the 8 button states to be latched into the register simultaneously (parallel), then read out one bit at a time (serial).
+</p><p>From the <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port pinouts</a>:
+</p>
+<ul><li><b>OUT</b> (<tt>$4016:0</tt>) controls the 4021's <b>Parallel/Serial Control</b>. When this goes high, the current state of the 8 buttons are read into the 4021's 8-bit register.</li>
+<li><b>CLK</b> controls the 4021's <b>Clock</b> input. On a low-to-high transition this will shift each bit of the register to the next higher bit. This is normally held high, and becomes low during a read of <tt>$4016</tt> or <tt>$4017</tt>. When the read is finished, it returns high, triggering the shift to prepare for the next bit to be read.</li>
+<li><b>D0</b> reads the 4021's <b>Q8</b> output. This is the current state of the last bit in the register. Note that the NES will invert this signal, so for the 4021 unpressed buttons are stored as 1, but will read to the NES CPU as 0.</li>
+<li><b>+5V</b> powers the 4021 through its <b>Vcc</b> pin.</li>
+<li><b>GND</b> provides ground to the 4021 through <b>Vss</b> but is also connected to its <b>Serial In</b> input, which will shift a 0 into each empty bit as the 4021 is clocked. This is why (after inversion) the standard controller will read back all 1s once the 8 buttons have been read.</li></ul>
+<p>Each of the 8 <b>PI</b> parallel input pins is connected to <b>+5V</b> through its own pull-up resistor (~10k), keeping it high normally. When a button is pressed, it connects the input to ground, bypassing the pull-up, creating a low signal when latched. <b>PI-8</b> corresponds to the first button read: the <b>A</b> button.
+</p><p>If using DPCM audio samples, read conflicts may occur requiring a software technique to correct for them. See: <a href="../item/controller__controller-reading.html#DPCM_conflict" title="Controller reading">Controller reading: DPCM conflict</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PAL">PAL</h3></div>
+<p>Some PAL region consoles (for example FRA, HOL, NOE) have internal diodes on their controller port. (See: <a href="../item/controller__controller-port-pinout.html#Protection_Diodes" title="Controller port pinout">Controller port pinout: Protection Diodes</a>)
+</p><p>These diodes prevent the Clock and Latch signals from functioning unless they are pulled high. PAL controllers for these regions (model NES-004E) each contain a 3.6KΩ resistor between these two inputs and 5V.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p><p>On these systems, only PAL controllers with the pull-ups can be read. NTSC systems, along with early PAL market systems (at least SCN) can read controllers of either type. Modifying the internal controller port to bypass these diodes will make the PAL system compatible with both. Conversely, modifying a controller to add the pull-up resistors makes it compatible with both types of systems.
+</p><p>This also extends to the 4-score peripheral: Model NESE-034 ver1.1 is also diode protected and will require pull-up-equipped controllers.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Schematic">Schematic</h3></div>
+<pre>                     .-----\/-----.
+*--------- A Button -|PI-8     Vcc|- 5V
+                  x -|Q6      PI-7|- B Button -------*
+   +------------ D0 -|Q8      PI-6|- Select Button --*
+*--|----- Up Button -|PI-4    PI-5|- Start Button ---*
+*--|--- Down Button -|PI-3      Q7|- x                    |\
+*--|--- Left Button -|PI-2   SerIn|- GND             GND -|o\
+*--|-- Right Button -|PI-1   Clock|---+------------- CLK -|oo|- 5V
+   |            GND -|Vss    Latch|---|--+---------- OUT -|oo|- D3 --x
+   |                 .____4021____.   |  |  +-------- D0 -|oo|- D4 --x
+   |                                  |  |  |             .__.
+   +----------------------------------|--|--+            (Port)
+                                      |  |
+8 x *--+--[ 10k ]-- 5V                |  | (PAL pullups)
+       |                              +--|--[ 3.6k ]--+-- 5V
+       |   __+__ (Button)                |            |
+       +---o   o--- GND                  +--[ 3.6k ]--+
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Turbo">Turbo</h2></div>
+<p>A <b>turbo controller</b> such as the NES Max or NES Advantage is read just like a standard controller, but the user can switch some of its buttons to be toggled by an oscillator.
+Such an oscillator turns the button on and off at 15 to 30 Hz, producing rapid fire in games.
+</p><p>A controller should not toggle the button states on each strobe pulse.
+Doing so will cause problems for games that poll the controller in a loop until they get two identical consecutive reads (see DMC conflict above). The game may halt while the turbo button is held, or crash, or cause other unknown behaviour.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/controller__controller-reading.html" title="Controller reading">Controller reading</a></li>
+<li><a href="../item/controller__controller-detection.html" title="Controller detection">Controller detection</a></li>
+<li><a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">Controller port pinout</a></li>
+<li><a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a> 4-player adapter</li>
+<li><a href="../item/controller__snes-controller.html" title="SNES controller">SNES controller</a> has backward compatible protocol with the NES</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.famicomworld.com/forum/index.php?topic=6701.msg167005#msg167005">Famicom World forum post</a>: Famicom games that do not work with pads connected through the expansion port.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=238272#p238272">Forum post</a>: explaining PAL controller diodes and their function.</span>
+</li>
+</ol></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=8848">Forum post:</a> Famicom controller PCB and exterior photographs</li>
+<li><a rel="nofollow" class="external text" href="https://wiki.console5.com/wiki/File:Hori_HJ-12_Schematic.png">Hori controller schematic</a> - Third party controller similar to the NES or Famicom controller, and contains the Clock/Latch pull-ups needed for PAL compatibility.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/controller__controller-reading.html">Controller reading</a></li>
+<li><a href="../item/history__glossary.html">Glossary</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/hardware__4021.html">4021</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/controller__controller-detection.html">Controller detection</a></li>
+<li><a href="../item/controller__snes-controller.html">SNES controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__snes-controller.html">≪ 前: SNES controller</a></span><span><a href="../item/controller__subor-mouse.html">次: Subor Mouse ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU power up state | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU power up state</div>
+</header>
+<h1>CPU power up state <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_power_up_state">CPU power up state</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-09-30T03:33:04Z（rev 22091）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU power up state</div>
+<h2>説明</h2>
+<p>Initial tests on the power-up/reset state of the CPU/APU and RAM contents were done using an NTSC front-loading NES from 1988 with a RP2A03G CPU on the NES-CPU-07 board revision.
+</p><p>Countless bugs in <a href="../item/misc__game-bugs.html" title="Game bugs">commercial</a> and <a href="../item/misc__program-compatibility.html" title="Program compatibility">homebrew</a> games exist because of a reliance on the initial system state. An NES programmer should not rely on the state of CPU/APU registers and RAM contents not guaranteed at power-up/reset.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="CPU">CPU</h2></div>
+<table class="wikitable">
+<caption>Initial <a href="../item/cpu__cpu-registers.html" title="CPU registers"> CPU Register</a> Values
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td>A, X, Y</td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td>PC</td>
+<td>($FFFC)</td>
+<td>($FFFC)
+</td></tr>
+<tr>
+<td><a href="../item/misc__stack.html" title="Stack">S</a><sup id="cite_ref-reset-stack-push_1-0" class="reference"><a href="#cite_note-reset-stack-push-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></td>
+<td>$00 - 3 = $FD</td>
+<td>S -= 3
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#C:_Carry" title="Status flags">C</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#Z:_Zero" title="Status flags">Z</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#I:_Interrupt_Disable" title="Status flags">I</a></td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#D:_Decimal" title="Status flags">D</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#V:_Overflow" title="Status flags">V</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#N:_Negative" title="Status flags">N</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="APU">APU</h2></div>
+<table class="wikitable">
+<caption>Initial <a href="../item/apu__apu.html" title="APU">APU</a> Register Values
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulses</a> ($4000-$4007)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> ($4008-$400B)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> phase</td>
+<td>?</td>
+<td>0 (output = 15)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> ($400C-$400F)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> 15-bit LFSR</td>
+<td>$0000 (all 0s, first clock shifts in a 1)<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> flags and rate ($4010)<sup id="cite_ref-ebd_3-0" class="reference"><a href="#cite_note-ebd-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> direct load ($4011)<sup id="cite_ref-ebd_3-1" class="reference"><a href="#cite_note-ebd-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>[$4011] &amp;= 1
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> sample address ($4012)<sup id="cite_ref-ebd_3-2" class="reference"><a href="#cite_note-ebd-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> sample length ($4013)<sup id="cite_ref-ebd_3-3" class="reference"><a href="#cite_note-ebd-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0? (revision-dependent?)</td>
+<td>? (revision-dependent?)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu.html" title="APU"> Status</a> ($4015)</td>
+<td>0 (all channels disabled)</td>
+<td>0 (all channels disabled)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> ($4017)</td>
+<td>0 (<b>frame IRQ enabled</b>)</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_4-0" class="reference"><a href="#cite_note-$4017_lfsr-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>revision-dependent
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Revision-dependent_Register_Values">Revision-dependent Register Values</h3></div>
+<table class="wikitable">
+<caption>2A03 letterless
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0?</td>
+<td>?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_4-1" class="reference"><a href="#cite_note-$4017_lfsr-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>unchanged
+</td></tr></tbody></table>
+<table class="wikitable">
+<caption>2A03E, 2A03G, 2A07, various clones
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0?</td>
+<td>?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_4-2" class="reference"><a href="#cite_note-$4017_lfsr-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>$7FFF (all 1s)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="RAM_contents">RAM contents</h2></div>
+<p>Internal RAM ($0000-$07FF) and cartridge RAM (usually $6000–$7FFF, depends on mapper) have an unreliable state on power-up and is unchanged after a reset. Some machines may have consistent RAM contents at power-up, but others may not. Emulators often implement a consistent RAM startup state (e.g. all $00 or $FF, or a particular pattern), and <a href="https://www.nesdev.org/wiki/Flashcart" class="mw-redirect" title="Flashcart"> flashcarts</a> may partially or fully initialize RAM before starting a program.
+</p><p>Battery-backed save RAM and other types of SRAM/NVRAM have an unreliable state on the first power-up and is generally unchanged after subsequent resets and power-ups. However, there is an added chance of data corruption due to loss of power or other external factors (bugs, cheats, etc). Emulators and flashcarts may initialize save files with a consistent state (much like other sections of RAM) and persist this data without corruption after closing or reloading a game.
+</p><p>Because of these factors, an NES programmer must be careful not to blindly trust the initial contents of RAM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Best_practices">Best practices</h2></div>
+<ul><li>Configure the emulator so it provides a random system state and random RAM contents on power-up.
+<ul><li><a rel="nofollow" class="external text" href="https://www.mesen.ca/">Mesen</a> provides a set of such emulation options recommended for developers, along with a debugger setting to break execution on all reads from uninitialized RAM.</li></ul></li>
+<li>Refer to the <a href="../item/programming__init-code.html" title="Init code">init code</a> article when setting up the reset handler. The sample implementation is a good point to start from.
+<ul><li>If you are using an <a href="../item/apu__audio-drivers.html" title="Audio drivers">audio driver</a>, make sure to call its initialization routine in the reset handler before playing any sound.</li></ul></li>
+<li>If some RAM state is intended to persist across resets, ensure that the checks used to do so are robust against random initial RAM contents. (e.g. unique multi-byte signatures, checksum calculations, etc)</li>
+<li>Validate any data read from potentially unreliable sources before using it. For example, the stats of an RPG character could be checked against valid ranges when loading them from a save.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">PPU power up state</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-reset-stack-push-1"><span class="mw-cite-backlink"><a href="#cite_ref-reset-stack-push_1-0">↑</a></span> <span class="reference-text">RESET uses the logic shared with NMI, IRQ, and BRK that would push PC and P. However, like <a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html#masking_of_the_stack_writes_during_RESET" title="Visual6502wiki/6502 BRK and B bit">some but not all 6502s</a>, the 2A03 prohibits writes during reset. <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=184247#p184247">This test</a> relies on open bus being precharged by these reads. See <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=fWqBmmPQP40&amp;t=41m45s">27c3: Reverse Engineering the MOS 6502 CPU (en)</a> from 41:45 onward for details</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=172797#p172797">Noise channel init log</a></span>
+</li>
+<li id="cite_note-ebd-3"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-ebd_3-0">3.0</a></sup> <sup><a href="#cite_ref-ebd_3-1">3.1</a></sup> <sup><a href="#cite_ref-ebd_3-2">3.2</a></sup> <sup><a href="#cite_ref-ebd_3-3">3.3</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=231773#p231773">DMC power-up state manifests as buzzing in Eliminator Boat Duel</a></span>
+</li>
+<li id="cite_note-$4017_lfsr-4"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-$4017_lfsr_4-0">4.0</a></sup> <sup><a href="#cite_ref-$4017_lfsr_4-1">4.1</a></sup> <sup><a href="#cite_ref-$4017_lfsr_4-2">4.2</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=214939#p214939">2A03letterless is missing transistor to set frame counter LFSR on reset</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/misc__game-bugs.html">Game bugs</a></li>
+<li><a href="../item/misc__program-compatibility.html">Program compatibility</a></li>
+<li><a href="../item/cpu__cpu-registers.html">CPU registers</a></li>
+<li><a href="../item/misc__stack.html">Stack</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/apu__audio-drivers.html">Audio drivers</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html">Visual6502wiki/6502 BRK and B bit</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-pinout.html">≪ 前: CPU pinout</a></span><span><a href="../item/cpu__cpu-registers.html">次: CPU registers ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

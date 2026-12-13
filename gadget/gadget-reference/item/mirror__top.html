@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable mirror protocol | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ Cable mirror protocol</div>
+</header>
+<h1>Cable mirror protocol <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Cable mirror protocol</div>
+<h2>説明</h2>
+<p>The console reader in <code>muse_input.c</code> owns the session. Integers are little endian. The cable carries screen rectangles, touch, button and text input, and sound on a native USB console or a UART at 460800 baud or more, with ESP_LOG lines between frames. There is one viewer per console.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__session.html">Session</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-payloads.html">Board payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__host-payloads.html">Host payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__sound.html">Sound</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__esp-iris.html">ESP-Iris</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__session.html">次: Session ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

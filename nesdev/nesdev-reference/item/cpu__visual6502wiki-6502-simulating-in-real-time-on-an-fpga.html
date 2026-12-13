@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 - simulating in real time on an FPGA | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 - simulating in real time on an FPGA</div>
+</header>
+<h1>Visual6502wiki/6502 - simulating in real time on an FPGA <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_-_simulating_in_real_time_on_an_FPGA">Visual6502wiki/6502 - simulating in real time on an FPGA</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-10T07:55:17Z（rev 19132）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pages_with_broken_file_links">Category:Pages with broken file links</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 - simulating in real time on an FPGA</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Introduction">Introduction</h3></div>
+<p>In September 2010 the visual6502 project released the <a rel="nofollow" class="external text" href="http://www.visual6502.org/JSSim/expert.html?steps=10">JavaScript simulator</a>, which ran a chip animation at about one clock cycle per second - a million times slower than the original 6502 - in a web browser.
+</p><p>In fact the transistor level model had already run faster than that, at about 55Hz, as a python implementation (as yet unreleased.) One major difference there is that the graphics animation was done with OpenGL, much faster than JavaScript's Canvas.
+</p><p>But to run a test suite, or any demo program or normal game or application, it's desirable to run much faster. It's even more desirable to run at real time, especially if it's possible to interact with original hardware.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Simulating_in_software">Simulating in software</h3></div>
+<p>The original bring-up (see <a rel="nofollow" class="external text" href="http://visual6502.org/downloads.html">presentation</a>) was in a simulated Atari context, and the accuracy of the simulated video output was a useful clue to the correctness of the simulation. But it was not real time.
+</p><p>By January 2011 the browser wars had produced faster browsers, we had significantly improved our code, and we'd also released an expert mode which didn't update a chip animation. The result was an in-browser simulation which could run at 250Hz or better.
+</p><p>But in the meantime, only a week or so after the release of the browser version, <a rel="nofollow" class="external text" href="http://www.pagetable.com/?p=517">Michael Steil</a> and some collaborators had ported the code to C and were able to run at about 1kHz - they could run up the "COMMODORE 64 BASIC V2" banner within about 10 seconds (but skipping the memory test.)
+</p><p>This was only a thousand times slower than the original, running on a computer that was perhaps two million times faster.
+</p><p>All of the simulators mentioned so far - in python, JavaScript, and C - are switch-level. They model each pull-down transistor in the circuit and each pass transistor, with some special handling for pullups. The circuit is re-evaluated after each input signal change until it stabilises, which takes several iterations because transistors act bidirectionally. Each signal in the circuit is modelled as high, low or floating.  It's possible that this simple model will need to be revised as we tackle chips with more subtle circuits, but it seems good enough for 6502.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Simulating_in_hardware">Simulating in hardware</h3></div>
+<p>From November 2010, Mike J had started a project to convert the transistor-level netlist into a higher-level RTL description, which is presently working in simulation but is not yet published.
+</p><p>From mid-December, Peter Monta has been working on a <a rel="nofollow" class="external text" href="https://github.com/pmonta/FPGA-netlist-tools">project</a> to convert the transistor-level netlist into a synthesisable form which can be placed on an FPGA and run in-circuit.  Most of the chip is converted to logic gates and storage elements, and the remainder is simulated with a 6-bit model of node voltages and edge currents (using approximately 48 levels during simulation.) So the FPGA is clocked at 50MHz or thereabouts, and manages to simulate a 6502 or 6507 at 1MHz or just above.
+</p><p>Note that this verilog design will run at about 4kHz when simulated with the open-source verilator simulator - which is therefore the fastest model available to date.
+</p><p>In January 2010 user Xor on the 6502.org forum <a rel="nofollow" class="external text" href="http://forum.6502.org/viewtopic.php?t=1747">finalised</a> a verilog model of 6502 which was informed by the transistor netlist found in visual6502, but written by hand as a high level document of the function. On the 18th he published a <a rel="nofollow" class="external text" href="http://youtu.be/b7O7QJsaHHk">video</a> of a starfield demo, running at 1MHz. Some code is published on the forum but there's no public release yet.
+</p><p>By late January 2010 Peter had his model running Space Invaders, on an OHO FPGA module replacing the 6507 in an original Atari 2600 console.
+</p><p><span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6507-demo0.jpg" class="new" title="File:6507-demo0.jpg"><span class="mw-file-element mw-broken-media" data-width="640">File:6507-demo0.jpg</span></a></span>
+</p><p><span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6507-demo1.jpg" class="new" title="File:6507-demo1.jpg"><span class="mw-file-element mw-broken-media" data-width="640">File:6507-demo1.jpg</span></a></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Passing_a_test_suite">Passing a test suite</h3></div>
+<p>Since then, Peter has made further improvements, and Ingo Korb has <a rel="nofollow" class="external text" href="https://github.com/ikorb/FPGA-netlist-tools">joined in</a>, and run <a rel="nofollow" class="external text" href="http://visual6502.org/wiki/index.php?title=6502TestPrograms">Wolfgang Lorenz' testsuite</a> in a 1541 disk drive, passing all legal opcodes and failing on 16 unsupported opcodes.  (It is expected that a simulated digital model will not behave precisely as a physical CPU when it comes to these deservedly unsupported opcodes - they cause <a rel="nofollow" class="external text" href="http://visual6502.org/wiki/index.php?title=6502_Opcode_8B_(XAA,_ANE)">essentially analogue behaviour</a>. It's also true that the FPGA module does not behave, electrically, precisely like an NMOS part.)
+</p><p>Ingo has also had success running on FPGA in real time as a CPU replacement in other systems: an Apple IIe clone, VIC20, C64. Ingo has implemented a manual tuning system for the clock delay. (The Apple II Europlus was an unsuccessful experiment - it is thought that the clock skew compensation cannot deal with the slow RAM access times.)
+</p><p><span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-fpga-apple2-img_0040.jpg" class="new" title="File:6502-fpga-apple2-img 0040.jpg"><span class="mw-file-element mw-broken-media" data-width="640">File:6502-fpga-apple2-img 0040.jpg</span></a></span>
+</p><p><span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-fpga-vic20-img_0039.jpg" class="new" title="File:6502-fpga-vic20-img 0039.jpg"><span class="mw-file-element mw-broken-media" data-width="640">File:6502-fpga-vic20-img 0039.jpg</span></a></span>
+</p><p>More pictures, showing functioning vintage software (click through for full size):
+</p><p><span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-fpga-apple2-overview-IMG_1086.jpg" class="new" title="File:6502-fpga-apple2-overview-IMG 1086.jpg"><span class="mw-file-element mw-broken-media" data-width="240">File:6502-fpga-apple2-overview-IMG 1086.jpg</span></a></span>
+<span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-fpga-vic20-overview-IMG_1081.jpg" class="new" title="File:6502-fpga-vic20-overview-IMG 1081.jpg"><span class="mw-file-element mw-broken-media" data-width="240">File:6502-fpga-vic20-overview-IMG 1081.jpg</span></a></span>
+<span typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502-fpga-c64-overview-IMG_1080.jpg" class="new" title="File:6502-fpga-c64-overview-IMG 1080.jpg"><span class="mw-file-element mw-broken-media" data-width="240">File:6502-fpga-c64-overview-IMG 1080.jpg</span></a></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Further_work">Further work</h3></div>
+<p>Work continues on stability and on the maximum speed of the FPGA model. For this to work at all, the model running on the FPGA has to mimic the delays, especially of the clock signals, as well as the CPU logical behaviour.  The FPGA module has to be electrically compatible with the motherboard, including delays, voltage levels and possibly in some cases edge rates.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Resources">Resources</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.veripool.org/wiki/verilator">verilator</a>, a fast open-source verilog simulator</li>
+<li><a rel="nofollow" class="external text" href="http://forum.6502.org/viewtopic.php?t=1747">Xor's thread</a> on 6502.org forum</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/pmonta/FPGA-netlist-tools">original FPGA-netlist-tools project</a> on github</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/ikorb/FPGA-netlist-tools">Ingo's fork</a> of FPGA-netlist-tools project, for apple2, C64, VIC20</li>
+<li><a rel="nofollow" class="external text" href="http://www.google.co.uk/search?q=GODIL40_XC3S250E">OHO FPGA modules</a></li>
+<li><a rel="nofollow" class="external text" href="http://enterpoint.co.uk/shop/en/48-craignell1.html">Enterpoint's FPGA modules</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki.html">≪ 前: Visual6502wiki</a></span><span><a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html">次: Visual6502wiki/6502 BRK and B bit ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

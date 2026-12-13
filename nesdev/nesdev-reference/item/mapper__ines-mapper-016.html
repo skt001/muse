@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 016 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 016</div>
+</header>
+<h1>INES Mapper 016 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_016">INES Mapper 016</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-14T11:08:59Z（rev 24671）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 016</div>
+<h2>説明</h2>
+<p><i><b>iNES Mapper 016</b></i> is used for some of the <a href="../item/mapper__bandai-fcg-board.html" title="Bandai FCG board">Bandai FCG boards</a>, namely, boards with the <a href="../item/hardware__bandai-fcg-pinout.html" title="Bandai FCG pinout">FCG-1 ASIC</a> that supports no EEPROM, and the <a href="../item/hardware__bandai-lz93d50-pinout.html" title="Bandai LZ93D50 pinout">LZ93D50 ASIC</a> with no or 256 bytes of EEPROM.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th colspan="3"><a href="../item/mapper__ines-mapper-016-submapper-table.html" title="INES Mapper 016/Submapper table">INES Mapper 016 submapper table</a>
+</th></tr>
+<tr>
+<th>Submapper #</th>
+<th>Meaning</th>
+<th>Note
+</th></tr>
+<tr>
+<td>0</td>
+<td>Unspecified</td>
+<td>Emulate both FCG-1/2 and LZ93D50 chips in their respective CPU address ranges.
+</td></tr>
+<tr>
+<td><i>1</i></td>
+<td><i>LZ93D50 with 128 byte serial EEPROM (24C01)</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>2</i></td>
+<td><i>Datach Joint ROM System</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> instead.</i>
+</td></tr>
+<tr>
+<td><i>3</i></td>
+<td><i>8 KiB of WRAM instead of serial EEPROM</i></td>
+<td><i>Deprecated, use <a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a> instead.</i>
+</td></tr>
+<tr>
+<td>4</td>
+<td>FCG-1/2</td>
+<td>Responds only in the CPU $6000-$7FFF address range; IRQ counter is not latched.
+</td></tr>
+<tr>
+<td>5</td>
+<td>LZ93D50 with no or 256-byte serial EEPROM (24C02)</td>
+<td>Responds only in the CPU $8000-$FFFF address range; IRQ counter is latched.
+</td></tr>
+</tbody></table>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Game_List">Game List</h1></div>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Name</th>
+<th>Chip</th>
+<th>EEPROM</th>
+<th>NES 2.0 Submapper</th>
+<th><a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0 Byte 10</a>
+</th></tr>
+<tr>
+<td><i>Akuma-kun: Makai no Wana</i></td>
+<td>FCG-2</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Crayon Shin-chan: Ora to Poi Poi</i></td>
+<td>LZ93D50</td>
+<td>-</td>
+<td>5</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball: Daimaou Fukkatsu</i></td>
+<td>FCG-1</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball 3: Gokuu Den</i></td>
+<td>FCG-2</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z II: Gekishin Freezer!!</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z III: Ressen Jinzou Ningen</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Dragon Ball Z Gaiden: Saiya-jin Zetsumetsu Keikaku</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Famicom Jump: Hero Retsuden</i></td>
+<td>FCG-2</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Meimon! Dai-3 Yakyuu-bu</i></td>
+<td>FCG-1</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Nishimura Kyoutarou Mystery: Blue Train Satsujin Jiken </i></td>
+<td>FCG-1</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>Rokudenashi Blues</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>Sakigake!! Otoko Juku: Shippu 1-gou Sei</i></td>
+<td>FCG-1</td>
+<td>-</td>
+<td>4</td>
+<td>$00
+</td></tr>
+<tr>
+<td><i>SD Gundam Gaiden - Knight Gundam Monogatari 2: Hikari no Kishi</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+<tr>
+<td><i>SD Gundam Gaiden - Knight Gundam Monogatari 3: Densetsu no Kishidan</i></td>
+<td>LZ93D50</td>
+<td>24C02</td>
+<td>5</td>
+<td>$20
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$BFFF: 16 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$03FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0400-$07FF: 1 KiB switchable CHR bank</li>
+<li>PPU $0800-$0BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KiB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KiB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KiB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Read_Serial_EEPROM_($6000-$7FFF_read,_Submapper_5_only)"><span id="Read_Serial_EEPROM_.28.246000-.247FFF_read.2C_Submapper_5_only.29"></span>Read Serial EEPROM ($6000-$7FFF read, <b>Submapper 5</b> only)</h2></div>
+<pre>Mask: $E000
+
+7  bit  0
+---- ----
+xxxE xxxx
+|||| ||||
++++|-++++- Open bus
+   +------ Data out from I²C EEPROM
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_Bank_Select_($6000-$6007_write,_Submapper_4;_$8000-$8007_write,_Submapper_5)"><span id="CHR_Bank_Select_.28.246000-.246007_write.2C_Submapper_4.3B_.248000-.248007_write.2C_Submapper_5.29"></span>CHR Bank Select ($6000-$6007 write, <b>Submapper 4</b>; $8000-$8007 write, <b>Submapper 5</b>)</h2></div>
+<pre>Mask: $E00F (<b>Submapper 4</b>), $800F (<b>Submapper 5</b>)
+
+7  bit  0
+---- ----
+CCCC CCCC
+|||| ||||
+++++-++++-- 1 KiB CHR bank number
+</pre>
+<ul><li>$xxx0: Select 1 KiB CHR bank at PPU $0000-$03FF</li>
+<li>$xxx1: Select 1 KiB CHR bank at PPU $0400-$07FF</li>
+<li>$xxx2: Select 1 KiB CHR bank at PPU $0800-$0BFF</li>
+<li>$xxx3: Select 1 KiB CHR bank at PPU $0C00-$0FFF</li>
+<li>$xxx4: Select 1 KiB CHR bank at PPU $1000-$13FF</li>
+<li>$xxx5: Select 1 KiB CHR bank at PPU $1400-$17FF</li>
+<li>$xxx6: Select 1 KiB CHR bank at PPU $1800-$1BFF</li>
+<li>$xxx7: Select 1 KiB CHR bank at PPU $1C00-$1FFF</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_($6008_write,_Submapper_4;_$8008_write,_Submapper_5)"><span id="PRG-ROM_Bank_Select_.28.246008_write.2C_Submapper_4.3B_.248008_write.2C_Submapper_5.29"></span>PRG-ROM Bank Select ($6008 write, <b>Submapper 4</b>; $8008 write, <b>Submapper 5</b>)</h2></div>
+<pre>Mask: $E00F (<b>Submapper 4</b>), $800F (<b>Submapper 5</b>)
+
+7  bit  0
+---- ----
+.... PPPP
+     ||||
+     ++++-- Select 16 KiB PRG-ROM bank at CPU $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_Arrangement_Select_($6009_write,_Submapper_4;_$8009_write,_Submapper_5)"><span id="Nametable_Arrangement_Select_.28.246009_write.2C_Submapper_4.3B_.248009_write.2C_Submapper_5.29"></span>Nametable Arrangement Select ($6009 write, <b>Submapper 4</b>; $8009 write, <b>Submapper 5</b>)</h2></div>
+<pre>Mask: $E00F (<b>Submapper 4</b>), $800F (<b>Submapper 5</b>)
+
+7  bit  0
+---- ----
+.... ..MM
+       ||
+       ++-- Select nametable arrangement
+                0: Horizontal (A10)
+                1: Vertical (A11)
+                2: One-screen, page 0 (GND)
+                3: One-screen, page 1 (VCC)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Control_($600A_write,_Submapper_4;_$800A_write,_Submapper_5)"><span id="IRQ_Control_.28.24600A_write.2C_Submapper_4.3B_.24800A_write.2C_Submapper_5.29"></span>IRQ Control ($600A write, <b>Submapper 4</b>; $800A write, <b>Submapper 5</b>)</h2></div>
+<pre>Mask: $E00F (<b>Submapper 4</b>), $800F (<b>Submapper 5</b>)
+
+7  bit  0
+---- ----
+.... ...C
+        |
+        +-- IRQ counter control
+                0: Counting disabled
+                1: Counting enabled
+</pre>
+<ul><li>Writing to this register acknowledges a pending IRQ.</li>
+<li>On the LZ93D50 (<b>Submapper 5</b>), writing to this register also copies the latch to the actual counter.</li>
+<li>If a write to this register enables counting while the counter is holding a value of zero, an IRQ is generated immediately.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Latch/Counter_($600B-$600C_write,_Submapper_4;_$800B-$800C_write,_Submapper_5)"><span id="IRQ_Latch.2FCounter_.28.24600B-.24600C_write.2C_Submapper_4.3B_.24800B-.24800C_write.2C_Submapper_5.29"></span>IRQ Latch/Counter ($600B-$600C write, <b>Submapper 4</b>; $800B-$800C write, <b>Submapper 5</b>)</h2></div>
+<pre>Mask: $E00F (<b>Submapper 4</b>), $800F (<b>Submapper 5</b>)
+
+  $xxxC      $xxxB
+7  bit  0  7  bit  0
+---- ----  ---- ----
+CCCC CCCC  CCCC CCCC
+|||| ||||  |||| ||||
+++++-++++--++++-++++-- 16-bit counter value (little-endian)
+</pre>
+<ul><li>If counting is enabled, the counter decreases on every M2 cycle. When it holds a value of zero, an IRQ is generated.</li>
+<li>On the FCG-1/2 (<b>Submapper 4</b>), writing to these two registers directly modifies the counter itself; all such games therefore disable counting before changing the counter value.</li>
+<li>On the LZ93D50 (<b>Submapper 5</b>), these registers instead modify a latch that will only be copied to the actual counter when register $800A is written to.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="EEPROM_Control_($800D_write,_Submapper_5_only)"><span id="EEPROM_Control_.28.24800D_write.2C_Submapper_5_only.29"></span>EEPROM Control ($800D write, <b>Submapper 5</b> only)</h2></div>
+<pre>Mask: $800F
+
+7  bit  0
+---- ----
+RDC. ....
+|||
+||+-------- I²C SCL
+|+--------- I²C SDA
++---------- Direction bit (1=Enable Read)
+</pre>
+<ul><li>This register only exists on the LZ93D50 (Submapper 5), and only has an effect if a 24C02 EEPROM is present.</li>
+<li>Please refer to generic I²C tutorials and the 24C02 datasheet on how to operate or emulate this register correctly.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Similar_Mappers">Similar Mappers</h1></div>
+<ul><li><a href="../item/mapper__ines-mapper-153.html" title="INES Mapper 153">INES Mapper 153</a> replaces the serial EEPROM with 8 KiB of battery-backed WRAM, and uses CHR-RAM instead of CHR-ROM.</li>
+<li><a href="../item/mapper__ines-mapper-157.html" title="INES Mapper 157">INES Mapper 157</a> adds a barcode reader, support for a second EEPROM, and  uses CHR-RAM instead of CHR-ROM.</li>
+<li><a href="../item/mapper__ines-mapper-159.html" title="INES Mapper 159">INES Mapper 159</a> replaces the 256 byte with an 128 byte serial EEPROM.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="See_Also">See Also</h1></div>
+<ul><li><a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=243449#p243449">[1]</a>: A discrete logic clone of the FCG-2 found and reverse-engineered by Krzysiobal</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__bandai-fcg-board.html">Bandai FCG board</a></li>
+<li><a href="../item/hardware__bandai-fcg-pinout.html">Bandai FCG pinout</a></li>
+<li><a href="../item/hardware__bandai-lz93d50-pinout.html">Bandai LZ93D50 pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-016-submapper-table.html">INES Mapper 016/Submapper table</a></li>
+<li><a href="../item/mapper__ines-mapper-159.html">INES Mapper 159</a></li>
+<li><a href="../item/mapper__ines-mapper-157.html">INES Mapper 157</a></li>
+<li><a href="../item/mapper__ines-mapper-153.html">INES Mapper 153</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-015.html">≪ 前: INES Mapper 015</a></span><span><a href="../item/mapper__ines-mapper-016-submapper-table.html">次: INES Mapper 016/Submapper table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

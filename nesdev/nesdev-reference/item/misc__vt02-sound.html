@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VT02+ Sound | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ VT02+ Sound</div>
+</header>
+<h1>VT02+ Sound <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VT02%2B_Sound">VT02+ Sound</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-01T00:14:26Z（rev 20473）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VT02+ Sound</div>
+<h2>説明</h2>
+<p>The <a href="../item/misc__vtxx.html" title="VTxx">VT02+ Famiclone consoles</a> include a second <a href="../item/apu__apu.html" title="APU">APU</a>, doubling the number of pulse, triangle and noise channels. Furthermore the single PCM/DPCM channel can use DMA for raw PCM as well, and fetch data from the entire CPU address range.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Address_Map">Address Map</h1></div>
+<pre>$4000-$4003   Pulse 1
+$4004-$4007   Pulse 2
+$4008-$400B   Triangle 1
+$400C-$400F   Noise 1
+$4010-$4013   DMC
+$4015         Channel enable and length counter status for $4000-$4013
+$4020-$4023   Pulse 3
+$4024-$4027   Pulse 4
+$4028-$402B   Triangle 2
+$402C-$402F   Noise 2
+$4030         DPCM/Raw PCM selection, output control
+$4031         Write 8 bit raw PCM data
+$4035         Channel enable and length counter status for $4020-$402F
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>The meaning of registers $4020-$402F resembles that of registers $4000-$400F. Note that all V.R. Technology Famiclones reverse the 25% and 50% duty cycles, even as V.R. Technology's official emulator EmuVT does not.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="DPCM/Raw_PCM_selection,_output_control_($4030)"><span id="DPCM.2FRaw_PCM_selection.2C_output_control_.28.244030.29"></span>DPCM/Raw PCM selection, output control ($4030)</h2></div>
+<pre>7654 3210
+---- ----
+LlMR EeAA
+|||| |||+- APU DMA address bit 14 (inverted)
+|||| ||+-- APU DMA address bit 15 (inverted)
+|||| |+--- 0: Enable output from first APU ($4000-$400F, DPCM or raw PCM written to $4011)
+|||| |     1: Disable output from first APU ($4000-$400F, DPCM or raw PCM written to $4011)
+|||| +---- 0: Disable output from second APU ($4020-$402F, raw PCM written to $4031 or via DMA)
+||||       1: Enable output from second APU ($4020-$402F, raw PCM written to $4031 or via DMA)
+|||+------ 0: APU DMA uses DPCM
+|||        1: APU DMA uses raw PCM
+||+------- 0: Maximum DMA transfer length is 4,081 bytes
+||         1: Maximum DMA transfer length is 4,096 bytes
+|+-------- 0: Enable loudness of first APU ($4000-$400F, DPCM or raw PCM written to $4011)
+|          1: Disable loudness of first APU ($4000-$400F, DPCM or raw PCM written to $4011)
++--------- 0: Enable loudness of second APU ($4020-$402F, raw PCM written to $4031 or via DMA)
+           1: Disable loudness of second APU ($4020-$402F, raw PCM written to $4031 or via DMA)
+</pre>
+<p>Note that the meaning of bit 2 is the exact opposite of bit 3. The direction of the bits' effect is chosen so that writing $00 will result in perfect NES/Famicom-compatible behavior: DMA address A14/A15 set so that transfers are limited to $C000-$FFFF, output enabled from the first and disabled from the second APU, DMA uses DPCM, maximum length is 4,081 bytes, and both APUs loud.
+</p><p>Playing raw PCM via DMA uses the same sampling rates as DPCM. Note that when playing raw PCM data via DMA, the output of the second APU must be enabled first.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Write_8_bit_raw_PCM_data_($4031)"><span id="Write_8_bit_raw_PCM_data_.28.244031.29"></span>Write 8 bit raw PCM data ($4031)</h2></div>
+<p>Identical to register $4011, except that the resolution is eight rather than seven bits.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Channel_enable_and_length_counter_status_for_second_APU_channels_($4035)"><span id="Channel_enable_and_length_counter_status_for_second_APU_channels_.28.244035.29"></span>Channel enable and length counter status for second APU channels ($4035)</h2></div>
+<p>This register is the equivalent of $4015, only that it applies to the second APU's channels.
+</p><p>Write:
+</p>
+<pre>7654 3210
+---- ----
+.... NT43
+     |||+- Enable Pulse channel 3
+     ||+-- Enable Pulse channel 4
+     |+--- Enable Triangle channel 2
+     +---- Enable Noise channel 2
+</pre>
+<p>Read:
+</p>
+<pre>7654 3210
+---- ----
+.... NT43
+     |||+- 1=Pulse channel 3's length counter &gt;0
+     ||+-- 1=Pulse channel 4's length counter &gt;0
+     |+--- 1=Triangle channel 2's length counter &gt;0
+     +---- 1=Noise channel 2's length counter &gt;0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Links">Links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=225447#p225447">Santa Claus</a> NSF rip</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=242753#p242753">100 In 1 (101 In 1) Arcade Action II (AT-103)</a> NSF rip</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/misc__vtxx.html">VTxx</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__vt02-registers.html">≪ 前: VT02+ Registers</a></span><span><a href="../item/misc__vt02-video-modes.html">次: VT02+ Video Modes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

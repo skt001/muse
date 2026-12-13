@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status flags | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Status flags</div>
+</header>
+<h1>Status flags <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Status_flags">Status flags</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-10-24T22:36:32Z（rev 22145）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Status flags</div>
+<h2>説明</h2>
+<p>The <b>flags</b> register, also called <b>processor status</b> or just <b>P</b>, is one of the six architectural registers on the 6502 family CPU. It is composed of six one-bit registers. Instructions modify one or more bits and leave others unchanged.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Flags">Flags</h2></div>
+<p>Instructions that save or restore the flags map them to bits in the architectural 'P' register as follows:
+</p>
+<pre>7  bit  0
+---- ----
+NV1B DIZC
+|||| ||||
+|||| |||+- <a href="#C:_Carry">Carry</a>
+|||| ||+-- <a href="#Z:_Zero">Zero</a>
+|||| |+--- <a href="#I:_Interrupt_Disable">Interrupt Disable</a>
+|||| +---- <a href="#D:_Decimal">Decimal</a>
+|||+------ (No CPU effect; see: <a href="#The_B_flag">the B flag</a>)
+||+------- (No CPU effect; always pushed as 1)
+|+-------- <a href="#V:_Overflow">Overflow</a>
++--------- <a href="#N:_Negative">Negative</a>
+</pre>
+<ul><li>The PHP (Push Processor Status) and PLP (Pull Processor Status) instructions can be used to retrieve or set this register directly via the stack.</li>
+<li><a href="../item/cpu__cpu-interrupts.html" class="mw-redirect" title="Interrupts">Interrupts</a> (NMI and IRQ/BRK) implicitly push the status register to the stack.</li>
+<li>Interrupts returning with RTI will implicitly pull the saved status register from the stack.</li>
+<li>The two bits with no CPU effect are ignored when pulling flags from the stack; there are no corresponding registers for them in the CPU.</li>
+<li>When P is displayed as a single 8-bit register by debuggers, there is no convention for what values to use for bits 5 and 4 and their values should not be considered meaningful.</li></ul>
+<p><span id="C"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="C:_Carry">C: Carry</h3></div>
+<hr>
+<ul><li>After ADC, this is the carry result of the addition.</li>
+<li>After SBC or CMP, both of which do subtraction, this flag will be set if no borrow was the result, or alternatively a "greater than or equal" result.</li>
+<li>After a shift instruction (ASL, LSR, ROL, ROR), this contains the bit that was shifted out.</li>
+<li>Increment and decrement instructions do not affect the carry flag.</li>
+<li>Can be set or cleared directly with SEC or CLC.</li></ul>
+<p><span id="Z"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Z:_Zero">Z: Zero</h3></div>
+<hr>
+<ul><li>After most instructions that have a value result, this flag will either be set or cleared based on whether or not that value is equal to zero.</li></ul>
+<p><span id="I"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="I:_Interrupt_Disable">I: Interrupt Disable</h3></div>
+<hr>
+<ul><li>When set, IRQ <a href="../item/cpu__cpu-interrupts.html" class="mw-redirect" title="Interrupts">interrupts</a> are inhibited. NMI, BRK, and reset are not affected.</li>
+<li>Can be set or cleared directly with SEI or CLI.</li>
+<li>Automatically set by the CPU after pushing flags to the stack when any interrupt is triggered (NMI, IRQ/BRK, or reset). Restored to its previous state from the stack when leaving an interrupt handler with RTI.</li>
+<li>If an IRQ is pending when this flag is cleared (i.e. the <a href="../item/misc__irq.html" title="IRQ">/IRQ</a> line is low), an interrupt will be triggered immediately. However, the effect of toggling this flag is delayed 1 instruction when caused by SEI, CLI, or PLP.</li></ul>
+<p><span id="D"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="D:_Decimal">D: Decimal</h3></div>
+<hr>
+<ul><li>On the NES, decimal mode is disabled and so this flag has no effect. However, it still exists and can be observed and modified, as normal.</li>
+<li>On the original 6502, this flag causes some arithmetic instructions to use <a href="https://en.wikipedia.org/wiki/Binary-coded_decimal" class="extiw" title="wikipedia:Binary-coded decimal">binary-coded decimal</a> representation to make base 10 calculations easier.</li>
+<li>Can be set or cleared directly with SED or CLD.</li></ul>
+<p><span id="V"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="V:_Overflow">V: Overflow</h3></div>
+<hr>
+<ul><li>ADC and SBC will set this flag if the signed result would be invalid<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, necessary for making signed comparisons<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>.</li>
+<li>BIT will load bit 6 of the addressed value directly into the V flag.</li>
+<li>Can be cleared directly with CLV. There is no corresponding set instruction, and the NES CPU does not expose the 6502's Set Overflow (SO) pin.</li></ul>
+<p><span id="N"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="N:_Negative">N: Negative</h3></div>
+<hr>
+<ul><li>After most instructions that have a value result, this flag will contain bit 7 of that result.</li>
+<li>BIT will load bit 7 of the addressed value directly into the N flag.</li></ul>
+<p><span id="B"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="The_B_flag">The B flag</h3></div>
+<hr>
+<p>While there are only six flags in the processor status register within the CPU, the value pushed to the stack contains additional state in bit 4 called the B flag that can be useful to software. The value of B depends on what caused the flags to be pushed. Note that this flag does not represent a register that can hold a value, but rather a transient signal in the CPU controlling whether it was processing an interrupt when the flags were pushed. B is 0 when pushed by interrupts (<a href="../item/programming__nmi.html" title="NMI">NMI</a> and <a href="../item/misc__irq.html" title="IRQ">IRQ</a>) and 1 when pushed by instructions (BRK and PHP).
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Cause</th>
+<th>B flag
+</th></tr>
+<tr>
+<td><a href="../item/programming__nmi.html" title="NMI">NMI</a></td>
+<td>0
+</td></tr>
+<tr>
+<td><a href="../item/misc__irq.html" title="IRQ">IRQ</a></td>
+<td>0
+</td></tr>
+<tr>
+<td>BRK</td>
+<td>1
+</td></tr>
+<tr>
+<td>PHP</td>
+<td>1
+</td></tr></tbody></table>
+<p>Because IRQ and BRK use the same IRQ vector, testing the state of the B flag pushed by the interrupt to the stack is the only way for an IRQ handler to distinguish between them. The B flag also allows software to identify whether <a href="../item/cpu__cpu-interrupts.html#Interrupt_hijacking" title="CPU interrupts">interrupt hijacking</a> has occurred, where an NMI overrides the BRK instruction, but the B flag is still set by the BRK. However, testing this bit from the stack is fairly slow, which is one reason why BRK wasn't used as a syscall mechanism. Instead, it was more often used to trigger a patching mechanism that hung off the IRQ vector: a single byte in programmable ROM would be forced to 0, and the IRQ handler would pick something to do instead based on the program counter.
+</p><p>Some debugging tools, such as <a href="../item/cpu__visual6502wiki-jssimuserhelp.html" title="Visual6502wiki/JssimUserHelp">Visual6502</a>, display the B flag as bit 4 of P as a matter of convenience.
+The user can see it turn off at the start of an interrupt and back on after the CPU reads the vector.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=64224#p64224">koitsu's explanation</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="References">References</h3></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/vflag.html">Article: The Overflow (V) Flag Explained</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/compare_beyond.html#5">Article: Beyond 8-bit Unsigned Comparisons</a>, Signed Comparisons</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/cpu__visual6502wiki-jssimuserhelp.html">Visual6502wiki/JssimUserHelp</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__stack.html">≪ 前: Stack</a></span><span><a href="../item/misc__sunsoft-disk-control-interface.html">次: Sunsoft Disk Control Interface ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

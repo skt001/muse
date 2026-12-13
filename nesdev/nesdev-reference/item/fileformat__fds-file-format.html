@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDS file format | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ FDS file format</div>
+</header>
+<h1>FDS file format <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FDS_file_format">FDS file format</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-07-06T11:00:43Z（rev 22826）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FDS file format</div>
+<h2>説明</h2>
+<p><b>fwNES</b> was an <a href="https://www.nesdev.org/wiki/NES_emulator" class="mw-redirect" title="NES emulator">NES emulator</a> developed by Fan Wan Yang and Shu Kondo. Its most lasting contribution to the NES scene was its disk image file format, an image of the Quick Disk media.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="fwNES_FDS_file_format">fwNES FDS file format</h2></div>
+<p>The FDS format (filename suffix <code>.fds</code>) is a way to store <a href="../item/mapper__family-computer-disk-system.html" title="Family Computer Disk System">Famicom Disk System</a> disk data. It consists of the following sections, in order:
+</p>
+<ol><li>Header (16 bytes), <b>sometimes omitted</b></li>
+<li>Disk data (65500 * <i>x</i> bytes)</li></ol>
+<p>The format of the header is as follows:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Bytes</th>
+<th>Description
+</th></tr>
+<tr>
+<td>0-3</td>
+<td>Constant $46 $44 $53 $1A ("FDS" followed by MS-DOS end-of-file)
+</td></tr>
+<tr>
+<td>4</td>
+<td>Number of disk sides
+</td></tr>
+<tr>
+<td>5-15</td>
+<td>Zero filled padding
+</td></tr></tbody></table>
+<p>Some .FDS images may <b>omit the header</b>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Disk_data">Disk data</h3></div>
+<p>The disk data follows the <a href="../item/fileformat__fds-disk-format.html" title="FDS disk format">FDS disk format</a>, but gaps and CRCs are not included in the .FDS image.
+</p><p>Most games are an even number of sides. Ports from NROM were one side. No commercial FDS game had an odd number of sides greater than 1.
+Disk sides comes in the following order:
+</p>
+<ul><li>Disk 1 Side A</li>
+<li>Disk 1 Side B</li>
+<li>Disk 2 Side A</li>
+<li>Disk 2 Side B</li>
+<li>etc...</li></ul>
+<p>After the last file block, fill a side with all 0 so that the disk side reaches exactly 65500 bytes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/fileformat__qd.html" class="mw-redirect" title="QD file format">QD file format</a> (<b>.QD</b>)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/fileformat__fds-disk-format.html">FDS disk format</a></li>
+<li><a href="../item/fileformat__qd.html">QD</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__fds-disk-format.html">≪ 前: FDS disk format</a></span><span><a href="../item/fileformat__family-basic-data-recorder.html">次: Family BASIC Data Recorder ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

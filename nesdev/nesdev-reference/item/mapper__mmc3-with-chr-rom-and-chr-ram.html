@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC3 with CHR ROM and CHR RAM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC3 with CHR ROM and CHR RAM</div>
+</header>
+<h1>MMC3 with CHR ROM and CHR RAM <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC3_with_CHR_ROM_and_CHR_RAM">MMC3 with CHR ROM and CHR RAM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-26T06:31:01Z（rev 23945）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3_with_CHR_ROM_and_CHR_RAM">Category:MMC3 with CHR ROM and CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC3 with CHR ROM and CHR RAM</div>
+<h2>説明</h2>
+<p>The following mappers used an uncommon combination: <b>MMC3 with CHR ROM and CHR RAM</b>.
+</p><p>Apart from <i>Pinbot</i> and <i>High Speed</i>, which used the Nintendo-made <a href="../item/mapper__ines-mapper-119.html" class="mw-redirect" title="TQROM">TQROM</a> board, this combination is primarily used for games in the Chinese language using an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-clone mapper, which need to mix <a href="https://en.wikipedia.org/wiki/Chinese_characters" class="extiw" title="wikipedia:Chinese characters">logographic characters</a> arbitrarily. No mapper other than <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a> has CHR-ROM banks fine-grained enough to allow showing dialogue using Chinese characters with only CHR ROM without prerendering each sentence, and unlike Japanese, Chinese cannot use the common shortcut of using only <a href="https://en.wikipedia.org/wiki/kana" class="extiw" title="wikipedia:kana">phonetic characters</a>. These games are thought to follow a similar strategy to <i>Faxanadu</i> and <i><a href="https://www.nesdev.org/wiki/User:Miau/Super_Bat_Puncher" title="User:Miau/Super Bat Puncher">Super Bat Puncher</a></i>, reserving some CHR RAM for software-rendered text boxes. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="List_of_mappers">List of mappers</h2></div>
+<p>All MMC3-like iNES mappers known to be used with CHR RAM are listed below:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Mapper</th>
+<th>First RAM bank</th>
+<th>Size of RAM<br>(1024-byte banks)</th>
+<th>RAM mirrored?
+</th></tr>
+<tr>
+<td><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">004</a></td>
+<td>0</td>
+<td>0 or 8*</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-074.html" title="INES Mapper 074">074</a></td>
+<td>8</td>
+<td>2</td>
+<td>No
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-119.html" title="INES Mapper 119">119</a></td>
+<td>64, 192</td>
+<td>8</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">176</a></td>
+<td>0</td>
+<td>8</td>
+<td>No
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-191.html" title="INES Mapper 191">191</a></td>
+<td>128</td>
+<td>2</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-192.html" title="INES Mapper 192">192</a></td>
+<td>8</td>
+<td>4</td>
+<td>No
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-194.html" title="INES Mapper 194">194</a></td>
+<td>0</td>
+<td>2</td>
+<td>No
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-195.html" title="INES Mapper 195">195</a></td>
+<td>0</td>
+<td>4</td>
+<td>No
+</td></tr></tbody></table>
+<p>* In iNES format, mapper 4 has CHR RAM only if CHR ROM is not present.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Behaviour">Behaviour</h2></div>
+<p>Because the default size is ignored, these mappers collapse into the following distinct behaviors. Some of these mappers differ only in the amount of CHR RAM that replaces CHR ROM. ROMs with the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header specify the size of CHR RAM separately. 
+</p>
+<dl><dt>004, 194, 195</dt>
+<dd>CHR RAM starts at bank 0 and is mirrored only if there is no CHR ROM</dd>
+<dt>074, 192</dt>
+<dd>CHR RAM starts at bank 8 and is not mirrored</dd>
+<dt>119</dt>
+<dd>CHR A16 switches between CHR ROM and CHR RAM</dd>
+<dt>176</dt>
+<dd>$A001 bit 2 switches between CHR ROM and CHR RAM in the first 8 KiB</dd>
+<dt>191</dt>
+<dd>CHR A17 switches between CHR ROM and CHR RAM</dd></dl>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-119.html">INES Mapper 119</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/mapper__ines-mapper-074.html">INES Mapper 074</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/mapper__ines-mapper-191.html">INES Mapper 191</a></li>
+<li><a href="../item/mapper__ines-mapper-192.html">INES Mapper 192</a></li>
+<li><a href="../item/mapper__ines-mapper-194.html">INES Mapper 194</a></li>
+<li><a href="../item/mapper__ines-mapper-195.html">INES Mapper 195</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc3-pinout.html">≪ 前: MMC3 pinout</a></span><span><a href="../item/mapper__mmc4.html">次: MMC4 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

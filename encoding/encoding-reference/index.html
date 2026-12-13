@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字コード リファレンス</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs">文字コード リファレンス</div></header>
+<h1>文字コード リファレンス</h1>
+<p>文字コードの対応表と規則を、符号化方式ごとにまとめたリファレンスです。方式ごとに独立したサブフォルダ（ascii、shift_jis、euc-jp、utf-8）に分かれています。各項目は「書式／対応・説明／関連項目」の形でまとめています。表同士で対応が食い違う箇所は、「表間の違い」の項目として記録しています。</p>
+<div class="credit">出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII）、<a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の索引と復号器（Shift_JIS、EUC-JP）、<a href="https://www.rfc-editor.org/rfc/rfc3629.txt">RFC 3629</a>（UTF-8）、および表間の違いの比較に用いた <a href="https://www.unicode.org/Public/MAPPINGS/">Unicode Consortium の対応表</a>（Public/MAPPINGS の各ファイル）。各方式の対応表の正本は方式ごとに明示します。このリファレンス一式は上記の一次情報だけから組み立てたもので、正本に無い対応は補っていません。</div>
+<p>取り込み範囲: <strong data-total-count="380">380 項目</strong>（下記 4 方式）。生成日: 2026-12-12。</p>
+<h2>方式一覧</h2>
+<ul class="item-list">
+<li data-enc-count="ascii:132"><a href="ascii/index.html">ASCII リファレンス</a> <span class="count">(132 項目) — 正本: RFC 20 の表（0x00–0x7F）</span></li>
+<li data-enc-count="shift_jis:121"><a href="shift_jis/index.html">Shift_JIS リファレンス</a> <span class="count">(121 項目) — 正本: WHATWG 索引 jis0208 と Shift_JIS 復号器（JIS X 0208 を含む）</span></li>
+<li data-enc-count="euc-jp:110"><a href="euc-jp/index.html">EUC-JP リファレンス</a> <span class="count">(110 項目) — 正本: WHATWG 索引 jis0208・jis0212 と EUC-JP 復号器（JIS X 0208 を含む）</span></li>
+<li data-enc-count="utf-8:17"><a href="utf-8/index.html">UTF-8 リファレンス</a> <span class="count">(17 項目) — 正本: RFC 3629 第3節の表と第4節の ABNF（規則と範囲表のみ）</span></li>
+</ul>
+<h2>このリファレンスの見方</h2>
+<ul><li><strong>書式</strong>: バイト列と Unicode コードポイントの対応、範囲やパターン、比較するバイト列です。</li><li><strong>対応</strong>: バイト列、Unicode コードポイント、文字、区分、位置（ポインタや区点）の表です。文字はコードポイントから機械的に表示しています。</li><li><strong>説明</strong>: 正本の手順や表に基づく説明です。出典の節を示します。</li><li><strong>表間の違い</strong>: 正本と他の対応表で対応が食い違う箇所（波ダッシュの扱いや 0x5C、0x7E の扱いなど）を示します。どちらか一方に寄せず、両方の対応を明記しています。</li><li><strong>関連項目</strong>: その対応を定める規則の項目と、分類ページへのリンクです。</li></ul>
+<p>AI エージェント向けの同梱版は <a href="../encoding-skill/SKILL.md">encoding-skill</a>、一式の案内は <a href="../README.md">README.md</a>、出典と権利の記録は <a href="../LICENSES.md">LICENSES.md</a>、再生成の道具は <a href="../encoding-tools/README.md">encoding-tools</a> を参照してください。</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII）、<a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の索引と復号器（Shift_JIS、EUC-JP）、<a href="https://www.rfc-editor.org/rfc/rfc3629.txt">RFC 3629</a>（UTF-8）、および表間の違いの比較に用いた <a href="https://www.unicode.org/Public/MAPPINGS/">Unicode Consortium の対応表</a>（Public/MAPPINGS の各ファイル）。各方式の対応表の正本は方式ごとに明示します。このリファレンス一式は上記の一次情報だけから組み立てたもので、正本に無い対応は補っていません。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

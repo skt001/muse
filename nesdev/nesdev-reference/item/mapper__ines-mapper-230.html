@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 230 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 230</div>
+</header>
+<h1>INES Mapper 230 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_230">INES Mapper 230</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2012-09-28T08:34:15Z（rev 5788）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 230</div>
+<h2>説明</h2>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 230          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ 22-in-1
+ 
+ 
+ Reset Driven:
+ ---------------------------
+ The mapper has 2 main modes:  Contra mode, and multicart mode.  Performing a Soft Reset switches between
+ them.
+ 
+ 
+ Notes:
+ ---------------------------
+ 
+ This multicart has an odd PRG size (not power of 2).  This is because there are 2 PRG chips.
+ The first is 128k and contains Contra, the other is 512k and contains the multicart.
+ 
+ A soft reset changes which chip is used as well as other stuff relating to the mode
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ 
+  Contra Mode $8000-FFFF:     [.... .PPP]
+ 
+  Multicart Mode $8000-FFFF:  [.MOP PPPP]
+ 
+     M = Mirroring (0=Horz, 1=Vert)
+     O = PRG Mode
+     P = PRG Page
+ 
+ Note:
+   Mirroring is always Vert in Contra Mode.
+ 
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+                 $8000   $A000   $C000   $E000  
+               +---------------+---------------+
+ Contra Mode:  |     $8000     |     { 7 }     |  &lt;---  use chip 0
+               +-------------------------------+
+ Multi Mode 0: |             &lt;Reg&gt;             |  &lt;---  use chip 1
+               +-------------------------------+
+ Multi Mode 1: |      Reg      |      Reg      |  &lt;---  use chip 1
+               +---------------+---------------+
+ 
+ 
+ chip 0 = 128k PRG  (offset 0x00010-0x2000F)
+ chip 1 = 512k PRG  (offset 0x20010-0xA000F)
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-229.html">≪ 前: INES Mapper 229</a></span><span><a href="../item/mapper__ines-mapper-231.html">次: INES Mapper 231 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

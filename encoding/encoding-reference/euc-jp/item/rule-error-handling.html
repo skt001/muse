@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>誤りとなるバイト列の扱い | EUC-JP リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">EUC-JP リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 誤りとなるバイト列の扱い</div></header>
+<h1>誤りとなるバイト列の扱い <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.1.1 節（EUC-JP 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>0x80–0x8D、0x90–0xA0、0xFF の単独バイト、後続バイトの範囲外、終端途切れ</pre></div>
+<h2>説明</h2>
+<p>WHATWG EUC-JP 復号器（12.1.1 節）が誤りを返すのは、主に次の場合です。先行バイトを持たない状態で <code>0x80</code>–<code>0x8D</code>、<code>0x90</code>–<code>0xA0</code>、<code>0xFF</code> を受け取った場合。先行バイト <code>0x8E</code> の後に <code>0xA1</code>–<code>0xDF</code> の範囲外が来た場合。先行バイト <code>0x8F</code> の後に <code>0xA1</code>–<code>0xFE</code> の範囲外が来た場合。2バイト目と3バイト目の組が <code>0xA1</code>–<code>0xFE</code> の範囲にない場合。先行バイトを保持したまま入力が終わった場合です。</p>
+<p>後続バイトが ASCII バイトである場合はキューに戻して再処理します。誤りを返したときの置換については、WHATWG の第7章の復号手順が定めます。本リファレンスの対応表には誤りのバイト列の対応は収めていません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/rule-jis0208-two-byte.html">2バイト: JIS X 0208 の範囲</a> <span class="count">規則</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-jis0212-three-byte.html">3バイト: JIS X 0212 の範囲（0x8F で始まる）</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-encoder-asymmetry.html">符号化器における非対称な対応</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の EUC-JP 復号器（12.1.1 節）と索引 jis0208 および jis0212（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT、JIS0208.TXT、JIS0212.TXT から再構成した EUC-JP の対応と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

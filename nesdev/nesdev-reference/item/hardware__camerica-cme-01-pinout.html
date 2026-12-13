@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camerica CME-01 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Camerica CME-01 pinout</div>
+</header>
+<h1>Camerica CME-01 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Camerica_CME-01_pinout">Camerica CME-01 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-06-03T14:40:01Z（rev 1480）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Camerica CME-01 pinout</div>
+<h2>説明</h2>
+<p>Camerica CME-01: 0.6" 28-pin PDIP (<a href="../item/mapper__ines-mapper-071.html" title="INES Mapper 071">Mapper 71</a> or <a href="../item/mapper__ines-mapper-232.html" title="INES Mapper 232">Mapper 232</a> depending on PCB)
+</p>
+<pre>                                     .---v---.
+(R)  $C000.2 OR CPU-A14 (PRG A16) &lt;- |01   28| -- VCC
+(R)  $C000.1 OR CPU-A14 (PRG A15) &lt;- |02   27| -&gt; $C000.3 OR CPU-A14 (PRG A17) (R)
+                   (R,N)  CPU-A12 -&gt; |03   26| -&gt; $C000.0 OR CPU-A14 (PRG A14) (R)
+                     (N)  CPU-A14 -&gt; |04   25| &lt;- CPU A13 (R,N)
+                     (N) CPU /RMS -&gt; |05   24| -&gt; PRG /CE (R)
+                     (N)  CIC+RST -&gt; |06   23| -&gt; PRG /OE (R)
+                     (N)  CPU R/W -&gt; |07   22| &lt;&gt; CPU D7  (R,N)
+                   (n/c)  $8000.4 &lt;- |08   21| &lt;&gt; CPU D0  (R,N)
+                   (n/c)  $8000.2 &lt;- |09   20| &lt;&gt; CPU D6  (R,N)
+                   (n/c)  $8000.3 &lt;- |10   19| &lt;&gt; CPU D1  (R,N)
+                           MOSFET &lt;- |11   18| &lt;&gt; CPU D5  (R,N)
+                     10MHz CLK IN -&gt; |12   17| &lt;&gt; CPU D2  (R,N)
+                    10MHz CLK OUT &lt;- |13   16| &lt;&gt; CPU D4  (R,N)
+                              GND -- |14   15| &lt;&gt; CPU D3  (R,N)
+                                     '-------'
+</pre>
+<p>The data bus injects a NOP slide for a fixed amount of time, relying on using the MOSFET connected to the MOSFET output to brown out the NES's power supply and crash the CIC.
+</p>
+<ul><li>Appears in <i>Cosmic Spacehead</i><a rel="nofollow" class="external autonumber" href="http://bootgod.dyndns.org:7777/profile.php?id=4588">[1]</a> and <i>Super Adventure Quests</i> <a rel="nofollow" class="external autonumber" href="https://www.jammarcade.net/tag/codemasters/">[2]</a></li>
+<li>Source: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=19808">Krzysiobal</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-071.html">INES Mapper 071</a></li>
+<li><a href="../item/mapper__ines-mapper-232.html">INES Mapper 232</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__camerica-bf909x-pinout.html">≪ 前: Camerica BF909x pinout</a></span><span><a href="../item/hardware__cartridge-board-reference.html">次: Cartridge board reference ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 551 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 551</div>
+</header>
+<h1>NES 2.0 Mapper 551 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_551">NES 2.0 Mapper 551</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-11-04T18:40:39Z（rev 8189）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 551</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 551</b> is a variant of <a href="../item/mapper__ines-mapper-178.html" title="INES Mapper 178">INES Mapper 178</a> used for several Jncota re-releases of RPG games that were originally published by C&amp;E and Supertone:
+</p>
+<ul><li><i>聖火列傳 (Shènghuǒ Lièzhuàn)</i> and its title screen hack <i>侠客传奇 (Xiákè Chuánqí)</i>, originally released for <a href="../item/mapper__ines-mapper-240.html" title="INES Mapper 240">INES Mapper 240</a></li>
+<li><i>荊軻新傳 (Jīngkē Xīnzhuàn)</i> and its title screen hack <i>战国风云 (Zhànguó Fēngyún)</i>, originally released for <a href="../item/mapper__ines-mapper-240.html" title="INES Mapper 240">INES Mapper 240</a></li></ul>
+<p>Compared to <a href="../item/mapper__ines-mapper-178.html" title="INES Mapper 178">INES Mapper 178</a>, mirroring is hard-wired, and the chipset's internal CHR-RAM is not used in favor of CHR-ROM.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB unbanked PRG-RAM</li>
+<li>CPU $8000-$FFFF: 16/32 KiB PRG-ROM bank, switchable</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable CHR-ROM bank</li>
+<li>Nametable mirroring: Hard-wired</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($4800)"><span id="Mode_Register_.28.244800.29"></span>Mode Register ($4800)</h2></div>
+<pre>7654 3210
+---------
+.... .SS.
+      ||
+      ||
+      ||
+      ++-- PRG banking mode
+            0: NROM-256/BNROM (PRG A14=CPU A14)
+            1: UNROM (PRG A14..16=111b if CPU A14=1)
+            2: NROM-128
+            3: UNROM but with bit 0 of "fixed" bank selectable
+               (PRG A15..16=11b if CPU A14=1)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Low_PRG_Bank_Register_($4801)"><span id="Low_PRG_Bank_Register_.28.244801.29"></span>Low PRG Bank Register ($4801)</h2></div>
+<pre>7654 3210
+---------
+.... .LLL
+      +++- PRG A16..A14
+</pre>
+<p>This can be considered an inner bank register for UNROM mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="High_PRG_Bank_Register_($4802)"><span id="High_PRG_Bank_Register_.28.244802.29"></span>High PRG Bank Register ($4802)</h2></div>
+<pre>7654 3210
+---------
+HHHH HHHH
+++++-++++- PRG A24?..A17
+</pre>
+<p>This can be considered an outer bank register for UNROM mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CHR-ROM_Bank_register_($4803)"><span id="CHR-ROM_Bank_register_.28.244803.29"></span>CHR-ROM Bank register ($4803)</h2></div>
+<pre>7654 3210
+---------
+BBBB BBBB
+++++-++++- CHR-ROM A20?..A13
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-178.html">INES Mapper 178</a></li>
+<li><a href="../item/mapper__ines-mapper-240.html">INES Mapper 240</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-550.html">≪ 前: NES 2.0 Mapper 550</a></span><span><a href="../item/mapper__nes-2-0-mapper-553.html">次: NES 2.0 Mapper 553 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

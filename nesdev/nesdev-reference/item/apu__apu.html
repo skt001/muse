@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU</div>
+</header>
+<h1>APU <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU">APU</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-17T15:31:34Z（rev 24458）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU</div>
+<h2>説明</h2>
+<p>The <b>NES APU (audio processing unit)</b> is a <a href="https://en.wikipedia.org/wiki/Programmable_sound_generator" class="extiw" title="wikipedia:Programmable sound generator">programmable sound generator</a> that is integrated inside <a href="../item/cpu__2a03.html" title="2A03">RP2A03 and RP2A07</a>. It provides total 5 individual sound channels.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<dl><dd><i>For a simple subset of APU functionality oriented toward music engine developers rather than emulator developers, see <a href="../item/apu__apu-basics.html" title="APU basics">APU basics</a>.</i></dd></dl>
+<p>The APU includes five channels: two <a href="#Pulse">pulse wave generators</a>, a <a href="#Triangle">triangle wave</a>, <a href="#Noise">noise</a>, and a <a href="#DMC">delta modulation channel</a> for playing DPCM samples.
+</p><p>Each channel has a variable-rate <a class="mw-selflink-fragment" href="#Glossary">timer</a> clocking a waveform generator, and various modulators driven by low-frequency clocks from the <a href="#Frame_Counter">frame counter</a>. The <a href="#DMC">DMC</a> plays samples while the other channels play waveforms. Each sub-unit of a channel generally runs independently and in parallel to other units, and modification of a channel's parameter usually affects only one sub-unit and doesn't take effect until that unit's next internal cycle begins.
+</p><p>The read/write <a href="#">status register</a> allows channels to be enabled and disabled, and their current <a href="#Length_Counter">length counter status</a> to be queried.
+</p><p>The outputs from all the channels are combined using a <a href="#Mixer">non-linear mixing</a> scheme.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Notes">Notes</h3></div>
+<ul><li>This reference describes the <i>abstract</i> operation of the APU and is more suitable for NES software programmers. For accurate APU emulation development, individual channel pages have more details about the operations. Although the <i>exact</i> (logic transistor level) hardware implementation is not necessarily relevant to an emulator, but the <a rel="nofollow" class="external text" href="http://www.qmtpro.com/~nes/chipimages/visual2a03/">Visual 2A03</a> project can be used to determine detailed information about the hardware implementation.</li>
+<li>The <a href="../item/misc__family-computer.html" title="Family Computer">Famicom</a> has an audio return loop on its <a href="../item/hardware__cartridge-connector.html#Pinout_of_60-pin_Famicom_consoles_and_cartridges" title="Cartridge connector">cartridge connector</a> allowing extra audio from individual cartridges. See <a href="https://www.nesdev.org/wiki/Category:Expansion_audio" title="Category:Expansion audio">Expansion audio</a> for details on the audio produced by various <a href="../item/mapper__mapper.html" title="Mapper">mappers</a>.</li>
+<li>For a basic usage guide to the APU, see <a href="../item/apu__apu-basics.html" title="APU basics">APU basics</a>, or <a href="https://www.nesdev.org/wiki/Nerdy_Nights:_APU_overview" title="Nerdy Nights: APU overview">Nerdy Nights: APU overview</a>.</li>
+<li>The APU may have additional diagnostic features if CPU pin 30 is pulled high. See <a href="https://www.nesdev.org/wiki/File:Apu_address.jpg" title="File:Apu address.jpg">diagram by Quietust</a>, <a href="../item/cpu__cpu-test-mode.html" title="CPU Test Mode">CPU Test Mode</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<table class="tabular">
+<tbody><tr>
+<th>Registers</th>
+<th>Channel</th>
+<th>Units
+</th></tr>
+<tr>
+<th>$4000–$4003
+</th>
+<td><a href="#Pulse"><b>Pulse 1</b></a></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a>, <a href="#Length_Counter">Length counter</a>, <a href="#Envelope">Envelope</a>, <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a>
+</td></tr>
+<tr>
+<th>$4004–$4007
+</th>
+<td><a href="#Pulse"><b>Pulse 2</b></a></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a>, <a href="#Length_Counter">Length counter</a>, <a href="#Envelope">Envelope</a>, <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a>
+</td></tr>
+<tr>
+<th>$4008–$400B
+</th>
+<td><a href="#Triangle"><b>Triangle</b></a></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a>, <a href="#Length_Counter">Length counter</a>, <a href="#Linear_Counter">Linear counter</a>
+</td></tr>
+<tr>
+<th>$400C–$400F
+</th>
+<td><a href="#Noise"><b>Noise</b></a></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a>, <a href="#Length_Counter">Length counter</a>, <a href="#Envelope">Envelope</a>, Linear feedback shift register
+</td></tr>
+<tr>
+<th>$4010–$4013
+</th>
+<td><a href="#DMC"><b>DMC</b></a></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a>, <a href="../item/apu__apu-dmc.html#Memory_reader" title="APU DMC">Memory reader</a>, <a href="../item/apu__apu-dmc.html#Memory_reader" title="APU DMC">Sample buffer</a>, <a href="../item/apu__apu-dmc.html#Output_unit" title="APU DMC">Output unit</a>
+</td></tr>
+<tr>
+<th>$4015
+</th>
+<td>All</td>
+<td><a href="#">Channel enable and status</a>
+</td></tr>
+<tr>
+<th>$4017
+</th>
+<td>All</td>
+<td><a href="#Frame_Counter">Frame counter</a>
+</td></tr></tbody></table>
+<p><span id="Pulse"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pulse_($4000–$4007)"><span id="Pulse_.28.244000.E2.80.93.244007.29"></span>Pulse ($4000–$4007)</h3></div>
+<ul><li>See <a href="../item/apu__apu-pulse.html" title="APU Pulse">APU Pulse</a></li></ul>
+<p>These two individual <b>pulse channels</b> produce a variable-width pulse wave, controlled by volume, <a href="#Envelope">envelope</a>, <a href="#Length_Counter">length counter</a>, and <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep units</a>.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$4000 / $4004
+</th>
+<td><tt>DDLC VVVV</tt></td>
+<td>Duty (<b>D</b>), <a href="#Envelope">Envelope</a> loop / <a href="#Length_Counter">Length counter</a> halt (<b>L</b>), Constant volume (<b>C</b>), Volume / <a href="#Envelope">Envelope</a> divider (<b>V</b>)
+</td></tr>
+<tr>
+<th>$4001 / $4005
+</th>
+<td><tt>EPPP NSSS</tt></td>
+<td><a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep unit</a>: Enabled (<b>E</b>), Period (<b>P</b>), Negate (<b>N</b>), Shift (<b>S</b>)
+</td></tr>
+<tr>
+<th>$4002 / $4006
+</th>
+<td><tt>TTTT TTTT</tt></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a> low (<b>T</b>)
+</td></tr>
+<tr>
+<th>$4003 / $4007
+</th>
+<td><tt>LLLL LTTT</tt></td>
+<td><a href="#Length_Counter">Length counter</a> load (<b>L</b>), <a class="mw-selflink-fragment" href="#Glossary">Timer</a> high (<b>T</b>), Restart <a href="#Envelope">envelope</a> and pulse phase.
+</td></tr></tbody></table>
+<ul><li><b>$4000</b>:
+<ul><li><b>D</b>: The width of the pulse is controlled by the duty bits in $4000/$4004
+<ul><li>0: 12.5% <b><code>__^_______^_____</code></b></li>
+<li>1: 25.0% <b><code>__^^______^^____</code></b></li>
+<li>2: 50.0% <b><code>__^^^^____^^^^__</code></b></li>
+<li>3: 75.0% <b><code>^^__^^^^^^__^^^^</code></b></li></ul></li>
+<li><b>L</b>: 0 = One-shot, 1 = Infinite play.
+<ul><li>If 0, the <a href="#Length_Counter">length counter</a> will run and the <a href="#Envelope">envelope</a> will not repeat when it ends. Because <a href="#Length_Counter">length counter</a> runs in parallel with <a href="#Envelope">envelope</a>, the <a href="#Length_Counter">length counter</a> should be loaded with a time longer than the length of the <a href="#Envelope">envelope</a> to prevent it from being cut off early.</li>
+<li>If 1, the <a href="#Length_Counter">length counter</a> will be frozen at its current value, and the <a href="#Envelope">envelope</a> will repeat forever. After reaching 0 in <a href="#Envelope">envelope</a>, it will restart at volume 15 at its next period.</li>
+<li>The <a href="#Length_Counter">length counter</a> and <a href="#Envelope">envelope</a> units are clocked by the <a href="#Frame_Counter">frame counter</a>.</li>
+<li>If the <a href="#Length_Counter">length counter</a>'s current value is 0 the channel will be silenced whether or not this bit is set.</li></ul></li>
+<li><b>C</b>: If <b>C</b> is set the volume will be a constant. The <a href="#Envelope">envelope unit</a> still runs in background but it gets overrided by the current value of <b>V</b>. If <b>C</b> is clear, it uses the output from <a href="#Envelope">envelope</a> instead, starting at volume 15 and lowering to 0 over time.</li>
+<li><b>V</b>: Sets the direct volume if constant, otherwise controls the rate which the <a href="#Envelope">envelope</a> lowers.</li></ul></li>
+<li>The frequency of the pulse channels is a division of the <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">CPU Clock</a> (<i>f<sub>CPU</sub></i>; 1.789773MHz NTSC, 1.662607MHz PAL). The output frequency (<i>f</i>) of the generator can be determined by the 11-bit period value (<i>t</i>) written to $4002–$4003/$4006–$4007. If <i>t</i> &lt; 8, the corresponding pulse channel is silenced.
+<ul><li><i>f</i> = <i>f<sub>CPU</sub></i> ÷ (16 × (<i>t</i> + 1))</li>
+<li><i>t</i> = (<i>f<sub>CPU</sub></i> ÷ (16 × <i>f</i>)) − 1</li></ul></li>
+<li>Writing to $4003/$4007 reloads the <a href="#Length_Counter">length counter</a>, restarts the <a href="#Envelope">envelope</a>, and resets the phase of the pulse generator. Because it resets the phase, music effects like vibrato should only write the low period register to avoid a phase reset click noise. At some pitches, particularly near A440, wide vibrato should normally be avoided (e.g. this flaw is heard throughout the Mega Man 2 ending).</li>
+<li>Registers $4001/$4005 control the <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep unit</a>. Enabling the <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep</a> causes the pitch to constantly rise or fall. When the frequency reaches the end of the generator's range of output, the channel is silenced. See <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">APU Sweep#Muting</a> for details.</li>
+<li>The two pulse channels are combined in a nonlinear mix. See <a href="#Mixer">mixer</a> below.</li></ul>
+<p><span id="Triangle"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Triangle_($4008–$400B)"><span id="Triangle_.28.244008.E2.80.93.24400B.29"></span>Triangle ($4008–$400B)</h3></div>
+<ul><li>See <a href="../item/apu__apu-triangle.html" title="APU Triangle">APU Triangle</a></li></ul>
+<p>The <b>triangle channel</b> produces a quantized triangle wave. It has no volume control, but it has a <a href="#Length_Counter">length counter</a> as well as a higher resolution <a href="#Linear_Counter">linear counter</a> control (called "linear" since it uses the 7-bit value written to $4008 directly instead of a lookup table like the <a href="#Length_Counter">length counter</a>).
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$4008
+</th>
+<td><tt>CRRR RRRR</tt></td>
+<td><a href="#Length_Counter">Length counter</a> halt / <a href="#Linear_Counter">Linear counter</a> control (<b>C</b>), <a href="#Linear_Counter">Linear counter</a> load (<b>R</b>)
+</td></tr>
+<tr>
+<th>$4009
+</th>
+<td><tt>---- ----</tt></td>
+<td>Unused
+</td></tr>
+<tr>
+<th>$400A
+</th>
+<td><tt>TTTT TTTT</tt></td>
+<td><a class="mw-selflink-fragment" href="#Glossary">Timer</a> low (<b>T</b>)
+</td></tr>
+<tr>
+<th>$400B
+</th>
+<td><tt>LLLL LTTT</tt></td>
+<td><a href="#Length_Counter">Length counter</a> load (<b>L</b>), <a class="mw-selflink-fragment" href="#Glossary">Timer</a> high (<b>T</b>), Set <a href="#Linear_Counter">linear counter</a> reload flag
+</td></tr></tbody></table>
+<ul><li>The triangle wave has 32 steps that output a 4-bit value.</li>
+<li><b>C</b>: This bit controls both the <a href="#Length_Counter">length counter</a> and <a href="#Linear_Counter">linear counter</a> at the same time.
+<ul><li>When the bit is set, this will stop the <a href="#Length_Counter">length counter</a> in the same way as for the <a href="#Pulse">pulse</a>/<a href="#Noise">noise</a> channels.</li>
+<li>When the bit is set, it prevents the <a href="#Linear_Counter">linear counter</a>'s internal reload flag from clearing, which effectively halts it if $400B is written after setting <b>C</b>.</li>
+<li>The <a href="#Linear_Counter">linear counter</a> silences the channel after a specified time with a resolution of ≈240Hz (or ≈200Hz in PAL). See <a href="#Frame_Counter">frame counter</a> below.</li>
+<li>Because both the <a href="#Length_Counter">length</a> and <a href="#Linear_Counter">linear</a> counters are be enabled at <i>the same time</i> and can halt the triangle <i>independently</i>, whichever has a longer setting is redundant.</li></ul></li>
+<li><b>R</b>: This reload value will be applied to the <a href="#Linear_Counter">linear counter</a> on the next quarter <a href="#Frame_Counter">frame counter tick</a>, but only if its reload flag is set.
+<ul><li>A write to $400B is needed to raise the reload flag.</li>
+<li>After a <a href="#Frame_Counter">frame counter</a> tick applies the load value <b>R</b>, the reload flag will only be cleared if <b>C</b> is also clear, otherwise it will continually reload (i.e. halt).</li></ul></li>
+<li>The pitch of the triangle channel is one octave below the <a href="#Pulse">pulse channels</a> with an equivalent <a class="mw-selflink-fragment" href="#Glossary">timer</a> value (i.e. use the formula above but divide the resulting frequency by two).</li>
+<li>Silencing the triangle channel merely halts it. It will continue to output its last value rather than 0.</li>
+<li>There is no way to reset the triangle channel's phase.</li></ul>
+<p><span id="Noise"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Noise_($400C–$400F)"><span id="Noise_.28.24400C.E2.80.93.24400F.29"></span>Noise ($400C–$400F)</h3></div>
+<ul><li>See <a href="../item/apu__apu-noise.html" title="APU Noise">APU Noise</a></li></ul>
+<p>The <b>noise channel</b> produces noise with a pseudo-random bit generator.
+It has a volume, <a href="#Envelope">envelope</a>, and <a href="#Length_Counter">length counter</a> like the <a href="#Pulse">pulse channels</a>.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$400C
+</th>
+<td><tt>--LC VVVV</tt></td>
+<td><a href="#Envelope">Envelope</a> loop / <a href="#Length_Counter">Length counter</a> halt (<b>L</b>), Constant volume (<b>C</b>), Volume / <a href="#Envelope">Envelope</a> divider (<b>V</b>)
+</td></tr>
+<tr>
+<th>$400D
+</th>
+<td><tt>---- ----</tt></td>
+<td>Unused
+</td></tr>
+<tr>
+<th>$400E
+</th>
+<td><tt>M--- PPPP</tt></td>
+<td>Periodic noise mode (<b>M</b>), Noise period (<b>P</b>)
+</td></tr>
+<tr>
+<th>$400F
+</th>
+<td><tt>LLLL L---</tt></td>
+<td><a href="#Length_Counter">Length counter</a> load (<b>L</b>)
+</td></tr></tbody></table>
+<ul><li>The frequency of the noise is determined by a 4-bit value in $400E, which loads a period from a lookup table (see <a href="../item/apu__apu-noise.html" title="APU Noise">APU Noise</a>).
+<ul><li>Lower period value generates higher frequency noise and higher period value generates lower frequency noise.</li></ul></li>
+<li>If <b>M</b> is set, the period of the random bit generation is drastically shortened, producing a buzzing tone (e.g. the metallic ding during <i>Solstice</i>'s gameplay). The actual timbre produced depends on whatever bits happen to be in the generator when it is switched to periodic, and is essentially random.</li></ul>
+<p><span id="DMC"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="DMC_($4010–$4013)"><span id="DMC_.28.244010.E2.80.93.244013.29"></span>DMC ($4010–$4013)</h3></div>
+<ul><li>See <a href="../item/apu__apu-dmc.html" title="APU DMC">APU DMC</a></li></ul>
+<p>The <b>delta modulation channel (DMC)</b> provides automatic 1-bit <a href="https://en.wikipedia.org/wiki/Delta_modulation" class="extiw" title="wikipedia:Delta modulation">delta-encoded sample</a> playback unit with its output level also settable manually with dedicated register.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$4010
+</th>
+<td><tt>IL-- RRRR</tt></td>
+<td>DMC sample-end IRQ enable (<b>I</b>), Loop (<b>L</b>), Sample rate (<b>R</b>)
+</td></tr>
+<tr>
+<th>$4011
+</th>
+<td><tt>-DDD DDDD</tt></td>
+<td>Load counter (<b>D</b>)
+</td></tr>
+<tr>
+<th>$4012
+</th>
+<td><tt>AAAA AAAA</tt></td>
+<td>Sample address (<b>A</b>)
+</td></tr>
+<tr>
+<th>$4013
+</th>
+<td><tt>LLLL LLLL</tt></td>
+<td>Sample length (<b>L</b>)
+</td></tr></tbody></table>
+<ul><li>DPCM samples are stored as a stream of 1-bit deltas that control the 7-bit PCM counter that the channel outputs. A bit of 1 will increment the counter, 0 will decrement, and it will clamp rather than overflow if the 7-bit range is exceeded. It reads from the least-significant bit in the byte to the most-significant bit.</li>
+<li>DPCM samples may loop if the loop flag in $4010 is set, and the DMC may be used to generate an <a href="../item/misc__irq.html" title="IRQ">IRQ</a> when the end of the sample is reached if its IRQ flag is set.</li>
+<li>The playback rate is controlled by register $4010 with a 4-bit frequency index value (see <a href="../item/apu__apu-dmc.html" title="APU DMC">APU DMC</a> for frequency lookup tables).</li>
+<li>DPCM samples must begin in the memory range $C000–$FFFF at an address set by register $4012 (address = <code>$C000 + (A * 64)</code>).</li>
+<li>The length of the sample in bytes is set by register $4013 (length = <code>(L * 16) + 1 bytes</code>).</li>
+<li>The playback control itself is done with <a href="#Status">$4015</a> register.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="Other_Uses">Other Uses</h4></div>
+<ul><li>The $4011 register can be used to play raw PCM samples by updating the counter value at a high frequency. Because this requires intensive use of the CPU, when used in games all other gameplay is usually halted to facilitate this.</li>
+<li>Because of the APU's <a href="#Mixer">nonlinear mixing</a>, a high value in the PCM counter reduces the volume of the triangle and noise channels. This is sometimes used to apply limited volume control to the triangle channel (e.g. <i>Super Mario Bros.</i> adjusts the counter between levels to accomplish this).</li>
+<li>The DMC's IRQ can be used as an <a href="../item/misc__irq.html" title="IRQ">IRQ</a>-based timer when the <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> used does not contain one available. See <a href="../item/apu__apu-dmc.html#Usage_of_DMC_for_syncing_to_video" title="APU DMC">APU DMC#Usage of DMC for syncing to video</a>.</li></ul>
+<p><span id="Status"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Master_Control_/_Status_($4015)"><span id="Master_Control_.2F_Status_.28.244015.29"></span>Master Control / Status ($4015)</h3></div>
+<p>The status register is used to enable and disable individual channels, control the <a href="#DMC">DMC</a>, and can
+read the status of <a href="#Length_Counter">length counters</a> and APU interrupts.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>$4015 write
+</th>
+<td><tt>---D NT21</tt></td>
+<td>Control <a href="#DMC">DMC</a> (<b>D</b>), <a href="#Noise">Noise</a> (<b>N</b>), <a href="#Triangle">Triangle</a> (<b>T</b>), And <a href="#Pulse">pulse channels</a> (<b>2</b>/<b>1</b>)
+</td></tr></tbody></table>
+<ul><li>Writing a zero to any of the channel enable bits (NT21) will silence the specified channel by focing the <a href="#Length_Counter">length counter</a> value to 0.</li>
+<li>If the DMC bit is clear, the bytes-remaining counter is set to 0 and the DMC will silence when it empties.</li>
+<li>If the DMC bit is set, the DMC sample will be restarted <i>only if</i> its bytes-remaining counter is 0. If there are bits remaining in the shift register, these will finish playing before the next sample is fetched.</li>
+<li>Writing to this register also clears the DMC sample-end interrupt flag regardless of the written value.</li>
+<li><a href="../item/cpu__cpu-power-up-state.html#APU" title="CPU power up state">Power-up and reset</a> have the effect of writing $00, effeciently <i>silencing all channels</i> at reset.</li></ul>
+<table class="tabular">
+<tbody><tr>
+<th>$4015 read
+</th>
+<td><tt>IF-D NT21</tt></td>
+<td>DMC sample-end IRQ asserted (<b>I</b>), <a href="#Frame_Counter">Frame counter</a> interrupt (<b>F</b>), <a href="#DMC">DMC</a> sample playback active (<b>D</b>), <a href="#Length_Counter">length counter</a> &gt; 0 (<b>N</b>/<b>T</b>/<b>2</b>/<b>1</b>)
+</td></tr></tbody></table>
+<ul><li><b>N</b>/<b>T</b>/<b>2</b>/<b>1</b> will return 1 if the corresponding <a href="#">length counter</a> has not been halted through either expiring or a write of 0 to the corresponding bit. For the <a href="#Triangle">triangle</a> channel, the status of the <a href="#Linear_Counter">linear counter</a> is irrelevant.</li>
+<li><b>D</b> will return 1 if the remaining sample byte is non-zero.</li>
+<li>Reading this register clears the frame counter interrupt flag (but not the DMC interrupt flag).
+<ul><li>If an interrupt flag was set at the same moment of the read, it will read back as 1 but it will <i>not</i> be cleared.</li></ul></li>
+<li>This register is internal to the <a href="../item/cpu__cpu.html" title="CPU">CPU</a> and so the external CPU data bus is disconnected when reading it. Therefore the returned value cannot be seen by the cartridge and so the value does not affect <a href="../item/hardware__open-bus-behavior.html" title="Open bus behavior">open bus</a>.</li>
+<li>Bit 5 is <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a>. Because the external bus is disconnected when reading $4015, the open bus value comes from the last cycle that did not read $4015.</li></ul>
+<p><span id="Frame_Counter"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Frame_Counter_($4017)"><span id="Frame_Counter_.28.244017.29"></span>Frame Counter ($4017)</h3></div>
+<ul><li>See <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">APU Frame Counter</a></li></ul>
+<table class="tabular">
+<tbody><tr>
+<th>$4017
+</th>
+<td><tt>MI-- ----</tt></td>
+<td>Mode (<b>M</b>, 0 = freerun, 1 = external synchronization mode), IRQ inhibit flag (<b>I</b>), Generate all clocks immediately as well if the M bit was written set.
+</td></tr></tbody></table>
+<p>The <b>frame counter</b> provides reliable low frequency clocks (≈60/120/240Hz in NTSC or ≈50/100/200Hz in PAL) to <a href="#Envelope">envelope</a>, <a href="#">sweep</a>, <a href="#Length_Counter">length counter</a> and <a href="#Linear_Counter">linear counter</a> used in <a href="#Pulse">pulse</a>, <a href="#Triangle">triangle</a> and <a href="#Noise">noise</a> channels.
+</p><p>The following diagram illustrates the operation of the two modes, selected by bit 7 of $4017:
+</p>
+<pre>Each ticks occur in ≈240Hz rate (or ≈200Hz in PAL)
+Freerun    Ext. Sync.   Function
+---------  -----------  -----------------------------
+ - - - f    - - - - -    <a href="../item/misc__irq.html" title="IRQ">IRQ</a> (if IRQ inhibit flag is clear)
+ - l - l    - l - - l    <a href="#Length_Counter">Length counter</a> and <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep</a>
+ e e e e    e e e - e    <a href="#Envelope">Envelope</a> and <a href="#Linear_Counter">linear counter</a>
+</pre>
+<p>Despite the name being "Frame counter", the clocks generated have nothing to do with the <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">Vsync signal from the PPU</a> and it counts its counter by its own. The <b>external synchronization mode</b> exists to provide a way to actually synchronize the internal counter (and essentially all the APU hardware envelope units) with the <a href="../item/ppu__ppu-registers.html#Vblank_NMI" title="PPU registers">Vblank NMI</a>.
+</p><p>When the mode is enabled via setting bit 7 in $4017, it takes much longer before the fourth clock arrives than in freerun mode. Or in other words, this gives you about 7000 CPU cycles of time to <i>reset the sequence manually</i> before the counter wraps around by its own. Meaning, you can write to $4017 with the mode bit set in the <a href="../item/programming__nmi.html" title="NMI">Vblank NMI</a> to reliably synchronize the APU hardware envelope sequences with the actual frame timing.
+</p><p>For the <a href="../item/misc__irq.html" title="IRQ">IRQ</a> it generates, this interrupt is to synchronize the software music player program <i>to</i> the frame counter sequence (the opposite from external synchronization mode). When the sequencer mode is set to freerun mode (bit 7 of $4017 clear), it can optionally generate an <a href="../item/misc__irq.html" title="IRQ">interrupt</a> which essentially is generated in every ≈60Hz (≈50Hz in PAL) cycles. Because the interrupt is generated by the frame counter itself, updating the music player here is synchronized with the APU hardware envelopes. Clearing the interrupt flag is done by writing to $4017 with interrupt inhibit flag set, or it can be simply done by just <i>reading</i> <a href="#Status">$4015</a> once.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Length_Counter">Length Counter</h4></div>
+<ul><li>See <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">APU Length Counter</a></li></ul>
+<p>The <a href="#Pulse">pulse</a>, <a href="#Triangle">triangle</a>, and <a href="#Noise">noise</a> channels each have their own <b>length counter</b> unit that can automatically cut the channel in specified duration. It is clocked at ≈120Hz (≈100Hz in PAL) speed by the <a href="#Frame_Counter">frame counter</a>, and counts down to zero if counting is enabled. When the counter reaches zero, the channel is silenced. It can be loaded by writing a 5-bit value to the appropriate channel's length counter register, which will load an actual counter value from a lookup table.
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th data-sort-type="number">Length counter index<br><a href="#Pulse">$4003</a>/<a href="#Pulse">$4007</a>/<a href="#Noise">$400F</a> bit 3-7</th>
+<th data-sort-type="number">Number of ≈120Hz (≈100Hz in PAL)<br>ticks until silencing the channel)
+</th></tr>
+<tr>
+<td><span data-sort-value="0">$00</span></td>
+<td>10
+</td></tr>
+<tr>
+<td><span data-sort-value="1">$01</span></td>
+<td>254
+</td></tr>
+<tr>
+<td><span data-sort-value="2">$02</span></td>
+<td>20
+</td></tr>
+<tr>
+<td><span data-sort-value="3">$03</span></td>
+<td>2
+</td></tr>
+<tr>
+<td><span data-sort-value="4">$04</span></td>
+<td>40
+</td></tr>
+<tr>
+<td><span data-sort-value="5">$05</span></td>
+<td>4
+</td></tr>
+<tr>
+<td><span data-sort-value="6">$06</span></td>
+<td>80
+</td></tr>
+<tr>
+<td><span data-sort-value="7">$07</span></td>
+<td>6
+</td></tr>
+<tr>
+<td><span data-sort-value="8">$08</span></td>
+<td>160
+</td></tr>
+<tr>
+<td><span data-sort-value="9">$09</span></td>
+<td>8
+</td></tr>
+<tr>
+<td><span data-sort-value="10">$0A</span></td>
+<td>60
+</td></tr>
+<tr>
+<td><span data-sort-value="11">$0B</span></td>
+<td>10
+</td></tr>
+<tr>
+<td><span data-sort-value="12">$0C</span></td>
+<td>14
+</td></tr>
+<tr>
+<td><span data-sort-value="13">$0D</span></td>
+<td>12
+</td></tr>
+<tr>
+<td><span data-sort-value="14">$0E</span></td>
+<td>26
+</td></tr>
+<tr>
+<td><span data-sort-value="15">$0F</span></td>
+<td>14
+</td></tr>
+<tr>
+<td><span data-sort-value="16">$10</span></td>
+<td>12
+</td></tr>
+<tr>
+<td><span data-sort-value="17">$11</span></td>
+<td>16
+</td></tr>
+<tr>
+<td><span data-sort-value="18">$12</span></td>
+<td>24
+</td></tr>
+<tr>
+<td><span data-sort-value="19">$13</span></td>
+<td>18
+</td></tr>
+<tr>
+<td><span data-sort-value="20">$14</span></td>
+<td>48
+</td></tr>
+<tr>
+<td><span data-sort-value="21">$15</span></td>
+<td>20
+</td></tr>
+<tr>
+<td><span data-sort-value="22">$16</span></td>
+<td>96
+</td></tr>
+<tr>
+<td><span data-sort-value="23">$17</span></td>
+<td>22
+</td></tr>
+<tr>
+<td><span data-sort-value="24">$18</span></td>
+<td>192
+</td></tr>
+<tr>
+<td><span data-sort-value="25">$19</span></td>
+<td>24
+</td></tr>
+<tr>
+<td><span data-sort-value="26">$1A</span></td>
+<td>72
+</td></tr>
+<tr>
+<td><span data-sort-value="27">$1B</span></td>
+<td>26
+</td></tr>
+<tr>
+<td><span data-sort-value="28">$1C</span></td>
+<td>16
+</td></tr>
+<tr>
+<td><span data-sort-value="29">$1D</span></td>
+<td>28
+</td></tr>
+<tr>
+<td><span data-sort-value="30">$1E</span></td>
+<td>32
+</td></tr>
+<tr>
+<td><span data-sort-value="31">$1F</span></td>
+<td>30
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading4"><h4 id="Envelope">Envelope</h4></div>
+<ul><li>See <a href="../item/apu__apu-envelope.html" title="APU Envelope">APU Envelope</a></li></ul>
+<p>The <a href="#Pulse">pulse channels</a> and <a href="#Noise">noise</a> also contain <b>envelope generator</b>, which can automatically decrement the volume as the clock from <a href="#Frame_Counter">frame counter</a> is fed. Additionally, the decay sequence can be looped via flag.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Linear_Counter">Linear Counter</h4></div>
+<ul><li>See <a href="../item/apu__apu-triangle.html#Linear_counter_control_($4008,_write)" title="APU Triangle">APU Triangle#Linear counter control ($4008, write)</a></li></ul>
+<p>The <a href="#Triangle">triangle</a> channel additionally contains a <b>linear counter</b> unit which is clocked four times per <a href="#Frame_Counter">frame counter</a> sequence (like the <a href="#Envelope">envelope</a> of the other channels). It functions independently of the <a href="#Length_Counter">length counter</a>, and will also silence the <a href="#Triangle">triangle</a> when it reaches zero.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Conditions_for_channel_output">Conditions for channel output</h2></div>
+<p>The <a href="#Pulse">pulse</a>, <a href="#Triangle">triangle</a> and <a href="#Noise">noise</a> channels will play their corresponding waveforms (at either a constant volume or at a volume controlled by an <a href="#Envelope">envelope</a> if available) only when (and in the model given here, <i>precisely</i> when) their <a href="#Length_Counter">length counters</a> are all non-zero (this includes the <a href="#Linear_Counter">linear counter</a> for the <a href="#Triangle">triangle</a> channel). There are two exceptions for the <a href="#Pulse">pulse channels</a>, which can also be silenced either by having a frequency above a certain threshold, or by a <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep</a> towards lower frequencies (longer periods) reaching the end of the range.
+</p><p>The <a href="#DMC">DMC</a> channel always outputs the current value of its counter, regardless of the status of the <a href="#Status">DMC enable bit</a> and whether the sample playback is going or not; the enable bit only controls automatic playback of delta-encoded samples (which is done through counter updates).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mixer">Mixer</h2></div>
+<ul><li>See <a href="../item/apu__apu-mixer.html" title="APU Mixer">APU Mixer</a></li></ul>
+<p>The APU audio output signal comes from two separate components. The <a href="#Pulse">pulse channels</a> are output on one pin, and the <a href="#Triangle">triangle</a>/<a href="#Noise">noise</a>/<a href="#DMC">DMC</a> are output on another, after which they are combined. Each of these channels has its own nonlinear DAC.
+</p><p>After combining the two output signals, the final signal may go through a lowpass and highpass filter. For instance, RF demodulation in televisions usually results in a strong lowpass. The NES' RCA output circuitry has a more mild lowpass filter.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Glossary">Glossary</h2></div>
+<ul><li>All <a class="mw-selflink selflink">APU</a> channels have some form of frequency control. The term <b>frequency</b> is used where larger register value(s) correspond with higher frequencies, and the term <b>period</b> is used where smaller register value(s) correspond with higher frequencies.</li>
+<li>In the block diagrams, a <b>gate</b> takes the input on the left and outputs it on the right, unless the control input on top tells the gate to ignore the input and always output 0.</li>
+<li>Some <a class="mw-selflink selflink">APU</a> units use one or more of the following building blocks:
+<ul><li>A <b>divider</b> outputs a clock periodically. It contains a period reload value, P, and a counter, that starts at P. When the divider is clocked, if the counter is currently 0, it is reloaded with P and generates an output clock, otherwise the counter is decremented. In other words, the divider's period is P + 1.</li>
+<li>A divider can also be forced to reload its counter immediately (counter = P), but this <i>does not</i> output a clock. Similarly, changing a divider's period reload value <i>does not</i> affect the counter. Some counters offer no way to force a reload, but <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=186129#p186129">setting P to 0</a> at least synchronizes it to a known state once the current count expires.</li>
+<li>A divider may be implemented as a down counter (5, 4, 3, …) or as a <a href="https://en.wikipedia.org/wiki/linear_feedback_shift_register" class="extiw" title="wikipedia:linear feedback shift register">linear feedback shift register</a> (LFSR). The dividers in the <a href="#Pulse">pulse</a> and <a href="#Triangle">triangle</a> channels are linear down-counters. The dividers for <a href="#Noise">noise</a>, <a href="#DMC">DMC</a>, and the <a href="#Frame_Counter">frame counter</a> are implemented as LFSRs to save gates compared to the equivalent down counter.</li>
+<li>A <b>sequencer</b> continuously loops over a sequence of values or events. When clocked, the next item in the sequence is generated. In this APU documentation, clocking a sequencer usually means either advancing to the next step in a waveform, or the event sequence of the <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">frame counter</a> device.</li>
+<li>A <b>timer</b> is used in each of the five channels to control the sound frequency. It contains a divider which is clocked by the <a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">CPU clock</a>. The <a href="#Triangle">triangle</a>'s timer is clocked on every CPU cycle, but the <a href="#Pulse">pulse</a>, <a href="#Noise">noise</a>, and <a href="#DMC">DMC</a> timers are clocked only on every second CPU cycle and thus produce only even periods.</li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/apu_ref.txt">Blargg's NES APU Reference</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/2A03%20technical%20reference.txt">Brad Taylor's 2A03 Technical Reference</a></li></ul>
+<p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a class="mw-selflink selflink">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/cpu__2a03.html">2A03</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/misc__family-computer.html">Family Computer</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/cpu__cpu-test-mode.html">CPU Test Mode</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html">CPU power up state</a></li>
+<li><a href="../item/cpu__cpu.html">CPU</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__4017.html">≪ 前: $4017</a></span><span><a href="../item/apu__apu-dmc.html">次: APU DMC ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

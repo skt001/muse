@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guides in this repository | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/device.html">デバイスの自己記述</a> ／ Guides in this repository</div>
+</header>
+<h1>Guides in this repository <span class="tag">[デバイスの自己記述]</span></h1>
+<div class="meta"><strong>分類:</strong> デバイスの自己記述<br>
+<strong>出典ファイル:</strong> <code>protocols/DEVICE.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Guides in this repository</div>
+<h2>説明</h2>
+<p>The guides committed here (<code>esp32/main/guide.md</code>, <code>esp32/devices/guides/</code> and <code>linux/src/musegadget/data/guide.md</code>) ship in every gadget built from this SDK, so they follow stricter rules:</p>
+<ul><li>Generic to the board: true for anyone who owns that hardware. Nothing from someone's own setup: no home, rooms, people, routines, schedules, names, accounts or other devices.</li><li>A board gets its own guide only when a shared one is wrong about it, checked on the hardware, and the pull request says so.</li><li>Content: what the device is and what it can do, what it shows, its controls, how to recover it, its limits, and "if it lists <code>device.discover</code>, ..." rules a command's description can't carry. No setup or pairing steps.</li><li>What the device is for, in terms true for every owner, is fine. Nothing from someone's own setup, and no behavior instructions beyond how to use the device, links, code blocks, HTML or marketing.</li><li>At most 2048 bytes.</li><li>Every change gets a maintainer review.</li></ul>
+<p>CI checks the mechanical rules for these files: no links, HTML (other than the leading license comment), code blocks or control characters, one top-level heading on the first line, and the size.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/device.html">分類ページ: デバイスの自己記述</a></li>
+<li><a href="../item/device__top.html">How a gadget describes itself to Muse</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__identity-in-link-register.html">Identity in link.register</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__device-guide.html">device.guide</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__validation-and-compatibility.html">Validation and compatibility</a> <span class="count">(protocols/DEVICE.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/device__device-guide.html">≪ 前: device.guide</a></span><span><a href="../item/device__validation-and-compatibility.html">次: Validation and compatibility ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

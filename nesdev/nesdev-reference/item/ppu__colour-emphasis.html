@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour emphasis | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ Colour emphasis</div>
+</header>
+<h1>Colour emphasis <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Colour_emphasis">Colour emphasis</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-11-03T00:20:48Z（rev 23220）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Colour emphasis</div>
+<h2>説明</h2>
+<p>Colour emphasis on the NES is accomplished via bits 5, 6, and 7 of <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a>, for red, green, and blue respectively.  These bits enable/disable an "emphasis" or "tint" effect visually on screen.
+</p>
+<ul><li>Bit 5 emphasizes red on the NTSC PPU, and green on the PAL &amp; Dendy PPUs.</li>
+<li>Bit 6 emphasizes green on the NTSC PPU, and red on the PAL &amp; Dendy PPUs.</li>
+<li>Bit 7 emphasizes blue on the NTSC, PAL, &amp; Dendy PPUs.</li>
+<li>Each bit emphasizes 1 color while darkening the other two. Setting all three emphasis bits will darken colors $00-$0D, $10-$1D, $20-$2D, and $30-$3D (see <a href="../item/ppu__ppu-palettes.html" title="PPU palettes">PPU palettes</a>). Note that $1D black is affected by color emphasis, but $0F black is not.</li>
+<li>The emphasis bits are applied independently of greyscale (bit 0 of <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUMASK">PPUMASK</a>), so they will still tint the color of the grey image.</li></ul>
+<p>On Dendy and PAL PPUs, the purpose of bits 5 and 6 are reversed (red for green, and green for red).<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p><p>See <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a> for a description of how bits 5-7 work on NTSC and PAL PPUs.
+</p><p>The <a href="../item/ppu__ppu-palettes.html#2C03_and_2C05" title="PPU palettes">RGB PPU</a> used by the <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a>, PlayChoice-10, and some other systems treat the emphasis bits differently. Instead of darkening other RGB components, it forces one component to maximum brightness. <a href="../item/misc__colour-emphasis-games.html" title="Colour-emphasis games">A few games</a>, which set all three tint bits to darken all colors, are unplayable on these PPUs because they instead turn the entire screen white.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a></li>
+<li><a href="../item/ppu__ppu-palettes.html" title="PPU palettes">PPU palettes</a></li>
+<li><a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a></li>
+<li><a href="../item/misc__colour-emphasis-games.html" title="Colour-emphasis games">Colour-emphasis games</a></li>
+<li><a href="../item/misc__color-0d-games.html" title="Color $0D games">Color $0D games</a></li>
+<li><a href="https://www.nesdev.org/wiki/Talk:Myths#All_three_color_emphasis_bits_with_color_0D" title="Talk:Myths">Talk:Myths#All_three_color_emphasis_bits_with_color_0D</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">PAL PPU swaps green and red emphasis bits: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=131889#p13188">http://forums.nesdev.org/viewtopic.php?p=131889#p13188</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text">Dendy PPU swaps green and red emphasis bits: <a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=155513#p155513">http://forums.nesdev.org/viewtopic.php?p=155513#p155513</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/misc__ntsc-video.html">NTSC video</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+<li><a href="../item/misc__colour-emphasis-games.html">Colour-emphasis games</a></li>
+<li><a href="../item/misc__color-0d-games.html">Color $0D games</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__mirroring.html">次: Mirroring ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

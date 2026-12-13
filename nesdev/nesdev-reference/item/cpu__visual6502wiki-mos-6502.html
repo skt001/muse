@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/MOS 6502 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/MOS 6502</div>
+</header>
+<h1>Visual6502wiki/MOS 6502 <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/MOS_6502">Visual6502wiki/MOS 6502</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-10T07:55:38Z（rev 19133）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/MOS 6502</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="MOS_6502_family">MOS 6502 family</h2></div>
+<p>We have <a href="../item/cpu__visual6502wiki-photos-of-mos-6502d.html" title="Visual6502wiki/Photos of MOS 6502D">photographs of the metal and lower layers</a>, the polygons captured, the circuit extracted and we have published <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim">a javascript simulator</a>.  There is an <a rel="nofollow" class="external text" href="https://github.com/pmonta/FPGA-netlist-tools">FPGA project</a> to implement the simulation in hardware. We have (as yet) unpublished simulators in python and C.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Our_Analysis">Our Analysis</h2></div>
+<p>Here are some relatively raw materials we've collected:
+</p>
+<ul><li>Comparative photos of the <a href="../item/cpu__visual6502wiki-6502-stack-register-high-bits.html" title="Visual6502wiki/6502 Stack Register High Bits">Stack Register</a> in 6502 and 6507</li>
+<li>The <a href="../item/cpu__visual6502wiki-6507-decode-rom.html" title="Visual6502wiki/6507 Decode ROM">Decode ROM</a> (describing the Atari 6507, not exactly the same as the NMOS 6502 used in the <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim">visual6502 simulator</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-all-256-opcodes.html" title="Visual6502wiki/6502 all 256 Opcodes">All 256 6502 opcodes</a> named and tabulated</li></ul>
+<p>And here is some more interpretive material from our explorations:
+</p>
+<ul><li>Collected <a href="../item/cpu__visual6502wiki-6502observations.html" title="Visual6502wiki/6502Observations">observations</a> of 6502 layout and behaviour.</li>
+<li>The 6502 <a href="../item/cpu__visual6502wiki-6502-datapath.html" title="Visual6502wiki/6502 datapath">datapath timing</a></li>
+<li>The <a href="../item/cpu__visual6502wiki-6502-unsupported-opcodes.html" title="Visual6502wiki/6502 Unsupported Opcodes">unsupported opcodes</a>
+<ul><li>a detailed explanation of the <a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html" title="Visual6502wiki/6502 Opcode 8B (XAA, ANE)">XAA opcode</a> behaviour</li></ul></li>
+<li><a href="../item/cpu__visual6502wiki-6502-simulating-in-real-time-on-an-fpga.html" title="Visual6502wiki/6502 - simulating in real time on an FPGA">Implementing a realtime netlist simulation</a> in historical systems using an FPGA</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="6502_additional_information">6502 additional information</h2></div>
+<p>See also the <a rel="nofollow" class="external text" href="http://visual6502.org/links.html">links</a> page on the main site.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Primary_Sources">Primary Sources</h3></div>
+<ul><li><a href="../item/cpu__visual6502wiki-photos-of-mos-6502d.html" title="Visual6502wiki/Photos of MOS 6502D">Visual6502wiki/Photos of MOS 6502D</a> (also see our <a rel="nofollow" class="external text" href="http://visual6502.org/images/6502/index.html">website</a>)</li>
+<li><a href="../item/cpu__visual6502wiki-atari-s-6507-schematics.html" title="Visual6502wiki/Atari&#x27;s 6507 Schematics">Visual6502wiki/Atari's 6507 Schematics</a></li>
+<li><a href="../item/cpu__visual6502wiki-photos-of-r6502.html" title="Visual6502wiki/Photos of R6502">Visual6502wiki/Photos of R6502</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Secondary_Sources">Secondary Sources</h3></div>
+<ul><li><a href="../item/cpu__visual6502wiki-hanson-s-block-diagram.html" title="Visual6502wiki/Hanson&#x27;s Block Diagram">Visual6502wiki/Hanson's Block Diagram</a></li>
+<li><a href="../item/cpu__visual6502wiki-balazs-schematic-and-documents.html" title="Visual6502wiki/Balazs&#x27; schematic and documents">Visual6502wiki/Balazs' schematic and documents</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Previous_Analysis">Previous Analysis</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="http://impulzus.sch.bme.hu/6502/letolt.php3">Beregnyei Balazs: 6502 Reverse Engineering</a> (<a rel="nofollow" class="external text" href="http://www.downloads.reactivemicro.com/Public/Electronics/Reverse%20Engineering/">translation</a>)</li>
+<li><a rel="nofollow" class="external text" href="http://anyplatform.net/media/guides/cpus/65xx%20Processor%20Data.txt">Mark Ormston: 65xx Processor Data (version 0.2b)</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.textfiles.com/apple/6502.bugs.txt">Ivo van Poorten: 6502 Bugs List</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.llx.com/~nparker/a2/opcodes.html">Neil Parker: The 6502/65C02/65C816 Instruction Set Decoded</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.oxyron.de/html/opcodes02.html">Graham: 6502/6510/8500/8502 Opcode matrix</a></li>
+<li><a rel="nofollow" class="external text" href="http://members.chello.nl/taf.offenga/illopc31.txt">Freddy Offenga: 6502 Undocumented Opcodes</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.zimmers.net/anonftp/pub/cbm/documents/chipdata/6502-NMOS.extra.opcodes">Adam Vardy: Extra Instructions Of The 65XX Series CPU</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-photos-of-mos-6502d.html">Visual6502wiki/Photos of MOS 6502D</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-stack-register-high-bits.html">Visual6502wiki/6502 Stack Register High Bits</a></li>
+<li><a href="../item/cpu__visual6502wiki-6507-decode-rom.html">Visual6502wiki/6507 Decode ROM</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-all-256-opcodes.html">Visual6502wiki/6502 all 256 Opcodes</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502observations.html">Visual6502wiki/6502Observations</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-datapath.html">Visual6502wiki/6502 datapath</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-unsupported-opcodes.html">Visual6502wiki/6502 Unsupported Opcodes</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html">Visual6502wiki/6502 Opcode 8B (XAA, ANE)</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-simulating-in-real-time-on-an-fpga.html">Visual6502wiki/6502 - simulating in real time on an FPGA</a></li>
+<li><a href="../item/cpu__visual6502wiki-atari-s-6507-schematics.html">Visual6502wiki/Atari's 6507 Schematics</a></li>
+<li><a href="../item/cpu__visual6502wiki-photos-of-r6502.html">Visual6502wiki/Photos of R6502</a></li>
+<li><a href="../item/cpu__visual6502wiki-hanson-s-block-diagram.html">Visual6502wiki/Hanson's Block Diagram</a></li>
+<li><a href="../item/cpu__visual6502wiki-balazs-schematic-and-documents.html">Visual6502wiki/Balazs' schematic and documents</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-jssimuserhelp.html">≪ 前: Visual6502wiki/JssimUserHelp</a></span><span><a href="../item/cpu__visual6502wiki-motorola-6800.html">次: Visual6502wiki/Motorola 6800 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

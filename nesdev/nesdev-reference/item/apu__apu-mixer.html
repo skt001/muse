@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Mixer | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Mixer</div>
+</header>
+<h1>APU Mixer <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Mixer">APU Mixer</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-27T01:14:43Z（rev 24528）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Mixer</div>
+<h2>説明</h2>
+<p>The <a href="../item/apu__apu.html" title="APU">NES APU</a> mixer takes the channel outputs and converts them to an analog audio signal. Each channel has its own internal digital-to-analog convertor (DAC), implemented in a way that causes non-linearity and interaction between channels, so calculation of the resulting amplitude is somewhat involved. In particular, games such as <i>Super Mario Bros.</i> and <i>StarTropics</i> use the DMC level ($4011) as a crude volume control for the triangle and noise channels.
+</p><p>The following formula<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> calculates the approximate audio output level within the range of 0.0 to 1.0. It is the sum of two sub-groupings of the channels:
+</p>
+<pre>output = pulse_out + tnd_out
+
+                            95.88
+pulse_out = ------------------------------------
+             (8128 / (pulse1 + pulse2)) + 100
+
+                                       159.79
+tnd_out = -------------------------------------------------------------
+                                    1
+           ----------------------------------------------------- + 100
+            (triangle / 8227) + (noise / 12241) + (dmc / 22638)
+</pre>
+<p>The values for <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse1</a>, <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse2</a>, <a href="../item/apu__apu-triangle.html" title="APU Triangle">triangle</a>, <a href="../item/apu__apu-noise.html" title="APU Noise">noise</a>, and <a href="../item/apu__apu-dmc.html" title="APU DMC">dmc</a> are the output values for the corresponding channel. The dmc value ranges from 0 to 127 and the others range from 0 to 15. When the values for one of the groups are all zero, the result for that group should be treated as zero rather than undefined due to the division by 0 that otherwise results.
+</p><p>Faster but less accurate approximations are also possible: using an efficient <a href="#Lookup_Table">lookup table</a>, or even rougher with a <a href="#Linear_Approximation">linear formula</a>.
+</p><p>The NES hardware follows the DACs with a <a rel="nofollow" class="external text" href="https://archive.nesdev.org/NESAudio.gif">surprisingly involved circuit</a> that adds several low-pass and high-pass filters:
+</p>
+<ul><li>A first-order high-pass filter at 90 Hz</li>
+<li>A first-order low-pass filter at 14 kHz</li>
+<li>A second-order low-pass comfortably above the audible range and thus not needed for emulation</li></ul>
+<p>See also:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=44255#p44255">blargg's data and analysis, and lidnariq's matching analog components to filters</a></li></ul>
+<p>The Famicom hardware instead ONLY specifies a first-order high-pass filter at 37 Hz, followed by the unknown (and varying) properties of the RF modulator and demodulator.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Emulation">Emulation</h2></div>
+<p>The <a class="mw-selflink selflink">NES APU Mixer</a> can be efficiently emulated using a lookup table or a less-accurate linear approximation.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Lookup_Table">Lookup Table</h3></div>
+<p>The APU mixer formulas can be efficiently implemented using two lookup tables: a 31-entry table for the two <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse channels</a> and a 203-entry table for the remaining channels (due to the approximation of tnd_out, the numerators are adjusted slightly to preserve the normalized output range).
+</p>
+<pre>    output = pulse_out + tnd_out
+
+    pulse_table [n] = 95.52 / (8128.0 / n + 100)
+
+    pulse_out = pulse_table [pulse1 + pulse2]
+</pre>
+<p>The tnd_out table is approximated (within 4%) by using a base unit close to the <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC's</a> DAC.
+</p>
+<pre>    tnd_table [n] = 163.67 / (24329.0 / n + 100)
+
+    tnd_out = tnd_table [3 * triangle + 2 * noise + dmc]
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Linear_Approximation">Linear Approximation</h3></div>
+<p>A linear approximation can also be used, which results in slightly louder DMC samples, but otherwise fairly accurate operation since the wave channels use a small portion of the transfer curve. The overall volume will be reduced due to the headroom required by the DMC approximation.
+</p>
+<pre>    output = pulse_out + tnd_out
+    
+    pulse_out = 0.00752 * (pulse1 + pulse2)
+    
+    tnd_out = 0.00851 * triangle + 0.00494 * noise + 0.00335 * dmc
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.nesdev.org/apu_ref.txt">apu_ref.txt</a> by blargg</span>
+</li>
+</ol></div>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a class="mw-selflink selflink">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-length-counter.html">≪ 前: APU Length Counter</a></span><span><a href="../item/apu__apu-noise.html">次: APU Noise ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

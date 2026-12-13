@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PT8154 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ PT8154 pinout</div>
+</header>
+<h1>PT8154 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PT8154_pinout">PT8154 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-02T12:07:22Z（rev 22676）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PT8154 pinout</div>
+<h2>説明</h2>
+<p>PT8154, used on one version of <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">iNES Mapper 189</a>, 0.6" DIP-28. MMC3 clone without IRQ, PRG RAM, or PRG banking. Pin order matches MMC3.
+</p>
+<pre>             .--\/--.
+  CHR A10 &lt;- |01  28| -- VCC
+  PPU A12 -&gt; |02  27| -&gt; CHR A16
+  PPU A11 -&gt; |03  26| -&gt; CHR A11
+  PPU A10 -&gt; |04  25| &lt;- CPU D3
+  CHR A13 &lt;- |05  24| &lt;- CPU D2
+  CHR A14 &lt;- |06  23| &lt;- CPU D4
+  CHR A12 &lt;- |07  22| &lt;- CPU D1
+CIRAM A10 &lt;- |08  21| &lt;- CPU D5
+  CHR A15 &lt;- |09  20| &lt;- CPU D0
+  /ROMSEL -&gt; |10  19| &lt;- CPU D6
+      R/W -&gt; |11  18| &lt;- CPU A0
+  CPU A14 -&gt; |12  17| &lt;- CPU D7
+      GND -- |13  16| &lt;- M2
+  CPU A13 -&gt; |14  15| -&gt; PRG /CE
+             '------'
+             PT8154
+</pre>
+<p>Source: <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=20419&amp;p=252538#p252538">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-189.html">INES Mapper 189</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__prg-ram-circuit.html">≪ 前: PRG RAM circuit</a></span><span><a href="../item/hardware__pt8159-pinout.html">次: PT8159 Pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taito TC0350 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Taito TC0350 pinout</div>
+</header>
+<h1>Taito TC0350 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Taito_TC0350_pinout">Taito TC0350 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-09-15T01:31:54Z（rev 11666）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Taito TC0350 pinout</div>
+<h2>説明</h2>
+<p>Taito TC0350: 0.6" 48-pin PDIP (Canonically <a href="../item/mapper__ines-mapper-033.html" title="INES Mapper 033">iNES Mapper 033</a>)
+</p>
+<pre>           .--\/--.
+    GND -- |01  48| -- VCC
+?PRG A18?? |02  47| &lt;- M2
+PRG A16 &lt;- |03  46| -&gt; PRG A14
+?PRG A17?? |04  45| -&gt; PRG A13
+PRG A15 &lt;- |05  44| -&gt; PRG /CE
+CPU A13 -&gt; |06  43| &lt;- D7
+CPU A14 -&gt; |07  42| &lt;- D6
+ CPU A1 -&gt; |08  41| &lt;- D5
+ CPU A0 -&gt; |09  40| &lt;- D4
+     D0 -&gt; |10  39| &lt;- D3
+     D1 -&gt; |11  38| ?&gt; ?CHR A18?
+     D2 -&gt; |12  37| -&gt; CHR A17
+/ROMSEL -&gt; |13  36| -&gt; CHR A14
+CPU R/W -&gt; |14  35| -&gt; CHR A13
+   /IRQ &lt;- |15  34| &lt;- PPU A8
+PPU /RD -&gt; |16  33| &lt;- PPU A9
+CHR A16 &lt;- |17  32| &lt;- PPU A10
+CHR A15 &lt;- |18  31| -&gt; CHR A11
+CHR A12 &lt;- |19  30| &lt;- PPU A11
+ PPU A7 -&gt; |20  29| -&gt; CHR A10/CIRAM A10
+ PPU A6 -&gt; |21  28| &lt;- PPU A12
+ PPU A5 -&gt; |22  27| -&gt; CHR /OE
+ PPU A4 -&gt; |23  26| &lt;- PPU A13
+    GND -- |24  25| -- VCC
+           .------.
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__ines-mapper-033.html">INES Mapper 033</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__taito-tc0190-pinout.html">≪ 前: Taito TC0190 pinout</a></span><span><a href="../item/hardware__taito-tc0690-pinout.html">次: Taito TC0690 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

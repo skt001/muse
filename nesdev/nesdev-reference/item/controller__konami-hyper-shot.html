@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konami Hyper Shot | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Konami Hyper Shot</div>
+</header>
+<h1>Konami Hyper Shot <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Konami_Hyper_Shot">Konami Hyper Shot</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-23T01:11:11Z（rev 24493）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Konami Hyper Shot</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Konami Hyper Shot</a> is a pair of 2-button controllers released by Konami.
+It is required by the following games, both released in 1985:
+</p>
+<ul><li><i>Hyper Olympic</i></li>
+<li><i>Hyper Sports</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware_interface">Hardware interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xEFx
+      ||
+      |+- 0=Enable Player 1 Buttons
+      +-- 0=Enable Player 2 Buttons
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxD CBAx
+   | |||
+   | ||+-- Player 1 Run
+   | |+--- Player 1 Jump
+   | +---- Player 2 Run
+   +------ Player 2 Jump
+</pre>
+<p>The Run button is on the side of the controller closer to the cord. The Jump/Run bits for a player will always be 0 if the corresponding enable bit in $4016 is set.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Trivia">Trivia</h2></div>
+<p>The Joyball controller released by HAL Laboratory provides support for the Konami Hyper Shot by setting the turbo switch to the middle position (i.e. between the &gt; and &gt;&gt; symbols).<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> In this mode, the B button is treated as player 1 jump and the A button as player 1 run with 20Hz turbo.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://youtu.be/6PSbI03aGKc">video of outside, teardown, and game play</a></li>
+<li><a rel="nofollow" class="external text" href="https://segaretro.org/HyperShot">SG-1000 version</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://youtu.be/97x70Pf8znU">YouTube video</a>: Investigation of the Joyball's turbo switch (Japanese, 33 minutes)</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__jissen-mahjong-controller.html">≪ 前: Jissen Mahjong controller</a></span><span><a href="../item/controller__macro-winners-mouse.html">次: Macro Winners Mouse ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

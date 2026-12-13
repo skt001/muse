@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UM6558 and UM6559 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ UM6558 and UM6559 pinout</div>
+</header>
+<h1>UM6558 and UM6559 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UM6558_and_UM6559_pinout">UM6558 and UM6559 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-03-22T18:20:20Z（rev 12111）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UM6558 and UM6559 pinout</div>
+<h2>説明</h2>
+<p>UM6558 is PPU with additional 8 pins (CD0..CD7) that are used to output currently rendered pixel color.
+</p>
+<pre>            .--\/--.
+     R/W -&gt; |01  48| -- +5V
+  CPU D0 &lt;&gt; |02  47| -&gt; ALE
+  CPU D1 &lt;&gt; |03  46| &lt;&gt; PPU AD0
+  CPU D2 &lt;&gt; |04  45| &lt;&gt; PPU AD1
+  CPU D3 &lt;&gt; |05  44| &lt;&gt; PPU AD2
+  CPU D4 &lt;&gt; |06  43| &lt;&gt; PPU AD3
+  CPU D5 &lt;&gt; |07  42| &lt;&gt; PPU AD4
+  CPU D6 &lt;&gt; |08  41| &lt;&gt; PPU AD5
+  CPU D7 &lt;&gt; |09  40| &lt;&gt; PPU AD6
+*    /CS -&gt; |10  39| &lt;&gt; PPU AD7
+* CPU A2 -&gt; |11  38| -&gt; PPU A8
+* CPU A1 -&gt; |12  37| -&gt; PPU A9
+* CPU A0 -&gt; |13  36| -&gt; PPU A10
+     GND ?? |14  35| -&gt; PPU A11
+     GND ?? |15  34| -&gt; PPU A12
+     GND ?? |16  33| -&gt; PPU A13
+     GND ?? |17  32| -&gt; /RD
+*    VCC ?? |18  31| -&gt; /WR
+*    CLK -&gt; |19  30| -&gt; CD0   *
+*   /INT &lt;- |20  29| -&gt; CD1   *
+*   /RST -&gt; |21  28| -&gt; CD2   *
+*    CD7 &lt;- |22  27| -&gt; CD3   *
+*    CD6 &lt;- |23  26| -&gt; CD4   *
+*    GND -- |24  25| -&gt; CD5   *
+            '------'
+</pre>
+<ul><li>=  difference with respect to the common 40-pin PPU pinout</li></ul>
+<p>UM6559 is DAC that is capable of generating RED/GREEN/BLUE/SYNC/CHROMA/LUMA signals from of the CD0..CD7 values
+</p>
+<pre>            .--\/--.
+     CD4 -&gt; |01  24| &lt;- CD3
+     CD5 -&gt; |02  23| &lt;- CD2
+     +5V -- |03  22| &lt;- CD1
+      A1 -&gt; |04  21| &lt;- CD0
+      A2 -&gt; |05  20| -- GND
+    LUMA &lt;- |06  19| &lt;- BIAS
+   ?? NC -&gt; |07  18| -&gt; BLUE
+    SYNC &lt;- |08  17| -&gt; GREEN
+     CD6 -&gt; |09  16| -&gt; RED
+     CD7 -&gt; |10  15| -- +5V
+     CLK -&gt; |11  14| -&gt; CHROMA
+     GND -- |12  13| -&gt; NC ??
+            '------'
+</pre>
+<p>Sources:
+</p>
+<ul><li><a rel="nofollow" class="external text" href="http://www.emu-land.net/forum/index.php/topic,27910.msg1252488.html#msg1252488">Emu-Land forum post with diagram showing difference between UM6558 vs UM6538</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=190185#p190185">Leaked short datasheet for UM6559</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=248118#p248118">Krzysiobal's reverse-engineering of UM6559 in isolation</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__tengen-rambo-1-pinout.html">≪ 前: Tengen RAMBO-1 pinout</a></span><span><a href="../item/hardware__um6561-pinout.html">次: UM6561 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

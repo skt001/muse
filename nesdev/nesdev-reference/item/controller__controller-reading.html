@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller reading | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Controller reading</div>
+</header>
+<h1>Controller reading <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Controller_reading">Controller reading</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-25T02:39:38Z（rev 23772）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Controller reading</div>
+<h2>説明</h2>
+<p>NES and Famicom controllers are operated through a register interface that is connected to the <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port</a> and <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a>, as well as hardwired controllers on the Famicom.
+</p><p>For most <a href="../item/misc__input-devices.html" title="Input devices">input devices</a> a standard procedure is used for reading input:
+</p>
+<ol><li>Write 1 to $4016 to signal the controller to poll its input</li>
+<li>Write 0 to $4016 to finish the poll</li>
+<li>Read polled data one bit at a time from $4016 or $4017</li></ol>
+
+
+<div class="mw-heading mw-heading2"><h2 id="$4016_Write"><span id=".244016_Write"></span>$4016 Write</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xEES
+      |||
+      ||+- Controller port latch bit
+      ++-- Expansion port latch bits
+</pre>
+<p>The low 3 bits written to this register will be latched and held. Its output will be continuously available on the OUT line of the <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port</a>, and the <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a>.
+</p><p>Other bits are ignored.
+</p><p>On the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> this is connected to the parallel/serial control of a 4021 8-bit shift register. Writing 1 to $4016 causes the register to fill its parallel inputs from the buttons currently held. Writing 0 to $4016 returns it to serial mode, waiting to be read out one bit at a time. Most other <a href="../item/misc__input-devices.html" title="Input devices">input devices</a> operate in a similar way.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="$4016_/_$4017_Read"><span id=".244016_.2F_.244017_Read"></span>$4016 / $4017 Read</h2></div>
+<pre>7  bit  0
+---- ----
+xxxD DDDD
+|||+-++++- Input data lines D4 D3 D2 D1 D0
++++------- Open bus
+</pre>
+<p>Reading from this register causes a clock pulse to be sent to the <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port</a> CLK line on one controller, and one bit will be read from the connected input lines. $4016 reads only from controller port 1, and $4017 reads only from controller port 2. The read value is inverted: a high signal from the data line will read as 0, and a low signal will read as 1.
+</p><p>For most devices it is necessary to read several times from these registers to collect multiple output bits from the device.
+</p><p>The specific use of each data line depends on the <a href="../item/misc__input-devices.html" title="Input devices">input device</a> connected. For the standard controller and <a href="../item/controller__zapper.html" title="Zapper">Zapper</a> which commonly came with the NES/Famicom:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Line</th>
+<th>Used by
+</th></tr>
+<tr>
+<td>D0</td>
+<td>NES standard controller, Famicom hardwired controller
+</td></tr>
+<tr>
+<td>D1</td>
+<td>Famicom expansion port controller
+</td></tr>
+<tr>
+<td>D2</td>
+<td>Famicom microphone (controller 2 only)
+</td></tr>
+<tr>
+<td>D3</td>
+<td>Zapper light sense
+</td></tr>
+<tr>
+<td>D4</td>
+<td>Zapper trigger
+</td></tr></tbody></table>
+<p>The NES <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller port</a> makes only D0, D3 and D4 available for peripherals. The Famicom hardwired controllers connect to D0, and $4016.D2 (microphone) only. Some of the other lines can be connected through the <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> on the Famicom. The NES expansion port was never used commercially, but connects all 5 data lines to both ports.
+</p><p>The <a href="../item/controller__four-player-adapters.html#Four_Score" title="Four player adapters">Four Score</a> multiplayer adapter for NES only passes D0 from the connected controllers.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Clock_timing">Clock timing</h3></div>
+<p>The CLK line for controller port is <i>R/W nand (ADDRESS == $4016/$4017)</i> (i.e., CLK is low only when reading $4016/$4017, since R/W high means read). When this transitions from high to low, the buffer inside the NES latches the output of the controller data lines, and when it transitions from low to high, the shift register in the controller shifts one bit.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="DPCM_conflict">DPCM conflict</h3></div>
+<p>Using DPCM sample playback while trying to read the controller can cause problems because of a <a href="../item/misc__errata.html#APU_DMC" title="Errata">bug in its hardware implementation</a>.
+</p><p>If the <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> DMA is running, and happens to start a read in the same cycle that the CPU is trying to read from $4016 or $4017, the values read will become invalid. Since the address bus will change for one cycle, the shift register will see an extra rising clock edge (a "double clock"), and the shift register will drop a bit out.
+The program will see this as a <b>bit deletion</b> from the serial data.
+Not correcting for this results in spurious presses. On the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> this is most often seen as a right-press as a trailing 1 bit takes the place of the 8th bit of the report (right).
+</p><p>This glitch is fixed in the 2A07 CPU used in the PAL NES.
+</p><p>This detail is poorly represented in emulators.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup> Because it is not normally a compatibility issue, many emulators do not simulate this glitch at all.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Multiple_Read_Solution">Multiple Read Solution</h4></div>
+<p>The standard solution used in most games using DMC will read the controller multiple times and compare the results to avoid this problem. This is not suitable for controllers that can't be reread, such as the <a href="../item/controller__super-nes-mouse.html" title="Super NES Mouse">Super NES Mouse</a>.
+</p><p>See: <a href="../item/controller__controller-reading-code.html" title="Controller reading code">Controller reading code</a>
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Synchronized_OAM_Solution">Synchronized OAM Solution</h4></div>
+<p>The APU alternates between "get" and "put" cycles. OAM DMA synchronizes the CPU and APU such that the following cycle (usually an opcode fetch) is a "get". Because reads on a "get" cycle never overlap a glitch, a program on an NTSC NES can miss all the glitches by triggering an OAM DMA as the last thing in vblank just before reading the controller, so long as all $401x reads are spaced an even number of cycles apart.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> If the execution time of the read routine can span more than one DPCM sample fetch, additional care must be taken to align all CPU writes.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>
+</p><p>Because this is a relatively new discovery, many current emulated implementations of the DMC glitch may be inadequate for testing this technique.<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup> In Mesen 2, set a breakpoint on reading $4016-$4017 with <code>IsDma</code> as the condition. Hardware testing is recommended as well.
+</p><p>See: <a href="../item/controller__controller-reading-code.html#DPCM_Safety_using_OAM_DMA" title="Controller reading code">Controller reading code: DPCM Safety using OAM DMA</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Unconnected_data_lines_and_open_bus">Unconnected data lines and open bus</h3></div>
+<p>The behaviour of unconnected lines is more complicated. For the most part, unconnected lines are either pulled to 0, or exhibit <a href="../item/hardware__open-bus-behavior.html" class="mw-redirect" title="Open bus">open bus</a> behaviour.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th></th>
+<th>NES-001<br>$4016/$4017</th>
+<th>NES-101<br>$4016</th>
+<th>NES-101<br>$4017</th>
+<th>Famicom<br>$4016</th>
+<th>Famicom<br>$4017
+</th></tr>
+<tr>
+<th>D0
+</th>
+<td>0 if not connected</td>
+<td colspan="2">0 if not connected</td>
+<td>0 if not connected<sup id="cite_ref-famicom-pullup_6-0" class="reference"><a href="#cite_note-famicom-pullup-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup></td>
+<td>0 if not connected<sup id="cite_ref-famicom-pullup_6-1" class="reference"><a href="#cite_note-famicom-pullup-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</td></tr>
+<tr>
+<th>D1
+</th>
+<td>0 if not connected</td>
+<td colspan="2">always 0</td>
+<td>0 if not connected</td>
+<td>0 if not connected
+</td></tr>
+<tr>
+<th>D2
+</th>
+<td>0 if not connected</td>
+<td>open bus<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup></td>
+<td>always 0</td>
+<td>microphone on controller 2</td>
+<td>0 if not connected
+</td></tr>
+<tr>
+<th>D3
+</th>
+<td>0 if not connected</td>
+<td colspan="2">0 if not connected</td>
+<td>open bus</td>
+<td>0 if not connected
+</td></tr>
+<tr>
+<th>D4
+</th>
+<td>0 if not connected</td>
+<td colspan="2">0 if not connected</td>
+<td>open bus</td>
+<td>0 if not connected
+</td></tr>
+<tr>
+<th>D5
+</th>
+<td colspan="5" rowspan="3" style="text-align:center">open bus
+</td></tr>
+<tr>
+<th>D6
+</th></tr>
+<tr>
+<th>D7
+</th></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/controller__controller-reading-code.html" title="Controller reading code">Controller reading code</a></li>
+<li><a href="../item/controller__standard-controller.html" title="Standard controller">Standard controller</a></li>
+<li><a href="../item/misc__input-devices.html" title="Input devices">Input devices</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=4116">Forum post:</a> DPCM generates extra $4016 read pulse</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=231604#p231604">http://forums.nesdev.org/viewtopic.php?p=231604#p231604</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=171971">Forum post</a>: Rahsennor's OAM-synchronized controller read</span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=231604#p231604">Forum post</a>: demonstration of how ROL instruction affects alignment for OAM DMA synchronized controller reading.</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=14319&amp;start=15#p172194">Forum post</a>: as of May 2016, Nintendulator and Nestopia do not accurately emulate OAM-synchronized controller reading.</span>
+</li>
+<li id="cite_note-famicom-pullup-6"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-famicom-pullup_6-0">6.0</a></sup> <sup><a href="#cite_ref-famicom-pullup_6-1">6.1</a></sup></span> <span class="reference-text">Famicom controllers are not user-replacable, however they can be easily disconnected (or even replaced with external connectors) after disassembling the console. In that case, $4016/$4017 D0 reads 0.</span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=143759#p143759">Forum post</a>: Riding the open bus (NES-101 D2 behaviour)</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/misc__input-devices.html">Input devices</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/misc__errata.html">Errata</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/controller__super-nes-mouse.html">Super NES Mouse</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__controller-port-pinout.html">≪ 前: Controller port pinout</a></span><span><a href="../item/controller__controller-reading-code.html">次: Controller reading code ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

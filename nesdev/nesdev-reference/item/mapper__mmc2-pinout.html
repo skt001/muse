@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC2 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC2 pinout</div>
+</header>
+<h1>MMC2 pinout <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC2_pinout">MMC2 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2013-11-22T07:39:42Z（rev 6445）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC2 pinout</div>
+<h2>説明</h2>
+<p><a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a> Chip:    (40/42 pin shrink-DIP)
+</p><p>Later revisions of the chip are labelled MMC2-L and are 42 pin instead of 40 pin.
+</p>
+<pre>                 .--\/--.
+          GND  - |XX  XX| -  +5V
+  (n)      M2 -&gt; |01  40| -  +5V
+  (n) CPU A14 -&gt; |02  39| -  GND
+  (n) CPU A13 -&gt; |03  38| -&gt; CIRAM A10 (n)
+  (r) PRG A15 &lt;- |04  37| -&gt; CHR A15 (r)
+  (r) PRG A14 &lt;- |05  36| -&gt; CHR A12 (r)
+ (rn) CPU A12 -&gt; |06  35| -&gt; CHR A14 (r)
+  (r) PRG A13 &lt;- |07  34| &lt;- PPU A12 (n)
+  (r) PRG A16 &lt;- |08  33| -&gt; CHR A13 (r)
+  (r) PRG /CE &lt;- |09  32| -&gt; CHR A16 (r)
+ (rn) CPU  D4 -&gt; |10  31| &lt;- PPU  A8 (rn)
+ (rn) CPU  D3 -&gt; |11  30| &lt;- PPU  A5 (rn)
+ (rn) CPU  D0 -&gt; |12  29| &lt;- PPU  A9 (rn)
+ (rn) CPU  D1 -&gt; |13  28| &lt;- PPU  A4 (rn)
+ (rn) CPU  D2 -&gt; |14  27| &lt;- PPU A11 (rn)
+  (n) CPU R/W -&gt; |15  26| &lt;- PPU  A3 (rn)
+  (n) /ROMSEL -&gt; |16  25| &lt;- PPU  A7 (rn)
+ (rn) PPU /RD -&gt; |17  24| &lt;- PPU  A2 (rn)
+ (rn) PPU  A0 -&gt; |18  23| &lt;- PPU A10 (rn)
+ (rn) PPU  A6 -&gt; |19  22| &lt;- PPU  A1 (rn)
+          GND  - |20  21| &lt;- PPU A13 (rn)
+                 `------'
+
+(r) - this pin connects to the ROM chips
+(n) - this pin connects to the NES connector
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc2.html">≪ 前: MMC2</a></span><span><a href="../item/mapper__mmc3.html">次: MMC3 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

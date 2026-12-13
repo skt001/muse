@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 143 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 143</div>
+</header>
+<h1>INES Mapper 143 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_143">INES Mapper 143</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-06-12T09:28:37Z（rev 5034）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 143</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 143</a> denotes an NROM circuit board with a simple form of protection:
+</p>
+<ul><li><i>Dancing Blocks</i></li>
+<li><i>Magical Mathematics</i> (NTSC version only)</li></ul>
+<p>The functional description is consistent with a <a href="../item/hardware__74138.html" title="74138">74138</a> and a 74368.
+</p><p>Reads from these addresses produce this output:
+</p>
+<pre>A:[010. ...1 ..DD DDDD] -&gt; [xxii iiii]
+               || ||||      |||| ||||
+               ++-++++------||++-++++-- reads provide the logical inversion of DDDDDD in the bits iiiiii
+                            ++--------- open bus
+</pre>
+<p>Nestopia additionally implies that at least <i>Dancing Blocks</i> relies extensively on the values of uninitialized memory, and so manually sets the emulated console's 2K of internal RAM to a different pattern than Nestopia's default.
+</p>
+<ul><li><a rel="nofollow" class="external free" href="http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt">http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__74138.html">74138</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-142.html">≪ 前: INES Mapper 142</a></span><span><a href="../item/mapper__ines-mapper-144.html">次: INES Mapper 144 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text compression | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Text compression</div>
+</header>
+<h1>Text compression <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Text_compression">Text compression</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-04T10:57:03Z（rev 23714）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Text compression</div>
+<h2>説明</h2>
+<p><b>Text compression</b> refers to techniques that allow fitting more text data into a smaller space.
+General-purpose compression formats that work well on a platform with relatively plentiful RAM, such as a PC, Nintendo 64, or Nintendo DS, may not work on platforms whose RAM is much smaller, such as the NES.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Dictionary_compression_and_DTE">Dictionary compression and DTE</h2></div>
+<p>Dictionary compression is a technique where part of the character set is
+reserved to denote references to a "dictionary". If the byte falls into this range,
+a string is copied from the dictionary rather than the byte being copied verbatim.
+It could be considered the textual equivalent of metatiles in scrolling maps.
+As this compression technique does not require knowledge of past data,
+it is very easy to implement on machines having little memory like the NES.
+</p><p>Sometimes the compression may be applied recursively, where the dictionary string
+itself may contain references to other dictionary strings.
+</p><p>Dual-tile encoding, or DTE for short, is a special case of dictionary compression. It is also known as <a href="https://en.wikipedia.org/wiki/Byte_pair_encoding" class="extiw" title="wikipedia:Byte pair encoding">byte-pair encoding</a>, or digram coding.
+In this case, the dictionary strings are all two bytes long.
+</p><p>Example implementations:
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Simon&#x27;s_Quest_(FDS/NES)"><span id="Simon.27s_Quest_.28FDS.2FNES.29"></span>Simon's Quest (FDS/NES)</h3></div>
+<p>In <i>Dracula II: Noroi no Fuuin</i> and <i>Castlevania II: Simon's Quest</i>, the font is 252 symbols long, although only a small part of that is actual text symbols used in dialog text.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00–FA</td>
+<td>Print this symbol.
+</td></tr>
+<tr>
+<td>FB</td>
+<td>Denotes the end of a substring. Restores the string pointer saved by opcode FC.
+</td></tr>
+<tr>
+<td>FC</td>
+<td>Save current string pointer. The next byte determines the string number; this number will be used to calculate the new string pointer. Interpreting will continue from that address.
+</td></tr>
+<tr>
+<td>FE</td>
+<td>Newline.
+</td></tr>
+<tr>
+<td>FF</td>
+<td>End of text. If used in a substring, will not return to the main string. A string that ends in FC can omit the trailing FF, if the substring ends in FF.
+</td></tr></tbody></table>
+<p>Dictionary strings are arbitrary length. There is room for only one saved string pointer, so substrings can not refer to other substrings, unless it is to terminate the entire string.
+</p><p>The substring mechanism is heavily utilized in the FDS version for common words/phrases. (E.g. スイショウ = crystal) The cartridge versions keep this mechanism, though none of the English text utilizes it.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Chrono_Trigger_(SNES)"><span id="Chrono_Trigger_.28SNES.29"></span>Chrono Trigger (SNES)</h3></div>
+<p>In <i>Chrono Trigger</i> (SNES) (all versions), the font is 768 symbols long, but a significant number of those symbols can not be printed.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00</td>
+<td>End of string.
+</td></tr>
+<tr>
+<td>01</td>
+<td>Read next byte; print symbol <i>byte+0x100</i>.
+</td></tr>
+<tr>
+<td>02</td>
+<td>Read next byte; print symbol <i>byte+0x200</i>.
+</td></tr>
+<tr>
+<td>03–20</td>
+<td>Various text effects, references to item tables, and references to party member names.
+</td></tr>
+<tr>
+<td>21–xx</td>
+<td>Reference to a dictionary string. xx is a compile-time constant that determines the length of the dictionary. This number is 0x9F in the USA version and 0x3F in the Japanese version.
+</td></tr>
+<tr>
+<td>xx+1–FF</td>
+<td>Print this symbol.
+</td></tr></tbody></table>
+<p>Dictionary strings have a length limit of 255 bytes. They are not applied recursively. The dictionary strings are stored in length-data format without an end delimiter.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Joel_Yliluoma&#x27;s_ppu_read_buffer_test_(NES)"><span id="Joel_Yliluoma.27s_ppu_read_buffer_test_.28NES.29"></span>Joel Yliluoma's ppu_read_buffer test (NES)</h3></div>
+<p>In Joel Yliluoma's emulator test ROM ppu_read_buffer (<a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?t=8847">[1]</a>)
+the font is 128 symbols long, and in addition to the alphabet it includes some pre-rendered substrings in variable-width font.
+The ROM uses a combination of DTE and dictionary for text compression. For DTE, the compression is applied recursively, in both DTE bytes.
+Additionally the string may contain a jump label to another string, which forms a <a href="https://en.wikipedia.org/wiki/Deterministic_acyclic_finite_state_automaton" class="extiw" title="wikipedia:Deterministic acyclic finite state automaton">DAFSA</a> that allows the reuse of the same string suffix in different test descriptions.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00</td>
+<td>End of string.
+</td></tr>
+<tr>
+<td>01–80</td>
+<td>Print this symbol. After printing, if the stack pointer is wrong, pop a byte and interpret it rather than loading the next byte from the string.
+</td></tr>
+<tr>
+<td>81–FE</td>
+<td>Push DTE_TABLE1[n-0x81] in stack, and interpret DTE_TABLE0[n-0x81].
+</td></tr>
+<tr>
+<td>FF</td>
+<td>A 16-bit word follows. This word is loaded as a new string pointer and loading continues from that address. The old string pointer is not saved.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Damian_Yerrick&#x27;s_robotfindskitten_(NES)"><span id="Damian_Yerrick.27s_robotfindskitten_.28NES.29"></span>Damian Yerrick's robotfindskitten (NES)</h3></div>
+<p><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=22&amp;t=11943">This implementation</a> of <a href="https://en.wikipedia.org/wiki/robotfindskitten" class="extiw" title="wikipedia:robotfindskitten">robotfindskitten</a> contains a compressor written in Python and a 6502 decompressor.
+Comments in the compressor (<code>dte.py</code>) refer to the method as "digram tree encoding" for two reasons: to emphasize its recursive nature and because code units aren't "tiles", especially when displayed with a proportional font. The decompressor first copies the compressed string into RAM, into the <i>end</i> of a fixed size buffer, where the first portion of the buffer (and also the string itself) doubles as a stack for the recursive DTE references. The string is then interpreted from the buffer as follows.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Value</th>
+<th>Meaning
+</th></tr>
+<tr>
+<td>00</td>
+<td>End of string. This code is only interpreted when copying the compressed string.
+</td></tr>
+<tr>
+<td>00–7F</td>
+<td>Print this symbol, and increase the reading position in the compressed string. If the reading position is now at the end of the buffer, the string has ended.
+</td></tr>
+<tr>
+<td>80–FF</td>
+<td><i>Replace</i> the current character with bpe_table[n×2+1] and decrease the reading position in the compressed string. Read bpe_table[n×2+0] and interpret it. The multiplication by 2 discards the carry. The replaced character will be interpreted next, when the decompressor again reads bytes from the compressed string.
+</td></tr></tbody></table>
+<p>Decoding recursive DTE references with the hardware stack, rather than a software stack, would permit a scheme where a subroutine is repeatedly called to decompress one character at a time. (E.g. TakuikaNinja's <a rel="nofollow" class="external text" href="https://github.com/TakuikaNinja/FDS-diskmag/blob/3c9044ca4698f516142bea8e9426fecd34d9a9a8/main.asm#L480">Dreamful Diskmag</a> uses such a scheme to update scrolling text) The game however does not do that; it decompresses the entire string first, so that it can then perform operations like word-wrap on the decompressed text.
+</p><p>Ignoring the special meaning of byte 00 when decompressing means that the string itself could include raw 00 bytes, if hidden inside the bytepair tables. They could be used e.g. as newlines. The game however does not do that. Byte 0A acts as a newline, as is traditional on Linux and UNIX systems.
+</p><p><a rel="nofollow" class="external text" href="https://github.com/pinobatch/240p-test-mini">The NES and Game Boy ports of 240p Test Suite</a> also use DTE for help text.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bitrate_reduction_methods">Bitrate reduction methods</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Fixed-bit_encoding">Fixed-bit encoding</h3></div>
+<p>When the character set is small, such as 64 characters at most,
+strings could be encoded in a bitstream that packs 6 bits per character
+rather than 8 bits per character. This results in 20 % reduction of data size.
+</p><p>Main article: <a href="../item/misc__fixed-bit-length-encoding.html" title="Fixed Bit Length Encoding">Fixed Bit Length Encoding</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Variable-bit_encodings">Variable-bit encodings</h3></div>
+<p>In variable-bit encodings different symbols are stored in different number of bits.
+</p><p>Example assembler code for reading a MSB-first bit stream (adopted from <a href="../item/programming__tile-compression.html#Tokumaru" title="Tile compression">Tokumaru's tile decompressor</a>):
+</p>
+<pre>InitBitReader:
+        ; Input:   InputStream = pointer to beginning of bitstream
+        ; Output:  Y = buffer position
+        ; Clobber: A,ZN
+        lda #$80
+        sta BitBuffer
+        ldy #0
+        rts
+
+ReadBits:
+        ; Input:   X = number of bits to read (1..8)
+        ;          Y = buffer position (modified)
+        ; Output:  A = integer read
+        ; Clobber: C,ZN
+        lda #0
+@loop:  jsr ReadBit
+        rol a
+        dex
+        bne @loop
+        rts
+
+ReadBit:
+        ; Input:   Y = buffer position (modified)
+        ; Output:  C = bit
+        ; Clobber: ZN
+        asl BitBuffer
+        bne @ret
+        pha
+         lda (InputStream), y
+         iny
+         beq @wrap
+@ret0:   rol a
+         sta BitBuffer
+        pla
+@ret:   rts
+@wrap:  inc InputStream+1
+        bne @ret0</pre>
+<p>Ideally, you would store common symbols using few bits and infrequent symbols using more bits.
+Which brings us to…
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Huffman_coding">Huffman coding</h4></div>
+<p>A special case of variable-bit encodings is <a href="https://en.wikipedia.org/wiki/Huffman_coding" class="extiw" title="wikipedia:Huffman coding">Huffman coding</a>. 
+Huffman coding defines the optimal coding for a given set of symbols based on a table of frequencies that each symbol is used.
+</p><p>When combined with static dictionary coding, the technique is called <a rel="nofollow" class="external text" href="https://pineight.com/mw/?title=Huffword">Huffword</a>.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Arithmetic_coding">Arithmetic coding</h4></div>
+<p>Huffman coding is also a special case of arithmetic coding. In arithmetic coding, each symbol
+is represented by a range of binary fractions rather than a particular number of bits.
+As arithmetic coding was covered by a number of patents up to 1993, and it is calculation intensive,
+chances are no NES game uses it.
+However, on the Super NES, the S-DD1 and SPC7110 coprocessors implement a mathematical model that approximates arithmetic coding under license.
+And by 1999, a design-around called "range coding" was discovered, leading to LZMA compression.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="LZ_based_methods">LZ based methods</h2></div>
+<p>LZ77 operates based on references to previous decompressed data.
+Decompression requires that either the previous decompressed data be readable
+or that a sliding window of previous data be kept in RAM.
+This isn't very efficient on the NES for two reasons:
+the CPU is connected to only 2K of RAM (plus whatever is in the cartridge),
+and VRAM can be accessed only during vblank.
+</p><p>Lempel-Ziv methods are incapable of efficient random access on a low-RAM system.
+Random access to an LZ77 or LZ78 stream works in one of three ways:
+</p>
+<ul><li>Decompress from the beginning to retrieve a substring. This is time-inefficient for the decompressor.</li>
+<li>Compress each substring independently. As LZ77 relies on correlation within a string, this makes the compressed data larger.</li>
+<li>Buffer the entire decompressed data in RAM. This requires more memory in the decompressor, but the tradeoff may work well on a platform with more RAM, such as the Commodore 64, Genesis, Super NES, or Game Boy Color.</li></ul>
+<dl><dd><i>See also: <a href="../item/programming__tile-compression.html#LZSS" title="Tile compression">Tile compression#LZSS</a></i></dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__compression.html" title="Compression">Compression</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/misc__fixed-bit-length-encoding.html">Fixed Bit Length Encoding</a></li>
+<li><a href="../item/programming__tile-compression.html">Tile compression</a></li>
+<li><a href="../item/programming__compression.html">Compression</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__programming-with-unofficial-opcodes.html">≪ 前: Programming with unofficial opcodes</a></span><span><a href="../item/programming__the-frame-and-nmis.html">次: The frame and NMIs ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

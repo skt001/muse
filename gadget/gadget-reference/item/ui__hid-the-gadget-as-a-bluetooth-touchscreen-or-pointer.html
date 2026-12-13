@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HID (the gadget as a Bluetooth touchscreen or pointer) | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ HID (the gadget as a Bluetooth touchscreen or pointer)</div>
+</header>
+<h1>HID (the gadget as a Bluetooth touchscreen or pointer) <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">HID (the gadget as a Bluetooth touchscreen or pointer)</div>
+<h2>説明</h2>
+<p>A gadget that lists the HID features also exposes a HID over GATT service (HOGP, 0x1812) beside the musegadgets service, on the same connection. Its reports need an encrypted, bonded link: pairing happens in the test app or the phone's Bluetooth settings (never in the Muse app), and the phone's OS, not the app, is then the HID host. The report map has three top-level collections with report IDs, and the gadget sends whichever the client's <code>hid_map</code> picked:</p>
+<table><thead><tr><th>Report ID</th><th>Collection</th><th>Report</th><th>Use</th></tr></thead><tbody><tr><td>1</td><td>Digitizer / Touch Screen, one finger (hid-multitouch layout: tip switch, in range, contact id, X, Y 0..32767, contact count; feature: contact count maximum 1)</td><td>7 bytes</td><td>Android: a touchscreen, taps and drags land where they point</td></tr><tr><td>2</td><td>Generic Desktop / Mouse, absolute X, Y 0..32767, buttons 1-3</td><td>5 bytes</td><td>hosts that take absolute pointers</td></tr><tr><td>3</td><td>Generic Desktop / Mouse, relative X, Y (-127..127), buttons 1-3, wheel</td><td>4 bytes</td><td>iOS (AssistiveTouch): pointers only, relative only</td></tr></tbody></table>
+<p>The app sends <code>hid_map</code> with the square's place on the phone's screen (normalized to 0..65535 of its width and height) and whether the warp is on; the gadget does the inverse warp and the mapping itself, so HID works with the app in the background. For the relative pointer the gadget parks the pointer in the top-left corner at each touch down (a burst of -127 moves, which the host clamps at the edge), then moves to the target in steps of at most 8 counts, where the host's pointer acceleration is close to linear, using the counts-per-screen calibration from <code>hid_map</code>, then presses button 1; moves while down drag; up releases.</p>
+<p>iOS setup for the pointer: Settings &gt; Accessibility &gt; Touch &gt; AssistiveTouch on; the gadget, once paired, appears under AssistiveTouch &gt; Devices. Tracking speed changes the calibration (the app's calibration step measures it).</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-gadget-s-menu-panning-and-controls.html">The gadget's menu, panning and controls</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__touch-events-app-level-both-phones.html">≪ 前: Touch events (app level, both phones)</a></span><span><a href="../item/ui__the-encoder-policy.html">次: The encoder policy ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

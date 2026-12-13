@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 373 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 373</div>
+</header>
+<h1>NES 2.0 Mapper 373 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_373">NES 2.0 Mapper 373</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-07-06T16:32:24Z（rev 7982）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 373</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 373 is used for a <i>Super 4-in-1</i> multicart (PCB ID <b>SFC-13</b>). It is <a href="../item/mapper__ines-mapper-045.html" title="INES Mapper 045">INES Mapper 045</a> but with one bit of outer bank register #2 working as a GNROM switch.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CHR-AND,_CHR-OR/PRG-OR_MSB,_CHR_source_($6000_#2,_write)"><span id="CHR-AND.2C_CHR-OR.2FPRG-OR_MSB.2C_CHR_source_.28.246000_.232.2C_write.29"></span>CHR-AND, CHR-OR/PRG-OR MSB, CHR source ($6000 #2, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  PPRC cccc
+  |||| ++++- Select number of CHR bits from MMC3
+  ||||       ($F: 256 KiB, $E: 128 KiB ... $7-$0: 1 KiB)
+  |||+------ Select CHR A18
+  ||+------- Select MMC3 (0)/GNROM-like (1) PRG mode
+  ++-------- Select CHR A20-A21 and PRG A21-22
+</pre>
+<p>In GNROM-like mode, the MMC3 clone's CPU A14 input is held low, so that MMC3 registers #6 and #7 apply both to $8000/$C000 and $A000/$E000, with the bank number ANDed with NOT $02 in the lower range and ORed with $02 in the upper range.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-045.html">INES Mapper 045</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-372.html">≪ 前: NES 2.0 Mapper 372</a></span><span><a href="../item/mapper__nes-2-0-mapper-374.html">次: NES 2.0 Mapper 374 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

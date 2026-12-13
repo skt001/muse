@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC5 audio | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC5 audio</div>
+</header>
+<h1>MMC5 audio <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC5_audio">MMC5 audio</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-02T22:26:31Z（rev 24607）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC5 audio</div>
+<h2>説明</h2>
+<p>Nintendo's <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a> mapper provides extra sound output, consisting of two pulse wave channels and a PCM channel.  The pulse wave channels behave almost identically to the native pulse channels in the <a href="../item/apu__apu.html" title="APU">NES APU</a>.
+</p><p>The sound output of the square channels are equivalent in volume to the corresponding APU channels, but the polarity of all MMC5 channels is reversed compared to the APU.
+</p><p>The PCM channel is similarly equivalent in volume to the APU with equivalent input, and inverted, but using the extra high bit of input it can become twice as loud.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Pulse_1_($5000-$5003)"><span id="Pulse_1_.28.245000-.245003.29"></span>Pulse 1 ($5000-$5003)</h2></div>
+<ul><li>Write only</li>
+<li>Reset detection not used</li></ul>
+<p>These registers manipulate the MMC5's first <a href="../item/apu__apu-pulse.html" title="APU Pulse">pulse wave</a> channel, which functions the same as to those found in the <a href="../item/apu__apu.html" title="APU">NES APU</a> except for the following differences:
+</p>
+<ul><li>$5001 is not implemented. The MMC5 pulse channels will not sweep, as they have no <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">sweep unit</a>.</li>
+<li>Frequency values less than 8 do not silence the MMC5 pulse channels; they can output ultrasonic frequencies.</li>
+<li>Length counter operates twice as fast as the APU length counter (might be clocked at the envelope rate).</li>
+<li>MMC5 does not have an equivalent <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">frame sequencer</a> (APU $4017); envelope and length counter are fixed to a 240Hz update rate.  Based on die images, the exact rate appears to be the M2 frequency divided by the simplified integer 7424, which gives 241.079Hz. However, a bench test has not been performed to confirm this 0.45% difference.</li></ul>
+<p>MMC5’s NTSC-only length counter lookup table doesn’t implement the lowest output bit, which is always 0. Accounting for this, it is identical to the NTSC APU’s lookup table:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>5-Bit<br>Register<br>Value
+</th>
+<th>MMC5 7-Bit<br>Count<br>Value
+</th></tr>
+<tr>
+<td>$00</td>
+<td>$0A
+</td></tr>
+<tr>
+<td>$01</td>
+<td>$FE
+</td></tr>
+<tr>
+<td>$02</td>
+<td>$14
+</td></tr>
+<tr>
+<td>$03</td>
+<td>$02
+</td></tr>
+<tr>
+<td>$04</td>
+<td>$28
+</td></tr>
+<tr>
+<td>$05</td>
+<td>$04
+</td></tr>
+<tr>
+<td>$06</td>
+<td>$50
+</td></tr>
+<tr>
+<td>$07</td>
+<td>$06
+</td></tr>
+<tr>
+<td>$08</td>
+<td>$A0
+</td></tr>
+<tr>
+<td>$09</td>
+<td>$08
+</td></tr>
+<tr>
+<td>$0A</td>
+<td>$3C
+</td></tr>
+<tr>
+<td>$0B</td>
+<td>$0A
+</td></tr>
+<tr>
+<td>$0C</td>
+<td>$0E
+</td></tr>
+<tr>
+<td>$0D</td>
+<td>$0C
+</td></tr>
+<tr>
+<td>$0E</td>
+<td>$1A
+</td></tr>
+<tr>
+<td>$0F</td>
+<td>$0E
+</td></tr>
+<tr>
+<td>$10</td>
+<td>$0C
+</td></tr>
+<tr>
+<td>$11</td>
+<td>$10
+</td></tr>
+<tr>
+<td>$12</td>
+<td>$18
+</td></tr>
+<tr>
+<td>$13</td>
+<td>$12
+</td></tr>
+<tr>
+<td>$14</td>
+<td>$30
+</td></tr>
+<tr>
+<td>$15</td>
+<td>$14
+</td></tr>
+<tr>
+<td>$16</td>
+<td>$60
+</td></tr>
+<tr>
+<td>$17</td>
+<td>$16
+</td></tr>
+<tr>
+<td>$18</td>
+<td>$C0
+</td></tr>
+<tr>
+<td>$19</td>
+<td>$18
+</td></tr>
+<tr>
+<td>$1A</td>
+<td>$48
+</td></tr>
+<tr>
+<td>$1B</td>
+<td>$1A
+</td></tr>
+<tr>
+<td>$1C</td>
+<td>$10
+</td></tr>
+<tr>
+<td>$1D</td>
+<td>$1C
+</td></tr>
+<tr>
+<td>$1E</td>
+<td>$20
+</td></tr>
+<tr>
+<td>$1F</td>
+<td>$1E
+</td></tr></tbody></table>
+<p>Other features such as the envelope and phase reset are the same as their APU counterparts.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pulse_2_($5004-$5007)"><span id="Pulse_2_.28.245004-.245007.29"></span>Pulse 2 ($5004-$5007)</h2></div>
+<p>These registers manipulate the MMC5's second pulse channel.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PCM_Mode/IRQ_($5010)"><span id="PCM_Mode.2FIRQ_.28.245010.29"></span>PCM Mode/IRQ ($5010)</h2></div>
+<ul><li>Read/Write</li>
+<li>Reset detection is used</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Write">Write</h3></div>
+<pre>7  bit  0
+---- ----
+0xxx xxx0  Reset Value
+---- ----
+Ixxx xxxM
+|       |
+|       +- Mode select (0 = write mode. 1 = read mode.)
++--------- PCM IRQ enable (1 = enabled.)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Read">Read</h3></div>
+<pre>7  bit  0
+---- ----
+Ixxx xxxM  MMC5A default power-on read value = $01
+|       |
+|       +- Revision (0 = Letterless MMC5. 1 = MMC5A.)
++--------- IRQ (0 = No IRQ triggered. 1 = IRQ was triggered.)
+</pre>
+<p>Reading $5010 acknowledges the IRQ and clears this flag.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Raw_PCM_($5011)"><span id="Raw_PCM_.28.245011.29"></span>Raw PCM ($5011)</h2></div>
+<ul><li>Write only</li>
+<li>Ignores direct writes in PCM read-mode</li>
+<li>Write-by-read writes to this register in PCM read-mode.</li>
+<li>Reset detection not used</li>
+<li>Power-on state effectively random</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Write_2">Write</h3></div>
+<pre>7  bit  0
+---- ----
+WWWW WWWW
+|||| ||||
+++++-++++- 8-bit PCM data
+</pre>
+<p>This functions similarly to the <a href="../item/apu__apu.html" title="APU">NES APU</a>'s register $4011, except that all 8 bits are used.
+</p><p><i>Shin 4 Nin Uchi Mahjong</i> is the only game to use the extra PCM channel ($5011).
+</p><p>Writing $00 to this register will have no effect on the output sound, and does not change the PCM counter.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Pin_2_DAC_Characteristic">Pin 2 DAC Characteristic</h3></div>
+<p>Pin 2 no-load voltage very closely follows the equation:
+</p><p>Voltage = [(DAC value / 255) * (0.4 * AVcc)] + (0.1 * AVcc)
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span>
+</p><p>The DAC output is very low impedance -- it holds its voltage true under load.  To protect itself, the output also has a current limit.  The current limit level depends on AVcc.  MMC5A measured current limit in microAmps = (42.178 * Avcc) - 36.808.  It is unknown, but quite doubtful, that prolonged exposure to current limit mode could cause damage to the DAC or other parts of the MMC5.  Since current limit mode would cause audible distortion, it should be considered a self-protection feature that should be avoided.  In practice, with Avcc = 5V, the DAC output pin should drive 15kohms or higher to avoid current limit mode.
+</p><p>The same MMC5A chip, tested with repeated power cycles on different days of the week and different moon phases, etc, has been observed to power on with a DAC voltage equivalent to DAC value $EF or $FF.  No other power-on values have been observed.  This voltage is not affected by a reset detected when M2 stops toggling.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PCM_description">PCM description</h2></div>
+<p>The MMC5's DAC is changed either by writing a value to $5011 (in write mode) or reading a value from $8000-BFFF (in read mode). If you try to assign a value of $00, the DAC is not changed; an IRQ is generated instead and must be acknowledged by reading $5010. 
+</p><p>This functionality can be used in an unrolled loop to stream 8-bit PCM from ROM and terminate at $00, as demonstrated in US patent <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US5317714A">5317714</a>:
+</p>
+<pre>; write mode
+WriteModePCM:
+  lda PCMData ; +4 cycles
+  sta $5011 ; +4 cycles = 8 cycles per DAC update
+  lda PCMData+1
+  sta $5011
+  ; ... until a $00 write fires an IRQ
+
+; read mode
+; appears to be intended for making the unrolled loop tighter (thus improving playback rate)
+ReadModePCM:
+  lda PCMData ; 4 cycles per DAC update
+  lda PCMData+1
+  ; ... until a $00 read fires an IRQ
+
+; must be within $8000-$BFFF for read mode
+; should be in a switchable bank for code reuse
+PCMData:
+ .byte $AA, $55
+ ; ...
+ .byte $00
+</pre>
+<p>Note that both approaches above would yield playback rates well above that of Redbook CD audio. A rolled loop using <code>LDA (Indirect),Y</code> or self-modifying code is likely more practical in terms of controlling the playback rate.
+</p><p>Read mode can save 4 cycles per byte when used with a timer interrupt for sample tick. Because it can exclude write to the DAC after reading the sample byte, the amount of the cycles it can save within a frame correlates with the number of samples clocked within the frame (Example ROM: <a rel="nofollow" class="external autonumber" href="https://github.com/nesdev-org/MesenCE/pull/96#issuecomment-4414330219">[1]</a>).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_operation">IRQ operation</h3></div>
+<p>(pseudocode)
+</p>
+<pre>(On (DAC write in write mode) OR (DAC read in read mode))
+    if(value=0)
+        irqTrip=1
+    else
+        irqTrip=0
+
+(On $5010 write)
+    irqEnable=value.bit7
+
+(On $5010 read)
+    value.bit7=(irqTrip AND irqEnable)
+    irqTrip=0
+
+(On Reset Detection)
+    irqTrip=0
+
+Cart /IRQ line= NOT(irqTrip AND irqEnable)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Status_($5015)"><span id="Status_.28.245015.29"></span>Status ($5015)</h2></div>
+<ul><li>Read/Write</li>
+<li>Reset detection not used</li></ul>
+<p>This register is analogous to the <a href="../item/apu__apu.html" class="mw-redirect" title="APU Status">APU Status</a> register found within the NES at $4015, except that only the bottom 2 bits are used; being for the MMC5's two pulse channels.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>Expansion audio hardware configuration from HVC-ETROM-02:
+</p>
+<pre>            R3 15k   C4 100n
+From 2A03 ---/\/\/-----||------+           R4 10k
+(Cart.45)                      |   +--------/\/\/---------+
+                               |   |           _          |
+            R2 15k   C3 100n   |   | (MMC5.1) | \         +--- To RF
+MMC5 DAC ----/\/\/-----||------+---+----------|-  \       |    (Cart.46)
+(MMC5.2)                       |              |    &gt;------+
+                               |   intvref ---|+  / (MMC5.100)
+            R1 15k   C2 100n   |              |_/
+MMC5 Pulse --/\/\/-----||------+
+(MMC5.3)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=90245#p90245">Famicom expansion hardware recordings</a> - forum thread with MMC5 test ROMs and recordings confirming various MMC5 audio features.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=124288#p124288">MMC5 volume test</a> - hotswap test ROM for investigating MMC5 volume.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc5.html">≪ 前: MMC5</a></span><span><a href="../item/mapper__mmc5-pinout.html">次: MMC5 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

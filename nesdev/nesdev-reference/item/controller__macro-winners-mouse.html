@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro Winners Mouse | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Macro Winners Mouse</div>
+</header>
+<h1>Macro Winners Mouse <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Macro_Winners_Mouse">Macro Winners Mouse</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-30T17:58:30Z（rev 23034）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pointing_devices">Category:Pointing devices</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Macro Winners Mouse</div>
+<h2>説明</h2>
+<p>A mouse that came with cartridges and keyboard famiclones manufactured by <i>Macro Winners</i>, also known as <i>Belsonic</i>, usually using their <i>GameStar</i> branding. <i>GameStar</i>-branded cartridges that did not come bundled with a keyboard famiclone tend to use the <a href="../item/controller__subor-mouse.html" title="Subor Mouse">Subor Mouse</a> instead.
+</p><p>Example games:
+</p>
+<ul><li><i>Smart Genius</i></li>
+<li><i>Магистр Гений 2 Говорящий Картридж</i></li>
+<li><i>Мооспирв Обучающий Компьютер 2000</i> (a.k.a. Educational Computer 2000, though there are others with that title)</li></ul>
+<p>The <i>Mega Book</i> Mouse is virtually identical to the Macro Winners Mouse; the only difference is that the two bits that indicate the "byte number" are in a different bit position.
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxS
+        |
+        +- Strobe
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxD
+        |
+        +- Serial data (bit 7-&gt;bit 6-&gt;...-&gt;bit 0)
+</pre>
+<p>The mouse returns either 1-byte or 3-byte responses based on the size of the x/y axis movement since the last read.
+If the movement value for both the X and Y axis is between -1 and 1 (inclusively), the mouse returns a 1-byte response.  Otherwise, a 3-byte response is sent. In this case, the strobe bit must be toggled 3 times in a row to read the entire response (e.g read $4017 8 times, toggle strobe bit, read 8 more times, etc.)
+</p>
+<div class="mw-heading mw-heading4"><h4 id="1-byte_response_format">1-byte response format</h4></div>
+<p>Macro Winners:
+</p>
+<pre>LRXXYY00
+||||||||
+||||||++- Always 0
+||||++--- Y movement (0: no movement, 1 or 2 = went down 1 unit, 3 = went up 1 unit)
+||++----- X movement (0: no movement, 1 or 2 = went right 1 unit, 3 = went left 1 unit)
+|+------- Right mouse button (1: pressed)
++-------- Left mouse button (1: pressed)
+</pre>
+<p>The mouse button order is opposite that of the <a href="../item/controller__super-nes-mouse.html" title="Super NES Mouse">Super NES Mouse</a>.
+</p><p>Mega Book:
+</p>
+<pre>LR00XXYY
+||||||||
+||||||||
+||||||++--- Y movement (0: no movement, 1 or 2 = went down 1 unit, 3 = went up 1 unit)
+||||++----- X movement (0: no movement, 1 or 2 = went right 1 unit, 3 = went left 1 unit)
+||++----- Always 0
+|+------- Right mouse button (1: pressed)
++-------- Left mouse button (1: pressed)
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="3-byte_response_format">3-byte response format</h4></div>
+<p>Macro Winners: 
+</p><p><b>Byte 1</b>
+</p>
+<pre>LRSXTY01
+||||||||
+||||||++- Always 01
+|||||+--- Y movement (Bit 4)
+||||+---- Y movement direction (1: up, 0: down)
+|||+----- X movement (Bit 4)
+||+------ X movement direction (1: left, 0: right)
+|+------- Right mouse button (1: pressed)
++-------- Left mouse button (1: pressed)
+</pre>
+<p><b>Byte 2</b>
+</p>
+<pre>--XXXX10
+  ||||||
+  ||||++- Always 10
+  ++++--- X movement (Bits 0-3)
+</pre>
+<p><b>Byte 3</b>
+</p>
+<pre>--YYYY11
+  ||||||
+  ||||++- Always 11
+  ++++--- Y movement (Bits 0-3)
+</pre>
+<p>Mega Book:
+</p><p><b>Byte 1</b>
+</p>
+<pre>LR01SXTY
+||||||||
+||||||||
+|||||||+--- Y movement (Bit 4)
+||||||+---- Y movement direction (1: up, 0: down)
+|||||+----- X movement (Bit 4)
+||||+------ X movement direction (1: left, 0: right)
+||++----- Always 01
+|+------- Right mouse button (1: pressed)
++-------- Left mouse button (1: pressed)
+</pre>
+<p><b>Byte 2</b>
+</p>
+<pre>--10XXXX
+  ||||||
+  ||||||
+  ||++++--- X movement (Bits 0-3)
+  ++------- Always 10
+</pre>
+<p><b>Byte 3</b>
+</p>
+<pre>--11YYYY
+  ||||||
+  ||||||
+  ||++++--- Y movement (Bits 0-3)
+  ++------- Always 11
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://problemkaputt.de/everynes.htm#controllerstrackballandmouse">Nocash's EveryNES documentation</a> (incorrectly calls it the "Subor Mouse")</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__subor-mouse.html">Subor Mouse</a></li>
+<li><a href="../item/controller__super-nes-mouse.html">Super NES Mouse</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__konami-hyper-shot.html">≪ 前: Konami Hyper Shot</a></span><span><a href="../item/controller__miracle-piano.html">次: Miracle Piano ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

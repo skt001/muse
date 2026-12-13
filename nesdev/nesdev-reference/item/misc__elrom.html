@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ ELROM</div>
+</header>
+<h1>ELROM <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/ELROM">ELROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2009-06-12T14:00:21Z（rev 1995）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">ELROM</div>
+<h2>説明</h2>
+<p><b>ELROM</b> (NES-ELROM and HVC-ELROM) is a common board within the <a href="../item/mapper__exrom.html" title="ExROM">ExROM</a> set. Like other ExROM boards, ELROM uses the <a href="../item/mapper__mmc5.html" title="MMC5">Nintendo MMC5</a> ASIC.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 128, 256 or 512 KB (DIP-28/32 Nintendo pinout)</li>
+<li>PRG ROM bank size: 8 KB, 16 KB, or 32 KB</li>
+<li>PRG RAM: none</li>
+<li>CHR capacity: 128, 256 or 512 KB ROM (DIP-32 Nintendo pinout)</li>
+<li>CHR bank size: 1 KB, 2 KB, 4 KB, or 8 KB</li>
+<li>Nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a>: Controlled by mapper</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: No</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_Config">Solder Pad Config</h2></div>
+<ul><li>MMC5 in 'CL mode' : 'CL3', 'CL4', 'CL5' and 'CL6' connected, 'SL3', 'SL4', 'SL5' and 'SL6' disconnected.</li>
+<li>MMC5 in 'SL mode' : 'CL3', 'CL4', 'CL5' and 'CL6' disconnected, 'SL3', 'SL4', 'SL5' and 'SL6' connected.</li></ul>
+<ul><li>Sound circuitry used : R1, R2, R4, C2, C3 present, R9 present (NES-ELROM only) or R3 and C4 present (HVC-ELROM only). An American or European NES must be modified to output cartridge audio, even if the audio circuitry is implemented.</li>
+<li>Sound circuitry unused : R1, R2, R3, R4, R9, C2, C3 and C4 not present.</li></ul>
+<p>Note : Maybe there are more than two ways to put the MMC5 in 'CL mode' or 'SL mode' if some pads are set to CL and some other to SL. More testing on this should be done.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mmc5.html" title="MMC5">Nintendo MMC5</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/mapper__exrom.html">ExROM</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__drawing-terrain.html">≪ 前: Drawing terrain</a></span><span><a href="../item/misc__emulation-libraries.html">次: Emulation libraries ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMNFC 01 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ GMNFC 01 pinout</div>
+</header>
+<h1>GMNFC 01 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/GMNFC_01_pinout">GMNFC 01 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-08-23T07:56:37Z（rev 3177）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">GMNFC 01 pinout</div>
+<h2>説明</h2>
+<pre>                                                  +-------+                    
+                                          +5V -- / 001 128 \ -- GND
+                                          M2 -&gt; / 002   127 \ -- GND
+                                    CPU A11 -&gt; / 003     126 \ &lt;- CIR /CS
+                                   CPU A12 -&gt; / 004       125 \ &lt;- CIR A10
+                                      GND -- / 005         124 \ &lt;- PPU /RD
+                           SLAVE CPU A13 &lt;- / 006           123 \ -&gt; SLAVE CIR A10
+                                 CPU A9 -&gt; / 007             122 \ &lt;- PPU A13
+                         SLAVE CPU A14 &lt;- / 008               121 \ -&gt; SLAVE PPU A13
+                               CPU A8 -&gt; / 009                 120 \ NC
+                              CPU D7 &lt;&gt; / 010                   119 \ -&gt; EPR /OE
+                             CPU A7 -&gt; / 011                     118 \ -&gt; EPR A13
+                            CPU D6 &lt;&gt; / 012                       117 \ &lt;- PPU A10
+                           CPU A6 -&gt; / 013                         116 \ &lt;- CPU A13
+                          CPU D5 &lt;&gt; / 014                           115 \ &lt;- CPU A14
+                         CPU A5 -&gt; / 015                             114 \ ??
+                        CPU D4 &lt;&gt; / 016                               113 \ -- +5V
+                          +5V -- / 017                                 112 \ ??
+                     CPU A14 -&gt; / 018                                   111 \ ??
+                        GND -- / 019                                     110 \ ??
+                    CPU D3 &lt;&gt; / 020                                       109 \ ??
+                   CPU A3 -&gt; / 021                                         108 \ &lt;- /RESET
+                  CPU D2 &lt;&gt; / 022                                           107 \ &lt;&gt; RAM D7
+                        NC / 023                                             106 \ -- +5V
+                CPU A2 -&gt; / 024                                               105 \ NC
+               CPU D1 &lt;&gt; / 025                                                 104 \ &lt;&gt; RAM D5
+              CPU A1 -&gt; / 026                                                   103 \ &lt;&gt; RAM D6
+             CPU D0 &lt;&gt; / 027                                                     102 \ &lt;&gt; RAM D4
+            CPU A0 -&gt; / 028                                                       101 \ -- XTAL
+SLAVE CPU /ROMSEL &lt;- / 029                                                         100 \ -- GND
+     CPU /ROMSEL -&gt; / 030                                                           099 \ ??
+        CPU R/W -&gt; / 031                                                             098 \ -- GND
+           GND -- / 032                           GMNFC 01                            097 \ -- GND
+               ?? \ 033                            OKI                                096 / ??
+                ?? \ 034                                                             095 / ??
+   SLAVE PPU /RD &lt;- \ 035                                                           094 / ??
+    SLAVE CIR /CS &lt;- \ 036                                                         093 / -- +5V
+                   ?? \ 037                                                       092 / ??
+                    ?? \ 038                                                     091 / -- GND
+                     ?? \ 039                                                   090 / ??
+                      ?? \ 040                                                 089 / ??
+                       NC \ 041                                               088 / ??
+                        ?? \ 042                                             087 / NC
+                         ?? \ 043                                           086 / -- +5V
+                          ?? \ 044                                         085 / ??
+                           ?? \ 045                                       084 / -- GND
+                            ?? \ 046                                     083 / ??
+                             ?? \ 047                                   082 / ??
+                              ?? \ 048                                 081 / ??
+                           +5V -- \ 049                               080 / &lt;&gt; RAM D2
+                                ?? \ 050                             079 / ??
+                                 ?? \ 051                           078 / &lt;&gt; RAM D3
+                                  ?? \ 052                         077 / -- GND
+                                   ?? \ 053                       076 / &lt;&gt; RAM D0
+                                    ?? \ 054                     075 / &lt;&gt; RAM D1
+                                     ?? \ 055                   074 / -&gt; LA04 / LA00
+                                      NC \ 056                 073 / -&gt; LA07 / LA12
+                                       ?? \ 057               072 / -&gt; LA03 / LA06
+                                   ALE1 &lt;- \ 058             071 / -&gt; LA10 / LA08
+                                 RAM /WE &lt;- \ 059           070 / -&gt; LA14
+                                          ?? \ 060         069 / -&gt; LA16 / LA13
+                                      ALE2 &lt;- \ 061       068 / -&gt; LA15 / LA09
+                                    RAM /OE &lt;- \ 062     067 / -&gt; LA05 / LA02
+                                         GND -- \ 063   066 / -&gt; LA01 / LA11
+                                          GND -- \ 064 065 / -- +5V
+                                                  +------+/
+</pre>
+<p>Source: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=20529">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__fukutake-study-box.html">≪ 前: Fukutake Study Box</a></span><span><a href="../item/hardware__hardware-pinout.html">次: Hardware pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

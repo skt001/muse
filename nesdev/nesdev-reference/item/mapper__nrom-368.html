@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NROM-368 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NROM-368</div>
+</header>
+<h1>NROM-368 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NROM-368">NROM-368</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-05-27T10:13:09Z（rev 23845）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NROM-368</div>
+<h2>説明</h2>
+<p><b>NROM-368</b> is a name for a theoretical extension to all mappers incapable of banking PRG, such as <a href="../item/mapper__nrom.html" title="NROM">NROM</a>, <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a>, <a href="../item/mapper__cprom.html" title="CPROM">CPROM</a>, <a href="../item/mapper__ines-mapper-184.html" title="INES Mapper 184">Sunsoft 1</a> (outside of the unemulated Fantasy Zone configuration), and <a href="../item/mapper__ines-mapper-218.html" title="INES Mapper 218">CHR-less</a>, allowing 46 KiB of linearly addressed ROM instead of 32 KiB.
+The name comes from the naming scheme for Nintendo's NROM boards, as 368 kilobits of PRG ROM are addressable.
+Its original intent was to provide more space for a game written in C, as cc65 tends not to be good at optimizing for space.
+</p><p>To date it has not been used for any ROM release.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Format">Format</h2></div>
+<p>The PRG ROM is 47104 bytes in size.
+Due to constraints of the <a href="../item/fileformat__ines.html" title="INES">iNES</a> format, it is padded at the beginning with 2048 bytes of ignored data so that it is an even multiple of 16384 bytes; the rest is loaded in order into $4800-$7FFF, $8000-$BFFF, and $C000-$FFFF.
+</p><p>So an <a href="../item/fileformat__ines.html" title="INES">iNES</a> or <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> image would look like this:
+</p>
+<ol><li>16 bytes: Header. PRG ROM size must be 3. Trainer and battery are forbidden; NES 2.0 PRG RAM size must be 0.</li>
+<li>2048 bytes: Ignored.</li>
+<li>47104 bytes: PRG ROM mapped to $4800-$FFFF.</li>
+<li>8192×<i>n</i> bytes: CHR ROM mapped to PPU $0000-$1FFF.</li></ol>
+<p>The <a href="../item/fileformat__unif.html" title="UNIF">UNIF</a> encapsulation should ignore all padding and just have <tt>PRG0</tt> be exactly 47104 bytes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>Just as the addition of PRG RAM and bus conflict avoidance to these mappers takes <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">one chip to decode</a>, the addition of $4800-$7FFF also takes one chip that uses /ROMSEL, M2, and A14-A11 to construct an enable signal for the PRG ROM.
+This is a <a href="../item/hardware__7485.html" title="7485">74HC85</a> comparator.
+</p>
+<dl><dd><i>TO DO: Once the circuit is tested on a real PCB, details of how to wire up the '85 will be given here.</i></dd></dl>
+<p>A14 through A0 go to the PRG ROM as is, and /ROMSEL goes to A15.
+When burning the EPROM, you have to rearrange the 16 KiB segments of the PRG ROM into the order 1, 2, 0, 0, as /ROMSEL is inverted compared to A15.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=8921">BBS topic</a>, including <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=94322#p94322">wiring instructions</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__cprom.html">CPROM</a></li>
+<li><a href="../item/mapper__ines-mapper-184.html">INES Mapper 184</a></li>
+<li><a href="../item/mapper__ines-mapper-218.html">INES Mapper 218</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/fileformat__unif.html">UNIF</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/hardware__7485.html">7485</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nrom.html">≪ 前: NROM</a></span><span><a href="../item/mapper__pirate-fme7.html">次: Pirate FME7 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

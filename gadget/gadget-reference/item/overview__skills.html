@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/overview.html">プロトコル概要</a> ／ Skills</div>
+</header>
+<h1>Skills <span class="tag">[プロトコル概要]</span></h1>
+<div class="meta"><strong>分類:</strong> プロトコル概要<br>
+<strong>出典ファイル:</strong> <code>protocols/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Skills</div>
+<h2>説明</h2>
+<p>A skill is something a gadget can do for Muse beyond the base protocol, called by name with JSON parameters. One schema serves BLE and Wi-Fi: a skill is a Wi-Fi gadget's <code>link.register</code> command entry plus its name.</p>
+<p>The BLE skill command is legacy: new firmware registers its commands as its own <code>link.register</code> entries over the device session (mgcommands.h, Device session), as a Wi-Fi gadget does, and Muse runs them directly. It lists <code>mg_command_session</code>, not <code>mg_command_skill</code>. The rest of this section stays for gadgets that shipped skills over BLE.</p>
+<pre><code class="language-json">{
+  "name": "device.led",
+  "description": "Set the gadget's LED colour. Values 0-255; all 0 turns it off.",
+  "required": {"r": {"type": "integer", "description": "Red 0-255"},
+               "g": {"type": "integer", "description": "Green 0-255"},
+               "b": {"type": "integer", "description": "Blue 0-255"}},
+  "optional": {"duration_ms": {"type": "integer", "description": "How long to show it, in ms (default 5000)"}},
+  "timeout_ms": 5000
+}</code></pre>
+<ul><li><code>type</code> is <code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code>, <code>object</code> or <code>array</code> (apps treat anything else as <code>string</code>). <code>timeout_ms</code> defaults to 10000.</li><li>Names are lowercase dotted <code>&lt;domain&gt;.&lt;verb&gt;</code>, ASCII, at most 48 bytes; descriptions at most 300 bytes. Muse reads the descriptions: say what the skill does, its ranges and what it returns.</li><li>The <strong>skills document</strong> a gadget reports is <code>{"v":1,"skills":[...],"manifest":{"url":"...","revision":"..."}}</code>, with <code>skills</code> and <code>manifest</code> each optional and at least one present. The manifest points at the full list for the build at a fixed revision; apps pass it to Muse and don't fetch it.</li><li>Results are <code>{"ok":true,"payload":{...}}</code> or <code>{"ok":false,"error":{"code":"...","message":"..."}}</code>, with codes <code>unknown_skill</code>, <code>invalid_params</code>, <code>busy</code>, <code>unsupported</code>, <code>failed</code> and <code>timeout</code>.</li><li>Over BLE, legacy firmware carries the document and invocations in <code>mg_command_skill</code> (0x88) chunks (mgcommands.h, Skills, has the framing and rules). A Wi-Fi gadget adds every skill to <code>link.register</code> as a normal command and answers <code>device.skills</code> with the same document.</li><li>The phone app adds base skills itself, built from the rest of the protocol: <code>device.status</code> (always), <code>device.ota</code> (only when the gadget exposes the MCUmgr SMP service) and <code>device.buzz</code> (gadgets that list <code>haptics_enabled</code>). Firmware never lists those names; a gadget skill with one of them is ignored.</li><li>No skill is privileged yet: a client that may invoke at all (on a release build of a set-up gadget, one whose token proof matched) may run any listed skill, so firmware lists only skills that are safe to run.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/overview.html">分類ページ: プロトコル概要</a></li>
+<li><a href="../item/overview__top.html">Protocols</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__gadget-setup-over-muse-link.html">Gadget setup over Muse Link</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__which-vm-a-set-up-device-connects-to.html">Which VM a set-up device connects to</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__gadget-setup-v2.html">Gadget setup v2</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__automated-setup-tests.html">Automated setup tests</a> <span class="count">(protocols/README.md)</span></li>
+<li><a href="../item/overview__security.html">Security</a> <span class="count">(protocols/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/overview__security.html">≪ 前: Security</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC3 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ VRC3</div>
+</header>
+<h1>VRC3 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/VRC3">VRC3</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-09-14T01:56:56Z（rev 21300）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">VRC3</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>VRC3</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Konami
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=73">1 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>350685
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__vrc3-pinout.html" title="VRC3 pinout">VRC3 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K, fixed
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K RAM
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8K, fixed
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Fixed H or V, controlled by solder pads
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__vrc3.html" class="mw-redirect" title="INES Mapper 073">073</a>
+</td></tr></tbody></table>
+</div>
+<p>The Konami VRC3 is an <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a> apparently used only for the game <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/1783/salamander">Salamander</a>. The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format assigns <b>mapper 73</b> to VRC3.
+</p><p><br>
+</p>
+
+
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: optional 8 KiB PRG RAM bank</li>
+<li>CPU $8000-$BFFF: 16 KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KiB PRG ROM bank, fixed to the last bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Select_($F000-$FFFF)"><span id="PRG_Select_.28.24F000-.24FFFF.29"></span>PRG Select ($F000-$FFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... .PPP
+      |||
+      +++- Select 16 KB PRG ROM at $8000
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch_0_($8000-$8FFF)"><span id="IRQ_Latch_0_.28.248000-.248FFF.29"></span>IRQ Latch 0 ($8000-$8FFF)</h3></div>
+<pre>7  bit  0
+---------
+.... LLLL
+     ||||
+     ++++- Bits 0-3 of IRQ latch.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch_1_($9000-$9FFF)"><span id="IRQ_Latch_1_.28.249000-.249FFF.29"></span>IRQ Latch 1 ($9000-$9FFF)</h3></div>
+<pre>7  bit  0
+---------
+.... LLLL
+     ||||
+     ++++- Bits 4-7 of IRQ latch.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch_2_($A000-$AFFF)"><span id="IRQ_Latch_2_.28.24A000-.24AFFF.29"></span>IRQ Latch 2 ($A000-$AFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... LLLL
+     ||||
+     ++++- Bits 8-11 of IRQ latch.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Latch_3_($B000-$BFFF)"><span id="IRQ_Latch_3_.28.24B000-.24BFFF.29"></span>IRQ Latch 3 ($B000-$BFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... LLLL
+     ||||
+     ++++- Bits 12-15 of IRQ latch.
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Control_($C000-$CFFF)"><span id="IRQ_Control_.28.24C000-.24CFFF.29"></span>IRQ Control ($C000-$CFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... .MEA
+      |||
+      ||+- IRQ Enable on Acknowledgement (see $D000)
+      |+-- IRQ Enable (1=enabled)
+      +--- IRQ Mode (1=8-bit counter, 0=16-bit counter)
+</pre>
+<p>Any write to this register will acknowledge the pending IRQ.  If this register is written to with the <b>E</b> bit set, the 16-bit IRQ counter is reloaded with the 16-bit Latch value (set by writes to $8000-$BFFF).
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Acknowledge_($D000-$DFFF)"><span id="IRQ_Acknowledge_.28.24D000-.24DFFF.29"></span>IRQ Acknowledge ($D000-$DFFF)</h3></div>
+<pre>7  bit  0
+---------
+.... ....
+</pre>
+<p>Any write to this register will acknowledge the pending IRQ.  In addition, the <b>A</b> control bit moves to the <b>E</b> control bit, enabling or disabling IRQs. Writes to this register do not affect the current state of the IRQ counter.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Counter_Operation">IRQ Counter Operation</h2></div>
+<p>VRC3 IRQs operate differently from other VRCs.  The counter is 16 bits instead of 8 bits, and there is no
+scanline mode, only CPU cycle mode. Other aspects, however, are very similar.
+</p><p>IRQs on this mapper are generated through a 16-bit counter, which is incremented each CPU cycle (if enabled). When it overflows from $FFFF, an IRQ is generated, and the counter is reloaded with the 16-bit latch value.
+</p><p>When the IRQ mode bit (<b>M</b>) is set, the upper 8 bits of the counter are ignored (and never incremented) and IRQs are generated when the lower 8 bits overflow from $FF. When the IRQ is triggered, only the low 8 bits are reloaded from the latch value. Reloading with a write to $C000 with <b>E</b> set will always reload all 16 bits, regardless of mode.
+</p><p>When IRQs are disabled (<b>E</b> control bit clear), the IRQ counter does not increment.
+</p><p>Writing to the acknowledge register at $D000 automatically moves control bit <b>A</b> into control bit <b>E</b>, allowing the IRQ to be easily re-enabled while acknowledging.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">Disch's Mapper Notes</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc3-pinout.html">VRC3 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__vrc2-pinout.html">≪ 前: VRC2 pinout</a></span><span><a href="../item/mapper__vrc3-pinout.html">次: VRC3 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

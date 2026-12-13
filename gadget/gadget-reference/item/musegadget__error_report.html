@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.error_report | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.error_report</div>
+</header>
+<h1>musegadget.error_report <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/error_report.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.error_report</div>
+<h2>説明</h2>
+<p>Tell the Muse, once, that the previous run of the service crashed.</p>
+<p><code>watch_run</code> wraps the service's whole run and keeps a small record in the state directory. A run that ends in an exception, or that vanishes while the machine stays up (killed, out of memory), leaves the record behind; the next run turns it into one <code>link.error_report</code> message (protocols/ERROR_REPORT.md) and the service sends it after it registers.</p>
+<p>The report names the exception's type and where it was raised (file name, line and function). It never carries the exception's message, a path, a log line or anything else that could name the device, its network or its owner.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RECORD_FILE</code></td><td><code>RECORD_FILE = config.ERROR_REPORT_FILE</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ENABLE_ENV</code></td><td><code>ENABLE_ENV = 'MUSEGADGET_ERROR_REPORT'</code></td><td><p>"0" turns crash reports off: nothing is recorded and nothing is sent.</p></td></tr>
+<tr><td>定数</td><td><code>SCHEMA_VERSION</code></td><td><code>SCHEMA_VERSION = 1</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_VERSION_CHARS</code></td><td><code>MAX_VERSION_CHARS = 31</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_CAUSE_CHARS</code></td><td><code>MAX_CAUSE_CHARS = 47</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>MAX_DETAIL_CHARS</code></td><td><code>MAX_DETAIL_CHARS = 95</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>enabled</code></td><td><code>enabled -&gt; bool</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>watch_run</code></td><td><code>watch_runversion: str, directory: Path | None=None -&gt; Iterator[None]</code></td><td><p>Wrap the service's run: an exception that escapes it is a crash.</p>
+<p>Stopping on a signal, <code>KeyboardInterrupt</code> and <code>SystemExit</code> are clean exits.</p></td></tr>
+<tr><td>関数</td><td><code>pending_message</code></td><td><code>pending_messagedirectory: Path | None=None -&gt; dict | None</code></td><td><p>The <code>link.error_report</code> message waiting to be sent, if any.</p></td></tr>
+<tr><td>関数</td><td><code>mark_sent</code></td><td><code>mark_sentdirectory: Path | None=None -&gt; None</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>run_alive</code></td><td><code>run_aliverun: object -&gt; bool</code></td><td><p>Whether the service that wrote this run record is still running: no fault recorded (one that escaped ends it), this boot's, its pid alive.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__doctor.html">≪ 前: musegadget.doctor</a></span><span><a href="../item/musegadget__executor.html">次: musegadget.executor ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

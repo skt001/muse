@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU registers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU registers</div>
+</header>
+<h1>CPU registers <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_registers">CPU registers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-08-09T21:52:40Z（rev 21223）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU registers</div>
+<h2>説明</h2>
+<p>The registers on the NES CPU are just like on the 6502.  There is the accumulator, 2 indexes, a program counter, the stack pointer, and the status register.  Unlike many CPU families, members do not have generic groups of registers like say, R0 through R7.
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Accumulator">Accumulator</h3></div>
+<p><b>A</b> is byte-wide and along with the <a href="https://en.wikipedia.org/wiki/arithmetic_logic_unit" class="extiw" title="wikipedia:arithmetic logic unit">arithmetic logic unit</a> (ALU), supports using the status register for carrying, overflow detection, and so on.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Indexes">Indexes</h3></div>
+<p><b>X</b> and <b>Y</b> are byte-wide and used for several addressing modes.  They can be used as loop counters easily, using INC/DEC and branch instructions.  Not being the accumulator, they have limited addressing modes themselves when loading and saving.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Program_Counter">Program Counter</h3></div>
+<p>The 2-byte program counter <b>PC</b> supports 65536 direct (unbanked) memory locations, however not all values are sent to the cartridge.  It can be accessed either by allowing CPU's internal fetch logic increment the address bus, an interrupt (NMI, Reset, IRQ/BRQ), and using the RTS/JMP/JSR/Branch instructions.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Stack_Pointer">Stack Pointer</h3></div>
+<p><b>S</b> is byte-wide and can be accessed using interrupts, pulls, pushes, and transfers.
+It indexes into a 256-byte <a href="../item/misc__stack.html" title="Stack">stack</a> at $0100-$01FF.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Status_Register">Status Register</h3></div>
+<p><b>P</b> has 6 bits used by the ALU but is byte-wide.  PHP, PLP, arithmetic, testing, and branch instructions can access this register. See <a href="../item/misc__status-flags.html" title="Status flags">status flags</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/misc__stack.html">Stack</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-power-up-state.html">≪ 前: CPU power up state</a></span><span><a href="../item/cpu__cpu-unofficial-opcodes.html">次: CPU unofficial opcodes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

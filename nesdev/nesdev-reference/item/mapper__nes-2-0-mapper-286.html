@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 286 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 286</div>
+</header>
+<h1>NES 2.0 Mapper 286 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_286">NES 2.0 Mapper 286</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-08T15:04:29Z（rev 24644）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 286</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 286</b> is used for Benshieng multicarts. Its UNIF mapper is <b>BMC-BS-5</b>. The hardware latches the address rather than the data bus bits.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$9FFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KiB switchable PRG-ROM bank</li>
+<li>PPU $0000-$07FF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $0800-$0FFF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $1000-$17FF: 2 KiB switchable CHR-ROM bank</li>
+<li>PPU $1800-$1FFF: 2 KiB switchable CHR-ROM bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="CHR-ROM_Select_($8000-$9FFF)"><span id="CHR-ROM_Select_.28.248000-.249FFF.29"></span>CHR-ROM Select ($8000-$9FFF)</h2></div>
+<pre>A~[100. RR.. .... BBBB]
+        ||        ++++- Select 2 KiB CHR-ROM bank number
+        ||              in range selected by address bits 8-9
+        ++------------- Select 2 KiB PPU address range for which BBBB applies
+                        00: PPU $0000-$07FF
+                        01: PPU $0800-$0FFF
+                        10: PPU $1000-$17FF
+                        11: PPU $1800-$1FFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Select_($A000-$BFFF)"><span id="PRG-ROM_Select_.28.24A000-.24BFFF.29"></span>PRG-ROM Select ($A000-$BFFF)</h2></div>
+<p>The AND mask to which the PRG-ROM Select responds is determined in bits 4-7 by four solder pads.
+</p>
+<pre>A~[101. RR.. DDDD BBBB]
+        ||   |||| ++++- Select 8 KiB PRG-ROM bank number
+        ||   ||||       in range selected by address bits 8-9
+        ||   ++++------ AND mask from solder pads
+        ||              01: Pad #1
+        ||              02: Pad #2
+        ||              04: Pad #3
+        ||              08: Pad #4
+        ++------------- Select 8 CPU address range for which BBBB applies
+                        00: CPU $8000-$9FFF
+                        01: CPU $A000-$BFFF
+                        10: CPU $C000-$DFFF
+                        11: CPU $E000-$FFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Nametable_Arrangement_($C000-$DFFF)"><span id="Nametable_Arrangement_.28.24C000-.24DFFF.29"></span>Nametable Arrangement ($C000-$DFFF)</h2></div>
+<pre>A~[110. .... .... ...N]
+                     +- Select Nametable arrangement
+                         0: Horizontal (CIRAM A10=PPU A10)
+                         1: Vertical (CIRAM A10=PPU A11)
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>The initial PRG bank values are 0xF.</li>
+<li>The multicart menu code has a programming error: when pressing Up from the first position to move the selection to the last game, subsequent game selections launch the wrong game.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-285.html">≪ 前: NES 2.0 Mapper 285</a></span><span><a href="../item/mapper__nes-2-0-mapper-287.html">次: NES 2.0 Mapper 287 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

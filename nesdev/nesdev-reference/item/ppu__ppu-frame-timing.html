@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPU frame timing | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ PPU frame timing</div>
+</header>
+<h1>PPU frame timing <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PPU_frame_timing">PPU frame timing</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-09T07:51:10Z（rev 24376）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PPU frame timing</div>
+<h2>説明</h2>
+<p>The following behavior is tested by the <a href="../item/misc__emulator-tests.html" class="mw-redirect" title="Emulator Tests">ppu_vbl_nmi_timing test ROMs</a>. Only the NTSC PPU is covered, though most probably applies to the PAL PPU.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Even/Odd_Frames"><span id="Even.2FOdd_Frames"></span>Even/Odd Frames</h2></div>
+<ul><li>The PPU has an even/odd flag that is toggled every frame, regardless of whether rendering is enabled or disabled.</li>
+<li>With rendering disabled (background and sprites disabled in <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPUMASK ($2001)</a>), each PPU frame is 341*262=89342 PPU clocks long. There is no skipped clock every other frame.</li>
+<li>With rendering enabled, each odd PPU frame is one PPU clock shorter than normal. This is done by skipping the first idle tick on the first visible scanline (by jumping directly from (339,261) on the pre-render scanline to (0,0) on the first visible scanline and doing the last cycle of the last dummy nametable fetch there instead; see <a href="https://www.nesdev.org/wiki/File:Ppu.svg" title="File:Ppu.svg">this diagram</a>).</li>
+<li>By keeping rendering disabled until after the time when the clock is skipped on odd frames, you can get a different color dot crawl pattern than normal (it looks more like that of interlace, where colors flicker between two states rather than the normal three). Presumably Battletoads (and others) encounter this, since it keeps the BG disabled until well after this time each frame.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CPU-PPU_Clock_Alignment">CPU-PPU Clock Alignment</h2></div>
+<p>The NTSC PPU runs at 3 times the CPU <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">clock rate</a>, so <i>for a given power-up</i> PPU events can occur on one of three relative alignments with the CPU clock they fall within. Since the PPU divides the master clock by four, there are actually more than just three alignments possible: The beginning of a CPU tick could be offset by 0-3 master clock ticks from the nearest following PPU tick. The results below only cover one particular set of alignments, namely the one which gives the fewest number of special cases, where a read will see a change to a flag if and only if it starts at or after the PPU tick where the flag changes. (Other alignments might cause the change to be visible 1 PPU tick earlier or later; see <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=62253">this thread</a>.)
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Synchronizing_the_CPU_and_PPU_clocks">Synchronizing the CPU and PPU clocks</h3></div>
+<p>If rendering is off, each frame will be 341*262/3 = 29780 2/3 CPU clocks long. If the CPU checks the VBL flag in a loop every 29781 clocks, the read will occur one PPU tick later relative to the start of the frame each frame, until at some point the CPU "catches up" to the location where the flag gets set. At this point, the CPU and PPU synchronization is known down the PPU tick.
+</p>
+<pre>During frame 5 below, the CPU will read the VBL flag as set, and the loop will stop.
+
+Frame 1: ...-C---V-...
+Frame 2: ...--C--V-...
+Frame 3: ...---C-V-...
+Frame 4: ...----CV-...
+Frame 5: ...-----*-...
+
+-: PPU tick
+C: Location where the CPU starts reading $2002
+V: Location where the VBL flag is set in $2002
+*: Beginning of $2002 read synched with VBL flag setting
+
+(This assumes the alignment with the fewest number of special cases as mentioned above.)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="VBL_Flag_Timing">VBL Flag Timing</h2></div>
+<dl><dd><i>See also: <a href="../item/programming__nmi.html" title="NMI">NMI</a></i></dd></dl>
+<ul><li>Reading $2002 within a few PPU clocks of when VBL is set results in special-case behaviour. If $2002 is read as clear one PPU clock before a VBL, the flag is not set and the NMI is not generated for that frame. If $2002 is read as set on the same PPU clock or one after a VBL, The flag is then cleared, but the NMI for that frame is still not generated. Reading two or more PPU clocks before/after the flag is set behaves normally (reads flag's value, clears it, and doesn't affect NMI operation). This suppression behaviour is due to the $2002 read pulling the NMI line back up too quickly after it drops (NMI is active low) for the CPU to see it. (CPU inputs (like NMI) are sampled each clock.)</li>
+<li>On an NTSC machine, the VBL flag is cleared 6820 PPU clocks (exactly 20 scanlines) after it is set. In other words, it's cleared at the start of the pre-render scanline. (<i>TO DO: confirmation on <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">PAL NES and common PAL famiclone</a></i>)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/ppu__ppu-rendering.html" title="PPU rendering">PPU rendering</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">Cycle reference chart</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/misc__emulator-tests.html">Emulator tests</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/ppu__ppu-rendering.html">PPU rendering</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__ppu-attribute-tables.html">≪ 前: PPU attribute tables</a></span><span><a href="../item/ppu__ppu-glitches.html">次: PPU glitches ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

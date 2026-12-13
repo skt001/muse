@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APU Noise | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ APU Noise</div>
+</header>
+<h1>APU Noise <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/APU_Noise">APU Noise</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-01T10:21:43Z（rev 24597）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:APU">Category:APU</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">APU Noise</div>
+<h2>説明</h2>
+<p>The <b><a href="../item/apu__apu.html" title="APU">NES APU</a> noise channel</b> generates pseudo-random 1-bit noise at 16 different frequencies.
+</p>
+<pre>   <a href="../item/apu__apu.html#Glossary" title="APU">Timer</a> --&gt; <a href="#Operation">Shift Register</a>   <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a>
+                   |                |
+                   v                v
+<a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> -------&gt; Gate ----------&gt; Gate ---&gt; (to <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a>)
+</pre>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Noise_envelope_settings_($400C,_write)"><span id="Noise_envelope_settings_.28.24400C.2C_write.29"></span>Noise envelope settings ($400C, write)</h3></div>
+<pre>7  bit  0
+---- ----
+..LC VVVV
+  || ||||
+  || ++++- Channel volume value <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> divider reload value
+  |+------ Constant volume flag (override <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> output with V)
+  +------- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> halt flag <i>and</i> <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> loop flag
+</pre>
+<p>The <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> always runs regardless of the current state of constant volume flag (<tt>C</tt> bit) and the bit only controls if <tt>V</tt> bits override the <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a> output.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Noise_mode_and_period_($400E,_write)"><span id="Noise_mode_and_period_.28.24400E.2C_write.29"></span>Noise mode and period ($400E, write)</h3></div>
+<pre>7  bit  0
+---- ----
+M... PPPP
+|    ||||
+|    ++++- Noise period
++--------- Periodic noise mode
+</pre>
+<p>The timer period is set to entry <tt>P</tt> of the following, which determines how many CPU cycles happen between shift register clocks:
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th data-sort-type="number">Period (<tt>P</tt>)</th>
+<th>NTSC</th>
+<th>PAL
+</th></tr>
+<tr>
+<td><span data-sort-value="0">$0</span></td>
+<td>4</td>
+<td>4
+</td></tr>
+<tr>
+<td><span data-sort-value="1">$1</span></td>
+<td>8</td>
+<td>8
+</td></tr>
+<tr>
+<td><span data-sort-value="2">$2</span></td>
+<td>16</td>
+<td>14
+</td></tr>
+<tr>
+<td><span data-sort-value="3">$3</span></td>
+<td>32</td>
+<td>30
+</td></tr>
+<tr>
+<td><span data-sort-value="4">$4</span></td>
+<td>64</td>
+<td>60
+</td></tr>
+<tr>
+<td><span data-sort-value="5">$5</span></td>
+<td>96</td>
+<td>88
+</td></tr>
+<tr>
+<td><span data-sort-value="6">$6</span></td>
+<td>128</td>
+<td>118
+</td></tr>
+<tr>
+<td><span data-sort-value="7">$7</span></td>
+<td>160</td>
+<td>148
+</td></tr>
+<tr>
+<td><span data-sort-value="8">$8</span></td>
+<td>202</td>
+<td>188
+</td></tr>
+<tr>
+<td><span data-sort-value="9">$9</span></td>
+<td>254</td>
+<td>236
+</td></tr>
+<tr>
+<td><span data-sort-value="10">$A</span></td>
+<td>380</td>
+<td>354
+</td></tr>
+<tr>
+<td><span data-sort-value="11">$B</span></td>
+<td>508</td>
+<td>472
+</td></tr>
+<tr>
+<td><span data-sort-value="12">$C</span></td>
+<td>762</td>
+<td>708
+</td></tr>
+<tr>
+<td><span data-sort-value="13">$D</span></td>
+<td>1016</td>
+<td>944
+</td></tr>
+<tr>
+<td><span data-sort-value="14">$E</span></td>
+<td>2034</td>
+<td>1890
+</td></tr>
+<tr>
+<td><span data-sort-value="15">$F</span></td>
+<td><span data-sort-value="4068">4068 (2046 in <a href="../item/cpu__cpu-variants.html#Official_(NTSC)" title="CPU variants">early RP2A03 revisions</a>)</span></td>
+<td>3778
+</td></tr>
+<tr>
+<td colspan="3">Copy-friendly table:
+<pre>Rate  $0 $1  $2  $3  $4  $5   $6   $7   $8   $9   $A   $B   $C    $D    $E    $F
+      --------------------------------------------------------------------------
+NTSC   4, 8, 16, 32, 64, 96, 128, 160, 202, 254, 380, 508, 762, 1016, 2034, 4068 (2046 in old)
+PAL    4, 8, 14, 30, 60, 88, 118, 148, 188, 236, 354, 472, 708,  944, 1890, 3778</pre>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Length_counter_load_value_($400F,_write)"><span id="Length_counter_load_value_.28.24400F.2C_write.29"></span>Length counter load value ($400F, write)</h3></div>
+<pre>7  bit  0
+---- ----
+LLLL L...
+|||| |
+++++-+---- <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length counter</a> load value
+</pre>
+<p>Writing to this register also restarts <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Operation">Operation</h2></div>
+<p>The shift register is 15 bits wide LFSR.
+</p><p>When the timer clocks the shift register, the following actions occur in order:
+</p>
+<ol><li>Feedback is calculated as the exclusive-OR of bit 0 and one other bit: bit 6 if <a href="#Noise_mode_and_period_($400E,_write)">periodic noise mode (<tt>M</tt> bit)</a> is set, otherwise bit 1.</li>
+<li>The shift register is shifted right by one bit.</li>
+<li>Bit 14, the leftmost bit, is set to the feedback calculated earlier.</li></ol>
+<p>This results in a pseudo-random bit sequence, 32767 steps long when Mode flag is clear, and randomly 93 or 31 steps long otherwise. (The particular 31- or 93-step sequence depends on where in the 32767-step sequence the shift register was when Mode flag was set).
+</p><p>The <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a> receives the current <a href="../item/apu__apu-envelope.html" title="APU Envelope">envelope volume</a> except when
+</p>
+<ul><li>bit 0 of the shift register is set, or</li>
+<li>the <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">length counter</a> is zero</li></ul>
+<p>Within the <a href="../item/apu__apu-mixer.html" title="APU Mixer">mixer</a>, the <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DMC">DMC</a> output level has a noticeable effect on the noise's audio gain.
+</p><p>On power-up, the shift register is loaded with the value 1. Reset does not affect shift register.
+</p><p>In the earliest revisions of the 2A03 CPU, the <a href="#Noise_mode_and_period_($400E,_write)">periodic noise flag (<tt>M</tt> bit)</a> was nonexistent: the shift register always used bits 0 and 1 for feedback, and the lowest period (rate $F) lasts 2046 M2 cycles instead of 4068. These CPUs were used in the first batch of Famicom consoles (which were recalled), in Vs. System boards, and in the arcade games that used the 2A03 as a sound coprocessor.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p><p>The 93-step sequence is about a quarter tone (50 cents) sharp relative to A440 tuning. The approximate frequencies and pitches (in <a href="https://en.wikipedia.org/wiki/Helmholtz_pitch_notation#Variations" class="extiw" title="wikipedia:Helmholtz pitch notation">LilyPond's variant of Helmholtz notation</a>) are as follows:
+</p>
+<table class="wikitable">
+<caption>Pitches of 93-step noise
+</caption>
+<tbody><tr>
+<td>
+</td>
+<td colspan="4" bgcolor="FFDDDD">NTSC
+</td>
+<td colspan="4" bgcolor="DDDDFF">PAL
+</td></tr>
+<tr>
+<th><a href="#Noise_mode_and_period_($400E,_write)">$400E</a> value</th>
+<th>Clock rate</th>
+<th>Repeat rate</th>
+<th>MIDI note</th>
+<th>Pitch</th>
+<th>Clock rate</th>
+<th>Repeat rate</th>
+<th>MIDI note</th>
+<th>Pitch
+</th></tr>
+<tr>
+<td>$80</td>
+<td>447443.2 Hz</td>
+<td>4811.2 Hz</td>
+<td>110.41</td>
+<td>d''''' + 41¢</td>
+<td>415651.8 Hz</td>
+<td>4469.4 Hz</td>
+<td>109.13</td>
+<td>c#''''' + 13¢
+</td></tr>
+<tr>
+<td>$81</td>
+<td>223721.6 Hz</td>
+<td>2405.6 Hz</td>
+<td>98.41</td>
+<td>d'''' + 41¢</td>
+<td>207825.9 Hz</td>
+<td>2234.7 Hz</td>
+<td>97.13</td>
+<td>c#'''' + 13¢
+</td></tr>
+<tr>
+<td>$82</td>
+<td>111860.8 Hz</td>
+<td>1202.8 Hz</td>
+<td>86.41</td>
+<td>d''' + 41¢</td>
+<td>118757.6 Hz</td>
+<td>1277.0 Hz</td>
+<td>87.45</td>
+<td>d#''' + 45¢
+</td></tr>
+<tr>
+<td>$83</td>
+<td>55930.4 Hz</td>
+<td>601.4 Hz</td>
+<td>74.41</td>
+<td>d'' + 41¢</td>
+<td>55420.2 Hz</td>
+<td>595.9 Hz</td>
+<td>74.25</td>
+<td>d'' + 25¢
+</td></tr>
+<tr>
+<td>$84</td>
+<td>27965.2 Hz</td>
+<td>300.7 Hz</td>
+<td>62.41</td>
+<td>d' + 41¢</td>
+<td>27710.1 Hz</td>
+<td>298.0 Hz</td>
+<td>62.25</td>
+<td>d' + 25¢
+</td></tr>
+<tr>
+<td>$85</td>
+<td>18643.5 Hz</td>
+<td>200.5 Hz</td>
+<td>55.39</td>
+<td>g + 39¢</td>
+<td>18893.3 Hz</td>
+<td>203.2 Hz</td>
+<td>55.62</td>
+<td>g + 62¢
+</td></tr>
+<tr>
+<td>$86</td>
+<td>13982.6 Hz</td>
+<td>150.4 Hz</td>
+<td>50.41</td>
+<td>d + 41¢</td>
+<td>14089.9 Hz</td>
+<td>151.5 Hz</td>
+<td>50.54</td>
+<td>d + 54¢
+</td></tr>
+<tr>
+<td>$87</td>
+<td>11186.1 Hz</td>
+<td>120.3 Hz</td>
+<td>46.55</td>
+<td>a#, + 55¢</td>
+<td>11233.8 Hz</td>
+<td>120.8 Hz</td>
+<td>46.62</td>
+<td>a#, + 62¢
+</td></tr>
+<tr>
+<td>$88</td>
+<td>8860.3 Hz</td>
+<td>95.3 Hz</td>
+<td>42.51</td>
+<td>f#, + 51¢</td>
+<td>8843.7 Hz</td>
+<td>95.1 Hz</td>
+<td>42.48</td>
+<td>f#, + 48¢
+</td></tr>
+<tr>
+<td>$89</td>
+<td>7046.3 Hz</td>
+<td>75.8 Hz</td>
+<td>38.55</td>
+<td>d, + 55¢</td>
+<td>7044.9 Hz</td>
+<td>75.8 Hz</td>
+<td>38.54</td>
+<td>d, + 54¢
+</td></tr>
+<tr>
+<td>$8A</td>
+<td>4709.9 Hz</td>
+<td>50.6 Hz</td>
+<td>31.57</td>
+<td>g,, + 57¢</td>
+<td>4696.6 Hz</td>
+<td>50.5 Hz</td>
+<td>31.52</td>
+<td>g,, + 52¢
+</td></tr>
+<tr>
+<td>$8B</td>
+<td>3523.2 Hz</td>
+<td>37.9 Hz</td>
+<td>26.55</td>
+<td>d,, + 55¢</td>
+<td>3522.5 Hz</td>
+<td>37.9 Hz</td>
+<td>26.54</td>
+<td>d,, + 54¢
+</td></tr>
+<tr>
+<td>$8C</td>
+<td>2348.8 Hz</td>
+<td>25.3 Hz</td>
+<td>19.53</td>
+<td>g,,, + 53¢</td>
+<td>2348.3 Hz</td>
+<td>25.3 Hz</td>
+<td>19.52</td>
+<td>g,,, + 52¢
+</td></tr>
+<tr>
+<td>$8D</td>
+<td>1761.6 Hz</td>
+<td>18.9 Hz</td>
+<td>14.55</td>
+<td>d,,, + 55¢</td>
+<td>1761.2 Hz</td>
+<td>18.9 Hz</td>
+<td>14.54</td>
+<td>d,,, + 54¢
+</td></tr>
+<tr>
+<td>$8E</td>
+<td>879.9 Hz</td>
+<td>9.5 Hz</td>
+<td>2.53</td>
+<td>d,,,, + 53¢</td>
+<td>879.7 Hz</td>
+<td>9.5 Hz</td>
+<td>2.52</td>
+<td>d,,,, + 52¢
+</td></tr>
+<tr>
+<td>$8F</td>
+<td>440.0 Hz</td>
+<td>4.7 Hz</td>
+<td>-9.47</td>
+<td>d,,,,, + 53¢</td>
+<td>440.1 Hz</td>
+<td>4.7 Hz</td>
+<td>-9.47</td>
+<td>d,,,,, + 53¢
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?p=58046#p58046">[1]</a>: first CPU revisions used in arcade boards.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="https://bsky.app/profile/plgdavid.bsky.social/post/3llhf3ocbx22d">[2]</a>: David Viens's post</span>
+</li>
+</ol></div>
+<p><br>
+</p>
+<table class="collapsible collapsed" style="width: 100%; border: 1px solid #000; padding: 0">
+<tbody><tr>
+<th style="background-color: #CCF; font-size: 120%" colspan="2"><div style="float: left; font-size: 80%"><a href="https://www.nesdev.org/wiki/Template:APU_nav" title="Template:APU nav">V</a> | <a href="https://www.nesdev.org/w/index.php?title=Template_talk:APU_nav&amp;action=edit&amp;redlink=1" class="new" title="Template talk:APU nav (page does not exist)">T</a></div> <a href="../item/apu__apu.html" title="APU">APU</a>
+</th></tr>
+<tr>
+<td style="background-color: #DDF"><b>Concepts</b></td>
+<td><a href="../item/apu__apu.html" class="mw-redirect" title="APU registers">Registers</a> | <a href="../item/apu__apu-basics.html" title="APU basics">Basics</a> | <a href="../item/apu__apu-period-table.html" title="APU period table">Period table</a> 
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Channels</b></td>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulse 1 and Pulse 2</a> | <a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> | <a class="mw-selflink selflink">Noise</a> | <a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Components</b></td>
+<td><a href="../item/apu__apu-envelope.html" title="APU Envelope">Envelope</a> | <a href="../item/apu__apu-pulse.html" class="mw-redirect" title="APU Sweep">Sweep</a> | <a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> | <a href="../item/apu__apu-length-counter.html" title="APU Length Counter">Length Counter</a> | <a href="../item/programming__dma.html" title="DMA">DMA</a> | <a href="../item/apu__apu-mixer.html" title="APU Mixer">Mixer</a>
+</td></tr>
+<tr>
+<td style="background-color: #DDF"><b>Expansion audio</b></td>
+<td><a href="../item/apu__fds-audio.html" title="FDS audio">2C33 (Disk System)</a> | <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5</a> | <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> | <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7</a> | <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163</a> | <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B</a> | <a href="../item/mapper__ines-mapper-086.html#Registers" title="INES Mapper 086">µPD7756</a>
+</td></tr></tbody></table>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/apu__apu-length-counter.html">APU Length Counter</a></li>
+<li><a href="../item/apu__apu-envelope.html">APU Envelope</a></li>
+<li><a href="../item/apu__apu-mixer.html">APU Mixer</a></li>
+<li><a href="../item/cpu__cpu-variants.html">CPU variants</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/apu__apu-basics.html">APU basics</a></li>
+<li><a href="../item/apu__apu-period-table.html">APU period table</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__apu-mixer.html">≪ 前: APU Mixer</a></span><span><a href="../item/apu__apu-noise-register-table.html">次: APU Noise/Register table ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

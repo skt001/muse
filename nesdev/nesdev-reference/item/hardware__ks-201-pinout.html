@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KS-201 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ KS-201 pinout</div>
+</header>
+<h1>KS-201 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/KS-201_pinout">KS-201 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-09-28T20:53:01Z（rev 6142）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">KS-201 pinout</div>
+<h2>説明</h2>
+<p>National Semiconductor KS-201: 28-pin DIP (Canonically <a href="../item/mapper__nes-2-0-mapper-554.html" title="NES 2.0 Mapper 554">NES 2.0 Mapper 554</a>)
+</p>
+<pre>           .-\_/-.
+ CPU M2 -&gt; |01 28| -- +5V              
+ CPU A1 -&gt; |02 27| -&gt; PRG A13
+ CPU A2 -&gt; |03 26| -&gt; PRG A14
+ CPU A3 -&gt; |04 25| -&gt; PRG A15
+ CPU A4 -&gt; |05 24| -&gt; PRG A16
+ CPU A5 -&gt; |06 23| -&gt; CHR A13
+ CPU A6 -&gt; |07 22| -&gt; CHR A14
+ CPU A7 -&gt; |08 21| -&gt; CHR A15
+ CPU A8 -&gt; |09 20| -&gt; CHR A16
+ CPU A9 -&gt; |10 19| -&gt; PRG /CE
+CPU A10 -&gt; |11 18| &lt;- unknown input (VCC)
+CPU A11 -&gt; |12 17| &lt;- CPU /ROMSEL
+CPU A12 -&gt; |13 16| &lt;- CPU A14
+    GND -- |14 15| &lt;- CPU A13
+           '-----'
+</pre>
+<p>This was also used on <a href="../item/mapper__nes-2-0-mapper-312.html" title="NES 2.0 Mapper 312">NES 2.0 Mapper 312</a>:
+</p>
+<pre>           .-\_/-.
+ CPU M2 -&gt; |01 28| -- +5V              
+ CPU A1 -&gt; |02 27| -&gt; <b>PRG /A14</b>
+ CPU A2 -&gt; |03 26| -&gt; <b>PRG A15</b>
+ CPU A3 -&gt; |04 25| -&gt; <b>PRG A16</b>
+ CPU A4 -&gt; |05 24| -&gt; <b>n/c</b>
+ CPU A5 -&gt; |06 23| -&gt; <b>n/c</b>
+ CPU A6 -&gt; |07 22| -&gt; <b>n/c</b>
+ CPU A7 -&gt; |08 21| -&gt; <b>n/c</b>
+ CPU A8 -&gt; |09 20| -&gt; <b>n/c</b>
+ CPU A9 -&gt; |10 19| -&gt; <b>n/c</b>
+CPU A10 -&gt; |11 18| &lt;- unknown input (VCC)
+CPU A11 -&gt; |12 17| &lt;- <b>CPU /A14</b>
+    <b>n/c</b> -&gt; |13 16| &lt;- <b>CPU /ROMSEL</b>
+    GND -- |14 15| &lt;- CPU A13
+           '-----'
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-554.html">NES 2.0 Mapper 554</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-312.html">NES 2.0 Mapper 312</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__kc5373b-010-pinout.html">≪ 前: KC5373B-010 pinout</a></span><span><a href="../item/hardware__kazzo.html">次: Kazzo ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

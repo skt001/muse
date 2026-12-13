@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSFe | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ NSFe</div>
+</header>
+<h1>NSFe <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NSFe">NSFe</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-01T00:17:08Z（rev 20474）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NSFe</div>
+<h2>説明</h2>
+<p><b>NSFe</b> is the <b>Extended Nintendo Sound Format</b> created by Disch and popularized by the <a rel="nofollow" class="external text" href="https://disch.zophar.net/notsofatso.php">NotSoFatso</a> NSF player. It is based on the original <a href="../item/apu__nsf.html" title="NSF">NSF</a> file format, but its data is organized differently and is not backward compatible with it.
+</p><p>The primary goal of NSFe was to add easily extensible metadata that the NSF format could not accommodate, such track names and times.
+</p><p>NSFe's chunky metadata has subsequently been incorporated into the <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> format.
+</p><p>All integers use a little-endian format.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Structure">Structure</h2></div>
+<p>The NSFe begins with a four byte header, containing the four characters 'NSFE'.
+</p>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   4   FOURCC   'N','S','F','E' (header)
+</pre>
+<p>After the header, a series of chunks will appear.
+</p><p>UTF-8 encoding is recommended for all strings used by this format.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Chunks">Chunks</h2></div>
+<p>All chunks have the same primary structure:
+</p>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   4   DWORD    Length of chunk data (n). Does not include the chunk's 8 byte header.
+$0004   4   FOURCC   Four character chunk ID.
+$0008   n   ----     Chunk data of specified length.
+</pre>
+<p>There are three chunks that are required for a well formed NSFe:
+</p>
+<ul><li>'INFO' - Similar to an NSF header, must appear before 'DATA' chunk.</li>
+<li>'DATA' - Raw ROM data.</li>
+<li>'NEND' - Last NSFe chunk in file.</li></ul>
+<p>Note the 'INFO' chunk must precede the 'DATA' chunk, and the 'NEND' chunk marks the end of the file; no further chunks should be read past 'NEND'.
+</p><p>If the first byte of a chunk's FourCC ID is a capital letter (i.e. 'A' to 'Z'), it indicates that this chunk is mandatory, and if the NSFe player cannot read this type of chunk it should not attempt to play the file. All other chunks are considered optional, and may be skipped by the NSFe player if necessary.
+</p><p>The NSFe format does not have a version number. Future revisions of the format, if necessary, can be accomplished with new mandatory chunk types.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="INFO">INFO</h3></div>
+<p>This required chunk describes the music data contained. This is similar to the NSF header.
+</p>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   2   WORD    (lo, hi) load address of data ($8000-FFFF)
+$0002   2   WORD    (lo, hi) init address of data ($8000-FFFF)
+$0004   2   WORD    (lo, hi) play address of data ($8000-FFFF)
+$0006   1   BYTE    PAL/NTSC bits
+                bit 0: if clear, this is an NTSC tune
+                bit 0: if set, this is a PAL tune
+                bit 1: if set, this is a dual PAL/NTSC tune
+                bits 2-7: not used. they *must* be 0
+$0007   1   BYTE    Extra Sound Chip Support
+                bit 0: if set, this song uses <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6 audio</a>
+                bit 1: if set, this song uses <a href="../item/mapper__vrc7-audio.html" title="VRC7 audio">VRC7 audio</a>
+                bit 2: if set, this song uses <a href="../item/apu__fds-audio.html" title="FDS audio">FDS audio</a>
+                bit 3: if set, this song uses <a href="../item/mapper__mmc5-audio.html" title="MMC5 audio">MMC5 audio</a>
+                bit 4: if set, this song uses <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">Namco 163 audio</a>
+                bit 5: if set, this song uses <a href="../item/apu__sunsoft-5b-audio.html" title="Sunsoft 5B audio">Sunsoft 5B audio</a>
+                bit 6: if set, this song uses <a href="../item/misc__vt02-sound.html" title="VT02+ Sound">VT02+ audio</a>
+                bit 7: future expansion: *must* be 0
+$0008   1   BYTE    Total songs   (1=1 song, 2=2 songs, etc)
+$0009   1   BYTE    Starting song (0=1st song, 1=2nd song, etc)
+</pre>
+<p>Note the following differences from NSF:
+</p>
+<ul><li>Title, author, and copyright information is not mandatory. See the 'auth' chunk for details.</li>
+<li>If bankswitching is required, it is specified in a subsequent 'BANK' chunk.</li>
+<li>The play routine will be called at the NMI rate for the specified system (NTSC or PAL) unless a 'RATE' chunk is used.</li>
+<li>The first song in the NSFe is 0, unlike NSF which begins with 1.</li></ul>
+<p>This chunk must be at least 9 bytes long. If starting song is missing, 0 may be assumed. Any extra data in this chunk may be ignored.
+</p><p>This chunk may not be used in <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> metadata.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="DATA">DATA</h3></div>
+<p>This chunk contains the raw ROM data. It will be placed at the load address specified by the 'INFO' chunk, unless bankswitched (the same as in NSF). There is no minimum length for this chunk, but data past 1MB is unusable due to the bank switching mechanisms of the NSF mapper.
+</p><p>This chunk may not be used in <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> metadata.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="NEND">NEND</h3></div>
+<p>This chunk may be any length, but any contained data may be ignored. Typically it will have 0 length.
+</p><p>Any data following the 'NEND' chunk will be ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="BANK">BANK</h3></div>
+<p>If the bank chunk is present, this NSFe should use bankswitching, and it contains 8 bytes specifying the 8 banks to initialize with. See <a href="../item/apu__nsf.html" title="NSF">NSF</a> for bankswitching details.
+</p><p>If this chunk is less than 8 bytes, presume 0 for the missing bytes. If longer, ignore the extra bytes.
+</p><p>This chunk may not be used in <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> metadata.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="RATE">RATE</h3></div>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   2   WORD    (lo, hi) Play speed, in 1/1000000th sec ticks, NTSC
+$0002   2   WORD    (lo, hi) Play speed, in 1/1000000th sec ticks, PAL (Optional)
+$0004   2   WORD    (lo, hi) Play speed, in 1/1000000th sec ticks, Dendy (Optional)
+</pre>
+<p>This chunk has 4 bytes. If present, the NSFe should use a custom rate for calling the PLAY routine. See equivalent in <a href="../item/apu__nsf.html" title="NSF">NSF</a> header at $06E and $078.
+</p><p>If the NSFe uses the default video refresh rates for PLAY, this chunk should be omitted for compatibility with older players.
+</p><p>If the Dendy speed is omitted, any Dendy playback should use the PAL speed. (If the PAL speed is omitted, its default rate should be used.) Use with the <b><a class="mw-selflink-fragment" href="#regn">regn</a></b> chunk to enable Dendy playback.
+</p><p><small>(Added 2018-1-2)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="NSF2">NSF2</h3></div>
+<p>A 1 byte chunk containing the equivalent of the <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> flags byte from its header at offset $7C. This permits the use of NSF2 features from an NSFe file.
+</p><p>This chunk may not be used in <a href="../item/apu__nsf2.html" title="NSF2">NSF2</a> metadata.
+</p><p><small>(Added 2019-3-2)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="VRC7">VRC7</h3></div>
+<p>The first byte designates a variant device replacing the VRC7 at the same register addresses.
+</p>
+<ul><li>0 = VRC7</li>
+<li>1 = YM2413</li></ul>
+<p>The next 128 or 152 bytes are optional, and contain a replacement patch set for the device. The first 8 bytes of this patch set are expected to be zero, since on the VRC7 patch 0 is custom-only. The larger 152-byte version of the patch set may additionally customize the rhythm mode instruments of YM2413 (not accessible on VRC7).
+</p><p>If a replacement patch set is not contained in this chunk, an appropriate default patch set should be used for the selected device.
+</p><p><small>(Added 2019-3-12)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="plst">plst</h3></div>
+<p>This optional chunk specifies the order in which to play tracks. Each byte specifies a track from the NSFe (note that the first track in the NSFe is track 0).
+</p><p>The length of the playlist is specified by the length of this chunk. It is not required to play all tracks, and they may be duplicated.
+</p><p>A player should normally stop when the playlist is finished. It may be useful to allow the user to turn off the playlist and select tracks from the NSFe manually.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="psfx">psfx</h3></div>
+<p>This optional chunk contains a tracks which are "sound effects" rather than music. Each byte specifies a track from the NSFe (note that the first track in the NSFe is track 0).
+</p><p>The length of this list is specified by the length of this chunk. Duplicate tracks may appear.
+</p><p>A player implementation may treat this as an optional alternate playlist for sound effects, like the 'plst' chunk above, where the 'plst' is the music only playlist, and 'psfx' is the sound effects playlist. It can also be treated as adding a "sound effect" flag to every listed track. (As a result, the user could be given the option not to listen to sound effects.)
+</p><p><small>(Added 2018-8-25)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="time">time</h3></div>
+<p>This optional chunk contains a list of 4 byte signed integers. Each integer represents the length in milliseconds for the corresponding NSFe track. Note this is unrelated to the 'plst' chunk; the times are for the tracks in the NSFe, not the tracks int he playlist. When the track has played for the specified time, it should begin fading out. A time of 0 is valid, and should begin fadeout immediately. A time of less than 0 represents the "default" time, which should be handled accordingly by the player.
+</p><p>This chunk should come after the 'INFO' chunk, so that the number of tracks is already known.
+</p><p>If this chunk is not long enough to specify all tracks in the NSF, a default time should be assumed for these tracks. Any extra data should be ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="fade">fade</h3></div>
+<p>This optional chunk contains a list of 4 byte signed integers. It is like the 'time' chunk, but instead specifies a fadeout length in milliseconds for each track. A fade time of 0 means the track should immediately end rather than fading out. A fade time of less than 0 represents the default fade time.
+</p><p>This chunk should come after the 'INFO' chunk, so that the number of tracks is already known.
+</p><p>If this chunk is not long enough to specify all tracks in the NSF, a default time should be assumed for these tracks. Any extra data should be ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="tlbl">tlbl</h3></div>
+<p>This optional chunk contains names for each track (tlbl = track label). This contains a series of null-terminated strings, in track order. (Like 'time' and 'fade', this is not related to the 'plst' chunk's playlist.)
+</p><p>This chunk should come after the 'INFO' chunk, so that the number of tracks is already known.
+</p><p>If there are not enough strings for every track, subsequent tracks should receive a default label (or no label) according to the player. Extra strings can be ignored.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="taut">taut</h3></div>
+<p>This optional chunk contains an author name for each track (taut = track author), useful if several composers contributed to this NSF. This contains a series of null-terminated strings, in track order. (Not related to 'plst' order.)
+</p><p>This chunk should come after the 'INFO' chunk, so that the number of tracks is already known.
+</p><p>If there are not enough strings for every track, subsequent tracks should receive an empty author. Extra strings can be ignored.
+</p><p><small>(Added 2018-8-25)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="auth">auth</h3></div>
+<p>This optional chunk contains four null-terminated strings describing in order:
+</p>
+<ol><li>Game title</li>
+<li>Artist</li>
+<li>Copyright</li>
+<li>Ripper</li></ol>
+<p>If not all strings are present, a default string (typically "&lt;?&gt;") can be assumed by the player.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="text">text</h3></div>
+<p>This optional chunk contains a single null-terminated string of any length. This may include a description of the contents, or any message from the author.
+</p><p>Newlines may either be CR+LF or LF, as commonly found in text files.
+</p><p><small>(Added 2012-12-16)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="mixe">mixe</h3></div>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   1   BYTE    Specify output device (see below).
+$0001   2   WORD    Signed 16-bit integer specifying millibels (1/100 dB) comparison with APU square volume
+</pre>
+<p>This optional chunk contains a list of output devices, and mixing information for each of them.
+</p><p>The comparison specifies relatively how loud a square wave played on the device at maximum volume (or other suitable waveform) compared to one at the same frequency from the built-in APU square channel. Any omitted device should instead use a default mix.
+</p><p>The primary use of this is for <a href="../item/apu__namco-163-audio.html" title="Namco 163 audio">N163</a> games, which mix the expansion audio at different levels on a per-game basis.  For other expansion audio there is no evidence of variation on that basis, so this chunk should not be used if the default mix is appropriate for the rip.
+</p><p>The secondary use is for homebrew music, especially multi-chip NSF, where the user may wish to be specific about the mix. For this reason all expansions are accessible here.
+</p><p>Device byte values:
+</p>
+<ul><li>0 - APU Squares - Default: 0</li>
+<li>1 - APU Triangle / Noise / DPCM - Comparison: Triangle - Default: -20</li>
+<li>2 - VRC6 - Default: 0</li>
+<li>3 - VRC7 - Comparison: Pseudo-square - Default: 1100</li>
+<li>4 - FDS - Default: 700</li>
+<li>5 - MMC5 - Default: 0</li>
+<li>6 - N163 - Comparison: 1-Channel mode - Default: 1100 or 1900</li>
+<li>7 - Sunsoft 5B - Comparison: Volume 12 ($C) - Default: -130</li></ul>
+<p>Reference test ROMs: <a rel="nofollow" class="external text" href="https://github.com/bbbradsmith/nes-audio-tests">https://github.com/bbbradsmith/nes-audio-tests</a>
+</p><p>Reference test results: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=17741">Forum: Audio levels survey, expansion audio etc.</a>
+</p><p>These comparisons should be done at a matched frequency, close to A440Hz, using a single channel at its maximum volume, playing a square wave if possible. Level comparisons, particularly for non-square waves, are based on RMS amplitude.
+</p>
+<ul><li>Device 1 (APU triangle / noise / DPCM) uses a triangle instead of a square wave because the nonlinear mix and lack of triangle phase control makes it the most deterministic available volume. For this comparison, noise is silenced and $4011 is set to 0.</li>
+<li>Device 3 (VRC7) uses a "pseudo square" FM instrument with the modulator at a 2:1 ratio and 50% modulation strength with full feedback (instrument data: $22, $21, $20, $07, $F0, $F0, $0F, $0F).</li>
+<li>Device 6 (N163) is compared in 1-channel mode.</li>
+<li>Device 7 (5B) is compared using only volume 12 ($C) due to nonlinearity of its internal amplifier at higher volumes.</li></ul>
+<p>All values are relative to the APU squares at their default volume. If you set a different volume for device 0, other devices are still relative to the default volume, not the new one.
+</p><p><small>(Added 2018-8-6)</small>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="regn">regn</h3></div>
+<pre>offset  # of bytes   Function
+----------------------------
+$0000   1   BYTE    Bitfield of supported regions.
+                bit 0: NTSC
+                bit 1: PAL
+                bit 2: Dendy
+                bit 3-7: Reserved (always clear)
+$0001   1   BYTE    Specifies preferred region if multiple regions are supported. (Optional)
+                0 - NTSC
+                1 - PAL
+                2 - Dendy
+</pre>
+<p>This chunk adds support for the Dendy region, and the ability to specify which region is preferred (for players that can support multiple regions). This chunk should appear after the INFO chunk, and overrides its region data (byte 6).
+</p><p>If this chunk is present, and Dendy region is chosen by the player, the X register should be set to 2 for the INIT call. If otherwise unspecified, Dendy playback will use the PAL rate (see <a class="mw-selflink-fragment" href="#RATE">RATE</a> chunk above).
+</p><p><small>(Added 2018-8-21)</small>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Players">Players</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.bannister.org/software/ao.htm">Audio Overload</a> - Multi format player. Windows, Mac Linux.</li>
+<li><a rel="nofollow" class="external text" href="http://foobar2000.org/components/view/foo_gep">Game Emu Player</a> - Multi format player. Foobar2000 plugin.</li>
+<li><a rel="nofollow" class="external text" href="https://cogx.org/">Cog</a> - Multi format player. Macintosh.</li>
+<li><a rel="nofollow" class="external text" href="https://www.videolan.org/vlc/">VLC Player</a> - Multi format video and music player. Windows, Mac, Linux, Android, iOS.</li>
+<li><a rel="nofollow" class="external text" href="https://bbbradsmith.github.io/nsfplay/">NSFPlay</a> - NSF/NSFe player. Windows, Winamp plugin.</li>
+<li><a rel="nofollow" class="external text" href="https://www.mesen.ca/">Mesen</a> - NES emulator, but can play NSF/NSFe files. Windows, Mac, Linux.</li>
+<li><a rel="nofollow" class="external text" href="https://disch.zophar.net/notsofatso.php">NotSoFatso</a> - The original NSFe player. Winamp plugin.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://web.archive.org/web/20070317084821/http://slickproductions.org/docs/NSF/nsfespec.txt">NSFe specification by Disch, revision 2. (9/3/2003)</a></li>
+<li><a rel="nofollow" class="external text" href="https://disch.zophar.net/nsfe.php">NSFe Archive</a> - a collection of NSFe files by Disch.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/apu__nsf.html">NSF</a></li>
+<li><a href="../item/apu__nsf2.html">NSF2</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+<li><a href="../item/mapper__vrc7-audio.html">VRC7 audio</a></li>
+<li><a href="../item/apu__fds-audio.html">FDS audio</a></li>
+<li><a href="../item/mapper__mmc5-audio.html">MMC5 audio</a></li>
+<li><a href="../item/apu__namco-163-audio.html">Namco 163 audio</a></li>
+<li><a href="../item/apu__sunsoft-5b-audio.html">Sunsoft 5B audio</a></li>
+<li><a href="../item/misc__vt02-sound.html">VT02+ Sound</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__nsf2.html">≪ 前: NSF2</a></span><span><a href="../item/apu__namco-163-audio.html">次: Namco 163 audio ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

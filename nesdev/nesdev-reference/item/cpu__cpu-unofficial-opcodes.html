@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU unofficial opcodes | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU unofficial opcodes</div>
+</header>
+<h1>CPU unofficial opcodes <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_unofficial_opcodes">CPU unofficial opcodes</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-29T14:07:55Z（rev 23975）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU unofficial opcodes</div>
+<h2>説明</h2>
+<p><b>Unofficial opcodes</b>, sometimes called <b>illegal opcodes</b> or <b>undocumented opcodes</b>, are <a href="../item/cpu__6502-instructions.html" title="6502 instructions">CPU instructions</a> that were officially left unused by the original design. The 6502 family datasheet from MOS Technology does not specify or document their function, but they actually do perform various operations.
+</p><p>Some of these instructions are useful; some are not predictable; some do nothing but burn cycles; some halt the CPU until reset.
+Most NMOS 6502 cores interpret them the same way, although there are slight differences with the less stable instructions.
+CMOS variants of the 6502 handle them completely differently, and later CPUs in the same family (e.g. 65C02, HuC6280, 65C816) were free to implement new instructions in the place of the unused ones.
+</p><p>An <a href="../item/history__accuracy.html" title="Accuracy">accurate</a> NES emulator must implement all instructions, not just the official ones. A small number of games use them (see <a href="#Games_using_unofficial_opcodes">below</a>).
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Arrangement">Arrangement</h2></div>
+<p>The microcode of the 6502 is compressed into a 130-entry decode ROM.
+Instead of 256 entries telling how to process each separate opcode, it's encoded as combinational logic post-processing the output of a "sparse" ROM that acts in some ways like a programmable logic array (PLA).
+Each entry in the ROM means "if these bits are on, and these bits are off, do things on these six cycles."<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p><p>Many instructions activate multiple lines of the decode ROM at once.
+Often this is on purpose, such as one line for the addressing mode and one for the opcode part.
+But many of the unofficial opcodes simultaneously trigger parts of the ROM that were intended for completely unrelated instructions.
+</p><p>Perhaps the pattern is easier to see by shuffling the 6502's opcode matrix.
+This table lists all 6502 opcodes, 32 columns per row.
+The columns are colored by bits 1 and 0:
+00 red, 01 green, 10 blue, and 11 gray.
+</p>
+<table>
+<tbody><tr>
+<th></th>
+<th>+00</th>
+<th>+01</th>
+<th>+02</th>
+<th>+03</th>
+<th>+04</th>
+<th>+05</th>
+<th>+06</th>
+<th>+07</th>
+<th>+08</th>
+<th>+09</th>
+<th>+0A</th>
+<th>+0B</th>
+<th>+0C</th>
+<th>+0D</th>
+<th>+0E</th>
+<th>+0F</th>
+<th>+10</th>
+<th>+11</th>
+<th>+12</th>
+<th>+13</th>
+<th>+14</th>
+<th>+15</th>
+<th>+16</th>
+<th>+17</th>
+<th>+18</th>
+<th>+19</th>
+<th>+1A</th>
+<th>+1B</th>
+<th>+1C</th>
+<th>+1D</th>
+<th>+1E</th>
+<th>+1F
+</th></tr>
+<tr valign="top">
+<td>00</td>
+<td style="background:#FCC">BRK<br></td>
+<td style="background:#CFC">ORA<br>(d,x)</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>SLO</b><br>(d,x)</td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#CFC">ORA<br>d</td>
+<td style="background:#CCF">ASL<br>d</td>
+<td style="background:#DDD"><b>SLO</b><br>d</td>
+<td style="background:#FCC">PHP<br></td>
+<td style="background:#CFC">ORA<br>#i</td>
+<td style="background:#CCF">ASL<br></td>
+<td style="background:#DDD"><b>ANC</b><br>#i</td>
+<td style="background:#FCC"><b>NOP</b><br>a</td>
+<td style="background:#CFC">ORA<br>a</td>
+<td style="background:#CCF">ASL<br>a</td>
+<td style="background:#DDD"><b>SLO</b><br>a</td>
+<td style="background:#FCC">BPL<br>*+d</td>
+<td style="background:#CFC">ORA<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>SLO</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">ORA<br>d,x</td>
+<td style="background:#CCF">ASL<br>d,x</td>
+<td style="background:#DDD"><b>SLO</b><br>d,x</td>
+<td style="background:#FCC">CLC<br></td>
+<td style="background:#CFC">ORA<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>SLO</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">ORA<br>a,x</td>
+<td style="background:#CCF">ASL<br>a,x</td>
+<td style="background:#DDD"><b>SLO</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>20</td>
+<td style="background:#FCC">JSR<br>a</td>
+<td style="background:#CFC">AND<br>(d,x)</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>RLA</b><br>(d,x)</td>
+<td style="background:#FCC">BIT<br>d</td>
+<td style="background:#CFC">AND<br>d</td>
+<td style="background:#CCF">ROL<br>d</td>
+<td style="background:#DDD"><b>RLA</b><br>d</td>
+<td style="background:#FCC">PLP<br></td>
+<td style="background:#CFC">AND<br>#i</td>
+<td style="background:#CCF">ROL<br></td>
+<td style="background:#DDD"><b>ANC</b><br>#i</td>
+<td style="background:#FCC">BIT<br>a</td>
+<td style="background:#CFC">AND<br>a</td>
+<td style="background:#CCF">ROL<br>a</td>
+<td style="background:#DDD"><b>RLA</b><br>a</td>
+<td style="background:#FCC">BMI<br>*+d</td>
+<td style="background:#CFC">AND<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>RLA</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">AND<br>d,x</td>
+<td style="background:#CCF">ROL<br>d,x</td>
+<td style="background:#DDD"><b>RLA</b><br>d,x</td>
+<td style="background:#FCC">SEC<br></td>
+<td style="background:#CFC">AND<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>RLA</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">AND<br>a,x</td>
+<td style="background:#CCF">ROL<br>a,x</td>
+<td style="background:#DDD"><b>RLA</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>40</td>
+<td style="background:#FCC">RTI<br></td>
+<td style="background:#CFC">EOR<br>(d,x)</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>SRE</b><br>(d,x)</td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#CFC">EOR<br>d</td>
+<td style="background:#CCF">LSR<br>d</td>
+<td style="background:#DDD"><b>SRE</b><br>d</td>
+<td style="background:#FCC">PHA<br></td>
+<td style="background:#CFC">EOR<br>#i</td>
+<td style="background:#CCF">LSR<br></td>
+<td style="background:#DDD"><b>ALR</b><br>#i</td>
+<td style="background:#FCC">JMP<br>a</td>
+<td style="background:#CFC">EOR<br>a</td>
+<td style="background:#CCF">LSR<br>a</td>
+<td style="background:#DDD"><b>SRE</b><br>a</td>
+<td style="background:#FCC">BVC<br>*+d</td>
+<td style="background:#CFC">EOR<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>SRE</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">EOR<br>d,x</td>
+<td style="background:#CCF">LSR<br>d,x</td>
+<td style="background:#DDD"><b>SRE</b><br>d,x</td>
+<td style="background:#FCC">CLI<br></td>
+<td style="background:#CFC">EOR<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>SRE</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">EOR<br>a,x</td>
+<td style="background:#CCF">LSR<br>a,x</td>
+<td style="background:#DDD"><b>SRE</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>60</td>
+<td style="background:#FCC">RTS<br></td>
+<td style="background:#CFC">ADC<br>(d,x)</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>RRA</b><br>(d,x)</td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#CFC">ADC<br>d</td>
+<td style="background:#CCF">ROR<br>d</td>
+<td style="background:#DDD"><b>RRA</b><br>d</td>
+<td style="background:#FCC">PLA<br></td>
+<td style="background:#CFC">ADC<br>#i</td>
+<td style="background:#CCF">ROR<br></td>
+<td style="background:#DDD"><b>ARR</b><br>#i</td>
+<td style="background:#FCC">JMP<br>(a)</td>
+<td style="background:#CFC">ADC<br>a</td>
+<td style="background:#CCF">ROR<br>a</td>
+<td style="background:#DDD"><b>RRA</b><br>a</td>
+<td style="background:#FCC">BVS<br>*+d</td>
+<td style="background:#CFC">ADC<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>RRA</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">ADC<br>d,x</td>
+<td style="background:#CCF">ROR<br>d,x</td>
+<td style="background:#DDD"><b>RRA</b><br>d,x</td>
+<td style="background:#FCC">SEI<br></td>
+<td style="background:#CFC">ADC<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>RRA</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">ADC<br>a,x</td>
+<td style="background:#CCF">ROR<br>a,x</td>
+<td style="background:#DDD"><b>RRA</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>80</td>
+<td style="background:#FCC"><b>NOP</b><br>#i</td>
+<td style="background:#CFC">STA<br>(d,x)</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#DDD"><b>SAX</b><br>(d,x)</td>
+<td style="background:#FCC">STY<br>d</td>
+<td style="background:#CFC">STA<br>d</td>
+<td style="background:#CCF">STX<br>d</td>
+<td style="background:#DDD"><b>SAX</b><br>d</td>
+<td style="background:#FCC">DEY<br></td>
+<td style="background:#CFC"><b>NOP</b><br>#i</td>
+<td style="background:#CCF">TXA<br></td>
+<td style="background:#DDD"><b>XAA</b><br>#i</td>
+<td style="background:#FCC">STY<br>a</td>
+<td style="background:#CFC">STA<br>a</td>
+<td style="background:#CCF">STX<br>a</td>
+<td style="background:#DDD"><b>SAX</b><br>a</td>
+<td style="background:#FCC">BCC<br>*+d</td>
+<td style="background:#CFC">STA<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>AHX</b><br>(d),y</td>
+<td style="background:#FCC">STY<br>d,x</td>
+<td style="background:#CFC">STA<br>d,x</td>
+<td style="background:#CCF">STX<br>d,y</td>
+<td style="background:#DDD"><b>SAX</b><br>d,y</td>
+<td style="background:#FCC">TYA<br></td>
+<td style="background:#CFC">STA<br>a,y</td>
+<td style="background:#CCF">TXS<br></td>
+<td style="background:#DDD"><b>TAS</b><br>a,y</td>
+<td style="background:#FCC"><b>SHY</b><br>a,x</td>
+<td style="background:#CFC">STA<br>a,x</td>
+<td style="background:#CCF"><b>SHX</b><br>a,y</td>
+<td style="background:#DDD"><b>AHX</b><br>a,y
+</td></tr>
+<tr valign="top">
+<td>A0</td>
+<td style="background:#FCC">LDY<br>#i</td>
+<td style="background:#CFC">LDA<br>(d,x)</td>
+<td style="background:#CCF">LDX<br>#i</td>
+<td style="background:#DDD"><b>LAX</b><br>(d,x)</td>
+<td style="background:#FCC">LDY<br>d</td>
+<td style="background:#CFC">LDA<br>d</td>
+<td style="background:#CCF">LDX<br>d</td>
+<td style="background:#DDD"><b>LAX</b><br>d</td>
+<td style="background:#FCC">TAY<br></td>
+<td style="background:#CFC">LDA<br>#i</td>
+<td style="background:#CCF">TAX<br></td>
+<td style="background:#DDD"><b>LAX</b><br>#i</td>
+<td style="background:#FCC">LDY<br>a</td>
+<td style="background:#CFC">LDA<br>a</td>
+<td style="background:#CCF">LDX<br>a</td>
+<td style="background:#DDD"><b>LAX</b><br>a</td>
+<td style="background:#FCC">BCS<br>*+d</td>
+<td style="background:#CFC">LDA<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>LAX</b><br>(d),y</td>
+<td style="background:#FCC">LDY<br>d,x</td>
+<td style="background:#CFC">LDA<br>d,x</td>
+<td style="background:#CCF">LDX<br>d,y</td>
+<td style="background:#DDD"><b>LAX</b><br>d,y</td>
+<td style="background:#FCC">CLV<br></td>
+<td style="background:#CFC">LDA<br>a,y</td>
+<td style="background:#CCF">TSX<br></td>
+<td style="background:#DDD"><b>LAS</b><br>a,y</td>
+<td style="background:#FCC">LDY<br>a,x</td>
+<td style="background:#CFC">LDA<br>a,x</td>
+<td style="background:#CCF">LDX<br>a,y</td>
+<td style="background:#DDD"><b>LAX</b><br>a,y
+</td></tr>
+<tr valign="top">
+<td>C0</td>
+<td style="background:#FCC">CPY<br>#i</td>
+<td style="background:#CFC">CMP<br>(d,x)</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#DDD"><b>DCP</b><br>(d,x)</td>
+<td style="background:#FCC">CPY<br>d</td>
+<td style="background:#CFC">CMP<br>d</td>
+<td style="background:#CCF">DEC<br>d</td>
+<td style="background:#DDD"><b>DCP</b><br>d</td>
+<td style="background:#FCC">INY<br></td>
+<td style="background:#CFC">CMP<br>#i</td>
+<td style="background:#CCF">DEX<br></td>
+<td style="background:#DDD"><b>AXS</b><br>#i</td>
+<td style="background:#FCC">CPY<br>a</td>
+<td style="background:#CFC">CMP<br>a</td>
+<td style="background:#CCF">DEC<br>a</td>
+<td style="background:#DDD"><b>DCP</b><br>a</td>
+<td style="background:#FCC">BNE<br>*+d</td>
+<td style="background:#CFC">CMP<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>DCP</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">CMP<br>d,x</td>
+<td style="background:#CCF">DEC<br>d,x</td>
+<td style="background:#DDD"><b>DCP</b><br>d,x</td>
+<td style="background:#FCC">CLD<br></td>
+<td style="background:#CFC">CMP<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>DCP</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">CMP<br>a,x</td>
+<td style="background:#CCF">DEC<br>a,x</td>
+<td style="background:#DDD"><b>DCP</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>E0</td>
+<td style="background:#FCC">CPX<br>#i</td>
+<td style="background:#CFC">SBC<br>(d,x)</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#DDD"><b>ISC</b><br>(d,x)</td>
+<td style="background:#FCC">CPX<br>d</td>
+<td style="background:#CFC">SBC<br>d</td>
+<td style="background:#CCF">INC<br>d</td>
+<td style="background:#DDD"><b>ISC</b><br>d</td>
+<td style="background:#FCC">INX<br></td>
+<td style="background:#CFC">SBC<br>#i</td>
+<td style="background:#CCF">NOP<br></td>
+<td style="background:#DDD"><b>SBC</b><br>#i</td>
+<td style="background:#FCC">CPX<br>a</td>
+<td style="background:#CFC">SBC<br>a</td>
+<td style="background:#CCF">INC<br>a</td>
+<td style="background:#DDD"><b>ISC</b><br>a</td>
+<td style="background:#FCC">BEQ<br>*+d</td>
+<td style="background:#CFC">SBC<br>(d),y</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#DDD"><b>ISC</b><br>(d),y</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#CFC">SBC<br>d,x</td>
+<td style="background:#CCF">INC<br>d,x</td>
+<td style="background:#DDD"><b>ISC</b><br>d,x</td>
+<td style="background:#FCC">SED<br></td>
+<td style="background:#CFC">SBC<br>a,y</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#DDD"><b>ISC</b><br>a,y</td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">SBC<br>a,x</td>
+<td style="background:#CCF">INC<br>a,x</td>
+<td style="background:#DDD"><b>ISC</b><br>a,x
+</td></tr></tbody></table>
+<p>Key: a is a 16-bit absolute address, and d is an 8-bit zero page address. Entries in bold represent unofficial opcodes.
+</p><p>But if we rearrange it so that columns with the same bits 1-0
+are close together, correlations become easier to see:
+</p>
+<table>
+<tbody><tr>
+<th></th>
+<th>+00</th>
+<th>+04</th>
+<th>+08</th>
+<th>+0C</th>
+<th>+10</th>
+<th>+14</th>
+<th>+18</th>
+<th>+1C</th>
+<th>+01</th>
+<th>+05</th>
+<th>+09</th>
+<th>+0D</th>
+<th>+11</th>
+<th>+15</th>
+<th>+19</th>
+<th>+1D</th>
+<th>+02</th>
+<th>+06</th>
+<th>+0A</th>
+<th>+0E</th>
+<th>+12</th>
+<th>+16</th>
+<th>+1A</th>
+<th>+1E</th>
+<th>+03</th>
+<th>+07</th>
+<th>+0B</th>
+<th>+0F</th>
+<th>+13</th>
+<th>+17</th>
+<th>+1B</th>
+<th>+1F
+</th></tr>
+<tr valign="top">
+<td>00</td>
+<td style="background:#FCC">BRK<br></td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#FCC">PHP<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a</td>
+<td style="background:#FCC">BPL<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">CLC<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">ORA<br>(d,x)</td>
+<td style="background:#CFC">ORA<br>d</td>
+<td style="background:#CFC">ORA<br>#i</td>
+<td style="background:#CFC">ORA<br>a</td>
+<td style="background:#CFC">ORA<br>(d),y</td>
+<td style="background:#CFC">ORA<br>d,x</td>
+<td style="background:#CFC">ORA<br>a,y</td>
+<td style="background:#CFC">ORA<br>a,x</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ASL<br>d</td>
+<td style="background:#CCF">ASL<br></td>
+<td style="background:#CCF">ASL<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ASL<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">ASL<br>a,x</td>
+<td style="background:#DDD"><b>SLO</b><br>(d,x)</td>
+<td style="background:#DDD"><b>SLO</b><br>d</td>
+<td style="background:#DDD"><b>ANC</b><br>#i</td>
+<td style="background:#DDD"><b>SLO</b><br>a</td>
+<td style="background:#DDD"><b>SLO</b><br>(d),y</td>
+<td style="background:#DDD"><b>SLO</b><br>d,x</td>
+<td style="background:#DDD"><b>SLO</b><br>a,y</td>
+<td style="background:#DDD"><b>SLO</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>20</td>
+<td style="background:#FCC">JSR<br>a</td>
+<td style="background:#FCC">BIT<br>d</td>
+<td style="background:#FCC">PLP<br></td>
+<td style="background:#FCC">BIT<br>a</td>
+<td style="background:#FCC">BMI<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">SEC<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">AND<br>(d,x)</td>
+<td style="background:#CFC">AND<br>d</td>
+<td style="background:#CFC">AND<br>#i</td>
+<td style="background:#CFC">AND<br>a</td>
+<td style="background:#CFC">AND<br>(d),y</td>
+<td style="background:#CFC">AND<br>d,x</td>
+<td style="background:#CFC">AND<br>a,y</td>
+<td style="background:#CFC">AND<br>a,x</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ROL<br>d</td>
+<td style="background:#CCF">ROL<br></td>
+<td style="background:#CCF">ROL<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ROL<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">ROL<br>a,x</td>
+<td style="background:#DDD"><b>RLA</b><br>(d,x)</td>
+<td style="background:#DDD"><b>RLA</b><br>d</td>
+<td style="background:#DDD"><b>ANC</b><br>#i</td>
+<td style="background:#DDD"><b>RLA</b><br>a</td>
+<td style="background:#DDD"><b>RLA</b><br>(d),y</td>
+<td style="background:#DDD"><b>RLA</b><br>d,x</td>
+<td style="background:#DDD"><b>RLA</b><br>a,y</td>
+<td style="background:#DDD"><b>RLA</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>40</td>
+<td style="background:#FCC">RTI<br></td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#FCC">PHA<br></td>
+<td style="background:#FCC">JMP<br>a</td>
+<td style="background:#FCC">BVC<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">CLI<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">EOR<br>(d,x)</td>
+<td style="background:#CFC">EOR<br>d</td>
+<td style="background:#CFC">EOR<br>#i</td>
+<td style="background:#CFC">EOR<br>a</td>
+<td style="background:#CFC">EOR<br>(d),y</td>
+<td style="background:#CFC">EOR<br>d,x</td>
+<td style="background:#CFC">EOR<br>a,y</td>
+<td style="background:#CFC">EOR<br>a,x</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">LSR<br>d</td>
+<td style="background:#CCF">LSR<br></td>
+<td style="background:#CCF">LSR<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">LSR<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">LSR<br>a,x</td>
+<td style="background:#DDD"><b>SRE</b><br>(d,x)</td>
+<td style="background:#DDD"><b>SRE</b><br>d</td>
+<td style="background:#DDD"><b>ALR</b><br>#i</td>
+<td style="background:#DDD"><b>SRE</b><br>a</td>
+<td style="background:#DDD"><b>SRE</b><br>(d),y</td>
+<td style="background:#DDD"><b>SRE</b><br>d,x</td>
+<td style="background:#DDD"><b>SRE</b><br>a,y</td>
+<td style="background:#DDD"><b>SRE</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>60</td>
+<td style="background:#FCC">RTS<br></td>
+<td style="background:#FCC"><b>NOP</b><br>d</td>
+<td style="background:#FCC">PLA<br></td>
+<td style="background:#FCC">JMP<br>(a)</td>
+<td style="background:#FCC">BVS<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">SEI<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">ADC<br>(d,x)</td>
+<td style="background:#CFC">ADC<br>d</td>
+<td style="background:#CFC">ADC<br>#i</td>
+<td style="background:#CFC">ADC<br>a</td>
+<td style="background:#CFC">ADC<br>(d),y</td>
+<td style="background:#CFC">ADC<br>d,x</td>
+<td style="background:#CFC">ADC<br>a,y</td>
+<td style="background:#CFC">ADC<br>a,x</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ROR<br>d</td>
+<td style="background:#CCF">ROR<br></td>
+<td style="background:#CCF">ROR<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">ROR<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">ROR<br>a,x</td>
+<td style="background:#DDD"><b>RRA</b><br>(d,x)</td>
+<td style="background:#DDD"><b>RRA</b><br>d</td>
+<td style="background:#DDD"><b>ARR</b><br>#i</td>
+<td style="background:#DDD"><b>RRA</b><br>a</td>
+<td style="background:#DDD"><b>RRA</b><br>(d),y</td>
+<td style="background:#DDD"><b>RRA</b><br>d,x</td>
+<td style="background:#DDD"><b>RRA</b><br>a,y</td>
+<td style="background:#DDD"><b>RRA</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>80</td>
+<td style="background:#FCC"><b>NOP</b><br>#i</td>
+<td style="background:#FCC">STY<br>d</td>
+<td style="background:#FCC">DEY<br></td>
+<td style="background:#FCC">STY<br>a</td>
+<td style="background:#FCC">BCC<br>*+d</td>
+<td style="background:#FCC">STY<br>d,x</td>
+<td style="background:#FCC">TYA<br></td>
+<td style="background:#FCC"><b>SHY</b><br>a,x</td>
+<td style="background:#CFC">STA<br>(d,x)</td>
+<td style="background:#CFC">STA<br>d</td>
+<td style="background:#CFC"><b>NOP</b><br>#i</td>
+<td style="background:#CFC">STA<br>a</td>
+<td style="background:#CFC">STA<br>(d),y</td>
+<td style="background:#CFC">STA<br>d,x</td>
+<td style="background:#CFC">STA<br>a,y</td>
+<td style="background:#CFC">STA<br>a,x</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#CCF">STX<br>d</td>
+<td style="background:#CCF">TXA<br></td>
+<td style="background:#CCF">STX<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">STX<br>d,y</td>
+<td style="background:#CCF">TXS<br></td>
+<td style="background:#CCF"><b>SHX</b><br>a,y</td>
+<td style="background:#DDD"><b>SAX</b><br>(d,x)</td>
+<td style="background:#DDD"><b>SAX</b><br>d</td>
+<td style="background:#DDD"><b>XAA</b><br>#i</td>
+<td style="background:#DDD"><b>SAX</b><br>a</td>
+<td style="background:#DDD"><b>AHX</b><br>(d),y</td>
+<td style="background:#DDD"><b>SAX</b><br>d,y</td>
+<td style="background:#DDD"><b>TAS</b><br>a,y</td>
+<td style="background:#DDD"><b>AHX</b><br>a,y
+</td></tr>
+<tr valign="top">
+<td>A0</td>
+<td style="background:#FCC">LDY<br>#i</td>
+<td style="background:#FCC">LDY<br>d</td>
+<td style="background:#FCC">TAY<br></td>
+<td style="background:#FCC">LDY<br>a</td>
+<td style="background:#FCC">BCS<br>*+d</td>
+<td style="background:#FCC">LDY<br>d,x</td>
+<td style="background:#FCC">CLV<br></td>
+<td style="background:#FCC">LDY<br>a,x</td>
+<td style="background:#CFC">LDA<br>(d,x)</td>
+<td style="background:#CFC">LDA<br>d</td>
+<td style="background:#CFC">LDA<br>#i</td>
+<td style="background:#CFC">LDA<br>a</td>
+<td style="background:#CFC">LDA<br>(d),y</td>
+<td style="background:#CFC">LDA<br>d,x</td>
+<td style="background:#CFC">LDA<br>a,y</td>
+<td style="background:#CFC">LDA<br>a,x</td>
+<td style="background:#CCF">LDX<br>#i</td>
+<td style="background:#CCF">LDX<br>d</td>
+<td style="background:#CCF">TAX<br></td>
+<td style="background:#CCF">LDX<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">LDX<br>d,y</td>
+<td style="background:#CCF">TSX<br></td>
+<td style="background:#CCF">LDX<br>a,y</td>
+<td style="background:#DDD"><b>LAX</b><br>(d,x)</td>
+<td style="background:#DDD"><b>LAX</b><br>d</td>
+<td style="background:#DDD"><b>LAX</b><br>#i</td>
+<td style="background:#DDD"><b>LAX</b><br>a</td>
+<td style="background:#DDD"><b>LAX</b><br>(d),y</td>
+<td style="background:#DDD"><b>LAX</b><br>d,y</td>
+<td style="background:#DDD"><b>LAS</b><br>a,y</td>
+<td style="background:#DDD"><b>LAX</b><br>a,y
+</td></tr>
+<tr valign="top">
+<td>C0</td>
+<td style="background:#FCC">CPY<br>#i</td>
+<td style="background:#FCC">CPY<br>d</td>
+<td style="background:#FCC">INY<br></td>
+<td style="background:#FCC">CPY<br>a</td>
+<td style="background:#FCC">BNE<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">CLD<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">CMP<br>(d,x)</td>
+<td style="background:#CFC">CMP<br>d</td>
+<td style="background:#CFC">CMP<br>#i</td>
+<td style="background:#CFC">CMP<br>a</td>
+<td style="background:#CFC">CMP<br>(d),y</td>
+<td style="background:#CFC">CMP<br>d,x</td>
+<td style="background:#CFC">CMP<br>a,y</td>
+<td style="background:#CFC">CMP<br>a,x</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#CCF">DEC<br>d</td>
+<td style="background:#CCF">DEX<br></td>
+<td style="background:#CCF">DEC<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">DEC<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">DEC<br>a,x</td>
+<td style="background:#DDD"><b>DCP</b><br>(d,x)</td>
+<td style="background:#DDD"><b>DCP</b><br>d</td>
+<td style="background:#DDD"><b>AXS</b><br>#i</td>
+<td style="background:#DDD"><b>DCP</b><br>a</td>
+<td style="background:#DDD"><b>DCP</b><br>(d),y</td>
+<td style="background:#DDD"><b>DCP</b><br>d,x</td>
+<td style="background:#DDD"><b>DCP</b><br>a,y</td>
+<td style="background:#DDD"><b>DCP</b><br>a,x
+</td></tr>
+<tr valign="top">
+<td>E0</td>
+<td style="background:#FCC">CPX<br>#i</td>
+<td style="background:#FCC">CPX<br>d</td>
+<td style="background:#FCC">INX<br></td>
+<td style="background:#FCC">CPX<br>a</td>
+<td style="background:#FCC">BEQ<br>*+d</td>
+<td style="background:#FCC"><b>NOP</b><br>d,x</td>
+<td style="background:#FCC">SED<br></td>
+<td style="background:#FCC"><b>NOP</b><br>a,x</td>
+<td style="background:#CFC">SBC<br>(d,x)</td>
+<td style="background:#CFC">SBC<br>d</td>
+<td style="background:#CFC">SBC<br>#i</td>
+<td style="background:#CFC">SBC<br>a</td>
+<td style="background:#CFC">SBC<br>(d),y</td>
+<td style="background:#CFC">SBC<br>d,x</td>
+<td style="background:#CFC">SBC<br>a,y</td>
+<td style="background:#CFC">SBC<br>a,x</td>
+<td style="background:#CCF"><b>NOP</b><br>#i</td>
+<td style="background:#CCF">INC<br>d</td>
+<td style="background:#CCF">NOP<br></td>
+<td style="background:#CCF">INC<br>a</td>
+<td style="background:#CCF"><b>STP</b><br></td>
+<td style="background:#CCF">INC<br>d,x</td>
+<td style="background:#CCF"><b>NOP</b><br></td>
+<td style="background:#CCF">INC<br>a,x</td>
+<td style="background:#DDD"><b>ISC</b><br>(d,x)</td>
+<td style="background:#DDD"><b>ISC</b><br>d</td>
+<td style="background:#DDD"><b>SBC</b><br>#i</td>
+<td style="background:#DDD"><b>ISC</b><br>a</td>
+<td style="background:#DDD"><b>ISC</b><br>(d),y</td>
+<td style="background:#DDD"><b>ISC</b><br>d,x</td>
+<td style="background:#DDD"><b>ISC</b><br>a,y</td>
+<td style="background:#DDD"><b>ISC</b><br>a,x
+</td></tr></tbody></table>
+<p>Thus the 00 (red) block is mostly control instructions,
+01 (green) is ALU operations,
+and 10 (blue) is read-modify-write (RMW) operations and data movement instructions involving X.
+The RMW instructions (all but row 80 and A0) in columns +06, +0E, +16, and +1E
+have the same addressing modes as the corresponding ALU operations.
+</p><p>The 11 (gray) block is unofficial opcodes combining the operations of instructions from the ALU and RMW blocks.
+all of them having the same addressing mode as the corresponding ALU opcode.
+The RMW+ALU instructions that affect memory are easiest to understand
+because their RMW part completes during the opcode and the ALU part completes during the next opcode's fetch.
+Column +0B, on the other hand, has no extra cycles; everything completes during the next opcode's fetch.
+This causes instructions to have strange mixing properties.
+Some even <a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html" title="Visual6502wiki/6502 Opcode 8B (XAA, ANE)">differ based on analog effects</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Games_using_unofficial_opcodes">Games using unofficial opcodes</h2></div>
+<p>The use of unofficial opcodes is rare in NES games. It appears to occur mostly in late or unlicensed titles:
+</p>
+<ul><li><i>Beauty and the Beast</i> (E) (1994) uses <tt>$80</tt> (a 2-byte NOP).<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></li>
+<li><i>Disney's Aladdin</i> (E) (December 1994) uses <tt>$07</tt> (SLO). This is Virgin's port of the Game Boy game, itself a port of the Genesis game, not any of the <a rel="nofollow" class="external text" href="https://bootleggames.fandom.com/wiki/Special:PrefixIndex/Aladdin">pirate originals</a>.</li>
+<li><i>Dynowarz: Destruction of Spondylus</i> (April 1990) uses 1-byte NOPs <tt>$DA</tt> and <tt>$FA</tt> on the first level when your dino throws his fist.</li>
+<li><i>F-117A Stealth Fighter</i> uses <tt>$89</tt> (a 2-byte NOP).</li>
+<li><i>文字广场+排雷</i> (romanized in GoodNES as Cantonese "Gaau Hok Gwong Cheung (Ch)"): After selecting the left game (排雷) from this 2-in-1 multicart, a glitchy <a href="../item/mapper__ines-mapper-242.html" title="INES Mapper 242">32 KiB bankswitch</a> causes the CPU to get lost in non-code ROM space that only with correct emulation of unofficial opcodes, including $8B (XAA immediate), will have it eventually reach a BRK instruction that properly branches to that game's reset handler.</li>
+<li><i>Infiltrator</i> uses <tt>$89</tt> (a 2-byte NOP).</li>
+<li><i>Ninja Jajamaru-kun</i> uses <tt>$04</tt> (a 2-byte NOP) when your ninja collides with an enemy, as a consequence of branching into the middle of an instruction.</li>
+<li><i>Puzznic</i> (all regions) (US release November 1990) uses <tt>$89</tt> (a 2-byte NOP).</li>
+<li><i>Super Cars</i> (U) (February 1991) uses <tt>$B3</tt> (LAX).</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Homebrew_games">Homebrew games</h3></div>
+<ul><li>The MUSE music engine, used in <i>Driar</i> and <i>STREEMERZ: Super Strength Emergency Squad Zeta</i>, uses <tt>$8F</tt> (SAX), <tt>$B3</tt> (LAX), and <tt>$CB</tt> (AXS).<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></li>
+<li><i><a href="https://www.nesdev.org/wiki/User:Zzo38/Attribute_Zone" title="User:Zzo38/Attribute Zone">Attribute Zone</a></i> uses <tt>$0B</tt> (ANC), <tt>$2F</tt> (RLA), <tt>$4B</tt> (ALR), <tt>$A7</tt> (LAX), <tt>$B3</tt> (LAX), <tt>$CB</tt> (AXS), <tt>$D3</tt> (DCP) and <tt>$DB</tt> (DCP).</li>
+<li>The port of <i>Zork</i> to the Famicom uses a few unofficial opcodes.</li>
+<li><i>Eyra, the Crow Maiden</i> uses several unofficial opcodes.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__programming-with-unofficial-opcodes.html" title="Programming with unofficial opcodes">Programming with unofficial opcodes</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.oxyron.de/html/opcodes02.html">6502 opcode matrix including unofficial opcodes</a></li>
+<li><a rel="nofollow" class="external text" href="http://www.oxyron.de/html/opcodesc02.html">65C02</a> and <a rel="nofollow" class="external text" href="http://www.oxyron.de/html/opcodes816.html">65816</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Illegal_opcode" class="extiw" title="wikipedia:Illegal opcode">Illegal opcodes</a> at Wikipedia.</li>
+<li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/318/">65xx Processor Data</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/6502_cpu.txt">6502_cpu.txt</a></li>
+<li><a rel="nofollow" class="external text" href="https://csdb.dk/release/?id=258111">No More Secrets v1.00</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">Michael Steil. "<a rel="nofollow" class="external text" href="https://www.pagetable.com/?p=39">How MOS 6502 Illegal Opcodes really work</a>". <i>Pagetable</i>, 2008-07-29. Accessed 2019-11-10.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=3&amp;t=6928">puNES 0.20 changelog</a> indicating $80 opcode in <i>Beauty and the Beast</i>.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="http://forums.nesdev.org/viewtopic.php?p=100957#p100957">http://forums.nesdev.org/viewtopic.php?p=100957#p100957</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__6502-instructions.html">6502 instructions</a></li>
+<li><a href="../item/history__accuracy.html">Accuracy</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-opcode-8b-xaa-ane.html">Visual6502wiki/6502 Opcode 8B (XAA, ANE)</a></li>
+<li><a href="../item/mapper__ines-mapper-242.html">INES Mapper 242</a></li>
+<li><a href="../item/programming__programming-with-unofficial-opcodes.html">Programming with unofficial opcodes</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu-registers.html">≪ 前: CPU registers</a></span><span><a href="../item/cpu__cpu-variants.html">次: CPU variants ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

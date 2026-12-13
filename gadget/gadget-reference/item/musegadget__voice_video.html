@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.voice_video | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.voice_video</div>
+</header>
+<h1>musegadget.voice_video <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/voice_video.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.voice_video</div>
+<h2>説明</h2>
+<p>Outputs for Muse's video: H.264 files, pipes and players.</p>
+<p>A video call delivers H.264 access units (Annex-B, each starting with a start code). <code>VideoStream</code> writes them from a worker thread, so a slow file, pipe or player never blocks the call. When it falls behind it drops whole units and then skips ahead to the next keyframe, so the decoder never sees a broken reference chain; <code>needs_keyframe</code> tells the call to ask Muse for one. <code>VideoPlayer</code> feeds the stream to mpv, ffplay or any command that reads raw H.264 on standard input.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>VIDEO_FPS</code></td><td><code>VIDEO_FPS = 25</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>is_keyframe</code></td><td><code>is_keyframeunit: bytes -&gt; bool</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>VideoStream</code></td><td><code>class VideoStream</code></td><td><p>Writes H.264 access units to a binary file descriptor from a worker thread.</p>
+<p><code>write_unit</code> never blocks. After a write error (a closed player, a full disk) <code>error</code> keeps the exception and <code>write_unit</code> raises it.</p></td></tr>
+<tr><td>関数</td><td><code>player_command</code></td><td><code>player_commandname: str='auto' -&gt; list</code></td><td><p>The command line that shows raw H.264 from standard input.</p>
+<p>ffplay probes as little as possible so the first frame shows at once. It must not use "-fflags nobuffer": that discards the packets read while probing, which hold the stream's parameter sets and its only keyframe.</p></td></tr>
+<tr><td>クラス</td><td><code>VideoPlayer</code></td><td><code>class VideoPlayer</code></td><td><p>Runs a player that reads raw H.264 on standard input and streams units to it.</p></td></tr>
+<tr><td>クラス</td><td><code>VideoOutputs</code></td><td><code>class VideoOutputs</code></td><td><p>Sends every unit to several outputs.</p>
+<p>An output that raises stops receiving units (it is closed with the rest at the end of the call); the others keep going. <code>write_unit</code> raises only when no output is left.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__voice_gate.html">≪ 前: musegadget.voice_gate</a></span><span><a href="../item/musegadget__wakeword.html">次: musegadget.wakeword ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

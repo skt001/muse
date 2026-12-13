@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXP283 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ EXP283 pinout</div>
+</header>
+<h1>EXP283 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/EXP283_pinout">EXP283 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-11-04T11:44:23Z（rev 23235）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">EXP283 pinout</div>
+<h2>説明</h2>
+<p>The first release of <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/745/bases-loaded">Based Loaded</a> has a patcher IC labelled "EXP283" (shrink DIP42) that patches the game to make the NMI handler safely reentrant. Subsequent releases instead have  the NMI handler detect reentry and return early.
+</p><p>It appears to do two things:
+</p>
+<ul><li>Reads from <tt>PRG ROM ADDRESS &amp; $7FFF == $0180</tt> replace the byte with $60; this replaces a <tt>lda $0573</tt> with <tt>lda $6073</tt></li>
+<li>Reads from $6000-$6FFF return MMC1 PRG A15 through A17 on D4-D6.</li></ul>
+<pre>            NC ?? | 1   42 | -- +5V
+            NC ?? | 2   41 | &lt;- MMC1 PRG A17
+            NC ?? | 3   40 | &lt;- MMC1 PRG A15
+            NC ?? | 4   39 | &lt;- MMC1 PRG A14
+            NC ?? | 5   38 | &lt;- CPU A12
+            NC ?? | 6   37 | &lt;- CPU A13
+            NC ?? | 7   36 | &lt;- CPU A7
+            NC ?? | 8   35 | &lt;- CPU A8
+            NC ?? | 9   34 | &lt;- CPU A6
+PRG RAM +CE IN -&gt; | 10  33 | &lt;- CPU A9
+           GND ?? | 11  32 | &lt;- CPU A5
+        CPU D7 &lt;&gt; | 12  31 | &lt;- CPU A11
+        CPU D6 &lt;&gt; | 13  30 | &lt;- CPU A4
+        CPU D5 &lt;&gt; | 14  29 | &lt;- MMC1 PRG A16
+        CPU D4 &lt;&gt; | 15  28 | &lt;- CPU A3
+        CPU D3 &lt;&gt; | 16  27 | &lt;- CPU A10
+        CPU D2 &lt;&gt; | 17  26 | &lt;- CPU A2
+        CPU D1 &lt;&gt; | 18  25 | -&gt; PRG ROM /CE OUT
+        CPU D0 &lt;&gt; | 19  24 | &lt;- CPU A1
+            NC ?? | 20  23 | &lt;- MMC1 PRG /CE IN
+           GND -- | 21  22 | &lt;- CPU A0
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__exp-pins.html">≪ 前: EXP pins</a></span><span><a href="../item/hardware__expansion-port.html">次: Expansion port ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

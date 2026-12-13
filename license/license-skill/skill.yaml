@@ -1,0 +1,4 @@
+name: license-reference
+description: SPDX License List の有名ライセンス18件（MIT、Apache-2.0、GPL 系、LGPL 系、AGPL、BSD 系、MPL、EPL、CC）のリファレンス。識別子と原文を SPDX どおりに確認し、再配布・表示・商用利用・改変・互換性の注意事項を出典とともに示す。
+activation: ライセンスの識別子、原文、再配布や表示の条件、商用利用や改変の可否、互換性の注意を確認するとき
+trigger: ライセンスの識別子、原文、再配布や表示の条件、商用利用や改変の可否、互換性の注意を確認するとき

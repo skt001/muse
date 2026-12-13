@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 113 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 113</div>
+</header>
+<h1>INES Mapper 113 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_113">INES Mapper 113</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-03T11:51:39Z（rev 20481）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 113</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>Mapper 113</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td><i>unknown</i>
+</td></tr>
+
+
+
+
+<tr>
+<td><b>Boards</b>
+</td>
+<td><i>unknown</i>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8k
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, controlled by mapper
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a class="mw-selflink selflink">113</a>
+</td></tr></tbody></table>
+</div>
+<p><a class="mw-selflink selflink">iNES Mapper 113</a> denotes the HES <b>NTD-8</b> circuit board, used to create multicarts made for a bunch of <a href="../item/mapper__nina-003-006.html" title="NINA-003-006">NINA-03/06</a> games.
+</p><p>Example Games:
+</p>
+<ul><li><i>HES 6-in-1</i></li>
+<li><i>Mind Blower Pak</i></li>
+<li><i>Total Funpak</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KB switchable PRG ROM bank (max 256 KB)</li>
+<li>PPU $0000-$1FFF: 8 KB switchable CHR ROM bank (max 128 KB)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Control_Register">Control Register</h3></div>
+<p>This register is located at addresses:
+</p>
+<pre>F        bit      0
+---- ---- ---- ----
+010x xxx1 xxxx xxxx
+</pre>
+<p>That is, $4100-$41FF, $4300-$43FF, $45xx, $47xx, ..., $5Dxx, and $5Fxx.
+</p>
+<pre>7  bit  0
+---- ----
+MCPP PCCC
+|||| ||||
+|+||-|+++-- Select 8 KB CHR ROM bank for PPU $0000-$1FFF
+| ++-+----- Select 32 KB PRG ROM bank for CPU $8000-$FFFF
++---------- Mirroring control (0 = Horizontal, 1 = Vertical)
+</pre>
+<p>Note the high bit of the CHR select is shifted away from the others.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Variants">Variants</h2></div>
+<p>This mapper extends the <a href="../item/mapper__nina-003-006.html" title="NINA-003-006">NINA-03/06</a> with an extra 4 bits of control register. The low 4 bits written behave the same, but the high 4 bits add <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a> control, 1 extra bit of CHR select, and 2 extra bits of PRG select.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">NES mapper list by Disch</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-112.html">≪ 前: INES Mapper 112</a></span><span><a href="../item/mapper__ines-mapper-114.html">次: INES Mapper 114 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

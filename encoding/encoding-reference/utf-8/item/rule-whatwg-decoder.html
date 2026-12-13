@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHATWG UTF-8 復号器との関係 | UTF-8 リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">UTF-8 リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ WHATWG UTF-8 復号器との関係</div></header>
+<h1>WHATWG UTF-8 復号器との関係 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 8.1.1 節（UTF-8 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>error に対する U+FFFD への置き換え（WHATWG の復号手順）</pre></div>
+<h2>説明</h2>
+<p>WHATWG Encoding Standard の UTF-8 復号器（8.1.1 節）は、境界の制約について、Unicode の U+FFFD に関する推奨（Best Practices for Using U+FFFD）に一致すると述べています。</p>
+<p>復号器が誤り（error）を返した場合、WHATWG の第7章の復号手順は replacement モードで置換文字 U+FFFD を出力します。一方 RFC 3629 は不正な列の復号からの保護を要求しますが、置換文字を指定していません。</p>
+<p>本リファレンスの範囲表と ABNF は RFC 3629 を正本として収めています。有効か不正かの範囲は両仕様で一致しますが、不正な列を文字列へ変換する際の置き換え方は仕様ごとに異なります。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li><li><a href="../item/rule-overlong.html">過長表現と不正な先行バイトの禁止</a> <span class="count">規則</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-ascii-compat.html">ASCII との互換性</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-whatwg-labels.html">WHATWG における UTF-8 のラベル</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc3629.txt">RFC 3629</a>（UTF-8, a transformation format of ISO 10646、第3節の表と第4節の ABNF）。このリファレンスの正本は RFC 3629 です。WHATWG Encoding Standard（<a href="https://encoding.spec.whatwg.org/">https://encoding.spec.whatwg.org/</a>）の UTF-8 復号器との関係は規則の項目に記します。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

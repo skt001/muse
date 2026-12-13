@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity in link.register | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/device.html">デバイスの自己記述</a> ／ Identity in link.register</div>
+</header>
+<h1>Identity in link.register <span class="tag">[デバイスの自己記述]</span></h1>
+<div class="meta"><strong>分類:</strong> デバイスの自己記述<br>
+<strong>出典ファイル:</strong> <code>protocols/DEVICE.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Identity in link.register</div>
+<h2>説明</h2>
+<p>Beside the node id, display name, version and commands, <code>params</code> carry:</p>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><code>device_family</code></td><td><code>"gadget"</code>. Every device built with this SDK registers it (Family, below); other families are reserved for Muse's own devices.</td></tr><tr><td><code>model_id</code></td><td>The hardware model: 1 to 64 lowercase letters, digits and hyphens (<code>[a-z0-9-]{1,64}</code>).</td></tr><tr><td><code>metadata.model_name</code></td><td>The hardware's name as people know it, such as <code>Seeed SenseCAP Watcher</code>: 1 to 128 printable ASCII characters (space to <code>~</code>), without <code>"</code> or <code>\</code>, so it never needs escaping.</td></tr></tbody></table>
+<p>Family:</p>
+<ul><li>Every device built with this SDK registers <code>"gadget"</code>, and so does the Linux client. That includes every ESP32 build, the Home Link builds without BLE gadget audio, the Wi-Fi-only builds and the C5 DevKitC-1 build.</li><li>Only firmware Muse ships for its own Home Link products, which isn't built from this SDK (no capability bit 1, not a <code>MuseGadget-*</code> device), registers <code>"link"</code>.</li><li>A set-up device keeps its node id.</li></ul>
+<p>The Muse apps tell gadgets from Muse's own devices by the family, never by <code>model_id</code>.</p>
+<p><code>model_id</code>:</p>
+<ul><li>Names the hardware, not the build. Every firmware profile for the same board sends the same id, such as a full-UI build and a status-light build, or a board's Wi-Fi-only and Bluetooth builds.</li><li>Is stable: Muse may rely on it, so a board keeps its id. Hardware that works differently, such as a new revision with other controls, gets a new one.</li><li>Ids that start with <code>muse-</code> or <code>esp-link</code> are reserved for Muse and for the boards in this SDK, which use <code>muse-gadget-&lt;board&gt;</code>; <code>esp-link</code> is the id ESP32 firmware built before this contract registers. Use a prefix of your own for your hardware, such as <code>acme-robot</code>.</li><li>A product code from the Muse Gadget catalog (the <code>&lt;PRODUCT&gt;</code> of an advertised name such as <code>MuseGadget-XN54-1A2B3C</code>, <code>README.md</code>) names the product in its advertised name only; it isn't a <code>model_id</code>.</li><li>A device that doesn't set one reports the SDK's default: <code>muse-gadget</code> (<code>Muse Gadget</code>) on ESP32, <code>muse-gadget-linux</code> (<code>Linux gadget</code>) on Linux.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/device.html">分類ページ: デバイスの自己記述</a></li>
+<li><a href="../item/device__top.html">How a gadget describes itself to Muse</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__device-guide.html">device.guide</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__guides-in-this-repository.html">Guides in this repository</a> <span class="count">(protocols/DEVICE.md)</span></li>
+<li><a href="../item/device__validation-and-compatibility.html">Validation and compatibility</a> <span class="count">(protocols/DEVICE.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/device__top.html">≪ 前: How a gadget describes itself to Muse</a></span><span><a href="../item/device__device-guide.html">次: device.guide ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

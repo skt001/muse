@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 356 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 356</div>
+</header>
+<h1>NES 2.0 Mapper 356 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_356">NES 2.0 Mapper 356</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2018-08-28T08:35:53Z（rev 7934）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3_with_CHR_ROM_and_CHR_RAM">Category:MMC3 with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 356</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 356 is used for the J.Y. Company's <i>7-in-1 Rockman</i> (JY-208) multicart. It is basically <a href="../item/mapper__ines-mapper-045.html" title="INES Mapper 045">INES Mapper 045</a> but with added functionality to switch between CHR-ROM and CHR-RAM, and between normal two-screen and four-screen mirroring.
+</p><p>All registers work as <a href="../item/mapper__ines-mapper-045.html" title="INES Mapper 045">INES Mapper 045</a>, except $6000 sequential <b>register 2</b> (third write):
+</p>
+<pre>D~7654 3210
+  ---------
+  .4RC SSSS
+   ||| ++++ CHR-AND block size (see Mapper 45 description)
+   ||+----- High bit of CHR-OR (CHR A18, see Mapper 45 description)
+   |+------ CHR memory type select
+   |         0: CHR-RAM (8 KiB)
+   |         1: CHR-ROM
+   +------- Nametable memory select
+             0: CIRAM (two nametables, mirrored according to MMC3 setting)
+             1: Cartridge VRAM (four nametables)
+</pre>
+<p>Because unlike the original Mapper 45, there is only one high CHR-OR bit, only 512 KiB of CHR-ROM are supported.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-045.html">INES Mapper 045</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-355.html">≪ 前: NES 2.0 Mapper 355</a></span><span><a href="../item/mapper__nes-2-0-mapper-357.html">次: NES 2.0 Mapper 357 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

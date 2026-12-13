@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 308 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 308</div>
+</header>
+<h1>NES 2.0 Mapper 308 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_308">NES 2.0 Mapper 308</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-04-24T18:47:02Z（rev 7793）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 308</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 308 is used for a bootleg version of the Sunsoft game <i>Batman</i>. It uses a VRC2 clone (VRC2b, CPU A0=chip A0, CPU A1=chip A1, i.e. similar to Mapper 23 Submapper 3) with custom IRQ functionality. Its UNIF board name is <b>UNL-TH2131-1</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="VRC2-compatible_registers_($8000-$FFFF)"><span id="VRC2-compatible_registers_.28.248000-.24FFFF.29"></span>VRC2-compatible registers ($8000-$FFFF)</h2></div>
+<p>See description at <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Acknowledge_and_Reset_($F000)"><span id="IRQ_Acknowledge_and_Reset_.28.24F000.29"></span>IRQ Acknowledge and Reset ($F000)</h2></div>
+<p>Mask: $F003
+</p><p>Acknowledge IRQ and disable IRQ counting; reset low counter to zero.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Counter_Enable_($F001)"><span id="IRQ_Counter_Enable_.28.24F001.29"></span>IRQ Counter Enable ($F001)</h2></div>
+<p>Mask: $F003
+</p><p>Enable IRQ counting.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_High_Counter_Value_($F003)"><span id="IRQ_High_Counter_Value_.28.24F003.29"></span>IRQ High Counter Value ($F003)</h2></div>
+<pre>Mask: $F003
+
+D~7654 3210
+  ---------
+  VVVV ....
+  ++++----- Value for high counter
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="IRQ_Operation">IRQ Operation</h1></div>
+<p>If IRQ counting is enabled, the 12 bit low counter is increased on every M2 cycle. Upon reaching the value 2048, the high counter is decreased. If the high counter is zero and the low counter is below 2048, an IRQ is asserted.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_also">See also</h1></div>
+<p><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=28&amp;t=13270">PCB image and discussion</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-307.html">≪ 前: NES 2.0 Mapper 307</a></span><span><a href="../item/mapper__nes-2-0-mapper-309.html">次: NES 2.0 Mapper 309 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

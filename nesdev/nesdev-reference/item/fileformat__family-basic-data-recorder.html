@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family BASIC Data Recorder | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ Family BASIC Data Recorder</div>
+</header>
+<h1>Family BASIC Data Recorder <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Family_BASIC_Data_Recorder">Family BASIC Data Recorder</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-29T18:25:26Z（rev 24570）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a>, <a href="https://www.nesdev.org/wiki/Category:Hardware">Category:Hardware</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Family BASIC Data Recorder</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nintendo-Family-BASIC-Data-Recorder.jpg">File:Nintendo-Family-BASIC-Data-Recorder.jpg</a>] The Family BASIC Data Recorder device</p>
+<p>The <b>Family BASIC Data Recorder</b> (HVC-008) is a device manufactured by Matsushita/Panasonic for Nintendo and was released sometime in 1984 only in Japan. The device serves as an addition to the <a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a> to read and write data from BASIC programs created by users. Several Famicom titles also used it to save its own data. The device itself can be substituted with any compact cassette player device or other audio capable devices that plug into the 3.5mm monaural phone jacks.
+</p><p>Example Titles:
+</p>
+<ul><li><i>Family BASIC</i></li>
+<li><i>Family BASIC V3</i></li>
+<li><i>Arkanoid II</i></li>
+<li><i>Castle Excellent</i></li>
+<li><i>Excitebike</i></li>
+<li><i>Lode Runner</i></li>
+<li><i>Mach Rider</i></li>
+<li><i>Wrecking Crew</i></li></ul>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware_interface">Hardware interface</h2></div>
+<p>The <a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a> provides two ⅛" (3.5mm) monaural phone jacks which can be plugged into the data recorder. Other <a href="../item/hardware__expansion-port.html#Famicom" title="Expansion port">expansion port</a> devices may also provide this interface (e.g. Hori SD Station, ASCII Stick II Turbo, etc.). <a rel="nofollow" class="external text" href="http://nesdev.org/tapedrv.PNG">This circuit</a> will provide the same interface on the NES.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xExS
+      | |
+      | +- 1-bit DAC audio to audio cassette
+      +--- When 0, force audio readback to always read as binary 0 (5V)
+</pre>
+<p>The audio to the cassette recorder goes through a first-order highpass at 100Hz and is attenuated to 5mVPP at the input to the recorder.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4016_read)"><span id="Output_.28.244016_read.29"></span>Output ($4016 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxAx
+       |
+       +-- 1-bit ADC audio from audio cassette
+</pre>
+<p>Because of how magnetic tape works, playing back the tape will produce a signal that is the lowpassed derivative of the original. Then this audio from the cassette recorder goes through a highpass with corner frequency of 800Hz before being discretized. In simulation, square waves of frequency 600 Hz up to the bandwidth of the tape appear to be recovered by this processing.
+</p><p>For an emulator, just play back the same bit stream as it was emitted.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Software">Software</h2></div>
+<p>It is not known whether Family BASIC uses <a href="https://en.wikipedia.org/wiki/Kansas_City_Standard" class="extiw" title="wikipedia:Kansas City Standard">Kansas City Standard</a> encoding, <a href="https://en.wikipedia.org/wiki/Bell_103_modem" class="extiw" title="wikipedia:Bell 103 modem">Bell 103</a> or <a href="https://en.wikipedia.org/wiki/Bell_202_modem" class="extiw" title="wikipedia:Bell 202 modem">202</a>, or some other arbitrary home-grown convention for encoding the audio on the tape.
+Castle Excellent's recorder handling code mostly exists between $8000 and $80FE, and provides save games using the 1200 baud ('CUTS') and <i>bit-reversed</i> variant of Kansas City Standard.
+Wrecking Crew uses the <a rel="nofollow" class="external text" href="https://web.archive.org/web/20190512151624/https://original.sharpmz.org/tapeprob01.htm">tape format</a> from the <a href="https://en.wikipedia.org/wiki/Sharp_MZ" class="extiw" title="wikipedia:Sharp MZ">Sharp MZ</a> personal computer.
+</p><p>For homebrew use, Chris Covell wrote a set of KCS <a rel="nofollow" class="external text" href="http://www.chrismcovell.com/TapeDump_Controls.html">-generating</a> and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=111232#p111232">-decoding</a> routines, which could easily be adapted to work with the data recorder.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<p>Reverse-engineered schematics by <a rel="nofollow" class="external text" href="http://cmpslv3.stars.ne.jp/">Enri</a>:
+</p>
+<ul><li><a rel="nofollow" class="external free" href="http://cmpslv3.stars.ne.jp/Famic/Fambas.htm">http://cmpslv3.stars.ne.jp/Famic/Fambas.htm</a></li>
+<li>Also available <a rel="nofollow" class="external text" href="http://atariusa.com/Famicom_Schematics/FC%20Family%20Basic%20Keyboard%20and%20Sound%20Circuit%20Schematic.png">here</a> and <a rel="nofollow" class="external text" href="http://atariusa.com/Famicom_Schematics/FC%20Keyboard%20Key%20Schematic.png">here</a></li>
+<li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=109242#p109242">ccovell identified Wrecking Crew's encoding</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/controller__family-basic-keyboard.html">Family BASIC Keyboard</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__fds-file-format.html">≪ 前: FDS file format</a></span><span><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">次: Game Doctor/Magic Card FDS Format ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

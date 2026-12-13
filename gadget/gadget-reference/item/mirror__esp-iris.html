@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP-Iris | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mirror.html">ケーブルミラー</a> ／ ESP-Iris</div>
+</header>
+<h1>ESP-Iris <span class="tag">[ケーブルミラー]</span></h1>
+<div class="meta"><strong>分類:</strong> ケーブルミラー<br>
+<strong>出典ファイル:</strong> <code>protocols/MIRROR.md</code></div>
+<h2>書式</h2>
+<div class="syntax">ESP-Iris</div>
+<h2>説明</h2>
+<p>On the ESP-Mosaico (<code>CONFIG_MUSE_MIRROR_IRIS</code>) the same payloads also travel over ESP-Iris on the board's USB-C port. The viewer speaks ESP-Iris on the board's data port itself (ESP-Iris <code>protocol/spec.md</code>: a HELLO it acknowledges as the data role, then RPCs and the SCREEN mirror with media credit); no ESP-Iris Gateway is involved. There is no console handshake, and no envelope or CRC of the cable's. The cable and Iris share the board's one viewer; while one has it, the other is refused.</p>
+<table><thead><tr><th>Service <code>0x4d55</code></th><th>Request</th><th>Reply</th></tr></thead><tbody><tr><td>Method 1, board</td><td>empty</td><td>the board metadata JSON with <code>"iris_pipe":1</code> added</td></tr><tr><td>Method 2, stream</td><td><code>op:u8, epoch:u32, 0:u32, 0:u32</code></td><td>the request, unchanged</td></tr><tr><td>Method 3, input</td><td><code>epoch:u32</code>, then one host payload</td><td>the epoch</td></tr></tbody></table>
+<p>Board payloads go through a byte pipe that Iris pulls on its SCREEN channel, as the viewer's credit allows (128 KB, topped up below 64 KB), so nothing waits on a request from the computer. The viewer starts it with SCREEN <code>MIRROR_START</code>: a description with format 1 and quality <code>0x4d55</code>. The board answers with a 128 x 65535 RGB565 "screen" (stride 256, quality <code>0x4d55</code>); a request without that quality, such as a screenshot, is refused. Each tile is whole 256-byte rows: <code>epoch:u32, valid:u32</code>, <code>valid</code> bytes of the pipe, then zero padding to the end of the row. In the pipe each payload is <code>length:u32</code> followed by the payload. A tile carries what the pipe holds when Iris asks, so payloads run across tiles; with nothing to send the board gives Iris no tile, and Iris asks again within 10 ms. After the last row the pipe goes on in the next frame from row 0.</p>
+<p>Stream op 0 with a nonzero random epoch admits the viewer: the board empties the pipe, and the session's <code>B</code> goes first, as on the cable. Op 0 with a new epoch admits it afresh. Op 2 with its epoch ends the session and releases its keys; the viewer then stops the stream. Other ops, epoch 0 and nonzero reserved words are refused. Tiles stamped with another epoch are bytes the last viewer left on their way and are skipped. A tile that does not follow the last one (its frame and row), a nonzero <code>dropped</code> count, or two seconds without data make the viewer start a new epoch; after three such starts in a row without a whole payload it reconnects. A send waits up to its deadline for room in the board's pipe (twice the 32 KB largest message, plus headers) and drops the viewer when the stream has stopped or the deadline passes.</p>
+<p>Each host payload is one RPC carrying the viewer's epoch. The board takes it on the Iris task without waiting: an input with another epoch, or one that finds the 32-message queue full, is refused. <code>S</code> goes to the sound ring at once, as on the cable. The viewer sends only the newest of a drag's queued positions, never a press or a release. A refused position is dropped; any other refused input is tried twice more, 30 ms apart, and then the viewer reconnects. Sound goes as on the chip's own USB: the board's <code>A</code> messages (PCM) down the pipe, the viewer's <code>S 02</code> microphone chunks as input RPCs.</p>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mirror.html">分類ページ: ケーブルミラー</a></li>
+<li><a href="../item/mirror__top.html">Cable mirror protocol</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__session.html">Session</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-metadata.html">Board metadata</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__board-payloads.html">Board payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__host-payloads.html">Host payloads</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__sound.html">Sound</a> <span class="count">(protocols/MIRROR.md)</span></li>
+<li><a href="../item/mirror__text-input.html">Text input</a> <span class="count">(protocols/MIRROR.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mirror__text-input.html">≪ 前: Text input</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

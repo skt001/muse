@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FamicomBox | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ FamicomBox</div>
+</header>
+<h1>FamicomBox <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/FamicomBox">FamicomBox</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-03-08T04:28:08Z（rev 23585）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">FamicomBox</div>
+<h2>説明</h2>
+<p>The Nintendo <a class="mw-selflink selflink">FamicomBox</a> (SSS-CDS), also released as the Sharp <b>FamicomStation</b> (AN-560), is a commercial Famicom console with 16 cartridge slots, intended for use in hotels. One internal slot runs the menu software, while the 15 other slots are externally-visible and can be selected by the user through software. These slots take NES-form-factor 72-pin cartridges, but with a modified EXP pinout to support the system's unique 3198 lockout chip. In addition to free-play, play time can be purchased with coins, unlocked with a key, or tracked via a pay-to-play CATV interface.
+</p><p>The FamicomBox hardware differs significantly from standard consoles. It adds 14 KiB of extra CPU RAM and various hardware registers controlling features such as a reset-based exception system. However, it also has significant limitations that impact its compatibility with the NES library, such as restricting cartridges to just the upper half of the address space, not connecting some of the cartridge pins, and allowing inactive cartridges to interfere with the active one.
+</p><p>The menu software will refuse to run any game that neither matches a checksum in the menu's game database nor has a valid-enough <a href="../item/fileformat__nintendo-header.html" title="Nintendo header">Nintendo header</a>.
+</p>
+<table class="metadata plainlinks mbox mbox-warning" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> <b>The FamicomBox power supply frequently fails with high-voltage output, which can cause significant system-wide damage. It is strongly recommended that original power supplies be replaced with modern ones that support 100-240V input.</b> </td>
+</tr>
+</tbody></table>
+<table class="metadata plainlinks mbox mbox-warning" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> <b>Because of the FamicomBox's different EXP pinout, inserting standard NES cartridges or Famicom adapters that use EXP pins into an unmodified FamicomBox may cause damage to the cartridge or console by shorting to 5V or ground.</b> </td>
+</tr>
+</tbody></table>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Physical_description">Physical description</h2></div>
+<p>The front of the FamicomBox has 3 columns of 5 cartridge slots each, with end labels visible through plastic windows. These are indexed 1-15 top to bottom, left to right. Each slot has an LED to the left. In the bottom center from left to right are a TV/GAME LED (illuminated in game mode), TV/GAME button, reset button, and keyswitch that can be rotated between 6 positions. Three controllers attach through the lower left.
+</p><p>The front panel is closed via a tubular lock on each of the top left and top right. With the panel open, the 15 cartridge slots can be accessed. On the lower left is a board with 3 joypad ports, the third one used for the Zapper. This board also has a service button for adding credits.
+</p><p>An optional coin box attaches to the right side of the console. It has a 100 yen coin slot, a coin drawer secured by a tubular lock, and an LED that indicates play time and flashes when play time is low.
+</p><p>The left side of the console has a holder for the controllers and Zapper.
+</p><p>The back of the console features various ports. On the left are input and output coaxial RF ports, a switch for channel 1 or 2, and composite AV ports for video and audio. Under these is a panel covering a 50-pin expansion edge connector. To the right are a DB-15 Famicom expansion port, DB-25 expansion port, and 8-pin CATV connector. The CATV connector is used for remote billing. To the right of these are a 5V DC center-negative power input and 10 DIP switches. Further right is a power supply that plugs into the wall, outputs 5V DC center negative via an external cable, has 2 AC output plugs for other devices, and a fuse.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CPU_address_space">CPU address space</h2></div>
+<ul><li>$0000-1FFF: 8 KiB RAM</li>
+<li>$2000-3FFF: PPU registers</li>
+<li>$4000-401F: APU registers</li>
+<li>$4020-4FFF: Unused</li>
+<li>$5000-5FFF: FamicomBox registers</li>
+<li>$6000-7FFF: 8 KiB RAM</li>
+<li>$8000-FFFF: Cartridge space</li></ul>
+<p>The FamicomBox's CPU address space differs from that of the <a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">standard console</a>, adding RAM and registers and reducing space for cartridge mapping. Unlike normal systems, the FamicomBox cuts cartridges off from the CPU data lines when the CPU is accessing under $8000, preventing cartridges from mapping in the unused region.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Clock_rates">Clock rates</h2></div>
+<p>The FamicomBox uses a 21.47727 MHz system clock. All other clocks are derived from this one. These are as follows:
+</p>
+<ul><li>3.579545 MHz: This divides the system clock by 3*2 and is referred to here as 3.58 MHz. It is used by the 3198 CIC and 3199 coin timer.</li>
+<li>873.9123 Hz: This divides the system clock by 3*(2^13) and is referred to here as 874 Hz. It is used to generate the near-end flash beep sound.</li>
+<li>6.827440 Hz: This divides the system clock by 3*(2^20) and is referred to here as 6.83 Hz. It is used by the 6.83 Hz period exception and the 8-bit timer.</li>
+<li>3.413720 Hz: This divides the system clock by 3*(2^21) and is referred to here as 3.41 Hz. It is used for the slot LED flash rate.</li>
+<li>0.8534300 Hz: This divides the system clock by 3*(2^23) and is referred to here as 0.85 Hz. It is used by the watchdog counter.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Features">Features</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Slot_selection">Slot selection</h3></div>
+<p>The FamicomBox has 16 cartridge slots, separated into 4 "columns" containing slots 0, 1-5, 6-10, and 11-15. The slot and column are selected via <a href="#Slot_select_($5004W)">$5004W</a>. This selection controls multiplexing of various cartridge signals. Slot multiplexing is done on /ROMSEL to only enable the target slot's PRG-ROM, on PPU A13 so only the target slot sees that a PPU access is in the $0000-1FFF range, and on CIRAM A10 to allow the target slot to control nametable mirroring. Column multiplexing is present to combat fanout, ensuring signals are sufficiently strong, and is applied to the CPU and PPU data lines.
+</p><p>Despite this multiplexing, inactive slots in the system are still connected enough that they may respond to accesses, potentially interfering with the active slot. This multiplexing, however, was sufficient for the FamicomBox's limited selection of games.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Cartridge_compatibility">Cartridge compatibility</h4></div>
+<p>See: <a href="#Cartridge_connector">Cartridge connector pinout</a>
+</p><p>Cartridges are selected by multiplexing certain pins by slot, but some are by column, most aren't muxed at all, and some signals aren't even present on the slots. This leads to significant compatibility limitations. The following signals encounter problems:
+</p>
+<ul><li><b>/IRQ</b>: Most mappers that use /IRQ drive the pin at all times (despite it being intended to be open collector/drain), which interferes with IRQs from any other slot.</li>
+<li><b>M2</b>: Unlike /ROMSEL, M2 is not muxed. Cartridges that map under $8000 determine the value of CPU A15 using /ROMSEL and M2. Because /ROMSEL is held high for inactive slots, these cartridges will see any CPU access to $8000-FFFF as an access to $0000-7FFF, which may cause unintended mapper register or PRG-RAM accesses. For reads, this can cause bus conflicts with other slots. The CPU data lines are muxed by column, so conflicts will occur within a single column. On the active column, any such cartridges can cause bus conflicts with the active slot, corrupting the value seen by the CPU. These unintended accesses will also occur when explicitly accessing addresses under $8000, but because columns are isolated from the CPU data lines during such accesses, the cartridges cannot see nor influence the value on the CPU side.</li>
+<li><b>CPU D7..0</b>: The CPU data lines are only passed through when /ROMSEL is asserted, so cartridges cannot map nor snoop below $8000. Games that use PRG-RAM at $6000-7FFF will still work because the console provides RAM there, but it isn't battery-backed and any stateful RAM on the cartridge will be corrupted by writes (see M2 above). When disabled, it is suspected the SN74ALS245's that isolate the columns maintain the current line levels, effectively creating an open bus that does not decay.</li>
+<li><b>PPU D7..0</b>: The PPU data lines are only passed through when PPU /A13 is asserted, so cartridges cannot map nor snoop $2000 or above. This prevents cartridge nametable RAM or ROM. When disabled, it is suspected the SN74ALS245's that isolate the columns maintain the current line levels, effectively creating an open bus that does not decay.</li>
+<li><b>CIRAM /CE</b>: PPU /A13 is directly connected by the console to CIRAM /CE, so cartridges cannot disable this RAM for accesses at $2000 or above nor map CIRAM under $2000. This prevents cartridge nametable RAM or ROM and use of CIRAM as pattern table RAM.</li>
+<li><b>PPU A12</b>: Some cartridges place a capacitor on PPU A12, which can slow transitions enough to interfere with the active slot.</li>
+<li><b>PPU /A13</b>: This pin is not connected on the FamicomBox. While it's normally only used for controlling CIRAM /CE, both MMC5 and Sunsoft 4 mappers take PPU /A13 as an input instead of PPU A13.</li>
+<li><b>PPU /RD</b> and <b>PPU /WR</b>: All cartridges see that a PPU read or write is occurring, but for non-selected slots, PPU A13 multiplexing makes the address appear as though it is a nametable address, which is usually ignored. However, cartridges with nametable RAM or ROM may respond to reads and can cause bus conflicts in the same column, and cartridges with nametable RAM may be written by writes.</li>
+<li><b>EXP4</b>: This is used for CPU A15, which could cause issues for cartridges configured for an NES-001 expansion device.</li>
+<li><b>EXP0..3</b>, <b>EXP5..9</b>: These are tied to ground or +5V and can cause physical damage. Examples of susceptible cartridges include those with an opamp on EXP6 or which connect EXP0 to ground (to match the Famicom ground pin at this relative location).</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Reset">Reset</h3></div>
+<p>When the FamicomBox is reset, the CPU and PPU are both reset and the $5002W, $5004W, and $5005W registers are cleared. The system can be reset in a number of ways. While it does have a reset button, this button does not directly control reset, but instead uses the <a href="#Exceptions">exception system</a>. Reset occurs under any of the following conditions:
+</p>
+<ul><li>The active slot provided incorrect CIC data, causing the host 3198 CIC to do a single reset pulse.</li>
+<li>An <a href="#Exceptions">exception</a> occurred, resetting the host 3198 CIC for 1.76 ms. While in reset, the CIC's outputs are pulled down, activating its host /reset output.</li>
+<li>The console is in <a href="#TV_and_Game_modes">TV Mode</a>. The console can be switched back to Game Mode, releasing it from reset, by pressing the TV/GAME button. TV Mode is activated in the following ways:
+<ul><li>The TV/GAME button is pressed while in Game Mode.</li>
+<li>CATV Billing Clear is asserted.</li></ul></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="TV_and_Game_modes">TV and Game modes</h3></div>
+<p>The FamicomBox offers TV and Game modes. In Game Mode, the FamicomBox operates as normal, generating video and audio that it outputs through its RF modulator. In TV Mode, the FamicomBox is held in reset and its RF modulator passes its coaxial input through to its coaxial output. The FamicomBox powers up into Game Mode. It is switched from Game Mode to TV Mode by pressing the TV/GAME button or asserting CATV Billing Clear. It is returned to Game Mode by pressing the TV/GAME button. When entering TV Mode, the TV Mode latch on <a href="#Miscellaneous_input_($5007R)">$5007R</a> D0 is set, allowing menu software after returning to Game Mode to detect that the reset was caused by TV Mode.
+</p><p>According to the manual's schematic, the FamicomBox was intended to allow the menu software to disable the TV/GAME button via $5005W /D4 (1 = disable) and enter TV mode via $5005W D5, but this functionality is not present on any known revision of the SSS-CPU board.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Exceptions">Exceptions</h3></div>
+<p>See: <a href="#Exception_enable_($5000W)">Exception enable ($5000W)</a>, <a href="#Exception_flags_($5000R)">Exception flags ($5000R)</a>
+</p><p>The FamicomBox features 8 kinds of exceptions. When the console transitions from having 0 to 1 active exceptions (enabled exceptions with conditions met), the console is reset by holding the 3198 CIC in reset for 1.76 ms and the <a href="#Exception_flags_($5000R)">$5000R</a> register becomes held in the latched state, latching the current active exception state if it was unlatched. This exception behavior then cannot happen again until the number of active exceptions becomes 0 (all active exceptions become inactive either by being disabled or having their conditions no longer met). When all exceptions are inactive, reading <a href="#Exception_flags_($5000R)">$5000R</a> unlatches it, but still provides the latched value on that read.
+</p><p>The exceptions are as follows:
+</p>
+<ul><li><b>6.83 Hz period expiration</b>: This ensures the internal slot is running FamicomBox-aware software. The condition is true while the 6.83 Hz clock is low. Unlike the other exceptions that can be toggled, this one is enabled at power-on and will repeatedly reset the system unless disabled.</li>
+<li><b>8-bit timer expiration</b>: This is used to run a game in attract mode for a limited amount of time. The condition is true while the upper 4 bits of the <a href="#8-bit_timer_($5003W)">$5003W</a> timer are 0. This timer is clocked by the inverse of the 6.83 Hz clock.</li>
+<li><b>Joypad button press</b>: This exception is used to detect button presses for exiting attract mode. The condition is true while joypads 1 and 2 are enabled (<a href="#Miscellaneous_output_($5005W)">$5005W</a> D6), joypad 1 or 2's D0 is asserted, and that joypad hasn't been read 8 or more times since the last strobe. This can be true even if a joypad is not currently being read because it is still outputting on D0. Note that the read count applies to the joypad port, not the register, so swapping joypads (<a href="#Miscellaneous_output_($5005W)">$5005W</a> D7) will also swap the read counts.</li>
+<li><b>Keyswitch rotation</b>: This exception is used to detect when the keyswitch is rotated to a new position. The condition is true for 13.4 ms after moving from an invalid angle to a valid position (that is, when the state transitions from all bits 0 to any bits being 1). This can also be checked through <a href="#Miscellaneous_input_($5007R)">$5007R</a> /D1.</li>
+<li><b>Credit transition</b>: This exception triggers when transitioning either way between having and not having credit. This is controlled by the 3199 coin timer and is a pulse.</li>
+<li><b>Reset button press</b>: This is true while the reset button on the front panel is pressed. When disabled, the reset button has no effect.</li>
+<li><b>Joypad watchdog</b>: This exception recovers if the software has locked up. It is implemented using a 4-bit up counter clocked at 0.85 Hz that is cleared on read of either joypad. The condition is true while the counter is 15. Unlike other exceptions, this one cannot be disabled.</li>
+<li><b>CATV device disconnection</b>: This exception triggers if the CATV connection is lost. The condition is true while the CATV Operation On latch (CATV pin 1) is high or open, indicating a CATV device is not connected.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Zapper_detection">Zapper detection</h3></div>
+<p>Joypad port 3 is intended for use with the Zapper. The ground pin of this port can be disconnected from ground via <a href="#Miscellaneous_output_($5005W)">$5005W</a> D2, disabling the device. When this is done, the ground line is weakly pulled low through a 100k ohm resistor. The value on the ground line can be read via <a href="#Miscellaneous_input_($5007R)">$5007R</a> D2. If the Zapper is not connected, this will read as 0 because of that pulldown. However, the Zapper has a pullup effect on ground of about 10k ohm, stronger than the pulldown, which will cause the line to read as 1 slightly more than one frame after disconnecting ground. Therefore, if one disconnects ground and waits at least 2 frames, the presence of the Zapper can be detected using the ground line value.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="40%_brightness"><span id="40.25_brightness"></span>40% brightness</h3></div>
+<p>The RF modulator can be configured to reduce the screen's brightness. This is enabled via <a href="#Miscellaneous_output_($5005W)">$5005W</a> D3 or by the 3199 coin timer during near-end flash. While the effect is called 40%, it has been measured as reducing brightness to about 45% overall. If voltages are taken relative to sync tip rather than blanking, then resulting brightness can be calculated with the function <code>dim(bright) = 8.3906 * bright**(0.62567)</code>, with colorburst H being about 53% brightness, color $00 about 48%, color $10 about 46%, and color $20 about 45%. This effect should be multiplicative with the about-75% brightness resulting from using all 3 of the PPU's color emphasis bits.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Coin_timer_and_near-end_flash">Coin timer and near-end flash</h3></div>
+<p>When using coins for payment, the 3199 coin timer tracks the remaining time, signals that time is low, and sends an exception pulse when transitioning between having and not having time. The timer is a Sharp SM59x 4-bit CPU like the CIC, but its ROM has not been fully dumped and its behavior is not fully understood.
+</p><p>When time is running low, the 3199 coin timer outputs a near-end flash (/NEF) signal. This alternates between active and inactive until either time runs out or more coins are added. When active, this triggers 3 different low-time alerts:
+</p>
+<ul><li>The coin box LED is disabled.</li>
+<li>If DIP switch 9 is off, an 874 Hz beep sound is mixed into the console's audio output.</li>
+<li>If it's not already enabled via <a href="#Miscellaneous_output_($5005W)">$5005W</a> D3, the screen brightness is reduced using the RF modulator's <a href="#40%_brightness">40% brightness</a> feature.</li></ul>
+<p>The rate at which near-end flash alternates is believed to be controlled by the coin timer's NMI/2 input. <i>240p Test Suite</i> has been observed slowing the rate at which it alternates, but the cause of this is not yet known.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CATV_interface">CATV interface</h3></div>
+<p>See: <a href="#CATV_interface_terminal_(RP-3)">CATV interface terminal (RP-3)</a>
+</p><p>The CATV interface provides a pay-to-play billing mechanism, tracking playtime via an external computer system for later payment. Signals on the CATV pins are active low. The FamicomBox detects a CATV connection via the Operation On latch on CATV pin 1, which is tied to the ground input on pin 4. An exception can be generated when this line is no longer driven low, indicating a loss of connection. This state can also be read by the menu software via <a href="#Miscellaneous_input_($5007R)">$5007R</a> D4.
+</p><p>The FamicomBox contains a relay that tracks whether the user has provided billing authorization. This relay controls CATV pin 3, and its state can be read by the menu software via <a href="#Miscellaneous_input_($5007R)">$5007R</a> /D5. Menu software is able to set the relay to the authorized state by setting <a href="#Miscellaneous_output_($5005W)">$5005W</a> D0 to 1 for at least 75 ms (5 frames). This bit should then be cleared. If the user attempts to start a game and billing is not yet authorized, the menu software should display a screen requesting authorization and then set the relay if authorized by the user. Even if billing is authorized, it is expected that the menu software not allow games to be played while the Operation On latch is inactive, and should instead enter attract mode.
+</p><p>The relay is reset back to the not-authorized state when a Billing Clear pulse is received via CATV pin 6. This pulse should last for 75 ms. This pulse (of any duration) also places the system into TV Mode. It is expected to be sent when the Operation On latch becomes active, but may also be sent anytime, even while the Operation On latch is inactive.
+</p><p>When billing is authorized and the Operation On latch is active, the menu software should allow games to be played. While a game is running, the menu software should indicate so via the Game Active signal on <a href="#Payment_($5001W)">$5001W</a> D6, which is sent over CATV pin 7. When exiting the game, Game Active should be cleared. The external system can track the amount of playtime for billing using this Game Active signal.
+</p><p>The CATV interface also contains an Energized signal on CATV pin 8 indicating the FamicomBox is functional, controlled via <a href="#Payment_($5001W)">$5001W</a> D7. The menu software only sets this if it successfully <a href="#Zapper_detection">detects the presence of the Zapper</a> on joypad port 3. This signal can be used by the external system to detect that the FamicomBox is either not running or its Zapper has been vandalized.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_out_($4016W)"><span id="Joypad_out_.28.244016W.29"></span>Joypad out ($4016W)</h3></div>
+<p>This is wired the same as in an AV Famicom, but OUT0 is not connected to joypad port 3.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_1_in_($4016R)"><span id="Joypad_1_in_.28.244016R.29"></span>Joypad 1 in ($4016R)</h3></div>
+<pre>Mask: $FFFF
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+|||| |||+- Joypad port 1 D0
+|||| ||+-- 15P expand pin 13
+|||| |+--- Expansion connector (P4) pin 44
+|||| +---- Joypad port 1 D3
+|||+------ Joypad port 1 D4
+||+------- Expansion connector (P4) pin 19
+|+-------- Expansion connector (P4) pin 45
++--------- Expansion connector (P4) pin 20
+
+Note: All bits are active low.
+Note: Any bit not driven by an input device is pulled high (reads as 0).
+</pre>
+<p>Because all joypad read bits are driven, games such as <i>Paperboy</i> that depend on open bus will not work.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_2_in_($4017R)"><span id="Joypad_2_in_.28.244017R.29"></span>Joypad 2 in ($4017R)</h3></div>
+<pre>Mask: $FFFF
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+|||| |||+- Joypad port 2 D0, and 15P expand pin 8
+|||| ||+-- 15P expand pin 7
+|||| |+--- 15P expand pin 6
+|||| +---- Joypad port 2 D3, joypad port 3 D3, and 15P expand pin 5
+|||+------ Joypad port 2 D4, joypad port 3 D4, and 15P expand pin 4
+||+------- Expansion connector (P4) pin 17
+|+-------- Expansion connector (P4) pin 43
++--------- Expansion connector (P4) pin 18
+
+Note: All bits are active low.
+Note: Any bit not driven by an input device is pulled high (reads as 0).
+</pre>
+<p>D3 and D4 on joypad ports 2 and 3 can be disabled using DIP switch 10.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Exception_enable_($5000W)"><span id="Exception_enable_.28.245000W.29"></span>Exception enable ($5000W)</h3></div>
+<pre>Mask: $F007
+Power-on value: $00
+
+7  bit  0
+---- ----
+V.RC KJTP
+| || ||||
+| || |||+- 6.83 Hz period expiration (0 = enable)
+| || ||+-- 8-bit timer expiration (1 = enable)
+| || |+--- Joypad button press (1 = enable)
+| || +---- Keyswitch rotation (1 = enable)
+| |+------ Credit transition (1 = enable)
+| +------- Reset button press (1 = enable)
++--------- CATV device disconnect (1 = enable)
+</pre>
+<p>Note that the watchdog exception cannot be disabled.
+</p><p>See <a href="#Exceptions">Exceptions</a> for details.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Exception_flags_($5000R)"><span id="Exception_flags_.28.245000R.29"></span>Exception flags ($5000R)</h3></div>
+<pre>Mask: $F007
+Power-on state: either unlatched, or latched and probably $FF
+
+7  bit  0
+---- ----
+VWRC KJTP
+|||| ||||
+|||| |||+- 6.83 Hz period expired
+|||| ||+-- 8-bit timer expired
+|||| |+--- Joypad button pressed
+|||| +---- Keyswitch rotated
+|||+------ Credit transitioned
+||+------- Reset button pressed
+|+-------- Joypad watchdog triggered
++--------- CATV device disconnected
+
+Note: All bits are active low.
+</pre>
+<p>See <a href="#Exceptions">Exceptions</a> for details.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Payment_($5001W)"><span id="Payment_.28.245001W.29"></span>Payment ($5001W)</h3></div>
+<pre>Mask: $F007
+Power-on value: $00
+
+7  bit  0
+---- ----
+EACC CCCC
+|||| ||||
+|||| |||+- Coin timer (3199) R0.0 (TS0)
+|||| ||+-- Coin timer (3199) R0.1 (TS1)
+|||| |+--- Coin timer (3199) R0.2 (TS2)
+|||| +---- Coin timer (3199) R0.3 (CC0)
+|||+------ Coin timer (3199) R1.3 (CC1)
+||+------- Coin timer (3199) R2.1 (CH)
+|+-------- CATV Game Active (1 = active). Inverse of CATV pin 7.
++--------- CATV Energized (1 = energized). Inverse of CATV pin 8.
+</pre>
+<ul><li>TS2-0 appear to be related to time per coin. These are set by the menu software to %001 for the 10 minute DIP switch 2 setting and %010 for the 15 minute setting. See <a href="#3199A_coin_timer">3199A coin timer pinout</a> for more details on these and other coin timer pins.</li>
+<li>CH is hypothesized as telling the coin timer to run the timer.</li>
+<li>CATV Energized is set by menu software only if the Zapper is detected via $5007R /D2. See <a href="#Zapper_detection">Zapper detection</a> and <a href="#CATV_interface">CATV interface</a> for details.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="LED_and_Memory_protect_($5002W)"><span id="LED_and_Memory_protect_.28.245002W.29"></span>LED and Memory protect ($5002W)</h3></div>
+<pre>Mask: $F007
+Reset value: $00
+
+7  bit  0
+---- ----
+FMMM LLLL
+|||| ||||
+|||| ++++- LED select (0 = none)
+|+++------ $0000-1FFF memory protect:
+|             0 = $0000-1FFF read-only
+|             1 = $0800-1FFF read-only
+|             2 = $1000-1FFF read-only
+|             3 = $1800-1FFF read-only
+|           4-7 = all writable
++--------- Flash LED at 3.41 Hz (1 = enable)
+</pre>
+<p>This register controls the 15 LEDs adjacent to the 15 game cartridge slots. Only one can be lit at a time.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="DIP_switches_($5002R)"><span id="DIP_switches_.28.245002R.29"></span>DIP switches ($5002R)</h3></div>
+<pre>Mask: $F007
+
+7  bit  0
+---- ----
+8765 4321
+|||| ||||
+++++-++++- Switches 8-1 (left = 0, right = 1)
+</pre>
+<p>Behavior is software-defined. See <a href="#DIP_switch_settings">DIP switch settings</a> for details.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="8-bit_timer_($5003W)"><span id="8-bit_timer_.28.245003W.29"></span>8-bit timer ($5003W)</h3></div>
+<pre>Mask: $F007
+Power-on value: Probably $FF
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- Timer value
+</pre>
+<p>This is a down counter that decrements using the inverse of the 6.83 Hz clock. The 8-bit timer exception is triggered when the timer's upper 4 bits are 0. Because of this, the value written should be 15 more than desired. The timer should be set before enabling the exception.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Keyswitch_($5003R)"><span id="Keyswitch_.28.245003R.29"></span>Keyswitch ($5003R)</h3></div>
+<pre>Mask: $F007
+
+7  bit  0
+---- ----
+NAKK KKKK
+|||| ||||
+||++-++++- Keyswitch position
+|+-------- Coin timer (3199) ACT
++--------- Coin timer (3199) NE
+</pre>
+<ul><li>The keyswitch has 6 positions, each corresponding to one bit in this register. A bit returns 1 if the keyswitch is in that position. All bits are 0 while the keyswitch is rotated between positions. The behavior triggered by each position is software-defined.</li>
+<li>NE is not used by contemporary menu software.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Slot_select_($5004W)"><span id="Slot_select_.28.245004W.29"></span>Slot select ($5004W)</h3></div>
+<pre>Mask: $F007
+Reset value: $00
+
+7  bit  0
+---- ----
+.RCC SSSS
+ ||| ||||
+ ||| ++++- Slot select
+ |++------ Column select:
+ |          0: Slot 0
+ |          1: Slots 1-5
+ |          2: Slots 6-10
+ |          3: Slots 11-15
+ +-------- Unmap $5000-5FFF registers (1 = unmap)
+</pre>
+<ul><li>The slot select and column select control multiplexing of certain cartridge connector pins. See <a href="#Slot_selection">Slot selection</a> and <a href="#Cartridge_connector">Cartridge connector</a> for details.</li>
+<li>The unmap feature disables all of the register enables, but does not disable the /$5000-5FFF signal on expansion connector (P4) pin 40. Note that once unmapped, registers stay unmapped until reset.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="25P_expand_input_($5004R)"><span id="25P_expand_input_.28.245004R.29"></span>25P expand input ($5004R)</h3></div>
+<pre>Mask: $F007
+Power-on value: Unknown
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+|||| |||+- DB-25 pin 2
+|||| ||+-- DB-25 pin 15
+|||| |+--- DB-25 pin 3
+|||| +---- DB-25 pin 16
+|||+------ DB-25 pin 4
+||+------- DB-25 pin 17
+|+-------- DB-25 pin 5
++--------- DB-25 pin 18
+
+Note: All bits inverted
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Miscellaneous_output_($5005W)"><span id="Miscellaneous_output_.28.245005W.29"></span>Miscellaneous output ($5005W)</h3></div>
+<pre>Mask: $F007
+Reset value: $00
+
+7  bit  0
+---- ----
+SJO. DZCB
+|||  ||||
+|||  |||+- Set billing relay to authorized (1 = set)
+|||  ||+-- Coin timer reset (1 = reset)
+|||  |+--- Enable joypad port 3 (1 = enable)
+|||  +---- Enable "40%" screen brightness (0 = enable)
+||+------- $5007R /D7 and expansion connector (P4) pin 23
+|+-------- Disable joypads 1 and 2 (1 = disable)
++--------- Swap joypads 1 and 2 (1 = swap)
+</pre>
+<ul><li>The billing relay controls the output of the Billing Authorized latch on CATV connector pin 3. This should be set for at least 75 ms to reliably set the relay. Billing can only be authorized by software and can only be revoked by the Billing Clear input on CATV connector pin 6. See <a href="#CATV_interface">CATV interface</a> for details.</li>
+<li>The coin timer will be held in reset as long as coin timer reset is 1.</li>
+<li>The joypad port 3 enable controls the port's ground line. When disabled, the Zapper will not function and can be detected. See <a href="#Zapper_detection">Zapper detection</a> for details.</li>
+<li>40% brightness reduces the screen brightness. See <a href="#40%_brightness">40% brightness</a> for details.</li>
+<li>When joypads 1 and 2 are disabled, the joypads can no longer receive joypad /OE or send D0. They still receive OUT0.</li>
+<li>Swapping joypads 1 and 2 swaps joypad /OE and D0 between joypads. It is used by the menu software to allow the controller that selected the game to be joypad 1.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Expansion_input_($5005R)"><span id="Expansion_input_.28.245005R.29"></span>Expansion input ($5005R)</h3></div>
+<pre>Mask: $F007
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- Open bus
+</pre>
+<p>The enable for this register is outputted over expansion connector (P4) pin 28. A response can be sent over the CPU data lines on the same connector.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="25P_expand_output_($5006W)"><span id="25P_expand_output_.28.245006W.29"></span>25P expand output ($5006W)</h3></div>
+<pre>Mask: $F007
+Power-on value: Probably $FF
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+|||| |||+- 25P expand pin 6
+|||| ||+-- 25P expand pin 15
+|||| |+--- 25P expand pin 7
+|||| +---- 25P expand pin 16
+|||+------ 25P expand pin 8
+||+------- 25P expand pin 17
+|+-------- 25P expand pin 9
++--------- 25P expand pin 18
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Expansion_input_($5006R)"><span id="Expansion_input_.28.245006R.29"></span>Expansion input ($5006R)</h3></div>
+<pre>Mask: $F007
+
+7  bit  0
+---- ----
+DDDD DDDD
+|||| ||||
+++++-++++- Open bus
+</pre>
+<p>The enable for this register is outputted over expansion connector (P4) pin 27. A response can be sent over the CPU data lines on the same connector.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Expansion_output_($5007W)"><span id="Expansion_output_.28.245007W.29"></span>Expansion output ($5007W)</h3></div>
+<pre>Mask: $F007
+
+Unimplemented
+</pre>
+<p>The enable for this register is outputted over expansion connector (P4) pin 2. The data is sent over the CPU data lines on the same connector.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Miscellaneous_input_($5007R)"><span id="Miscellaneous_input_.28.245007R.29"></span>Miscellaneous input ($5007R)</h3></div>
+<pre>Mask: $F007
+
+7  bit  0
+---- ----
+IEBC EZKT
+|||| ||||
+|||| |||+- TV mode latch (0 = game, 1 = TV). Cleared on read.
+|||| ||+-- Keyswitch rotated (0 = true)
+|||| |+--- Joypad port 3 ground value (1 = device present)
+|||| +---- Inverse of expansion connector (P4) pin 21
+|||+------ CATV device connected (1 = connected). Inverse of CATV pin 1, Operation On latch.
+||+------- Billing relay state (0 = authorized)
+|+-------- Inverse of expansion connector (P4) pin 22
++--------- $5005W /D5
+</pre>
+<ul><li>The TV mode latch is set when entering TV mode and can be used by the software to detect that a reset was caused by TV mode. See <a href="#TV_and_Game_modes">TV and Game modes</a> for details.</li>
+<li>Keyswitch rotated will show as 0 for 13.4 ms after the keyswitch enters a position (keyswitch position transitioned from all bits 0 to any bits being 1). This is the same state used as the condition for the keyswitch rotation exception, just inverted.</li>
+<li>When joypad port 3 ground is disabled, this bit can be used to detect a device. See <a href="#Zapper_detection">Zapper detection</a> for details.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="DIP_switch_settings">DIP switch settings</h2></div>
+<p>Switches are 0 to the left and 1 to the right.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Software_settings">Software settings</h3></div>
+<ul><li>1: Operation mode (0 = game, 1 = self check)</li>
+<li>2: Play time per coin (0 = 10 minutes, 1 = 15 minutes)</li>
+<li>3: Unused</li>
+<li>4: FamicomBox title screen attract time (0 = 6 seconds, 1 = 11 seconds)</li>
+<li>5: Game demo time</li>
+<li>6: Game demo time</li>
+<li>7: Billing mode</li>
+<li>8: Billing mode</li></ul>
+<table class="tabular">
+<tbody><tr>
+<th>SW6</th>
+<th>SW5</th>
+<th>Game demo time</th>
+<th>Timer value
+</th></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>10 seconds</td>
+<td>$54
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>15 seconds</td>
+<td>$77
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>20 seconds</td>
+<td>$9A
+</td></tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>5 seconds</td>
+<td>$31
+</td></tr></tbody></table>
+<table class="tabular">
+<tbody><tr>
+<th>SW8</th>
+<th>SW7</th>
+<th>Billing mode
+</th></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>Key
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>CATV
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>Coin
+</td></tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Free play
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Hardware_settings">Hardware settings</h3></div>
+<ul><li>9: Disable near-end flash beeping (1 = disable). (P6 pin 1)</li>
+<li>10: Disable joypad 2 D3 and D4 on joypad ports 2 and 3 (1 = disable). This disables the Zapper input. This does not affect the 15P expand inputs. (P6 pin 36)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Pinouts_(external)"><span id="Pinouts_.28external.29"></span>Pinouts (external)</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Cartridge_connector">Cartridge connector</h3></div>
+<pre>   FamicomBox  |   Cart    |  FamicomBox
+                -----------
+        +5V -- |36       72| -- GND
+   CIC toMB &lt;- |35       71| &lt;- <b>CIC CLK (3.58 MHz)</b>
+  CIC toPak -&gt; |34       70| &lt;- CIC +RST
+     PPU D3 &lt;&gt; |33 <b>C</b>   <b>C</b> 69| &lt;&gt; PPU D4
+     PPU D2 &lt;&gt; |32 <b>C</b>   <b>C</b> 68| &lt;&gt; PPU D5
+     PPU D1 &lt;&gt; |31 <b>C</b>   <b>C</b> 67| &lt;&gt; PPU D6
+     PPU D0 &lt;&gt; |30 <b>C</b>   <b>C</b> 66| &lt;&gt; PPU D7
+     PPU A0 -&gt; |29     <b>S</b> 65| &lt;- PPU A13
+     PPU A1 -&gt; |28       64| &lt;- PPU A12
+     PPU A2 -&gt; |27       63| &lt;- PPU A10
+     PPU A3 -&gt; |26       62| &lt;- PPU A11
+     PPU A4 -&gt; |25       61| &lt;- PPU A9
+     PPU A5 -&gt; |24       60| &lt;- PPU A8
+     PPU A6 -&gt; |23       59| &lt;- PPU A7
+  CIRAM A10 &lt;- |22 <b>S</b>     58| -- <b>NC</b>
+    PPU /RD -&gt; |21       57| -- <b>NC</b>
+    <b>CPU A15</b> -&gt; |20       56| &lt;- PPU /WR
+<b>/SlotIndex3</b> -&gt; |19       55| -- <b>GND</b>
+<b>/SlotIndex2</b> -&gt; |18       54| -- <b>GND</b>
+<b>/SlotIndex1</b> -&gt; |17       53| -- <b>GND</b>
+<b>/SlotIndex0</b> -&gt; |16       52| -- <b>+5V</b>
+       /IRQ &lt;- |15       51| -- <b>+5V</b>
+    CPU R/W -&gt; |14     <b>S</b> 50| &lt;- /ROMSEL (/A15 + /M2)
+     CPU A0 -&gt; |13     <b>C</b> 49| &lt;&gt; CPU D0
+     CPU A1 -&gt; |12     <b>C</b> 48| &lt;&gt; CPU D1
+     CPU A2 -&gt; |11     <b>C</b> 47| &lt;&gt; CPU D2
+     CPU A3 -&gt; |10     <b>C</b> 46| &lt;&gt; CPU D3
+     CPU A4 -&gt; |09     <b>C</b> 45| &lt;&gt; CPU D4
+     CPU A5 -&gt; |08     <b>C</b> 44| &lt;&gt; CPU D5
+     CPU A6 -&gt; |07     <b>C</b> 43| &lt;&gt; CPU D6
+     CPU A7 -&gt; |06     <b>C</b> 42| &lt;&gt; CPU D7
+     CPU A8 -&gt; |05       41| &lt;- CPU A14
+     CPU A9 -&gt; |04       40| &lt;- CPU A13
+    CPU A10 -&gt; |03       39| &lt;- CPU A12
+    CPU A11 -&gt; |02       38| &lt;- M2
+        GND -- |01       37| -- <b>NC</b>
+                -----------
+</pre>
+<p>Notes:
+</p>
+<ul><li>Signals marked in <b>bold</b> differ compared to a standard <a href="../item/hardware__cartridge-connector.html#Pinout_of_72-pin_NES_consoles_and_cartridges" title="Cartridge connector">NES cartridge connector</a>.</li>
+<li>Signals marked with <b>S</b> are multiplexed and only sent to the selected slot. (See <a href="#Slot_select_($5004W)">Slot select ($5004W)</a>)</li>
+<li>Signals marked with <b>C</b> are multiplexed and only sent to the selected column. (See <a href="#Slot_select_($5004W)">Slot select ($5004W)</a>)
+<ul><li>Column-muxed CPU lines are only enabled when /ROMSEL is asserted.</li>
+<li>Column-muxed PPU lines are only enabled when /PA13 is asserted.</li></ul></li>
+<li>All non-multiplexed signals are sent to all 16 cartridge slots.</li>
+<li>The FamicomBox leaves system clock (pin 37), CIRAM /CE (pin 57), and PPU /A13 (pin 58) not connected.</li></ul>
+<p>Signal descriptions:
+</p>
+<ul><li><b>/SlotIndex3..0</b>: These are fixed to +5V or GND to produce an index matching the ones used in register $5004W. /SlotIndex0 on slot 2 and /SlotIndex1 on slot 4 are floating instead of grounded.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="15P_expand_(RP-1)"><span id="15P_expand_.28RP-1.29"></span>15P expand (RP-1)</h3></div>
+<p>This is a <a href="../item/hardware__expansion-port.html#Famicom" title="Expansion port">Famicom expansion port</a>. The SOUND output is 'audio to RF', with everything already mixed in.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="25P_expand_(RP-2)"><span id="25P_expand_.28RP-2.29"></span>25P expand (RP-2)</h3></div>
+<pre>           SSS-Interface
+               DB-25
+               /\
+              |   \
+       +5V -- | 01  \
+              |   14 | ?? /IRQ
+$5004R /D0 &lt;- | 02   |
+              |   15 | -&gt; $5004R /D1
+$5004R /D2 &lt;- | 03   |
+              |   16 | -&gt; $5004R /D3
+$5004R /D4 &lt;- | 04   |
+              |   17 | -&gt; $5004R /D5
+$5004R /D6 &lt;- | 05   |
+              |   18 | -&gt; $5004R /D7
+ $5006W D0 -&gt; | 06   |
+              |   19 | &lt;- $5006W D1
+ $5006W D2 -&gt; | 07   |
+              |   20 | &lt;- $5006W D3
+ $5006W D4 -&gt; | 08   |
+              |   21 | &lt;- $5006W D5
+ $5006W D6 -&gt; | 09   |
+              |   22 | &lt;- $5006W D7
+       GND -- | 10   |
+              |   23 | -- GND
+       GND -- | 11   |
+              |   24 | -&gt; M2
+       GND -- | 12   |
+              |   25 | -- GND
+       GND -- | 13  /
+              |   /
+               \/
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="CATV_interface_terminal_(RP-3)"><span id="CATV_interface_terminal_.28RP-3.29"></span>CATV interface terminal (RP-3)</h3></div>
+<pre>SSS-Interface
+     8| -&gt; Energized
+     7| -&gt; Game Active
+     6| &lt;- Billing Clear
+     5| -&gt; +5v (not used)
+   +-4| &lt;- GND
+   | 3| -&gt; Billing Authorized latch
+   | 2| &lt;- +6.3v
+   +-1| &lt;&gt; Operation On latch
+
+All signals active low.
+</pre>
+<p>Pins 1 and 4 are jumpered together.
+</p><p>See <a href="#CATV_interface">CATV interface</a> for details.
+</p><p><b>Signal descriptions</b>:
+</p>
+<ul><li><b>Operation On latch</b>: This is tied to the pin 4 GND input by the FamicomBox and thus can be used by both the FamicomBox and external system to detect a connection. If this is not asserted, the FamicomBox can assume that billing is no longer being tracked, so it can trigger an exception and the menu software can prevent further play until asserted again.</li>
+<li><b>Billing Authorized latch</b>: This outputs the state of the Billing Authorized relay.</li>
+<li><b>GND</b>: This is only used for the Operation On latch and thus can be used as a meaningful input to prevent the FamicomBox from allowing gameplay.</li>
+<li><b>Billing Clear</b>: This clears the Billing Authorized relay and puts the console into <a href="#TV_and_Game_modes">TV mode</a>. A 75 ms pulse is required to reliably clear the relay.</li>
+<li><b>Game Active</b>: This indicates a game is currently being played. It is controlled by the menu software. The external system can use this for billing.</li>
+<li><b>Energized</b>: This indicates the FamicomBox is operating correctly. It is controlled by the menu software. It requires both system operation and <a href="#Zapper_detection">successful detection of a Zapper</a>.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="DC_in_connector_(RP-5)"><span id="DC_in_connector_.28RP-5.29"></span>DC in connector (RP-5)</h3></div>
+<pre>SSS-Interface
+    +---+
+    | 1 | -- GND
+    | 2 | -- +5V
+    | 3 | -- GND
+    +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Expansion_connector_(P4)"><span id="Expansion_connector_.28P4.29"></span>Expansion connector (P4)</h3></div>
+<pre>                   |SSS-CPU|
+                    -------
+            +5V -- |01   26| -&gt; $5007W /enable
+            +5V -- |02   27| -&gt; $5006R /OE
+            +5V -- |03   28| -&gt; $5005R /OE
+             M2 &lt;- |04   29| -- +5V
+audio mix input -&gt; |05   30| -- +5V
+            +5V -- |06   31| -- +5V
+         CPU A6 &lt;- |07   32| -&gt; CPU A7
+         CPU A4 &lt;- |08   33| -&gt; CPU A5
+         CPU A2 &lt;- |09   34| -&gt; CPU A3
+         CPU A0 &lt;- |10   35| -&gt; CPU A1
+         CPU D1 &lt;&gt; |11   36| &lt;&gt; CPU D0
+         CPU D3 &lt;&gt; |12   37| &lt;&gt; CPU D2
+         CPU D5 &lt;&gt; |13   38| &lt;&gt; CPU D4
+         CPU D7 &lt;&gt; |14   39| &lt;&gt; CPU D6
+        CPU R/W &lt;- |15   40| -&gt; /$5000-5FFF
+CPU audio out 1 &lt;- |16   41| ?? /IRQ
+    joypad 2 D5 -&gt; |17   42| -&gt; CPU audio out 2
+    joypad 2 D7 -&gt; |18   43| &lt;- joypad 2 D6
+    joypad 1 D5 -&gt; |19   44| &lt;- joypad 1 D2
+    joypad 1 D7 -&gt; |20   45| &lt;- joypad 1 D6
+     $5007R /D3 -&gt; |21   46| -- GND
+     $5007R /D6 -&gt; |22   47| -- GND
+      $5005W D5 &lt;- |23   48| -- GND
+            GND -- |24   49| -- GND
+            GND -- |25   50| -- GND
+                    -------
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_port_1_(FP-2)"><span id="Joypad_port_1_.28FP-2.29"></span>Joypad port 1 (FP-2)</h3></div>
+<pre>               SSS-REL
+                 -
+         GND -- |1 \
+joypad 1 /OE &lt;- |2 5| -- +5V
+        OUT0 &lt;- |3 6| &lt;- joypad 1 D3
+ joypad 1 D0 -&gt; |4 7| &lt;- joypad 1 D4
+                 ---
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_port_2_(FP-3)"><span id="Joypad_port_2_.28FP-3.29"></span>Joypad port 2 (FP-3)</h3></div>
+<pre>               SSS-REL
+                 -
+         GND -- |1 \
+joypad 2 /OE &lt;- |2 5| -- +5V
+        OUT0 &lt;- |3 6| &lt;- joypad 2 D3
+ joypad 2 D0 -&gt; |4 7| &lt;- joypad 2 D4
+                 ---
+</pre>
+<ul><li>Joypad 2 D3 and D4 can be disabled via DIP switch 10.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Joypad_port_3_(FP-4)"><span id="Joypad_port_3_.28FP-4.29"></span>Joypad port 3 (FP-4)</h3></div>
+<pre>                    SSS-REL
+                      -
+joypad port 3 GND -- |1 \
+               NC -- |2 5| -- +5V
+             OUT0 &lt;- |3 6| &lt;- joypad 2 D3
+               NC -- |4 7| &lt;- joypad 2 D4
+                      ---
+</pre>
+<ul><li>This port is intended for use with the Zapper.</li>
+<li>Joypad port 3 GND is the ground signal controlled by $5005W D2. When this is disabled, it instead has a weak pulldown, and the line is expected to be pulled up by the attached controller.</li>
+<li>Joypad 2 D3 and D4 can be disabled via DIP switch 10.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Coin_box_connector_(FP-7)"><span id="Coin_box_connector_.28FP-7.29"></span>Coin box connector (FP-7)</h3></div>
+<pre>SSS-REL
+   1 &lt;- /coin switch
+   2 -- GND
+   3 -&gt; coin LED
+</pre>
+<p>Signal descriptions:
+</p>
+<ul><li><b>coin LED</b>: This is controlled by the 3199 coin timer's /NEF and /ACT outputs. If /ACT is 0, then LED is /NEF, and otherwise, LED is 0.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Coin_box_power_connector_(P8)"><span id="Coin_box_power_connector_.28P8.29"></span>Coin box power connector (P8)</h3></div>
+<pre>SSS-REL
+   1 -- +5V
+   2 -- GND
+</pre>
+<p>If using coin box model CTB-370S, 5V is needed for the credit counter. The coin box's 5V input comes from this connector, and its ground input is tied to both FP-7 and P8. With the counterless CTB-370N coin box, this connector is not used.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pinouts_(internal)"><span id="Pinouts_.28internal.29"></span>Pinouts (internal)</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="SSS-SOB_connector_(P1)"><span id="SSS-SOB_connector_.28P1.29"></span>SSS-SOB connector (P1)</h3></div>
+<pre>             SSS-SOB  |SSS-CPU|  SSS-SOB
+                       -------
+               +5V -- |01   37| -- +5V
+               +5V -- |02   38| -&gt; PPU A13[15]
+       /ROMSEL[15] &lt;- |03   39| -&gt; PPU A13[14]
+       /ROMSEL[14] &lt;- |04   40| -&gt; PPU A13[13]
+       /ROMSEL[13] &lt;- |05   41| -&gt; PPU A13[12]
+       /ROMSEL[12] &lt;- |06   42| -&gt; PPU A13[11]
+       /ROMSEL[11] &lt;- |07   43| -&gt; PPU A13[10]
+       /ROMSEL[10] &lt;- |08   44| -&gt; PPU A13[9]
+        /ROMSEL[9] &lt;- |09   45| -&gt; PPU A13[8]
+        /ROMSEL[8] &lt;- |10   46| -&gt; PPU A13[7]
+        /ROMSEL[7] &lt;- |11   47| -&gt; PPU A13[6]
+        /ROMSEL[6] &lt;- |12   48| -&gt; PPU A13[5]
+        /ROMSEL[5] &lt;- |13   49| -&gt; PPU A13[4]
+        /ROMSEL[4] &lt;- |14   50| -&gt; PPU A13[3]
+        /ROMSEL[3] &lt;- |15   51| -&gt; PPU A13[2]
+        /ROMSEL[2] &lt;- |16   52| -&gt; PPU A13[1]
+        /ROMSEL[1] &lt;- |17   53| -&gt; PPU /WR
+           PPU /RD &lt;- |18   54| -&gt; CPU R/W
+CIC CLK (3.58 MHz) &lt;- |19   55| -&gt; guest CIC reset
+         CIC toPak &lt;- |20   56| -&gt; PPU A0
+           PPU A12 &lt;- |21   57| -&gt; PPU A1
+           PPU A10 &lt;- |22   58| -&gt; PPU A2
+           PPU A11 &lt;- |23   59| -&gt; PPU A3
+            PPU A9 &lt;- |24   60| -&gt; PPU A4
+            PPU A8 &lt;- |25   61| -&gt; PPU A5
+            PPU A7 &lt;- |26   62| -&gt; PPU A6
+            CPU A0 &lt;- |27   63| -&gt; CPU A1
+            CPU A2 &lt;- |28   64| -&gt; CPU A3
+            CPU A4 &lt;- |29   65| -&gt; CPU A5
+            CPU A6 &lt;- |30   66| -&gt; CPU A7
+           CPU A14 &lt;- |31   67| -&gt; CPU A8
+           CPU A13 &lt;- |32   68| -&gt; CPU A9
+           CPU A12 &lt;- |33   69| -&gt; CPU A10
+                M2 &lt;- |34   70| -&gt; CPU A11
+          CIC toMB -&gt; |35   71| -- GND
+               GND -- |36   72| -- GND
+                       -------
+</pre>
+<p>Numbers in brackets indicate slot or column indexes for multiplexed signals. The signals here that are duplicated on P3 are behind a separate ALS541 buffer.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SSS-SOB_connector_(P2)"><span id="SSS-SOB_connector_.28P2.29"></span>SSS-SOB connector (P2)</h3></div>
+<pre>        SSS-SOB  |SSS-CPU|  SSS-SOB
+                  -------
+          +5V -- |01   37| -- +5V
+          +5V -- |02   38| -- +5V
+CIRAM A10[15] -&gt; |03   39| &lt;- CIRAM A10[14]
+CIRAM A10[13] -&gt; |04   40| &lt;- CIRAM A10[12]
+CIRAM A10[11] -&gt; |05   41| &lt;- CIRAM A10[10]
+ CIRAM A10[9] -&gt; |06   42| &lt;- CIRAM A10[8]
+ CIRAM A10[7] -&gt; |07   43| &lt;- CIRAM A10[6]
+ CIRAM A10[5] -&gt; |08   44| &lt;- CIRAM A10[4]
+ CIRAM A10[3] -&gt; |09   45| &lt;- CIRAM A10[2]
+ CIRAM A10[1] -&gt; |10   46| &lt;&gt; PPU D4[3]
+    PPU D3[3] &lt;&gt; |11   47| &lt;&gt; PPU D5[3]
+    PPU D2[3] &lt;&gt; |12   48| &lt;&gt; PPU D6[3]
+    PPU D1[3] &lt;&gt; |13   49| &lt;&gt; PPU D7[3]
+    PPU D0[3] &lt;&gt; |14   50| &lt;&gt; CPU D0[3]
+    CPU D1[3] &lt;&gt; |15   51| &lt;&gt; CPU D2[3]
+    CPU D3[3] &lt;&gt; |16   52| &lt;&gt; CPU D4[3]
+    CPU D5[3] &lt;&gt; |17   53| &lt;&gt; CPU D6[3]
+    CPU D7[3] &lt;&gt; |18   54| &lt;&gt; PPU D4[2]
+    PPU D3[2] &lt;&gt; |19   55| &lt;&gt; PPU D5[2]
+    PPU D2[2] &lt;&gt; |20   56| &lt;&gt; PPU D6[2]
+    PPU D1[2] &lt;&gt; |21   57| &lt;&gt; PPU D7[2]
+    PPU D0[2] &lt;&gt; |22   58| &lt;&gt; CPU D0[2]
+    CPU D1[2] &lt;&gt; |23   59| &lt;&gt; CPU D2[2]
+    CPU D3[2] &lt;&gt; |24   60| &lt;&gt; CPU D4[2]
+    CPU D5[2] &lt;&gt; |25   61| &lt;&gt; CPU D6[2]
+    CPU D7[2] &lt;&gt; |26   62| &lt;&gt; PPU D4[1]
+    PPU D3[1] &lt;&gt; |27   63| &lt;&gt; PPU D5[1]
+    PPU D2[1] &lt;&gt; |28   64| &lt;&gt; PPU D6[1]
+    PPU D1[1] &lt;&gt; |29   65| &lt;&gt; PPU D7[1]
+    PPU D0[1] &lt;&gt; |30   66| &lt;&gt; CPU D0[1]
+    CPU D1[1] &lt;&gt; |31   67| &lt;&gt; CPU D2[1]
+    CPU D3[1] &lt;&gt; |32   68| &lt;&gt; CPU D4[1]
+    CPU D5[1] &lt;&gt; |33   69| &lt;&gt; CPU D6[1]
+    CPU D7[1] &lt;&gt; |34   70| -- GND
+          GND -- |35   71| -- GND
+          GND -- |36   72| -- GND
+                  -------
+</pre>
+<p>Numbers in brackets indicate slot or column indexes for multiplexed signals.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SSS-SOB_connector_(P3)"><span id="SSS-SOB_connector_.28P3.29"></span>SSS-SOB connector (P3)</h3></div>
+<pre>  SSS-SOB  |SSS-CPU|  SSS-SOB
+            -------
+    +5V -- |01   37| -- +5V 
+    +5V -- |02   38| -- +5V
+LED /S3 &lt;- |03   39| -- +5V
+LED /S4 &lt;- |04   40| -- +5V
+LED /S5 &lt;- |05   41| -- +5V
+LED /S6 &lt;- |06   42| -- +5V
+LED /S7 &lt;- |07   43| -- +5V
+    GND -- |08   44| -- GND
+    GND -- |09   45| -- GND
+LED /S0 &lt;- |10   46| -- GND
+LED /S1 &lt;- |11   47| -- GND
+LED /S2 &lt;- |12   48| -- GND
+ LED C0 &lt;- |13   49| -- GND
+ LED C1 &lt;- |14   50| -- GND
+    GND -- |15   51| -- GND
+    GND -- |16   52| -- GND
+    GND -- |17   53| -- GND
+   /IRQ -&gt; |18   54| -&gt; PPU /WR
+PPU /RD &lt;- |19   55| -&gt; CPU R/W
+ PPU A0 &lt;- |20   56| -&gt; PPU A12
+ PPU A1 &lt;- |21   57| -&gt; PPU A11
+ PPU A2 &lt;- |22   58| -&gt; PPU A10
+ PPU A3 &lt;- |23   59| -&gt; PPU A9
+ PPU A4 &lt;- |24   60| -&gt; PPU A8
+ PPU A5 &lt;- |25   61| -&gt; PPU A7
+ PPU A6 &lt;- |26   62| -&gt; CPU A0
+ CPU A1 &lt;- |27   63| -&gt; CPU A2
+ CPU A3 &lt;- |28   64| -&gt; CPU A4
+ CPU A5 &lt;- |29   65| -&gt; CPU A6
+ CPU A7 &lt;- |30   66| -&gt; CPU A14
+ CPU A8 &lt;- |31   67| -&gt; CPU A13
+ CPU A9 &lt;- |32   68| -&gt; CPU A12
+CPU A10 &lt;- |33   69| -&gt; M2
+CPU A11 &lt;- |34   70| -- GND
+CPU A15 &lt;- |35   71| -- GND
+    GND -- |36   72| -- GND
+            -------
+</pre>
+<p>Numbers in brackets indicate slot or column indexes for multiplexed signals. The signals here that are duplicated on P1 are behind a separate ALS541 buffer.
+</p><p>Signal descriptions:
+</p>
+<ul><li><b>LED /S0..7</b>: These select a slot LED. Only one of these is asserted at a time (unless flashing is enabled, which disables all of them half the time). The active line is selected by $5002W D2..0.</li>
+<li><b>LED C0..1</b>: These select a slot LED channel and have opposite values. LC1 is $5002W D3 and LC0 the inverse.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="RF_modulator_connector_(P5)"><span id="RF_modulator_connector_.28P5.29"></span>RF modulator connector (P5)</h3></div>
+<pre>SSS-CPU
+ +---+
+ | 1 | -&gt; TV/GAME
+ | 2 | -- +5V
+ | 3 | -&gt; VIDEO
+ | 4 | -&gt; 40% on
+ | 5 | -- GND
+ | 6 | -&gt; audio to RF
+ | 7 | -- GND
+ +---+
+</pre>
+<p>Signal descriptions:
+</p>
+<ul><li><b>TV/GAME</b>: When high, passes RF input through to RF output. The RF modulator pulls this low (via pin 5).</li>
+<li><b>40% on</b>: When high, reduces screen brightness to approximately 45%.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="SSS-Interface_connector_(P6_/_RP-4)"><span id="SSS-Interface_connector_.28P6_.2F_RP-4.29"></span>SSS-Interface connector (P6 / RP-4)</h3></div>
+<pre> SSS-Interface  |SSS-CPU|  SSS-Interface
+                 -------
+         +5V -- |01   31| -- GND
+         +5V -- |02   32| -- GND
+         +5V -- |03   33| -- GND
+         +5V -- |04   34| -- GND
+         +5V -- |05   35| -- GND
+ joypad 1 D0 xx |06   36| &lt;- joypad ports 2 and 3 D3 and D4 disable
+  $5002R /D7 -&gt; |07   37| &lt;- $5002R /D6
+  $5002R /D5 -&gt; |08   38| &lt;- $5002R /D4
+  $5002R /D3 -&gt; |09   39| &lt;- $5002R /D2
+  $5002R /D1 -&gt; |10   40| &lt;- $5002R /D0
+joypad 1 /OE &lt;- |11   41| xx joypad 2 D0
+ joypad 1 D1 &lt;- |12   42| &lt;- joypad 2 D1
+        OUT0 &lt;- |13   43| &lt;- joypad 2 D2
+        OUT1 &lt;- |14   44| xx joypad 2 D3
+        OUT2 &lt;- |15   45| xx joypad 2 D4
+joypad 2 /OE &lt;- |16   46| ?? /IRQ
+          M2 &lt;- |17   47| -&gt; audio to RF
+beep disable &lt;- |18   48| -- GND
+   $5006W D7 &lt;- |19   49| -- GND
+   $5006W D5 &lt;- |20   50| -&gt; $5006W D6
+   $5006W D3 &lt;- |21   51| -&gt; $5006W D4
+   $5006W D1 &lt;- |22   52| -&gt; $5006W D2
+  $5004R /D7 -&gt; |23   53| &lt;- $5004W D0
+  $5004R /D5 -&gt; |24   54| &lt;- $5004R /D6
+  $5004R /D3 -&gt; |25   55| &lt;- $5004R /D4
+  $5004R /D1 -&gt; |26   56| &lt;- $5004R /D2
+  CATV pin 7 -&gt; |27   57| &lt;- $5004R /D0
+  CATV pin 6 -&gt; |28   58| &lt;- CATV pin 8
+  CATV pin 3 -&gt; |29   59| -- GND
+  CATV pin 1 -&gt; |30   60| &lt;- CATV pin 2
+                 -------
+</pre>
+<p>Signal descriptions:
+</p>
+<ul><li><b>beep disable</b>: This disables the near-end flash beeping controlled by the 3199 coin timer. SSS-Interface connects this to DIP switch 9.</li>
+<li><b>joypad ports 2 and 3 D3 and D4 disable</b>: This disables D3 and D4 just on joypad ports 2 and 3. They can still be used over the Famicom expansion port. SSS-Interface connects this to DIP switch 10.</li>
+<li><b>audio to RF</b>: This is the same audio sent to the RF modulator (with everything mixed in), but here is used for the Famicom expansion port.</li>
+<li><b>CATV pin 6..8</b>: These are referred to in the schematic as CA5..7.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="SSS-REL_connector_(P7_/_FP-1)"><span id="SSS-REL_connector_.28P7_.2F_FP-1.29"></span>SSS-REL connector (P7 / FP-1)</h3></div>
+<pre>                SSS-REL  |SSS-CPU|  SSS-REL
+                          -------
+                  +5V -- |01   14| -&gt; OUT0
+                  +5V -- |02   15| &lt;- joypad 2 D4
+          TV/GAME LED &lt;- |03   16| &lt;- joypad 2 D3
+       TV/GAME button -&gt; |04   17| &lt;- joypad 1 D3
+        /reset button -&gt; |05   18| &lt;- joypad 1 D4
+TV/GAME button enable &lt;- |06   19| &lt;- /keyswitch position 0
+             coin LED &lt;- |07   20| &lt;- /keyswitch position 1
+                /COIN -&gt; |08   21| &lt;- /keyswitch position 2
+    joypad port 3 GND &lt;&gt; |09   22| &lt;- /keyswitch position 3
+          joypad 1 D0 -&gt; |10   23| &lt;- /keyswitch position 4
+          joypad 2 D0 -&gt; |11   24| &lt;- /keyswitch position 9
+         joypad 1 /OE &lt;- |12   25| -- GND
+         joypad 2 /OE &lt;- |13   26| -- GND
+                          --------
+</pre>
+<p>This connector differs from the SSS-CPU schematic on manual page 48 in size, signal pin numbers, and signal names. The connector as shown on page 49 is accurate (except that pins 15 and 16 are reversed).
+</p><p>Signal descriptions:
+</p>
+<ul><li><b>TV/GAME LED</b>: This is used to indicate game mode (high to light LED).</li>
+<li><b>TV/GAME button enable</b>: This is connected to +5V on the SSS-CPU (but incorrectly shown on the schematic as controlled by a register).</li>
+<li><b>/COIN</b>: This connects to the 3199 coin timer and is driven low by either the coin box's coin switch, or by the SSS-REL's service button.</li>
+<li><b>joypad port 3 GND</b>: This is driven low by SSS-CPU to enable joypad port 3, or instead weakly pulled low so the Zapper can pull it high, in which case it's an input to the SSS-CPU.</li>
+<li><b>/keyswitch position 0..4, 9</b>: These are pulled high on the SSS-CPU.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="SSS-LED_connector_(P19)"><span id="SSS-LED_connector_.28P19.29"></span>SSS-LED connector (P19)</h3></div>
+<pre>SSS-SOB  SSS-LED
+ +---+
+ | 1 | -&gt; LED C0
+ | 2 | -&gt; LED C0
+ | 3 | -&gt; LED /S5
+ | 4 | -&gt; LED /S4
+ | 5 | -&gt; LED /S3
+ | 6 | -&gt; LED /S2
+ | 7 | -&gt; LED /S1
+ +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="SSS-LED_connector_(P20)"><span id="SSS-LED_connector_.28P20.29"></span>SSS-LED connector (P20)</h3></div>
+<pre>SSS-SOB  SSS-LED
+ +---+
+ | 1 | -&gt; LED C0
+ | 2 | -&gt; LED C1
+ | 3 | -&gt; LED /S2
+ | 4 | -&gt; LED /S1
+ | 5 | -&gt; LED /S0
+ | 6 | -&gt; LED /S7
+ | 7 | -&gt; LED /S6
+ +---+
+</pre>
+<p>LED C0 enables LED /S6..7 and LED C1 enables LED /S0..2.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="SSS-LED_connector_(P21)"><span id="SSS-LED_connector_.28P21.29"></span>SSS-LED connector (P21)</h3></div>
+<pre>SSS-SOB  SSS-LED
+ +---+
+ | 1 | -&gt; LED C1
+ | 2 | -&gt; LED C1
+ | 3 | -&gt; LED /S7
+ | 4 | -&gt; LED /S6
+ | 5 | -&gt; LED /S5
+ | 6 | -&gt; LED /S4
+ | 7 | -&gt; LED /S3
+ +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="SSS-SW_connector_(FP-5)"><span id="SSS-SW_connector_.28FP-5.29"></span>SSS-SW connector (FP-5)</h3></div>
+<pre>SSS-REL
+ +---+
+ | 1 | -- GND
+ | 2 | &lt;- /reset button
+ | 3 | &lt;- TV/GAME button
+ | 4 | -&gt; TV/GAME button enable
+ | 5 | -&gt; TV/GAME LED
+ +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Keyswitch_(FP-6)"><span id="Keyswitch_.28FP-6.29"></span>Keyswitch (FP-6)</h3></div>
+<pre>SSS-REL
+ +---+
+ | 1 | &lt;- /keyswitch position 0
+ | 2 | &lt;- /keyswitch position 1
+ | 3 | &lt;- /keyswitch position 2
+ | 4 | &lt;- /keyswitch position 3
+ | 5 | &lt;- /keyswitch position 4
+ | 6 | -- GND
+ | 7 | &lt;- /keyswitch position 9
+ +---+
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="3198A_CIC_lockout">3198A CIC lockout</h3></div>
+<pre>                    -------------------
+       Data out &lt;- | 1  R0.0    VDD 16 | -- +5V
+        Data in -&gt; | 2  R0.1   R2.2 15 | &lt;- Slot select D3 ($5004W D3)
+           Seed -&gt; | 3  R0.2   R2.1 14 | &lt;- Slot select D2 ($5004W D2)
+     Host/Guest -&gt; | 4  R0.3   R2.0 13 | -- NC
+             NC -- | 5  R3.3   R1.3 12 | &lt;- Slot select D1 ($5004W D1)
+/3.58 MHz clock -&gt; | 6  CL1    R1.2 11 | &lt;- Slot select D0 ($5004W D0)
+Exception reset -&gt; | 7  ACL    R1.1 10 | -&gt; Guest CIC reset
+            GND -- | 8  GND    R1.0  9 | -&gt; /Host reset
+                    -------------------
+</pre>
+<ul><li>When the 3198 triggers a host reset, it does so just once, allowing the menu software to regain control of the system and skip over any slot that may have triggered the reset.</li>
+<li>On guest CICs, the slot select D3..0 inputs use SlotIndex3..0.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="3199A_coin_timer">3199A coin timer</h3></div>
+<pre>                            -------------------
+        TS0 ($5001W D0) -&gt; | 1  R0.0    VDD 16 | -- +5V
+        TS1 ($5001W D1) -&gt; | 2  R0.1   R2.2 15 | &lt;- /COIN (/coin switch)
+        TS2 ($5001W D2) -&gt; | 3  R0.2   R2.1 14 | &lt;- CH ($5001W D5)
+        CC0 ($5001W D3) -&gt; | 4  R0.3   R2.0 13 | -&gt; /NEF (/near-end flash)
+ACTE (active exception) &lt;- | 5  R3.3   R1.3 12 | &lt;- CC1 ($5001W D4)
+        /3.58 MHz clock -&gt; | 6  CL1    R1.2 11 | &lt;- NMI/2
+            POC (reset) -&gt; | 7  ACL    R1.1 10 | -&gt; /NE (/near end)
+                    GND -- | 8  GND    R1.0  9 | -&gt; /ACT (/active)
+                            -------------------
+</pre>
+<p>Signal descriptions:
+</p>
+<ul><li><b>ACTE</b>: This controls the credit transition exception. It is believed to be a pulse when switching either way between having and not having credit.</li>
+<li><b>/ACT</b>: This indicates the coin timer is active (has play time credit). The menu software uses this to know there is credit.</li>
+<li><b>/NE</b>: This indicates low time remaining.</li>
+<li><b>/NEF</b>: This controls the low-time beeping, screen dimming, and coin-box LED flashing.</li>
+<li><b>NMI/2</b>: This alternates every NMI. It appears to control the /NEF timing.</li>
+<li><b>TS1-0</b>: These control time per coin. %01 sets 10 minutes and %10 sets 15 minutes. It is not known what other configurations do.</li>
+<li><b>TS2</b>: Behavior is unknown, but this is set to 0 by the menu software when setting TS1-0 and may be another time-per-coin control.</li>
+<li><b>CH</b>: Behavior is unknown, but according to the partial ROM dump, this has some effect when the coin timer sets /ACT to 0 and /NE to 1. Menu software sets this to 1 when configuring time-per-coin. Speculation is that this may tell the coin timer to run the timer ("charge").</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Schematic_errata">Schematic errata</h2></div>
+<ul><li>P7 should be a 26-pin connector, not a 40-pin connector. All of the signals shown on the 40-pin version are still present, but numbering and naming differ slightly.</li>
+<li>P7 $4017 D3 and D4 pin names should be swapped.</li>
+<li>P4 pin 10 should be labeled A0.</li>
+<li>FP-1 pin 1 should be labeled GND.</li>
+<li>The LS3 input to LC0 and LC1 on P3 pins 13 and 14 should be labeled LE3.</li>
+<li>The 4040 12-bit counter for dividing the clock should have a tap on Q9, producing a 0.85 Hz clock. The watchdog should be clocked by this.</li>
+<li>For the PA13 signal coming out of the ALS541 by the PPU, /PA13 goes to the TM2215 CIRAM as pictured, but the signal to the LS139 and ALS138's should be PA13 (does not go through the inverter).</li>
+<li>Instead of $5005W D4 controlling P7 pin 6 (TV/GAME switch enable), $5005W D4 should be not connected and the switch enable should be tied to +5V on the main board.</li>
+<li>Instead of $5005W D5 acting as a TV mode enable by connecting to the TV/GAME mode SR latch, it should instead connect to $5007R /D7 and expansion connector (P4) pin 23. This makes pin 23 an output.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware_configurations">Hardware configurations</h2></div>
+<ul><li>Main board:
+<ul><li>SSS-CPU-01</li>
+<li>SSS-CPU-02</li>
+<li>SSS-CPU-03
+<ul><li>The PCB traces are wired so that the joypad button press exception's two 4021 shift registers, which implement the read counts, are each used for the wrong joypad. This was fixed at the factory by cutting the joypad /OE traces between the HC257 muxer and shift registers and adding wires to swap the connections.</li></ul></li>
+<li>SSS-CPU-04</li></ul></li>
+<li>Interface board:
+<ul><li>SSS-INT-01</li>
+<li>SSS-INT-02</li></ul></li>
+<li>Chipsets:
+<ul><li>RP2A03E / RP2C02E-0</li>
+<li>RP2A03G / RP2C02G-0</li></ul></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/fileformat__nintendo-header.html">Nintendo header</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html">CPU memory map</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__exrom.html">≪ 前: ExROM</a></span><span><a href="../item/mapper__family-computer-disk-system.html">次: Family Computer Disk System ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

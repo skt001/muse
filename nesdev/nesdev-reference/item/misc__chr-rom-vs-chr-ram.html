@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHR ROM vs. CHR RAM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ CHR ROM vs. CHR RAM</div>
+</header>
+<h1>CHR ROM vs. CHR RAM <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CHR_ROM_vs._CHR_RAM">CHR ROM vs. CHR RAM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-26T06:46:47Z（rev 23953）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CHR ROM vs. CHR RAM</div>
+<h2>説明</h2>
+<p>An NES cartridge has at least two memory chips on it: PRG (connected to the <a href="../item/cpu__cpu.html" title="CPU">CPU</a>) and <a href="../item/ppu__ppu-pattern-tables.html" class="mw-redirect" title="CHR">CHR</a> (connected to the <a href="../item/ppu__ppu.html" title="PPU">PPU</a>).
+There is always at least one PRG ROM, and there may be an additional PRG RAM to hold data.
+Some cartridges have a CHR ROM, which holds a fixed set of graphics tile data available to the PPU from the moment it <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">turns on</a>.
+Other cartridges have a CHR RAM that holds data that the CPU has copied from PRG ROM through a port on the PPU.
+(<a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html" title="MMC3 with CHR ROM and CHR RAM">A few</a> have both CHR ROM and CHR RAM.)
+</p><p>The PPU can see only 8 KiB of tile data at once.
+So once your game has more than that much tile data, you'll need to use a <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> to load more data into the PPU.
+Some mappers bankswitch the CHR ROM so that the PPU can see different "pages".
+Other mappers are designed for CHR RAM; they let the CPU switch to a PRG ROM bank containing CHR data and copy it to CHR RAM.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="CHR_ROM">CHR ROM</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Advantages">Advantages</h3></div>
+<ul><li>Takes less time and code for a beginner to get at least something displayed. The "hello world" program for a CHR ROM mapper is about 16 lines shorter.</li>
+<li>Switching tiles is fast, needs no vblank time, and can be done mid-frame or even mid-scanline.</li>
+<li>Can be used together with <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> and PRG RAM on a donor cartridge. Only <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=TNROM">six games</a> have a board with MMC3 + PRG RAM + CHR RAM, and all are Japan-exclusive. Only <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=TGROM">three NES games use TGROM</a> (MMC3 + CHR RAM) and <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=TQROM">two NES games use TQROM</a> (MMC3 + CHR RAM + CHR ROM) even without PRG RAM. However, this should become less of a consideration as MMC3-compatible cartridges with all new parts hit the market.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Applications">Applications</h3></div>
+<dl><dt>Big static screens</dt>
+<dd>Smash TV's title screen alone uses more than 8 KB of tile data.</dd></dl>
+<dl><dt>Dedicated bank for status bar</dt>
+<dd>A horizontal status bar might use a separate set of tiles from the playfield. This needs either a mapper with a raster interrupt or a sprite 0 overlap trigger. (e.g. Super Mario Bros. 3)</dd></dl>
+<dl><dt>Artifact blanking</dt>
+<dd>A game that scrolls in all four directions will often have artifacts on one side of the screen because the NES doesn't have enough VRAM to keep the "seam" where new map data is loaded clean. To hide this, a game such as Jurassic Park might display tiles from a blank pattern table for the first or last 8 to 16 scanlines.<a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?p=38049#p38049">[1]</a></dd></dl>
+<dl><dt>Pseudo texture mapping</dt>
+<dd>In some pseudo-3D games, each row of the floor texture can be stored in a separate bank. Both CHR ROM and CHR RAM let the program switch the background between CHR banks in $0000 and $1000 using <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUCTRL">PPUCTRL</a>,<a rel="nofollow" class="external autonumber" href="http://jonathan.microclub.ch/NES_raster/index.html">[2]</a> but CHR ROM allows far more than two banks to be used, as seen in a forward-scrolling shooter called Cosmic Epsilon.</dd></dl>
+<dl><dt>Workaround for PRG/CHR divide</dt>
+<dd>A drawback of using CHR ROM is that the split between PRG ROM and CHR ROM fragments your data, but it can be worked around. If your PRG ROM is slightly bigger than a power of two, but you have a bit of spare CHR ROM left, you can stash the data in CHR ROM and read it out through <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUADDR">PPUADDR</a>/<a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUDATA">PPUDATA</a>. For instance, <i>Super Mario Bros.</i> keeps its title screen map data at the end of CHR ROM and copies it into RAM to draw it. However, you can't read this data while rendering is turned on, and due to the <a href="../item/apu__apu-dmc.html" title="APU DMC">DMA glitch</a>, reading <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="PPUDATA">PPUDATA</a> while playing sampled sound is unreliable.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="CHR_RAM">CHR RAM</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Advantages_2">Advantages</h3></div>
+<ul><li>Can switch tiles in small increments, and the granularity of switching does not depend on the mapper's complexity.</li>
+<li>Tile data can be <a href="../item/programming__tile-compression.html" title="Tile compression">compressed in ROM</a>.</li>
+<li>Tile data can be otherwise generated in real time.</li>
+<li>Only one chip to rewire and put on the board when replicating your work on cartridge.</li>
+<li>All data is stored in one address space, as opposed to a small amount being inaccessible when rendering is on and unreliable when DPCM is on.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Applications_2">Applications</h3></div>
+<dl><dt>Compositing</dt>
+<dd>Sometimes you need to draw piles of things that aren't aligned to an 8x8 pixel grid, and there are more of them than will fit into the limit of 8 sprites per scanline. <i>Hatris</i>, <i>Shanghai II</i>, <i>Blockout</i>, and its clone <i>3D Block</i> have a large playfield containing large stacks of such objects. <i>Cocoron</i> creates the player character's animation frames by piecing together several customizable body parts.</dd>
+<dt>Text flexibility</dt>
+<dd>A font is a set of glyphs, or pictures that represent the characters of a script. Compositing these glyphs with CHR RAM allows drawing text in a proportional font (also called a variable-width font, or VWF). Not a lot of NES games used a VWF, but something like <i>Word Munchers</i> or <i>Fraction Munchers</i> might benefit. The Super NES version of <i>Mario Is Missing</i> uses a VWF, as do a lot of Super NES RPGs, the <a href="../item/misc__action-53.html" title="Action 53">Action 53</a> menu, and text boxes in <i><a href="https://www.nesdev.org/wiki/User:Tepples/RHDE" title="User:Tepples/RHDE">RHDE</a></i> and <i><a href="https://www.nesdev.org/wiki/User:NovaSquirrel/Nova_the_Squirrel" title="User:NovaSquirrel/Nova the Squirrel">Nova the Squirrel</a></i>. It's also the most practical way to display characters in connected scripts such as Arabic or heavily accented scripts such as Vietnamese.</dd>
+<dt>Compression</dt>
+<dd><a href="../item/programming__tile-compression.html" title="Tile compression">Compression</a> refers to transforming a block of data to reduce its size in bits, so that another transformation on the compressed data can recover the original data. This is fairly common with tile data in games that use CHR RAM. The graphics in Konami games (<i>Blades of Steel</i>, the US version of <i>Contra</i>, and the Japanese version of <i>Simon's Quest</i>) and Codemasters games (such as <i>Bee 52</i>) are compressed using a run-length encoding scheme: Konami's codec <a rel="nofollow" class="external text" href="http://thefox.aspekt.fi/graveduck.py">works on bytes</a>, while Codemasters' <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=48658#p48658">works on pixels</a>. If your game has a lot of tile data, especially if it's just a shade over the power of two boundary between one <a href="../item/misc__rom.html" title="ROM">ROM</a> size and the next larger power of 2, consider compression.</dd>
+<dt>Drawing</dt>
+<dd>A few games allow the user to edit tiles. These include paint programs such as <i>Videomation</i> and <i>Color a Dinosaur</i>, or moddable titles such as the Japan-only shooter maker <i>Dezaemon</i> (whose stock sprites were reused in <i>Recca</i>).</dd>
+<dt>Vector graphics</dt>
+<dd><i>Qix</i> has horizontal lines, vertical lines, and filled areas that aren't aligned to a tile grid. Graphics in <i>Elite</i> are wireframe 3D.</dd>
+<dt>Juxtaposition</dt>
+<dd>Some CHR ROM games restrict which objects can be seen together because of what bank their CHR data is stored in. CHR RAM has no such problem because any object's tile data can be loaded at any position. This proves useful in a game like <i>Final Fantasy</i>, where any player characters can meet any monsters, or in a game like <i>Dizzy</i> or <i>RHDE</i> or <i>Animal Crossing</i>, where the player can have any of several dozen items in his inventory. The extreme of this is <i>Battletoads</i>, which keeps only one frame of each player's animation loaded. To switch frames of animation, it copies them into CHR RAM. But then it has to turn off rendering at the top of the screen, creating a blank strip in the status bar, in order to fit the copy into blanking time. Whether you are using 8x8 or 8x16 pixel sprites, there is enough space in $1000-$1FFF to hold the current and next cel for all 64 sprites. This effect is used even more intensely in platforms with dual-ported VRAM (TurboGrafx-16, Game Boy Advance) and in platforms which have hardware-assisted memory copying to video ports other than OAM (Genesis, Super NES, Game Boy Color, Game Boy Advance). And it's <i>required</i> if you want to display text in a language whose script has more than 250 or so glyphs, such as the logographic characters in some Chinese games and the Japanese versions of <i>Faxanadu</i> and <i>Bionic Commando</i>.</dd>
+<dt>One chip</dt>
+<dd>CHR RAM means you don't need to program a separate flash chip to act as the CHR ROM.</dd>
+<dt>Battery RAM</dt>
+<dd>NES 2.0 supports CHR battery RAM. If not all of the memory is used for tiles, you can store save game data in there, which means you don't have to install CHR ROM or PRG RAM on the cartridge. However, as of this writing, not many mappers or emulators officially support this.</dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Effects_possible_with_both_types">Effects possible with both types</h2></div>
+<p>Tile animation. Think of the animated <b>?</b> blocks, coins, and conveyor belts in Super Mario Bros. 3 or the animated grass and quicksand in Super Mario Bros. 2, spinning fans or cogs in some games, or the independent parallax scrolling of distant repeating tile patterns in Batman: Return of the Joker, Crisis Force, and Metal Storm.
+</p><p>With CHR ROM, you'd make a separate bank for each frame of animation that you want to display, or for each offset between the distant pattern's scroll position and the foreground pattern's scroll position. It works best on a mapper with CHR banks smaller than 4 KB, such as MMC3.
+</p><p>With CHR RAM, you'd copy the tiles into VRAM as needed.
+Assuming moderately unrolled VRAM loading code, the NTSC vblank is long enough to copy about 160 bytes per frame plus the <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">OAM</a> display list without turning rendering on late.
+This is enough for 10 tiles alone, or 8 tiles plus a nametable row, nametable column, or entire palette.
+</p><p>In cases where player 1 and player 2 can select a character, and each character has his own frames of animation, the game needs to use either CHR RAM or a CHR ROM mapper with 1 KiB sprite banks so that both player 1's animation and player 2's animation can be loaded at once. According to an article in <i>Nintendo Power</i>, character selection in Pro Wrestling was the driving force behind the invention of UNROM.
+</p><p>Technically, juxtaposition isn't impossible with CHR ROM mappers, but almost no mappers support assigning a separate tile bank for each space in a nametable.
+<a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a> has an "ExGrafix" mode that allows this, regardless of page boundaries within the CHR ROM, as long as the game doesn't scroll vertically or uses the effect only in the playfield or only in the status bar. (<a href="../item/mapper__mmc4.html" title="MMC4">MMC4</a> also supports automatically switching CHR ROM banks, although in a much more limited way than MMC5.)
+Thus only MMC5 can properly handle Chinese characters without needing each message to be rendered to a separate page.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Switching_to_CHR_RAM">Switching to CHR RAM</h2></div>
+<p>It's straightforward to change an existing project using <a href="../item/mapper__nrom.html" title="NROM">NROM</a> to use CHR RAM.
+</p>
+<ol><li>Start with an NROM-256 project, and make sure at least 8300 bytes are free in the PRG ROM.  We want to make sure CHR RAM works before dealing with mapper bankswitch.</li>
+<li>Remove the CHR ROM data from your build process, whether it be <code>.incbin "mytiles.chr"</code> after the IRQ vector or <code>copy /b game.prg+mytiles.chr game.nes</code> after assembly and linking.</li>
+<li>In your program's <a href="../item/fileformat__ines.html" title="INES">iNES</a> header, set the number of CHR banks to 0 (which signifies CHR RAM). (If you are using a <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> header, also set the CHR RAM size byte to $07, which denotes 64 × 2<sup>7</sup> bytes.)</li>
+<li>In your program's <a href="../item/programming__init-code.html" title="Init code">init code</a>, after the PPU has stabilized but before you turn on rendering, <code>jsr copy_mytiles_chr</code> which is listed below (or you can inline the code).</li>
+<li>Rebuild your project. The size should end up as 32,784 bytes (16 bytes of header and 32,768 bytes of PRG ROM).</li></ol>
+<pre>; for ca65
+PPUMASK = $2001
+PPUADDR = $2006
+PPUDATA = $2007
+
+.segment "CODE"
+.proc copy_mytiles_chr
+src = 0
+  lda #&lt;mytiles_chr  ; load the source address into a pointer in zero page
+  sta src
+  lda #&gt;mytiles_chr
+  sta src+1
+
+  ldy #0       ; starting index into the first page
+  sty PPUMASK  ; turn off rendering just in case
+  sty PPUADDR  ; load the destination address into the PPU
+  sty PPUADDR
+  ldx #32      ; number of 256-byte pages to copy
+loop:
+  lda (src),y  ; copy one byte
+  sta PPUDATA
+  iny
+  bne loop  ; repeat until we finish the page
+  inc src+1  ; go to the next page
+  dex
+  bne loop  ; repeat until we've copied enough pages
+  rts
+.endproc
+
+.segment "RODATA"
+mytiles_chr: .incbin "mytiles.chr"
+</pre>
+<p>The original NROM-256 board is designed to take a <a href="../item/hardware__mask-rom-pinout.html" title="Mask ROM pinout">mask ROM or a JEDEC-pinout EPROM</a> in the CHR ROM position, not a <a href="../item/hardware__6264-static-ram.html" title="6264 static RAM">6264 SRAM</a>.
+Because the board needs to be rewired slightly for CHR RAM, a few emulators do not emulate <a href="../item/mapper__nrom.html" title="NROM">iNES Mapper 000</a> (NROM) with CHR RAM.
+For these, you'll need to use <a href="../item/mapper__ines-mapper-034.html" title="INES Mapper 034">iNES Mapper 034</a> (BNROM), which has CHR RAM and 32 KiB bank switching.
+</p><p>The next step after this is to switch to a mapper that allows switching PRG banks.
+See <a href="../item/programming__programming-unrom.html" title="Programming UNROM">Programming UNROM</a> and <a href="../item/programming__programming-mmc1.html" title="Programming MMC1">Programming MMC1</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>Based on forum posts: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=42576#p42576">42576</a> and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=61957#p61957">61957</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__cpu.html">CPU</a></li>
+<li><a href="../item/ppu__ppu-pattern-tables.html">PPU pattern tables</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html">MMC3 with CHR ROM and CHR RAM</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__tile-compression.html">Tile compression</a></li>
+<li><a href="../item/misc__action-53.html">Action 53</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/mapper__mmc4.html">MMC4</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/hardware__mask-rom-pinout.html">Mask ROM pinout</a></li>
+<li><a href="../item/hardware__6264-static-ram.html">6264 static RAM</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+<li><a href="../item/programming__programming-mmc1.html">Programming MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__ce-decoder.html">≪ 前: CE Decoder</a></span><span><a href="../item/misc__catch-up.html">次: Catch-up ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachen SA8259A pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Sachen SA8259A pinout</div>
+</header>
+<h1>Sachen SA8259A pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sachen_SA8259A_pinout">Sachen SA8259A pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-01T08:07:57Z（rev 23710）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sachen SA8259A pinout</div>
+<h2>説明</h2>
+<p><a href="../item/misc__sachen-8259.html" title="Sachen 8259">Sachen SA8259A</a>: 28-pin 0.6" DIP
+</p><p>Most of Sachen's mapper ICs have names that collide with other well-known ICs, presumably as an initial round of indirection to confuse would-be mass copiers. The 8259A is canonically the original IBM PC's <a href="https://en.wikipedia.org/wiki/Programmable_Interrupt_Controller" class="extiw" title="wikipedia:Programmable Interrupt Controller">Programmable Interrupt Controller</a>.
+</p>
+<pre>              .---\/---.              
+   PRG A15 &lt;- | 01  28 | -- Vcc
+ CIRAM A10 &lt;- | 02  27 | -&gt; r42
+   PPU A11 -&gt; | 03  26 | &lt;- CPU A8 (+CE)
+   PPU A13 -&gt; | 04  25 | -&gt; rX0
+   PPU /RD -&gt; | 05  24 | &lt;- R/W
+         ? ?? | 06  23 | &lt;- M2
+   PRG A16 &lt;- | 07  22 | &lt;- PPU A12
+   CPU A14 -&gt; | 08  21 | &lt;- PPU A10
+   CPU  A0 -&gt; | 09  20 | &lt;- /ROMSEL
+       rX1 &lt;- | 10  19 | -&gt; r41
+   CPU  D0 -&gt; | 11  18 | &lt;- CPU D2
+   CPU  D1 -&gt; | 12  17 | -&gt; r60
+   PRG A17 &lt;- | 13  16 | -&gt; rX2
+       GND -- | 14  15 | -&gt; r40
+              '--------'
+</pre>
+<p>The exact connectivity of the pins labelled r?? depends on the
+corresponding mapper number or name allocated.
+</p>
+<table class="datatable">
+<tbody><tr>
+<th>pin \ mapper</th>
+<th><a href="../item/mapper__ines-mapper-137.html" title="INES Mapper 137">137</a></th>
+<th>138</th>
+<th>139</th>
+<th>141
+</th></tr>
+<tr>
+<td>rX0</td>
+<td>CHR A10</td>
+<td>CHR A11</td>
+<td>CHR A13</td>
+<td>CHR A12
+</td></tr>
+<tr>
+<td>rX1</td>
+<td>CHR A11</td>
+<td>CHR A12</td>
+<td>CHR A14</td>
+<td>CHR A13
+</td></tr>
+<tr>
+<td>rX2</td>
+<td>CHR A12</td>
+<td>CHR A13</td>
+<td>CHR A15</td>
+<td>CHR A14
+</td></tr>
+<tr>
+<td>r40</td>
+<td>CHR A14¹</td>
+<td>CHR A14</td>
+<td>CHR A16</td>
+<td>CHR A15
+</td></tr>
+<tr>
+<td>r41</td>
+<td>CHR A14¹</td>
+<td>CHR A15</td>
+<td>CHR A17</td>
+<td>CHR A16
+</td></tr>
+<tr>
+<td>r42</td>
+<td>CHR A14¹</td>
+<td>CHR A16</td>
+<td>CHR A18</td>
+<td>CHR A17
+</td></tr>
+<tr>
+<td>r60</td>
+<td>CHR A13¹</td>
+<td>n/c</td>
+<td>n/c</td>
+<td>n/c
+</td></tr>
+<tr>
+<td>PPU A10</td>
+<td>PPU A11</td>
+<td align="center" colspan="3">PPU A10
+</td></tr>
+<tr>
+<td>PPU A11</td>
+<td>PPU A10</td>
+<td align="center" colspan="3">PPU A11
+</td></tr>
+<tr>
+<td>PPU A12</td>
+<td>PPU A11</td>
+<td align="center" colspan="3">PPU A12
+</td></tr></tbody></table>
+<p>¹: r40, r41, r42, and r60 go through a 74LS253 dual 4 to 1 multiplexer and a 74LS257 quad 2 to 1 multiplexer to produce 4x1+4F CHR banking
+</p><p>Reference: Cah4e3 ( <a rel="nofollow" class="external free" href="http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt">http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt</a> )
+</p>
+<ul><li><a rel="nofollow" class="external text" href="https://www.flickr.com/photos/153392699@N08/sets/72157679901951752">Picture of box, cart, and PCB of <i>Super Pang II</i></a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/misc__sachen-8259.html">Sachen 8259</a></li>
+<li><a href="../item/mapper__ines-mapper-137.html">INES Mapper 137</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__sachen-74ls374n-pinout.html">≪ 前: Sachen 74LS374N pinout</a></span><span><a href="../item/hardware__sunsoft-1-pinout.html">次: Sunsoft 1 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

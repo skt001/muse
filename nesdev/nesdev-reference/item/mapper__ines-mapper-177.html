@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 177 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 177</div>
+</header>
+<h1>INES Mapper 177 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_177">INES Mapper 177</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:44:18Z（rev 24752）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 177</div>
+<h2>説明</h2>
+<p>iNES Mapper 177 is used for games from 恒格电子 (Hénggé Diànzǐ). It's basically oversize <a href="../item/mapper__ines-mapper-034.html" class="mw-redirect" title="BNROM">BNROM</a> without bus conflicts, with an additional mirroring control, and with 8-32 KiB of battery-backed WRAM at CPU $6000-$7FFF. <b>Submapper 1</b> defines a variant used by the <i>Nikita PC Vivaz</i> educational computer cartridge, in which bit 5 gains an alternative function. Some cartridges also have a TMS5220-compatible LPC speech chip at CPU $5000-$5FFF.
+</p>
+<pre>            7  bit  0
+            ---------
+$8000-FFFF: WWMP PPPP
+            |||+-++++- Select 32 KiB PRG-ROM bank at CPU $8000-$FFFF
+            ||+------- <b>Submapper 0:</b> Select nametable arrangement
+            ||           0: Horizontal (PPU A10)
+            ||           1: Vertical (PPU A11)
+            ||         <b>Submapper 1:</b> Enable 16 KiB CHR-RAM mode
+            ++-------- Select 8 KiB PRG-RAM bank at CPU $6000-$7FFF
+</pre>
+<ul><li>Some Hengedianzi games use hard-wired mirroring and do not set the M bit correctly; they are set to <a href="../item/mapper__ines-mapper-241.html" title="INES Mapper 241">INES Mapper 241</a> instead.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-329.html" title="NES 2.0 Mapper 329">NES 2.0 Mapper 329</a> was originally defined as mapper 177 with more than 8 KiB of PRG-RAM, but this is redundant, as specifying only 8 KiB of PRG-RAM in the NES 2.0 header will effectively render the WW bits nonfunctional.</li>
+<li>In 16 KiB CHR-RAM mode, PPU $0000-$0FFF is automatically switched between four 4 KiB CHR-RAM banks based on PPU A8-A9 during nametable accesses, while PPU $1000-$1FFF is always mapped to the last 4 KiB CHR-RAM bank.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="LPC_Speech_Chip">LPC Speech Chip</h1></div>
+<p>One educational computer cartridge (<i>英语发声词霸 - ABC 声霸</i>) additionally mounts a <a rel="nofollow" class="external text" href="https://en.wikipedia.org/wiki/Texas_Instruments_LPC_Speech_Chips">TMS5220C-data-compatible LPC speech chip</a>. The bitstream data is in the TMS5220C-PE LPC format and is sent four bits at a time. Refer to the <a rel="nofollow" class="external text" href="https://www.sprow.co.uk/bbc/hardware/speech/tms5220.pdf">TMS5220 data sheet</a>, U.S. Patents <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4829573A/en">4,209,844</a>, <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4331836/en">4,331,836</a> and <a rel="nofollow" class="external text" href="https://patents.google.com/patent/US4335277/en">4,335,277</a> as well as <a rel="nofollow" class="external text" href="https://github.com/mamedev/mame/blob/master/src/devices/sound/tms5220.cpp">MAME's source code</a> for details on the LPC data format and LPC decoding. Note that the hardware interface is different from that of a regular TMS5220.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="LPC_Chip_Status_($5000-5FFF,_read)"><span id="LPC_Chip_Status_.28.245000-5FFF.2C_read.29"></span>LPC Chip Status ($5000-5FFF, read)</h2></div>
+<pre>D~[R... ....]
+   +--------- 1=Ready to receive data
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="LPC_Data_($5000-5FFF,_write)"><span id="LPC_Data_.28.245000-5FFF.2C_write.29"></span>LPC Data ($5000-5FFF, write)</h2></div>
+<pre>D~[.R.R DDDD]
+    | | ++++-- LPC data
+    +-+------- Both set: normal operation
+               Both clear: reset chip
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-034.html">INES Mapper 034</a></li>
+<li><a href="../item/mapper__ines-mapper-241.html">INES Mapper 241</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-329.html">NES 2.0 Mapper 329</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-176.html">≪ 前: INES Mapper 176</a></span><span><a href="../item/mapper__ines-mapper-178.html">次: INES Mapper 178 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top Rider Bike | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Top Rider Bike</div>
+</header>
+<h1>Top Rider Bike <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Top_Rider_Bike">Top Rider Bike</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-24T16:33:26Z（rev 24707）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Top Rider Bike</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Top Rider Bike</a> is a Famicom motorcycle controller released by Varie that is used for the pack-in game <i>Top Rider</i>. It is an inflatable motorcycle with a handlebar controller attached to it.
+</p><p>Note that the bike is not strictly necessary for playing <i>Top Rider</i>, as the game provides a cheat code to use a <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> instead. (A, B, Right, Down, Left, Up, Right, B, A on Controller 2 at the title screen)
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware_interface">Hardware interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxCS
+       ||
+       |+- Controller strobe?
+       +-- Start conversion?
+</pre>
+<p>The original code has some delays. It's unclear why.
+</p>
+<ol><li>Write $03 to $4016.</li>
+<li>Delay for at least 10 cycles. (but was supposed to wait for 60?)</li>
+<li>Write $01 to $4016.</li>
+<li>Delay for at least 12 cycles.</li>
+<li>Write $00 to $4016.</li>
+<li>Proceed with $4017 reads.</li></ol>
+<p>A disassembly of the handlebars showed only one relevant wire inside; only one of these two signals could be the relevant one but we don't know which.
+</p><p>This programmers' interface is basically identical to the <a href="../item/controller__power-pad.html" title="Power Pad">Power Pad</a> but with all the buttons shuffled.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxS Txxx
+   | |
+   | +---- Throttle, Start, Select report
+   +------ Steering, Brake, Gear switch, Wheelie report
+</pre>
+<pre>Bit 3 report:
+ 0   Turbo Throttle
+ 1   (always 0)
+ 2   (always 0)
+ 3   (always 0)
+ 4   Fast Throttle
+ 5   Slow Throttle
+ 6   Start
+ 7   Select
+ 
+ 8+  Unknown/Unused
+</pre>
+<p>At most one of the three throttle positions is enabled at a time.
+</p>
+<pre>Bit 4 report:
+ 0   (always 1)
+ 1   Tilt Right
+ 2   Tilt Left
+ 3   Steer Right
+ 4   Steer Left
+ 5   Brake
+ 6   Gear Switch (0: Lo; 1: Hi)
+ 7   Wheelie (0: neutral or tilted forward; 1: wheelie)
+ 
+ 8+  Unknown/Unused
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="https://problemkaputt.de/everynes.htm#controllersinflatablecontrollers">https://problemkaputt.de/everynes.htm#controllersinflatablecontrollers</a></li>
+<li><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=17986">https://forums.nesdev.org/viewtopic.php?t=17986</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__power-pad.html">Power Pad</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__tv-net-controller.html">≪ 前: TV-NET controller</a></span><span><a href="../item/controller__virtual-boy-controller.html">次: Virtual Boy controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

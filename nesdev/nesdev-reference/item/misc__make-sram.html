@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make sram | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Make sram</div>
+</header>
+<h1>Make sram <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Make_sram">Make sram</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2015-07-29T07:37:55Z（rev 6878）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Make sram</div>
+<h2>説明</h2>
+<p>This program <b>make_sram.py</b> creates .sav files for all <a href="../item/fileformat__ines.html" title="INES">iNES</a> format ROMs in a folder and its subfolders that have the battery bit turned on.
+It's useful for users of <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a>, which can't create files by itself.
+It is written in Python and has been tested on Python 2.6 on Ubuntu Karmic and (to a lesser extent) Python 2.5 on Windows.
+If you have trouble getting to run under your copy of Python, tell me about it <a href="https://www.nesdev.org/wiki/Talk:Make_sram" title="Talk:Make sram">here</a> or on the forum.
+</p>
+<pre>#!/usr/bin/env python
+"""
+make_sram
+See versionText below for copyright information.
+
+Change log:
+0.02 (2009-12-30): fixed a 'with' statement that I missed
+0.01 (2009-12-29): initial release
+"""
+import os
+# I'd use python 2.5's with statement, but the last time I posted a
+# python program on pocket heaven, people were complaining about not
+# being able to run my program on python 2.4.
+
+
+helpText = """Usage: make_sram [foldername]
+Makes empty 8192 byte .sav files for .nes files that need it.
+"""
+versionText = """make_sram 0.02 (2009-12-30)
+
+Copyright 2009 Damian Yerrick
+Copying and distribution of this file, with or without modification,
+are permitted in any medium without royalty provided the copyright
+notice and this notice are preserved.  This file is offered as-is,
+without any warranty.
+"""
+
+def findAllRoms(folder='.'):
+    pathnames = []
+    for (root, folders, files) in os.walk(folder):
+        for filename in files:
+            if filename.lower().endswith('.nes'):
+                pathnames.append(os.path.join(root, filename))
+    return pathnames
+
+def getINESBatteryBit(filename):
+    infp = None
+    try:
+        infp = open(filename, 'rb')
+        infp.seek(6)
+        c = ord(infp.read(1))
+        return (c &amp; 0x02) != 0
+    finally:
+        if infp is not None:
+            infp.close()
+
+def getSavName(filename):
+    (folder, filename) = os.path.split(filename)
+    (filename, ext) = os.path.splitext(filename)
+    return os.path.join(folder, filename + '.sav')
+
+def processFolder(folder='.', dry=False):
+    # First find the corresponding .sav filename for each .nes rom
+    # with a battery bit
+    savFiles = [getSavName(filename)
+                for filename in findAllRoms(folder)
+                if getINESBatteryBit(filename)]
+    # Then find the ones that don exits (like tires)
+    savFiles = [filename
+                for filename in savFiles
+                if not os.path.exists(filename)]
+    blankSavData = chr(0) * 8192
+    for filename in savFiles:
+        print filename
+        if not dry:
+            r = open(filename, 'wb')
+            r.write(blankSavData)
+            r.close()
+
+def main(argv=None):
+    if argv is None:
+        import sys
+        argv = sys.argv
+    if len(argv) &gt; 1:
+        folderName = argv[1]
+        if folderName in ('--help', '-?', '/?', '-h'):
+            print helpText
+            return
+        elif folderName == '--version':
+            print versionText
+            return
+    else:
+        folderName = '.'
+    processFolder(folderName)
+
+if __name__=='__main__':
+    main()
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__mod-rf.html">≪ 前: MOD RF</a></span><span><a href="../item/misc__multibyte-constant.html">次: Multibyte constant ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

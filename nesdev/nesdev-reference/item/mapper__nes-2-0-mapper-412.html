@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 412 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 412</div>
+</header>
+<h1>NES 2.0 Mapper 412 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_412">NES 2.0 Mapper 412</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-06-22T14:33:56Z（rev 21165）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 412</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 412</b> denotes an "MMC3 plus NROM" multicart mapper, used for the <i>Intellivision 10-in-1 Plug 'n Play 2nd Edition</i> as well as assorted multicarts from Henggedianzi. It uses an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone with additional outer bank registers at $6000-$7FFF that are accessible via the MMC3's WRAM interface, meaning that WRAM must be enabled via $A001 for them to be written to.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="8_KiB_CHR_Bank_Register_($6000,_write)"><span id="8_KiB_CHR_Bank_Register_.28.246000.2C_write.29"></span>8 KiB CHR Bank Register ($6000, write)</h2></div>
+<pre>D~[BBBB BB..]  Mask: $E003, reset value: 0
+   ++++-++---- CHR A18..A13
+</pre>
+<p>Only applicable in NROM banking mode ($6002.1=1).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($6001,_write)"><span id="Mode_Register_.28.246001.2C_write.29"></span>Mode Register ($6001, write)</h2></div>
+<pre>D~[CARQ DBPL]  Mask: $E003, reset value: 0
+   |||| |||+-- Lock register $6001
+   |||| ||+--- 0: PRG A18 from MMC3, 1: from B Bit
+   |||| |+---- PRG A18 if Q=2
+   |||| +----- CHR A18
+   |||+------- 0: PRG A17 from MMC3, 1: from A Bit
+   ||+-------- 0: CHR A17 from MMC3, 1: from C Bit
+   |+--------- PRG A17 if P=1
+   +---------- CHR A17 if R=1
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Bank_Register_($6002,_write)"><span id="PRG_Bank_Register_.28.246002.2C_write.29"></span>PRG Bank Register ($6002, write)</h2></div>
+<pre>D~[BBBB bQP.]  Mask: $E003, reset value: 0
+   |||| ||+--- 0: MMC3 banking, 1: NROM PRG/CHR banking
+   |||| |+---- 0: NROM-128, 1: NROM-256 banking, only if P=1
+   |||| +----- PRG A14 if P=1 and Q=0
+   ++++------- PRG A18..A15 if P=1
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-411.html">≪ 前: NES 2.0 Mapper 411</a></span><span><a href="../item/mapper__nes-2-0-mapper-413.html">次: NES 2.0 Mapper 413 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

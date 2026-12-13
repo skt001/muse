@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABNF の生成 UTF8-3 | UTF-8 リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">UTF-8 リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ ABNF の生成 UTF8-3</div></header>
+<h1>ABNF の生成 UTF8-3 <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> RFC 3629 第4節の ABNF
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2( UTF8-tail ) / %xED %x80-9F UTF8-tail / %xEE-EF 2( UTF8-tail )</pre></div>
+<h2>説明</h2>
+<p>RFC 3629 第4節の ABNF では、<code>UTF8-3</code> は <code>%xE0 %xA0-BF UTF8-tail / %xE1-EC 2( UTF8-tail ) / %xED %x80-9F UTF8-tail / %xEE-EF 2( UTF8-tail )</code> と定義されます。</p>
+<p>第2バイトの範囲が先行バイトごとに分かれています。<code>%xE0</code> の後に <code>%xA0-BF</code> が続くことで U+0800 未満の過長表現を除き、<code>%xED</code> の後に <code>%x80-9F</code> が続くことでサロゲート U+D800–U+DFFF を除きます。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/abnf-2.html">ABNF の生成 UTF8-2</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/abnf-4.html">ABNF の生成 UTF8-4</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc3629.txt">RFC 3629</a>（UTF-8, a transformation format of ISO 10646、第3節の表と第4節の ABNF）。このリファレンスの正本は RFC 3629 です。WHATWG Encoding Standard（<a href="https://encoding.spec.whatwg.org/">https://encoding.spec.whatwg.org/</a>）の UTF-8 復号器との関係は規則の項目に記します。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

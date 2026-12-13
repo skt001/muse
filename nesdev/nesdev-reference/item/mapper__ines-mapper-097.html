@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 097 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 097</div>
+</header>
+<h1>INES Mapper 097 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_097">INES Mapper 097</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-03-07T08:04:47Z（rev 22478）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 097</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 097</a> represents the single game that uses <a href="../item/hardware__irem-tam-s1-pinout.html" title="Irem TAM-S1 pinout">Irem's TAM-S1</a> IC, <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3801">Kaiketsu Yanchamaru</a>.
+</p>
+<pre> Registers:
+ --------------------------
+ This mapper does not have bus conflicts.
+ 
+   $8000-BFFF:  [M..P PPPP]
+     P = PRG Reg  (16k @ $C000)
+     M = Mirroring:
+        %0 = Horz (PPU A11)
+        %1 = Vert (PPU A10)
+ 
+ 
+ PRG Setup:
+ --------------------------
+ 
+       $8000   $A000   $C000   $E000  
+     +---------------+---------------+
+     |     { -1}     |     $8000     |
+     +---------------+---------------+
+</pre>
+<p>The underlying hardware is a little more capable, but is wired in a way such that that is inaccessible.
+</p><p><a href="../item/mapper__ines-mapper-180.html" title="INES Mapper 180">Mapper 180</a> is basically this mapper without mirroring control. (But the fixed bank is 0, not last)
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__irem-tam-s1-pinout.html">Irem TAM-S1 pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-180.html">INES Mapper 180</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-096.html">≪ 前: INES Mapper 096</a></span><span><a href="../item/mapper__ines-mapper-098.html">次: INES Mapper 098 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

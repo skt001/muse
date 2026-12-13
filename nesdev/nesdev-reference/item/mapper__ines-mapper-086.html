@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 086 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 086</div>
+</header>
+<h1>INES Mapper 086 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_086">INES Mapper 086</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-25T00:04:40Z（rev 24513）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a>, <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 086</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 086</b> designates <a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?pcb=JF-13">Jaleco's JF-13</a> board used for the Red and Black releases of <i>Moero!! Pro Yakyuu</i>, the Japanese version of Jaleco's <i>Bases Loaded</i>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>This board has 128 KiB PRG ROM, 64 KiB CHR ROM, no PRG RAM (the mapper ports are mapped in $6000-$7FFF instead, but that means no bus conflicts either), a <a href="../item/hardware__74139.html" title="74139">74HC139</a>, two <a href="../item/hardware__74174.html" title="74174">74HC174s</a>, and an additional ASIC "D7756C 148" by NEC that plays recorded speech compressed with ADPCM. An additional set of sample files is needed to emulate the sound chip.
+</p><p>Half the <a href="../item/hardware__74139.html" title="74139">74139</a> decodes when R/W is low and A14 and /ROMSEL are high. That then chains into the other half, which decodes writes to $6xxx (and $Exxx) and $7xxx (and $Fxxx). This board is subject to the same design flaw as <a href="../item/mapper__ines-mapper-038.html" title="INES Mapper 038">iNES Mapper 038</a>: accidental copies of the registers are present at $E000-$FFFF because /ROMSEL is high when M2 is low, not just when A15 is low.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG_and_CHR_bank_($6000-$6FFF)"><span id="PRG_and_CHR_bank_.28.246000-.246FFF.29"></span>PRG and CHR bank ($6000-$6FFF)</h3></div>
+<p>The PRG and CHR banking for this mapper is similar to <a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a> or <a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a>.
+</p>
+<pre>7  bit  0
+---- ----
+.CPP ..CC
+ |||   ||
+ |++------ Select 32 KiB PRG bank at $8000
+ +-----++- Select 8 KiB CHR bank at $0000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Audio_control_($7000-$7FFF)"><span id="Audio_control_.28.247000-.247FFF.29"></span>Audio control ($7000-$7FFF)</h3></div>
+<pre>7  bit  0
+---- ----
+..RP TTTT
+  || ||||
+  || ++++- Track number
+  |+------ While 0 and no sound is currently playing, start (or restart) sound specified in lower 4 bits
+  +------- If 0 for at least 19µs=34cycles, the µPD7756C is reset and sound playback stops
+</pre>
+<p>Track numbers used in the game:
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<td>0</td>
+<td>Strike
+</td></tr>
+<tr>
+<td>1</td>
+<td>Ball
+</td></tr>
+<tr>
+<td>2</td>
+<td>Time
+</td></tr>
+<tr>
+<td>3</td>
+<td>Out
+</td></tr>
+<tr>
+<td>4</td>
+<td>Safe
+</td></tr>
+<tr>
+<td>5</td>
+<td>Foul ball
+</td></tr>
+<tr>
+<td>6</td>
+<td>Fair ball
+</td></tr>
+<tr>
+<td>7</td>
+<td>Batter out
+</td></tr>
+<tr>
+<td>8</td>
+<td>Play ball
+</td></tr>
+<tr>
+<td>9</td>
+<td>Ball four
+</td></tr>
+<tr>
+<td>10</td>
+<td>Home run
+</td></tr>
+<tr>
+<td>11</td>
+<td>New pitcher
+</td></tr>
+<tr>
+<td>12</td>
+<td>Ouch (hit by pitch)
+</td></tr>
+<tr>
+<td>13</td>
+<td>Fool
+</td></tr>
+<tr>
+<td>14</td>
+<td>blow sound?
+</td></tr>
+<tr>
+<td>15</td>
+<td>shout of joy?
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>D7756 <a rel="nofollow" class="external text" href="http://www.cpu-world.com/Support/7/77.html">description</a> and <a rel="nofollow" class="external text" href="https://web.archive.org/web/20140603185351/http://bootgod.dyndns.org:7777/downloads/UPD7755_UPD7756_UPD7757_UPD7758.pdf">datasheet</a></li>
+<li>BBS topics <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?t=762">762</a> and <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=32572#p32572">4030</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/hardware__74174.html">74174</a></li>
+<li><a href="../item/mapper__ines-mapper-038.html">INES Mapper 038</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-084.html">≪ 前: INES Mapper 084</a></span><span><a href="../item/mapper__ines-mapper-087.html">次: INES Mapper 087 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

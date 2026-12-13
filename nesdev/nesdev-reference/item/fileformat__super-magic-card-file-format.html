@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Magic Card file format | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ Super Magic Card file format</div>
+</header>
+<h1>Super Magic Card file format <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Super_Magic_Card_file_format">Super Magic Card file format</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-12-06T22:15:22Z（rev 18910）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Super Magic Card file format</div>
+<h2>説明</h2>
+<p>The Front Fareast <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a> can load games and real-time save states from 3.5" MS-DOS FAT12 floppy disks in a custom file format that is also known just as the "FFE format" by fwNES and uCON64. Similar to <a href="../item/fileformat__ines.html" title="INES">iNES</a>, it contains a 512-byte header describing the game's mapper and size as well as trainer, PRG and CHR data. Unlike iNES, it only supports the mappers that the <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a> itself supports.
+</p><p>Format of the 512-byte header:
+</p>
+<pre>+$0   8 bytes   <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Doctor_Header_file" title="Game Doctor/Magic Card FDS Format">Doctor header</a>
++$8   2 bytes   Signature $AA $BB 
++$A   1 byte    File type, 0=Game, 1=Realtime save state
++$B   501 bytes Unused
+-----
+$200
+</pre>
+<p>In the case of "Game" files, the 512-byte header is followed by
+</p>
+<ul><li>512 bytes of trainer data if the <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Doctor_Header_file" title="Game Doctor/Magic Card FDS Format">Doctor Header file</a>'s byte $0 bit 6 was set;</li>
+<li>PRG data, size determined by
+<ul><li>Doctor header byte $3 times 8192 bytes if Doctor header byte $7=$AA (i.e. a Super Magic Card game);</li>
+<li>Doctor header byte $0 bit 5 clear=128 KiB, set=256 KiB bytes if Doctor header byte 0 bits 4 or 5 are set (i.e. a Magic Card 4M game);</li>
+<li>Doctor header byte $1 bits 5-7 otherwise (i.e. a Magic Card 1M or 2M game):</li></ul></li></ul>
+<pre>Byte $1 bits 5-7   PRG size
+ 0,4               128 KiB
+ 1-3               256 KiB
+ 5-7               32 KiB
+</pre>
+<ul><li>CHR data, size determined by
+<ul><li>Doctor header byte $4 times 8192 bytes if Doctor header byte $7=$AA (i.e. a Super Magic Card game);</li>
+<li>Doctor header byte $0 bit 4 clear=128 KiB, set=256 KiB bytes if Doctor header byte 0 bits 4 or 5 are set (i.e. a Magic Card 4M game);</li>
+<li>Doctor header byte $1 bits 5-7 otherwise (i.e. a Magic Card 1M or 2M game):</li></ul></li></ul>
+<pre>Byte $1 bits 5-7   CHR size
+ 0-3               0 KiB
+ 4-5               32 KiB
+ 6                 16 KiB
+ 7                 8 KiB
+</pre>
+<p>The SMC Game file format is supported (to varying degrees) by:
+</p>
+<ul><li>the <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a>'s BIOS when using 3.5" MS-DOS FAT12 floppy disks;</li>
+<li>Front Fareast's "VGS.EXE" utility to <a href="../item/misc__super-magic-card.html#Remote_Control" title="Super Magic Card">remotely control the Super Magic Card from an MS-DOS PC</a>;</li>
+<li><a rel="nofollow" class="external text" href="https://ucon64.sourceforge.io/">uCON64</a>;</li>
+<li>NintendulatorNRS;</li>
+<li>fwNES.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/misc__super-magic-card.html">Super Magic Card</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">Game Doctor/Magic Card FDS Format</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__studybox-file-format.html">≪ 前: StudyBox file format</a></span><span><a href="../item/fileformat__tnes.html">次: TNES ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

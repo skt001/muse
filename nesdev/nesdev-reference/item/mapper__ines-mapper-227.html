@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 227 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 227</div>
+</header>
+<h1>INES Mapper 227 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_227">INES Mapper 227</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-25T11:43:44Z（rev 23188）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 227</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 227</b> denotes an address-latch-based multicart circuit board (PCB code <b>810449-C-A1</b> among others) mounting 1 MiB of PRG-ROM plus 8 KiB of unbanked CHR-RAM.
+</p><p>A variant used by Chinese RPGs from Nanjing, Waixing (PCB code <b>FW-01</b>) and Yancheng adds 8 KiB battery-backed WRAM and does not implement the UNROM-like bankswitching modes.
+</p><p>Other PCB that use this mapper :
+</p>
+<ul><li><b>N120-72</b> : <i><a href="../item/misc__1992-contra-120-in-1.html" title="1992 Contra 120 in 1">1992 Contra 120 in 1</a></i> multicart.</li></ul>
+<p>Nestopia Plus! has defined submappers 0 and 1:
+</p>
+<ul><li><b>submapper 0</b> denoting that CHR-RAM is <i>not</i> write-protected in NROM modes (for use with Chinese RPGs),</li>
+<li><b>submapper 1</b> denoting that CHR-RAM <i>is</i> write-protected in NROM modes (for use with multicarts), and a solder pad read mode is available.</li>
+<li><b>submapper 2</b> denoting that CHR-RAM <i>is</i> write-protected in NROM modes (for use with multicarts), and "inner bank #0" also means "outer bank A18..A17 #0" (A19 remains unaffected).</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Address_Latch_($8000-$FFFF,_write)"><span id="Address_Latch_.28.248000-.24FFFF.2C_write.29"></span>Address Latch ($8000-$FFFF, write)</h2></div>
+<pre>[A~1... .mLQ OQQP PpMS]
+         ||| |||| |||+-0: PRG A14=p
+         ||| |||| |||  1: PRG A14=CPU A14
+         ||| |||| ||+- 0: Vertical mirroring
+         ||| |||| ||   1: Horizontal mirroring
+         ||| |||+-++-- PRG A16..A14 (inner bank)
+         ||+-|++------ PRG A19..A17 (outer bank)
+         ||  +-------- 0: When CPU A14=1: PRG A16..14=LLL
+         ||            1: When CPU A14=1: PRG A16..14=PPp
+         |+----------- Value for PRG A16..14 when CPU A14=1 and O=0
+         +------------ 0: PRG A3..A0=CPU A3..A0
+                       1: PRG A3..A0=Solder pad 3-0 (submapper 1 only)
+Power-on value: 0
+</pre>
+<p>Effective meaning:
+</p>
+<pre>Bit 9   Bit 7   Bit 0   Meaning
+$200s   $080s   $001s
+ (L)     (O)     (S)
+  0       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with fixed bank 0)
+  0       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #0 at CPU $C000-$FFFF (UNROM-like with only even banks reachable, pointless)
+  1       0       0     Switchable inner 16 KiB bank PPp at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM)
+  1       0       1     Switchable inner 16 KIB bank PP0 at CPU $8000-$BFFF, fixed inner bank #7 at CPU $C000-$FFFF (UNROM with only even banks reachable, pointless)
+  ?       1       0     Switchable 16 KiB inner bank PPp at CPU $8000-$BFFF, mirrored at CPU $C000-$FFFF (NROM-128)
+  ?       1       1     Switchable 32 KiB inner bank PP at CPU $8000-$FFFF (NROM-256)
+</pre>
+<ul><li>On multicart PCBs (no battery or <b>submapper 1</b>), CHR-RAM is write-protected when O=1 and write-enabled when O=0, i.e. write-protected in the NROM-128 and NROM-256 modes.</li>
+<li>When the <i>m</i> bit is set, PRG A3-A0 are replaced with the values of four solder pads, which when the menu code reads particular ROM locations effectively selects one of up to sixteen menus with different game counts.</li>
+<li>Because all bits are cleared on reset, both CPU $8000-$BFFF and $C000-$FFFF are set to 16 KiB bank #0 on reset.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_mappers">Similar mappers</h2></div>
+<ul><li><a href="../item/mapper__ines-mapper-242.html" title="INES Mapper 242">INES Mapper 242</a> is a variant with only up to 512 KiB PRG-ROM that moves the <i>m</i> bit to a different bit location. A variant with two PRG-ROM chips exists as well.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-375.html" title="NES 2.0 Mapper 375">NES 2.0 Mapper 375</a> is a variant with up to 2 MiB PRG-ROM that allows the UNROM-like switchable bank to be changed via a data latch.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html" title="NES 2.0 Mapper 380">NES 2.0 Mapper 380</a> is an incompatible variant with similar functionality.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html" title="NES 2.0 Mapper 449">NES 2.0 Mapper 449</a> is an incompatible variant that adds 32 KiB CHR-RAM bankswitching functionality.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li>Dumping thread: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=15271">https://forums.nesdev.org/viewtopic.php?f=9&amp;t=15271</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__1992-contra-120-in-1.html">1992 Contra 120 in 1</a></li>
+<li><a href="../item/mapper__ines-mapper-242.html">INES Mapper 242</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-375.html">NES 2.0 Mapper 375</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-380.html">NES 2.0 Mapper 380</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-449.html">NES 2.0 Mapper 449</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-226.html">≪ 前: INES Mapper 226</a></span><span><a href="../item/mapper__ines-mapper-228.html">次: INES Mapper 228 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

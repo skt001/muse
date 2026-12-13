@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 017 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 017</div>
+</header>
+<h1>INES Mapper 017 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_017">INES Mapper 017</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2021-12-08T00:15:40Z（rev 18933）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_ROM_nametables">Category:Mappers with ROM nametables</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 017</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 017</b> denotes ROM images that have been extracted from disk images for the <i>Front Fareast Super Magic Card</i> <a href="../item/misc__ram-cartridge.html" title="RAM cartridge">RAM cartridge</a>. They represent games whose <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Front_Fareast_Super_Magic_Card_disks" title="Game Doctor/Magic Card FDS Format">Doctor Header file</a> denotes a Super Magic Card disk (byte $0 bit 7 set, byte $7=$AA). Refer to the <a href="../item/misc__super-magic-card.html" title="Super Magic Card">Super Magic Card</a> article for details on bankswitching. The Super Magic Card's registers are initialized to:
+</p>
+<pre>; Play mode, WRAM bank 0, 1 KiB CHR mode enabled
+<a href="../item/misc__super-magic-card.html#Super_Magic_Card_mode_.28.244500.2C_write-only.29" title="Super Magic Card">$4500</a> = $47 
+
+; PRG memory write-protected, two-screen mirroring
+<a href="../item/misc__super-magic-card.html#1M_banking_mode_.28.2442FC-.2442FF.2C_write-only.29" title="Super Magic Card">$42FF</a> = $20 | (verticalMirroring? 0x00: 0x10)
+
+; 4M banking mode enabled
+<a href="../item/misc__super-magic-card.html#2M.2F4M_PRG_banking_mode_.28.2443FC-.2443FF.2C_write-only.29" title="Super Magic Card">$43FC</a> = $00
+
+; Initial PRG register content
+$4504 = Number of 8 KiB PRG banks -4
+$4505 = Number of 8 KiB PRG banks -3
+$4506 = Number of 8 KiB PRG banks -2
+$4507 = Number of 8 KiB PRG banks -1 (originally <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Front_Fareast_Super_Magic_Card_disks" title="Game Doctor/Magic Card FDS Format">Doctor Header file</a> byte $5)
+</pre>
+<p>The <a href="../item/fileformat__ines.html" title="INES">iNES</a> header may specify a <a href="../item/fileformat__ines.html#Trainer" title="INES">512-byte trainer</a> (corresponding to <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Front_Fareast_Super_Magic_Card_disks" title="Game Doctor/Magic Card FDS Format">Doctor Header file</a>'s byte $0 bit 6 being set). The trainer must be loaded to an address originally denoted by the <a href="../item/fileformat__game-doctor-magic-card-fds-format.html#Front_Fareast_Super_Magic_Card_disks" title="Game Doctor/Magic Card FDS Format">Doctor Header file</a>'s byte $2, and is here denoted by the NES 2.0 submapper. In its presence, instead of jumping to the game's reset vector on a hard reset, trainer offset +$000 must be JMPed to.
+</p>
+<pre>Submapper    Trainer load address
+ 0           $7000
+ 1           $5D00
+ 2           $5E00
+ 3           $5F00
+</pre>
+<p>Battery-saving of WRAM content is not supported by any Magic Card model. Hard-resetting a game while restoring previously-saved WRAM content in emulators interferes with the correct operation of the trainer's program.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__ram-cartridge.html">RAM cartridge</a></li>
+<li><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">Game Doctor/Magic Card FDS Format</a></li>
+<li><a href="../item/misc__super-magic-card.html">Super Magic Card</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-016-submapper-table.html">≪ 前: INES Mapper 016/Submapper table</a></span><span><a href="../item/mapper__ines-mapper-018.html">次: INES Mapper 018 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

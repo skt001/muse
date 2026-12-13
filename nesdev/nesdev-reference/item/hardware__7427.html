@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7427 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 7427</div>
+</header>
+<h1>7427 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/7427">7427</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-08-04T00:03:27Z（rev 21204）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">7427</div>
+<h2>説明</h2>
+<p>The <b>7427</b> (variants 74LS27, 74HC27) is a 74-series logic IC with three independent 3-input NOR gates.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="7427_Pinout">7427 Pinout</h2></div>
+<pre>       .--\/--.
+ 1A -&gt; |01  14| -- +5V
+ 1B -&gt; |02  13| &lt;- 1C
+ 2A -&gt; |03  12| -&gt; 1Y
+ 2B -&gt; |04  11| &lt;- 3C
+ 2C -&gt; |05  10| &lt;- 3B
+ 2Y &lt;- |06  09| &lt;- 3A
+Gnd -- |07  08| -&gt; 3Y
+       `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>Y is high if all of A, B and C are low. Y is low if any of A, B or C is high.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.kingswood-consulting.co.uk/giicm/7400.html#7427">GIICM – 7400 series TTL IC's: 7400...7449</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74193.html">≪ 前: 74193</a></span><span><a href="../item/hardware__7432.html">次: 7432 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

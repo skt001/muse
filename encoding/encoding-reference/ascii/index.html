@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCII リファレンス</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs">ASCII リファレンス</div></header>
+<h1>ASCII リファレンス</h1>
+<p>ASCII（American Standard Code for Information Interchange）の符号と文字の対応を、RFC 20 の表どおりに項目ごとにまとめています。各項目は「書式／対応／説明／関連項目」の形でまとめています。</p>
+<div class="credit">出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII format for Network Interchange、本文の表と第3節）。このリファレンスの対応表の正本は RFC 20 です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT と比較しています。</div>
+<p>取り込み範囲: <strong data-total-count="132">132 項目</strong>（下記 3 分類）。生成日: 2026-12-12。</p>
+<h2>分類一覧</h2>
+<ul class="item-list">
+<li data-category-count="mapping:128"><a href="category/mapping.html">対応表</a> <span class="count">(128 項目) — RFC 20 第2節の表</span></li>
+<li data-category-count="rules:2"><a href="category/rules.html">規則</a> <span class="count">(2 項目) — RFC 20 本文ほか</span></li>
+<li data-category-count="differences:2"><a href="category/differences.html">表間の違い</a> <span class="count">(2 項目) — RFC 20 と JIS0201.TXT の比較</span></li>
+</ul>
+<p><a href="all-items.html"><strong>索引（全項目）へ</strong></a> — 項目名から探す場合はこちら。</p>
+<h2>このリファレンスの見方</h2>
+<ul><li><strong>書式</strong>: バイト列とコードポイントの対応（対応表の項目）、範囲やパターン（規則と範囲表の項目）、比較するバイト列（表間の違いの項目）です。</li><li><strong>対応</strong>: バイト列、Unicode コードポイント、文字、区分（どの範囲の規則で決まるか）、位置（ポインタや区点）の表です。文字はコードポイントから機械的に表示しています。制御文字と私用領域の文字は表示しません。</li><li><strong>説明</strong>: 正本の記述に基づく説明です。対応はどの節の手順で決まるかを示します。</li><li><strong>表間の違い</strong>: 正本と他の対応表でコードポイントが食い違うバイト列、および一方にのみ対応がある範囲を項目として示します。対応表の項目にも、食い違いがある場合はこの節を付けています。</li><li><strong>関連項目</strong>: その対応を定める規則の項目、表間の違いの項目、分類ページへのリンクです。</li></ul>
+<h2>取り込み範囲と除外範囲</h2>
+<p>取り込んだのは RFC 20 の表の128符号（0x00–0x7F）と本文の規則です。0x80–0xFF は対象外です。WHATWG が ASCII 系ラベルを windows-1252 に対応させる点は規則の項目に記しています。</p>
+<p>他の符号化方式のリファレンスは <a href="../index.html">文字コード リファレンスの入口</a>、AI エージェント向けの同梱版は <a href="../../encoding-skill/SKILL.md">encoding-skill</a> を参照してください。</p>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII format for Network Interchange、本文の表と第3節）。このリファレンスの対応表の正本は RFC 20 です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

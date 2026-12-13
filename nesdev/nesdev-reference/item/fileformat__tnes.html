@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TNES | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ TNES</div>
+</header>
+<h1>TNES <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/TNES">TNES</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-28T05:06:11Z（rev 23023）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">TNES</div>
+<h2>説明</h2>
+<p>The <b>TNES</b> file format was discovered in Nintendo 3DS Virtual Console games. It fulfills much the same role as the <a href="../item/fileformat__ines.html" title="INES">iNES</a> format, but it can also encapsulate <a href="../item/fileformat__qd.html" title="QD">QD</a> images for <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> games and avoids <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=5&amp;t=15403">allegations of having misappropriated a format from the emulation scene</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="TNES_Header_Format">TNES Header Format</h2></div>
+<table class="wikitable">
+<tbody><tr>
+<th>Offset</th>
+<th>Contents
+</th></tr>
+<tr>
+<td>0-3</td>
+<td>"TNES" ($54 $4E $45 $53)
+</td></tr>
+<tr>
+<td>4</td>
+<td>Mapper (TNES codes, not iNES codes)
+</td></tr>
+<tr>
+<td>5</td>
+<td>PRG ROM size in 8192 byte units
+</td></tr>
+<tr>
+<td>6</td>
+<td>CHR ROM size in 8192 byte units
+</td></tr>
+<tr>
+<td>7</td>
+<td>WRAM (0 for none, 1 for 8192 bytes)
+</td></tr>
+<tr>
+<td>8</td>
+<td>Mirroring (0 mapper-controlled; 1 horizontal; 2 vertical)
+</td></tr>
+<tr>
+<td>9</td>
+<td>Battery (0 none; 1 battery present)
+</td></tr>
+<tr>
+<td>10-11</td>
+<td>Used only for FDS images; purpose unknown, possibly side count
+</td></tr>
+<tr>
+<td>12-15</td>
+<td>Zero
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="TNES_Mapper_Numbers">TNES Mapper Numbers</h3></div>
+<p><a href="../item/mapper__mapper.html" title="Mapper">Mapper</a> numbers differ, and Nintendo's own ASIC mappers have a contiguous block:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>TNES mapper</th>
+<th>iNES mapper</th>
+<th>Meaning</th>
+<th>Notes
+</th></tr>
+<tr>
+<td>0</td>
+<td><a href="../item/mapper__nrom.html" class="mw-redirect" title="INES Mapper 000">0</a></td>
+<td><a href="../item/mapper__nrom.html" title="NROM">NROM</a></td>
+<td>
+</td></tr>
+<tr>
+<td>1</td>
+<td><a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">1</a></td>
+<td>SxROM (<a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>)</td>
+<td>
+</td></tr>
+<tr>
+<td>2</td>
+<td><a href="../item/mapper__mmc2.html" class="mw-redirect" title="INES Mapper 009">9</a></td>
+<td>PNROM (<a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a>)</td>
+<td>
+</td></tr>
+<tr>
+<td>3</td>
+<td><a href="../item/mapper__mmc3.html" class="mw-redirect" title="INES Mapper 004">4</a></td>
+<td>TxROM (<a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>)</td>
+<td>And presumably HKROM (<a href="../item/mapper__mmc6.html" title="MMC6">MMC6</a>)
+</td></tr>
+<tr>
+<td>4</td>
+<td><a href="../item/mapper__mmc4.html" class="mw-redirect" title="INES Mapper 010">10</a></td>
+<td>FxROM (<a href="../item/mapper__mmc4.html" title="MMC4">MMC4</a>)</td>
+<td>
+</td></tr>
+<tr>
+<td>5</td>
+<td><a href="../item/mapper__mmc5.html" class="mw-redirect" title="INES Mapper 005">5</a></td>
+<td>ExROM (<a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>)</td>
+<td>
+</td></tr>
+<tr>
+<td>6</td>
+<td><a href="../item/mapper__uxrom.html" class="mw-redirect" title="INES Mapper 002">2</a></td>
+<td><a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a></td>
+<td>
+</td></tr>
+<tr>
+<td>7</td>
+<td><a href="../item/mapper__cnrom.html" class="mw-redirect" title="INES Mapper 003">3</a></td>
+<td><a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a></td>
+<td>
+</td></tr>
+<tr>
+<td>9</td>
+<td><a href="../item/mapper__axrom.html" class="mw-redirect" title="INES Mapper 007">7</a></td>
+<td><a href="../item/mapper__axrom.html" title="AxROM">AxROM</a></td>
+<td>
+</td></tr>
+<tr>
+<td>31</td>
+<td><a href="../item/mapper__ines-mapper-086.html" title="INES Mapper 086">86</a></td>
+<td>Jaleco JF-13</td>
+<td>
+</td></tr>
+<tr>
+<td>100</td>
+<td></td>
+<td><a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a></td>
+<td>ROM image consists of a modified 8192 byte <a href="../item/misc__fds-bios.html" title="FDS BIOS">BIOS</a><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> followed by <a href="../item/fileformat__qd.html" title="QD">QD</a> sides. <br>Size bytes 5-9 are zero, but 10-11 are used.
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>Based on <a rel="nofollow" class="external text" href="https://pastebin.com/KLeWt2W3">TNES format</a> by einstein95, via <a rel="nofollow" class="external text" href="http://jul.rustedlogic.net/thread.php?id=17316">TCRF forum post</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=15792">FDS .qd format</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://tcrf.net/Family_Computer_Disk_System#3DS_Virtual_Console">TCRF: FDS BIOS modifications in 3DS VC</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__qd.html">QD</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__mmc6.html">MMC6</a></li>
+<li><a href="../item/mapper__mmc4.html">MMC4</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-086.html">INES Mapper 086</a></li>
+<li><a href="../item/misc__fds-bios.html">FDS BIOS</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__super-magic-card-file-format.html">≪ 前: Super Magic Card file format</a></span><span><a href="../item/fileformat__turbo-file.html">次: Turbo File ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

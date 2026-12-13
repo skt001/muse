@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7ビット符号と8ビットバイトへの埋め込み | ASCII リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">ASCII リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 7ビット符号と8ビットバイトへの埋め込み</div></header>
+<h1>7ビット符号と8ビットバイトへの埋め込み <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> RFC 20 冒頭と第3節
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>高位ビット b7 = 0（7ビットの符号を8ビットバイトに埋め込む）</pre></div>
+<h2>説明</h2>
+<p>RFC 20 の冒頭は、標準の7ビット ASCII を8ビットバイトに埋め込み、高位ビットを常に0にすることを提案しています。</p>
+<p>第3節では、7ビットの文字表現（b7 が高位ビット、b1 が低位ビット）と、列（column）と行（row）による位置の表し方（例: 文字 K は4/11）を示しています。列はビット b7、b6、b5 を合わせた数、行はビット b4、b3、b2、b1 を合わせた数です。</p>
+<p>本リファレンスの対応表は、この7ビットの符号（0x00–0x7F）と Unicode コードポイントの対応です。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-whatwg-labels.html">WHATWG における ASCII ラベルの扱い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://www.rfc-editor.org/rfc/rfc20.txt">RFC 20</a>（ASCII format for Network Interchange、本文の表と第3節）。このリファレンスの対応表の正本は RFC 20 です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

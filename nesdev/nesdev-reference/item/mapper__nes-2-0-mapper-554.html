@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 554 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 554</div>
+</header>
+<h1>NES 2.0 Mapper 554 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_554">NES 2.0 Mapper 554</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-05-20T23:05:11Z（rev 8195）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 554</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 554</b> denotes the Kaiser <b>KS-7010</b> circuit board, used for one of several cartridge conversions of the FDS version of <i>悪魔城 Dracula</i>, the Japanese version of <i>Castlevania</i>. Bankswitching is unusual in being triggered entirely through <i>reads</i> from "magic" addresses. The board mounts 128 KiB PRG-ROM, 128 KiB CHR-ROM, a KS-201 ASIC and a 74'32.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $6000-$7FFF: Switchable 8 KiB PRG-ROM bank</li>
+<li>CPU $8000-$9FFF: Fixed 8 KiB PRG-ROM bank #10</li>
+<li>CPU $A000-$BFFF: Fixed 8 KiB PRG-ROM bank #11</li>
+<li>CPU $C000-$DFFF: Fixed 8 KiB PRG-ROM bank #6</li>
+<li>CPU $E000-$FFFF: Fixed 8 KiB PRG-ROM bank #7</li>
+<li>PPU $0000-$1FFF: Switchable 8 KiB CHR-ROM bank</li>
+<li>Nametable mirroring: hard-wired (to vertical)</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Bankswitching_Reads">Bankswitching Reads</h1></div>
+<p>The 8 KiB PRG-ROM bank at $6000, and the 8 KiB CHR-ROM bank, are both switched to the same bank number whenever certain addresses are read from.
+</p>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  .??? ???? ??DC BA1.
+              ++-++--- PRG/CHR A16..13
+</pre>
+<p>The exact address mask is not known; the following addresses have been verified to trigger a bankswitch, and are used by the game:
+</p>
+<ul><li>CAB6-CAD6</li>
+<li>EBE2, EE32</li>
+<li>FFFC</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="ASIC_connection">ASIC connection</h1></div>
+<p>See: <a href="../item/hardware__ks-201-pinout.html" title="KS-201 pinout">KS-201 pinout</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__ks-201-pinout.html">KS-201 pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-553.html">≪ 前: NES 2.0 Mapper 553</a></span><span><a href="../item/mapper__nes-2-0-mapper-555.html">次: NES 2.0 Mapper 555 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

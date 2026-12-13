@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 151 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 151</div>
+</header>
+<h1>INES Mapper 151 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_151">INES Mapper 151</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-02-01T10:01:50Z（rev 21586）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Bad_iNES_Mappers">Category:Bad iNES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 151</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 151</a> represents the <a href="../item/mapper__vrc1.html" title="VRC1">VRC1</a> on the <a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a>. Given that the iNES format <a href="../item/fileformat__ines.html#Flags_7" title="INES">has a bit to mark</a> "For Vs. System", this assignment was erroneous and any games marked thus should be <b>mapper 75</b> instead.
+</p><p>Several emulators treat this as "mapper 75 with hardwired mirroring", rather than letting the "alternative nametables" or "Vs. System" flags override mapper 75's normal ASIC-controlled mirroring. Since Vs. System <i>by definition</i> has 4K of NTRAM, and no games have hardwired mirroring without 4K of NTRAM, this separation is artificial.
+</p><p>FCEUX-2.1.5's and Nestopia-1.4.0's implementations of mapper 151 do not attach the <a href="../item/mapper__vrc1.html#Mirroring_Control.2C_CHR_bits_.28.249000-.249FFF.29" title="VRC1">5th bit of CHR bank</a> onto the lower 4 and instead emulate all registers as 8 bits wide because no Vs. System VRC1-using games have more than 64KiB of CHR.
+</p><p>Pictures of relevant Vs. System modules (<a rel="nofollow" class="external text" href="http://www.johnsarcade.com/nintendo_vs_ppu_info.php">here</a> or <a rel="nofollow" class="external text" href="http://playchoice.riemen.net/vs_list.html">here</a>; scroll down to "Vs. Gradius" or "Vs. The Goonies") show the same VRC1 as in <a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/3040/">NesCartDB</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__vrc1.html">VRC1</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-150.html">≪ 前: INES Mapper 150</a></span><span><a href="../item/mapper__ines-mapper-152.html">次: INES Mapper 152 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

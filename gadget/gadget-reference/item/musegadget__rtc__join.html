@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.rtc.join | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.rtc.join</div>
+</header>
+<h1>musegadget.rtc.join <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/rtc/join.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.rtc.join</div>
+<h2>説明</h2>
+<p>The media-only call JOIN: request encoding and response decoding.</p>
+<p>A JOIN is a Thrift Compact message header followed by a message body. The client mints every credential: ICE fragments and passwords for both ends, a DTLS identity for each end (required fields, unused because the SRTP key travels in the JOIN), and the SRTP master key.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>AUDIO_TRACK_ASSISTANT</code></td><td><code>AUDIO_TRACK_ASSISTANT = 1</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>VIDEO_TRACK_ASSISTANT</code></td><td><code>VIDEO_TRACK_ASSISTANT = 2</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>VIDEO_TRACK_NONE</code></td><td><code>VIDEO_TRACK_NONE = 8</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DTLS_ACTIVE</code></td><td><code>DTLS_ACTIVE = 1</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ENDPOINT_TYPES</code></td><td><code>ENDPOINT_TYPES = {'META_AI': 2, 'HATCH': 8}</code></td><td><p>The media endpoint's <code>vip_type</code>, as the JOIN's numeric code.</p></td></tr>
+<tr><td>定数</td><td><code>MAX_RESPONSE_BYTES</code></td><td><code>MAX_RESPONSE_BYTES = 16 * 1024</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>session_params</code></td><td><code>session_paramsthread_id: str | None -&gt; bytes</code></td><td><p>The call's session parameters: use case, callee, entry point and thread.</p></td></tr>
+<tr><td>クラス</td><td><code>JoinOffer</code></td><td><code>class JoinOffer</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>JoinAnswer</code></td><td><code>class JoinAnswer</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>build_join</code></td><td><code>build_join*, thread_id: str | None, edge_host: str, edge_port: int, vip_type: int, video: bool -&gt; JoinOffer</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>parse_join_response</code></td><td><code>parse_join_responsepayload: bytes -&gt; JoinAnswer</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__rtc.html">≪ 前: musegadget.rtc</a></span><span><a href="../item/musegadget__rtc__media.html">次: musegadget.rtc.media ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

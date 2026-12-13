@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK5060 pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ MK5060 pinout</div>
+</header>
+<h1>MK5060 pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MK5060_pinout">MK5060 pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-08-19T07:47:35Z（rev 22020）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MK5060 pinout</div>
+<h2>説明</h2>
+<p>This chip was used at least in Micro Genius IQ-201 (MK5060) <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?f=9&amp;t=7912&amp;view=next">[1]</a> and an aftermarket mod board for the PC Engine (NEC MK5060-A) <a rel="nofollow" class="external autonumber" href="http://notinmame.blogspot.com/2015/11/pc-engine-core-grafx-pal-rf-to-rgb.html">[2]</a>. Its role was to halt the PPU for 3.3 ms at the end of frame (but before the VBLANK). This was achieved by disabling the PPU's primary clock for that time. That way, frame period (NMI frequency) was extended from 16.7 ms (60 Hz) to 20 ms (50 Hz), slowing down the game and audio speed, but keeping PPU/CPU clock ratio and thus saving NTSC compatibility intact.
+</p><p>External components are used to extract from the composite video signal frame and scanline start pulses, which are used to clock the internal counter. At the last render scanline, chip puts PPU into sleep mode, which lasts 3.3ms. MK5060 also watches the PPU/CE line, probably in case if CPU requested to read/write from PPU at the time it is put into sleep, it would be immediately woken up. Additionally, if PPU rendering is disabled during frame, it fools MK5060.
+</p><p>Early Hong Kong Famicoms (HVC-CPU-NPC-18-01) use the MK5060, but later ones (HVC-CPU-NPC-26-01) use a different, Nintendo-branded chip (20-pin N NPC26) that serves a similar purpose.
+</p>
+<pre>                                       .--\/--.
+high during frame sync &amp; back porch ?? |01  24| -- +5V
+                               GND  -- |02  23| ?? wired to pin 1
+                                NC  ?? |03  22| -- GND
+               colorbust shift 240* &lt;- |04  21| &lt;- saturation input?
+               colorbust shift 120* &lt;- |05  20| -- +5V
+               colorbust shift 0*   &lt;- |06  19| -&gt; \ 21.x MHZ clock  to PPU
+        21.x MHz clock from famicom -&gt; |07  18| -&gt; / 
+         high during frame sync     &lt;- |08  17| -&gt; 4.43365 MHz clock output
+          low during frame sync     &lt;- |09  16| &lt;- 17.7345 MHz clock input
+                         PPU /CE    -&gt; |10  15| &lt;- hue input? (?)
+                60Hz (H) / 50Hz (L) -&gt; |11  14| &lt;- scanline sync pulse (?)
+                                GND -- |12  13| -- +5V
+                                       '------'
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__mc-acc-pinout.html">≪ 前: MC-ACC pinout</a></span><span><a href="../item/hardware__mask-rom-pinout.html">次: Mask ROM pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

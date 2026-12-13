@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controller port pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Controller port pinout</div>
+</header>
+<h1>Controller port pinout <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Controller_port_pinout">Controller port pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-09-18T06:59:33Z（rev 24287）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Controller port pinout</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Pinout">Pinout</h2></div>
+<pre>                            +----------&lt; $4017.D3          
+                            | +--------&lt; D0                
+                            | | +------&gt; OUT0             +------------------ GND
+                            | | | +----&gt; CLK              | +--------------&lt;&gt; AUDIO
+                            | | | | +--&lt; $4017.D4         | |           +---&lt; D0
+        .-                  | | | | |                     | |           |
+ GND -- |O\              +-------------+               +-------------------+
+ CLK &lt;- |OO\ -- +5V       \ O O O O O /                 \ O O O O O O O O /
+ OUT &lt;- |OO| &lt;- D3         \ O O O O /                   \ O O O O O O O /
+  D0 -&gt; |OO| &lt;- D4          +-------+                     +-------------+
+        '--'                 |   |                         |     |     |
+                             |   +------ GND               |     |     +---- +5V
+                             +---------- +5V               |     +---------: OUT0
+                                                           +---------------&gt; CLK
+     NES port           9 pin famiclone port               15 pin famiclone port     
+	 
+ * Directions are relative to the jack on the from of console
+ * $4017.D3/$4017.D4 are available only at port 2 in consoles equipped only with 2x9pin ports
+ * AUDIO might not always be available
+</pre>
+<p>The 15-pin connector is a subset of the standard Famicom <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a>.
+</p><p>Official <a href="../item/controller__standard-controller.html" title="Standard controller">standard controllers</a> usually use a standard coloring for their wires:
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<th>Signal
+</th>
+<th>NES</th>
+<th>Famicom player 1</th>
+<th>Famicom player 2
+</th></tr>
+<tr>
+<th>+5V
+</th>
+<td style="background:#333333;color:#FFFFFF"><b>White</b>
+</td>
+<td style="background:#333333;color:#FFFFFF"><b>White</b>
+</td>
+<td style="background:#333333;color:#7777FF"><b>Blue</b>
+</td></tr>
+<tr>
+<th>OUT
+</th>
+<td style="background:#333333;color:#FF8800"><b>Orange</b>
+</td>
+<td style="background:#333333;color:#FF8800"><b>Orange</b>
+</td>
+<td style="background:#333333;color:#FFFF00"><b>Yellow</b>
+</td></tr>
+<tr>
+<th>D0
+</th>
+<td style="background:#333333;color:#FF0000"><b>Yellow</b>
+</td>
+<td style="background:#333333;color:#FFFF00"><b>Red</b>
+</td>
+<td style="background:#333333;color:#FF8800"><b>Orange</b>
+</td></tr>
+<tr>
+<th>GND
+</th>
+<td style="background:#333333;color:#AA5500"><b>Brown</b>
+</td>
+<td style="background:#333333;color:#AA5500"><b>Brown</b>
+</td>
+<td style="background:#333333;color:#FF0000"><b>Red</b>
+</td></tr>
+<tr>
+<th>CLK
+</th>
+<td style="background:#333333;color:#FFFF00"><b>Red</b>
+</td>
+<td style="background:#333333;color:#FF0000"><b>Yellow</b>
+</td>
+<td style="background:#333333;color:#FFFFFF"><b>White</b>
+</td></tr>
+<tr>
+<th>D2
+</th>
+<td style="background:#333333;color:#DDDDDD">---
+</td>
+<td style="background:#333333;color:#DDDDDD">---
+</td>
+<td style="background:#333333;color:#AA5500"><b>Brown</b>
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Protection_Diodes">Protection Diodes</h2></div>
+<p>Some PAL region systems have a set of diodes on the inside of the controller port which make it incompatible with NTSC controllers.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<pre>+5V --|&gt;|-- jack
+ D3 --|&gt;|-- jack
+ D4 --|&gt;|-- jack
+ D0 --|&gt;|-- jack
+OUT --|&lt;|-- jack
+CLK --|&lt;|-- jack
+</pre>
+<p>With these diodes, the OUT and CLK lines have to be pulled high by the controller, or else the controller can't receive these signals. See: <a href="../item/controller__standard-controller.html#PAL" title="Standard controller">Standard controller: PAL</a>
+</p><p>These diodes are also present on the ports of the <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a> (NESE-034) accessory for this region.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Super_NES">Super NES</h2></div>
+<p>The <a href="https://en.wikipedia.org/wiki/FC_Twin" class="extiw" title="wikipedia:FC Twin">FC Twin</a> NES/SNES combo clone uses Super NES controllers, whose pinout is as follows:<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+</p>
+<pre> 1 [oooo|ooo) 7  1:+5V  2:Clk  3:Out  4:D0  5:D1  6: I/O  7:Gnd
+</pre>
+<p>An adapter to use Super NES controllers on an NES (or NES controllers on an FC Twin) could be constructed as follows (leaving D3 and D4 unconnected):
+</p>
+<pre>        .-
+ GND -- |<b>7</b>\
+ CLK &lt;- |<b>21</b>\ -- +5V
+ OUT &lt;- |<b>3</b>o| -- (D3)
+  D0 -&gt; |<b>4</b>o| -- (D4)
+        '--'
+</pre>
+<ol><li>Buy two controller extension cables, one for NES and one for Super NES, and cut them apart. Strip the cut ends to reveal a small amount of bare wire.</li>
+<li>Using <a rel="nofollow" class="external text" href="http://www.instructables.com/id/Master-a-perfect-inline-wire-splice-everytime/?ALLSTEPS">inline splice technique</a>, wrap each wire from one cable with the corresponding wire from the other cable.</li>
+<li>With solder and a soldering iron, glue each wrapped pair together.</li>
+<li>With electrical tape, wrap each joint to insulate it from the other wires.</li>
+<li>Apply heat shrink around the whole assembly.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>The signal read by the CPU is logically inverted from the signal input on the D0-4 lines. A low voltage on D0 will be read as a 1 bit from $4016/4017.</li>
+<li>CLK will be low during reads from the CPU, then immediately return to high. This rising edge transition is used to clock the shift register inside the <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a>.</li>
+<li>OUT is a signal latched and held from the last CPU write to $4016:0. For standard controller reads, the program will write a 1 to load the shift register, then return to 0 before reading the results.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Hardware_design">Hardware design</h2></div>
+<ul><li>Famicom and NES controllers use single <a href="../item/hardware__4021.html" title="4021">4021</a> 8-step shift register for serial transmission (pressed button is shorted to GND by low-resistance rubber pad; VCC pull-ups are inside 4021)</li></ul>
+<pre>      +-------
+      | -----+
+ BTN--+----- +-- GND
+      | -----+
+      +-------
+</pre>
+<ul><li>Cascading input is connected to GND, which results in returning 1 for reads greater than 8 (in contrary to most blob pads, where it returns 0).</li></ul>
+<ul><li>Rare model of non-blob IQ502 famiclone joypad uses <a href="../item/hardware__um6582-pinout.html" title="UM6582 pinout">UM6582</a> chip which aggregates both serial encoder and square wave generator (for turbo buttons)</li></ul>
+<ul><li>Most famiclone pads use glob chip which integrates both serial encoder and turbo generator</li></ul>
+<ul><li>Pressing TURBOA (or TURBOB) causes short of A (or B) to the square wave generated by chip (or blob).</li></ul>
+<pre>           TURBO A
+            ----
+ TURBO &gt;----'  '--+
+                  |
+            ----  |
+   GND -----'  '--+----&gt; !A
+             A
+             
+</pre>
+<ul><li>Some joypads contains also buttons C and TURBO C (whose acts as pressing buttons A and B together); The SMD contact for that button contains three signals</li></ul>
+<ul><li>SNES joypads contain two 4021 or two WR545 chips chained together</li></ul>
+<pre>           ,---v---.                 WR545#1  WR545#2  
+       d0-&gt;|01   14|--VCC         d0  B       A
+     DOUT&lt;-|02   13|&lt;-d1          d1  Y       X
+       d4-&gt;|03   12|&lt;-d2          d2  SEL     TL
+       d5-&gt;|04   11|&lt;-d3          d3  ST      TR
+       d6-&gt;|05   10|&lt;-DIN         d4  U       -
+       d7-&gt;|06   09|&lt;-CLOCK       d5  D       -
+      GND--|07   08|&lt;-STROBE      d6  L       -
+           +-------+              d7  R       -
+            WR545
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a href="../item/controller__standard-controller.html" title="Standard controller">Standard controller</a></li>
+<li><a href="../item/hardware__expansion-port.html" title="Expansion port">Expansion port</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=238272#p238272">Forum post</a>: explaining PAL controller diodes and their function.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://wiki.superfamicom.org/schematics-ports-and-pinouts">superfamicom.org</a>: Schematics, Ports, and Pinouts.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/hardware__4021.html">4021</a></li>
+<li><a href="../item/hardware__um6582-pinout.html">UM6582 pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__controller-detection.html">≪ 前: Controller detection</a></span><span><a href="../item/controller__controller-reading.html">次: Controller reading ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

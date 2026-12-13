@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hack and extend it | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-guide.html">Linux SDK ガイド</a> ／ Hack and extend it</div>
+</header>
+<h1>Hack and extend it <span class="tag">[Linux SDK ガイド]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK ガイド<br>
+<strong>出典ファイル:</strong> <code>linux/README.md</code></div>
+<h2>書式</h2>
+<div class="syntax">Hack and extend it</div>
+<h2>説明</h2>
+<p>Programs on the machine can send messages to Muse, with no credentials of their own:</p>
+<pre><code class="language-sh">musegadget send-user-msg "The garage door has been open for an hour."
+musegadget send-user-msg --session-id 6f1c2d4e-0b7a-4c3e-9f5d-2a8b1e0c7d93 "Posted to a side chat"
+musegadget send-user-msg --image porch.jpg "Who is at the door?"</code></pre>
+<p><code>--image</code> attaches a JPEG, PNG, GIF or WebP picture of at most 2 MiB for Muse to look at.</p>
+<p><code>--wait SECONDS</code> (1 to 600) waits that long for Muse's answer and prints it. It exits with status 3 if no answer came in time, or if Muse was still answering (what arrived is printed). On the main chat, Muse's replies don't name the message they answer, so an answer to something sent there at the same moment, from the Muse app say, can be taken for this one. With <code>--session-id</code> the answer comes from that side chat only.</p>
+<p><code>--session-id</code> posts into a side chat: a new id starts one, and reusing it keeps later messages there. [<code>examples/pebble_ring_bridge.py</code>](examples/pebble_ring_bridge.py) is a complete example: a webhook listener that sends every note from a Pebble ring to its own Muse chat.</p>
+<p>Gadgets can pass <code>device="mcu-wearable"</code> to <code>LinkSession.send_chat()</code> for dictation or to <code>LinkSession.send_voice()</code> for voice notes. This uses the same device-class hint as ESP32 spoken turns, asking Muse for short plain sentences. The hint applies to that request only. It does not change <code>device_id</code>, registration, or <code>output_modality</code>. Omit it for typed messages and to keep the server's usual reply style.</p>
+<p>For an interactive text conversation in your terminal:</p>
+<pre><code class="language-sh">musegadget chat
+musegadget chat --session-id YOUR_EXISTING_SIDE_CHAT_ID</code></pre>
+<p><code>chat</code> uses the running service's connection and needs the same socket access as <code>send-user-msg</code>, without sudo or credentials of its own. It defaults to your main Muse chat and displays live user messages and assistant replies, including messages sent from the phone or web app while connected. Echoes of messages typed in this terminal are suppressed by their acknowledged message IDs. Type one message per line; you can send follow-ups while Muse is thinking or replying. Messages are sent in typing order, waiting only for each send acknowledgement. Muse decides whether to combine them into one response. The conversation uses compact <code>User:</code> and <code>Muse:</code> lines, with colored speaker labels and word-wrapped text aligned after the label. Colors use the terminal's palette and default background; terminals without color support use bold labels. The input area wraps at word boundaries and grows as you type, staying editable while replies arrive. Drafts taller than the available space scroll vertically to keep the cursor visible. A dim status line beneath it shows waiting, public activity, responding and ready updates. Arrow keys, Home/End and Backspace/Delete edit your message; Page Up/Down scroll the recent transcript. Mouse wheels and touchpad scrolling also move through the transcript in terminals that report mouse events, when supported by Python's curses library. Each wheel event scrolls three lines; Page Up/Down remain available otherwise. The view keeps up to 512 transcript entries and 8192 wrapped lines. Up to 16 messages can wait to be sent; additional input is rejected with a notice. <code>/clear</code> clears the local screen and retained transcript; the conversation stays connected and new replies continue to appear. It does not delete chat history in Muse. Screen clearing is unavailable for redirected output or <code>TERM=dumb</code>. <code>/quit</code> or <code>/exit</code>, Ctrl-C or EOF exits; already submitted work continues in Muse. Queued messages that were not sent are discarded with a notice; an unconfirmed send may already have reached Muse. Streamed replies and final corrections update in place. Interactive terminals use a full-screen view and restore the terminal on exit. Redirected output and <code>TERM=dumb</code> use plain text, with progress printed as lines and corrections labeled when necessary.</p>
+<p>Update the installed package and restart the service once to enable terminal chat. Restarting interrupts running device commands, so check the service log for recent <code>invoke</code> lines first. Socket access is limited to root and the configured command account's group. Connection loss or a refused send ends terminal chat; run it again to reconnect. Messages are never automatically resent. This version shows subscription events without fetching chat history, and supports text only. <code>--session-id</code> selects an existing side chat; use <code>send-user-msg</code> first if you need to create one.</p>
+<p>A few other ways to build on it:</p>
+<ul><li><strong>Let Muse do it.</strong> Muse can run commands on the machine, so you can ask it to set up the rest: "Write a service that tells me when the Pi gets too hot."</li><li><strong>Add a command.</strong> Give Muse a command of its own, like "switch the pump", without changing the package: see <a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a>.</li><li><strong>Build your own gadget.</strong> A program on its own hardware can pair, stay connected and talk to Muse through the <code>musegadget</code> package. [<code>AGENTS.md</code>](AGENTS.md#building-a-gadget) lists what it can use.</li><li><strong>Change the account.</strong> <code>bash install.sh --run-as someone</code> gives Muse a different account, such as one without sudo.</li><li><strong>Change the SDK token.</strong> <code>bash install.sh --sdk-token mgst_…</code> replaces it. It's saved in <code>/var/lib/musegadget/sdk_token</code>, readable only by root. Muse records a device's token only when it pairs, so pair again afterwards with <code>sudo musegadget pair --force</code>. Do the same if you revoke the token the device paired with: it can't reach Muse until it pairs with a new one.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-guide.html">分類ページ: Linux SDK ガイド</a></li>
+<li><a href="../item/linux-guide__top.html">Linux Device SDK</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-you-need.html">What you need</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__install.html">Install</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__behind-a-proxy.html">Behind a proxy</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__set-it-up-with-muse.html">Set it up with Muse</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__what-muse-can-do.html">What Muse can do</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__realtime-voice-wav-first.html">Realtime voice (WAV first)</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__video-calls.html">Video calls</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__optional-hey-muse-wake-word.html">Optional Hey Muse wake word</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__lifecycle-diagnostics.html">Lifecycle diagnostics</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__streaming-api.html">Streaming API</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__history-and-user-vm-files.html">History and user-VM files</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__add-your-own-commands.html">Add your own commands</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community-device-notes.html">Community device notes</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__manage-it.html">Manage it</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__root-cas.html">Root CAs</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__develop.html">Develop</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__community.html">Community</a> <span class="count">(linux/README.md)</span></li>
+<li><a href="../item/linux-guide__license.html">License</a> <span class="count">(linux/README.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/linux-guide__history-and-user-vm-files.html">≪ 前: History and user-VM files</a></span><span><a href="../item/linux-guide__add-your-own-commands.html">次: Add your own commands ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

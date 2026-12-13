@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.noise.envelope | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.noise.envelope</div>
+</header>
+<h1>musegadget.noise.envelope <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/noise/envelope.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.noise.envelope</div>
+<h2>説明</h2>
+<p class="none-note">この項目に、付随する説明コメントや docstring は出典ファイルにありません。定義そのものが意味の根拠です。</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>クラス</td><td><code>ServiceType</code></td><td><code>class ServiceType(IntEnum)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ResetCode</code></td><td><code>class ResetCode(IntEnum)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Header</code></td><td><code>class Header</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ApplicationRequest</code></td><td><code>class ApplicationRequest</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ApplicationResponse</code></td><td><code>class ApplicationResponse</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>BodyChunk</code></td><td><code>class BodyChunk</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>Reset</code></td><td><code>class Reset</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ServiceFrameValue</code></td><td><code>ServiceFrameValue = Union[ApplicationRequest, ApplicationResponse, BodyChunk, Reset]</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ServiceFrame</code></td><td><code>class ServiceFrame</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ServiceRequest</code></td><td><code>class ServiceRequest</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ServiceResponse</code></td><td><code>class ServiceResponse</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_header</code></td><td><code>encode_headerheader: Header -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_header</code></td><td><code>decode_headerdata: bytes -&gt; Header</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_application_request</code></td><td><code>encode_application_requestrequest: ApplicationRequest -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_application_request</code></td><td><code>decode_application_requestdata: bytes -&gt; ApplicationRequest</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_application_response</code></td><td><code>encode_application_responseresponse: ApplicationResponse -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_application_response</code></td><td><code>decode_application_responsedata: bytes -&gt; ApplicationResponse</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_body_chunk</code></td><td><code>encode_body_chunkchunk: BodyChunk -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_body_chunk</code></td><td><code>decode_body_chunkdata: bytes -&gt; BodyChunk</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_reset</code></td><td><code>encode_resetreset: Reset -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_reset</code></td><td><code>decode_resetdata: bytes -&gt; Reset</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_service_frame</code></td><td><code>encode_service_frameframe: ServiceFrame -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_service_frame</code></td><td><code>decode_service_framedata: bytes -&gt; ServiceFrame</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_service_request</code></td><td><code>encode_service_requestrequest: ServiceRequest -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_service_request</code></td><td><code>decode_service_requestdata: bytes -&gt; ServiceRequest</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>encode_service_response</code></td><td><code>encode_service_responseresponse: ServiceResponse -&gt; bytes</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>decode_service_response</code></td><td><code>decode_service_responsedata: bytes -&gt; ServiceResponse</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__noise___proto.html">≪ 前: musegadget.noise._proto</a></span><span><a href="../item/musegadget__noise__framing.html">次: musegadget.noise.framing ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

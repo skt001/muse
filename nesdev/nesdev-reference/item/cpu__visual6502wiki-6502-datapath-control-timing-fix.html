@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 datapath control timing fix | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 datapath control timing fix</div>
+</header>
+<h1>Visual6502wiki/6502 datapath control timing fix <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_datapath_control_timing_fix">Visual6502wiki/6502 datapath control timing fix</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-10T05:41:51Z（rev 19112）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pages_with_broken_file_links">Category:Pages with broken file links</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 datapath control timing fix</div>
+<h2>説明</h2>
+<p>This odd structure appears several times in the 6502 datapath.
+</p><p>A couple of transistors are connected to one clock (the on-chip phi2), but the shape of the poly shows evidence that they used to be connected to another (an inverted on-chip phi1). <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=cclk&amp;panx=120.8&amp;pany=307.6&amp;zoom=12.4&amp;label=missing,-100,1911,5256,2083,5163">See the missing contacts here</a> in the JavaScript simulator.  Although contacts are not shown, you can tell that the contacts are missing from the south ends of the highlighted 'tuning fork' shape because the poly is highlighted but the horizontal metal which it crosses is not.
+</p><p>In the picture below, there are yellow rectangles to show the North and South ends of the poly where the shape shows possible contact cut positions. At the North end a contact cut is visible, but not at the South ends.
+</p><p><span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=6502_photo_wrong-clock-annot.jpg" class="new" title="File:6502 photo wrong-clock-annot.jpg"><span class="mw-file-element mw-broken-media">File:6502 photo wrong-clock-annot.jpg</span></a></span>
+</p><p>That is, the gates were originally laid out so they could be clocked by not-phi1 but in fact are clocked by phi2.  They control the X and the Y driving onto SB (special bus).  There's another pair like them further along, which control the driving of the A onto the SB and the IDB.  Seems like a fix for a timing marginality?
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-datapath.html">≪ 前: Visual6502wiki/6502 datapath</a></span><span><a href="../item/cpu__visual6502wiki-6502-increment-pc-control.html">次: Visual6502wiki/6502 increment PC control ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

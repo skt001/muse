@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doremikko Keyboard | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Doremikko Keyboard</div>
+</header>
+<h1>Doremikko Keyboard <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Doremikko_Keyboard">Doremikko Keyboard</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-20T03:57:58Z（rev 24479）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Doremikko Keyboard</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Doremikko Keyboard</a> is a 36-key piano keyboard released by Konami alongside the pack-in <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> game <i>DoReMikko</i>.
+</p><p>The keyboard uses common matrix logic similar to the <a href="../item/controller__family-basic-keyboard.html" title="Family BASIC Keyboard">Family BASIC Keyboard</a> but with diodes for <a href="https://en.wikipedia.org/wiki/N-key_rollover" class="extiw" title="wikipedia:N-key rollover">N-key rollover</a> (as typical for musical applications). The keyboard does not contain any sound hardware.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Keyboard_map">Keyboard map</h2></div>
+<pre> _____________________________________________
+|  _________________________________________  |
+| | U U U | U U | U U U | U U | U U U | U U | |
+| | U U U | U U | U U U | U U | U U U | U U | | Keys
+| | | | | | | | | | | | | | | | | | | | | | | |
+|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|_|
+   F G A B C D E F G A B C D E F G A B C D E    Notes
+  |-------&gt;&lt;------------&gt;&lt;------------&gt;&lt;----|   Octaves
+    1..7        8..19    |   20..31    32..36   Key Numbers
+                         |
+                      Middle C
+</pre>
+<p>(ASCII art courtesy nocash)
+</p><p>There are 21 white keys and 15 black keys for a total of 36 keys spanning two + two-half octaves.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxRI
+       ||
+       |+-- Increment row (TODO: 0-&gt;1 or 1-&gt;0 transition?)
+       +--- 1: Reset to first row (TODO: does this also reset the column?)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4017_read)"><span id="Output_.28.244017_read.29"></span>Output ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxK KKKx
+   | |||
+   +-+++--- Receive key status of currently selected row/column.
+</pre>
+<p>Reading this register toggles between the two columns. Any key that is held down, will read back as 1.
+</p><p><i>DoReMikko</i> doesn't appear to perform long manual delays during the polling process, so there may not be any parasitic capacitances to account for compared to other devices with common matrix logic.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Matrix">Matrix</h2></div>
+<p>This below matrix maps the row/column to their corresponding key number. Blank entries have unknown contents, and rows beyond 6 are yet to be determined.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th></th>
+<th colspan="4">Column 0
+</th>
+<th colspan="4">Column 1
+</th></tr>
+<tr>
+<th>$4017 bit
+</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1
+</th></tr>
+<tr>
+<th>Row 0
+</th>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>2</td>
+<td>1
+</td></tr>
+<tr>
+<th>Row 1
+</th>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td>8</td>
+<td>7
+</td></tr>
+<tr>
+<th>Row 2
+</th>
+<td>12</td>
+<td>11</td>
+<td>10</td>
+<td>9</td>
+<td></td>
+<td></td>
+<td>14</td>
+<td>13
+</td></tr>
+<tr>
+<th>Row 3
+</th>
+<td>18</td>
+<td>17</td>
+<td>16</td>
+<td>15</td>
+<td></td>
+<td></td>
+<td>20</td>
+<td>19
+</td></tr>
+<tr>
+<th>Row 4
+</th>
+<td>24</td>
+<td>23</td>
+<td>22</td>
+<td>21</td>
+<td></td>
+<td></td>
+<td>26</td>
+<td>25
+</td></tr>
+<tr>
+<th>Row 5
+</th>
+<td>30</td>
+<td>29</td>
+<td>28</td>
+<td>27</td>
+<td></td>
+<td></td>
+<td>32</td>
+<td>31
+</td></tr>
+<tr>
+<th>Row 6
+</th>
+<td>36</td>
+<td>35</td>
+<td>34</td>
+<td>33</td>
+<td></td>
+<td></td>
+<td></td>
+<td>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://problemkaputt.de/everynes.htm#controllerspianokeyboards">nocash's documentation</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=300884">Forum thread with board photos</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/controller__family-basic-keyboard.html">Family BASIC Keyboard</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__controller-reading-code.html">≪ 前: Controller reading code</a></span><span><a href="../item/controller__exciting-boxing-punching-bag.html">次: Exciting Boxing Punching Bag ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

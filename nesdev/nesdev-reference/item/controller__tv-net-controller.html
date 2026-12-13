@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV-NET controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ TV-NET controller</div>
+</header>
+<h1>TV-NET controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/TV-NET_controller">TV-NET controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-06T11:18:05Z（rev 20078）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">TV-NET controller</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">TV-NET controller</a> is an expansion port device intended for use with TV-NET MC-1200 modem software. It comes in at least 4 variations that differ only in how the buttons are labeled. It has 21 buttons and 1 switch, all of which function independently. The P/T switch on the back signals to software whether to dial using pulse or Touch-Tone.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xxxS
+        |
+        +- Controller shift register strobe
+</pre>
+<p>This matches the normal strobe behavior used by the <a href="../item/controller__standard-controller.html#Input_.28.244016_write.29" title="Standard controller">standard controller</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Output_($4016_read)"><span id="Output_.28.244016_read.29"></span>Output ($4016 read)</h2></div>
+<pre>7  bit  0
+---- ----
+xxxx xxEx
+       |
+       +- Controller status bit
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Protocol">Protocol</h2></div>
+<p>Button state is returned in a 24-bit report across 24 reads. The different variations are all functionally identical, but use different naming for several buttons.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="TV-NET">TV-NET</h3></div>
+<pre> 0 - P/T switch (1 if T)
+ 1 - 終了 (End)
+ 2 - F3
+ 3 - (Always 1)
+ 4 - F1
+ 5 - F2
+ 6 - F4
+ 7 - F5
+ 8 - 1
+ 9 - 4
+10 - 7
+11 - (Always 1)
+12 - 2
+13 - 3
+14 - 5
+15 - 6
+16 - *
+17 - Left
+18 - 実行 (Run)
+19 - Right
+20 - 8
+21 - 9
+22 - 0
+23 - .
+
+24+ - (Always 1)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Piste">Piste</h3></div>
+<pre> 0 - P/T switch (1 if T)
+ 1 - 終了 (End)
+ 2 - Memory
+ 3 - (Always 1)
+ 4 - Menu
+ 5 - 投票 (Vote)
+ 6 - Submenu
+ 7 - Clear
+ 8 - 1
+ 9 - 4
+10 - 7
+11 - (Always 1)
+12 - 2
+13 - 3
+14 - 5
+15 - 6
+16 - Up
+17 - Left
+18 - 実行 (Run)
+19 - Right
+20 - 8
+21 - 9
+22 - 0
+23 - Down
+
+24+ - (Always 1)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Nikko_no_Home_Trade_One">Nikko no Home Trade One</h3></div>
+<pre> 0 - P/T switch (1 if T)
+ 1 - 終了 (End)
+ 2 - 口座入力 (Account entry)
+ 3 - (Always 1)
+ 4 - Menu
+ 5 - Submenu
+ 6 - #
+ 7 - 項目消去 (Item deletion)
+ 8 - 1
+ 9 - 4
+10 - 7
+11 - (Always 1)
+12 - 2
+13 - 3
+14 - 5
+15 - 6
+16 - *
+17 - Left
+18 - 実行 (Run)
+19 - Right
+20 - 8
+21 - 9
+22 - 0
+23 - .
+
+24+ - (Always 1)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Daiwa_no_My_Trade,_Universal_no_My_Trade"><span id="Daiwa_no_My_Trade.2C_Universal_no_My_Trade"></span>Daiwa no My Trade, Universal no My Trade</h3></div>
+<pre> 0 - P/T switch (1 if T)
+ 1 - 終了 (End)
+ 2 - ᐊ / 前ページ (Previous page)
+ 3 - (Always 1)
+ 4 - Menu
+ 5 - Submenu
+ 6 - ᐅ / 次ページ (Next page)
+ 7 - C
+ 8 - 1
+ 9 - 4
+10 - 7
+11 - (Always 1)
+12 - 2
+13 - 3
+14 - 5
+15 - 6
+16 - *
+17 - #
+18 - ◎ / 実行 (Run)
+19 - Right
+20 - 8
+21 - 9
+22 - 0
+23 - .
+
+24+ - (Always 1)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Sources">Sources</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=248486#p248486">Re: TV-NET MC-1200</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__tv-net-rank-2-controller.html">≪ 前: TV-NET Rank 2 controller</a></span><span><a href="../item/controller__top-rider-bike.html">次: Top Rider Bike ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

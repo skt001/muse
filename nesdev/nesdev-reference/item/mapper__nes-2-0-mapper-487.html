@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 487 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 487</div>
+</header>
+<h1>NES 2.0 Mapper 487 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_487">NES 2.0 Mapper 487</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-01T07:34:11Z（rev 23361）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 487</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:AVE_NINA08_front.jpg">File:AVE NINA08 front.jpg</a>] PCB front</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:AVE_NINA08_back.jpg">File:AVE NINA08 back.jpg</a>] PCB back</p>
+<p><b>NES 2.0 Mapper 487</b> denotes the AVE <b>NINA-08</b> circuit board, used only for the unreleased original 30-in-1 version of the Maxivision multicart. Unlike the released version, which uses <a href="../item/mapper__ines-mapper-234.html" title="INES Mapper 234">INES Mapper 234</a>, the 30-in-1 contained both AVE and Color Dreams games completely unmodified, so the board supports both original mappers' bankswitching schemes.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$FFFF: 32 KiB window into 1536 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: 8 KiB window into 1536 KiB of CHR-ROM</li>
+<li>Nametable arrangement: switchable between horizontal and vertical</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($4180,_write)"><span id="Outer_Bank_Register_.28.244180.2C_write.29"></span>Outer Bank Register ($4180, write)</h2></div>
+<pre>D~[NMCB BBBb] A~[01.. ...1 1... ....]
+   |||| |||+- PRG/CHR A15 if M=0
+   |||+-+++-- PRG/CHR A19..A16 (A19 only matters when C=1)
+   ||+------- Chips select and inner bank mode
+   ||          0: First chip (512 KiB PRG+512 KiB CHR), <a href="../item/mapper__nina-003-006.html" class="mw-redirect" title="INES Mapper 079">NINA-03</a> banking
+   ||          1: Second and third chips (1024 KiB PRG+1024 KiB CHR), <a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a> banking
+   |+-------- PRG/CHR inner bank size
+   |           0: 32 KiB, PRG/CHR A15 from $4180's b bit
+   |           1: 64 KiB, PRG/CHR A15 from inner bank bits
+   +--------- Nametable arrangement
+               0: Horizontal arrangement (Vertical mirroring)
+               1: Vertical arrangement (Horizontal mirroring)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="NINA-03-compatible_Inner_Bank_Register_($4100,_write)"><span id="NINA-03-compatible_Inner_Bank_Register_.28.244100.2C_write.29"></span>NINA-03-compatible Inner Bank Register ($4100, write)</h2></div>
+<pre>D~[.... PcCC] A~[01.. ...1 0... ....]
+        ||++- CHR A14..13
+        |+--- CHR A15 (only if $4180's M bit=1)
+        +---- PRG A15 (only if $4180's M bit=1)
+</pre>
+<p>This register is only active is $4180's C bit=0.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Color-Dreams-compatible_Inner_Bank_Register_($8000,_write)"><span id="Color-Dreams-compatible_Inner_Bank_Register_.28.248000.2C_write.29"></span>Color-Dreams-compatible Inner Bank Register ($8000, write)</h2></div>
+<pre>D~[.cCC ...P] A~[1... .... .... ....]
+    |||    +---- PRG A15 (only if $4180's M bit=1)
+    |++--------- CHR A14..13
+    +----------- CHR A15 (only if $4180's M bit=1)
+</pre>
+<p>This register is only active is $4180's C bit=1.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>The dual use of $4180's C bit implies that games in the first 512 KiB must use NINA-03 banking, and the games in the second and third 512 KiB must use Color Dreams banking.</li>
+<li>$4180's M bit switching between 32 and 64 KiB both for PRG and CHR at the same time implies that games with only PRG or only CHR having 64 KiB must still reserve 64 KiB ROM space for both PRG and CHR.</li>
+<li>Though occupying non-overlapping address ranges, emulators must not recognize writes to both inner bank registers at the same time, as Mermaids of Atlantis retains <a href="../item/mapper__gxrom.html" class="mw-redirect" title="GNROM">GNROM</a> writes to $8000-$FFFF that must be ignored.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-234.html">INES Mapper 234</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+<li><a href="../item/mapper__gxrom.html">GxROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-481.html">≪ 前: NES 2.0 Mapper 481</a></span><span><a href="../item/mapper__nes-2-0-mapper-493.html">次: NES 2.0 Mapper 493 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

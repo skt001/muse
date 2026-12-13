@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MMC4 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ MMC4</div>
+</header>
+<h1>MMC4 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/MMC4">MMC4</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-05-20T23:09:39Z（rev 6620）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a>, <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">MMC4</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>MMC4</b>
+<br><b>FxROM</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=10">3 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>FJROM, FKROM
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__mmc4-pinout.html" title="MMC4 pinout">MMC4 pinout</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>128K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>4K + 4K (triggered)
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H or V, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__mmc4.html" class="mw-redirect" title="INES Mapper 010">010</a>
+</td></tr></tbody></table>
+</div> 
+<p>The <b>Nintendo MMC4</b> is an <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers" title="Category:ASIC mappers">ASIC</a> <a href="../item/mapper__mapper.html" class="mw-redirect" title="MMC">mapper</a>, used on the <a href="../item/mapper__fxrom.html" title="FxROM">FxROM</a> board set. The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format assigns <b>mapper 10</b> to these boards. The chip first appeared in August 1988.
+</p><p>Nintendo's MMC2, used in PxROM boards, is a similar mapper with 8 KB switchable PRG ROM banks, a 24 KB fixed PRG ROM bank, no PRG RAM, and a slightly different behaviour in auto-switching on the left (low) pattern table. This page only explains the differences, see <a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a> for full details on the rest of the mapper.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $6000-$7FFF: 8 KB fixed PRG RAM bank</li>
+<li>CPU $8000-$BFFF: 16 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KB PRG ROM bank, fixed to the last bank</li>
+<li>PPU $0000-$0FFF: Two 4 KB switchable CHR ROM banks</li>
+<li>PPU $1000-$1FFF: Two 4 KB switchable CHR ROM banks</li></ul>
+<p>When the PPU reads from specific tiles in the pattern table during rendering, the MMC4 sets a latch that tells it to use a different 4 KB bank number. On the background layer, this has the effect of setting a different bank for all tiles to the right of a given tile, virtually increasing the tile count limit from 256 to 512 without monopolising the CPU.
+</p>
+<ul><li>PPU reads $0FD8 through $0FDF: latch 0 is set to $FD</li>
+<li>PPU reads $0FE8 through $0FEF: latch 0 is set to $FE</li>
+<li>PPU reads $1FD8 through $1FDF: latch 1 is set to $FD</li>
+<li>PPU reads $1FE8 through $1FEF: latch 1 is set to $FE</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The MMC4 has 6 registers at $A000-$AFFF, $B000-$BFFF, $C000-$CFFF, $D000-$DFFF, $E000-$EFFF and $F000-$FFFF. Only $A000-$AFFF is covered here. For the rest of the registers, see <a href="../item/mapper__mmc2.html" title="MMC2">MMC2</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_ROM_bank_select_($A000-$AFFF)"><span id="PRG_ROM_bank_select_.28.24A000-.24AFFF.29"></span>PRG ROM bank select ($A000-$AFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx PPPP
+     ||||
+     ++++- Select 16 KB PRG ROM bank for CPU $8000-$BFFF
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>The MMC4 is implemented in a 44-pin TQFP package: <a href="../item/mapper__mmc4-pinout.html" title="MMC4 pinout">MMC4 pinout</a>
+</p><p>Only one revision is known to exist.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">NES Mapper List</a> by Disch</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mmc4.txt">Nintendo MMC4</a> (author unknown)</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\, information about mapper's initial state is inaccurate.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc4-pinout.html">MMC4 pinout</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__fxrom.html">FxROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/mapper__mmc2.html">MMC2</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__mmc3-with-chr-rom-and-chr-ram.html">≪ 前: MMC3 with CHR ROM and CHR RAM</a></span><span><a href="../item/mapper__mmc4-pinout.html">次: MMC4 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

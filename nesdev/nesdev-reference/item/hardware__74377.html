@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74377 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74377</div>
+</header>
+<h1>74377 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74377">74377</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-12-14T23:05:50Z（rev 20126）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74377</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">74377</a> chip (common variants 74LS377, 74HC377) is an octal D flip-flop, used as a latch in mappers like <a href="../item/mapper__color-dreams.html" title="Color Dreams">Color Dreams</a> and stores eight bits of data.
+</p><p>If only four or less bits are needed, a <a href="../item/hardware__74161.html" title="74161">74161</a> may be used instead.
+</p><p>See also: <a href="../item/hardware__74161.html#Latch_Implementation" title="74161">74161 Latch Implementation</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74377_Pinout">74377 Pinout</h2></div>
+<pre>     .--\/--.
+/WE -| 1  20|- Vcc
+ Q0 -| 2  19|- Q7
+ D0 -| 3  18|- D7
+ D1 -| 4  17|- D6
+ Q1 -| 5  16|- Q6
+ Q2 -| 6  15|- Q5
+ D2 -| 7  14|- D5
+ D3 -| 8  13|- D4
+ Q3 -| 9  12|- Q4
+GND -|10  11|- CLK
+     `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<ul><li>Vcc: Connect to +5V</li>
+<li>GND:</li>
+<li>CLK: Load clock</li>
+<li>/WE: Write enable</li>
+<li>D0-7: Inputs, connected to CPU D0-D7</li>
+<li>Q0-7: Outputs, connected to PRG and CHR ROM address lines</li></ul>
+<p>D0-7 are copied to Q0-7 when CLK rises (0 to 1) while /WE is low.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>Philips Semiconductors. <a rel="nofollow" class="external text" href="http://www.alldatasheet.com/datasheet-pdf/pdf/15594/PHILIPS/74HC377.html">74HC377: Octal D-type flip-flop with data enable; positive-edge trigger</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__color-dreams.html">Color Dreams</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__7432.html">≪ 前: 7432</a></span><span><a href="../item/hardware__74670.html">次: 74670 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

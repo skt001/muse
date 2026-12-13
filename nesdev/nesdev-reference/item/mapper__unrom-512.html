@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNROM 512 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ UNROM 512</div>
+</header>
+<h1>UNROM 512 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/UNROM_512">UNROM 512</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-24T01:42:32Z（rev 23183）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_flash_save">Category:Mappers with flash save</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">UNROM 512</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>UNROM 512</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>RetroUSB, InfiniteNESLives, Broke Studio
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>Discrete logic
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>UNROM-512-8, UNROM-512-16, UNROM-512-32, INL-D-RAM, UNROM-512-F
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K or 512K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed ($C000)
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>32K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, 1, or 4 by solder pad. 1 permits choosing which half. H/V-switchable variant also exists.
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>Yes (in non-flashable config), else No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__unrom-512.html" class="mw-redirect" title="INES Mapper 030">030</a>
+</td></tr></tbody></table>
+</div>
+<p><b>UNROM 512</b> is a discrete-logic board made by RetroUSB as an extension of <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a> with up to 512kB of PRG ROM, bankable CHR RAM, an option for mapper-controlled single-screen nametables, as well as a self-flashable configuration for rewriting PRG. Since its initial creation InfiniteNESLives has replicated its design and also added an optional four-screen nametables variation.
+</p><p>The <a href="../item/fileformat__ines.html" title="INES">iNES</a> format assigns <b>iNES Mapper 030</b> to UNROM 512. The <a href="../item/fileformat__unif.html" title="UNIF">UNIF</a> names for this board are <b>UNROM-512-8</b>, <b>UNROM-512-16</b> and <b>UNROM-512-32</b>, depending on how much CHR RAM is present. The following submappers are assigned:
+</p>
+<ul><li><b>Submapper 0</b>: Original definition. The Battery bit must be specified if the game relies on bus conflicts <i>not</i> being present, even if the game does not use the self-flashing capability; without the Battery bit set, bus conflicts are assumed to be present.</li>
+<li><b>Submapper 1</b>: No bus conflicts. The Battery bit is only set if the game makes use of the self-flashing capability.</li>
+<li><b>Submapper 2</b>: Bus conflicts present. Since bus conflicts interfere with the self-flashing procedure, the Battery bit cannot be set with submapper 2.</li>
+<li><b>Submapper 3</b>: No bus conflicts, mapper-controlled horizontal/vertical nametable arrangement. Only used for <i>Mega Man II (30th Anniversary Edition)</i>.</li>
+<li><b>Submapper 4</b>: No bus conflicts, an additional register controls LEDs inside the cartridge shell.</li></ul>
+<p>This means that when converting from a <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a>-headered file specifying submapper 1 to <a href="../item/fileformat__ines.html" title="INES">iNES</a> which does not support submappers, the Battery bit must be set. <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> may specify the CHR-RAM size from 8 to 32 kB, but the default for iNES should to be use 32 kB.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<ul><li>CPU $8000-$BFFF: 16 KiB switchable window into 512 KiB of PRG-ROM</li>
+<li>CPU $C000-$FFFF: 16 KiB fixed window into the last 16 KiB of PRG-ROM</li>
+<li>PPU $0000-$1FFF: 8 KiB switchable window into 32 KiB of CHR-RAM</li>
+<li>PPU $2000-$3FFF: Hard-wired horizontally-arranged/vertically-arranged/1-screen console-internal nametables (submappers 0,1,2,4), switchable horizontally-arranged/vertically-arranged console-internal nametables (submapper 3)</li></ul>
+<p>Or, in the "4-screen with cartridge VRAM" arrangement:
+</p>
+<ul><li>PPU $2000-$23FF: Cartridge VRAM Nametable 0</li>
+<li>PPU $2400-$27FF: Cartridge VRAM Nametable 1</li>
+<li>PPU $2800-$2BFF: Cartridge VRAM Nametable 2</li>
+<li>PPU $2C00-$2FFF: Cartridge VRAM Nametable 3</li>
+<li>PPU $3000-$3EFF: Scratch RAM</li>
+<li>PPU $3F00-$3FFF: Palette RAM (32 bytes), mirrored seven times</li></ul>
+<p>The cartridge VRAM for the "4-screen with cartridge VRAM" comes from the last 8 KiB of CHR-RAM.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Nametable_Configuration">Nametable Configuration</h1></div>
+<p>For <b>submappers 0-2</b> and <b>4</b>, the nametable arrangement bits in byte 6 of the <a href="../item/fileformat__ines.html" title="INES">iNES</a> header select one of four configurations of nametables:
+</p>
+<ul><li><code>%....0..0</code> - Vertical arrangement</li>
+<li><code>%....0..1</code> - Horizontal arrangement</li>
+<li><code>%....1..0</code> - 1-Screen, switchable</li>
+<li><code>%....1..1</code> - 4-Screen, cartridge VRAM</li></ul>
+<p>For <b>submapper 3</b>, horizontal versus vertical nametable arrangement is determined by bit 7 of the <a href="#PRG-ROM_bank,_CHR-RAM_bank,_Nametable_arrangement">latch register</a>. The iNES header's mapper bits are ignored and should be set to 0.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_bank,_CHR-RAM_bank,_Nametable_arrangement"><span id="PRG-ROM_bank.2C_CHR-RAM_bank.2C_Nametable_arrangement"></span>PRG-ROM bank, CHR-RAM bank, Nametable arrangement</h2></div>
+<pre>D~[NCCP PPPP] A~[1... .... .... ....] ($8000-$FFFF) (submapper 0 w/o battery bit; submapper 2)
+   |||| ||||  A~[11.. .... .... ....] ($C000-$FFFF) (submapper 0 with battery bit; submappers 1,3,4)
+   |||+-++++- 16 KiB PRG-ROM bank# at CPU $8000-$BFFF
+   |++------- 8 KiB CHR-RAM bank#
+   +--------- Nametable arrangement
+              Submapper 0,1,2,4 with 1-screen mirroring denoted in iNES header:
+               0: Lower bank (CIRAM A10=0)
+               1: Upper bank (CIRAM A10=1)
+              Submapper 3:
+               0: Vertical arrangement/Horizontal mirroring (CIRAM A10=PPU A11)
+               1: Horizonal arrangement/Vertical mirroring (CIRAM A10=PPU A10)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Flash_ROM_Save">Flash ROM Save</h2></div>
+<pre>D~[.... ....] A~[10.. .... .... ....] ($8000-$BFFF) (submappers 0,1,4 with battery bit)
+</pre>
+<p>Write a sequence of bytes here for writing to flash ROM. The sequence is as follows (This code must exist in RAM):
+</p>
+<pre>Erase 4KB Flash Sector:
+$C000:$01, $9555:$AA
+$C000:$00, $AAAA:$55
+$C000:$01, $9555:$80
+$C000:$01, $9555:$AA
+$C000:$00, $AAAA:$55
+$C000:BANK, ADDR:$30 (Where BANK is $00-1F, ADDR is $8000,$9000,$A000,$B000)
+</pre>
+<p>Read the written location twice until you get $FF twice.
+</p><p>Write a byte:
+</p>
+<pre>$C000:$01, $9555:$AA
+$C000:$00, $AAAA:$55
+$C000:$01, $9555:$A0
+$C000:BANK, ADDR:DATA (Where BANK is $00-1F, ADDR is $8000-$BFFF, DATA is $00-$FF)
+</pre>
+<p>Read the written location twice until you get DATA twice.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Cartridge_LEDs">Cartridge LEDs</h2></div>
+<pre>D~[BYGR bygr] A~[10.. .... .... ....] ($8000-$BFFF) (submapper 4)
+   |||| |||+- Red 1, Red 2
+   |||| ||+-- Green 1, Green 2
+   |||| |+--- Yellow 1, Yellow 2
+   |||| +---- Blue 1, Blue 2
+   |||+------ Red 3, Red, 4
+   ||+------- Green 3, Green 4
+   |+-------- Yellow 3, Yellow 4
+   +--------- Blue 3, Blue 4
+</pre>
+<p>LEDs are lit when the respective bit is clear and dark when the respective bit is set. Arrangement of LEDs and their respective register bit values:
+</p>
+<pre>+-----------------+  +-----------------+
+|01             20|  |R1             G3|
+|04             80|  |Y1             B3|
+|08             40|  |B1             Y3|
+|02             10|  |G1             R3|
+|01             20|  |R2             G4|
+|04             80|  |Y2             B4|
+|   02 08 40 10   |  |   G2 B2 Y4 R4   |
++--+           +--+  +--+           +--+
+   +-----------+        +-----------+
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Software_support">Software support</h1></div>
+<p>Supported in FCEUX as of r3071,  Supported in BizHawk as of r6322
+</p><p>Supplemental mappers exist for flash carts as well:
+</p>
+<ul><li>PowerPak: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236715#p236715">forum post</a> (limited flash save)</li>
+<li>Everdrive N8: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=235457#p235457">forum post</a> (no flash save)</li></ul>
+<p>The PowerPak flash save capability lacks the sector erase and chip erase capabilities, due to the underlying hardware being RAM at the time of write. As long as the game writes every byte it intends to read back, this is a compatible implementation.
+</p><p>The above implementations currently only recognize submapper 0. Mesen supports the full implementation as of 2025-06-16.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Secondary_use_for_converted_.WXN_files">Secondary use for converted .WXN files</h1></div>
+<p>In GoodNES 3.23b, a few ROMs using the Waixing FS005 board (<a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">INES Mapper 176</a>) are also set to Mapper 30. These ROMs were converted from Waixing's proprietary WXN/MFC format, which has a 16 byte header that is somewhat similar but not the same as the <a href="../item/fileformat__ines.html" title="INES">INES</a> header, and when interpreting this header's data as if it were an iNES header, the resulting mapper number would be 30. The proper mapper for these games is <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">176 submapper 2</a>.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="See_Also">See Also</h1></div>
+<ul><li><a href="../item/programming__programming-unrom.html" title="Programming UNROM">Programming UNROM</a> - For working around bus conflicts.</li>
+<li><a href="../item/mapper__gtrom.html" title="GTROM">GTROM</a> - A very similar homebrew mapper, but with 32KiB PRG banking.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="References">References</h1></div>
+<ul><li><a href="../item/mapper__ines-mapper-dischdocs.html" title="INES Mapper DischDocs">INES Mapper DischDocs</a></li>
+<li>Data sheet for <a rel="nofollow" class="external text" href="http://www.microchip.com/wwwproducts/Devices.aspx?product=SST39SF040">SST39SF040</a> flash ROM chip</li>
+<li>Example flash writing code: <a href="https://www.nesdev.org/w/images/default/f/fa/Flash.asm.txt" class="internal" title="Flash.asm.txt">Flash.asm</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/fileformat__ines.html">INES</a></li>
+<li><a href="../item/fileformat__unif.html">UNIF</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/programming__programming-unrom.html">Programming UNROM</a></li>
+<li><a href="../item/mapper__gtrom.html">GTROM</a></li>
+<li><a href="../item/mapper__ines-mapper-dischdocs.html">INES Mapper DischDocs</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__unif-unl-dripgame.html">≪ 前: UNIF/UNL-DripGame</a></span><span><a href="../item/mapper__uxrom.html">次: UxROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

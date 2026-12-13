@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 208 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 208</div>
+</header>
+<h1>INES Mapper 208 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_208">INES Mapper 208</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-08-04T23:26:28Z（rev 5614）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 208</div>
+<h2>説明</h2>
+<p>This mapper is used on exactly one known game: <a rel="nofollow" class="external text" href="http://bootleggames.wikia.com/wiki/Street_Fighter_IV">快打傳説 Street Fighter IV</a>. It uses <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>-compatible registers for CHR ROM bankswitching and IRQ control, and additional registers for PRG ROM bankswitching, mirroring control, and protection.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KB switchable PRG ROM bank</li>
+<li>PPU $0000-$07FF (or $1000-$17FF): 2 KB switchable CHR bank (same as MMC3)</li>
+<li>PPU $0800-$0FFF (or $1800-$1FFF): 2 KB switchable CHR bank (same as MMC3)</li>
+<li>PPU $1000-$13FF (or $0000-$03FF): 1 KB switchable CHR bank (same as MMC3)</li>
+<li>PPU $1400-$17FF (or $0400-$07FF): 1 KB switchable CHR bank (same as MMC3)</li>
+<li>PPU $1800-$1BFF (or $0800-$0BFF): 1 KB switchable CHR bank (same as MMC3)</li>
+<li>PPU $1C00-$1FFF (or $0C00-$0FFF): 1 KB switchable CHR bank (same as MMC3)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>This description is based on <a rel="nofollow" class="external text" href="https://github.com/asfdfdfd/fceux/blob/master/src/boards/208.cpp">FCEUX's implementation</a>, except for the additional information on the mirroring control.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="PRG_Bank_and_Mirroring_($4800-$4FFF,_$6800-$6FFF,_write-only)"><span id="PRG_Bank_and_Mirroring_.28.244800-.244FFF.2C_.246800-.246FFF.2C_write-only.29"></span>PRG Bank and Mirroring ($4800-$4FFF, $6800-$6FFF, write-only)</h3></div>
+<pre>7  bit  0
+---- ----
+..MP ...P
+  ||    |
+  |+----+- Select 32KB page of PRG-ROM at $8000
+  +------- Select mirroring
+             0: Vertical
+             1: Horizontal
+</pre>
+<p>The initial value of this register is $11.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Protection_Table_Index_($5000-$57FF,_write-only)"><span id="Protection_Table_Index_.28.245000-.2457FF.2C_write-only.29"></span>Protection Table Index ($5000-$57FF, write-only)</h3></div>
+<p>Specifies the index into the 256-byte table that will be used for the next write to $5800-$5FFF.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Protection_Data_Access_($5800-$5FFF,_read)"><span id="Protection_Data_Access_.28.245800-.245FFF.2C_read.29"></span>Protection Data Access ($5800-$5FFF, read)</h3></div>
+<p>Returns the content of one of the four protection registers determined by the two lower bits of the address being read. The correct result is checked for by executing code at $5800, which in the case of proper emulation of the protection scheme will result in the execution of a JMP opcode to a desired address.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Protection_Data_Access_($5800-$5FFF,_write)"><span id="Protection_Data_Access_.28.245800-.245FFF.2C_write.29"></span>Protection Data Access ($5800-$5FFF, write)</h3></div>
+<p>Writes to one of the four protection registers determined by the two lower bits of the address being written to. The value that is written to the protection register is the CPU data XORed with the table entry indexed by the last write to $5000-$57FF. The table holds the following values:
+</p>
+<pre>static uint8 lut[256] = {
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x49, 0x19, 0x09, 0x59, 0x49, 0x19, 0x09,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x51, 0x41, 0x11, 0x01, 0x51, 0x41, 0x11, 0x01,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x49, 0x19, 0x09, 0x59, 0x49, 0x19, 0x09,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x51, 0x41, 0x11, 0x01, 0x51, 0x41, 0x11, 0x01,
+	0x00, 0x10, 0x40, 0x50, 0x00, 0x10, 0x40, 0x50, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x08, 0x18, 0x48, 0x58, 0x08, 0x18, 0x48, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x10, 0x40, 0x50, 0x00, 0x10, 0x40, 0x50, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x08, 0x18, 0x48, 0x58, 0x08, 0x18, 0x48, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x58, 0x48, 0x18, 0x08, 0x58, 0x48, 0x18, 0x08,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x50, 0x40, 0x10, 0x00, 0x50, 0x40, 0x10, 0x00,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x58, 0x48, 0x18, 0x08, 0x58, 0x48, 0x18, 0x08,
+	0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x59, 0x50, 0x40, 0x10, 0x00, 0x50, 0x40, 0x10, 0x00,
+	0x01, 0x11, 0x41, 0x51, 0x01, 0x11, 0x41, 0x51, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x09, 0x19, 0x49, 0x59, 0x09, 0x19, 0x49, 0x59, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x11, 0x41, 0x51, 0x01, 0x11, 0x41, 0x51, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x09, 0x19, 0x49, 0x59, 0x09, 0x19, 0x49, 0x59, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_latch_($C000-$DFFE,_even)"><span id="IRQ_latch_.28.24C000-.24DFFE.2C_even.29"></span>IRQ latch ($C000-$DFFE, even)</h3></div>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_reload_($C001-$DFFF,_odd)"><span id="IRQ_reload_.28.24C001-.24DFFF.2C_odd.29"></span>IRQ reload ($C001-$DFFF, odd)</h3></div>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_disable_($E000-$FFFE,_even)"><span id="IRQ_disable_.28.24E000-.24FFFE.2C_even.29"></span>IRQ disable ($E000-$FFFE, even)</h3></div>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_enable_($E001-$FFFF,_odd)"><span id="IRQ_enable_.28.24E001-.24FFFF.2C_odd.29"></span>IRQ enable ($E001-$FFFF, odd)</h3></div>
+<p>These registers are identical to the respective <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> registers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Submapper_1">Submapper 1</h2></div>
+<p>A version of the game that removes the "Gouder Co. Ltd." copyright notice from the title screen uses a different MMC3-like mapper that is incompatible to the description above. That version of the game is inexplicably labelled "Mortal Kombat (JJ-01) (Ch) [!]" in GoodNES v3.23b. <a rel="nofollow" class="external text" href="http://nestopia.gamemw.com/index.php/34-nestopia-plus-1-4-0-10-r272">The Nestopia Plus! author has assigned this different mapper to submapper number 1 of mapper 208</a>.
+</p><p>There are no additional registers, even as the ROM image retains some leftovers of code writing to $5800. Instead of switching PRG ROM banks MMC3-style, there is only one 32k PRG ROM bank at CPU $8000. Its value is determined by MMC3 bank register 6; the actual bank number is the bank register value SHR 2. CHR ROM bankswitching, mirroring and IRQ control are performed using the normal MMC3 registers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Related">Related</h2></div>
+<p>This is reminiscent of <a href="../item/mapper__ines-mapper-189.html" title="INES Mapper 189">iNES Mapper 189</a>.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-189.html">INES Mapper 189</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-207.html">≪ 前: INES Mapper 207</a></span><span><a href="../item/mapper__ines-mapper-210.html">次: INES Mapper 210 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

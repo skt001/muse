@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 541 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 541</div>
+</header>
+<h1>NES 2.0 Mapper 541 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_541">NES 2.0 Mapper 541</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-05-27T13:22:21Z（rev 8159）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 541</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 541 denotes the Korean <i>리틀컴 (LittleCom) 160-in-1</i> multicart.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_latch_($C000-$FFFF,_write)"><span id="Address_latch_.28.24C000-.24FFFF.2C_write.29"></span>Address latch ($C000-$FFFF, write)</h2></div>
+<pre>Mask: $C000
+
+A~FEDC BA98 7654 3210
+  -------------------
+  11.. .... PPPP PpBM
+            |||| |||+- Nametable mirroring
+            |||| |||    0: Horizontal
+            |||| |||    1: Vertical
+            |||| ||+-- Set PRG A14 behavior
+            |||| ||     0: PRG A14=CPU A14 (NROM-256)
+            |||| ||     1: PRG A14=p (NROM-128)
+            ++++-++--- Set 16 KiB PRG-ROM bank (PRG A14..A19)
+                       at CPU $8000-$BFFF/$C000-$FFFF,
+                       p replaced with CPU A14 if B=0
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>CHR pattern data is stored in 8 KiB of unbanked CHR-RAM.</li>
+<li>Some games write to the unmapped CPU address range $8000-$BFFF. These writes have no effect.</li>
+<li>The mirroring bit works in the opposite way compared to most mappers.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-540.html">≪ 前: NES 2.0 Mapper 540</a></span><span><a href="../item/mapper__nes-2-0-mapper-542.html">次: NES 2.0 Mapper 542 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

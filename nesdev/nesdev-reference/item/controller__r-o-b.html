@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R.O.B. | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ R.O.B.</div>
+</header>
+<h1>R.O.B. <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/R.O.B.">R.O.B.</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-14T00:34:23Z（rev 23128）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">R.O.B.</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:NES-ROB.jpg">File:NES-ROB.jpg</a>] NES R.O.B.</p>
+<blockquote><p><b>R.O.B.</b> (Robotic Operating Buddy) is a toy robot accessory for the Nintendo Entertainment System (NES). It was launched in July 1985 as the Family Computer Robot in Japan, and October 1985 as R.O.B. in North America. Its short lifespan yielded only two games in the Robot Series: <i>Gyromite</i> and <i>Stack-Up</i>.
+</p></blockquote><blockquote><p>The R.O.B. unit's height is 24 cm (9.6 in). It has a head movement range of a 45° horizontally centered tilt. The arm movement range is 240° left and right with five stopping points, 7 cm (2.75 in) up and down with six stopping points, and 7 cm (2.75 in) between hands when open. The unit has five accessory slots around the hexagonal base, numbered clockwise, starting at the rear-left from the robot's point of view; and notches on the hands allow for specialized parts to be attached for each game. The tinted filter can be optionally attached over the eyes like sunglasses, to compensate for bright televisions or sunlight. The unit is powered by four AA batteries.</p></blockquote><p> - from <a href="https://en.wikipedia.org/wiki/R.O.B." class="extiw" title="wikipedia:R.O.B.">Wikipedia</a>
+</p><p>R.O.B. operates by using light sensors to receive commands from supported games via screen flashes, and responds by slowly moving various parts to accomplish tasks such as:
+</p>
+<ul><li>Spinning and placing tops to press the A/B buttons on controller 2 for in-game actions (<i>Gyromite</i>)</li>
+<li>Stacking circular blocks to solve puzzles provided in-game (<i>Stack-Up</i>)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<p>The protocol consists of a series of screen flashes, one bit per vertical sync. Black denotes a 0 bit, and a bright color denotes a 1 bit (official games use $0F black and $2A green respectively). 
+</p><p>It takes 13 bits (or possibly 14—if Z is 1, the following bit must be 0<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>) to send a command:
+</p>
+<pre>000101w1x1y1z
+</pre>
+<p>Ten commands are known to exist:
+</p>
+<table class="sortable wikitable">
+<tbody><tr>
+<th>wxyz</th>
+<th>Command
+</th></tr>
+<tr>
+<td>0101</td>
+<td>Up 2 steps
+</td></tr>
+<tr>
+<td>1100</td>
+<td>Up 1 step
+</td></tr>
+<tr>
+<td>0010</td>
+<td>Down 1 step
+</td></tr>
+<tr>
+<td>1101</td>
+<td>Down 2 steps
+</td></tr>
+<tr>
+<td>0100</td>
+<td>Turns the body left
+</td></tr>
+<tr>
+<td>1000</td>
+<td>Turns the body right
+</td></tr>
+<tr>
+<td>0110</td>
+<td>Close the arms
+</td></tr>
+<tr>
+<td>1010</td>
+<td>Open the arms
+</td></tr>
+<tr>
+<td>1001</td>
+<td>Turn the head LED on permanently
+</td></tr>
+<tr>
+<td>0001</td>
+<td>Reset = turn LED off, open arms, seek rightmost/upmost, then go back to center.
+</td></tr></tbody></table>
+<p>The other six possible messages have no result.
+</p><p>Additionally, an endless stream of 25 or 30 Hz flashes will cause the LED to blink when R.O.B. sees light from the TV. This helps with aiming the head.
+</p><p>It is not known how wide R.O.B.'s field of view is, but the light sensor is the same as the <a href="../item/controller__zapper.html" title="Zapper">Zapper</a>'s.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://learn.adafruit.com/controlling-a-classic-nintendo-r-o-b-robot-using-circuit-playground-express?view=all">Controlling R.O.B. with a microcontroller</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://problemkaputt.de/everynes.htm#robroboticoperatingbuddy">Nocash's EveryNES § R.O.B.</a></li>
+<li><a href="../item/controller__r-o-b-firmware.html" title="R.O.B. Firmware">R.O.B. Firmware</a> disassembly by nocash, based on a dump from <a rel="nofollow" class="external text" href="http://www.seanriddle.com/sm590/">Sean Riddle</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://atariage.com/forums/topic/177286-any-interest-in-nes-rob-homebrews/?tab=comments#comment-2217299">AtariAge forum post</a>: Any interest in NES ROB homebrews?</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__r-o-b-firmware.html">R.O.B. Firmware</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__power-pad.html">≪ 前: Power Pad</a></span><span><a href="../item/controller__r-o-b-firmware.html">次: R.O.B. Firmware ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

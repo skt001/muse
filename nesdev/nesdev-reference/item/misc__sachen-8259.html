@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachen 8259 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Sachen 8259</div>
+</header>
+<h1>Sachen 8259 <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sachen_8259">Sachen 8259</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-03-31T19:46:34Z（rev 23709）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sachen 8259</div>
+<h2>説明</h2>
+<p>Sachen 8259 describes a series of boards by Sachen.  The following information was gathered primarily from FCEU-mm and while it appears to be a good enough behavioral description to run many ROMs, it is likely incomplete.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: up to 128 KiB</li>
+<li>PRG ROM bank size: 32 KiB</li>
+<li>PRG RAM: No</li>
+<li>CHR capacity: up to 512KiB ROM, depending on variant</li>
+<li>CHR bank size: 2 KiB</li>
+<li>Nametable mirroring: Mapper controlled</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: No</li></ul>
+<p>Also see <a href="../item/hardware__sachen-sa8259a-pinout.html" title="Sachen SA8259A pinout">Sachen SA8259A pinout</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Variants">Variants</h2></div>
+<p>There are four known variants of the board.  The B variant is described below, as well as the A and C variants which alter behavior by rewiring CHR banks.  The D variant behaves much differently and is described in <a href="../item/mapper__ines-mapper-137.html" title="INES Mapper 137">iNES Mapper 137</a>.
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>iNES Mapper</th>
+<th>PCB Label</th>
+<th>UNIF Name</th>
+<th>CHR Shift
+</th></tr>
+<tr>
+<td>138</td>
+<td><i>unknown</i></td>
+<td>UNL-Sachen-8259B</td>
+<td>0
+</td></tr>
+<tr>
+<td>141</td>
+<td>TC-A003-72</td>
+<td>UNL-Sachen-8259A</td>
+<td>1
+</td></tr>
+<tr>
+<td>139</td>
+<td><i>unknown</i></td>
+<td>UNL-Sachen-8259C</td>
+<td>2
+</td></tr>
+<tr>
+<td><a href="../item/mapper__ines-mapper-137.html" title="INES Mapper 137">137</a> (separate page)</td>
+<td><i>unknown</i></td>
+<td>UNL-Sachen-8259D</td>
+<td>-1 (approximately)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$FFFF: 32KiB switchable PRG ROM bank</li>
+<li>PPU $0000-$07FF: 2KiB switchable CHR ROM bank</li>
+<li>PPU $0800-$0FFF: 2KiB switchable CHR ROM bank</li>
+<li>PPU $1000-$17FF: 2KiB switchable CHR ROM bank</li>
+<li>PPU $1800-$1FFF: 2KiB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>Registers should be masked with $C101.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Reg_Select_($4100)"><span id="Reg_Select_.28.244100.29"></span>Reg Select ($4100)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .rrr
+      |||
+      +++- Select register number for next data write
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Reg_Data_($4101)"><span id="Reg_Data_.28.244101.29"></span>Reg Data ($4101)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .ddd
+      |||
+      +++- Output data to register selected by $4100.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Chr_Select_(Internal_0-3)"><span id="Chr_Select_.28Internal_0-3.29"></span>Chr Select (Internal 0-3)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .ccc
+      |||
+      +++- Select lower 3 bits of 2KiB CHR block for PPU $0000/$0800/$1000/$1800
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Chr_Outer_Bank_(Internal_4)"><span id="Chr_Outer_Bank_.28Internal_4.29"></span>Chr Outer Bank (Internal 4)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .bbb
+      |||
+      +++- Select upper 3 bits of all four 2KiB CHR blocks
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Prg_Bank_(Internal_5)"><span id="Prg_Bank_.28Internal_5.29"></span>Prg Bank (Internal 5)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .ppp
+      |||
+      +++- Select 32KiB PRG bank for CPU $8000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Mode_and_Mirroring_Select_(Internal_7)"><span id="Mode_and_Mirroring_Select_.28Internal_7.29"></span>Mode and Mirroring Select (Internal 7)</h3></div>
+<pre>7  bit  0
+---- ----
+.... .mms
+      |||
+      ||+- Enable "simple" mode.
+      ++-- Select mirroring (0 = V, 1 = H, 2 = (0,1,1,1), 3 = 1scA)
+</pre>
+<p>When simple mode is enabled, mirroring is fixed to V, ignoring the m bits, and all 4 CHR banks use the CHR bank 0 register.
+</p><p>Note that variant D (mapper <a href="../item/mapper__ines-mapper-137.html" title="INES Mapper 137">137</a>) differs because of the CHR shift, and is described on its own page.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CHR_Rewiring_(A_and_C_variants)"><span id="CHR_Rewiring_.28A_and_C_variants.29"></span>CHR Rewiring (A and C variants)</h2></div>
+<p>The B variant described above has 6 bit CHR regs covering 2KiB blocks, giving a CHR ROM total of up to 128KiB.  The A and C variants rewire the board to increase this limit to 256KiB and 512KiB respectively.  This is done by shifting up the CHR ROM address outputs on the mapper and connecting the lower lines directly to the PPU.  To be specific:
+</p>
+<pre>B: Passes PPU A[10:0] through to CHR ROM A[10:0]
+   Uses PPU A[12:11] to choose chr reg
+   Passes 6 bits of chr reg to CHR ROM A[16:11]
+A: Passes PPU A[11:0] through to CHR ROM A[11:0]
+   Uses PPU A[12:11] to choose chr reg
+   Passes 6 bits of chr reg to CHR ROM A[17:12]
+C: Passes PPU A[12:0] through to CHR ROM A[12:0]
+   Uses PPU A[12:11] to choose chr reg
+   Passes 6 bits of chr reg to CHR ROM A[18:13]
+</pre>
+<p>This can be emulated by shifting the CHR regs left 1 or 2 bits, and inserting the appropriate 1 or 2 bits of PPU address in the low bits.  Note that when s = 1, CHR reg 0 is used for all banks, but the extra address line(s) still leak through on the A and C boards.  This means that on a C board, when s = 1, the board can be considered to have a single 8KiB CHR ROM bank for pattern tables.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Errata">Errata</h2></div>
+<ul><li>The game <i>Q-Boy</i>, using a PCB labelled <b>2M-RAM-COB</b>, replaces CHR-ROM with 8 KiB of unbanked CHR-RAM, and is usually set to mapper 141. Emulators must therefore distinguish a banked CHR-ROM variant with a CHR shift of 1, and an unbanked CHR-RAM variant, of mapper 141.</li>
+<li>kevtris had originally assigned mapper 141 to be used just for <i>Q-Boy</i>, and mapper <b>135</b> instead of 141 for the 8259A CHR-ROM variant with a CHR shift of 1.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">NES/fami Core Release Notes for Analogue NT Mini Jailbreak firmware</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/hardware__sachen-sa8259a-pinout.html">Sachen SA8259A pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-137.html">INES Mapper 137</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__releasing-on-modern-platforms.html">≪ 前: Releasing on modern platforms</a></span><span><a href="../item/misc__sample-ram-map.html">次: Sample RAM map ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

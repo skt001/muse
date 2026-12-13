@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 439 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 439</div>
+</header>
+<h1>NES 2.0 Mapper 439 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_439">NES 2.0 Mapper 439</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-06-21T19:25:03Z（rev 21163）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 439</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 439</b> denotes the <b>YS2309</b> UxROM-like multicart PCB. Its UNIF MAPRs are <b>BMC-DS-07</b> and <b>BMC-K86B</b>. All registers set to $00 on reset.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Latch_Register_($8000-$FFFF,_write)"><span id="Latch_Register_.28.248000-.24FFFF.2C_write.29"></span>Latch Register ($8000-$FFFF, write)</h2></div>
+<pre>D~[M..PP PPPP]  Address mask: $8000
+   |  ++-++++- PRG A19..A14 when CPU A14=0,
+   |           $3F when CPU A14=1
+   +---------- Nametable mirroring, 0=Vertical, 1=Horizontal
+</pre>
+<p>This is basically an UxROM-like latch register for up to 1 MiB of PRG ROM, plus software-switchable mirroring.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000,_write)"><span id="Outer_Bank_Register_.28.246000.2C_write.29"></span>Outer Bank Register ($6000, write)</h2></div>
+<pre>D~[.PPP ....]  Address mask: $E001
+    +++------ PRG A19..A17 if enabled via $6001
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Mask_Register_($6001,_write)"><span id="Mask_Register_.28.246001.2C_write.29"></span>Mask Register ($6001, write)</h2></div>
+<pre>D~[MPPP ....]  Address mask: $E001
+   |||+------- 0: PRG A17 from Latch, 1: PRG A17 from $6000
+   ||+-------- 0: PRG A18 from Latch, 1: PRG A18 from $6000
+   |+--------- 0: PRG A19 from Latch, 1: PRG A19 from $6000
+   +---------- 1: Protect Mirroring bit in Latch from being changed
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-438.html">≪ 前: NES 2.0 Mapper 438</a></span><span><a href="../item/mapper__nes-2-0-mapper-440.html">次: NES 2.0 Mapper 440 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

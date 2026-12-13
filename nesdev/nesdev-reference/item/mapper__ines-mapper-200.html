@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 200 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 200</div>
+</header>
+<h1>INES Mapper 200 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_200">INES Mapper 200</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-26T17:35:17Z（rev 20921）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 200</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 200</b> denotes the circuit boards of simple address-latch-based NROM-128 multicarts, i.e. CPU $8000-$BFFF is always a mirror of CPU $C000-$FFFF.
+</p><p>The mapper number is used for two variants that differ in the bit that selects nametable mirroring.
+</p><p>PCB that use this mapper :
+</p>
+<ul><li><b>MG109</b> for the <i><a href="../item/misc__1993-super-50-in-1-game.html" title="1993 Super 50 in 1 Game">1993 Super 50 in 1 Game</a></i> multicart</li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Address_Latch_($8000-$FFFF,_write)"><span id="Address_Latch_.28.248000-.24FFFF.2C_write.29"></span>Address Latch ($8000-$FFFF, write)</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Submapper_0">Submapper 0</h2></div>
+<pre>A~[1... .... .... bBBB]
+                  |+++- PRG A16..A14, CHR A15..A13
+                  +---- PRG A17, CHR A16, Mirroring:
+                         0: Vertical
+                         1: Horizontal
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Submapper_1">Submapper 1</h2></div>
+<pre>A~[1... .... .... .bBB]
+                   |++- PRG A15..A14, CHR A14..A13
+                   +--- PRG A16, CHR A15, Mirroring:
+                         0: Vertical
+                         1: Horizontal
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Some menus select bank numbers beyond the PRG ROM size, expecting to read back a solder pad value to select one of several displayed game counts.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-338.html" title="NES 2.0 Mapper 338">NES 2.0 Mapper 338</a> flips the meaning of the mirroring bit.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/misc__1993-super-50-in-1-game.html">1993 Super 50 in 1 Game</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-338.html">NES 2.0 Mapper 338</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-199.html">≪ 前: INES Mapper 199</a></span><span><a href="../item/mapper__ines-mapper-201.html">次: INES Mapper 201 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

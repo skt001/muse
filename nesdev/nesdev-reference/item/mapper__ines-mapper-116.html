@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 116 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 116</div>
+</header>
+<h1>INES Mapper 116 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_116">INES Mapper 116</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-07T09:21:18Z（rev 22958）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multi-ASIC_mappers">Category:Multi-ASIC mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 116</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 116</b> denotes Gouder's <b>SOMARI-P</b> circuit board bearing the Huang-1 or Huang-2 ASICs and a PAL, used by releases from Gouder, also known as 哥德 (Gēdé):
+</p>
+<ul><li>Huang-1 chip (<b>submappers 0/1</b>):
+<ul><li><i>A.V. 美少女戰士 Girl Fighting</i> (A.V. Měi Shàonǚ Zhànshì)</li>
+<li><i>餓狼伝説 Special</i> (Garō Densetsu Special, original Gouder release only)</li>
+<li><i>Kart Fighter</i></li>
+<li><i>Somari the Adventurer</i> (original Gouder and Kǎshèng releases, two revisions)</li></ul></li>
+<li>Huang-2 chip (<b>submapper 2</b>):
+<ul><li><i>A.V. 究極麻將 II</i> (A.V. Jiūjí Májiàng, original Gouder release only)</li></ul></li>
+<li>Reset-based multicart with Huang-1 chip (<b>submapper 3</b>):
+<ul><li><i>瑪莉家族大集合 5-in-1</i> (Mario 5-in-1)</li></ul></li></ul>
+<p>This mapper can simulate three different ASICs: the Nintendo <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>, <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> and Konami <a href="../item/mapper__vrc2-and-vrc4.html" class="mw-redirect" title="VRC2">VRC2</a> (A0/A1, i.e. VRC2b). All three simulated chips have their separate registers, so that when switching between modes using the supervisor register, the entire mapper state changes, including PRG/CHR-ROM switchable and fixed banks as well as IRQ state.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Supervisor_Register_($4100,_write)"><span id="Supervisor_Register_.28.244100.2C_write.29"></span>Supervisor Register ($4100, write)</h2></div>
+<pre>D~[.... .CMM] (Address &amp; $E100)==$4100    
+         |++- Mapper mode
+         |     0: VRC2
+         |     1: MMC3
+         |     2: MMC1
+         |     3: same as 2
+         +--- Outer 256 KiB CHR-ROM bank (CHR A18)
+</pre>
+<p>Power-on value: $01 (MMC3 mode)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li><b>Submapper 0</b> denotes the -W configuration of the PAL that resets the MMC1's serial shift register when switching <i>to</i> MMC1 mode, equivalent to writing to $8000-$FFFF with bit 7 set. All single-game cartridges except for the GK2 version of <i>Somari the Adventurer</i> behave like that.</li>
+<li><b>Submapper 1</b> denotes the -P configuration of the PAL that does not reset the MMC1's serial shift register when switching <i>to</i> MMC1 mode. Only the GK2 version of <i>Somari the Adventurer</i> behaves like that, and that game does not seem to rely on it.</li>
+<li><b>Submapper 2</b> denotes the Huang-2 version of the ASIC. Its MMC1 addresses 8 KiB rather than 16 KiB PRG-ROM banks, meaning that the PRG bank register value is shifted by one bit to the left compared to what one would write to a normal MMC1.</li>
+<li><b>Submapper 3</b> denotes a reset-based multicart with the first game having 256 KiB of PRG- and CHR-ROM each, the remaining ones 128 KiB of PRG- and CHR-ROM each.</li>
+<li>The VRC2 CHR-ROM registers are initialized on power-up to $FF. One version of <i>Somari the Adventurer</i> relies on this.</li>
+<li><i>Garō Densetsu Special</i> relies on being able to write to <a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">mirrors</a> of $8xxx, $9xxx, and $Axxx in VRC2 mode.</li>
+<li>The Kǎshèng rereleases of <i>A.V. 究極麻將 II</i> and <i>Garō Densetsu Special</i> use <a href="../item/mapper__ines-mapper-115.html" title="INES Mapper 115">INES Mapper 115</a> instead.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Similar_mappers">Similar mappers</h2></div>
+<ul><li><a href="../item/mapper__ines-mapper-014.html" title="INES Mapper 014">INES Mapper 014</a> and <a href="../item/mapper__ines-mapper-238.html" title="INES Mapper 238">INES Mapper 238</a> use the same ASIC but with the PAL programmed differently to respond in other ways to other addresses.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__vrc2-and-vrc4.html">VRC2 and VRC4</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__ines-mapper-115.html">INES Mapper 115</a></li>
+<li><a href="../item/mapper__ines-mapper-014.html">INES Mapper 014</a></li>
+<li><a href="../item/mapper__ines-mapper-238.html">INES Mapper 238</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-115.html">≪ 前: INES Mapper 115</a></span><span><a href="../item/mapper__ines-mapper-117.html">次: INES Mapper 117 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.config | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.config</div>
+</header>
+<h1>musegadget.config <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/config.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.config</div>
+<h2>説明</h2>
+<p>Persistent device state: identity and pairing credentials.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>STATE_DIR_ENV</code></td><td><code>STATE_DIR_ENV = 'MUSEGADGET_STATE_DIR'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SOCKET_ENV</code></td><td><code>SOCKET_ENV = 'MUSEGADGET_SOCKET'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_SOCKET</code></td><td><code>DEFAULT_SOCKET = Path('/run/musegadget/musegadget.sock')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_STATE_DIR</code></td><td><code>DEFAULT_STATE_DIR = Path('/var/lib/musegadget')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>IDENTITY_FILE</code></td><td><code>IDENTITY_FILE = 'identity.json'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>PAIRING_FILE</code></td><td><code>PAIRING_FILE = 'pairing.json'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SDK_TOKEN_ENV</code></td><td><code>SDK_TOKEN_ENV = 'MUSEGADGET_SDK_TOKEN'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>SDK_TOKEN_FILE</code></td><td><code>SDK_TOKEN_FILE = 'sdk_token'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>ERROR_REPORT_FILE</code></td><td><code>ERROR_REPORT_FILE = 'error_report.json'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>OWNER_LOCK_FILE</code></td><td><code>OWNER_LOCK_FILE = '.owner.lock'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>OWNED_MARK_FILE</code></td><td><code>OWNED_MARK_FILE = '.musegadget-state'</code></td><td><p>Written when this package makes the state directory: unpairing sweeps only a directory that's the default one or carries it, never one MUSEGADGET_STATE_DIR points at that holds other things.</p></td></tr>
+<tr><td>定数</td><td><code>KEEP_FILES</code></td><td><code>KEEP_FILES = (IDENTITY_FILE, SDK_TOKEN_FILE, ERROR_REPORT_FILE, OWNER_LOCK_FILE, OWNED_MARK_FILE, 'guard-ledger.jsonl')</code></td><td><p>What unpairing keeps in the state directory: the device's identity, its maker's SDK token, the file of the run record error_report.py keeps while the service runs (what's in it goes with the owner), the lock that orders pairing and unpairing (owner_lock()), and the command guard example's ledger where its earlier versions kept it: an administrator's audit record of the commands Muse ran, kept on purpose across owners (archive or remove it when the device changes hands). Everything else there is the owner's and goes (forget_owner()), so a file added later goes too.</p></td></tr>
+<tr><td>定数</td><td><code>CUSTOM_SERVER_HOSTS_ENV</code></td><td><code>CUSTOM_SERVER_HOSTS_ENV = 'MUSEGADGET_CUSTOM_SERVER_HOSTS'</code></td><td><p>"1": pairing and the saved pairing take any server host (server_hosts.py). Off by default; turn it on only for development.</p></td></tr>
+<tr><td>定数</td><td><code>COMMANDS_DIR_ENV</code></td><td><code>COMMANDS_DIR_ENV = 'MUSEGADGET_COMMANDS_DIR'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DEFAULT_COMMANDS_DIR</code></td><td><code>DEFAULT_COMMANDS_DIR = Path('/etc/musegadget/commands.d')</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>NODE_ID_RE</code></td><td><code>NODE_ID_RE = re.compile('[a-z]+-[0-9a-f]{6}')</code></td><td><p>A node id as a pairing stores it (identity.py).</p></td></tr>
+<tr><td>定数</td><td><code>NO_NODE_ID</code></td><td><code>NO_NODE_ID = 'Saved pairing has no node id (it was made by an earlier version).'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>custom_server_hosts</code></td><td><code>custom_server_hosts -&gt; bool</code></td><td><p>Whether any server host is accepted (CUSTOM_SERVER_HOSTS_ENV), for development.</p></td></tr>
+<tr><td>関数</td><td><code>state_dir</code></td><td><code>state_dir -&gt; Path</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>socket_path</code></td><td><code>socket_path -&gt; Path</code></td><td><p>Local socket where programs on this device hand messages to the service.</p></td></tr>
+<tr><td>関数</td><td><code>commands_dir</code></td><td><code>commands_dir -&gt; Path</code></td><td><p>Where the device's owner adds commands (see <code>musegadget.commands</code>).</p></td></tr>
+<tr><td>関数</td><td><code>sdk_token</code></td><td><code>sdk_tokendirectory: Path | None=None -&gt; str | None</code></td><td><p>The SDK token from $MUSEGADGET_SDK_TOKEN or the state dir, if any.</p>
+<p>Raises ValueError for a token that gadgets.muse.ai could not have issued.</p></td></tr>
+<tr><td>関数</td><td><code>sdk_token_hint</code></td><td><code>sdk_token_hinttoken: str | None -&gt; str</code></td><td><p>The part of an SDK token gadgets.muse.ai shows, or "none" without a token. Kept in the root-only pairing file to tell which token pairing used; never printed or logged (sdk_token_fingerprint is what output shows).</p></td></tr>
+<tr><td>関数</td><td><code>sdk_token_fingerprint</code></td><td><code>sdk_token_fingerprinttoken: str | None -&gt; str</code></td><td><p>What output may show of an SDK token: "none", or its length and a SHA-256 prefix ("48 chars, sha256 1a2b3c4d"), never any of its characters (as the ESP32 firmware logs it).</p></td></tr>
+<tr><td>関数</td><td><code>load_json</code></td><td><code>load_jsonname: str, directory: Path | None=None -&gt; dict | None</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>pairing_problem</code></td><td><code>pairing_problemsaved: object -&gt; str | None</code></td><td><p>Describe an invalid saved pairing without including credential values.</p></td></tr>
+<tr><td>関数</td><td><code>save_json</code></td><td><code>save_jsonname: str, data: dict, directory: Path | None=None -&gt; None</code></td><td><p>Atomically write <code>data</code>, readable only by the owner.</p>
+<p>A crash leaves either the old file or the new one, never a partial file.</p></td></tr>
+<tr><td>関数</td><td><code>owner_lock</code></td><td><code>owner_lockdirectory: Path | None=None</code></td><td><p>Held while a pairing is saved or its owner forgotten, by every process: one never runs inside the other.</p></td></tr>
+<tr><td>関数</td><td><code>forget_owner</code></td><td><code>forget_ownerdirectory: Path | None=None, *, pairing: dict | None=None -&gt; bool</code></td><td><p>Unpair: remove everything in the state directory but KEEP_FILES, the pairing and whatever else the owner left.</p>
+<p><code>pairing</code>: only the owner of that one; paired again meanwhile, the new owner's state stays (False). The pairing goes last: cut short, the device is still paired, so the next unpair (the user's, or the Muse's when the device connects) finishes it. A directory this package didn't make (a MUSEGADGET_STATE_DIR pointed at another) gives up only the pairing.</p></td></tr>
+<tr><td>関数</td><td><code>pairing_is</code></td><td><code>pairing_isowner: object -&gt; bool</code></td><td><p>Whether the pairing saved now is still that owner's (pairing_owner()): what anything acting for an owner (a session's sends and commands, a voice call's audio) asks at the moment it acts. Can't tell: as if gone.</p></td></tr>
+<tr><td>関数</td><td><code>pairing_owner</code></td><td><code>pairing_ownerpairing: object -&gt; object</code></td><td><p>What names a pairing's owner whatever its tokens: the id save_pairing() gave it, or, for one saved before pairings had ids, one its refresh token names (a hash, never the token). A token rotation keeps it: the service writes it into the rotated pairing as its id. None: not paired.</p></td></tr>
+<tr><td>関数</td><td><code>save_pairing</code></td><td><code>save_pairingrecord: dict, directory: Path | None=None -&gt; None</code></td><td><p>A new pairing, first or forced over another: it starts from the device's files alone (KEEP_FILES), as an unpair leaves them, so nothing an earlier owner or a hand-set gadget left reaches the new owner.</p>
+<p>The new pairing is written first beside the old one, so a write that fails leaves the old pairing and its files; then the earlier owner's files go, then it takes the old one's place in one step (a step that fails drops both pairings, as an unpair would, rather than leave the old one without its files). Cut short after the files went, the device is still paired to the old owner, with nothing of theirs left; the next pairing or unpair replaces or drops what was written. A running service sees the change (pairing_owner()) and moves to it.</p></td></tr>
+<tr><td>関数</td><td><code>delete_json</code></td><td><code>delete_jsonname: str, directory: Path | None=None -&gt; None</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__commands.html">≪ 前: musegadget.commands</a></span><span><a href="../item/musegadget__device_guide.html">次: musegadget.device_guide ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

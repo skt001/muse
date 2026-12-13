@@ -1,0 +1,4 @@
+name: gadget-reference
+description: Muse Gadget SDK（protocols/ プロトコル文書と linux/ Python 実装、全 280 項目）のリファレンス。BLE コマンド (mgcommands.h)、デバイス自己記述、エラー報告、ビデオ・UI・ミラー、ピクセルアバター、Linux SDK のモジュールとシグネチャを SDK どおりに確認する。
+activation: Muse Gadget のプロトコルや Linux SDK の仕様を確認するとき
+trigger: Muse Gadget のプロトコルや Linux SDK の仕様を確認するとき

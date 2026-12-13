@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 523 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 523</div>
+</header>
+<h1>NES 2.0 Mapper 523 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_523">NES 2.0 Mapper 523</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-14T02:35:38Z（rev 23888）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 523</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 523 is used for the 晶科泰 (Jncota) re-release of the game 封神榜: 伏魔三太子 (Fēngshénbǎng: Fúmó Sān Tàizǐ), originally released by C&amp;E on <a href="../item/mapper__ines-mapper-246.html" title="INES Mapper 246">INES Mapper 246</a>. It is basically identical to the <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">Waixing FS005</a> board, except that ...
+</p>
+<ul><li>Mirroring is hard-wired (to Horizontal in Fēngshénbǎng's case),</li>
+<li>CHR-ROM A10 is directly connected to PPU A10,</li>
+<li>CHR-ROM A11-A18 are connected to the MMC3 clone's CHR A10-A17 outputs,</li>
+<li>the MMC3 clone's PPU A10 input is connected to Ground.</li></ul>
+<p>With the MMC3 clone set to <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">Extended MMC3 Mode</a>, the bank registers at $8000 therefore change from their normal to the following meanings:
+</p>
+<pre>$0: Select 2 KiB CHR bank at PPU $0000-$07FF (or $1000-$17FF)
+$1: Select 2 KiB CHR bank at PPU $0800-$0FFF (or $1800-$1FFF)
+$2: Select 2 KiB CHR bank at PPU $1000-$17FF (or $0000-$07FF)
+$3: No function
+$4: Select 2 KiB CHR bank at PPU $1800-$1FFF (or $0800-$0FFF)
+$5: No function
+$6: Select 8 KiB PRG ROM bank at $8000-$9FFF (or $C000-$DFFF)
+$7: Select 8 KiB PRG ROM bank at $A000-$BFFF
+$8: Select 8 KiB PRG ROM bank at $C000-$DFFF (or $8000-$9FFF)
+$9: Select 8 KiB PRG ROM bank at $E000-$FFFF
+$A: No function
+$B: No function
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_Also">See Also</h2></div>
+<ul><li>The licensed mapper <a href="../item/mapper__ines-mapper-076.html" title="INES Mapper 076">iNES Mapper 076</a> addresses larger CHR-ROM in a similar way by rewiring the mapper IC to address 2KiB CHR bank.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-246.html">INES Mapper 246</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/mapper__ines-mapper-076.html">INES Mapper 076</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-522.html">≪ 前: NES 2.0 Mapper 522</a></span><span><a href="../item/mapper__nes-2-0-mapper-524.html">次: NES 2.0 Mapper 524 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

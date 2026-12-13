@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/fileformat.html">ファイル形式</a> ／ INES</div>
+</header>
+<h1>INES <span class="tag">[ファイル形式]</span></h1>
+<div class="meta"><strong>分類:</strong> ファイル形式<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES">INES</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-27T02:04:12Z（rev 23194）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:File_formats">Category:File formats</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES</div>
+<h2>説明</h2>
+<p>The <b>.NES file format</b> (file name suffix <code>.nes</code>) is the de facto standard for distribution of NES binary programs, with use even in licensed emulators such as commercialized PocketNES and Wii Virtual Console. It is often called the <b>iNES format</b>, as it was created by Marat Fayzullin for an emulator called iNES. The format was later extended with <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> to fix many of its shortcomings.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="iNES_emulator">iNES emulator</h2></div>
+<p><b>iNES</b> was an early <a href="https://www.nesdev.org/wiki/NES_emulator" class="mw-redirect" title="NES emulator">NES emulator</a> developed by Marat Fayzullin. Its most lasting contribution to the NES scene was its popularization of the iNES ROM file format and mapper numbering system.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Name_of_file_format">Name of file format</h2></div>
+<p>This file format is commonly referred to as the iNES file format/iNES header format. The file extension is <code>.nes</code>, so it is sometimes referred to as the <i>.nes file format</i>, and files in it as <i>.nes files</i>. Now that the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> file format exists, which uses the same <code>.nes</code> extension, a <i>.nes file</i>/the <i>.nes file format</i> could mean the iNES file format or NES 2.0 format, so the full format names should be used where the differences in the formats are relevant, like specifications or format support.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="iNES_file_format">iNES file format</h2></div>
+<p>An iNES file consists of the following sections, in order:
+</p>
+<ol><li>Header (16 bytes)</li>
+<li>Trainer, if present (0 or 512 bytes)</li>
+<li>PRG <a href="../item/misc__rom.html" title="ROM">ROM</a> data (16384 * <i>x</i> bytes)</li>
+<li>CHR ROM data, if present (8192 * <i>y</i> bytes)</li>
+<li>PlayChoice INST-ROM, if present (0 or 8192 bytes)</li>
+<li>PlayChoice PROM, if present (16 bytes Data, 16 bytes CounterOut) (this is often missing; see <a href="../item/fileformat__pc10-rom-images.html" title="PC10 ROM-Images">PC10 ROM-Images</a> for details)</li></ol>
+<p>Some ROM-Images additionally contain a 128-byte (or sometimes 127-byte) title at the end of the file.
+</p><p>The format of the header is as follows:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Bytes</th>
+<th>Description
+</th></tr>
+<tr>
+<td>0-3</td>
+<td>Constant $4E $45 $53 $1A (ASCII "NES" followed by MS-DOS end-of-file)
+</td></tr>
+<tr>
+<td>4</td>
+<td>Size of PRG ROM in 16 KB units
+</td></tr>
+<tr>
+<td>5</td>
+<td>Size of CHR ROM in 8 KB units (value 0 means the board uses CHR RAM)
+</td></tr>
+<tr>
+<td>6</td>
+<td><a href="#Flags_6">Flags 6</a> – Mapper, mirroring, battery, trainer
+</td></tr>
+<tr>
+<td>7</td>
+<td><a href="#Flags_7">Flags 7</a> – Mapper, VS/Playchoice, <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a>
+</td></tr>
+<tr>
+<td>8</td>
+<td><a href="#Flags_8">Flags 8</a> – PRG-RAM size (rarely used extension)
+</td></tr>
+<tr>
+<td>9</td>
+<td><a href="#Flags_9">Flags 9</a> – TV system (rarely used extension)
+</td></tr>
+<tr>
+<td>10</td>
+<td><a href="#Flags_10">Flags 10</a> – TV system, PRG-RAM presence (unofficial, rarely used extension)
+</td></tr>
+<tr>
+<td>11-15</td>
+<td>Unused padding (should be filled with zero, but some rippers put their name across bytes 7-15)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Flags_6">Flags 6</h3></div>
+<pre>76543210
+||||||||
+|||||||+- Nametable arrangement: 0: vertical arrangement ("horizontal mirrored") (CIRAM A10 = PPU A11)
+|||||||                          1: horizontal arrangement ("vertically mirrored") (CIRAM A10 = PPU A10)
+||||||+-- 1: Cartridge contains battery-backed PRG RAM ($6000-7FFF) or other persistent memory
+|||||+--- 1: 512-byte trainer at $7000-$71FF (stored before PRG data)
+||||+---- 1: Alternative nametable layout
+++++----- Lower nybble of <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> number
+</pre>
+<p>In the iNES format, cartridge boards are divided into classes called "<a href="../item/mapper__mapper.html" title="Mapper">mappers</a>" based on similar board hardware and behavior, and each mapper has an 8-bit number (or 12-bit in <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a>). The low 4 bits of this mapper are given here in bits 7-4 of this field.
+</p><p>The presence of persistent saved memory is given by bit 1. This usually takes the form of battery-backed PRG-RAM at $6000, but there are some mapper-specific exceptions:
+</p>
+<ul><li><a href="../item/mapper__unrom-512.html" title="UNROM 512">UNROM 512</a> and <a href="../item/mapper__gtrom.html" title="GTROM">GTROM</a> use flash memory to store their game state by rewriting the PRG-ROM area.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="Nametable_Arrangement">Nametable Arrangement</h4></div>
+<p>See: <a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable Mirroring</a>
+</p><p>For mappers with hard-wired nametable layout, connecting CIRAM A10 to PPU A10 or A11 for a vertical or horizontal arrangement is specified by bit 0.
+</p><p>The exact meaning of the "Alternative nametable layout" bit varies by the mapper, with both current and historical (deprecated) uses of this bit.
+Some mappers have a <a href="../item/ppu__mirroring.html" title="Mirroring">4-screen</a> variation of the board, which is specified with bit 3:
+</p>
+<ul><li><a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> for <i>Rad Racer 2</i></li>
+<li><a href="../item/mapper__ines-mapper-206.html" title="INES Mapper 206">Mapper 206</a> for <i>Gauntlet</i></li></ul>
+<p>Others use both nametable layout bits together:
+</p>
+<ul><li><a href="../item/mapper__unrom-512.html" title="UNROM 512">UNROM 512</a> uses <code>%....1..0</code> to indicate a 1-screen board, and <code>%....1..1</code> to indicate a 4-screen board.</li>
+<li><a href="../item/mapper__ines-mapper-218.html" title="INES Mapper 218">Mapper 218</a> (<i>Magic Floor</i>) has 4 unusual CIRAM configurations corresponding to each of the possible values.</li></ul>
+<p>Several mappers have some form of 4-screen as their only option. ROMs might be found with bit 3 set to redundantly indicate this:
+</p>
+<ul><li><i><a href="../item/mapper__ines-mapper-077.html" title="INES Mapper 077">Napoleon Senki</a></i></li>
+<li><a href="../item/hardware__vs-system.html" title="Vs. System">Vs. System</a></li>
+<li><a href="../item/mapper__gtrom.html" title="GTROM">GTROM</a></li></ul>
+<p>Historically a number of other ROM images have used it:
+</p>
+<ul><li><a href="../item/mapper__ines-mapper-078.html" title="INES Mapper 078">Mapper 78</a>. "Alternative" is H/V. "Normal" is 1scA/1scB. NES2.0 submappers were allocated for both.</li>
+<li><a href="../item/mapper__ines-mapper-070.html" title="INES Mapper 070">Mapper 70</a>. "Alternative" was 1scA/1scB. "Normal" was hard-wired. "Alternative" was relocated to <a href="../item/mapper__ines-mapper-152.html" title="INES Mapper 152">Mapper 152</a>.</li></ul>
+<p>Ambiguity:
+</p>
+<ul><li>Many mappers (<a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>, <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>, …) have mapper-controlled nametable mirroring. These will ignore bit 0.</li>
+<li>Mappers that share 4-screen nametable RAM with CHR-RAM may interact with the <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> CHR-RAM in byte 11.</li>
+<li>Historical belief that bit 3 always meant 4-screen nametables results in many emulators poorly supporting this, with various bad side effects if the game then tries to write the mirroring control register.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="Trainer">Trainer</h4></div>
+<p>The trainer usually contains mapper register translation and CHR-RAM caching code for
+</p>
+<ul><li>early RAM cartridges that could not mimic mapper ASICs and only had 32 KiB of CHR-RAM;</li>
+<li>Nesticle, an old but influential NES emulator for DOS.</li></ul>
+<p>It is not used on unmodified dumps of original ROM cartridges.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Flags_7">Flags 7</h3></div>
+<pre>76543210
+||||||||
+|||||||+- VS Unisystem
+||||||+-- PlayChoice-10 (8 KB of Hint Screen data stored after CHR data)
+||||++--- If equal to 2, flags 8-15 are in NES 2.0 format
+++++----- Upper nybble of <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> number
+</pre>
+<p>The PlayChoice-10 bit is not part of the official specification, and most emulators simply ignore the extra 8 KB of data.
+PlayChoice games are designed to look good with the 2C03 RGB PPU, which handles color emphasis differently from a standard <a href="../item/ppu__ppu.html" class="mw-redirect" title="NES PPU">NES PPU</a>.
+</p><p>Vs. games have a coin slot and different palettes.
+The detection of which palette a particular game uses is left unspecified.
+</p><p><a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> is a more recent extension to the format that allows more flexibility in ROM and RAM size, among other things.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Flags_8">Flags 8</h3></div>
+<pre>76543210
+||||||||
+++++++++- PRG RAM size
+</pre>
+<p>Size of PRG RAM in 8 KB units (Value 0 infers 8 KB for compatibility; see <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">PRG RAM circuit</a>)
+</p><p>This was a later extension to the iNES format and not widely used. <a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a> is recommended for specifying PRG RAM size instead.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Flags_9">Flags 9</h3></div>
+<pre>76543210
+||||||||
+|||||||+- TV system (0: NTSC; 1: PAL)
++++++++-- Reserved, set to zero
+</pre>
+<p>Though in the official specification, very few emulators honor this bit as virtually no ROM images in circulation make use of it.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Flags_10">Flags 10</h3></div>
+<pre>76543210
+  ||  ||
+  ||  ++- TV system (0: NTSC; 2: PAL; 1/3: dual compatible)
+  |+----- PRG RAM ($6000-$7FFF) (0: present; 1: not present)
+  +------ 0: Board has no <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>; 1: Board has bus conflicts
+</pre>
+<p>This byte is <b>not</b> part of the official specification, and relatively few emulators honor it.
+</p><p>The PRG RAM Size value (stored in byte 8) was recently added to the official specification; as such, virtually no ROM images in circulation make use of it.
+</p><p><br>
+Older versions of the iNES emulator ignored bytes 7-15, and several ROM management tools wrote messages in there. Commonly, these will be filled with "DiskDude!", which results in 64 being added to the mapper number.
+</p><p>A general rule of thumb: if the last 4 bytes are not all zero, and the header is not marked for NES 2.0 format, an emulator should either mask off the upper 4 bits of the mapper number or simply refuse to load the ROM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Variant_comparison">Variant comparison</h3></div>
+<p>Over the years, the header of the .NES file format has changed as new features became needed.
+There are three discernable generations:
+</p>
+<dl><dt>Archaic iNES</dt>
+<dd>Created by Marat Fayzullin and used in very old versions of iNES and in NESticle. ROM image conversion and auditing tools tended to store signature strings at offsets 7-15.</dd>
+<dt>iNES 0.7</dt>
+<dd>Created by Marat Fayzullin when the scene discovered the diversity of NES cartridge hardware. Mapper high nibble is supported in emulators since roughly 2000.</dd>
+<dt>iNES</dt>
+<dd>Later revisions added byte 8 (PRG RAM size) and byte 9 (TV system), though few other emulators supported these fields.</dd>
+<dt><a href="../item/fileformat__nes-2-0.html" title="NES 2.0">NES 2.0</a></dt>
+<dd>Created by kevtris for the FPGA Kevtendo and maintained by the NESdev community to clarify ambiguous cases that previous headers did not clarify. Became widely adopted starting in the 2010s.</dd></dl>
+<table class="wikitable">
+<tbody><tr>
+<th>Thing</th>
+<th>Archaic iNES</th>
+<th>iNES</th>
+<th>NES 2.0
+</th></tr>
+<tr>
+<td>Byte 7</td>
+<td>Unused</td>
+<td>Mapper high nibble, Vs.</td>
+<td>Mapper high nibble, NES 2.0 signature, PlayChoice, Vs.
+</td></tr>
+<tr>
+<td>Byte 8</td>
+<td>Unused</td>
+<td>Total PRG RAM size (linear)</td>
+<td>Mapper highest nibble, mapper variant
+</td></tr>
+<tr>
+<td>Byte 9</td>
+<td>Unused</td>
+<td>TV system</td>
+<td>Upper bits of ROM size
+</td></tr>
+<tr>
+<td>Byte 10</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>PRG RAM size (logarithmic; battery and non-battery)
+</td></tr>
+<tr>
+<td>Byte 11</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>VRAM size (logarithmic; battery and non-battery)
+</td></tr>
+<tr>
+<td>Byte 12</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>TV system
+</td></tr>
+<tr>
+<td>Byte 13</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>Vs. PPU variant
+</td></tr>
+<tr>
+<td>Byte 14</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>Miscellaneous ROMs
+</td></tr>
+<tr>
+<td>Byte 15</td>
+<td>Unused</td>
+<td>Unused</td>
+<td>Default expansion device
+</td></tr>
+<tr>
+<td>Mappers supported</td>
+<td>0-15</td>
+<td>0-255</td>
+<td>0-4095
+</td></tr></tbody></table>
+<p>Recommended detection procedure:
+</p>
+<ol><li>If byte 7 AND $0C = $08, and the size taking into account byte 9 does not exceed the actual size of the ROM image, then NES 2.0.</li>
+<li>If byte 7 AND $0C = $04, archaic iNES.</li>
+<li>If byte 7 AND $0C = $00, and bytes 12-15 are all 0, then iNES.</li>
+<li>Otherwise, iNES 0.7 or archaic iNES.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/mapper__mapper.html" title="Mapper">INES 1.0 Mapper Grid</a></li>
+<li><a href="../item/mapper__list-of-mappers.html" title="List of mappers">List of INES mappers</a></li>
+<li><a href="../item/fileformat__tnes.html" title="TNES">TNES</a> – file format used by 3DS Virtual Console</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://fms.komkon.org/EMUL8/NES.html#LABM">Official iNES file format specification</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/iNES.txt">iNES format by rvu</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/neshdr20.txt">iNES header/format by VmprHntrD</a></li>
+<li><a rel="nofollow" class="external text" href="http://fms.komkon.org/iNES/">iNES emulator</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/fileformat.html">分類ページ: ファイル形式</a></li>
+<li><a href="../item/fileformat__nes-2-0.html">NES 2.0</a></li>
+<li><a href="../item/misc__rom.html">ROM</a></li>
+<li><a href="../item/fileformat__pc10-rom-images.html">PC10 ROM-Images</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__unrom-512.html">UNROM 512</a></li>
+<li><a href="../item/mapper__gtrom.html">GTROM</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-206.html">INES Mapper 206</a></li>
+<li><a href="../item/mapper__ines-mapper-218.html">INES Mapper 218</a></li>
+<li><a href="../item/mapper__ines-mapper-077.html">INES Mapper 077</a></li>
+<li><a href="../item/hardware__vs-system.html">Vs. System</a></li>
+<li><a href="../item/mapper__ines-mapper-078.html">INES Mapper 078</a></li>
+<li><a href="../item/mapper__ines-mapper-070.html">INES Mapper 070</a></li>
+<li><a href="../item/mapper__ines-mapper-152.html">INES Mapper 152</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__list-of-mappers.html">List of mappers</a></li>
+<li><a href="../item/fileformat__tnes.html">TNES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/fileformat__game-doctor-magic-card-fds-format.html">≪ 前: Game Doctor/Magic Card FDS Format</a></span><span><a href="../item/fileformat__nes-2-0.html">次: NES 2.0 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

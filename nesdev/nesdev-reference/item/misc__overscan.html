@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overscan | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Overscan</div>
+</header>
+<h1>Overscan <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Overscan">Overscan</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-19T10:04:27Z（rev 22760）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 3 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Overscan</div>
+<h2>説明</h2>
+<p>In television, <b>overscan</b> occurs when a video monitor draws the picture slightly larger than the screen, with some of the picture hidden by the border.
+Consumer TV monitors are generally configured with some amount of overscan to accommodate component tolerances in CRTs.<a rel="nofollow" class="external autonumber" href="http://www.mastersofcinema.org/reviews/03lookingbeyond.htm">[1]</a><a href="https://en.wikipedia.org/wiki/Overscan" class="extiw" title="wikipedia:Overscan">(Overscan)</a>
+Broadcasting standards generally prescribe a <b>safe area</b>, or part of the picture unlikely to be covered by overscan.
+This often consists of a minimum visible area, the <b>title safe area</b>, and a maximum, called the <b>action safe area</b>.
+For example, the BBC recommends keeping a 5 percent margin inside the screen and putting all important information, such as text, within the center 90 percent of the width and height of the screen.<a rel="nofollow" class="external autonumber" href="http://www.bbc.co.uk/guidelines/dq/pdf/tv/tv_standards_london.pdf">[2]</a>
+</p><p>The NES <a href="../item/ppu__ppu.html" title="PPU">PPU</a> always generates a 256x240 pixel picture.
+But not all of these pixels are visible on an NTSC TV, especially the top and bottom few scanlines.
+Because very few NTSC TVs display much if any of the picture outside the center 256x224 pixels, games can treat this area as an action safe area and arrange their video memory updates to keep glitches caused by nametable <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a> or use of <a href="../item/ppu__ppu-scrolling.html#Y_increment" title="PPU scrolling">"negative" Y scroll</a><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> outside this action safe area.
+In addition, to accommodate TVs with larger overscan, they keep important information 16 pixels inside that, forming a 224x192 pixel title safe area.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="NTSC">NTSC</h2></div>
+<p><a href="https://en.wikipedia.org/wiki/Rec._601" class="extiw" title="wikipedia:Rec. 601">BT.601</a> (formerly CCIR 601) is a standard for digital processing of component video signals, describing a way to sample <a href="../item/misc__ntsc-video.html" title="NTSC video">NTSC video</a> at exactly 13.5 MHz with 720 samples per line.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>
+This includes the active portion of the line, as defined by SMPTE 170M,<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> plus some extra pixels at the sides for <a href="https://en.wikipedia.org/wiki/Nominal_analogue_blanking" class="extiw" title="wikipedia:Nominal analogue blanking">nominal analog blanking</a>, to capture signals slightly before and after the clean aperture in case of a sync shift, allowing the signal to be recentered before broadcast.
+The convention is that the center 704 samples of this represent picture information within the 4:3 frame, for 704x480 non-square pixels.
+(ATSC codified this 704-pixel width by the mid-1990s.<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>)
+Equivalently, one could sample at 135/11 MHz ≈ 12.273 MHz to produce 640x480 square pixels in the "clean aperture".<sup id="cite_ref-lurkertech_5-0" class="reference"><a href="#cite_note-lurkertech-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>
+This means the signal associated with one scanline is 640/(135/11) μs = 704/13.5 μs ≈ 52.148 microseconds long.
+</p><p>The NTSC color subcarrier is defined as 227.5/286 times the 4.5 MHz audio subcarrier, or 39,375,000/11 Hz = 315/88 MHz ≈ 3.5795 MHz.
+The NES master clock is always 6 times the color subcarrier frequency because there are 12 hues on the NES PPU, and the <a href="../item/misc__ntsc-video.html" title="NTSC video">color generator</a> generates hues with a set of ring counters clocked on the rising and falling edges of the master clock.
+So the PPU's pixel rate is 1/4 of the master clock, or 6/4 of the color subcarrier, or 315/88*6/4 ≈ 5.3693 million pixels per second.
+(This pixel rate appears to have originated in the TMS9918 VDP used in the ColecoVision.
+The NTSC Sega Master System VDP and Super NES PPU use this same rate, as does the Sega Genesis VDP in the 256-pixel mode that several multiplatform titles used.)
+</p><p>Multiplying the pixel rate by the scanline length gives 39,375,000*6/4/11*640/(135,000,000/11) = 280 pixels per scanline.
+The PPU puts signal in 256 of these and a border at the left and right sides.
+The color of this border is the same as the backdrop color (usually the value in <a href="../item/ppu__ppu-palettes.html" title="PPU palettes">$3F00</a>).
+This makes the <a href="https://en.wikipedia.org/wiki/pixel_aspect_ratio" class="extiw" title="wikipedia:pixel aspect ratio">pixel aspect ratio</a> on a 4:3 TV to be 240/280*4/3 = exactly 8:7, or about 1.143:1.
+(The other 61 pixels in each 341-pixel scanline period are the horizontal blanking period. Side border is counted in the 4:3 frame; horizontal blanking is not.)
+</p><p>In NTSC video sampled at 13.5 MHz, there are 481.5 non-square pixels from the start of the horizontal sync pulse to the center of the picture.
+This equals 191.5 NES pixels.
+But there are 65 pixels from the start of hsync to the left side of the active picture, or 193 to the center.
+So the NES picture is in theory a pixel and a half to the right of center.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="For_game_developers">For game developers</h3></div>
+<p>For a 280x240 pixel picture, the 90 percent safe area is 252x216 pixels.
+Some CRT TVs have rounded corners; it's a good idea to keep text away from the corners if possible.
+</p><p>This, however, doesn't give developers a free pass to ignore glitches caused by background mirroring.
+Actual TVs show about 224 lines of the signal, hence the commonly reported 256x224 resolution.
+But the vertical position may be slightly off center.
+Emulators and LCD HDTVs tend to use lines 8 to 231, but some TVs have been seen to show lines 12 to 235.
+In fact, even some CRT SDTVs made in the 2000s show more of the bottom than the top; this may be so that tickers on cable news channels aren't cut off.
+</p><p>As seen in <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=5991">an interview with the <i>Zelda</i> team</a>, Nintendo's official <a rel="nofollow" class="external text" href="https://www.nintendo.com/en-gb/News/2016/December/Take-a-look-behind-the-scenes-with-design-documents-from-The-Legend-of-Zelda--1169414.html">background planning sheets</a> had a conservative 224x192 pixel <a href="https://en.wikipedia.org/wiki/Safe_area#Title_safe_area" class="extiw" title="wikipedia:Safe area">title safe area</a>, covering 80% of the width and height of the overall picture.
+It reserved 24 lines at the top and bottom and 16 pixels at the left and right as potential overscan.
+</p><p>Later in the NES's commercial life, as TVs became manufactured to tighter tolerances, some developers expected more of the picture to be visible.
+The scaled mode of PocketNES, an NES emulator for Game Boy Advance, hides 8 pixels of overscan on the left and right, 16 on the top, and 11 on the bottom.
+This happens to match the "bad case" of how TVs from the 1980s and later were calibrated.
+If all your graphics are visible in PocketNES, they should be visible on TVs made since the 1980s.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Safe_areas.png">File:Safe areas.png</a>] Diagram of action, post-1985, and title safe areas within the 4:3 frame. (Transcript behind link)</p>
+<p>You can preview a game's overscan compliance by pasting a border template image over a screenshot from an emulator.
+</p>
+<ul class="gallery mw-gallery-traditional">
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Border_template_for_action%2C_post-1985%2C_and_title_safe_areas">File:Border template for action, post-1985, and title safe areas</a>]</p></span></div>
+			<div class="gallerytext">Border template for action, post-1985, and title safe areas</div>
+		</li>
+		<li class="gallerybox" style="width: 155px">
+			<div class="thumb" style="width: 150px; height: 150px;"><span typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Matt_Hughson%27s_CRT_TV_displaying_the_safe_areas_pattern">File:Matt Hughson's CRT TV displaying the safe areas pattern</a>]</p></span></div>
+			<div class="gallerytext">Matt Hughson's CRT TV displaying the safe areas pattern</div>
+		</li>
+</ul>
+<p>Since 2007, most new TVs have been 16:9.
+To prepare your game for zoomed-in mode, assume a 160-line safe area surrounded by an overscan of 40 lines on the top and bottom.
+This is close to the unscaled mode of PocketNES without sprite following.
+Side borders are more likely to be visible on 16:9 sets.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="For_emulator_developers">For emulator developers</h3></div>
+<p>There are two ways to emulate the pixel aspect ratio of the NES: scale before padding and pad before scaling.
+The NES PPU hardware performs the padding first, adding 24 pixels of border to form a 280x240 pixel picture that can be resized to 320x240, 640x480, or 960x720 square pixels, or to 352x240 or 704x480 if your SDTV output circuit produces non-square pixels at 13.5 MHz (Rec. 601/DVD dot clock, 132/35*colorburst) or 13.423 MHz (PlayStation dot clock, 15/4*colorburst).
+But as a slight optimization, you can scale first (256 * 8/7 = 292) and then pad: stretch the 256x240 pixels to 292x240, 584x480, 876x720, or 1168x960 square pixels or 320x240 or 640x480 non-square pixels.
+Or when enlarging 4.5x to fit a 1080p screen, output 256*(1080/240)*(8/7) = 1316 pixels.
+Then you can emulate the overscan by drawing a TV bezel on top of the edges of the emulated picture.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Statistics">Statistics</h3></div>
+<p>Here are some numbers of overscan lines from actual TVs, determined using a homebrew paint program on an NTSC NES + <a href="../item/misc__powerpak.html" title="PowerPak">PowerPak</a>.
+Ranges denote fewer hidden lines at top and bottom center (x = 120-135) than at the corners (x = 16-31 and 223-239) due to CRT curvature.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>TV</th>
+<th>Description</th>
+<th>Mode</th>
+<th>Top lines</th>
+<th>Bottom lines
+</th></tr>
+<tr>
+<td>Vizio VX32L</td>
+<td>LCD HDTV</td>
+<td>Normal</td>
+<td>8</td>
+<td>6
+</td></tr>
+<tr>
+<td>Vizio VX32L</td>
+<td>LCD HDTV</td>
+<td>Zoom</td>
+<td>36</td>
+<td>35
+</td></tr>
+<tr>
+<td>Magnavox MS2530 C225</td>
+<td>CRT SDTV</td>
+<td></td>
+<td>12-14</td>
+<td>8-10
+</td></tr>
+<tr>
+<td>Sylvania 6420FF</td>
+<td>CRT SDTV</td>
+<td></td>
+<td>13-15</td>
+<td>8-11
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="PAL">PAL</h2></div>
+<p>When sampled at 14.75 MHz (768x576) or 7.375 MHz (384x288), PAL video has square pixels.
+The width of a scanline is 768 pixels, or 768/14750000 seconds, or 52.068 microseconds.<sup id="cite_ref-lurkertech_5-1" class="reference"><a href="#cite_note-lurkertech-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>
+</p><p>The PAL color subcarrier is defined as 4,433,618.75 Hz. The PAL NES master clock is six times that, and the PPU generates one pixel for every 5 master clock cycles, or 5320342.5 Hz.  This makes the width of a scanline 5320342.5*768/14750000 = 277 pixels, and the pixel aspect ratio 7375000/5320342.5 = (59*125000)/(165*64489/2) ≈ 1.3862:1.  This fraction doesn't simplify nearly as nicely as NTSC because of the large prime factor 64489,<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup> but 7:5 (1% too wide) and 18:13 (0.11% too narrow) are close.
+</p><p>The width of the picture is nearly the same as on NTSC, so we need not reconsider horizontal placement.
+The border is always black, and it extends into the leftmost and rightmost 2 pixels<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup>
+and the top scanline, the one that never shows sprites.<sup id="cite_ref-8" class="reference"><a href="#cite_note-8"><span class="cite-bracket">[</span>8<span class="cite-bracket">]</span></a></sup>
+However, the total picture is 288 lines tall, making the safe area roughly 260 lines tall.
+This means every TV shows blank bars at the top and bottom of the 240-line active area that the NES generates.
+So for a PAL-only title, the developer need not concern himself with TVs cutting off the status bar, but minimizing artifacts caused by nametable mirroring and sprite pop-on at the top becomes paramount.
+Both the PAL NES and PAL famiclones (such as Dendy) behave this way.<sup id="cite_ref-9" class="reference"><a href="#cite_note-9"><span class="cite-bracket">[</span>9<span class="cite-bracket">]</span></a></sup>
+</p><p>Emulator developers can simulate this system's pixel aspect ratio by stretching the picture to a multiple of 355×240, such as 1065×720 or 1420×960.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">Konami's <i>Teenage Mutant Ninja Turtles</i> title screen and horizontal scrolling segments use negative Y.</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.601-7-201103-I!!PDF-E.pdf">Recommendation BT.601</a> Accessed 2022-05-14.</span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://www.itu.int/rec/R-REC-BT.1700-0-200502-I/en">SMPTE-170M and BT.1700</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://prdatsc.wpenginepowered.com/wp-content/uploads/2021/04/a_53-Part-1-6-2007.pdf">ATSC spec</a></span>
+</li>
+<li id="cite_note-lurkertech-5"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-lurkertech_5-0">5.0</a></sup> <sup><a href="#cite_ref-lurkertech_5-1">5.1</a></sup></span> <span class="reference-text">Chris Pirazzi. "<a rel="nofollow" class="external text" href="http://lurkertech.com/lg/video-systems/">Programmer's Guide to Video Systems</a>". <i>Lurkertech</i>. Accessed 2015-11-17.</span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text">"<a rel="nofollow" class="external text" href="https://www.sciencedirect.com/topics/computer-science/colour-subcarrier">Colour Subcarrier - an overview</a>". From Charles Poynton, ed. <i>Digital Video and HD: Algorithms and Interfaces</i> (2nd ed.) Morgan Kaufmann, 2012.</span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text">BBS topic: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?f=2&amp;t=6132">Looking for PAL display that displays ALL pixels</a></span>
+</li>
+<li id="cite_note-8"><span class="mw-cite-backlink"><a href="#cite_ref-8">↑</a></span> <span class="reference-text">BBS topic: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=159304#p159304">240p test suite</a></span>
+</li>
+<li id="cite_note-9"><span class="mw-cite-backlink"><a href="#cite_ref-9">↑</a></span> <span class="reference-text">BBS topic: <a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=173764#p173764">240p test suite</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-scrolling.html">PPU scrolling</a></li>
+<li><a href="../item/misc__ntsc-video.html">NTSC video</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/misc__powerpak.html">PowerPak</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__orbit-ooze.html">≪ 前: Orbit Ooze</a></span><span><a href="../item/misc__oversize.html">次: Oversize ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

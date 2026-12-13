@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.tls | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.tls</div>
+</header>
+<h1>musegadget.tls <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/tls.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.tls</div>
+<h2>説明</h2>
+<p>TLS client context: the system trust store, checked before use.</p>
+<p>Every HTTPS and WSS connection uses this one context. It is OpenSSL's default trust, so the distro's own trust and reject settings apply, and so do its ca-certificates updates. While the store still holds any of <code>COMPROMISED_ROOTS</code>, musegadget refuses to connect at all; for <code>RETIRED_ROOTS</code> it only warns.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>log</code></td><td><code>log = logging.getLogger(__name__)</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>COMPROMISED_ROOTS</code></td><td><code>COMPROMISED_ROOTS = (('emSign ECC Root CA - G3', '86a1ecba089c4a8d3bbe2734c612ba341d813e043cf9e8a862cd5c57a36bbe6b', '8d417db2dd8bf5e3084d1e3f196d583849d81bdd4c00c70b9d39369e96b...</code></td><td><p>(name, certificate SHA-256, SubjectPublicKeyInfo SHA-256). The key hash also catches any reissue of the same root.</p>
+<p>Compromised: the private keys of eMudhra intermediates under emSign ECC Root CA - G3 became public (Mozilla Bug 2083449), and Comodo AAA Services root cross-signed those intermediates. musegadget won't connect while the system trust store still trusts either.</p></td></tr>
+<tr><td>定数</td><td><code>RETIRED_ROOTS</code></td><td><code>RETIRED_ROOTS = (('emSign Root CA - C1', '125609aa301da0a249b97a8239cb6a34216f44dcac9f3954b14292f2e8c8608f', 'b7408b4d2be0238ba37004dd34e276c6019bd2f24c9db7d4980f5f6c359a4bc...</code></td><td><p>Retired: Mozilla removed these at eMudhra's request, as part of eMudhra's plan to retire its dual-purpose roots (Mozilla Bugs 2018979 and 2083709), not because of a key compromise. Some distros' ca-certificates packages still ship them, so musegadget only warns while the store trusts them.</p></td></tr>
+<tr><td>定数</td><td><code>DISTRUSTED_ROOTS</code></td><td><code>DISTRUSTED_ROOTS = COMPROMISED_ROOTS + RETIRED_ROOTS</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>関数</td><td><code>distrusted_name</code></td><td><code>distrusted_nameder: bytes -&gt; str | None</code></td><td><p>The name of the distrusted root that <code>der</code> is, or None.</p></td></tr>
+<tr><td>定数</td><td><code>FIX</code></td><td><code>FIX = 'update your ca-certificates package or stop trusting the root, as "Root CAs" in the musegadget README describes, then restart musegadget'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>RETIRED_FIX</code></td><td><code>RETIRED_FIX = 'to stop trusting a retired root, deselect it in the system trust store (see "Root CAs" in the musegadget README)'</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>TrustStoreError</code></td><td><code>class TrustStoreError(Exception)</code></td><td><p>The system trust store can't be read or still holds a compromised root.</p></td></tr>
+<tr><td>関数</td><td><code>check_trust_store</code></td><td><code>check_trust_store -&gt; list[str] | None</code></td><td><p>Names of the distrusted roots in the system trust store, or None if it can't be read.</p>
+<p>Reads what OpenSSL uses by default: the CA file and the hash-named files of the CA directory (<code>SSL_CERT_FILE</code> and <code>SSL_CERT_DIR</code> override them; <code>SSL_CERT_DIR</code> may list several, separated as in <code>PATH</code>). Other files there, such as a distro's bundle with its own trust settings, are never looked up by OpenSSL, so they aren't read. A root counts if it's there at all, whatever trust settings it carries. A CA file, CA directory or hash-named file that exists but can't be read makes the whole store unreadable, since OpenSSL might still read what this can't, and so does a store URI in <code>SSL_CERT_DIR</code> or <code>SSL_CERT_URI</code>.</p></td></tr>
+<tr><td>関数</td><td><code>trust_store_problem</code></td><td><code>trust_store_problem -&gt; str | None</code></td><td><p>Why the system trust store isn't safe to use, or None if it is.</p>
+<p>Only an unreadable store or a compromised root is a problem; see <code>trust_store_warning()</code> for retired roots.</p></td></tr>
+<tr><td>関数</td><td><code>trust_store_warning</code></td><td><code>trust_store_warning -&gt; str | None</code></td><td><p>The retired roots the system trust store still trusts, as a sentence, or None.</p></td></tr>
+<tr><td>関数</td><td><code>client_context</code></td><td><code>client_context -&gt; ssl.SSLContext</code></td><td><p>The shared client context for every HTTPS and WSS connection: the system trust store.</p>
+<p>Raises <code>TrustStoreError</code> instead while <code>trust_store_problem()</code> finds one. Logs a warning, once, while <code>trust_store_warning()</code> finds a retired root.</p></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__terminal_chat_ui.html">≪ 前: musegadget.terminal_chat_ui</a></span><span><a href="../item/musegadget__video_call.html">次: musegadget.video_call ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

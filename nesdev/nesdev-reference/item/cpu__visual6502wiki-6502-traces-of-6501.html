@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502 traces of 6501 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502 traces of 6501</div>
+</header>
+<h1>Visual6502wiki/6502 traces of 6501 <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502_traces_of_6501">Visual6502wiki/6502 traces of 6501</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-01-03T16:37:34Z（rev 22342）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pages_with_broken_file_links">Category:Pages with broken file links</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502 traces of 6501</div>
+<h2>説明</h2>
+<p>The 6501 was the original product from MOS Technology (who, as a team, had recently left Motorola where they worked on the 6800.) It was pin-compatible but not code-compatible, and was withdrawn in a deal which left MOS free to sell the 6502 (even though it has many resemblances to the 6800)
+</p><p>There are several places on the NMOS 6502 where the layout shows the history: it is a modified 6501 and not an independent design.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Pinout_differences">Pinout differences</h2></div>
+<p>As a quick piece of background: the 6501 was pinout compatible with 6800 - it could use the same socket. But the pins were not identical - 6501 and 6502 cannot tristate the address pins so 6501 was not compatible with a 6800 socket in a system using DMA.
+</p>
+<ul><li>Pin 2: /Halt on 6800, +RDY on 6501 and 6502.  Compatible if not used.</li>
+<li>Pin 5: VMA (output) on 6800, tied high internally on 6501 (all addresses valid)</li>
+<li>Pin 39: TSC on 6800, no connect on 6501 and 6502. Needed for DMA.</li></ul>
+<p>Between the 6501 and 6502 there were pinout changes and bondout changes - some of the chip's pads were bonded to different pins of the package. Of course there were also chip layout changes - but we suspect there were not many. On the 6502, we have:
+</p>
+<ul><li>Pin 3 is phi1 (output) instead of phi1 (input).</li>
+<li>Pin 7 is sync instead of BA output.</li>
+<li>Pin 36 is no connect instead of DBE input.</li>
+<li>Pin 38 is SO instead of no connect</li>
+<li>Pin 39 is phi2 (output) instead of no connect.</li></ul>
+<p>However, there were pad changes - pads on the chip are bonded to posts on the inside of the package and so connect to pins on the outside of the package.  Pad assignments can change without pinout assignments if the changes are not too great, and the bond wire rules allow it.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sync_and_BA">Sync and BA</h2></div>
+<p>On the <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=sync,862&amp;panx=84.5&amp;pany=212.8&amp;zoom=10.4">left hand edge</a> of 6502, the Sync pad (pin 7) is driven by the on-chip signal 862. This signal is routed in parallel with itself a short distance, and has a poly structure which connects the two parts and has an unused landing pad where it crosses the on-chip <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=198&amp;panx=374.5&amp;pany=205.0&amp;zoom=10.0">pipeline stall signal notRdy0</a>.  With one via removed and another added, pin 7 would act as BA (Bus Available) in a 6800-style system.
+</p><p>The JSSim view of this area:
+<span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=Rdy-sync-no-via-6502d-jssim.png" class="new" title="File:Rdy-sync-no-via-6502d-jssim.png"><span class="mw-file-element mw-broken-media">File:Rdy-sync-no-via-6502d-jssim.png</span></a></span>
+</p><p>This area on the Rockwell R6502:
+<span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=Rdy-sync-no-via-R6502-balazs.png" class="new" title="File:Rdy-sync-no-via-R6502-balazs.png"><span class="mw-file-element mw-broken-media">File:Rdy-sync-no-via-R6502-balazs.png</span></a></span>
+</p><p>This area on the 2A03:
+<span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=Rdy-sync-no-via-2A03.png" class="new" title="File:Rdy-sync-no-via-2A03.png"><span class="mw-file-element mw-broken-media">File:Rdy-sync-no-via-2A03.png</span></a></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pad_assignment_changes">Pad assignment changes</h2></div>
+<p>At top left of the 6502 die, you'll see two pads, the lower of which has <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=rw&amp;panx=527.4&amp;pany=44.0&amp;zoom=7.2">odd metal routing</a> next to it.
+</p><p>This is because these two pads are DB0 and RnW, bonded to pins 33 and 34 on 6502. On the 6501, these pads would have been routed - using the odd extra metal - to DB1 and DB0 and bonded to pins 32 and 33.
+</p><p>(We don't know what on 6501 occupied the space where 6502 has <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=db1&amp;panx=542.9&amp;pany=373.3&amp;zoom=7.0">pad DB1</a>)
+</p><p>The RnW function would use the next pad around (anticlockwise), so the DBE input would use the next one around. That pushes the clk0 input over to the SO pad - and 6501 doesn't have an SO input, so that's everything.  The <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=rw&amp;panx=506.0&amp;pany=60.0&amp;zoom=5.0">drive transistors for RnW</a> are already better placed for this original arrangement, and there's <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=358,so&amp;panx=397.2&amp;pany=51.8&amp;zoom=5.8">room for the metal connection</a> of the clk0 input.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Data_Bus_Enable">Data Bus Enable</h2></div>
+<p>The 6502 doesn't have the DBE input found as pin 36 on 6501/6800. But the signal exists on the chip - it's tied to cclk, which is the chip-internal version of phi2. (This is why the 6502 tristates the data bus for approximately the first half of each clock cycle)
+</p><p><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=cclk&amp;panx=499&amp;pany=47&amp;zoom=16">Here's the location of the via</a> which ties the two signals together.
+</p><p><a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=cclk&amp;panx=508.1&amp;pany=168.7&amp;zoom=10.4">Here's a picture showing the two signals running in parallel</a>, even though they are on 6502 the same signal. See how they even interleave. This would represent a waste of space and effort if it the 6502 was an original design, but it's a minimal change to the 6501.
+</p><p>Here's a location where the Rockwell version of the chip has an extra short, compared to the MOS 6502D (and also showing that Nintendo's 2A03 has the MOS version of the layout)
+<span class="mw-default-size" typeof="mw:Error mw:File"><a href="https://www.nesdev.org/w/index.php?title=Special:Upload&amp;wpDestFile=Compare-r6502-balazs-2a03-dbe-short.png" class="new" title="File:Compare-r6502-balazs-2a03-dbe-short.png"><span class="mw-file-element mw-broken-media">File:Compare-r6502-balazs-2a03-dbe-short.png</span></a></span>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Resources">Resources</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://users.telenet.be/kim1-6502/6502/hwman.html#121">KIM-1 Hardware Manual</a> showing pinouts of 6800 and 6501 (on erik.vdbroeck's site)</li>
+<li><a rel="nofollow" class="external text" href="http://www.swtpc.com/mholley/BYTE/Nov1975/Son_Of_Motorola.pdf">Byte article</a> November 1975 anticipating the $20 pinout-compatible 6501 (article written in August - 6501 expected in September.) (on Michael Holley's site)</li>
+<li><a rel="nofollow" class="external text" href="http://www.commodore.ca/history/company/mos/mos_technology.htm">MOS Technology history</a> mentioning $200k settlement with Motorola</li>
+<li><a rel="nofollow" class="external text" href="http://en.wikipedia.org/wiki/MOS_Technology">MOS Technology</a> article on wikipedia</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-increment-pc-control.html">≪ 前: Visual6502wiki/6502 increment PC control</a></span><span><a href="../item/cpu__visual6502wiki-6502decimalmode.html">次: Visual6502wiki/6502DecimalMode ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

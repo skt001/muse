@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES-EVENT | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES-EVENT</div>
+</header>
+<h1>NES-EVENT <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES-EVENT">NES-EVENT</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-01-07T08:56:59Z（rev 23388）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES-EVENT</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>NES-EVENT</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>Nintendo
+</td></tr>
+<tr>
+<td><b>Games</b>
+</td>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=105">1 in NesCartDB</a>
+</td></tr>
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>NES-EVENT
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>256K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>16K + 16K fixed or 32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>None
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>8K RAM
+<p><br>
+</p>
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>H, V, or 1, switchable
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__nes-event.html" class="mw-redirect" title="INES Mapper 105">105</a>
+</td></tr></tbody></table>
+</div>
+<div class="infobox">
+<div style="text-align: center"><b>NESCartDB</b></div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><a rel="nofollow" class="external text" href="https://nescartdb.com/search/advanced?ines=105">iNES 105</a>
+</td></tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+</div>
+<p><br>
+<b>NES-EVENT</b> is the <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a>-based board used for <i>Nintendo World Championships</i>, a multicart including timed versions of <i>Super Mario Bros.</i>, <i>Rad Racer</i>, and <i>Tetris</i>.
+Like <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SUROM">SUROM</a> and <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SXROM">SXROM</a>, it repurposes the MMC1 CHR address bits, and MMC1 wired this way is <a href="../item/mapper__nes-event.html" class="mw-redirect" title="INES Mapper 105">mapper 105</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Parts">Parts</h2></div>
+<ul><li>256K of PRG ROM as two 27C010 UV EPROMs</li>
+<li>8K of CHR RAM</li>
+<li>8K of PRG RAM</li>
+<li>Several 4000-series and 7400-series discrete ICs</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Register">Register</h2></div>
+<p>MMC1 register $A000 is mapped like this:
+</p>
+<pre>43210
+|||||
+||||+- Not used (ordinarily selects bottom or top half of CHR RAM)
+|+++-- 0-3: Select 32 KiB bank in $8000-$FFFF from lower 128KB ROM
+|      4-7: Normal MMC1 behavior from upper 128KB ROM
++----- 0: Run timer
+       1: Reset timer
+</pre>
+<p>The first 32 KiB is hardwired until the timer is started (write 0 then 1 to bit 4) for the first time.
+</p><p>The other ICs implement a 30-bit up counter clocked by M2 that fires an IRQ when it reaches a high enough value. DIP switches set bits 28-25 of the counter's initial value. This results in a range of roughly 5 to 10 minutes on an NTSC console.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Disch_Notes">Disch Notes</h2></div>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 105          =
+ ========================
+ 
+ aka
+ --------------------------
+ <a class="mw-selflink selflink">NES-EVENT</a>
+ 
+ 
+ Example Game:
+ --------------------------
+ Nintendo World Championships 1990
+ 
+ 
+ Notes:
+ ---------------------------
+ This mapper is an <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> with crazy wiring and a huge 30-bit CPU cycle driven IRQ counter.  Registers are all
+ internal and not directly accessable -- and the latch must be written to 1 bit at a time -- just like on a
+ normal MMC1.  For details on how regs are written to, see <a href="../item/mapper__mmc1.html" class="mw-redirect" title="INES Mapper 001">mapper 001</a>.
+ 
+ This mapper has 8k CHR-RAM, and it is not swappable.
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ Note that like a normal MMC1, registers are internal and not accessed directly.
+ 
+ 
+   $8000-9FFF:   [.... PSMM]  Same as MMC1 (but CHR mode bit isn't used)
+ 
+   $A000-BFFF:   [...I OAA.]
+        I = IRQ control / initialization toggle
+        O = PRG Mode/Chip select
+        A = PRG Reg 'A'
+ 
+   $C000-DFFF:   [.... ....]  Unused
+ 
+   $E000-FFFF:   [...W BBBB]
+        W = WRAM disable (same as MMC1)
+        B = PRG Reg 'B'
+ 
+ 
+ 
+ Powerup / Reset / Initialization:
+ ---------------------------
+ 
+   On powerup and reset, the first 32k of PRG (from the first PRG chip) is selected at $8000 *no matter what*.
+ PRG cannot be swapped until the mapper has been "initialized" by setting the 'I' bit to 0, then to '1'.  This
+ toggling will "unlock" PRG swapping on the mapper.
+ 
+   Note 'I' also controls the IRQ counter (see below)
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+   There are 2 PRG chips, each 128k.  The 'O' bit selects between the chips, and also determines which PRG Reg
+ is used to select the page.
+ 
+   O=0:  Use first PRG chip (first 128k), use 'A' PRG Reg, 32k swap
+   O=1:  Use second PRG chip (second 128k), use 'B' PRG Reg, MMC1 style swap
+ 
+   In addition, if the mapper has not been "unlocked", the first 32k of the first chip is always selected
+ regardless (as if $A000 contained $00).
+ 
+   Modes as listed below:
+ 
+                   $8000   $A000   $C000   $E000
+                 +-------------------------------+
+ Uninitialized:  |             { 0 }             |  &lt;-- use first 128k
+                 +-------------------------------+
+ O=0:            |             $A000             |  &lt;-- use first 128k
+                 +-------------------------------+
+ O=1, P=0:       |            &lt;$E000&gt;            |  &lt;-- use second 128k
+                 +-------------------------------+
+ O=1, P=1, S=0:  |     { 0 }     |     $E000     |  &lt;-- use second 128k
+                 +---------------+---------------+
+ O=1, P=1, S=1:  |     $E000     |     {$07}     |  &lt;-- use second 128k
+                 +---------------+---------------+
+ 
+ 
+ 
+ 
+ IRQ Counter:
+ ---------------------------
+ 
+   The 'I' bit in $A000 controls the IRQ counter.  When cleared, the IRQ counter counts up every cycle.  When
+ set, the IRQ counter is reset to 0 and stays there (does not count), and the pending IRQ is acknowledged.
+ 
+   The cart has 4 dipswitches which control how high the counter must reach for an IRQ to be generated.
+ 
+   The IRQ counter is 30 bits wide.. when it reaches the following value, an IRQ is fired:
+ 
+   [1D CBAx xxxx xxxx xxxx xxxx xxxx xxxx]
+     ^ ^^^
+     | |||
+     either 0 or 1, depending on the corresponding dipswitch.
+ 
+ So if all dipswitches are open (use '0' above), the counter must reach $20000000.
+ If all dipswitches are closed (use '1' above), the counter must reach $3E000000.
+ etc
+ 
+   In the official tournament, 'C' was closed, and the others were open, so the counter had to reach $2800000.
+</pre>
+<p>Note that:
+</p>
+<ul><li>PPU A12 is still connected to the MMC1 (so the register at $C000 exists, and the bit in $8000 to control CHR banking mode still exists, and writing a value with that bit set would make the register at $C000 relevant), and</li>
+<li>MMC1 PRG A14 is connected to both PRG ROMs (so writes to $8000 could select either 16+16 banking mode, and then writes to $E000 could cause either the first or second 16K of the first ROM to be mapped at both $8000 and $C000 before the timer was unlocked)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://kevtris.org/mappers/nes_custom/NES_EVENT.html">Kevin Horton's reverse engineering of NES-EVENT</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-submappers-proposals.html">≪ 前: NES 2.0 submappers/Proposals</a></span><span><a href="../item/mapper__nina-003-006.html">次: NINA-003-006 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

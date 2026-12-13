@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famicom 3D System | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Famicom 3D System</div>
+</header>
+<h1>Famicom 3D System <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Famicom_3D_System">Famicom 3D System</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-02-16T17:41:24Z（rev 23494）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Famicom 3D System</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Famicom-3D-System.jpg">File:Famicom-3D-System.jpg</a>] Famicom 3D System</p>
+<p>The <a class="mw-selflink selflink">Famicom 3D System</a> is a Famicom expansion port device that uses active LCD shutter glasses to provide 3D visuals. The headset (HVC-031) plugs into a control box (HVC-032) using a 3.5mm connector. The control box has two such ports, allowing up to two headsets, and passes through a Famicom expansion port so other controllers can be used. Compatible games manually control which eye sees which frame, alternating to give each eye a unique perspective that creates a 30 Hz stereoscopic image. While these glasses do not require a CRT TV to correctly function, they do require very low latency and some kind of impulse display such as black frame insertion.
+</p><p>The 3D System is supported by the following Famicom games:
+</p>
+<ul><li><i>Attack Animal Gakuen</i> (1987)</li>
+<li><i>Cosmic Epsilon</i> (1989)</li>
+<li><i>Falsion</i> (1987)</li>
+<li><i>Famicom Grand Prix II: 3D Hot Rally</i> (1988)</li>
+<li><i>Fuuun Shourin Ken: Ankoku no Maou</i> (1988)</li>
+<li><i>Highway Star</i> (1987)</li>
+<li><i>JJ: Tobidase Daisakusen Part II</i> (1987)</li>
+<li><i>Tobidase Daisakusen</i> (1987)</li></ul>
+<p>In these games, the 3D mode can be toggled with the select button except in <i>Fuuun Shourin Ken: Ankoku no Maou</i>, where the mode is enabled by holding A while pressing start on the title screen.
+</p><p>Note that the 3D System was only released in Japan. Versions of these games released internationally (<i>3-D WorldRunner</i> and <i>Rad Racer</i>) instead achieve 3D with an anaglyph mode using passive red and cyan glasses.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4016_write)"><span id="Output_.28.244016_write.29"></span>Output ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxFx
+       |
+       +--- 0: Next field of video is for left eye (left eye lens is transparent; right eye lens is opaque)
+            1: Next field of video is for right eye
+</pre>
+<p>Because the Famicom only generated images at 60Hz, each resultant image will flicker at 30Hz.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Hardware">Hardware</h3></div>
+<p>The glasses used here take the same signal as Sega's Master System 3D and several other contemporary active shutter systems. There is a 3.5mm headphone jack, with the same mapping as headphones (tip to sleeve: left eye; ring to sleeve: right eye). 
+</p><p>The "active shutter" glasses themselves use this convention: 10V peak, 20V peak-to-peak, indicates that the corresponding eye should be opaque. 0V indicates that it should become transparent. No DC component is ever permitted: that will damage the liquid crystal displays.
+</p><p>The adapter itself (HVC-032) contains a JRC4558 dual opamp and an <a href="../item/hardware__sharp-ix0043ae-pinout.html" title="SHARP IX0043AE pinout">proprietary logic chip made by Sharp labeled 'IX0043AE'</a>. This IX0043AE emits a clock for other hardware to generate 10V, -10V, and somehow converts the above-described control into signals for the two eyes; specifics are not known.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="See_Also">See Also</h3></div>
+<ul><li><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=20036">https://forums.nesdev.org/viewtopic.php?t=20036</a> (Krzysiobal's reverse engineering of HVC-032)</li>
+<li><a rel="nofollow" class="external free" href="https://nicole.express/2023/the-third-dimension-and-the-eight-bits.html">https://nicole.express/2023/the-third-dimension-and-the-eight-bits.html</a></li>
+<li><a rel="nofollow" class="external free" href="http://cmpslv3.stars.ne.jp/Mark3/M33d.png">http://cmpslv3.stars.ne.jp/Mark3/M33d.png</a> (Enri's schematic of Sega's 3-D glasses adapter)</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__sharp-ix0043ae-pinout.html">SHARP IX0043AE pinout</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__fds-bios.html">≪ 前: FDS BIOS</a></span><span><a href="../item/misc__famicombox-database.html">次: FamicomBox database ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

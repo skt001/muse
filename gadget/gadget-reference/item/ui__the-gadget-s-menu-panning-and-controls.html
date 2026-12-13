@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The gadget's menu, panning and controls | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ui.html">UI ストリーミング</a> ／ The gadget's menu, panning and controls</div>
+</header>
+<h1>The gadget's menu, panning and controls <span class="tag">[UI ストリーミング]</span></h1>
+<div class="meta"><strong>分類:</strong> UI ストリーミング<br>
+<strong>出典ファイル:</strong> <code>protocols/UI.md</code></div>
+<h2>書式</h2>
+<div class="syntax">The gadget's menu, panning and controls</div>
+<h2>説明</h2>
+<p><code>mg_ui_input_control</code> keeps a UI stream's settings in step on both sides: fisheye, pan, quality (fast or sharp), stop, menu and edge_pan.</p>
+<ul><li><strong>Menu:</strong> the gadget's menu button (StopWatch: blue, the speaker button, during a UI stream; yellow and power still leave the view; ESP-Mosaico: BOOT, its aux button, while AI leaves the view) sends menu 1 or</li><li>The phone draws the menu into the picture after the warp, at the panel's pixels, and takes taps on its rows from the touch events: Back, Home and Recents (screen mirror), Fisheye (round panels), Pan and Recenter (screen mirror), Quality, Stop and Close. While it's open no touch reaches the HID.</li><li><strong>Back, Home, Recents:</strong> the phone's own navigation, whatever the window shows (Android's nav bar sits at the screen's very bottom: on a round panel without the fisheye its corners are outside the circle, with it they're squeezed into the rim). Android does them with the touch service's global actions; without the service, in HID mode, the gadget's HID presses a consumer key (<code>mg_ui_input_hid_key</code>: AC Back 0x224, AC Home 0x223, HID report 4). Recents is offered only with the touch service: AL Select Task (0x1A2) reaches Android's kernel as KEY_APPSELECT, but the S22's key layout maps it to nothing. iOS takes neither key. With the touch service off and HID on (Galaxy S22, StopWatch, fisheye on): the nav bar tapped through the mirror Home 10/10, Back 10/10, Recents 3/3; the menu's Home 10/10, Back 9/10.</li><li><strong>The digitizer and repeated taps:</strong> the kernel passes a contact's position only where it differs from the last one in its slot, and Android takes a new contact with no position as (0, 0), the status bar. So a new contact exactly where the last one was moves one count on each axis that repeats (<code>mg_hid_touch</code>); a lift reports where the contact last was.</li><li><strong>Pairing for HID on Android:</strong> a HID service the gadget showed after the phone's discovery (hid_map turned HID on during the connection) isn't in Android's GATT cache, and Service Changed doesn't reach an unbonded phone; Android's bond then lists the gadget without HID and its HID host never attaches. The app drops its GATT cache (<code>BluetoothGatt.refresh</code>) just before bonding, so bonding discovers afresh.</li><li><strong>Panning the screen mirror:</strong> the touch controllers on both gadgets report one finger only (CST820, CST815), so two-finger panning isn't possible. Instead a drag that starts in the panel's outer edge ring (beyond 88% of its radius; on a square or rectangular panel, the band along its edges, the outer 10% of its width or height) moves the mirror window, and Pan mode (in the menu) makes every drag move it. The window follows the finger (drag down to see what's above). Taps and drags elsewhere still go to the phone. The gadget sends panning gestures as touch events only, never to the HID.</li><li><strong>Past the screen's edges:</strong> the window may be panned past the phone screen's top and bottom by up to half its height, so the screen's edge (the status bar, the nav bar) can sit at the panel's centre, where the fisheye is nearly one to one. Across, it stays inside the screen (the content fits across a round panel). The app's Overscroll setting (UI tab, and the menu's Overscroll item, which cycles; <code>mg_ui_control_overscroll</code>) picks None (inside the screen), Vertical (the default) or All (past every edge). Beyond the screen the picture is black, with a faint line at the screen's edge; a touch that goes down there is ignored (one that moves out stays on the edge), in the app's own injection and in the HID (<code>mg_hid_map_offset</code>: the square's x and y as (fraction + 0.5) / 2). The menu's Recenter puts the window back in the screen's middle. The web page view doesn't overscroll: the page scrolls itself. With the S22's nav bar panned to the middle (fisheye on), taps hit Home 10/10, Back 9/10, Recents 4/4.</li><li><strong>Tap or pan:</strong> a touch that goes down in the edge ring (or anywhere in Pan mode) is held back by the gadget until it's decided: moved more than 12 px, it's a pan (touch events flagged <code>MG_TOUCH_ID_PAN</code>, none to the HID); lifted before that, or held still for 350 ms, it's an ordinary tap or long press for the phone and the HID, at the point it went down. On the StopWatch with the S22 (screen mirror at the screen's bottom, fisheye on), tapping the nav bar through the mirror hit Home 10/10 and Back 10/10 (0/10 without the hold-back: the ring swallowed every tap); from the menu, Home 10/10, Back 9/10, Recents 3/3.</li></ul>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ui.html">分類ページ: UI ストリーミング</a></li>
+<li><a href="../item/ui__top.html">UI streaming: a phone's picture on a gadget, and the gadget's touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__trust.html">Trust</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-picture.html">The picture</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__square-to-disc-the-fisheye.html">Square to disc (the fisheye)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-back.html">Touch back</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__touch-events-app-level-both-phones.html">Touch events (app level, both phones)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__hid-the-gadget-as-a-bluetooth-touchscreen-or-pointer.html">HID (the gadget as a Bluetooth touchscreen or pointer)</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__the-encoder-policy.html">The encoder policy</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__pacing.html">Pacing</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">Still patches and the gadget's frame buffer</a> <span class="count">(protocols/UI.md)</span></li>
+<li><a href="../item/ui__per-gadget.html">Per gadget</a> <span class="count">(protocols/UI.md)</span></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ui__still-patches-and-the-gadget-s-frame-buffer.html">≪ 前: Still patches and the gadget's frame buffer</a></span><span><a href="../item/ui__per-gadget.html">次: Per gadget ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

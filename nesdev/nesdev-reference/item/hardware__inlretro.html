@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INLretro | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ INLretro</div>
+</header>
+<h1>INLretro <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INLretro">INLretro</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-04-23T15:41:18Z（rev 23768）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Dumper_and_Flasher_devices">Category:Dumper and Flasher devices</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INLretro</div>
+<h2>説明</h2>
+<p><br>
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:INLretroOriginal.jpg">File:INLretroOriginal.jpg</a>] INLretro</p>
+<p>The INLretro is a multi-consoles cartridge dumper/flasher device created by InfiniteNesLives in 2016.
+</p><p>Since 2018, it replaced the <a href="../item/hardware__kazzo.html" title="Kazzo">Kazzo</a> device.
+</p><p>Since 2021, the project seems to be closed.
+</p><p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Hardware_(INLretro)"><span id="Hardware_.28INLretro.29"></span>Hardware (INLretro)</h2></div>
+<p>The board includes 6 connectors for various consoles :
+</p>
+<ul><li>Nintendo NES (72 pins)</li>
+<li>Famicom (60 pins)</li>
+<li>Super Nintendo (SNES) / SFC (62 pins)</li>
+<li>Sega Genesis / MegaDrive (MD) (64 pins)</li>
+<li>Nintendo 64 (N64) (50 pins)</li>
+<li>Gameboy / GameBoyAdvance (GBA) (32 pins)</li></ul>
+<p><br>
+It works with a <a rel="nofollow" class="external text" href="https://www.st.com/en/microcontrollers-microprocessors/stm32f070rb.html">STM32F070RB</a> microcontroller and a 74HC374 chip.
+</p><p>It needs to be connected to an USB port of a computer (for example), so it can be used without an original console (contrary to <a href="../item/hardware__copynes.html" title="CopyNES">CopyNES</a>).
+</p><p><a rel="nofollow" class="external text" href="https://www.st.com/en/microcontrollers-microprocessors/stm32f070rb.html">STM32F070RB</a> microcontroller is an Arm Cortex-M0 32-bit RISC core operating at a 48 MHz frequency with 128 Kbytes of Flash memory that contains the INLretro firmware that can be modified and updated.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Software_(INLretro-progdump)"><span id="Software_.28INLretro-progdump.29"></span>Software (INLretro-progdump)</h2></div>
+<p>INLretro hardware works with the associated software <i><b>INLretro-progdump</b></i> which works on Windows, Linux and Mac.
+</p><p>The official software is available on Gitlab : <a rel="nofollow" class="external free" href="https://gitlab.com/InfiniteNesLives/INL-retro-progdump">https://gitlab.com/InfiniteNesLives/INL-retro-progdump</a>
+</p><p>It uses LUA scripts for dumping or flashing cartridges.
+</p><p>For now, it supports essentially :
+</p>
+<ul><li>FAMICOM and Nintendo NES cartridges</li>
+<li>SNES/SFC HiROM et LoROM cartridges</li></ul>
+<p><br>
+The explanations in the following paragraphs are based on the Linux version.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Compilation/Installation_and_Execution"><span id="Compilation.2FInstallation_and_Execution"></span>Compilation/Installation and Execution</h2></div>
+<p>Commands to execute in a terminal :
+</p>
+<ul><li><u><i><b>Dependencies installation :</b></i></u></li></ul>
+<pre>   sudo apt-get install libusb-1.0-0-dev
+</pre>
+<ul><li><u><i><b>INLretro compilation / installation :</b></i></u></li></ul>
+<pre>   mkdir INLretro
+   cd INLretro
+   git clone <a rel="nofollow" class="external free" href="https://gitlab.com/InfiniteNesLives/INL-retro-progdump.git">https://gitlab.com/InfiniteNesLives/INL-retro-progdump.git</a>
+   cd INL-retro-progdump/host
+   make unix
+</pre>
+<p><u><i><b>Note :</b></i></u> Compilation warnings can be ignored.
+</p>
+<ul><li><u><i><b>Execution :</b></i></u></li></ul>
+<pre>   su
+   ./inlretro -c NES -s scripts/inlretro2.lua -m nrom -x 256 -y 128 -d dumpfile.nes
+</pre>
+<p><br>
+<u><i><b>Note :</b></i></u> For Windows, the executable is already compiled in the <i><b>INL-retro-progdump-master/host</b></i> directory, and the syntax is "<i><b>inlretro.exe</b></i>" in replacement of "<i><b>./inlretro</b></i>"
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Usage">Usage</h2></div>
+<p>Syntax :
+</p>
+<pre> ./inlretro -c [CONSOLE] -s scripts/inlretro2.lua -m [DUMP_SCRIPT] -x [PRG_SIZE_IN_KB] -y [CHR_SIZE_IN_KB] -d dumpfile.nes
+ ./inlretro -c [CONSOLE] -s scripts/inlretro2.lua -m [DUMP_SCRIPT] -x [PRG_SIZE_IN_KB] -y [CHR_SIZE_IN_KB] -p flashfile.nes
+</pre>
+<table class="wikitable">
+<tbody><tr>
+<th>Parameter</th>
+<th>Description
+</th></tr>
+<tr>
+<td><i><b>[CONSOLE]</b></i></td>
+<td>This argument can be : NES, GBA, N64, GENESIS
+<p>		"<i><b>NES</b></i>" is used for NES or FAMICOM cartridges
+</p>
+</td></tr>
+<tr>
+<td><i><b>[DUMP_SCRIPT]</b></i></td>
+<td>For NES console, this argument can be : action53, bnrom, cdream, cninja, cnrom, dualport, easynsf, fme7, mapper30, mmc1, mmc3, mmc4, mmc5, nrom, unrom
+<p>		or another mapper that can be added in <i><b>INL-retro-progdump-master/host/scripts/nes</b></i> directory, and in the <i><b>mappers</b></i> variable in the <i><b>nes_exec()</b></i> function of <i><b>INL-retro-progdump-master/host/scripts/inlretro2.lua</b></i>
+</p>
+</td></tr>
+<tr>
+<td><i><b>[PRG_SIZE_IN_KB]</b></i></td>
+<td>The size of the PRG in KBytes
+</td></tr>
+<tr>
+<td><i><b>[CHR_SIZE_IN_KB]</b></i></td>
+<td>The size of the CHR in KBytes
+</td></tr>
+<tr>
+<td><i><b>-d dumpfile.nes</b></i></td>
+<td>For dumping the cartridge in the file <i><b>dumpfile.nes</b></i>
+</td></tr>
+<tr>
+<td><i><b>-p flashfile.nes</b></i></td>
+<td>For flashing the file <i><b>flashfile.nes</b></i> in the cartridge
+</td></tr></tbody></table>
+<p><b>Example :</b>
+</p>
+<pre> ./inlretro -c NES -s scripts/inlretro2.lua -m <i><b>mmc3</b></i> -x <i><b>256</b></i> -y <i><b>128</b></i> -d SuperMarioBros3.nes
+</pre>
+<p>This command permits to dump the cartridge "<i><b>Super Mario Bros 3</b></i>" which is <i><b>MMC3</b></i> mapper and have <i><b>256</b></i> Kb of PRG and <i><b>128</b></i> Kb of CHR.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="INLretro_scripts">INLretro scripts</h2></div>
+<p>INLretro-progdump uses LUA scripts to dump or flash cartridges.
+</p><p>LUA scripts for NES or FAMICOM cartridges are in the directory : <b> INL-retro-progdump-master/host/scripts/nes </b>
+</p><p>The LUA syntax is heavier and more complex than the Anago syntax, but it offers additional capabilities. An INLretro script can be 7 times larger or more than an Anago script for the same mapper.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Add_and_run_a_new_LUA_dumping_script">Add and run a new LUA dumping script</h3></div>
+<p>Basically, a LUA dumping script has the structure :
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th><span style="color: green;">mapperXXXX</span>.lua
+</th></tr>
+<tr>
+<td>local <span style="color: green;">mapperXXXX</span> = {}<br><br>local function create_header( file, prgKB, chrKB )<br>end<br>local function init_mapper( debug )<br>end<br>local function dump_prgrom( file, rom_size_KB, debug )<br>end<br>local function dump_chrrom( file, rom_size_KB, debug )<br>end<br>local function process( process_opts, console_opts )<br>end<br><br><span style="color: green;">mapperXXXX</span>.process = process<br>return <span style="color: green;">mapperXXXX</span>
+</td></tr></tbody></table>
+<p><br>
+<i><b>XXXX</b></i> is the mapper's number.
+</p><p>The name of the dumping script needs to be identical than the local variable inside : <i><b>mapperXXXX</b></i>.lua
+</p><p><u><b> Warning : </b></u> Using lowercase letters and numbers for the variable and the filename works fine, but using capital letters isn't possible because the program is case-insensitive.
+</p><p>For adding a script, there is 2 steps :
+</p>
+<ol><li>Save the new script with .lua extension in the directory <b> INL-retro-progdump-master/host/scripts/nes </b></li>
+<li>Add the new script name in the <b> mappers </b> variable of <b>nes_exec()</b> function in the main application logic script <b> INL-retro-progdump-master/host/scripts/inlretro2.lua </b> :</li></ol>
+<pre> [...]
+ function <b>nes_exec</b>(process_opts, console_opts)
+     [...]
+     local <b>mappers</b> = {
+         action53_tsop = require "scripts.nes.action53_tsop",
+         action53 = require "scripts.nes.action53",
+         bnrom = require "scripts.nes.bnrom",
+         [...],
+         <span style="color: green;">mapperXXXX = require "scripts.nes.mapperXXXX"</span>
+     }
+ [...]
+</pre>
+<p>The new script can be run in command-line with :
+</p>
+<pre> ./inlretro -c NES -s scripts/inlretro2.lua -m <span style="color: green;">mapperXXXX</span> -x 256 -y 128 -d dumpfile.nes
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Content_of_a_LUA_script">Content of a LUA script</h3></div>
+<p>Contrary to Anago, the names of the functions in the LUA scripts are not defined in the INLretro 's software code (except the <i>process()</i> function) but in the LUA script itself, so the functions can be named freely. But for convention and lisibility of scripts, it's better to use the same as those existant.
+</p><p>A basic LUA dumping script contains 5 functions.
+</p><p>Several mappers may have additional functions like <i>dump_wram()</i>, but this is uncommon.
+</p><p>For a basic LUA flashing script, replace <i>dump_prgrom()</i> and <i>dump_chrrom()</i> functions by the 2 functions :
+</p>
+<pre>   local function flash_prgrom(file, rom_size_KB, debug)
+   ...
+   end
+   local function flash_chrrom(file, rom_size_KB, debug)
+   ...
+   end
+</pre>
+<p>A complete LUA script contains both dumping and flashing functions.
+</p><p><br>
+</p>
+<ul><li><i><b>Function create_header()</b></i></li></ul>
+<p><br>
+This function writes the header in the dump file.
+The common content is something like :
+</p>
+<pre> local function create_header( file, prgKB, chrKB )
+     nes.write_header( file, prgKB, chrKB, <i><b>mapperNumber</b></i>, <i><b>mirroring</b></i> )
+ end
+</pre>
+<table class="wikitable">
+
+<tbody><tr>
+<td><i><b>file</b></i><br><i><b>prgKB</b></i><br><i><b>chrKB</b></i></td>
+<td>No modification needed on these parameters that are transmitted by the command-line.
+</td></tr>
+<tr>
+<td><i><b>mapperNumber</b></i></td>
+<td>The number of the mapper to write in the header of the dump file.<br>The value type is Integer.
+</td></tr>
+<tr>
+<td><i><b>mirroring</b></i></td>
+<td>If mirroring=<i><b>"VERT"</b></i>, mirroring is set to vertical in the header of the dump file.<br>Else (for example : <i><b>"HORZ"</b></i>), mirroring is set to horizontal in the header of the dump file.<br>The value type is String.
+</td></tr></tbody></table>
+<p><b>Example :</b>
+</p>
+<pre> local function create_header( file, prgKB, chrKB )
+     nes.write_header( file, prgKB, chrKB, <i><b>58</b></i>, <i><b>"VERT"</b></i>)
+ end
+</pre>
+<p>In this example, the mapper is set to <i><b>58</b></i> and the mirroring to <i><b>vertical</b></i> in the header of the dump file.
+</p><p><br>
+</p>
+<ul><li><i><b>Function init_mapper()</b></i></li></ul>
+<p><br>
+This function is only used for mappers that need to be initialized like MMC1, FME7 or others.
+</p><p>In many cases, this function is empty.
+</p><p><br>
+</p>
+<ul><li><i><b>Function dump_prgrom()</b></i></li></ul>
+<p><br>
+This function contains the method for dumping PRG rom.
+Basically, for a cartridge whose PRG banks are <i><b>16Kb</b></i> and dump formula is <i><b>0x8000 | i</b></i> (i : iteration counter), this function can be :
+</p>
+<pre> local function dump_prgrom( file, rom_size_KB, debug )
+     --PRG-ROM dump <i><b>16KB</b></i> at a time
+     local KB_per_read = <i><b>16</b></i>
+     local num_reads = rom_size_KB / KB_per_read
+     local read_count = 0
+     local addr_base = <i><b>0x80</b></i>	-- $8000
+     
+     print("CPU dump :")
+     while ( read_count &lt; num_reads )
+     do
+         if debug then print( "dump PRG part ", read_count, " of ", num_reads) end
+         
+         --optional one-second pause to reduce stress on the chips--      
+         local time=os.clock()+1
+         while time&gt;os.clock()
+         do
+         end
+     
+         local addrpart = <i><b>0x8000 | read_count</b></i>
+         local datapart = <i><b>0</b></i>
+     
+         dict.nes("NES_CPU_WR", addrpart , datapart)
+         dump.dumptofile( file, KB_per_read, addr_base, "NESCPU_PAGE", false )
+     
+         read_count = read_count + 1
+     end
+ end
+</pre>
+<p><br>
+<u><i><b>Main functions used :</b></i></u>
+</p><p><u><i>1) function nes(opcode, addrpart , datapart)</i></u>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td><i><b>opcode</b></i></td>
+<td>Value can be <i><b>"NES_CPU_WR"</b></i> , <i><b>"NES_PPU_WR"</b></i> , <i><b>"M2_LOW_WR"</b></i> , <i><b>"M2_HIGH_WR"</b></i> , <i><b>"NES_CPU_RD"</b></i> , <i><b>"NES_PPU_RD"</b></i> ...<br>All possible values of opcode are in <i><b>INL-retro-progdump-master/shared/shared_dict_nes.h</b></i><br>The value type is String.
+</td></tr>
+<tr>
+<td><i><b>addrpart</b></i></td>
+<td>Formula depending of the base address for the dump and the iteration variable <i><b>read_count</b></i> based on the <i><b>CPU_Ax</b></i> description (x=0 to 15).<br>Example : <i><b>0x8000 | read_count</b></i>
+</td></tr>
+<tr>
+<td><i><b>datapart</b></i></td>
+<td>Formula depending of the iteration variable <i><b>read_count</b></i> based on the <i><b>CPU_Dx</b></i> description (x=0 to 7).<br>Example : <i><b>read_count</b></i>
+</td></tr></tbody></table>
+<p><br>
+If <i><b>opcode = "NES_CPU_WR"</b></i>, this function is equivalent to the Anago function : <i><b>cpu_write(d, addrpart, datapart);</b></i>.
+</p><p><br>
+<u><i>2) function dumptofile(file, sizeKB, map, mem, debug)</i></u>
+</p>
+<table class="wikitable">
+
+<tbody><tr>
+<td><i><b>file</b></i></td>
+<td>Output file.
+</td></tr>
+<tr>
+<td><i><b>sizeKB</b></i></td>
+<td>Size of the read in KBytes.
+</td></tr>
+<tr>
+<td><i><b>map</b></i></td>
+<td>Base address where to read datas. Cf Warning below.
+</td></tr>
+<tr>
+<td><i><b>mem</b></i></td>
+<td>Size of the page to read.<br>Value can be : <i><b>NESCPU_PAGE</b></i> , <i><b>NESPPU_PAGE</b></i> , <i><b>NESCPU_4KB</b></i> , <i><b>NESPPU_1KB</b></i><br>All possible values of mem are in <i><b>INL-retro-progdump-master/shared/shared_dict_buffer.h</b></i>
+</td></tr>
+<tr>
+<td><i><b>debug</b></i></td>
+<td><i><b>true</b></i> for debug<br><i><b>false</b></i> for no debug
+</td></tr></tbody></table>
+<p><br>
+This function is equivalent to the Anago function : <i><b>cpu_read(d, address, banksize)</b></i> with <i><b>map</b></i> corresponding to <i><b>address</b></i> and <i><b>sizeKB = banksize / 1024</b></i>.
+</p><p><u><i><b>Warning :</b></i></u><br>
+</p><p>In a lot of case, if <i><b>address=0x8000</b></i> with Anago, it gives <i><b>map=0x80</b></i> with INLretro.
+</p><p>But for several mappers (MMC1, FME7, ...), <i><b>address=0x8000</b></i> with Anago is traduced by <i><b>map=0x08</b></i> with INLretro.
+</p><p>If the dump file contains only 0xFF bytes, it can be useful to try to replace <i><b>map=0x80</b></i> by <i><b>map=0x08</b></i> for getting datas from the cartridge.
+</p><p><br>
+</p>
+<ul><li><i><b>Function dump_chrrom()</b></i></li></ul>
+<p><br>
+This function contains the method for dumping CHR rom.
+Basically, for a cartridge whose CHR banks are <i><b>8Kb</b></i> and dump formula is <i><b>0x8000 | i</b></i> (i : iteration counter), this function can be :
+</p>
+<pre> local function dump_chrrom( file, rom_size_KB, debug )
+     --CHR-ROM dump <i><b>8KB</b></i> at a time
+     local KB_per_read = <i><b>8</b></i>
+     local num_reads = rom_size_KB / KB_per_read
+     local read_count = 0
+     local addr_base = <i><b>0x00</b></i>	-- $0000
+     
+     print("PPU dump :")
+     while ( read_count &lt; num_reads )
+     do
+         if debug then print( "dump CHR part ", read_count, " of ", num_reads) end
+         
+         --optional one-second pause to reduce stress on the chips--      
+         local time=os.clock()+1
+         while time&gt;os.clock()
+         do
+         end
+         
+         dict.nes("NES_CPU_WR", <i><b>0x8000 | read_count</b></i> , <i><b>0</b></i>)
+         dump.dumptofile( file, KB_per_read, addr_base, "NESPPU_PAGE", false )
+         
+         read_count = read_count + 1
+     end
+ end
+</pre>
+<p><br>
+</p>
+<ul><li><i><b>Function process()</b></i></li></ul>
+<p><br>
+This function is the entry point of the script. It's like the <i><b>main</b></i> function in C.
+Its role is to run the other functions :
+</p>
+<pre> local function process(process_opts, console_opts)
+     [...]
+     init_mapper()
+     [...]
+     create_header(file, prg_size, chr_size)
+     [...]
+     dump_prgrom(file, prg_size, false)
+     dump_chrrom(file, chr_size, false)
+     [...]
+ end
+</pre>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="How_to_convert_an_Anago_script_in_an_INLretro_LUA_script_?"><span id="How_to_convert_an_Anago_script_in_an_INLretro_LUA_script_.3F"></span>How to convert an Anago script in an INLretro LUA script ?</h3></div>
+<p>This table describes differences and correspondences between the two syntaxes : the left part in Anago syntax can be traduced by the right part in INLretro syntax.
+</p><p><br>
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th>Anago</th>
+<th>INLretro
+</th></tr>
+<tr>
+<td><u>Mapper and mirroring in the <i>board</i> variable :</u><br><br>board &lt;- {<br>    ... mappernum = <i><b>194</b></i>, ...<br>    ... vram_mirrorfind = <i><b>true</b></i><br>};<br><br>Note :<br>    vram_mirrorfind = true is vertical mirroring<br>    vram_mirrorfind = false is horizontal mirroring</td>
+<td><u>Mapper and mirroring in the <i>create_header()</i> function :</u><br><br><br>local function create_header( file, prgKB, chrKB )<br>    nes.write_header( file, prgKB, chrKB, <i><b>194</b></i>, "<i><b>VERT</b></i>")<br>end<br><br><br><br><br>
+</td></tr>
+<tr>
+<td><u>PRG size and CHR size in the script and in bytes :</u><br><br>board &lt;- {<br>    ... cpu_romsize = <i><b>262144</b></i>, ...<br>    ... ppu_romsize = <i><b>131072</b></i>, ...<br>};<br><br>Note :<br>    262144 bytes = 256 Kbytes<br>    131072 bytes = 128 Kbytes</td>
+<td><u>PRG size and CHR size in the command-line and in Kbytes :</u><br><br><br><br>./inlretro -c NES -s scripts/inlretro2.lua -m mmc3 -x <i><b>256</b></i> -y <i><b>128</b></i> -d SuperMarioBros3.nes<br><br><br>Note:<br>    Commonly used syntax, but it can also be set in the script with :<br>    variables <i>prg_size</i> and <i>chr_size</i> in <i>process()</i> function.<br>
+</td></tr>
+<tr>
+<td><u>CPU banksize and PPU banksize in bytes in the <i>board</i> variable:</u><br><br><br><br><br><br>board &lt;- {<br>    ... cpu_banksize = <i><b>0x4000</b></i>, ...<br>    ... ppu_banksize = <i><b>0x2000</b></i>, ...<br>};<br><br><br><br><br><br>Note :<br>    0x4000 = 16384 bytes = 16 Kbytes<br>    0x2000 = 8192 bytes = 8 Kbytes<br></td>
+<td><u>CPU banksize and PPU banksize in Kbytes in the <i>dump_prgrom()</i> and <i>dump_chrrom()</i> functions :</u><br><br>...<br>local function dump_prgrom( file, rom_size_KB, debug )<br>    --PRG-ROM dump <i><b>16KB</b></i> at a time<br>    local KB_per_read = <i><b>16</b></i><br>    ...<br>end<br><br>...<br><br>local function dump_chrrom( file, rom_size_KB, debug )<br>    --CHR-ROM dump <i><b>8KB</b></i> at a time<br>    local KB_per_read = <i><b>8</b></i><br>    ...<br>end<br>...
+</td></tr>
+<tr>
+<td><u>Write address and data formula in <i>cpu_dump()</i> and <i>ppu_dump()</i> functions :</u><br><br><i><b>cpu_write</b></i>(d, <i><b>0x8000 | i</b></i>, <i><b>0</b></i>);<br><br></td>
+<td><u>Write address and data formula in <i>dump_prgrom()</i> and <i>dump_chrrom()</i> functions :</u><br><br><br>dict.nes("NES_<i><b>CPU_WR</b></i>", <i><b>0x8000 | read_count</b></i>, <i><b>0</b></i>)<br><br>
+</td></tr>
+<tr>
+<td><u>Read address in <i>cpu_dump()</i> and <i>ppu_dump()</i> functions :</u><br><br><br>cpu_read(d, <i><b>0x8000</b></i>, <i><b>banksize</b></i>);<br><br><br><br><br><br><br></td>
+<td><u>Read address in <i>dump_prgrom()</i> and <i>dump_chrrom()</i> functions :</u><br><br>...<br>dump.dumptofile( file, <i><b>KB_per_read</b></i>, <i><b>0x80</b></i>, "NESCPU_PAGE", false )<br>...<br><br>Note :<br>    <i>KB_per_read</i> corresponds to <i>banksize</i> in the Anago script converted in Kbytes<br>    <i>0x80</i> corresponds to address <i>0x8000</i> in the Anago script<br>    <i>NESCPU_PAGE</i> is commonly used because it gets all the datas in the page
+</td></tr>
+<tr>
+<td><u>Read 2 consecutive 16Kb banks (0x8000 + 0x4000 = 0xc000) :</u><br><br>board &lt;- {<br>    ... cpu_banksize = <i><b>0x8000</b></i>, ...<br>};<br>...<br>cpu_read(d, <i><b>0x8000</b></i>, 0x4000);<br>cpu_read(d, 0xc000, 0x4000);<br>...<br><br>Note :<br>    0x8000 = 32768 bytes = 32 Kbytes<br>    0x4000 = 16384 bytes = 16 Kbytes<br><br>The 2 <i>cpu_read()</i> have to be separated to avoid Anago error :<br><span style="color: red;">length range must be 0x000000 to 0x004000</span></td>
+<td><u>Read 1 x 32Kb bank :</u><br><br>...<br>local KB_per_read = <i><b>32</b></i><br>...<br>local addr_base = <i><b>0x80</b></i>	-- $8000<br>...<br>dump.dumptofile( file, <i><b>KB_per_read</b></i>, addr_base, "NESCPU_PAGE", false )<br>...<br><br><br><br>Note : With INLretro getting a 32Kb bank doesn't generate any error<br><br><br><br>
+</td></tr></tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Common_Errors">Common Errors</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Plug_error">Plug error</h3></div>
+<pre>   [ERROR] (source/usb_operations.c:159: errno: Resource temporarily unavailable) Could not find INL retro-prog USB device
+   open_usb_device went to error
+   freeing device list
+   deinitializing libusb
+   [ERROR] (source/inlprog.c:361: errno: None) Unable to open INL retro-prog usb device handle.
+   Fatal error encountered, exiting.
+</pre>
+<p><u><b>Solution :</b></u> The device isn't plugged to the USB port.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="USB_permission_error">USB permission error</h3></div>
+<pre>   [ERROR] (source/usb_operations.c:110: errno: Permission denied) Unable to open USB device: Access denied (insufficient permissions)., 
+   
+   DEVICE FOUND, BUT CAN'T OPEN DEVICE, VERIFY DRIVERS ARE INSTALLED!!!
+   open_usb_device went to error
+   freeing device list
+   deinitializing libusb
+   -------------------------------------------------------
+   Denied Permission is expected for initial use on Linux.
+   See udev-rule-help/Readme.txt in host dir for help gaining permission.
+   Try command with sudo for a cheap temporary solution.
+   [ERROR] (source/inlprog.c:361: errno: None) Unable to open INL retro-prog usb device handle.
+   Fatal error encountered, exiting.
+</pre>
+<p><br>
+<u><b>Solution :</b></u> This error indicates that the user doesn't have the permission for accessing to USB device.
+</p><p>A simple workaround is to run INLretro in <i><b>root</b></i> mode in a terminal, though this causes dumped ROM files to have root ownership/permissions :
+</p>
+<pre>   su
+   ./inlretro -c NES -s scripts/inlretro2.lua -m nrom -x 256 -y 128 -d dumpfile.nes
+</pre>
+<p>or :
+</p>
+<pre>   sudo ./inlretro -c NES -s scripts/inlretro2.lua -m nrom -x 256 -y 128 -d dumpfile.nes
+</pre>
+<p><br>
+The proper solution is to create a <a rel="nofollow" class="external text" href="https://wiki.archlinux.org/title/Udev">udev</a> rule to add the INLretro device to a group with appropriate USB/serial permissions, such as <i>uucp</i> on Arch.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Mapper_error">Mapper error</h3></div>
+<pre>   Successfully found and connected to INL retro-prog
+   Device firmware version: 2.3.x 
+   firmware app ver request:	3
+   UNSUPPORTED MAPPER: 	mapperXXXX
+</pre>
+<p><u><b>Solution :</b></u> This error indicates that the mapper isn't in the list.
+Go to <a rel="nofollow" class="external text" href="../item/hardware__inlretro.html#Add_and_run_a_new_LUA_dumping_script">Add a script</a> section to add it.
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="0xFF_error">0xFF error</h3></div>
+<p>All seem to be correct in the process but the dump file contains only 0xFF bytes.
+</p><p><br>
+<u><b>Solutions :</b></u><br>
+</p>
+<ol><li>Unplug the INLretro dumper from the computer for a while to let it rest. Plug it back in after several minutes.</li>
+<li>Try to replace <i><b>addr_base = 0x80</b></i> by <i><b>0x08</b></i> in <i><b>dumptofile(file, KB_per_read, addr_base, "NESCPU_PAGE", false)</b></i> function in the dumping script.</li></ol>
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Related_Links">Related Links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=202107&amp;hilit=INLretro#p202107">Original announcement of INLretro dumper</a></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="https://www.infiniteneslives.com/inlretro.php">INL's Website for INLretro dumper</a></li></ul>
+<ul><li><a rel="nofollow" class="external text" href="https://gitlab.com/InfiniteNesLives/INL-retro-progdump">Official INLretro-progdump software on Gitlab</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/hardware__kazzo.html">Kazzo</a></li>
+<li><a href="../item/hardware__copynes.html">CopyNES</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__iline-pc.html">≪ 前: ILine-PC</a></span><span><a href="../item/hardware__irem-g-101-pinout.html">次: Irem G-101 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

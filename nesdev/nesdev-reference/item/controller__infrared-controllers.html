@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infrared controllers | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Infrared controllers</div>
+</header>
+<h1>Infrared controllers <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Infrared_controllers">Infrared controllers</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-04-26T13:13:13Z（rev 22637）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Infrared controllers</div>
+<h2>説明</h2>
+<p>A few famiclones are equipped with infrared receiver and are paired with additional battery powered wireless joypad(s) with infrared transmitters. Most of them can be configured to work as P1/P2 or even execute special functions (console restart, power down). They use special proprietary chips to handle the communication, whose protocols are not compatible with each other.
+</p><p><br>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="UA6580_+_UA6581"><span id="UA6580_.2B_UA6581"></span>UA6580 + UA6581</h2></div>
+<pre>          ,---V---.                                                          
+     VCC--|01   18|-&gt;!LED                                                    
+          |02   17|&lt;-!RIGHT                ,---V---.                         
+          |03   16|&lt;-!LEFT        !RESET?  |01   14|-&gt;VCC                    
+ !P1!/P2-&gt;|04   15|&lt;-!DOWN         delay?  |02   13|-&gt;P2 inactivity pulse?   
+   XTAL1-&gt;|05   14|&lt;-!UP            XTAL1-&gt;|03   12|-&gt;P1 inactivity pulse?   
+   XTAL2-&gt;|06   13|&lt;-!START         XTAL2-&gt;|04   11|-&gt;P2_D0                  
+          |07   12|&lt;-!SELECT       P1_CLK-&gt;|05   10|&lt;-P2_CLK                 
+      IR&lt;-|08   11|&lt;-!A             P1_D0&lt;-|06   09|&lt;-OUT0
+     GND--|09   10|&lt;-!B               GND -|07   08|&lt;-IR
+          `-------`                        `-------`                         
+        UA6580 (transmitter)            UA6581 (receiver)                    
+</pre>
+<p>They can be found in <i>Bentech Computer Game Machine</i> console and <i>DR Super</i> joypad.
+</p>
+<ul><li>More info: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=16872">https://forums.nesdev.org/viewtopic.php?f=9&amp;t=16872</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="FLY046_+_FLY047"><span id="FLY046_.2B_FLY047"></span>FLY046 + FLY047</h2></div>
+<pre>            ,---V---.                                                        
+       !UP-&gt;|01   20|&lt;-!DOWN
+    !START-&gt;|02   19|&lt;-!LEFt                                                 
+   !SELECT-&gt;|03   18|&lt;-!RIGHT                ,---V---.                       
+        !B-&gt;|04   17|&lt;-!2P/1P        P1_CLK-&gt;|01   14|
+        !A-&gt;|05   16|--VCC           P2_CLK-&gt;|02   13|&lt;-OUT0
+ !TURBO_ON-&gt;|06   15|&lt;-!OFF/ON               |03   12|&lt;-IR
+     XTAL1-&gt;|07   14|--GND                   |04   11|-VCC 
+     XTAL2-&gt;|08   13|--VCC              GND--|05   10|&lt;-XTAL2
+   !REDLED&lt;-|09   12|-&gt;IR2            P1_D0&lt;-|06   09|&lt;-XTAL1
+       GND--|10   11|-&gt;IR1            P2_D0  |07   08|
+            `-------`                        `-------`
+ 		FLY046 (transmitter)          FLY047 (receiver)
+</pre>
+<p>They can be found in <i>Micro Genius IQ1000</i> console and <i>Micro Genius TIJ-309</i> joypad.
+</p>
+<ul><li>More info: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18984">https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18984</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="FLY-826A_+_FLY-827A"><span id="FLY-826A_.2B_FLY-827A"></span>FLY-826A + FLY-827A</h2></div>
+<pre>           ,---v---.
+ !REDLED &lt;-|01   20|-- +5V                                   ,---v---.
+ !SLOW   -&gt;|02   19|-&gt; !IR                         IRLED   -&gt;|01   18|-&gt; ?
+ !LEFT   -&gt;|03   18|-- XTAL2                           ?   --|02   17|-- ?
+ !UP     -&gt;|04   17|-- XTAL1 (455 kHZ)   XTAL1 455k (sine) -&gt;|03   16|&lt;- !RESET
+ !RIGHT  -&gt;|05   16|&lt;- !SELECT           XTAL2 455k (sq)   &lt;-|04   15|-- ?
+ !DOWN   -&gt;|06   15|&lt;- !START                power strobe  &lt;-|05   14|-- +5V
+ TURBOB  &lt;-|07   14|&lt;- !A                          P2 D0   &lt;-|06   13|&lt;- P1 CLK
+ TURBOA  &lt;-|08   13|&lt;- !B                          P2 CLK  -&gt;|07   12|&lt;- OUT0
+ !2P/1P  -&gt;|09   12|-- GND                   reset strobe  &lt;-|08   11|-&gt; P1 D0
+ !FUN    -&gt;|10   11|-- ?                               ?   --|09   10|-- GND
+           +-------+                                         +-------+
+        FLY-826A (transmitter)                             FLY-827A (receiver) 
+</pre>
+<p>They can be found in <i>Micro Genius IQ2000</i> console and <i>Micro Genius TIJ-325</i> joypad.
+</p>
+<ul><li>More info: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18984">https://forums.nesdev.org/viewtopic.php?f=9&amp;t=18984</a></li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="RTS703_+_RTS702_+_RTS705"><span id="RTS703_.2B_RTS702_.2B_RTS705"></span>RTS703 + RTS702 + RTS705</h2></div>
+<pre>         ,---V---.                        ,---V---.                        ,---V---.          
+ !P2/P1-&gt;|01   16|--VCC            RESET-&gt;|01   16|-&gt;B             P2_CLK-&gt;|01   16|&lt;-P1_CLK
+    !UP-&gt;|02   15|-&gt;LED           ? TEST--|02   15|-&gt;A              XTAL1-&gt;|02   15|-&gt;LED
+  !DOWN-&gt;|03   14|-&gt;IR             XTAL1-&gt;|03   14|-&gt;SELECT         XTAL2-&gt;|03   14|          
+    GND--|04   13|-&gt;TURBO          XTAL2-&gt;|04   13|-&gt;START                 |04   13|-&gt;P2_D0
+ !RIGHT-&gt;|05   12|&lt;-!B               GND--|05   12|-&gt;UP                    |05   12|-&gt;P1_D0
+  !LEFT-&gt;|06   11|&lt;-!A                IR-&gt;|06   11|-&gt;DOWN                  |06   11|--GND
+  XTAL1-&gt;|07   10|&lt;-!SELECT          VCC--|07   10|-&gt;P1/P2             IR-&gt;|07   10|          
+  XTAL2-&gt;|08   09|&lt;-!START          LEFT&lt;-|08   09|-&gt;RIGHT          +4.3V-&gt;|08   09|&lt;-OUT0
+         `-------`                        `-------`                        `-------`          
+     RTS703 (transmitter)          RTS702 (parallel receiver)        RTS705 (serial receiver)  
+</pre>
+<p>RTS705 - pins: 4,5,6,10,14 has no internal connection inside (multimeter diode test to VCC/GND)
+</p>
+<ul><li>More info: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=18&amp;t=17105">[1]</a>, <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=283868#p283868">[2]</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="??_+_74126"><span id=".3F.3F_.2B_74126"></span>?? + 74126</h2></div>
+<p>Receiver is integrated with <i>Gameinis Ping Pong</i> cartridge and transmitter is believed to be part of a ping pong rocked-shaped joypad.
+</p>
+<ul><li>More info:
+<ul><li><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=16657">https://forums.nesdev.org/viewtopic.php?t=16657</a></li>
+<li><a rel="nofollow" class="external free" href="http://zc-infinity.blogspot.com/2018/01/knockoff-console-corner-virtual-station.html">http://zc-infinity.blogspot.com/2018/01/knockoff-console-corner-virtual-station.html</a></li></ul></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="??_(DIP16)_from_StarFox_famiclone"><span id=".3F.3F_.28DIP16.29_from_StarFox_famiclone"></span>?? (DIP16) from StarFox famiclone</h2></div>
+<pre>           ,---V---.
+  P2? LED&lt;-|01   16|&lt;-$4017 D0
+      GND--|02   15|-&gt;P1? LED
+           |03   14|&lt;-$4016 D0
+    XTAL1-&gt;|04   13| 
+    XTAL2-&gt;|05   12|    
+      VCC--|06   11|&lt;-$4016 clk
+       IR-&gt;|07   10|&lt;-OUT0
+$4017 clk-&gt;|08   09|&lt;-OUT0
+           `-------`
+           (receiver)
+</pre>
+<ul><li>More info: <a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?t=25986">https://forums.nesdev.org/viewtopic.php?t=25986</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__hori-track.html">≪ 前: Hori Track</a></span><span><a href="../item/controller__jissen-mahjong-controller.html">次: Jissen Mahjong controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

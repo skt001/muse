@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3バイト: JIS X 0212 の範囲（0x8F で始まる） | EUC-JP リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="crumbs"><a href="../index.html">EUC-JP リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/rules.html">規則</a> ／ 3バイト: JIS X 0212 の範囲（0x8F で始まる）</div></header>
+<h1>3バイト: JIS X 0212 の範囲（0x8F で始まる） <span class="tag">[規則]</span></h1>
+<div class="meta"><strong>分類:</strong> 規則<br>
+<strong>出典:</strong> WHATWG Encoding Standard 12.1.1 節（EUC-JP 復号器）
+</div>
+<h2>書式</h2>
+<div class="syntax"><pre>0x8F + 0xA1–0xFE + 0xA1–0xFE → 索引 jis0212</pre></div>
+<h2>説明</h2>
+<p>WHATWG EUC-JP 復号器（12.1.1 節）は、先行バイト <code>0x8F</code> の後に <code>0xA1</code>–<code>0xFE</code> のバイトが2つ続く場合に、2バイト目と3バイト目からポインタ = (2バイト目 − 0xA1) × 94 + 3バイト目 − 0xA1 を求めて索引 jis0212 を引きます。</p>
+<p>2バイト目から <code>0xA0</code> を引いた値が区、3バイト目から <code>0xA0</code> を引いた値が点に対応します（JIS X 0212）。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../category/rules.html">規則</a> <span class="count">（目次）</span></li></ul>
+<div class="prevnext"><span>← 前: <a href="../item/rule-jis0208-two-byte.html">2バイト: JIS X 0208 の範囲</a></span><span><a href="../category/rules.html">目次へ</a></span><span>次: <a href="../item/rule-error-handling.html">誤りとなるバイト列の扱い</a> →</span></div>
+<footer>
+<p>出典: <a href="https://encoding.spec.whatwg.org/">WHATWG Encoding Standard</a> の EUC-JP 復号器（12.1.1 節）と索引 jis0208 および jis0212（`indexes.json`）。このリファレンスの対応表の正本は WHATWG の索引と復号器です。表間の違いの節では Unicode Consortium の対応表 JIS0201.TXT、JIS0208.TXT、JIS0212.TXT から再構成した EUC-JP の対応と比較しています。</p>
+<p>生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 045 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 045</div>
+</header>
+<h1>INES Mapper 045 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_045">INES Mapper 045</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-07-05T09:47:08Z（rev 22818）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 045</div>
+<h2>説明</h2>
+<p>iNES Mapper 045 denotes multicart PCBs using the GA23C ASIC in its standard configuration. It is an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone with four outer bank registers.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>The four outer bank registers are accessed at address $6000. The first write goes to the first register, the second write to the second, and so on; the fifth write goes to the first register again. The outer bank registers overlay WRAM and function regardless of the MMC3's WRAM bits' setting.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers">MMC3-compatible registers</h2></div>
+<ul><li>Bank select ($8000-$9FFE, even)</li>
+<li>Bank data ($8001-$9FFF, odd)</li>
+<li>Mirroring ($A000-$BFFE, even)</li>
+<li>PRG RAM protect ($A001-$BFFF, odd)</li>
+<li>IRQ latch ($C000-$DFFE, even)</li>
+<li>IRQ reload ($C001-$DFFF, odd)</li>
+<li>IRQ disable ($E000-$FFFE, even)</li>
+<li>IRQ enable ($E001-$FFFF, odd)</li></ul>
+<p>These registers function identically to the <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>, with the PRG/CHR bank registers subject to masking by the outer bank registers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CHR-OR_LSB_($6000_#0,_write)"><span id="CHR-OR_LSB_.28.246000_.230.2C_write.29"></span>CHR-OR LSB ($6000 #0, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  CCCC CCCC
+  ++++-++++- Select CHR A10-A17, OR'd with MMC3's CHR A10-A17 masked according to CHR-AND
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-OR_LSB_($6000_#1,_write)"><span id="PRG-OR_LSB_.28.246000_.231.2C_write.29"></span>PRG-OR LSB ($6000 #1, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  ppPP PPPP
+  ||++-++++- Select PRG A13-A18, OR'd with MMC3's PRG A13-A18 masked according to PRG-AND
+  ++-------- Select PRG A19-A20
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR-AND,_CHR-OR/PRG-OR_MSB_($6000_#2,_write)"><span id="CHR-AND.2C_CHR-OR.2FPRG-OR_MSB_.28.246000_.232.2C_write.29"></span>CHR-AND, CHR-OR/PRG-OR MSB ($6000 #2, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  PPCC cccc
+  |||| ++++- Select number of CHR bits from MMC3
+  ||||       ($F: 256 KiB, $E: 128 KiB ... $7-$0: 1 KiB)
+  ||++------ Select CHR A18-A19
+  ++-------- Select CHR A20-A21 and PRG A21-22
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-AND,_register_lock_($6000_#3,_write)"><span id="PRG-AND.2C_register_lock_.28.246000_.233.2C_write.29"></span>PRG-AND, register lock ($6000 #3, write)</h2></div>
+<pre>Mask: $F001
+
+D~7654 3210
+  ---------
+  1LPP PPPP
+   |++ ++++- Select PRG-AND mask (inverted)
+   |||       ($00: 512 KiB, $20: 256 KiB...)
+   +-------- 1=Lock outer bank registers
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Reset_outer_bank_registers_and_release_lock_($6001,_write)"><span id="Reset_outer_bank_registers_and_release_lock_.28.246001.2C_write.29"></span>Reset outer bank registers and release lock ($6001, write)</h2></div>
+<p>Writing any value to $6001 (mask: $F001) resets the outer bank registers as a soft reset would, clearing the "Lock" bit and making the next write to $6000 go to register #0.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Menu_Selection_#1_($5000-$5FFF,_read)"><span id="Menu_Selection_.231_.28.245000-.245FFF.2C_read.29"></span>Menu Selection #1 ($5000-$5FFF, read)</h2></div>
+<p>The <i>超强年度新卡 (Super New Year Cart) 15-in-1</i> multicart has a DIP switch whose setting causes the menu program to select one of eight different menus.
+</p>
+<pre>A~FEDC BA98 7654 3210  D~7654 3210
+  -------------------    ---------
+  0101 AAAA AAAA ....    .... ...D
+       ++++-++++-----------------+- 1=If DIP switch is in the position selected by the corresponding A bit
+</pre>
+<p>This means that:
+</p>
+<ul><li>If the dip switch is in the "0" position, reads from $5010 return with D0 set while reads from $5020, $5040...$5800 return with D0 clear.</li>
+<li>If the dip switch is in the "1" position, reads from $5020 return with D0 set while reads from $5010, $5040...$5800 return with D0 clear.</li>
+<li>If the dip switch is in the "7" position, reads from $5800 return with D0 set while reads from $5010, $5020...$5400 return with D0 clear.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Menu_Selection_#2"><span id="Menu_Selection_.232"></span>Menu Selection #2</h2></div>
+<p>Some multicarts select between five different menus by connecting one of the higher address lines to PRG /CE. The menu code selects between menus by checking which of the higher address lines disables PRG-ROM when set.
+</p>
+<pre>Selection 0: No address line connected to PRG /CE
+Selection 1: PRG A20 connected to PRG /CE
+Selection 2: CHR A20 connected to PRG /CE
+Selection 3: PRG A19 connected to PRG /CE
+Selection 4: CHR A19 connected to PRG /CE
+</pre>
+<p>Cartridges with 1 MiB of PRG-/CHR-ROM cannot use selections 3/4, cartridges with 2 MiB of more of PRG-/CHR-ROM cannot use this menu selection mechanism.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>Some multicart menus write the same values to the outer bank registers multiple times. Experiments during dumping do not suggest that this is necessary.</li>
+<li>NES 2.0 Mappers <a href="../item/mapper__nes-2-0-mapper-356.html" title="NES 2.0 Mapper 356">356</a>, <a href="../item/mapper__nes-2-0-mapper-372.html" title="NES 2.0 Mapper 372">372</a> and <a href="../item/mapper__nes-2-0-mapper-373.html" title="NES 2.0 Mapper 373">373</a> repurpose bits from outer bank register #2 for other things.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-269.html" title="NES 2.0 Mapper 269">NES 2.0 Mapper 269</a> is an enhanced plug-and-play console variant of this mapper.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-556.html" title="NES 2.0 Mapper 556">NES 2.0 Mapper 556</a> is similar to this mapper, but the register is moved to $5000 and repurposed a bit in the second write to select MMC3/VRC4 mode.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-356.html">NES 2.0 Mapper 356</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-372.html">NES 2.0 Mapper 372</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-373.html">NES 2.0 Mapper 373</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-269.html">NES 2.0 Mapper 269</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-556.html">NES 2.0 Mapper 556</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-044.html">≪ 前: INES Mapper 044</a></span><span><a href="../item/mapper__ines-mapper-046.html">次: INES Mapper 046 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

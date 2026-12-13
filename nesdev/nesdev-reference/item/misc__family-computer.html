@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Computer | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Family Computer</div>
+</header>
+<h1>Family Computer <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Family_Computer">Family Computer</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-25T23:27:40Z（rev 23007）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Family Computer</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Nintendo-Family-Computer.png">File:Nintendo-Family-Computer.png</a>] The Family Computer, also known as the Famicom</p>
+<p>The <b>Family Computer</b> (HVC-001: <b>Famicom</b>, <b>FC</b> for short) is a video game console made by Nintendo and sold in Japan starting in 1983. The console would later be sold in Taiwan and Hong Kong.
+</p><p>The Nintendo Entertainment System (NES), which Nintendo sold outside Japan a couple years later, is nearly identical in behavior but with several changes in the cords, controllers, and system look. While the Famicom was made to look friendly and well matched for a Japanese household with bright colors, the NES was designed as an "entertainment system" in order to get it into American retail stores who had been burned by the <a href="https://en.wikipedia.org/wiki/Video_game_crash_of_1983" class="extiw" title="wikipedia:Video game crash of 1983">video game crash</a> (known in Japan as the Atari shock).
+</p><p>The <b>New Famicom</b> (HVC-101: also known as the <b>AV Famicom</b>) is a Famicom model released in 1993 which outputs AV composite video. It is similar to the New-Style NES (NES-101). The original Famicom is sometimes called the RF Famicom to retroactively distinguish it from the AV Famicom, which is what this article will use.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Differences_from_the_NES">Differences from the NES</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input">Input</h3></div>
+<ul><li>On the RF Famicom, two controllers are hard-wired to the console. The AV Famicom uses standard NES controller ports.</li>
+<li><a href="../item/controller__standard-controller.html" title="Standard controller">Controller</a> 2 on the RF Famicom has a microphone in place of the Select and Start buttons; the missing buttons always return "not pressed".</li>
+<li>The controllers on early RF Famicom revisions had square rubber buttons, which were replaced with round plastic buttons on later revisions.</li>
+<li>There is a <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="Famicom expansion port pinout">15-pin expansion port</a> where the <a href="../item/controller__zapper.html" title="Zapper">Zapper</a> and other peripherals connect to. 1- and 2-player games tend to <a href="../item/controller__controller-reading-code.html#Standard_Read_for_2_Controllers_and_Famicom" title="Controller reading code">merge inputs</a> from from controllers 1 and 2 with controllers 3 and 4 connected this way.</li>
+<li>Only one peripheral may be connected at once. Despite using NES controller ports, the AV Famicom isn't wired to accept peripherals made for the NES. If a peripheral was made for both the NES and the Famicom, the protocol may differ between the two, such as the <a href="../item/controller__power-pad.html" title="Power Pad">Power Pad</a>, <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a>, and <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a>.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Output">Output</h3></div>
+<ul><li>The RF Famicom had only RF output, not the AV output seen on the front-loading NES. Modifications to produce an AV output are common on second-hand units.</li>
+<li>The Famicom is always NTSC. PAL Famiclones were designed for compatibility with the Famicom; the <a href="../item/programming__cycle-reference-chart.html#Clock_rates" title="Cycle reference chart">clock rate</a> preserved the ratio of PPU to CPU cycles, and extra scanlines were added to the post-render period instead of vertical blanking so that cycle-counting mapper IRQs and cycle-timed NMI handlers continue to work.</li>
+<li>The Sharp Famicom Titler (AN-510) and <a href="../item/misc__sharp-c1.html" title="Sharp C1">Sharp C1</a> (Famicom TV) have different <a href="../item/ppu__ppu-palettes.html#2C03_and_2C05" title="PPU palettes">palettes</a> and <a href="../item/ppu__colour-emphasis.html" title="Colour emphasis">emphasis</a> behavior compared to other Famicom models due to them using RGB PPUs. Some commercial Famicom games are labelled as incompatible with these models.</li>
+<li>The APU on the earliest Famicom revisions doesn't support 93-step <a href="../item/apu__apu-noise.html" title="APU Noise">noise</a> (instead playing it as normal noise), and has a different noise period for rate $F.</li>
+<li>The Famicom audio path loops through the cartridge connector. This allows cartridges to generate their own audio and mix it with the console's audio. A number of cartridges have their own <a href="https://www.nesdev.org/wiki/List_of_games_with_expansion_audio" title="List of games with expansion audio">audio synthesizers</a>. <i>Famicom Karaoke Studio</i> is an example of a cartridge that provides its own microphone. The Sharp C1 is incompatible with these games as it uses the audio path to detect inserted cartridges.</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Other">Other</h3></div>
+<ul><li>Reset acts like a top-loading NES, not a front-loading NES: the Reset button resets only the CPU, not the PPU.</li>
+<li>The "cassette" connector on the Famicom is smaller than the "Game Pak" connector on the NES. Famicom cassettes have 60 pins instead of 72. However, the pin pitch is slightly wider: 2.54 mm (0.1 in) on the Famicom vs. a non-standard 2.50 mm on the NES.</li>
+<li>No expansion port on the bottom, and no ten pass-through pins on the cassette connector.</li>
+<li>No <a href="../item/hardware__cic-lockout-chip.html" title="CIC lockout chip">CIC lockout chip</a>.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://www.nintendo.com/jp/famicom/hardware/index.html">Family Computer - Nintendo</a> (Japanese)</li>
+<li><a rel="nofollow" class="external text" href="https://famiwiki.net/wiki/Family_Computer">Family Computer - FamiWiki</a></li>
+<li><a rel="nofollow" class="external text" href="https://www.mariowiki.com/Family_Computer">Family Computer - MarioWiki</a></li>
+<li><a rel="nofollow" class="external text" href="https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF">Family Computer - Wikipedia</a> (Japanese)</li>
+<li><a rel="nofollow" class="external text" href="https://famicomworld.com/system/">System « Famicom World</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__controller-reading-code.html">Controller reading code</a></li>
+<li><a href="../item/controller__power-pad.html">Power Pad</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/misc__sharp-c1.html">Sharp C1</a></li>
+<li><a href="../item/ppu__ppu-palettes.html">PPU palettes</a></li>
+<li><a href="../item/ppu__colour-emphasis.html">Colour emphasis</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/hardware__cic-lockout-chip.html">CIC lockout chip</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__famicombox-database.html">≪ 前: FamicomBox database</a></span><span><a href="../item/misc__family-computer-network-adapter.html">次: Family Computer Network Adapter ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

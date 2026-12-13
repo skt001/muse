@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPU ALL | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ CPU ALL</div>
+</header>
+<h1>CPU ALL <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CPU_ALL">CPU ALL</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-09-22T07:36:51Z（rev 22067）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CPU ALL</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading1"><h1 id="CPU">CPU</h1></div>
+<p>The NES CPU core is based on the 6502 processor and runs at approximately 1.79 MHz (1.66 MHz in a PAL NES). It is made by <a rel="nofollow" class="external text" href="http://en.wikipedia.org/wiki/Ricoh">Ricoh</a> and lacks the MOS6502's decimal mode. In the NTSC NES, the <a rel="nofollow" class="external text" href="http://en.wikipedia.org/wiki/Ricoh_2A03">RP2A03</a> chip contains the CPU and APU; in the PAL NES, the CPU and APU are contained within the <a rel="nofollow" class="external text" href="http://en.wikipedia.org/wiki/Ricoh_2A03">RP2A07</a> chip. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sections">Sections</h2></div>
+<ul><li><a href="../item/cpu__6502-instructions.html" title="6502 instructions">CPU instructions</a></li>
+<li><a href="../item/cpu__cpu-addressing-modes.html" title="CPU addressing modes">CPU addressing modes</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">CPU memory map</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html" title="CPU power up state">CPU power-up state</a></li>
+<li><a href="../item/cpu__cpu-registers.html" title="CPU registers">CPU registers</a></li>
+<li><a href="../item/misc__status-flags.html" class="mw-redirect" title="CPU status flag behavior">CPU status flag behavior</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a></li>
+<li><a href="../item/cpu__cpu-unofficial-opcodes.html" title="CPU unofficial opcodes">Unofficial opcodes</a></li>
+<li><a href="../item/cpu__cpu-pinout.html" title="CPU pinout">CPU pin-out and signals</a>, and other <a href="../item/hardware__hardware-pinout.html" title="Hardware pinout">hardware pin-outs</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Frequencies">Frequencies</h2></div>
+<p>The CPU generates its clock signal by dividing the master clock signal.
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Rate</th>
+<th>NTSC NES/Famicom</th>
+<th>PAL NES</th>
+<th>Dendy
+</th></tr>
+<tr>
+<td>Color subcarrier frequency <i>f<sub>sc</sub></i> (exact)</td>
+<td>3579545.<span style="text-decoration:overline;">45</span> Hz (315/88 MHz)</td>
+<td>4433618.75 Hz</td>
+<td>4433618.75 Hz
+</td></tr>
+<tr>
+<td>Color subcarrier frequency <i>f<sub>sc</sub></i> (approx.)</td>
+<td>3.579545 MHz</td>
+<td>4.433619 MHz</td>
+<td>4.433619 MHz
+</td></tr>
+<tr>
+<td>Master clock frequency 6<i>f<sub>sc</sub></i></td>
+<td>21.477272 MHz</td>
+<td>26.601712 MHz</td>
+<td>26.601712 MHz
+</td></tr>
+<tr>
+<td>Clock divisor <i>d</i></td>
+<td>12</td>
+<td>16</td>
+<td>15
+</td></tr>
+<tr>
+<td>CPU clock frequency 6<i>f<sub>sc</sub></i>/<i>d</i></td>
+<td>1.789773 MHz (~559 ns per cycle)</td>
+<td>1.662607 MHz (~601 ns per cycle)</td>
+<td>1.773448 MHz (~564 ns per cycle)
+</td></tr></tbody></table>
+<p>* The vast majority of PAL famiclones use a chipset or NOAC with this timing. A small number have UMC UA6540+6541, which also uses PAL NES timing.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>There are no differences in the execution of illegal 6502 opcodes between the 2A03 and the 2A07.</li>
+<li>Every cycle on 6502 is either a read or a write cycle.</li>
+<li>A printer friendly version covering all section is available <a class="mw-selflink selflink">here</a>.</li>
+<li>Emulator authors may wish to emulate the NTSC NES/Famicom CPU at 21441960 Hz ((341×262−0.5)×4×60) to ensure a synchronised/stable 60 frames per second.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__cycle-reference-chart.html" title="Cycle reference chart">Cycle reference chart</a></li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/2A03%20technical%20reference.txt">2A03 technical reference</a> by Brad Taylor. (Pretty old at this point; information on the wiki might be more up-to-date.)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=3&amp;t=17213#p216082">nesdev forum: Eugene.S provides a list of famiclones</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=223679#p223679">nesdev forum: Mesen - NES Emulator</a></span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading1"><h1 id="Memory_map">Memory map</h1></div>
+<table class="tabular">
+<tbody><tr>
+<th>Address range</th>
+<th>Size</th>
+<th>Device
+</th></tr>
+<tr>
+<td>$0000–$07FF</td>
+<td>$0800</td>
+<td>2 KB internal RAM
+</td></tr>
+<tr>
+<td>$0800–$0FFF</td>
+<td>$0800</td>
+<td rowspan="3"><a href="../item/ppu__mirroring.html#Memory_Mirroring" title="Mirroring">Mirrors</a> of $0000–$07FF
+</td></tr>
+<tr>
+<td>$1000–$17FF</td>
+<td>$0800
+</td></tr>
+<tr>
+<td>$1800–$1FFF</td>
+<td>$0800
+</td></tr>
+<tr>
+<td>$2000–$2007</td>
+<td>$0008</td>
+<td><a href="../item/ppu__ppu-registers.html" title="PPU registers">NES PPU registers</a>
+</td></tr>
+<tr>
+<td>$2008–$3FFF</td>
+<td>$1FF8</td>
+<td>Mirrors of $2000–$2007 (repeats every 8 bytes)
+</td></tr>
+<tr>
+<td>$4000–$4017</td>
+<td>$0018</td>
+<td><a href="../item/apu__apu.html" title="APU">NES APU</a> and <a href="../item/cpu__2a03.html" title="2A03">I/O registers</a>
+</td></tr>
+<tr>
+<td>$4018–$401F</td>
+<td>$0008</td>
+<td>APU and I/O functionality that is normally disabled. See <a href="../item/cpu__cpu-test-mode.html" title="CPU Test Mode">CPU Test Mode</a>.
+</td></tr>
+<tr>
+<td>$4020–$FFFF<br><i>• $6000–$7FFF<br>• $8000–$FFFF</i></td>
+<td>$BFE0<br><i>$2000<br>$8000</i></td>
+<td>Unmapped. Available for cartridge use.<br><i>Usually cartridge RAM, when present.<br>Usually cartridge ROM and <a href="../item/mapper__mapper.html" title="Mapper">mapper</a> registers.</i>
+</td></tr></tbody></table>
+<ul><li>Some parts of the 2 KiB of internal RAM at $0000–$07FF have predefined purposes dictated by the 6502 architecture:
+<ul><li>$0000-$00FF: The zero page, which can be accessed with fewer bytes and cycles than other addresses</li>
+<li>$0100–$01FF: The page containing the stack, which can be located anywhere here, but typically starts at $01FF and grows downward</li></ul></li></ul>
+<dl><dd>Games may divide up the rest however the programmer deems useful. See <a href="../item/misc__sample-ram-map.html" title="Sample RAM map">Sample RAM map</a> for an example allocation strategy for this RAM. Most commonly, $0200-$02FF is used for the OAM buffer to be copied to PPU OAM during vblank.</dd></dl>
+<ul><li>The unmapped space at $4020-$FFFF can be used by cartridges for any purpose, such as ROM, RAM, and registers. Many common mappers place ROM and save/work RAM in these locations:
+<ul><li>$6000–$7FFF: Battery-backed save or work RAM (usually referred to as WRAM or PRG-RAM)</li>
+<li>$8000–$FFFF: ROM and mapper registers (see <a href="../item/mapper__mmc1.html" title="MMC1">MMC1</a> and <a href="../item/mapper__uxrom.html" title="UxROM">UxROM</a> for examples)</li></ul></li></ul>
+<dl><dd>The cartridge is able to passively observe reads from and writes to any address in the CPU address space, even outside this unmapped space, except for reads from $4015, the only readable register that is internal to the CPU. The cartridge can map writable registers anywhere, but its readable memory can only be placed where it does not interfere with other readable hardware, which would produce a <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflict</a>. While cartridges can map readable memory at $4000-$4014 and $4018-$401F, a quirk in the 2A03's register decoding can cause DMA to misbehave if the CPU is halted while reading from $4000-$401F, so it is recommended that cartridges only map readable memory from $4020-$FFFF.</dd></dl>
+<ul><li>If using <a href="../item/apu__apu-dmc.html" title="APU DMC">DPCM playback</a>, samples are limited to the following practical range:
+<ul><li>$C000–$FFF0: DPCM sample data</li></ul></li></ul>
+<dl><dd>Sample playback wraps around from $FFFF to $8000. The highest sample starting address is $FFC0 and longest sample is $FF1 bytes, so the full DPCM range is $C000-$FFFF and $8000-$8FB0, but making use of the wraparound is challenging because of banking and the presence of the CPU vectors.</dd></dl>
+<ul><li>The CPU expects interrupt vectors in a fixed place at the end of the unmapped space:
+<ul><li>$FFFA–$FFFB: NMI vector, which points at an <a href="../item/programming__nmi.html" title="NMI">NMI</a> handler</li>
+<li>$FFFC–$FFFD: Reset vector, which points at <a href="../item/programming__init-code.html" title="Init code">code to initialize the NES chipset</a></li>
+<li>$FFFE–$FFFF: IRQ/BRK vector, which may point at a mapper's <a href="../item/misc__irq.html" title="IRQ">interrupt</a> handler (or, less often, a handler for APU interrupts)</li></ul></li></ul>
+<dl><dd>These vectors are supplied by the cartridge. Unless a mapper fixes $FFFA–$FFFF to some known bank (normally by fixing an entire bank-sized region at the top of the address space, such as $C000-$FFFF, to a specific bank) or uses some sort of reset detection, the vectors (and a suitable reset code stub) must be present in all banks.</dd></dl>
+<ul><li>Reading from memory that is not mapped to anything normally returns <a href="../item/hardware__open-bus-behavior.html" title="Open bus behavior">open bus</a>. The cartridge hardware may affect open bus behavior across the entire CPU address space, such as by pulling bits high or low.</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Pin_out_and_signal_description">Pin out and signal description</h1></div>
+<div class="mw-heading mw-heading3"><h3 id="Pin_out">Pin out</h3></div>
+<pre>        .--\/--.
+ AD1 &lt;- |01  40| -- +5V
+ AD2 &lt;- |02  39| -&gt; OUT0
+/RST -&gt; |03  38| -&gt; OUT1
+ A00 &lt;- |04  37| -&gt; OUT2
+ A01 &lt;- |05  36| -&gt; /OE1
+ A02 &lt;- |06  35| -&gt; /OE2
+ A03 &lt;- |07  34| -&gt; R/W
+ A04 &lt;- |08  33| &lt;- /NMI
+ A05 &lt;- |09  32| &lt;- /IRQ
+ A06 &lt;- |10  31| -&gt; M2
+ A07 &lt;- |11  30| &lt;- TST (usually GND)
+ A08 &lt;- |12  29| &lt;- CLK
+ A09 &lt;- |13  28| &lt;&gt; D0
+ A10 &lt;- |14  27| &lt;&gt; D1
+ A11 &lt;- |15  26| &lt;&gt; D2
+ A12 &lt;- |16  25| &lt;&gt; D3
+ A13 &lt;- |17  24| &lt;&gt; D4
+ A14 &lt;- |18  23| &lt;&gt; D5
+ A15 &lt;- |19  22| &lt;&gt; D6
+ GND -- |20  21| &lt;&gt; D7
+        `------'
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Signal_description">Signal description</h3></div>
+<p>Active-Low signals are indicated by a "/". Every cycle is either a read or a write cycle.
+</p>
+<ul><li><b>CLK</b> : 21.47727 MHz (NTSC) or 26.6017 MHz (PAL) clock input. Internally, this clock is divided by 12 (NTSC <a href="../item/cpu__cpu.html" title="CPU">2A03</a>) or 16 (PAL <a href="../item/cpu__cpu.html" title="CPU">2A07</a>) to feed the 6502's clock input φ0, which is in turn inverted to form φ1, which is then inverted to form φ2. φ1 is high during the first phase (half-cycle) of each CPU cycle, while φ2 is high during the second phase.</li>
+<li><b>AD1</b> : Audio out pin (both pulse waves).</li>
+<li><b>AD2</b> : Audio out pin (triangle, noise, and DPCM).</li>
+<li><b>Axx</b> and <b>Dx</b> : Address and data bus, respectively. <b>Axx</b> holds the target address during the entire read/write cycle. For reads, the value is read from <b>Dx</b> during φ2. For writes, the value appears on <b>Dx</b> during φ2 (and no sooner).</li>
+<li><b>OUT0..OUT2</b> : Output pins used by the controllers ($4016 output latch bits 0-2). These 3 pins are connected to either the <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="NES expansion port pinout">NES</a> or <a href="../item/hardware__expansion-port.html" class="mw-redirect" title="Famicom expansion port pinout">Famicom's</a> expansion port, and <b>OUT0</b> is additionally used as the "strobe" signal (OUT) on both <a href="../item/controller__controller-port-pinout.html" title="Controller port pinout">controller ports</a>.</li>
+<li><b>/OE1</b> and <b>/OE2</b> : Controller ports (for controller #1 and #2 respectively). Each enable the output of their respective controller, if present.</li>
+<li><b>R/W</b> : Read/write signal, which is used to indicate operations of the same names. Low is write. <b>R/W</b> stays high/low during the entire read/write cycle.</li>
+<li><b>/NMI</b> : Non-maskable interrupt pin. See the 6502 manual and <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a> for more details.</li>
+<li><b>/IRQ</b> : Interrupt pin. See the 6502 manual and <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">CPU interrupts</a> for more details.</li>
+<li><b>M2</b> : Can be considered as a "signals ready" pin. It is a modified version the 6502's φ2 (which roughly corresponds to the CPU input clock φ0) that allows for slower ROMs. CPU cycles begin at the point where <b>M2</b> goes low.
+<ul><li>In the NTSC 2A03E, G, and H, <b>M2</b> has a <a href="../item/history__glossary.html" title="Glossary">duty cycle</a> of 15/24 (5/8), or 350ns/559ns. Equivalently, a CPU read (which happens during the second, high phase of <b>M2</b>) takes 1 and 7/8th PPU cycles. The internal φ2 duty cycle is exactly 1/2 (one half).</li>
+<li>In the PAL 2A07, <b>M2</b> has a duty cycle of 19/32, or 357ns/601ns, or 1.9 out of 3.2 pixels.</li>
+<li>In the original NTSC 2A03 (no letter), M2 has a duty cycle of 17/24, or 396ns/559ns, or 2 and 1/8th pixels.</li></ul></li>
+<li><b><a href="../item/cpu__cpu-test-mode.html" title="CPU Test Mode">TST</a></b> : (tentative name) Pin 30 is special: normally it is grounded in the NES, Famicom, Vs. System, and other Nintendo Arcade Boards (Punch-Out!! and Donkey Kong 3). But if it is pulled high on the RP2A03G, extra diagnostic registers to test the sound hardware are enabled from $4018 through $401A, and the joystick ports $4016 and $4017 become open bus. On the RP2A07 and the RP2A03E<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, pulling pin 30 high instead causes the CPU to stop execution by means of deactivating the embedded 6502's /RDY input, and the PC10 uses this to pause or crash the CPU.</li>
+<li><b>/RST</b> : When low, holds CPU in reset state, during which all CPU pins (except pin 2) are in high impedance state. When released, CPU starts executing code (read $FFFC, read $FFFD, ...) after 6 M2 clocks.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References_2">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://forums.nesdev.org/viewtopic.php?p=304145#p304145">https://forums.nesdev.org/viewtopic.php?p=304145#p304145</a></span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading1"><h1 id="Power_up_state">Power up state</h1></div>
+<p>Initial tests on the power-up/reset state of the CPU/APU and RAM contents were done using an NTSC front-loading NES from 1988 with a RP2A03G CPU on the NES-CPU-07 board revision.
+</p><p>Countless bugs in <a href="../item/misc__game-bugs.html" title="Game bugs">commercial</a> and <a href="../item/misc__program-compatibility.html" title="Program compatibility">homebrew</a> games exist because of a reliance on the initial system state. An NES programmer should not rely on the state of CPU/APU registers and RAM contents not guaranteed at power-up/reset.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="CPU_2">CPU</h2></div>
+<table class="wikitable">
+<caption>Initial <a href="../item/cpu__cpu-registers.html" title="CPU registers"> CPU Register</a> Values
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td>A, X, Y</td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td>PC</td>
+<td>($FFFC)</td>
+<td>($FFFC)
+</td></tr>
+<tr>
+<td><a href="../item/misc__stack.html" title="Stack">S</a><sup id="cite_ref-reset-stack-push_4-0" class="reference"><a href="#cite_note-reset-stack-push-4"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup></td>
+<td>$00 - 3 = $FD</td>
+<td>S -= 3
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#C:_Carry" title="Status flags">C</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#Z:_Zero" title="Status flags">Z</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#I:_Interrupt_Disable" title="Status flags">I</a></td>
+<td>1</td>
+<td>1
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#D:_Decimal" title="Status flags">D</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#V:_Overflow" title="Status flags">V</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/misc__status-flags.html#N:_Negative" title="Status flags">N</a></td>
+<td>0</td>
+<td>unchanged
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="APU">APU</h2></div>
+<table class="wikitable">
+<caption>Initial <a href="../item/apu__apu.html" title="APU">APU</a> Register Values
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-pulse.html" title="APU Pulse">Pulses</a> ($4000-$4007)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> ($4008-$400B)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-triangle.html" title="APU Triangle">Triangle</a> phase</td>
+<td>?</td>
+<td>0 (output = 15)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> ($400C-$400F)</td>
+<td>0</td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-noise.html" title="APU Noise">Noise</a> 15-bit LFSR</td>
+<td>$0000 (all 0s, first clock shifts in a 1)<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup></td>
+<td>unchanged?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> flags and rate ($4010)<sup id="cite_ref-ebd_6-0" class="reference"><a href="#cite_note-ebd-6"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> direct load ($4011)<sup id="cite_ref-ebd_6-1" class="reference"><a href="#cite_note-ebd-6"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>[$4011] &amp;= 1
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> sample address ($4012)<sup id="cite_ref-ebd_6-2" class="reference"><a href="#cite_note-ebd-6"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> sample length ($4013)<sup id="cite_ref-ebd_6-3" class="reference"><a href="#cite_note-ebd-6"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup></td>
+<td>0</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0? (revision-dependent?)</td>
+<td>? (revision-dependent?)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu.html" title="APU"> Status</a> ($4015)</td>
+<td>0 (all channels disabled)</td>
+<td>0 (all channels disabled)
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> ($4017)</td>
+<td>0 (<b>frame IRQ enabled</b>)</td>
+<td>unchanged
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_7-0" class="reference"><a href="#cite_note-$4017_lfsr-7"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>revision-dependent
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Revision-dependent_Register_Values">Revision-dependent Register Values</h3></div>
+<table class="wikitable">
+<caption>2A03 letterless
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0?</td>
+<td>?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_7-1" class="reference"><a href="#cite_note-$4017_lfsr-7"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>unchanged
+</td></tr></tbody></table>
+<table class="wikitable">
+<caption>2A03E, 2A03G, 2A07, various clones
+</caption>
+<tbody><tr>
+<th>Register
+</th>
+<th>At Power
+</th>
+<th>After Reset
+</th></tr>
+<tr>
+<td><a href="../item/apu__apu-dmc.html" title="APU DMC">DMC</a> LFSR</td>
+<td>0?</td>
+<td>?
+</td></tr>
+<tr>
+<td><a href="../item/apu__apu-frame-counter.html" title="APU Frame Counter">Frame Counter</a> LFSR<sup id="cite_ref-$4017_lfsr_7-2" class="reference"><a href="#cite_note-$4017_lfsr-7"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup></td>
+<td>$7FFF (all 1s)</td>
+<td>$7FFF (all 1s)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="RAM_contents">RAM contents</h2></div>
+<p>Internal RAM ($0000-$07FF) and cartridge RAM (usually $6000–$7FFF, depends on mapper) have an unreliable state on power-up and is unchanged after a reset. Some machines may have consistent RAM contents at power-up, but others may not. Emulators often implement a consistent RAM startup state (e.g. all $00 or $FF, or a particular pattern), and <a href="https://www.nesdev.org/wiki/Flashcart" class="mw-redirect" title="Flashcart"> flashcarts</a> may partially or fully initialize RAM before starting a program.
+</p><p>Battery-backed save RAM and other types of SRAM/NVRAM have an unreliable state on the first power-up and is generally unchanged after subsequent resets and power-ups. However, there is an added chance of data corruption due to loss of power or other external factors (bugs, cheats, etc). Emulators and flashcarts may initialize save files with a consistent state (much like other sections of RAM) and persist this data without corruption after closing or reloading a game.
+</p><p>Because of these factors, an NES programmer must be careful not to blindly trust the initial contents of RAM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Best_practices">Best practices</h2></div>
+<ul><li>Configure the emulator so it provides a random system state and random RAM contents on power-up.
+<ul><li><a rel="nofollow" class="external text" href="https://www.mesen.ca/">Mesen</a> provides a set of such emulation options recommended for developers, along with a debugger setting to break execution on all reads from uninitialized RAM.</li></ul></li>
+<li>Refer to the <a href="../item/programming__init-code.html" title="Init code">init code</a> article when setting up the reset handler. The sample implementation is a good point to start from.
+<ul><li>If you are using an <a href="../item/apu__audio-drivers.html" title="Audio drivers">audio driver</a>, make sure to call its initialization routine in the reset handler before playing any sound.</li></ul></li>
+<li>If some RAM state is intended to persist across resets, ensure that the checks used to do so are robust against random initial RAM contents. (e.g. unique multi-byte signatures, checksum calculations, etc)</li>
+<li>Validate any data read from potentially unreliable sources before using it. For example, the stats of an RPG character could be checked against valid ranges when loading them from a save.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also_2">See also</h2></div>
+<ul><li><a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">PPU power up state</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References_3">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-reset-stack-push-4"><span class="mw-cite-backlink"><a href="#cite_ref-reset-stack-push_4-0">↑</a></span> <span class="reference-text">RESET uses the logic shared with NMI, IRQ, and BRK that would push PC and P. However, like <a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html#masking_of_the_stack_writes_during_RESET" title="Visual6502wiki/6502 BRK and B bit">some but not all 6502s</a>, the 2A03 prohibits writes during reset. <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=184247#p184247">This test</a> relies on open bus being precharged by these reads. See <a rel="nofollow" class="external text" href="https://www.youtube.com/watch?v=fWqBmmPQP40&amp;t=41m45s">27c3: Reverse Engineering the MOS 6502 CPU (en)</a> from 41:45 onward for details</span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=172797#p172797">Noise channel init log</a></span>
+</li>
+<li id="cite_note-ebd-6"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-ebd_6-0">3.0</a></sup> <sup><a href="#cite_ref-ebd_6-1">3.1</a></sup> <sup><a href="#cite_ref-ebd_6-2">3.2</a></sup> <sup><a href="#cite_ref-ebd_6-3">3.3</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=231773#p231773">DMC power-up state manifests as buzzing in Eliminator Boat Duel</a></span>
+</li>
+<li id="cite_note-$4017_lfsr-7"><span class="mw-cite-backlink">↑ <sup><a href="#cite_ref-$4017_lfsr_7-0">4.0</a></sup> <sup><a href="#cite_ref-$4017_lfsr_7-1">4.1</a></sup> <sup><a href="#cite_ref-$4017_lfsr_7-2">4.2</a></sup></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=214939#p214939">2A03letterless is missing transistor to set frame counter LFSR on reset</a></span>
+</li>
+</ol></div>
+<div class="mw-heading mw-heading1"><h1 id="Status_flag_behavior">Status flag behavior</h1></div>
+<p>The <b>flags</b> register, also called <b>processor status</b> or just <b>P</b>, is one of the six architectural registers on the 6502 family CPU. It is composed of six one-bit registers. Instructions modify one or more bits and leave others unchanged.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Flags">Flags</h2></div>
+<p>Instructions that save or restore the flags map them to bits in the architectural 'P' register as follows:
+</p>
+<pre>7  bit  0
+---- ----
+NV1B DIZC
+|||| ||||
+|||| |||+- <a href="#C:_Carry">Carry</a>
+|||| ||+-- <a href="#Z:_Zero">Zero</a>
+|||| |+--- <a href="#I:_Interrupt_Disable">Interrupt Disable</a>
+|||| +---- <a href="#D:_Decimal">Decimal</a>
+|||+------ (No CPU effect; see: <a href="#The_B_flag">the B flag</a>)
+||+------- (No CPU effect; always pushed as 1)
+|+-------- <a href="#V:_Overflow">Overflow</a>
++--------- <a href="#N:_Negative">Negative</a>
+</pre>
+<ul><li>The PHP (Push Processor Status) and PLP (Pull Processor Status) instructions can be used to retrieve or set this register directly via the stack.</li>
+<li><a href="../item/cpu__cpu-interrupts.html" class="mw-redirect" title="Interrupts">Interrupts</a> (NMI and IRQ/BRK) implicitly push the status register to the stack.</li>
+<li>Interrupts returning with RTI will implicitly pull the saved status register from the stack.</li>
+<li>The two bits with no CPU effect are ignored when pulling flags from the stack; there are no corresponding registers for them in the CPU.</li>
+<li>When P is displayed as a single 8-bit register by debuggers, there is no convention for what values to use for bits 5 and 4 and their values should not be considered meaningful.</li></ul>
+<p><span id="C"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="C:_Carry">C: Carry</h3></div>
+<hr>
+<ul><li>After ADC, this is the carry result of the addition.</li>
+<li>After SBC or CMP, both of which do subtraction, this flag will be set if no borrow was the result, or alternatively a "greater than or equal" result.</li>
+<li>After a shift instruction (ASL, LSR, ROL, ROR), this contains the bit that was shifted out.</li>
+<li>Increment and decrement instructions do not affect the carry flag.</li>
+<li>Can be set or cleared directly with SEC or CLC.</li></ul>
+<p><span id="Z"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Z:_Zero">Z: Zero</h3></div>
+<hr>
+<ul><li>After most instructions that have a value result, this flag will either be set or cleared based on whether or not that value is equal to zero.</li></ul>
+<p><span id="I"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="I:_Interrupt_Disable">I: Interrupt Disable</h3></div>
+<hr>
+<ul><li>When set, IRQ <a href="../item/cpu__cpu-interrupts.html" class="mw-redirect" title="Interrupts">interrupts</a> are inhibited. NMI, BRK, and reset are not affected.</li>
+<li>Can be set or cleared directly with SEI or CLI.</li>
+<li>Automatically set by the CPU after pushing flags to the stack when any interrupt is triggered (NMI, IRQ/BRK, or reset). Restored to its previous state from the stack when leaving an interrupt handler with RTI.</li>
+<li>If an IRQ is pending when this flag is cleared (i.e. the <a href="../item/misc__irq.html" title="IRQ">/IRQ</a> line is low), an interrupt will be triggered immediately. However, the effect of toggling this flag is delayed 1 instruction when caused by SEI, CLI, or PLP.</li></ul>
+<p><span id="D"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="D:_Decimal">D: Decimal</h3></div>
+<hr>
+<ul><li>On the NES, decimal mode is disabled and so this flag has no effect. However, it still exists and can be observed and modified, as normal.</li>
+<li>On the original 6502, this flag causes some arithmetic instructions to use <a href="https://en.wikipedia.org/wiki/Binary-coded_decimal" class="extiw" title="wikipedia:Binary-coded decimal">binary-coded decimal</a> representation to make base 10 calculations easier.</li>
+<li>Can be set or cleared directly with SED or CLD.</li></ul>
+<p><span id="V"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="V:_Overflow">V: Overflow</h3></div>
+<hr>
+<ul><li>ADC and SBC will set this flag if the signed result would be invalid<sup id="cite_ref-8" class="reference"><a href="#cite_note-8"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, necessary for making signed comparisons<sup id="cite_ref-9" class="reference"><a href="#cite_note-9"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>.</li>
+<li>BIT will load bit 6 of the addressed value directly into the V flag.</li>
+<li>Can be cleared directly with CLV. There is no corresponding set instruction, and the NES CPU does not expose the 6502's Set Overflow (SO) pin.</li></ul>
+<p><span id="N"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="N:_Negative">N: Negative</h3></div>
+<hr>
+<ul><li>After most instructions that have a value result, this flag will contain bit 7 of that result.</li>
+<li>BIT will load bit 7 of the addressed value directly into the N flag.</li></ul>
+<p><span id="B"></span>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="The_B_flag">The B flag</h3></div>
+<hr>
+<p>While there are only six flags in the processor status register within the CPU, the value pushed to the stack contains additional state in bit 4 called the B flag that can be useful to software. The value of B depends on what caused the flags to be pushed. Note that this flag does not represent a register that can hold a value, but rather a transient signal in the CPU controlling whether it was processing an interrupt when the flags were pushed. B is 0 when pushed by interrupts (<a href="../item/programming__nmi.html" title="NMI">NMI</a> and <a href="../item/misc__irq.html" title="IRQ">IRQ</a>) and 1 when pushed by instructions (BRK and PHP).
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Cause</th>
+<th>B flag
+</th></tr>
+<tr>
+<td><a href="../item/programming__nmi.html" title="NMI">NMI</a></td>
+<td>0
+</td></tr>
+<tr>
+<td><a href="../item/misc__irq.html" title="IRQ">IRQ</a></td>
+<td>0
+</td></tr>
+<tr>
+<td>BRK</td>
+<td>1
+</td></tr>
+<tr>
+<td>PHP</td>
+<td>1
+</td></tr></tbody></table>
+<p>Because IRQ and BRK use the same IRQ vector, testing the state of the B flag pushed by the interrupt to the stack is the only way for an IRQ handler to distinguish between them. The B flag also allows software to identify whether <a href="../item/cpu__cpu-interrupts.html#Interrupt_hijacking" title="CPU interrupts">interrupt hijacking</a> has occurred, where an NMI overrides the BRK instruction, but the B flag is still set by the BRK. However, testing this bit from the stack is fairly slow, which is one reason why BRK wasn't used as a syscall mechanism. Instead, it was more often used to trigger a patching mechanism that hung off the IRQ vector: a single byte in programmable ROM would be forced to 0, and the IRQ handler would pick something to do instead based on the program counter.
+</p><p>Some debugging tools, such as <a href="../item/cpu__visual6502wiki-jssimuserhelp.html" title="Visual6502wiki/JssimUserHelp">Visual6502</a>, display the B flag as bit 4 of P as a matter of convenience.
+The user can see it turn off at the start of an interrupt and back on after the CPU reads the vector.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=64224#p64224">koitsu's explanation</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="References_4">References</h3></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-8"><span class="mw-cite-backlink"><a href="#cite_ref-8">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/vflag.html">Article: The Overflow (V) Flag Explained</a></span>
+</li>
+<li id="cite_note-9"><span class="mw-cite-backlink"><a href="#cite_ref-9">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/compare_beyond.html#5">Article: Beyond 8-bit Unsigned Comparisons</a>, Signed Comparisons</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__6502-instructions.html">6502 instructions</a></li>
+<li><a href="../item/cpu__cpu-addressing-modes.html">CPU addressing modes</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html">CPU memory map</a></li>
+<li><a href="../item/cpu__cpu-power-up-state.html">CPU power up state</a></li>
+<li><a href="../item/cpu__cpu-registers.html">CPU registers</a></li>
+<li><a href="../item/misc__status-flags.html">Status flags</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/cpu__cpu-unofficial-opcodes.html">CPU unofficial opcodes</a></li>
+<li><a href="../item/cpu__cpu-pinout.html">CPU pinout</a></li>
+<li><a href="../item/hardware__hardware-pinout.html">Hardware pinout</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/cpu__2a03.html">2A03</a></li>
+<li><a href="../item/cpu__cpu-test-mode.html">CPU Test Mode</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/misc__sample-ram-map.html">Sample RAM map</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/programming__init-code.html">Init code</a></li>
+<li><a href="../item/misc__irq.html">IRQ</a></li>
+<li><a href="../item/hardware__open-bus-behavior.html">Open bus behavior</a></li>
+<li><a href="../item/cpu__cpu.html">CPU</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/controller__controller-port-pinout.html">Controller port pinout</a></li>
+<li><a href="../item/history__glossary.html">Glossary</a></li>
+<li><a href="../item/misc__game-bugs.html">Game bugs</a></li>
+<li><a href="../item/misc__program-compatibility.html">Program compatibility</a></li>
+<li><a href="../item/misc__stack.html">Stack</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/apu__apu-triangle.html">APU Triangle</a></li>
+<li><a href="../item/apu__apu-noise.html">APU Noise</a></li>
+<li><a href="../item/apu__apu-frame-counter.html">APU Frame Counter</a></li>
+<li><a href="../item/apu__audio-drivers.html">Audio drivers</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502-brk-and-b-bit.html">Visual6502wiki/6502 BRK and B bit</a></li>
+<li><a href="../item/cpu__visual6502wiki-jssimuserhelp.html">Visual6502wiki/JssimUserHelp</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__cpu.html">≪ 前: CPU</a></span><span><a href="../item/cpu__cpu-test-mode.html">次: CPU Test Mode ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

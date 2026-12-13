@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NMI thread | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ NMI thread</div>
+</header>
+<h1>NMI thread <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NMI_thread">NMI thread</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-11-02T21:14:41Z（rev 21371）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NMI thread</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:Sprite_0_in_top_status_bar.jpg">File:Sprite 0 in top status bar.jpg</a>] Sprite 0 hit is used to split the screen.</p>
+<p>There are three main ways that a game loop on the NES can be organized:
+</p>
+<dl><dt>Main only</dt>
+<dd>Game logic and output in the main loop, and only incrementing a flag in the <a href="../item/programming__nmi.html" title="NMI">NMI</a> handler to let the main loop know that vertical blanking has begun. The drawback is that it's very easy for music to slow down or for raster splits to fail if the game is using too much CPU time. Several Squaresoft games use something like this.</dd>
+<dt>NMI only</dt>
+<dd>Game logic and output with the NMI handler in an infinite JMP loop. The NMI handler performs the following steps in order: PPU output, APU output, read controls, game logic. For example, <i>Super Mario Bros.</i> uses this.</dd>
+<dt>NMI and main</dt>
+<dd>Game logic in the main loop, PPU and APU output in the NMI handler.</dd></dl>
+<p>Waiting for vertical blank by waiting for the NMI handler to increment a flag is <a rel="nofollow" class="external text" href="http://c2.com/xp/DoTheSimplestThingThatCouldPossiblyWork.html">the simplest thing that could possibly work</a>.
+And it does work for games without a status bar or for games whose upper limit on CPU use is easy to predict.
+It may also work for games whose mapper has a scanline counter that triggers an IRQ.
+</p><p>But once your game world becomes more complex, the simple method may cause problems.
+For example, consider a video game that has a status bar and several critters running around.
+It may occasionally take longer than one screen to process AI, physics, and display updates once enough critters with complex movement patterns are spawned, such as multiple Hammer Brothers in <i>Super Mario Bros.</i> or all the <del>ducks</del> turtles in the middle of World 3-7 of <i>Super Mario Bros. 3</i>.
+This will cause your game to slow down when an NMI occurs while your game is doing something else.
+And if your scanline counter is based on sprite 0 hit and not an IRQ, it will cause visual glitches as the status bar flickers.
+</p><p>So sometimes, it's useful to do more than the bare minimum in your NMI handler.
+To make a top status bar rock-solid in the face of excessive game logic, you can move VRAM uploads and sprite 0 handling into the NMI handler.
+The main program <a href="../item/programming__the-frame-and-nmis.html" title="The frame and NMIs">prepares VRAM updates in main RAM</a>, and once the VRAM update request is ready, it turns on a flag VRAM_update_ready to let the NMI handler know.
+This is similar to <a href="https://en.wikipedia.org/wiki/Thread_(computer_science)" class="extiw" title="wikipedia:Thread (computer science)">multithreaded programming</a>, but because the NMI handler itself is never interrupted, the locking can be much simpler than it is in multithreaded programming on a PC.
+</p><p>The NMI thread has these steps:
+</p>
+<ol><li>Let the main program know that NMI has occurred, as in the simple method.</li>
+<li>Push all registers.</li>
+<li>If VRAM_update_ready is false, go to step 5.</li>
+<li>Copy data from the VRAM update request areas in RAM into VRAM and OAM.</li>
+<li>Set VRAM_update_ready to false.</li>
+<li>Set the scroll position using <a href="../item/ppu__ppu-registers.html" title="PPU registers">PPUCTRL and PPUSCROLL</a>.</li>
+<li>(Optional) Run the music code.</li>
+<li>(Optional) Wait for sprite 0 hit and change the VRAM address.</li>
+<li>Pull all registers and return.</li></ol>
+<p>Make sure to do anything related to VRAM and OAM <i>before</i> other things like music.
+Vertical blanking time is valuable, and you should make the most of it.
+</p><p>Even though the NES CPU has only one NMI vector, ordinarily within ROM, it's possible to switch among multiple NMI handlers using a small amount of self-modifying code.
+</p>
+<pre>RTI_opcode = $40
+JMP_opcode = $4C
+
+.segment "BSS"
+nmi_trampoline: .res 3
+
+.segment "CODE"
+; other code
+
+  ldx #&lt;some_nmi_handler
+  ldy #&gt;some_nmi_handler
+  jsr change_nmi_handler
+
+; other code
+
+;;
+; Sets the NMI handler to the ISR whose code begins at YYXX.
+; If an NMI occurs during this process, it will be ignored (RTI).
+change_nmi_handler:
+  lda #RTI_opcode
+  sta nmi_trampoline
+  stx nmi_trampoline+1
+  sty nmi_trampoline+2
+  lda #JMP_opcode
+  sta nmi_trampoline
+  rts
+
+.segment "VECTORS"
+  .addr nmi_trampoline, reset_handler, irq_trampoline
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/misc__consistent-frame-synchronization.html" title="Consistent frame synchronization">Consistent frame synchronization</a></li></ul>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://onevariable.com/blog/interrupts-is-threads/">"interrupts is threads"</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/misc__consistent-frame-synchronization.html">Consistent frame synchronization</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__nes-reference-guide.html">≪ 前: NES reference guide</a></span><span><a href="../item/misc__ntsc-video.html">次: NTSC video ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

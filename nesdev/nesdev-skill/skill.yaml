@@ -1,0 +1,4 @@
+name: nesdev-reference
+description: NESdev Wiki の知識リファレンス（CPU、PPU、APU、マッパー、コントローラ、ファイル形式など全 1008 項目）。レジスタ、マッパー番号、ファイル形式を Wiki どおりに確認する。
+activation: NES/Famicom のハードウェアやプログラミングの仕様を確認するとき
+trigger: NES/Famicom のハードウェアやプログラミングの仕様を確認するとき

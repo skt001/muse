@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port test controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Port test controller</div>
+</header>
+<h1>Port test controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Port_test_controller">Port test controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-22T18:10:55Z（rev 20893）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Port test controller</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">port test controller</a> is a test device with two standard controllers that also provides a fixed signature on D3 and D4 of both joypads via an NES-INP-01 board. The device plugs into both controller ports using a single two-plug connector, like the <a href="../item/controller__four-player-adapters.html" class="mw-redirect" title="Four Score">Four Score</a>. It was used in factories for validating NES controller port input.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h2></div>
+<pre>7  bit  0
+---- ----
+.... ...S
+        |
+        +- Controller shift register strobe
+</pre>
+<p>This matches the normal strobe behavior used by the <a href="../item/controller__standard-controller.html#Input_.28.244016_write.29" title="Standard controller">standard controller</a> and applies to all shift registers in the device.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Output_($4016/4017_read)"><span id="Output_.28.244016.2F4017_read.29"></span>Output ($4016/4017 read)</h2></div>
+<pre>$4016:
+7  bit  0
+---- ----
+xxx4 3xxD
+   | |  |
+   | |  +- Joypad 1 <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> status bit
+   | +---- Joypad 1 D3 signature
+   +------ Joypad 1 D4 signature
+
+$4017:
+7  bit  0
+---- ----
+xxx4 3xxD
+   | |  |
+   | |  +- Joypad 2 <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> status bit
+   | +---- Joypad 2 D3 signature
+   +------ Joypad 2 D4 signature
+</pre>
+<p>The results from the device's two standard controllers are returned in bit 0 of the corresponding register, as normal. Bits 3 and 4 of each register return a signature from a shift register. The 4 signatures use only 2 shift registers in total, with 1 shift register handling each joypad register. D4 taps the last bit, Q8, of the shift register as normal, while D3 taps Q6, causing it to skip the first two bits, returning now what D4 will return two reads later.
+</p>
+<pre>Joypad 1 signature:
+0  - (Always 1)  &lt;-- D4 starts here
+1  - (Always 0)
+2  - (Always 1)  &lt;-- D3 starts here
+3  - (Always 0)
+4  - (Always 1)
+5  - (Always 0)
+6  - (Always 1)
+7  - (Always 0)
+
+8+ - (Always 1)
+
+Joypad 2 signature:
+0  - (Always 0)  &lt;- D4 starts here
+1  - (Always 1)
+2  - (Always 0)  &lt;- D3 starts here
+3  - (Always 1)
+4  - (Always 0)
+5  - (Always 1)
+6  - (Always 0)
+7  - (Always 1)
+
+8+ - (Always 0)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<dl><dd><ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=8438">Forum post:</a> Port Test Cart - How does this work?</li></ul></dd></dl>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__four-player-adapters.html">Four player adapters</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__partytap.html">≪ 前: Partytap</a></span><span><a href="../item/controller__power-pad.html">次: Power Pad ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

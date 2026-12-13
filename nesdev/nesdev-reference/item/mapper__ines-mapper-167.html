@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 167 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 167</div>
+</header>
+<h1>INES Mapper 167 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_167">INES Mapper 167</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-01-04T17:50:13Z（rev 22345）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 167</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 167</b> denotes the circuit board for Subor's Chinese <b>小霸王 中英文电脑学习机 IV</b> ("Subor Chinese and English Computer Learning Machine IV") and Russian <b>Сюбор Обучающий Компьютер</b> ("Subor Educational Computer") cartridges.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Overview">Overview</h1></div>
+<ul><li>CPU $6000-$7FFF: 8 KiB unbanked PRG-RAM</li>
+<li>CPU $8000-$BFFF: 16 KiB fixed or switchable window into 1 MiB PRG-ROM</li>
+<li>CPU $C000-$FFFF: 16 KiB fixed or switchable window into 1 MiB PRG-ROM</li>
+<li>PPU $0000-$1FFF: 8 KiB unbanked CHR-RAM</li>
+<li>Nametable arrangement: Switchable between Horizontal and Vertical</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>There are four writable registers in the CPU $8000-$FFFF address range.
+</p><p><b>Register 1: Responds to writes to CPU $8000-$9FFF</b>
+</p>
+<pre>D~[...F ...N] A~[100. .... .... ....]
+      |    +- Nametable arrangement
+      |       0: Horizontal
+      |       1: Vertical
+      +------ PRG A19 for switchable window (XOR'd with "f" bit from register 2)
+</pre>
+<p><b>Register 2: Responds to writes to CPU $A000-$BFFF</b>
+</p>
+<pre>D~[...f MM..] A~[101. .... .... ....]
+      | ++--- PRG-ROM bankswitching mode
+      |       0: <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a>-512 with fixed bank number $20
+      |       1: <a href="../item/mapper__ines-mapper-097.html" title="INES Mapper 097">Reverse UNROM</a>-512 with fixed bank number $1F
+      |       2: <a href="../item/mapper__nrom.html" title="NROM">NROM</a>-256 with PRG A14 being inverted from CPU A14
+      |       3: same as mode 2
+      +------ PRG A19 for switchable window (XOR'd with "F" bit from register 1)
+</pre>
+<p><b>Register 3: Responds to writes to CPU $C000-$DFFF</b>
+</p>
+<pre>D~[...E DCBA] A~[110. .... .... ....]
+      +-++++- PRG A18..A14 for switchable window (XOR'd with "edcba" bits from register 4)
+</pre>
+<p><b>Register 4: Responds to writes to CPU $E000-$FFFF</b>
+</p>
+<pre>D~[...e dcba] A~[111. .... .... ....]
+      +-++++- PRG A18..A14 for switchable window (XOR'd with "EDCBA" bits from register 3)
+</pre>
+<p>Each bank number bit for the switchable window exists twice. The final bank number is the XOR'd value of both bits. This provides the necessary flexibility for including the various mini-games, that come from various sources, on the cartridges. The combination of mode and XOR'd bank bits results in the following three possible layouts:
+</p>
+<table class="wikitable">
+<tbody><tr>
+<th rowspan="2">Mode</th>
+<th colspan="2">16 KiB bank number (binary) for CPU address range ...
+</th></tr>
+<tr>
+<th>8000-BFFF</th>
+<th>C000-FFFF
+</th></tr>
+<tr>
+<td>0</td>
+<td>FE'DCBA XOR fe'dcba</td>
+<td>10'0000
+</td></tr>
+<tr>
+<td>1</td>
+<td>01'1111</td>
+<td>FE'DCBA XOR fe'dcba
+</td></tr>
+<tr>
+<td>2/3</td>
+<td>FE'DCB1 XOR fe'dcb0</td>
+<td>FE'DCB0 XOR fe'dcb0
+</td></tr>
+</tbody></table>
+<div class="mw-heading mw-heading1"><h1 id="Errata">Errata</h1></div>
+<p><a href="../item/mapper__ines-mapper-167.html" class="mw-redirect" title="INES Mapper 166">INES Mapper 166</a> had been used at one time to denote mapper 167 ROM image files with an incorrect bank order, namely, a fixed bank $07 rather than $20 in mode 0, and a non-inverted PRG A14 in modes 2 and 3.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/mapper__ines-mapper-097.html">INES Mapper 097</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-165.html">≪ 前: INES Mapper 165</a></span><span><a href="../item/mapper__ines-mapper-168.html">次: INES Mapper 168 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

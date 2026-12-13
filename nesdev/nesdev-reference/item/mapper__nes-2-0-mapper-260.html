@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 260 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 260</div>
+</header>
+<h1>NES 2.0 Mapper 260 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_260">NES 2.0 Mapper 260</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:46:18Z（rev 24756）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 260</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 260 is used for HP10xx/HP20xx multicarts. It is a predecessor to <a href="../item/mapper__ines-mapper-176.html" title="INES Mapper 176">FK23C</a>, both in its register layout, and the fact that
+several multicarts exist in HPxx and FK23C versions. Its UNIF board names are <b>BMC-HPxx</b> and <b>BMC-HP2018-A</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="DIP_Switch_($5000,_read)"><span id="DIP_Switch_.28.245000.2C_read.29"></span>DIP Switch ($5000, read)</h2></div>
+<pre>Mask: Unknown
+
+7654 3210
+---------
+.... ..DD
+       ++- DIP Switch Setting
+
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Mode_Register_($5000,_write)"><span id="Mode_Register_.28.245000.2C_write.29"></span>Mode Register ($5000, write)</h2></div>
+<pre>Mask: $F003
+
+7654 3210
+---------
+L... .MMM
+|     +++- Select banking mode
+|          0: MMC3: 256 KiB PRG, 256 KiB CHR
+|          1: MMC3: 256 KiB PRG, 128 KiB CHR
+|          2: MMC3: 128 KiB PRG, 256 KiB CHR
+|          3: MMC3: 128 KiB PRG, 128 KiB CHR
+|          4: NROM-128: 16 KiB PRG (mirrored at $8000 and $C000), 8 KiB CHR
+|          5: NROM-256: 32 KiB PRG, 8 KiB CHR
+|          6: CNROM: 32 KiB PRG, 16 KiB CHR
+|          7: CNROM: 32 KiB PRG, 32 KiB CHR
++--------- 1= Lock, do not respond to further writes in the $5xxx range
+
+</pre>
+<p>In MMC3 modes, the final PRG/CHR bank number is the result of masking the MMC3 bank register content according to the specified size (128 or 256 KiB) and OR'ing with
+the opposite-masked content of the PRG ($5001) and CHR ($5002) Base registers. In the CNROM modes, the inner bank comes from the CNROM Latch (one bit only in 16 KiB CHR mode,
+two bits in 32 KiB CHR mode) OR'ed with the opposite-masked content of the CHR ($5002) Base register.
+</p><p>The nametable arrangement/mirroring is determined by MMC3 register A000 only in modes 0-3. In modes 4-7, it is determined by the <a href="#CNROM/Nametable_Arrangement_Latch_($8000-$FFFF,_write)">latch</a>'s M bit..
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG_Base_Register_($5001,_write)"><span id="PRG_Base_Register_.28.245001.2C_write.29"></span>PRG Base Register ($5001, write)</h2></div>
+<pre>Mask: $F003
+
+7654 3210
+---------
+..PP PPPP
+  ++-++++- Select 16 KiB PRG Base
+  
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CHR_Base_Register_($5002,_write)"><span id="CHR_Base_Register_.28.245002.2C_write.29"></span>CHR Base Register ($5002, write)</h2></div>
+<pre>Mask: $F003
+
+7654 3210
+---------
+.PPP PPPP
+ +++-++++- Select 8 KiB CHR Base
+ 
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="CNROM/Nametable_Arrangement_Latch_($8000-$FFFF,_write)"><span id="CNROM.2FNametable_Arrangement_Latch_.28.248000-.24FFFF.2C_write.29"></span>CNROM/Nametable Arrangement Latch ($8000-$FFFF, write)</h2></div>
+<pre>Mask: $8000
+
+7654 3210
+---------
+.... .MLL
+      |++- Select 8 KiB Inner CHR Bank in CNROM modes
+      +--- Nametable arrangement
+           0: Horizontal arrangement/Vertical mirroring
+           1: Vertical arrangement/Horizontal mirroring
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="MMC3-compatible_registers_($8000-$FFFF,_write)"><span id="MMC3-compatible_registers_.28.248000-.24FFFF.2C_write.29"></span>MMC3-compatible registers ($8000-$FFFF, write)</h2></div>
+<pre>Mask: $E001
+
+$8000, $8001, $A000, $A001, $C000, $C001, $E000, $E001: As normal <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>.
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>The description of CNROM mode is based on the FCEUX source code. None of the available ROM images actually use it; instead, the games on those multicarts that originally were CNROM have all been modified to directly modify the CHR Base register ($5002).</li>
+<li>WRAM at $6000-$7FFF is supported.</li>
+<li>The KY6009 6-in-1 multicart menu times its music by polling $2002 bit 7 but does not take the <a href="../item/programming__nmi.html#Race_condition" title="NMI">race condition</a> into account. As a result, its music is audibly slowed down irregularly when played on an original NES/Famicom console.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-176.html">INES Mapper 176</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/programming__nmi.html">NMI</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-259.html">≪ 前: NES 2.0 Mapper 259</a></span><span><a href="../item/mapper__nes-2-0-mapper-261.html">次: NES 2.0 Mapper 261 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

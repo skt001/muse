@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 392 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 392</div>
+</header>
+<h1>NES 2.0 Mapper 392 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_392">NES 2.0 Mapper 392</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-22T09:56:47Z（rev 19172）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3_with_CHR_ROM_and_CHR_RAM">Category:MMC3 with CHR ROM and CHR RAM</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 392</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 392</b> denotes the <b>00202650</b> PCB, used on an 8-in-1 multicart. It uses an <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone with both CHR-ROM and CHR-RAM and an outer bank register that is implemented using a GAL16v8.
+</p><p>The circuit board mounts two PRG-ROM chips each holding 512 KiB of game data (U2/U3), a third PRG-ROM chip with 32 KiB of menu data (U1), as well as two 512 KiB CHR-ROM chips holding game graphics (U10/U4) and 8 KiB of CHR-RAM (U6). The NES 2.0 file holds these chips' data in the order U2-U3-U1-U10-U4.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_Register_($6000-$7FFF,_write)"><span id="Outer_Bank_Register_.28.246000-.247FFF.2C_write.29"></span>Outer Bank Register ($6000-$7FFF, write)</h2></div>
+<pre>Mask: $E000
+
+D~7654 3210
+  ---------
+  ...M .BBB
+     |  +++- PRG/CHR A19..A17 in game mode
+     +------ 0: Menu Mode
+             1: Game Mode, lock register
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Notes">Notes</h2></div>
+<ul><li>In menu mode, the 32 KiB PRG-ROM chip is mapped into CPU address space, and 8 KiB of unbanked CHR-RAM is mapped into PPU address space.</li>
+<li>In game mode, the 1 MiB PRG-ROM and 1 MiB CHR-ROM chips are mapped and banked by the MMC3 clone within the 128 KiB PRG/CHR window selected by the outer bank register.</li>
+<li>The outer bank register functions independently of the MMC3's WRAM register.</li>
+<li>See also: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=19390&amp;p=243217">NesDev forum post with krzysiobal's analysis</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-391.html">≪ 前: NES 2.0 Mapper 391</a></span><span><a href="../item/mapper__nes-2-0-mapper-393.html">次: NES 2.0 Mapper 393 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

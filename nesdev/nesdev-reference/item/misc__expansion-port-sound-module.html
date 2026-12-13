@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expansion Port Sound Module | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Expansion Port Sound Module</div>
+</header>
+<h1>Expansion Port Sound Module <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Expansion_Port_Sound_Module">Expansion Port Sound Module</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-18T06:49:08Z（rev 24689）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Expansion Port Sound Module</div>
+<h2>説明</h2>
+<p>The NES <b>Expansion Port Sound Module (EPSM)</b> is an aftermarket homebrew <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> device that adds 6 channels of 4-operator FM, 3 channels of square wave generators (SSG), and a six-instrument sampled drumkit to the front-loading NES. The <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> provides analog output of its <a href="../item/apu__apu.html" title="APU">2A03 audio</a> and the EPSM mixes the audio with its own generated audio and provide seperate audio output port.
+</p><p>The EPSM uses Yamaha's <a rel="nofollow" class="external text" href="https://www.quarter-dev.info/archives.php">YMF288</a> (OPN3) chip, which is a lower-power and smaller variant of the <a href="https://en.wikipedia.org/wiki/Yamaha_YM2608" class="extiw" title="wikipedia:Yamaha YM2608">YM2608</a> without most of the sample playback abilities.
+</p>
+
+
+<table class="metadata plainlinks mbox mbox-warning" style="">
+<tbody><tr>
+<td class="mbox-image"><div style="width: 52px;">
+  <span typeof="mw:File"><span><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span></span></div></td>
+<td class="mbox-text" style=""> <font size="+1"><b>Do not</b> enable YMF288 Standby Mode in 2026 revisions or earlier!</font>
+<hr>
+<p>The EPSM does not use the <code>/STBY</code> pin for anything. EPSM revisions from 2026 and earlier has pin 22 (<code>/STBY</code>) of the YMF288 <i>tied directly to 5V</i>. 
+</p><p>Turning on Standby mode by enabling the STBY and NEW bit (or writing <code>$x3</code> to register <code>$20</code>) will cause the <code>/STBY</code> pin to <i>draw current directly from the 5V supply</i>.
+</p>
+Although the <code>/STBY</code> pin appears to be current limited up to 120mW, <b>enabling standby mode is is not recommended</b>. </td>
+
+</tr>
+</tbody></table>
+<p>EPSM provides two accesing method.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Universal_access">Universal access</h2></div>
+<p>Rising and falling edges of the OUT1 pin transmit 10 total bits, specifying two address lines and eight data lines. In this mode, it is compatible with all existing cartridges and can operate without any assistance from the cartridge.
+</p><p>Note that YMF288 address bits are <b>in reverse order</b>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="$4016_Write_(OUT1_rising)"><span id=".244016_Write_.28OUT1_rising.29"></span>$4016 Write (OUT1 rising)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD AB1.
+|||| |||
+|||| ||+-- DDDD and AB latched when this bit goes from 0 to 1
+|||| |+--- YMF288 A1
+|||| +---- YMF288 A0
+++++------ YMF288 D7-D4
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="$4016_Write_(OUT1_falling)"><span id=".244016_Write_.28OUT1_falling.29"></span>$4016 Write (OUT1 falling)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD ..0.
+||||   |
+||||   +-- DDDD latched and write triggered when this bit goes from 1 to 0
+++++------ YMF288 D3-D0
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Caveat_and_workarounds">Caveat and workarounds</h3></div>
+<p>A barely-noticed design flaw of the 2A03 imposes strict timing constraints on using the universal method; OUT0 through OUT2 (bit 0-2 output of written data) are <i>only updated on every APU clock</i>, while the CPU only drives the intended correct data content to the data bus for single CPU clock. Meaning the OUT1 pin toggle can be delayed by one CPU cycle in some phase and this will cause EPSM to latch wrong data send to the data bus (the correct data is gone at the point).
+</p><p>Two approaches exist to work around this issue:
+</p>
+<ul><li><b><a href="#Long_writes">Long writes</a></b>: This method keeps the correct data on the bus for both cycles so the EPSM sees the correct data even if the OUT1 toggle is delayed. It works in all cases and can be handled entirely by a library, so it is the preferred method, but it has a per-write overhead that reduces throughput.</li>
+<li><b><a href="#DMC_DMA_sync">Synchronized writes</a></b>: This method involves synchronizing EPSM writes to the APU cycle phase so OUT1 always toggles within the correct CPU cycle. This is done by placing the CPU and APU into a known alignment and then using timed code to do EPSM writes on the correct cycle parity. The current alignment can be detected with controller reads, or the CPU and APU can be forced into an alignment with OAM or DMC <a href="../item/programming__dma.html" title="DMA">DMA</a>. This works because NES' DMA units are aligned with the APU clock and alternates between being able to put (write) on one CPU cycle and get (read) on the next, and the OUT delay only occurs for writes on put cycles. Synchronized writes are difficult to be performed and have a few liminations, but have the potential for higher throughput.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="Long_writes">Long writes</h4></div>
+<p>The EPSM sees the OUT1 toggle either on the exact $4016 write cycle or on the next cycle. Therefore, if the correct data can be present on the CPU data bus for <i>both</i> cycles, EPSM will always latch the correct data content even if it's the delayed phase. The first cycle after the $4016 write is always a read of the following instruction's opcode. By choosing an instruction whose opcode matches the data written to the EPSM, the data bus content will remain valid for both cycles. This mechanism is also <a href="../item/cpu__cpu-interrupts.html" title="CPU interrupts">interrupt</a>-safe and <a href="../item/programming__dma.html" title="DMA">DMA</a>-safe as the opcode is still fetched even when one of them occurs between the two instructions.
+</p><p>As the EPSM only reads the upper 6 bits of the written value. This means there are 64 values that need a corresponding opcode. Because the lower 2 bits aren't used by the EPSM, there are 4 possible instructions for each value. By carefully choosing input registers and targeting specific locations in RAM, a safe instruction for each value can be chosen that avoids corrupting RAM or reading outside zero page.
+</p><p>A long-write library by <a href="https://www.nesdev.org/wiki/User:Fiskbit" title="User:Fiskbit">Fiskbit</a> automates this process.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading4"><h4 id="DMC_DMA_sync">DMC DMA sync</h4></div>
+<p>If the <a href="../item/apu__apu-dmc.html" class="mw-redirect" title="DMC">DMC</a> channel is not in use, its <a href="../item/programming__dma.html#DMC_DMA" title="DMA">DMA</a> can be used to synchronize the CPU and APU as it always ends on a GET cycle. Starting a silent, one-byte, non-looping sample will trigger a DMA 3 or 4 cycles later. By delaying the earlier of these with a write cycle, the DMA always occurs on the 4th cycle, synchronizing the following code. Write cycles to $4016 afterward must then be aligned to land on get cycles.
+</p><p>This approach allows writes to be done with little overhead, but has numerous caveats:
+</p>
+<ul><li>An obscure DMC DMA bug can cause a second DMA to halt the CPU on the third cycle after the first DMA, and this second DMA is aborted after just one cycle, inverting the synchronization. The aborted DMA is prevented altogether if it is delayed by a write cycle. The following code compensates for this and successfully synchronizes:</li></ul>
+<pre>STx $4015  ; Enable DMC playback.
+STx zp     ; Force DMA to land 4 cycles later.
+STx zp     ; Override the second DMA.
+; The first cycle of the next instruction is a PUT cycle.
+</pre>
+<dl><dd>In this code, the stores can be from any registers and the zp writes must use the zero page addressing mode targeting any zero page address, required to force write cycles into specific timings that delay the DMA.</dd></dl>
+<dl><dd>Note that an interrupt must not occur between the first two writes, as this would prevent the second DMA from being overridden.</dd></dl>
+<ul><li>DMC DMA cannot be used to synchronize too frequently. The DMA fills a sample buffer which is consumed by the DMC output unit periodically, as determined by the DMC rate. DMA occurs whenever the sample buffer is empty. This synchronization method requires that the buffer be empty, and so it cannot be used more frequently than the DMC rate. The fastest rate (432 CPU cycles) should be chosen to empty the buffer most quickly, and each series of writes to the EPSM should be synced relative to each other rather than repeatedly triggering DMC DMA.</li></ul>
+<ul><li>Any interrupts that can be handled in the synchronized region must take an even number of cycles to avoid breaking sync. As described above, however, interrupts may also prevent the second-DMA override from working, inverting the alignment.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="OAM_DMA_sync">OAM DMA sync</h4></div>
+<p>If DMC DMA is not in use, <a href="../item/ppu__ppu-registers.html" class="mw-redirect" title="OAMDMA">OAM DMA</a> can be used to synchronize the CPU and APU because it always ends on a put cycle, causing the next instruction to begin on a get cycle. Placing OAM DMA last in vblank and following it with synchronized EPSM writes allows the EPSM to be safely written without wasting vblank time or spending additional time aligning. OAM DMA can also be done at any other time to synchronize, but takes many CPU cycles and may corrupt OAM.
+</p><p>This approach also has caveats:
+</p>
+<ul><li>DMC DMA occurring on the last or 3rd-to-last cycles of OAM DMA will halt the CPU for an odd number of cycles, inverting the alignment. This prevents OAM DMA sync from working properly while DMC DMA is in use in most situations. If this can be worked around, the first cycle after any contiguous sequence of write cycles in the synchronized region must be a put, as described below in <a href="#Controller_strobe_detection">Controller strobe detection</a>.</li></ul>
+<ul><li>Any interrupts that can be handled in the synchronized region must take an even number of cycles to avoid breaking sync.</li></ul>
+<div class="mw-heading mw-heading4"><h4 id="Controller_strobe_detection">Controller strobe detection</h4></div>
+<p>If an official <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> is present, any reads after the button report is finished return 1. Incrementing $4016 with the controller in this state will perform a single-cycle strobe. Whether the controller sees this strobe depends on the alignment. Because opposite directions on a controller cannot be pressed, at least two D-pad bits are guaranteed to be 0, so reading the D-pad bits with synchronized code to see if any are 0 will indicate whether the strobe was seen. The code can then correct the alignment, if necessary, and perform synchronized EPSM writes.
+</p><p>Caveats:
+</p>
+<ul><li>This is only guaranteed to work in the presence of official standard controllers. Third-party standard controllers may give 0's instead of 1's after the button report. Other kinds of controllers have their own behavior that may not be compatible, and the console may not even have controllers plugged in.</li></ul>
+<ul><li>If DMC DMA occurs on the same cycle as a $4016 read, one extra read may occur, deleting a bit from the report. However, because the D-pad has at least two 0 bits, at least one of them can still be seen. (Note that some console types, such as the RF Famicom, do an extra joypad read on each halted, non-DMA cycle, which could cause all 0's to be missed, but this is not the case on the NES-001, the only console with the EPSM's required expansion port.)</li></ul>
+<ul><li>DMA for refilling the DMC sample buffer normally halts on a put cycle and takes 4 CPU cycles unless delayed by a write cycle, in which case it may take 3. The synchronized code can be kept synchronized in the presence of DMC DMA by ensuring the first cycle after any contiguous sequence of write cycles is a put. This includes the 3 write cycles that occur when handling an interrupt, so maintaining sync in the presence of both DMC DMA and interrupts may be infeasible.</li></ul>
+<ul><li>Any interrupts that can be handled in the synchronized region must take an even number of cycles to avoid breaking sync.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Mapper-specific_access">Mapper-specific access</h2></div>
+<p>The EPSM exposes YMF288's interface control bus pins to the five of ten <a href="../item/hardware__exp-pins.html" title="EXP pins">EXP pins</a> that is provided from the <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">cartridge</a>.
+</p>
+<pre>EXP1 = YMF288 /CE1
+EXP3 = YMF288 /CE2
+EXP8 = YMF288 +CE3
+EXP4 = YMF288 A1
+EXP7 = YMF288 A0
+</pre>
+<p>Meaning the cartridge itself can provide its own enable signals for EPSM, providing direct access to the registers mapped at arbitary memory addresses. For example, a PRG-RAM enable signal of a mapper chip like <a href="../item/mapper__mmc3-pinout.html" title="MMC3 pinout">MMC3</a> in this example, can be used to enable EPSM too/instead.
+</p>
+<pre>EXP1 = YMF288 /CE1 = PRG-RAM /CE
+EXP3 = YMF288 /CE2 = PRG RAM /WE
+EXP8 = YMF288 +CE3 = PRG RAM +CE
+EXP4 = YMF288 A1 = CPU Ay
+EXP7 = YMF288 A0 = CPU Ax
+</pre>
+<p>This maps (if the <a href="../item/mapper__mmc3.html#PRG_RAM_protect_($A001-$BFFF,_odd)" title="MMC3">RAM access is enabled by the mapper</a>) the EPSM registers over the PRG-RAM memory range.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Tool_support">Tool support</h2></div>
+<p><a rel="nofollow" class="external text" href="https://github.com/NovaSquirrel/Mesen-X">Mesen-X</a>, <a rel="nofollow" class="external text" href="https://github.com/SourMesen/Mesen2">Mesen2</a> and <a rel="nofollow" class="external text" href="https://github.com/nesdev-org/MesenCE">MesenCE</a> all support EPSM. The ROM should use an NES 2.0 header specifying the EPSM console type. This enables both the universal access method and <a href="#Mapper-specific_access">mapper-specific access</a> at these fully-decoded addresses:
+</p>
+<pre>$401C = Reg write A1=0
+$401D = Data write A1=0
+$401E = Reg write A1=1
+$401F = Data write A1=1
+</pre>
+<p><a rel="nofollow" class="external text" href="https://famistudio.org/">FamiStudio</a> has support for EPSM with <a href="../item/apu__nsf.html" title="NSF">NSF</a> and ROM exports using <a href="#Mapper-specific_access">mapper-specific addressing</a> and offers source code for its music driver in CA65, ASM6 and NESASM.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/apu__epsm-audio.html" title="EPSM audio">EPSM audio</a>: Descriptions for YMF288 internal operations.</li>
+<li><a rel="nofollow" class="external autonumber" href="https://www.romhacking.net/hacks/9548/">[2]</a>: A <i><a href="https://en.wikipedia.org/wiki/Dr._Mario" class="extiw" title="wikipedia:Dr. Mario">Dr. Mario</a></i> EPSM romhack using <a href="#DMC_DMA_sync">DMC DMA synced $4016 accessing</a> (No SSG / Rhythm Unit).</li>
+<li><a rel="nofollow" class="external autonumber" href="https://www.romhacking.net/hacks/8977/">[3]</a>: A <i><a href="https://en.wikipedia.org/wiki/Darkwing_Duck_(Capcom_video_game)" class="extiw" title="wikipedia:Darkwing Duck (Capcom video game)">Darkwing Duck</a></i> EPSM romhack using <a rel="nofollow" class="external text" href="https://famistudio.org/">FamiStudio NES/Famicom Sound Engine</a> which uses <a href="#Mapper-specific_access">mapper-specific writes</a> at $401C-$401F (Full unit usage).</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external autonumber" href="https://git.idetorka.se/Perkka/EPSM/src/branch/main/Docs/Fiskbit-FallbackHandler.md">[1]</a> Fiskbit's long write library for safe EPSM universal access.</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+<li><a href="../item/apu__apu.html">APU</a></li>
+<li><a href="../item/programming__dma.html">DMA</a></li>
+<li><a href="../item/cpu__cpu-interrupts.html">CPU interrupts</a></li>
+<li><a href="../item/apu__apu-dmc.html">APU DMC</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/hardware__exp-pins.html">EXP pins</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+<li><a href="../item/mapper__mmc3-pinout.html">MMC3 pinout</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/apu__nsf.html">NSF</a></li>
+<li><a href="../item/apu__epsm-audio.html">EPSM audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__everdrive-n8-pro.html">≪ 前: Everdrive N8 Pro</a></span><span><a href="../item/misc__extended-nes-i-o.html">次: Extended NES I/O ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

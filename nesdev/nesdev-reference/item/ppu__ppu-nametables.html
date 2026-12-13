@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPU nametables | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/ppu.html">PPU</a> ／ PPU nametables</div>
+</header>
+<h1>PPU nametables <span class="tag">[PPU]</span></h1>
+<div class="meta"><strong>分類:</strong> PPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/PPU_nametables">PPU nametables</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-05-14T00:51:07Z（rev 22659）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">PPU nametables</div>
+<h2>説明</h2>
+<p>A <b>nametable</b> is a 1024 byte area of memory used by the PPU to lay out backgrounds.
+Each byte in the nametable controls one 8x8 pixel character cell, and each nametable has 30 rows of 32 tiles each, for 960 ($3C0) bytes; the 64 ($40) remaining bytes are used by each nametable's <a href="../item/ppu__ppu-attribute-tables.html" title="PPU attribute tables">attribute table</a>.
+With each tile being 8x8 pixels, this makes a total of 256x240 pixels in one map, the same size as one full screen.
+</p>
+<div style="float:right; margin-left: 1em">
+<pre>     (0,0)     (256,0)     (511,0)
+       +-----------+-----------+
+       |           |           |
+       |           |           |
+       |   $2000   |   $2400   |
+       |           |           |
+       |           |           |
+(0,240)+-----------+-----------+(511,240)
+       |           |           |
+       |           |           |
+       |   $2800   |   $2C00   |
+       |           |           |
+       |           |           |
+       +-----------+-----------+
+     (0,479)   (256,479)   (511,479)
+</pre>
+</div>
+<dl><dd><i>See also: <a href="../item/ppu__ppu-memory-map.html" title="PPU memory map">PPU memory map</a></i></dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Mirroring">Mirroring</h2></div>
+<dl><dd><i>Main article: <a href="../item/ppu__mirroring.html" title="Mirroring">Mirroring</a></i></dd></dl>
+<p>The NES has four logical nametables, arranged in a 2x2 pattern. Each occupies a 1 KiB chunk of PPU address space, starting at $2000 at the top left, $2400 at the top right, $2800 at the bottom left, and $2C00 at the bottom right.
+</p><p>But the NES system board itself has only 2 KiB of VRAM (called CIRAM, stored in a separate SRAM chip), enough for two physical nametables; hardware on the cartridge controls address bit 10 of CIRAM to map one nametable on top of another.
+</p>
+<ul><li>Horizontal arrangement: $2000 and $2800 contain the first nametable, and $2400 and $2C00 contain the second nametable (e.g. <i>Super Mario Bros.</i>), accomplished by connecting CIRAM A10 to PPU A10</li>
+<li>Vertical arrangement: $2000 and $2400 contain the first nametable, and $2800 and $2C00 contain the second nametable (e.g. <i>Kid Icarus</i>), accomplished by connecting CIRAM A10 to PPU A11</li>
+<li>Single-screen: All nametables refer to the same memory at any given time, and the mapper directly manipulates CIRAM A10 (e.g. many <a href="../item/misc__rare.html" title="Rare">Rare</a> games using <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>)</li>
+<li>Four-screen nametables: The cartridge contains additional VRAM used for all nametables (e.g. <i>Gauntlet</i>, <i>Rad Racer 2</i>)</li>
+<li>Other: Some advanced mappers can present arbitrary combinations of CIRAM, VRAM, or even CHR ROM in the nametable area.  Such exotic setups are rarely used.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Background_evaluation">Background evaluation</h2></div>
+<dl><dd><i>Main article: <a href="../item/ppu__ppu-rendering.html" title="PPU rendering">PPU rendering</a></i></dd></dl>
+<p>Conceptually, the PPU does this 33 times for each scanline:
+</p>
+<ol><li>Fetch a nametable entry from $2000-$2FFF.</li>
+<li>Fetch the corresponding attribute table entry from $23C0-$2FFF and increment the current VRAM address within the same row.</li>
+<li>Fetch the low-order byte of an 8x1 pixel sliver of pattern table from $0000-$0FF7 or $1000-$1FF7.</li>
+<li>Fetch the high-order byte of this sliver from an address 8 bytes higher.</li>
+<li>Turn the attribute data and the pattern table data into palette indices, and combine them with data from <a href="../item/ppu__ppu-sprite-evaluation.html" title="PPU sprite evaluation">sprite data</a> using <a href="../item/ppu__ppu-sprite-priority.html" title="PPU sprite priority">priority</a>.</li></ol>
+<p>It also does a fetch of a 34th (nametable, attribute, pattern) tuple that is never used, but some <a href="../item/mapper__mapper.html" title="Mapper">mappers</a> rely on this fetch for timing purposes.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/ppu__ppu-attribute-tables.html" title="PPU attribute tables">PPU attribute tables</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/ppu.html">分類ページ: PPU</a></li>
+<li><a href="../item/ppu__ppu-attribute-tables.html">PPU attribute tables</a></li>
+<li><a href="../item/ppu__ppu-memory-map.html">PPU memory map</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/misc__rare.html">Rare</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/ppu__ppu-rendering.html">PPU rendering</a></li>
+<li><a href="../item/ppu__ppu-sprite-evaluation.html">PPU sprite evaluation</a></li>
+<li><a href="../item/ppu__ppu-sprite-priority.html">PPU sprite priority</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/ppu__ppu-memory-map.html">≪ 前: PPU memory map</a></span><span><a href="../item/ppu__ppu-palettes.html">次: PPU palettes ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

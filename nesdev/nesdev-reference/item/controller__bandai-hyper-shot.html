@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandai Hyper Shot | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Bandai Hyper Shot</div>
+</header>
+<h1>Bandai Hyper Shot <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Bandai_Hyper_Shot">Bandai Hyper Shot</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T06:16:22Z（rev 24555）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+<strong>画像:</strong> 2 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Bandai Hyper Shot</div>
+<h2>説明</h2>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:BandaiHyperShot_BoxFront.jpg">File:BandaiHyperShot BoxFront.jpg</a>] Front of box.</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:BandaiHyperShot_BoxInside.jpg">File:BandaiHyperShot BoxInside.jpg</a>] Inside of box.</p>
+<p>The <a class="mw-selflink selflink">Bandai Hyper Shot</a> is a Famicom lightgun peripheral released by Bandai alongside the pack-in game <i>Space Shadow</i>. It combines a <a href="../item/controller__zapper.html" title="Zapper">Zapper</a> and <a href="../item/controller__standard-controller.html" title="Standard controller">standard controller</a> into a single <a href="../item/hardware__expansion-port.html" title="Expansion port">expansion port</a> device shaped like a machine gun. The device also mounts a rumble/vibration system and a speaker.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xABS
+      |||
+      ||+- Controller shift register strobe
+      |+-- Body Vibration System/Gun Move (0: off; 1: on)
+      +--- Sound System (0: off; 1: on)
+</pre>
+<p>This controls the device's vibration system (the only component powered by batteries) and speaker output (routed from the expansion port) in addition to the controller strobe.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Controller_report_($4016_read)"><span id="Controller_report_.28.244016_read.29"></span>Controller report ($4016 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxx xxEx
+       |
+       +-- Embedded controller status bit
+</pre>
+<p>This is a standard controller report through joypad 1 /D1, which is required by <i>Space Shadow</i> for ingame actions (e.g. B/sub-trigger to throw grenade). Note that the A button can never be registered as pressed by this device despite the box claiming that the main trigger is mapped to it.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Lightgun_report_($4017_read)"><span id="Lightgun_report_.28.244017_read.29"></span>Lightgun report ($4017 read)</h3></div>
+<pre>7  bit  0
+---- ----
+xxxT Wxxx
+   | |   
+   | +---- Light sensed at the current scanline (0: detected; 1: not detected)
+   +------ Trigger (0: released; 1: fully pulled)
+</pre>
+<p>This is identical to the standard Zapper report <i>except</i> for the trigger status; the Bandai Hyper Shot registers 1 when the trigger is <i>fully pulled</i> in order to support continuous fire by holding down the trigger. <i>Space Shadow</i> and other lightgun games by Bandai appear to rely on this trigger behavior.
+</p><p>Normal Zapper games which expect the half-pulled behavior (0 -&gt; 1 -&gt; 0 transition) will register the trigger for this device when <i>releasing</i> the trigger instead.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://problemkaputt.de/everynes.htm#controllerslightgunszapper">nocash's documentation</a></li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__zapper.html">Zapper</a></li>
+<li><a href="../item/controller__standard-controller.html">Standard controller</a></li>
+<li><a href="../item/hardware__expansion-port.html">Expansion port</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__arkanoid-controller.html">≪ 前: Arkanoid controller</a></span><span><a href="../item/controller__barcode-battler.html">次: Barcode Battler ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

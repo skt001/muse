@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.Y. Company ASIC | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ J.Y. Company ASIC</div>
+</header>
+<h1>J.Y. Company ASIC <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/J.Y._Company_ASIC">J.Y. Company ASIC</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-11-11T14:27:17Z（rev 24664）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:ASIC_mappers">Category:ASIC mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_triggering_on_reads">Category:Mappers triggering on reads</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_J.Y._Company_ASIC">Category:Mappers using J.Y. Company ASIC</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_ROM_nametables">Category:Mappers with ROM nametables</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_cycle_IRQs">Category:Mappers with cycle IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_single-screen_mirroring">Category:Mappers with single-screen mirroring</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">J.Y. Company ASIC</div>
+<h2>説明</h2>
+<div class="infobox">
+<div style="text-align: center"><b>J.Y. Company ASIC</b>
+</div>
+<table class="oddf0">
+
+<tbody><tr>
+<td><b>Company</b>
+</td>
+<td>J.Y. Company, Hummer Team
+</td></tr>
+
+
+<tr>
+<td><b>Complexity</b>
+</td>
+<td>ASIC
+</td></tr>
+<tr>
+<td><b>Boards</b>
+</td>
+<td>EL861226C, etc
+</td></tr>
+<tr>
+<td><b>Pinout</b>
+</td>
+<td><a href="../item/mapper__epoxy-package-mapper-pinouts.html" title="Epoxy package mapper pinouts">Epoxy package mapper pinouts</a>
+</td></tr>
+<tr>
+<td><b>PRG ROM capacity</b>
+</td>
+<td>1024K
+</td></tr>
+<tr>
+<td><b>PRG ROM window</b>
+</td>
+<td>8K, 16K, or 32K
+</td></tr>
+<tr>
+<td><b>PRG RAM capacity</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>PRG RAM window</b>
+</td>
+<td>8K
+</td></tr>
+<tr>
+<td><b>CHR capacity</b>
+</td>
+<td>1024K
+</td></tr>
+<tr>
+<td><b>CHR window</b>
+</td>
+<td>1K, 2K, 4K, or 8K
+</td></tr>
+<tr>
+<td><b><a href="../item/ppu__mirroring.html#Nametable_Mirroring" title="Mirroring">Nametable arrangement</a></b>
+</td>
+<td>Arbitrary
+</td></tr>
+<tr>
+<td><b><a href="../item/hardware__bus-conflict.html" title="Bus conflict">Bus conflicts</a></b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>IRQ</b>
+</td>
+<td>Yes
+</td></tr>
+<tr>
+<td><b>Audio</b>
+</td>
+<td>No
+</td></tr>
+<tr>
+<td><b>iNES <a href="../item/mapper__mapper.html" title="Mapper">mappers</a></b>
+</td>
+<td><a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 209">209</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 035">035</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 090">090</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 211">211</a>, <a href="../item/mapper__nes-2-0-mapper-281.html" title="NES 2.0 Mapper 281">281</a>, <a href="../item/mapper__nes-2-0-mapper-282.html" title="NES 2.0 Mapper 282">282</a>, <a href="../item/mapper__nes-2-0-mapper-295.html" title="NES 2.0 Mapper 295">295</a>, <a href="../item/mapper__nes-2-0-mapper-358.html" title="NES 2.0 Mapper 358">358</a>
+</td></tr></tbody></table>
+</div>
+<p><br>
+晶太 (Jīngtài, also known as J.Y. Company)'s proprietary ASIC is used for their later single-game cartridges as well as for most of their multicarts. Due to its latter purpose, it allows flexibly switching between several PRG and CHR banking modes, supports <b>ROM nametables</b>, and permits specifying the CIRAM bank for <b>each nametable separately</b> (Extended Mirroring), automatic <a href="../item/mapper__mmc4.html" title="MMC4">MMC4</a>-like CHR bankswitching, and a very flexible IRQ counter. 
+</p><p>It is part of several iNES/NES 2.0 mappers which differ in their PCB configuration:
+</p>
+<ul><li><a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 209">INES Mapper 209</a> is the <b>standard implementation</b>, used for most single-game cartridges. The outer PRG bank size is 512 KiB.</li>
+<li><a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 090">INES Mapper 090</a> inhibits, via jumper, ROM nametables and Extended Mirroring that would otherwise be enabled via register.</li>
+<li><a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 211">INES Mapper 211</a> supposedly has ROM nametables and Extended Mirroring always enabled regardless of register content. No such PCB exists in real hardware; the mapper was defined when the function of register $D001 bit 3 was not known, and is a mere duplicate of INES Mapper 209 with correct emulation.</li>
+<li><a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 035">INES Mapper 035</a> is like Mapper 209 but explicitly specifies 8 KiB of WRAM. In the presence of a valid NES 2.0 header, which has its own PRG-RAM field, INES Mapper 035 is an exact duplicate of INES Mappers 209.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-281.html" title="NES 2.0 Mapper 281">NES 2.0 Mapper 281</a> and <a href="../item/mapper__nes-2-0-mapper-282.html" title="NES 2.0 Mapper 282">NES 2.0 Mapper 282</a> specify two PCBs with an outer PRG bank size of 256 KiB but different bit assignments in the Outer Bank register.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-295.html" title="NES 2.0 Mapper 295">NES 2.0 Mapper 295</a> specifies a PCB with an outer PRG bank size of 128 KiB.</li>
+<li><a href="../item/mapper__nes-2-0-mapper-358.html" title="NES 2.0 Mapper 358">NES 2.0 Mapper 358</a> specifies a PCB with an outer PRG bank size of 512 KiB selected in part by the CHR banking mode.</li>
+<li>In addition, these mappers also use the J.Y. Company ASIC:
+<ul><li><a href="../item/mapper__nes-2-0-mapper-386.html" title="NES 2.0 Mapper 386">NES 2.0 Mapper 386</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-387.html" title="NES 2.0 Mapper 387">NES 2.0 Mapper 387</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-388.html" title="NES 2.0 Mapper 388">NES 2.0 Mapper 388</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-397.html" title="NES 2.0 Mapper 397">NES 2.0 Mapper 397</a></li></ul></li></ul>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<p>The J.Y Company ASIC provides several banking modes (along with other useful modes) similiar to <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PRG_mode_0">PRG mode 0</h2></div>
+<ul><li>CPU $8000-$FFFF: 32 KB switchable PRG ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG_mode_1">PRG mode 1</h2></div>
+<ul><li>CPU $8000-$BFFF: 16 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: 16 KB switchable PRG ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="PRG_mode_2,_3"><span id="PRG_mode_2.2C_3"></span>PRG mode 2, 3</h2></div>
+<ul><li>CPU $8000-$9FFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $A000-$BFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $C000-$DFFF: 8 KB switchable PRG ROM bank</li>
+<li>CPU $E000-$FFFF: 8 KB switchable PRG ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CHR_mode_0">CHR mode 0</h2></div>
+<ul><li>PPU $0000-$1FFF: 8 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CHR_mode_1">CHR mode 1</h2></div>
+<ul><li>PPU $0000-$0FFF: 4 KB switchable CHR bank</li>
+<li>PPU $1000-$1FFF: 4 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CHR_mode_2">CHR mode 2</h2></div>
+<ul><li>PPU $0000-$07FF: 2 KB switchable CHR bank</li>
+<li>PPU $0800-$0FFF: 2 KB switchable CHR bank</li>
+<li>PPU $1000-$17FF: 2 KB switchable CHR bank</li>
+<li>PPU $1800-$1FFF: 2 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="CHR_mode_3">CHR mode 3</h2></div>
+<ul><li>PPU $0000-$03FF: 1 KB switchable CHR bank</li>
+<li>PPU $0400-$07FF: 1 KB switchable CHR bank</li>
+<li>PPU $0800-$0BFF: 1 KB switchable CHR bank</li>
+<li>PPU $0C00-$0FFF: 1 KB switchable CHR bank</li>
+<li>PPU $1000-$13FF: 1 KB switchable CHR bank</li>
+<li>PPU $1400-$17FF: 1 KB switchable CHR bank</li>
+<li>PPU $1800-$1BFF: 1 KB switchable CHR bank</li>
+<li>PPU $1C00-$1FFF: 1 KB switchable CHR bank</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="Miscellaneous">Miscellaneous</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Board_Solder_Pad_Register_($5000,_$5400,_$5C00,_read)"><span id="Board_Solder_Pad_Register_.28.245000.2C_.245400.2C_.245C00.2C_read.29"></span>Board Solder Pad Register ($5000, $5400, $5C00, read)</h3></div>
+<p>Mask: $FFFF
+</p>
+<pre>7  bit  0
+---- ----
+JJ.. ....
+||
+++-------- Jumper/solder pad configuration
+</pre>
+<p>Depending on the game, the jumper setting selects different title screens or game counts on multicarts. Apparently, the address of this register is fully decoded, as the SC-128 version of <i>Final Fight 3</i>, which otherwise happily randomizes the masked-off address bits, keeps A0-A11 constantly at zero to read from this register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Unsigned_8x8_to_16_Hardware_Multiplier_($5800-$5801,_read/write)"><span id="Unsigned_8x8_to_16_Hardware_Multiplier_.28.245800-.245801.2C_read.2Fwrite.29"></span>Unsigned 8x8 to 16 Hardware Multiplier ($5800-$5801, read/write)</h3></div>
+<p>Mask: $F803
+</p>
+<ul><li>$5800 write: 8-bit Unsigned Multiplicand</li>
+<li>$5801 write: 8-bit Unsigned Multiplier (and begin multiplying)</li>
+<li>$5800 read: Unsigned 16-bit Product (low byte)</li>
+<li>$5801 read: Unsigned 16-bit Product (high byte)</li></ul>
+<p>After writing the two operands to $5800 and $5801, the result can be read 8 M2 cycles later; if the registers are read from earlier than that, intermediate results are obtained.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Accumulator_and_Test_Register_($5802-$5803,_read/write)"><span id="Accumulator_and_Test_Register_.28.245802-.245803.2C_read.2Fwrite.29"></span>Accumulator and Test Register ($5802-$5803, read/write)</h3></div>
+<p>Mask: $F803
+</p>
+<ul><li>$5802 write: Increase accumulator by written value</li>
+<li>$5803 write: Reset accumulator to 0 and set test register to written value</li>
+<li>$5802 read: Read accumulator value</li>
+<li>$5803 read: Read test register</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banking_Registers">Banking Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="PRG-ROM_Bank_Select_($8000-$8003,_write)"><span id="PRG-ROM_Bank_Select_.28.248000-.248003.2C_write.29"></span>PRG-ROM Bank Select ($8000-$8003, write)</h3></div>
+<p>Mask: $F803. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing range $8000-87FF).
+</p><p>In 8 KiB PRG banking mode:
+</p>
+<ul><li>$8000: Select 8 KiB PRG-ROM bank at CPU $8000-$9FFF</li>
+<li>$8001: Select 8 KiB PRG-ROM bank at CPU $A000-$BFFF</li>
+<li>$8002: Select 8 KiB PRG-ROM bank at CPU $C000-$DFFF</li>
+<li>$8003: Select 8 KiB PRG-ROM bank at CPU $E000-$FFFF if switchable last bank is selected via $D000 bit 2</li></ul>
+<p>In 16 KiB PRG banking mode:
+</p>
+<ul><li>$8001: Select 16 KiB PRG-ROM bank at CPU $8000-$BFFF</li>
+<li>$8003: Select 16 KiB PRG-ROM bank at CPU $C000-$FFFF if switchable last bank is selected via $D000 bit 2</li></ul>
+<p>In 32 KiB PRG banking mode:
+</p>
+<ul><li>$8003: Select 32 KiB PRG-ROM bank at CPU $8000-$FFFF if switchable last bank is selected via $D000 bit 2</li></ul>
+<p>If $D000 bit 2 is clear, the 8/16/32 KiB bank at $E000/$C000/$8000-$FFFF is hard-wired to the last bank within the outer bank. Furthermore, if register $D000 bit 7 is set, $8003 also selects an 8 KiB PRG-ROM bank at CPU $6000-$7FFF, which is
+</p>
+<ul><li>$8003 in 8 KiB banking mode;</li>
+<li>$8003 SHL 1 OR 1 in 16 KiB banking mode;</li>
+<li>$8003 SHL 2 OR 3 in 32 KiB banking mode.</li></ul>
+<p>The PRG-ROM bank selected via $8000-$8003 is always masked to the outer bank size (512/256/128 KiB, depending on PCB/mapper number). Accessing more than that requires manipulating the Outer Bank register at $D003.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="CHR_Bank_Select_($9000-$9007,_$A000-$A007,_write)"><span id="CHR_Bank_Select_.28.249000-.249007.2C_.24A000-.24A007.2C_write.29"></span>CHR Bank Select ($9000-$9007, $A000-$A007, write)</h3></div>
+<p>Mask: $F807. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $9000-97FF and $A000-A7FF).
+</p><p>In 8 KiB CHR banking mode:
+</p>
+<ul><li>$9000/$A000: Select 8 KiB CHR bank at PPU $0000-$1FFF</li></ul>
+<p>In 4 KiB CHR banking mode with MMC4 mode off:
+</p>
+<ul><li>$9000/$A000: Select 4 KiB CHR bank at PPU $0000-$0FFF</li>
+<li>$9004/$A004: Select 4 KiB CHR bank at PPU $1000-$1FFF</li></ul>
+<p>In 4 KiB CHR banking mode with MMC4 mode on:
+</p>
+<ul><li>$9000/$A000 (LSB/MSB): Select 4 KiB CHR bank at PPU $0000-$0FFF when latch =0</li>
+<li>$9002/$A002 (LSB/MSB): Select 4 KiB CHR bank at PPU $0000-$0FFF when latch =1</li>
+<li>$9004/$A004 (LSB/MSB): Select 4 KiB CHR bank at PPU $1000-$1FFF when latch =0</li>
+<li>$9006/$A006 (LSB/MSB): Select 4 KiB CHR bank at PPU $1000-$1FFF when latch =1</li></ul>
+<p>In 2 KiB CHR banking mode:
+</p>
+<ul><li>$9000/$A000 (LSB/MSB): Select 2 KiB CHR bank at PPU $0000-$07FF</li>
+<li>$9002/$A002 (LSB/MSB): Select 2 KiB CHR bank at PPU $0800-$0FFF</li>
+<li>$9004/$A004 (LSB/MSB): Select 2 KiB CHR bank at PPU $1000-$17FF</li>
+<li>$9006/$A006 (LSB/MSB): Select 2 KiB CHR bank at PPU $1800-$1FFF</li></ul>
+<p>In 1 KiB CHR banking mode:
+</p>
+<ul><li>$9000/$A000 (LSB/MSB): Select 1 KiB CHR bank at PPU $0000-$03FF</li>
+<li>$9001/$A001 (LSB/MSB): Select 1 KiB CHR bank at PPU $0400-$07FF</li>
+<li>$9002/$A002 (LSB/MSB): Select 1 KiB CHR bank at PPU $0800-$0BFF</li>
+<li>$9003/$A003 (LSB/MSB): Select 1 KiB CHR bank at PPU $0C00-$0FFF</li>
+<li>$9004/$A004 (LSB/MSB): Select 1 KiB CHR bank at PPU $1000-$13FF</li>
+<li>$9005/$A005 (LSB/MSB): Select 1 KiB CHR bank at PPU $1400-$17FF</li>
+<li>$9006/$A006 (LSB/MSB): Select 1 KiB CHR bank at PPU $1800-$1BFF</li>
+<li>$9007/$A007 (LSB/MSB): Select 1 KiB CHR bank at PPU $1C00-$1FFF</li></ul>
+<p>The CHR bank selected via $9000-$A007 is always masked to the outer bank size (512/256/128 KiB, depending on PCB/mapper number and $D003 value). Accessing more than that requires manipulating the Outer Bank register at $D003. 
+</p><p>If <a href="../item/mapper__mmc4.html" title="MMC4">MMC4</a>-like bankswitching mode is enabled via $D003 bit 7, the latch is set to 0 when the PPU reads from $0FD8-$0FDF/$1FD8-$1FDF and to 1 when the PPU reads from $0FE8-$0FEF/$1FE8-$1FEF.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="ROM_Nametable_/_CIRAM_Bank_Select_($B000-$B003,_$B004-$B007,_write)"><span id="ROM_Nametable_.2F_CIRAM_Bank_Select_.28.24B000-.24B003.2C_.24B004-.24B007.2C_write.29"></span>ROM Nametable / CIRAM Bank Select ($B000-$B003, $B004-$B007, write)</h3></div>
+<p>Mask: $F807. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $B000-B7FF).
+</p><p>These registers have no function if neither ROM nametables ($D000 bit 5) nor Extended Mirroring ($D001 bit 3) are enabled, or their function is supressed via a jumper on some PCB variants that are denoted by <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 090">iNES Mapper 090</a>.
+</p><p>If Extended Mirroring is enabled ($D001 bit 3 set):
+</p>
+<ul><li>$B000 bit 0: Select 1 KiB CIRAM bank at PPU $2000-$23FF</li>
+<li>$B001 bit 0: Select 1 KiB CIRAM bank at PPU $2400-$27FF</li>
+<li>$B002 bit 0: Select 1 KiB CIRAM bank at PPU $2800-$2BFF</li>
+<li>$B003 bit 0: Select 1 KiB CIRAM bank at PPU $2C00-$2FFF</li></ul>
+<p>If ROM nametables are enabled ($D000 bit 5 set) for all nametables ($D000 bit 6 set):
+</p>
+<ul><li>$B000/$B004 (LSB/MSB): Select 1 KiB CHR bank at PPU $2000-$23FF</li>
+<li>$B001/$B005 (LSB/MSB): Select 1 KiB CHR bank at PPU $2400-$27FF</li>
+<li>$B002/$B006 (LSB/MSB): Select 1 KiB CHR bank at PPU $2800-$2BFF</li>
+<li>$B003/$B007 (LSB/MSB): Select 1 KiB CHR bank at PPU $2C00-$2FFF</li></ul>
+<p>If ROM nametables are enabled ($D000 bit 5 set) for selected nametables ($D000 bit 6 clear):
+</p>
+<ul><li>$B000 bit 0: Select 1 KiB CIRAM bank at PPU $2000-$23FF if $B000 bit 7 matches $D002 bit 7</li>
+<li>$B001 bit 0: Select 1 KiB CIRAM bank at PPU $2400-$27FF if $B001 bit 7 matches $D002 bit 7</li>
+<li>$B002 bit 0: Select 1 KiB CIRAM bank at PPU $2800-$2BFF if $B002 bit 7 matches $D002 bit 7</li>
+<li>$B003 bit 0: Select 1 KiB CIRAM bank at PPU $2C00-$2FFF if $B003 bit 7 matches $D002 bit 7</li>
+<li>$B000/$B004 (LSB/MSB): Select 1 KiB CHR bank at PPU $2000-$23FF if $B000 bit 7 differs from $D002 bit 7</li>
+<li>$B001/$B005 (LSB/MSB): Select 1 KiB CHR bank at PPU $2400-$27FF if $B001 bit 7 differs from $D002 bit 7</li>
+<li>$B002/$B006 (LSB/MSB): Select 1 KiB CHR bank at PPU $2800-$2BFF if $B002 bit 7 differs from $D002 bit 7</li>
+<li>$B003/$B007 (LSB/MSB): Select 1 KiB CHR bank at PPU $2C00-$2FFF if $B003 bit 7 differs from $D002 bit 7</li></ul>
+<p>This means that enabling ROM nametables via $D005 bit 5 and all $B00x registers having bit 7 match $D002 bit 7 effectively duplicates the functionality of Extended Mirroring ($D001 bit 3).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="IRQ_Registers_and_Operation">IRQ Registers and Operation</h2></div>
+<ol><li>When counting is enabled and the counter is clocked from the source selected by $C001 bits 0-1, the prescaler is increased/decreased (depending on $C001 bits 6-7).</li>
+<li>If the AND-masked prescaler (according to $C001 bit 2) wraps, meaning it is zero after increasing or matches the prescaler mask after decreasing, the IRQ counter is increased/decreased (likewise depending on $C001 bits 6-7).</li>
+<li>If the IRQ counter wraps, meaning it is zero after increasing or $FF after decreasing, an IRQ is generated. Disabling the IRQ via registers $C000 or $C002 acknowledges it.</li></ol>
+<p>Mask: $F007. Writes are accepted even if address bit 11 is set.
+</p>
+<ul><li>$C000: IRQ Disable/Enable</li>
+<li>$C001: IRQ Mode/Flags</li>
+<li>$C002: IRQ Disable</li>
+<li>$C003: IRQ Enable</li>
+<li>$C004: Set prescaler value (*)</li>
+<li>$C005: Set counter value (*)</li>
+<li>$C006: Set XOR value</li>
+<li>$C007: Configure unknown mode</li></ul>
+<p>(*) The written value is XORed with the content of register $C006 before being stored.
+</p><p>"Disabling" acknowledges a pending IRQ, inhibits counting, and resets the prescaler to zero. "Enabling" means that counting is no longer inhibited, and IRQs will be generated once prescaler and counter wrap.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Disable_/_Enable_($C000,_write)"><span id="IRQ_Disable_.2F_Enable_.28.24C000.2C_write.29"></span>IRQ Disable / Enable ($C000, write)</h3></div>
+<pre>7  bit  0
+---- ----
+.... ...E
+        |
+        +- Disable (0)/Enable (1) IRQ generation.
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Mode_Select_($C001,_write)"><span id="IRQ_Mode_Select_.28.24C001.2C_write.29"></span>IRQ Mode Select ($C001, write)</h3></div>
+<pre>7  bit  0
+---- ----
+DD.. EPSS
+||   ||||
+||   ||++- Select IRQ source
+||   ||        0: CPU M2 rise
+||   ||        1: PPU A12 rise (unfiltered, eight per scanline)
+||   ||        2: PPU reads (170 per scanline)
+||   ||        3: CPU writes
+||   |+--- Select prescaler mask
+||   |         0: $FF
+||   |         1: $07
+||   +---- Disable (0) / Enable (1) $C007 mode.
+++-------- Select counting direction
+               0: Counting disabled
+               1: Increase
+               2: Decrease
+               3: Counting disabled
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="IRQ_Unknown_Mode_Configuration_($C007,_write)"><span id="IRQ_Unknown_Mode_Configuration_.28.24C007.2C_write.29"></span>IRQ Unknown Mode Configuration ($C007, write)</h3></div>
+<p>Mask: $F007. Writes are accepted even if address bit 11 is set.
+</p><p>This register is used together with register $C001 bit 3. Its functionality is not known, and no known game uses it.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Configuration">Configuration</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Mode_Select_($D000,_write)"><span id="Mode_Select_.28.24D000.2C_write.29"></span>Mode Select ($D000, write)</h3></div>
+<p>Mask: $F803. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $D000-D7FF).
+</p>
+<pre>7  bit  0
+---- ----
+6GRC CLPP
+|||| ||||
+|||| ||++- Select PRG-ROM banking mode
+|||| ||        0: 32 KiB banking
+|||| ||        1: 16 KiB banking
+|||| ||        2: 8 KiB banking
+|||| ||        3: 8 KiB banking, but with bank numbers bits 0-6 reversed
+|||| |+--- Select bank $8000-(32 KiB)/$C000-(16 KiB)/$E000-(8KiB)-$FFFF
+|||| |         0: Hard-wired to last bank
+|||| |         1: Switchable via $8003
+|||+-+---- Select CHR banking mode
+|||            0: 8 KiB banking
+|||            1: 4 KiB banking
+|||            2: 2 KiB banking
+|||            3: 1 KiB banking
+||+------- Select ROM nametable status
+||             0: ROM nametables disabled
+||             1: ROM nametables enabled (for all or some nametables, depending on bit 6)
+|+-------- Select ROM nametable selection method if R=1, ignored otherwise
+|              0: ROM nametables selected separately by $B00x bit 7 XOR $D002 bit 7
+|              1: ROM nametables enabled globally for all nametables
++--------- Select CPU $6000-$7FFF mapping
+               0: Map WRAM, if present, otherwise open bus
+               1: Map 8 KiB PRG-ROM bank selected via $8003
+               (appropriately shifted and right-filled with binary 1 in 16/32 KiB PRG modes)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Nametable_Arrangement_($D001,_write)"><span id="Nametable_Arrangement_.28.24D001.2C_write.29"></span>Nametable Arrangement ($D001, write)</h3></div>
+<p>Mask: $F803. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $D000-D7FF).
+</p>
+<pre>7  bit  0
+---- ----
+.... E.MM
+     | ||
+     | ++- Select nametable arrangement type if E=0 and $D000 bit 5=0
+     |         0: Horizontal (A10)
+     |         1: Vertical (A11)
+     |         2: One-screen, page 0 (GND)
+     |         3: One-screen, page 1 (VCC)
+     +---- Select Extended Mirroring
+               0: Disabled, use MM bits
+               1: Enabled, ignore MM bits, use $B000-$B003 bit 0
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="PPU_Memory_Configuration_($D002,_write)"><span id="PPU_Memory_Configuration_.28.24D002.2C_write.29"></span>PPU Memory Configuration ($D002, write)</h3></div>
+<p>Mask: $F803. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $D000-D7FF).
+</p>
+<pre>7  bit  0
+---- ----
+RW.. ....
+||
+|+-------- CHR write-enable
+|              0: disabled, CHR memory is write-protected
+|              1: enabled, CHR memory is write-enabled
++--------- Define ROM nametable selection. 
+           Functional only if ROM nametables are generally enabled, but individually selected ($D000 bit 5 set and $D000 bit 6 clear)
+               0: $B00x bit 7=0 selects CIRAM, $B00x bit 7=1 selects ROM nametable
+               1: $B00x bit 7=1 selects CIRAM, $B00x bit 7=0 selects ROM nametable
+               Note: x=0..3
+</pre>
+<p>Bit 6 only matters when using CHR-RAM.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Outer_Bank_Select_($D003,_write)"><span id="Outer_Bank_Select_.28.24D003.2C_write.29"></span>Outer Bank Select ($D003, write)</h3></div>
+<p>Mask: $F803. This means that writes are ignored if address bit 11 is set (i.e. these registers extend only through addressing ranges $D000-D7FF).
+</p><p>The exact meaning of this register depends on the PCB, specified by the mapper number.
+</p>
+<pre>7  bit  0
+---- ----
+A.MM MMMM
+| || ||||
+| ++-++++- PCB/Mapper-specific
++--------- Select MMC4-like automatic CHR-ROM bankswitching mode
+               0: Disable
+               1: Enable (only meaningful in 4 KiB CHR-ROM banking mode)
+</pre>
+<div class="mw-heading mw-heading4"><h4 id="iNES_Mappers_035,_090,_209,_211"><span id="iNES_Mappers_035.2C_090.2C_209.2C_211"></span>iNES Mappers <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 035">035</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 090">090</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 209">209</a>, <a href="../item/mapper__j-y-company-asic.html" class="mw-redirect" title="INES Mapper 211">211</a></h4></div>
+<pre>7  bit  0
+---- ----
+4.Lc cPPC
+| || ||||
+| || |||+- If L=0: Select 256 KiB outer CHR-ROM bank (CHR A18), ignored if L=1
+| || |++-- Select 512 KiB outer PRG-ROM bank (PRG A19-A20)
+| |+-+---- Select 512 KiB outer CHR-ROM bank (CHR A19-A20)
+| +------- Select outer CHR-ROM bank size
+|              0: Mask $900x/$A00x to 256 KiB, use C
+|              1: Mask $900x/$A00x to 512 KiB, ignore C
++--------- Select MMC4-like automatic CHR-ROM bankswitching mode
+               0: Disable
+               1: Enable (only meaningful in 4 KiB CHR-ROM banking mode)
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Example_Games">Example Games</h1></div>
+<ul><li>Mapper 209 is the standard implementation.
+<ul><li><i>Mighty Morphin' Power Rangers III</i>, alternative title <i>Mighty Morphin' Power Rangers: The Movie IV</i> (uses MMC4-like mode for displaying title screen)</li>
+<li><i>Mike Tyson's Punch-Out!!</i></li>
+<li><i>Shin Samurai Spirits 2</i></li></ul></li></ul>
+<ul><li>Mapper 90 inhibits, via jumper, ROM nametables and Extended Mirroring that would otherwise be enabled via register.
+<ul><li><i>1998 Super 45-in-1</i> (JY-120 (A))</li>
+<li><i>Aladdin</i> (Hummer Team's port of Capcom's SNES game), alternative titles <i>Aladdin II</i>/<i>III</i> and <i>Popeye II: Travels in Persia</i></li>
+<li><i>Contra Spirits</i></li>
+<li><i>Final Fight 3</i></li>
+<li><i>Mickey Mania 7</i>, alternative title <i>China Rabbit Baby</i></li>
+<li><i>Mortal Kombat II Special</i>, also known as <i>Mortal Kombat 3 Special 56 Pepoles</i> (sic)</li>
+<li><i>Super Aladdin: The Return of Jaffar</i></li>
+<li><i>Super Mario World</i></li>
+<li><i>Tekken 2</i>, alternative title <i>Battle Arena Toushinden</i></li></ul></li></ul>
+<ul><li>Mapper 211 supposedly has ROM nametables and Extended Mirroring always enabled regardless of register content. No such PCB exists in real hardware; the mapper was defined when the function of register <a class="mw-selflink-fragment" href="#">$D001 bit 3</a> was not known, and is a mere duplicate of Mapper 209 with correct emulation.
+<ul><li><i>Donkey Kong Country 4</i>, alternative title <i>The Jungle Book 2</i></li>
+<li><i>Tiny Toon Adventures 6</i>, alternative title <i>Porky Pig &amp; Daffy Duck</i></li></ul></li></ul>
+<ul><li>Mapper 35 is a duplicate of Mapper 209 which explicitly specifies 8 KiB of WRAM. In the presence of a valid NES 2.0 header, which has its own PRG-RAM field, Mapper 35 is a duplicate of Mappers 209.
+<ul><li><i>Warioland II</i> (hack of <i>Hoshi no Kirby: Yume no Izumi no Monogatari</i>)</li></ul></li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>This chip is only known to exist as a glob.  The pinout can be found here from krzysiobal: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=19017">[1]</a></li>
+<li>Some boards do not connect CPU A11, changing the $F800 address masks to $F000, and effectively making the hardware multiplier at $5800 inaccessible.</li>
+<li>See also: <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?t=15333">[2]</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__epoxy-package-mapper-pinouts.html">Epoxy package mapper pinouts</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-281.html">NES 2.0 Mapper 281</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-282.html">NES 2.0 Mapper 282</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-295.html">NES 2.0 Mapper 295</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-358.html">NES 2.0 Mapper 358</a></li>
+<li><a href="../item/mapper__mmc4.html">MMC4</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-386.html">NES 2.0 Mapper 386</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-387.html">NES 2.0 Mapper 387</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-388.html">NES 2.0 Mapper 388</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-397.html">NES 2.0 Mapper 397</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__implementing-mappers-in-hardware.html">≪ 前: Implementing Mappers In Hardware</a></span><span><a href="../item/mapper__jxrom.html">次: JxROM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

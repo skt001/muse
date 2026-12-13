@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8-bit Multiply | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ 8-bit Multiply</div>
+</header>
+<h1>8-bit Multiply <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/8-bit_Multiply">8-bit Multiply</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-03-18T00:35:06Z（rev 20797）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Arithmetic">Category:Arithmetic</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">8-bit Multiply</div>
+<h2>説明</h2>
+<p>Since the 6502 CPU has no multiplication instruction, this feature has to be written in software.
+</p><p>See also: <a href="../item/programming__fast-signed-multiply.html" title="Fast signed multiply">Fast signed multiply</a>
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="tepples">tepples</h2></div>
+<p>This 8x8 multiply routine from <i><a href="https://www.nesdev.org/wiki/User:Tepples/Thwaite" title="User:Tepples/Thwaite">Thwaite</a></i> does binary long multiplication (a.k.a. "the <a href="https://en.wikipedia.org/wiki/Ancient_Egyptian_multiplication#Russian_peasant_multiplication" class="extiw" title="wikipedia:Ancient Egyptian multiplication">Russian Peasant method</a>").
+</p>
+<pre>;;
+; Multiplies two 8-bit factors to produce a 16-bit product
+; in about 153 cycles.
+; @param A one factor
+; @param Y another factor
+; @return high 8 bits in A; low 8 bits in $0000
+;         Y and $0001 are trashed; X is untouched
+.proc mul8
+prodlo  = $0000
+factor2 = $0001
+
+  ; Factor 1 is stored in the lower bits of prodlo; the low byte of
+  ; the product is stored in the upper bits.
+  lsr a  ; prime the carry bit for the loop
+  sta prodlo
+  sty factor2
+  lda #0
+  ldy #8
+loop:
+  ; At the start of the loop, one bit of prodlo has already been
+  ; shifted out into the carry.
+  bcc noadd
+  clc
+  adc factor2
+noadd:
+  ror a
+  ror prodlo  ; pull another bit out for the next iteration
+  dey         ; inc/dec don't modify carry; only shifts and adds do
+  bne loop
+  rts
+.endproc
+</pre>
+<p>This is a similar technique to Bregalad's method below, but is further optimized to keep part of the running total in the accumulator.
+</p><p>Assuming no page crossings and zero page, this routine takes 137-169 cycles, not counting the JSR to call it. (Each non-zero bit in A adds 4 cycles.)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="tepples_unrolled">tepples unrolled</h2></div>
+<p>The above code can be made to run slightly faster by both unrolling the loop and pre-decrementing factor2 so that CLC isn't required. Note that the low byte is now returned in A, the high byte in Y, and that CA65 syntax is used.
+</p>
+<pre>; @param A one factor
+; @param Y another factor
+; @return low 8 bits in A; high 8 bits in Y
+mul8_multiply:
+    lsr
+    sta prodlo
+    tya
+    beq mul8_early_return
+    dey
+    sty factor2
+    lda #0
+.repeat 8, i
+    .if i &gt; 0
+        ror prodlo
+    .endif
+    bcc :+
+    adc factor2
+:
+    ror
+.endrepeat
+    tay
+    lda prodlo
+    ror
+mul8_early_return:
+    rts
+</pre>
+<p>The code takes up 70 bytes and runs in 120 cycles or less.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Bregalad">Bregalad</h2></div>
+<p>This routine by Bregalad is similar to tepples' method above, but is less optimized.
+</p>
+<pre>;8-bit multiply
+;by Bregalad
+;Enter with A,Y, numbers to multiply
+;Output with YA = 16-bit result (X is unchanged)
+Multiply:
+	sty Factor  ;Store input factor
+	ldy #$00
+	sty Res
+	sty Res2    ;Clear result
+	ldy #$08    ;Number of shifts needed
+
+-	lsr A       ;Shift right input number
+	bcc +       ;Check if bit is set
+	pha
+	lda Res2
+	clc
+	adc Factor
+	sta Res2    ;If so add number to result
+	pla
++	lsr Res2    ;Shift result right
+	ror Res
+	dey
+	bne -
+	lda Res
+	ldy Res2
+	rts
+</pre>
+<p>An optimization for efficiency is made here; binary long multiplication requires adding one multiplicand to the result at various bit-shifts (i.e. multiply by each power of 2). The naive approach might maintain the value to add as a 16-bit value, left shifting it once each iteration to reach the next power of 2. This one, however, takes advantage of the input being only 8-bits wide, and instead pre-multiplies the result by 256 (8 bits), and each iteration instead right-shifts the result. After 8 iterations the pre-multiply is undone, and the advantage gained is that only the shift is 16-bit; adding the multiplicand remains an efficient 8-bit add.
+</p><p>Assuming no page crossings and zero page, this routine takes 184-320 cycles, not counting the JSR to call it. (Each non-zero bit in A adds 17 cycles.)
+</p>
+<div class="mw-heading mw-heading2"><h2 id="frantik">frantik</h2></div>
+<p>This routine by frantik is another binary long multiplication.
+</p>
+<pre>; Multiply two bytes in memory using Russian peasant algorithm
+; by frantik
+
+; Accepts: value1 and value2, labels for bytes in memory
+;   value2 should ideally be the lesser of the two input values 
+;   for increased efficiency
+; Uses: $00, $01, $02 for temporary variables
+; Returns: 16 bit value in $00 and $01
+
+.macro multiply value1, value2
+
+ret  = $00              ; return value
+temp = $02              ; temp storage
+
+	lda #$00        ; clear temporary variables
+	sta ret
+	sta ret+1
+	sta temp
+	lda value2
+	bne +end"
+	jmp +start:
+
+-loop:
+	asl value1      ; double first value
+	rol temp        ; using 16bit precision
+	lsr value2      ; halve second vale
++start:
+	lda value2      ;
+	and #01         ; is new 2nd value an odd number?
+	beq -loop:      ; 
+	clc             ; if so, add new 1st value to running total
+	lda ret         ;
+	adc value1      ;
+	sta ret         ;
+	lda ret+1       ;
+	adc temp        ;
+	sta ret+1       ;
+	lda value2      ;
+	cmp #01         ; is 2nd value 1?  if so, we're done
+	bne -loop:      ; otherwise, loop
++end:
+.endm
+</pre>
+<p>Assuming no page crossings and zero page, this routine takes 17-403 cycles, though it is an in-place macro generating 46 bytes of new code each time it is used.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="MMC5">MMC5</h2></div>
+<p>The <a href="../item/mapper__mmc5.html" title="MMC5">MMC5</a> contains an 8x8-bit multiplier at $5205-$5206.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="External_links">External links</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=16571">Forum post:</a> Fast multi, ... - Faster multiplication routine using lookup tables, by keldon.</li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=16616">Forum post:</a> What's the best (fastest) multiplication/division code?</li>
+<li><a rel="nofollow" class="external text" href="https://atariage.com/forums/topic/71120-6502-killer-hacks/page-2#entry896028">AtariAge forum post:</a> 6502 Killer hacks</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/programming__fast-signed-multiply.html">Fast signed multiply</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__8-bit-divide.html">≪ 前: 8-bit Divide</a></span><span><a href="../item/programming__base-100.html">次: Base 100 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

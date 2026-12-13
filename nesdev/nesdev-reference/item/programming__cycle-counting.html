@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cycle counting | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/programming.html">プログラミング</a> ／ Cycle counting</div>
+</header>
+<h1>Cycle counting <span class="tag">[プログラミング]</span></h1>
+<div class="meta"><strong>分類:</strong> プログラミング<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Cycle_counting">Cycle counting</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-11T23:33:24Z（rev 23112）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Cycle counting</div>
+<h2>説明</h2>
+<p>It is often useful to delay a specific number of CPU cycles. Timing raster effects or generating PCM audio are some examples that might utilize this. This article outlines a few relevant techniques.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Instruction_timings">Instruction timings</h2></div>
+<p>You can use an <a href="../item/misc__instruction-reference.html" title="Instruction reference">instruction reference</a><sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> for instruction timings, but there are some rules-of-thumb<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup> that can help remember most of them:
+</p>
+<ul><li>There is a minimum of 2 cycles per instruction.</li>
+<li>Each byte of memory read or written adds 1 more cycle to the instruction. This includes fetching the instruction, and each byte of its operand, then any memory it references.</li>
+<li>Indexed instructions which cross a page take 1 extra cycle to adjust the high byte of the effective address first.</li>
+<li>Read-modify-write instructions perform a dummy write during the "modify" stage and thus take 1 extra cycle.</li>
+<li>Instructions that push data onto the stack take 1 extra cycle.</li>
+<li>Instructions that pop data from the stack take 2 extra cycles, since they also need to pre-increment the stack pointer.</li>
+<li>"Extra" cycles often include an extra read or write that usually does not affect the outcome.</li></ul>
+<p>Examples:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Instructions</th>
+<th>Cycles</th>
+<th>Bytes</th>
+<th>Details
+</th></tr>
+<tr>
+<td><code>SEC</code></td>
+<td>2</td>
+<td>1</td>
+<td>opcode, but has to wait for the 2-cycle minimum.
+</td></tr>
+<tr>
+<td><code>AND #imm</code></td>
+<td>2</td>
+<td>2</td>
+<td>opcode + operand. Only affects registers.
+</td></tr>
+<tr>
+<td><code>LDA zp</code></td>
+<td>3</td>
+<td>2</td>
+<td>opcode + operand + byte fetched from zp.
+</td></tr>
+<tr>
+<td><code>STA abs</code></td>
+<td>4</td>
+<td>3</td>
+<td>opcode + 2 byte operand + byte written to abs.
+</td></tr>
+<tr>
+<td><code>LDA abs,X</code></td>
+<td>4 or 5</td>
+<td>3</td>
+<td>opcode + 2 byte operand + read from abs, but it delays 1 extra cycle if the addition of the X index causes a page crossing.
+</td></tr>
+<tr>
+<td><code>STA abs,X</code></td>
+<td>5</td>
+<td>3</td>
+<td>Like LDA abs,X, but assumes the worst case of page crossing and always spends 1 extra read cycle.
+</td></tr>
+<tr>
+<td><code>ASL zp</code></td>
+<td>5</td>
+<td>2</td>
+<td>opcode + operand + read from zp + write to zp, but it takes 1 extra cycle to modify the value.
+</td></tr>
+<tr>
+<td><code>LDA (indirect),Y</code></td>
+<td>5 or 6</td>
+<td>2</td>
+<td>opcode + operand + two reads from zp + read from indirect address. 1 extra cycle if a page is crossed.
+</td></tr>
+<tr>
+<td><code>STA (indirect),Y</code></td>
+<td>6</td>
+<td>2</td>
+<td>Like LDA (indirect),Y, but assumes the worst case of page crossing and always spends 1 extra read cycle.
+</td></tr>
+<tr>
+<td><code>PHA</code></td>
+<td>3</td>
+<td>1</td>
+<td>opcode + stack write, but requires 1 extra cycle to perform the stack operation.
+</td></tr>
+<tr>
+<td><code>RTS</code></td>
+<td>6</td>
+<td>1</td>
+<td>opcode + two stack reads, but requires 2 extra cycles to perform the stack operations, plus 1 cycle to post-increment the program counter (to compensate for the off-by-1 address pushed by JSR).
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Short_delays">Short delays</h2></div>
+<p>Here are few ways to create short delays without side effects. As the shortest instruction time is 2 cycles, it is not possible to delay 1 cycle on its own.
+NOP is essential for 2 cycle delays. 3 cycle delays always take 2 bytes, but usually have some compromise. More options become available as delays become longer.
+</p>
+<table class="wikitable sortable">
+<tbody><tr>
+<th>Instructions</th>
+<th>Cycles</th>
+<th>Bytes</th>
+<th class="unsortable">Side effects and notes
+</th></tr>
+<tr>
+<td><code>NOP</code></td>
+<td>2</td>
+<td>1</td>
+<td>
+</td></tr>
+<tr>
+<td><code>JMP *+3</code></td>
+<td>3</td>
+<td>3</td>
+<td>
+</td></tr>
+<tr>
+<td><code>Bxx *+2</code></td>
+<td>3</td>
+<td>2</td>
+<td>None, but requires a known flag state (e.g. BCC if carry is known to be clear).
+</td></tr>
+<tr>
+<td><code>BIT zp</code></td>
+<td>3</td>
+<td>2</td>
+<td>Clobbers NVZ flags. Reads zp.
+</td></tr>
+<tr>
+<td><code><a href="../item/programming__programming-with-unofficial-opcodes.html#NOPs" title="Programming with unofficial opcodes">IGN zp</a></code></td>
+<td>3</td>
+<td>2</td>
+<td>Reads zp. (Unofficial instruction.)
+</td></tr>
+<tr>
+<td><code>NOP, NOP</code></td>
+<td>4</td>
+<td>2
+</td></tr>
+<tr>
+<td><code>NOP, ...</code></td>
+<td>5</td>
+<td>3</td>
+<td>(... = 3 cycle delay of choice)
+</td></tr>
+<tr>
+<td><code>CLV, BVC *+2</code></td>
+<td>5</td>
+<td>3</td>
+<td>Clears V flag. (Can instead use C flag with CLC, BCC or SEC, BCS.)
+</td></tr>
+<tr>
+<td><code>NOP, NOP, NOP</code></td>
+<td>6</td>
+<td>3
+</td></tr>
+<tr>
+<td><code>PHP, PLP</code></td>
+<td>7</td>
+<td>2</td>
+<td>Modifies 1 byte of stack.
+</td></tr>
+<tr>
+<td><code>NOP, NOP, NOP, NOP</code></td>
+<td>8</td>
+<td>4
+</td></tr>
+<tr>
+<td><code>PHP, PLP, NOP</code></td>
+<td>9</td>
+<td>3</td>
+<td>Modifies 1 byte of stack.
+</td></tr>
+<tr>
+<td><code>PHP, CMP zp, PLP</code></td>
+<td>10</td>
+<td>4</td>
+<td>Modifies 1 byte of stack. Reads zp.
+</td></tr>
+<tr>
+<td><code>PHP, PLP, NOP, NOP</code></td>
+<td>11</td>
+<td>4</td>
+<td>Modifies 1 byte of stack.
+</td></tr>
+<tr>
+<td><code>JSR, RTS</code></td>
+<td>12</td>
+<td>3</td>
+<td>Modifies 2 bytes of stack. (Takes 3 bytes only if reusing an existing RTS; otherwise 4.)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Clockslide">Clockslide</h2></div>
+<p>A <b>clockslide</b><sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup> is a sequence of instructions that wastes a small constant amount of cycles plus one cycle per executed byte, no matter whether it's entered on an odd or even address.
+With official instructions, one can construct a clockslide from CMP instructions: <code>... C9 C9 C9 C9 C5 EA</code>
+Disassemble from the start and you get <code>CMP #$C9 CMP #$C9 CMP $EA</code> (6 bytes, 7 cycles).
+Disassemble one byte in and you get <code>CMP #$C9 CMP #$C5 NOP</code> (5 bytes, 6 cycles).
+The entry point can be controlled with an indirect jump or the <a href="../item/misc__rts-trick.html" title="RTS Trick">RTS Trick</a> to precisely control raster effect or sample playback timing.
+</p><p>CMP has a side effect of destroying most of the flags, but you can substitute other instructions with the same size and timing that preserve whichever flags/registers you need at the end of the slide.
+There are <a href="../item/cpu__cpu-unofficial-opcodes.html" title="CPU unofficial opcodes">unofficial instructions</a> that can avoid altering any state:
+replace $C9 (CMP) with $89 or $80, which ignores an immediate operand, and replace $C5 with $04, $44, or $64, which ignore a read from the zero page.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Resources">Resources</h2></div>
+<ul><li><a href="../item/misc__delay-code.html" title="Delay code">Delay code</a> - various variable-cycle delays</li>
+<li><a href="../item/misc__fixed-cycle-delay.html" title="Fixed cycle delay">Fixed cycle delay</a> - shortest fixed-cycle delays</li>
+<li><a rel="nofollow" class="external text" href="https://bisqwit.iki.fi/utils/nesdelay.php">Fixed-cycle delay code vending machine</a> - code for generating shortest-possible delay routines at compile-time.</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/bbbradsmith/6502vdelay">6502 vdelay</a> - code for delaying a variable number of cycles at run-time.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://nesdev.org/6502_cpu.txt">6502_cpu.txt: cycle-by-cycle instruction behaviour</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=256515">Forum: Is there a logic to instruction timings?</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="http://www.pagetable.com/?p=669">Clockslide: How to waste an exact number of clock cycles on the 6502</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/programming.html">分類ページ: プログラミング</a></li>
+<li><a href="../item/misc__instruction-reference.html">Instruction reference</a></li>
+<li><a href="../item/programming__programming-with-unofficial-opcodes.html">Programming with unofficial opcodes</a></li>
+<li><a href="../item/misc__rts-trick.html">RTS Trick</a></li>
+<li><a href="../item/cpu__cpu-unofficial-opcodes.html">CPU unofficial opcodes</a></li>
+<li><a href="../item/misc__delay-code.html">Delay code</a></li>
+<li><a href="../item/misc__fixed-cycle-delay.html">Fixed cycle delay</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/programming__compression.html">≪ 前: Compression</a></span><span><a href="../item/programming__cycle-reference-chart.html">次: Cycle reference chart ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

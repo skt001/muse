@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YM2149F pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ YM2149F pinout</div>
+</header>
+<h1>YM2149F pinout <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/YM2149F_pinout">YM2149F pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-05T11:31:46Z（rev 24770）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Audio">Category:Audio</a>, <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">YM2149F pinout</div>
+<h2>説明</h2>
+<pre>YM2149F / AY-3-8910
+                          .--__--. 
+                    GND --|01  40|-- VCC 
+                     NC --|02  39|-- TEST 
+Analog channel B output &lt;-|03  38|-&gt; Analog channel C output 
+Analog channel A output &lt;-|04  37|&lt;&gt; DA0 
+                     NC --|05  36|&lt;&gt; DA1 
+                I/O B 7 &lt;&gt;|06  35|&lt;&gt; DA2 
+                I/O B 6 &lt;&gt;|07  34|&lt;&gt; DA3 
+                I/O B 5 &lt;&gt;|08  33|&lt;&gt; DA4 
+                I/O B 4 &lt;&gt;|09  32|&lt;&gt; DA5 
+                I/O B 3 &lt;&gt;|10  31|&lt;&gt; DA6 
+                I/O B 2 &lt;&gt;|11  30|&lt;&gt; DA7 
+                I/O B 1 &lt;&gt;|12  29|&lt;- BC1 
+                I/O B 0 &lt;&gt;|13  28|&lt;- BC2 
+                I/O A 7 &lt;&gt;|14  27|&lt;- BDIR 
+                I/O A 6 &lt;&gt;|15  26|&lt;- /SEL (YM), TEST2 (AY)
+                I/O A 5 &lt;&gt;|16  25|&lt;- A8
+                I/O A 4 &lt;&gt;|17  24|&lt;- /A9
+                I/O A 3 &lt;&gt;|18  23|&lt;- /RESET 
+                I/O A 2 &lt;&gt;|19  22|&lt;- CLK 
+                I/O A 1 &lt;&gt;|20  21|&lt;&gt; I/O A 0 
+                          '------' 
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Pin_overview">Pin overview</h2></div>
+<ul><li>VCC, GND : power supply</li>
+<li>Audio channel outputs : analog outputs for 3 individual channels</li>
+<li>DA0-DA7 : data bus, can be either input, output or high-impedance</li>
+<li>A8, /A9 : additional chip-enable signals <b>only when latching address</b></li>
+<li>BDIR, BC1, BC2 : CP16xx-style data bus control (see below)</li>
+<li>I/O A, I/O B 0-7 : general-purpose I/O pins</li>
+<li>CLK : TTL-level clock input</li>
+<li>/SEL : enable internal ÷2 clock divider when this pin is low, not available in <b>AY-3-8910</b></li>
+<li>/RESET : reset all 16 chip registers to "0" when this pin is pulled to low</li>
+<li>TEST, TEST2 : pins for factory testing, should be left floating</li></ul>
+<table class="wikitable sortable" style="text-align:left">
+<tbody><tr>
+<th>BDIR</th>
+<th>BC2</th>
+<th>BC1</th>
+<th>Action
+</th></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">No action
+</td></tr>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Address
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">No action
+</td></tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">Read
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Address
+</td></tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td style="background:#FA9;vertical-align:middle;text-align:center;" class="table-RedCell">No action
+</td></tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td style="background:#8CF;vertical-align:middle;text-align:center;" class="table-BlueCell">Write
+</td></tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td style="background:#9FB;vertical-align:middle;text-align:center;" class="table-GreenCell">Address
+</td></tr>
+</tbody></table>
+<p>The data pins function as input in Write, Address mode, output in Read mode and go high-impedance in No action state.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Wiring_with_Sunsoft_FME-7">Wiring with <a href="../item/mapper__sunsoft-fme-7.html" title="Sunsoft FME-7">Sunsoft FME-7</a></h2></div>
+<p>For 6502-styled bus, the control pins can be treated like:
+</p>
+<pre>                I/O B 1 &lt;&gt;|12  29|&lt;- GND
+                I/O B 0 &lt;&gt;|13  28|&lt;- A0
+                I/O A 7 &lt;&gt;|14  27|&lt;- +CS
+                I/O A 6 &lt;&gt;|15  26|&lt;- /SEL (YM), TEST2 (AY)
+                I/O A 5 &lt;&gt;|16  25|&lt;- VCC
+                I/O A 4 &lt;&gt;|17  24|&lt;- GND
+</pre>
+<p>Where "A0" selects address latch when the pin is low, data write when the pin is high (this diagram does not consider read mode).
+</p><p>The wiring for AY-3-8910 or YM2149F looks like this:
+</p><p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span>
+</p><p><a href="../item/hardware__7427.html" title="7427">74'27</a> can be used instead for <a href="../item/hardware__74139.html" title="74139">74'139</a>:
+</p>
+<pre>                          74LS27
+                         .--__--. 
+                        -|01  14|-----------&lt;[VCC]
+                        -|02  13|-    
+        [CPU A14]&gt;-+-----|03  12|-    
+                   +-----|04  11|-----------&lt;[R/W]
+                   +-----|05  10|-----------&lt;[/ROMSEL]
+                      +--|06  09|-------+
+        [GND]&gt;--------|--|07  08|--+    |
+                      |  '------'  +--------&lt;[YM BDIR]
+                      |                 |
+                      +-----------------+
+</pre>
+<p><a href="../item/hardware__74157.html" title="74157">74'157</a>:
+</p>
+<pre>                          74'157
+                         .--__--. 
+        [R/W]&gt;-----------|01  16|-----------&lt;[VCC]
+                        -|02  15|-----------&lt;[/ROMSEL]
+                        -|03  14|- 
+                        -|04  13|- 
+    [CPU A14]&gt;-----------|05  12|- 
+        [GND]&gt;-----------|06  11|- 
+    [YM BDIR]&gt;-----------|07  10|- 
+        [GND]&gt;-----------|08  09|-
+                         '------' 
+</pre>
+<p>Sources : <a rel="nofollow" class="external text" href="https://www.ym2149.com/ym2149.pdf">YM2149F</a>, <a rel="nofollow" class="external text" href="https://datasheet.datasheetarchive.com/originals/scans/Scans-061/DSA2IH0094116.pdf">AY-3-8910</a>, <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?p=168777#p168777">[1]</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+<li><a href="../item/hardware__7427.html">7427</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/hardware__74157.html">74157</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__wr550400-wr550402-pinout.html">≪ 前: WR550400/WR550402 pinout</a></span><span><a href="../item/apu__ym2413-pinout.html">次: YM2413 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

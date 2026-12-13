@@ -1,0 +1,3112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed cycle delay | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Fixed cycle delay</div>
+</header>
+<h1>Fixed cycle delay <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Fixed_cycle_delay">Fixed cycle delay</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-11-12T18:24:39Z（rev 3080）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Fixed cycle delay</div>
+<h2>説明</h2>
+<p>Shortest possible CPU code that creates N cycles of delay, depending on constraints.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Code">Code</h2></div>
+<p>All code samples are written for CA65.
+</p><p>Assumptions:
+</p>
+<ul><li>No page wrap occurs during any branch instruction. If a page wrap occurs, it adds +1 cycle for each loop, completely thwarting the accurate delay.</li>
+<li>No interrupt / NMI occurs during the delay code.</li></ul>
+<p>It is permissible for DMA to steal cycles during the loops.
+If you are expecting that to happen, you have to manually
+adjust the delay cycle count (and it is in fact possible to do so)
+in order to get the correct delay.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Explanations_on_the_requirements">Explanations on the requirements</h3></div>
+<ul><li>@rts12 means you know a memory address that contains byte $60 (<code>RTS</code>).</li></ul>
+<p>cycle instruction that fits your constraints (such as <code>LDA $00</code>), followed by <code>RTS</code>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Instructions,_addressing_modes,_byte_counts,_cycle_counts_and_notes"><span id="Instructions.2C_addressing_modes.2C_byte_counts.2C_cycle_counts_and_notes"></span>Instructions, addressing modes, byte counts, cycle counts and notes</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th scope="col">Addressing mode
+</th>
+<th scope="col">Instruction type
+</th>
+<th scope="col">Bytes
+</th>
+<th scope="col">Cycle count
+</th>
+<th scope="col">Example instruction
+</th>
+<th scope="col">Notes
+</th></tr>
+<tr>
+<th scope="row">Implied
+</th>
+<th scope="row">Inter-register
+</th>
+<td>1</td>
+<td>2</td>
+<td><code>TAX</code></td>
+<td><code>NOP</code> has no side effects. Flag-manipulations like <code>CLC</code>, and <code>SEC</code><code>CLV</code> are used when their effects are desired.
+</td></tr>
+<tr>
+<th scope="row">Implied
+</th>
+<th scope="row">Stack push
+</th>
+<td>1</td>
+<td>3</td>
+<td><code>PHA</code></td>
+<td><code>PHP</code> is only paired with <code>PLP</code>.
+</td></tr>
+<tr>
+<th scope="row">Implied
+</th>
+<th scope="row">Stack pop
+</th>
+<td>1</td>
+<td>4</td>
+<td><code>PLA</code></td>
+<td>
+</td></tr>
+<tr>
+<th scope="row">Implied
+</th>
+<th scope="row">Return
+</th>
+<td>1</td>
+<td>6</td>
+<td><code>RTS</code></td>
+<td>Used indirectly when paired with <code>JSR</code>. Similarly for <code>RTI</code>.
+</td></tr>
+<tr>
+<th scope="row">Immediate
+</th>
+<th scope="row">
+</th>
+<td>2</td>
+<td>2</td>
+<td><code>CMP #$C5</code></td>
+<td>Includes instructions like <code>LDA</code>, <code>LDX</code> and <code>LDY</code>. Other ALU instructions are used in more complex situations.
+</td></tr>
+<tr>
+<th scope="row">Relative
+</th>
+<th scope="row">Branch
+</th>
+<td>2</td>
+<td>2—4</td>
+<td><code>BCC *+2</code></td>
+<td>Branch takes 3 cycles when taken, 2 otherwise. A page crossing adds +1 cycle when branch is taken, but because of difficulties setting that up, we don't use it.
+</td></tr>
+<tr>
+<th scope="row">Zeropage
+</th>
+<th scope="row">Read, write
+</th>
+<td>2</td>
+<td>3</td>
+<td><code>LDA $A5</code>
+</td></tr>
+<tr>
+<th scope="row">Zeropage
+</th>
+<th scope="row">RMW
+</th>
+<td>2</td>
+<td>5</td>
+<td><code>INC @zptemp</code></td>
+<td>Writing to zeropage is only permitted when @zptemp is available. Technically we could save @zptemp into register and restore at end, but it is bytewise inferior to other techniques.
+</td></tr>
+<tr>
+<th scope="row">Zeropage indexed
+</th>
+<th scope="row">Read, write
+</th>
+<td>2</td>
+<td>4</td>
+<td><code>LDA $EA,X</code></td>
+<td>Inferior to 2 × <code>NOP</code>, but useful for hiding additional code to be executed in a loop.
+</td></tr>
+<tr>
+<th scope="row">Zeropage indexed
+</th>
+<th scope="row">RMW
+</th>
+<td>2</td>
+<td>6</td>
+<td><code>INC @zptemp,X</code></td>
+<td>Only doable when X is known to be 0, or when entire zeropage can be clobbered.
+</td></tr>
+<tr>
+<th scope="row">Indexed indirect
+</th>
+<th scope="row">Read, write
+</th>
+<td>2</td>
+<td>6</td>
+<td><code>STA (@ptrtemp,X)</code></td>
+<td>Only doable when X is known to be 0.
+</td></tr>
+<tr>
+<th scope="row">Indexed indirect
+</th>
+<th scope="row">RMW
+</th>
+<td>2</td>
+<td>8</td>
+<td><code>SLO (@ptrtemp,X)</code></td>
+<td>The most cost-effective instruction. Only doable when X is known to be 0, lest we write to a random address. All instructions in this category are unofficial.
+</td></tr>
+<tr>
+<th scope="row">Indirect indexed
+</th>
+<th scope="row">Read
+</th>
+<td>2</td>
+<td>5—6</td>
+<td><code>LDA (@ptrtemp),Y</code></td>
+<td>Never used by this code.
+</td></tr>
+<tr>
+<th scope="row">Indirect indexed
+</th>
+<th scope="row">Write
+</th>
+<td>2</td>
+<td>6</td>
+<td><code>STA (@ptrtemp),Y</code></td>
+<td>Only doable when Y is known to be 0.
+</td></tr>
+<tr>
+<th scope="row">Indirect indexed
+</th>
+<th scope="row">RMW
+</th>
+<td>2</td>
+<td>8</td>
+<td><code>SLO (@ptrtemp),Y</code></td>
+<td>All instructions in this category are unofficial.
+</td></tr>
+<tr>
+<th scope="row">Absolute
+</th>
+<th scope="row">Jump
+</th>
+<td>3</td>
+<td>3</td>
+<td><code>JMP *+3</code></td>
+<td>
+</td></tr>
+<tr>
+<th scope="row">Absolute
+</th>
+<th scope="row">Read, write
+</th>
+<td>3</td>
+<td>4</td>
+<td><code>LDA $2808</code></td>
+<td>Inferior to 2 × <code>NOP</code>, but can be used carefully to hide additional code to be executed in a loop.
+</td></tr>
+<tr>
+<th scope="row">Absolute
+</th>
+<th scope="row">RMW
+</th>
+<td>3</td>
+<td>6</td>
+<td><code>INC $4018</code></td>
+<td>Inferior to 3 × <code>NOP</code>.
+</td></tr>
+<tr>
+<th scope="row">Absolute indexed
+</th>
+<th scope="row">Read
+</th>
+<td>3</td>
+<td>4—5</td>
+<td><code>LDA $0200,X</code></td>
+<td>Inferior to shorter alternatives.
+</td></tr>
+<tr>
+<th scope="row">Absolute indexed
+</th>
+<th scope="row">Write
+</th>
+<td>3</td>
+<td>5</td>
+<td><code>STA $0200,X</code></td>
+<td>Inferior to shorter alternatives.
+</td></tr>
+<tr>
+<th scope="row">Absolute indexed
+</th>
+<th scope="row">RMW
+</th>
+<td>3</td>
+<td>7</td>
+<td><code>INC $4018,X</code></td>
+<td>Only doable when writing into the given address is harmless considering the possible values of X.
+</td></tr>
+<tr>
+<th scope="row">Absolute indirect
+</th>
+<th scope="row">Jump
+</th>
+<td>3</td>
+<td>5</td>
+<td><code>JMP (@ptrtemp)</code></td>
+<td>Inferior to shorter alternatives.
+</td></tr></tbody></table>
+<p>{{#css:
+</p>
+<pre> .testtable td{padding:2px} .testtable td pre{padding:2px;margin:2px}
+</pre>
+<p>}}
+</p><p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="2_cycles">2 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">1 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>All instructions cost at least 2 cycles. There is no way to do 1 cycle of delay (though <i>−1 cycles</i> may sometimes appear in branch cost calculations).</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="3_cycles">3 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">2 bytes
+</th></tr>
+<tr>
+<td><pre>C5 C5    CMP $C5</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>24 24    BIT $24</pre></td>
+<td>Clobbers Z&amp;N, and V
+</td></tr>
+<tr>
+<td><pre>A5 A5    LDA $A5</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A4 A4    LDY $A4</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">3 bytes
+</th></tr>
+<tr>
+<td><pre>4C xx xx JMP *+3</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>Not relocatable means that the target address is hardcoded into the code. In ROM hacking, it sometimes makes sense to move code blobs around, and a hardcoded address makes it difficult to relocate the code. This restriction does not apply to branches, which use relative addressing. It is also assumed to not apply to <code>JSR</code> instructions, as chances are the JSR target is outside the code being relocated.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="4_cycles">4 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">2 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>zp-indexed modes such as <code>LDA $00,X</code> also do 4 cycles, but having side effects, these two-byte instructions are inferior to a simple 2 × <code>NOP</code>.</li>
+<li>There is also an unofficial opcode <code>NOP $00,X</code> (34 00), but there is no reason to use this instruction when the official equivalent has the same performance.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="5_cycles">5 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">3 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+90 00    BCC *+2</pre></td>
+<td>Clobbers C
+</td></tr>
+<tr>
+<td><pre>B8       CLV
+50 00    BVC *+2</pre></td>
+<td>Clobbers V
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A5 A5    LDA $A5</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A6 A6    LDX $A6</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A4 A4    LDY $A4</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+4C xx xx JMP *+3</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>abs-indexed modes such as <code>LDA $1234,X</code> cause 4 or 5 cycles of delay, depending whether a page wrap occurred. Because you need extra setup code to make sure that a wrap does occur, you do not see this mode in these samples, outside situations where circumstances permit.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="6_cycles">6 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">3 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>zp-indexed RMW instructions such as <code>INC @zptemp,X</code> do 6 cycles. Unless we know the value of X, it might write into any address between $00-$FF. This option is only useful if the entire range of $00-$FF is free for clobbering with random data, or if X has a known value.</li>
+<li>ix instructions like <code>LDA ($00,X)</code> do 6 cycles, but the value of X decides where a pointer is read from, and said pointer can point anywhere. We only do that when the value of X is known.</li>
+<li>iy instructions like <code>LDA ($00),Y</code> also do 5-6 cycles, but in addition to the note above, we cannot predict whether a wrap occurs or not. So we don't use this mode.</li>
+<li>Absolute RMW instructions like <code>INC $4018</code> do 6 cycles, but weighing 3 bytes with side-effects it would be inferior to 3 × <code>NOP</code>.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="7_cycles">7 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">2 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li><code>PHP-PLP</code> is very efficient for 7 cycles of delay, but it does modify stack contents. S register remains unchanged though.</li>
+<li><code>PLA-PHA</code> does not overwrite any bytes in stack. It just writes back the same byte. But it does clobber A and Z+N. It is not interrupt-unsafe either: If an interrupt happens, the stack byte does get temporarily clobbered, but the value is still in A when the interrupt exits, and gets written back in stack.</li>
+<li>abs-indexed RMW instructions such as <code>INC abs,X</code> do 7 cycles. We only do this when either we know the value of X (for instance, <code>INC $4018,X</code> is safe when X is 0—7, or when the entire 256-byte page can be safely overwritten with random data.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="8_cycles">8 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 4</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>Unofficial ix and iy RMW instructions such as <code>SLO ($00,X)</code> or <code>SLO ($00),Y</code> would do 8 cycles for 2 bytes of code. We only do that if we know X or Y to be zero, and we have a known pointer to safely rewritable data.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="9_cycles">9 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">3 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>Jumping into the middle of another instruction and thereby reusing code is a very efficient way of reducing code size. Note that all code samples using branches on this page require that no page wrap occurs.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="10_cycles">10 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+C5 C5    CMP $C5
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li>The <code>ROL-ROR</code> sequence preserves the original value of the memory address. Carry is also preserved.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="11_cycles">11 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="12_cycles">12 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">3 bytes
+</th></tr>
+<tr>
+<td><pre>20 xx xx JSR @rts12</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>36 36    ROL $36,X
+76 36    ROR $36,X</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+90 00    BCC *+2
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<ul><li><code>JSR-RTS</code> causes 12 cycles of delay. But it does write a function return address in the stack, which may be unwanted in some applications. S is not modified.</li>
+<li>Again, <code>ROL-ROR</code> does not have side effects (as long as an interrupt does not happen in the middle), except for Z+N.</li></ul>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="13_cycles">13 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+08       PHP
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="14_cycles">14 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP       \ × 2
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="15_cycles">15 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+BA       TSX
+28       PLP
+9A       TXS
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>C5 C5    CMP $C5
+20 xx xx JSR @rts12</pre></td>
+<td>Clobbers Z&amp;N, and C; and requires @rts12
+</td></tr>
+<tr>
+<td><pre>24 24    BIT $24
+20 xx xx JSR @rts12</pre></td>
+<td>Clobbers Z&amp;N, and V; and requires @rts12
+</td></tr>
+<tr>
+<td><pre>A5 A5    LDA $A5
+20 xx xx JSR @rts12</pre></td>
+<td>Clobbers A, and Z&amp;N; and requires @rts12
+</td></tr>
+<tr>
+<td><pre>A4 A4    LDY $A4
+20 xx xx JSR @rts12</pre></td>
+<td>Clobbers Y, and Z&amp;N; and requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+28       PLP
+EA   ... NOP      × 4</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="16_cycles">16 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP       \ × 2
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="17_cycles">17 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A5 A5    LDA $A5
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="18_cycles">18 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP       \ × 2
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="19_cycles">19 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+28       PLP
+20 xx xx JSR @rts12</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+36 36    ROL $36,X
+76 36    ROR $36,X
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="20_cycles">20 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+08       PHP       \ × 2
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="21_cycles">21 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP       \ × 3
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="22_cycles">22 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 02    LDX #2
+EA       NOP
+CA       DEX
+10 FC    BPL *-2</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 03    LDY #3
+EA       NOP
+88       DEY
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+BA       TSX
+08       PHP
+28   ... PLP      × 2
+9A       TXS
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+C5 C5    CMP $C5
+28       PLP
+20 xx xx JSR @rts12</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP       \ × 2
+28       PLP       /
+EA   ... NOP      × 4</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="23_cycles">23 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>18   ... CLC      × 2
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP       \ × 3
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="24_cycles">24 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>20 xx xx JSR @rts12× 2</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A4 A4    LDY $A4
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+C5 C5    CMP $C5
+28       PLP       \ × 2
+08       PHP       /
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="25_cycles">25 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP       \ × 3
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="26_cycles">26 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+20 xx xx JSR @rts12× 2</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+36 36    ROL $36,X
+76 36    ROR $36,X
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="27_cycles">27 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A5 A5    LDA $A5
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>24 2C    BIT &lt;$2C ;hides 'BIT $FDA2'
+A2 FD    LDX #253
+E8       INX
+D0 FA    BNE *-4</pre></td>
+<td>Clobbers X, Z&amp;N, and V
+</td></tr>
+<tr>
+<td><pre>24 2C    BIT &lt;$2C ;hides 'BIT $FDA0'
+A0 FD    LDY #253
+C8       INY
+D0 FA    BNE *-4</pre></td>
+<td>Clobbers Y, Z&amp;N, and V
+</td></tr>
+<tr>
+<td><pre>A4 AC    LDY &lt;$AC ;hides 'LDY $82A2'
+A2 82    LDX #130
+CA       DEX
+30 FA    BMI *-4</pre></td>
+<td>Clobbers X, Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>24 24    BIT $24
+20 xx xx JSR @rts12× 2</pre></td>
+<td>Clobbers Z&amp;N, and V; and requires @rts12
+</td></tr>
+<tr>
+<td><pre>20 xx xx JSR @rts12
+08       PHP
+BA       TSX
+28       PLP
+9A       TXS
+28       PLP</pre></td>
+<td>Clobbers X; and requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+08       PHP       \ × 3
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="28_cycles">28 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>38   ... SEC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP       \ × 4
+28       PLP       /</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="29_cycles">29 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA       NOP
+90 FC    BCC *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 04    LDX #4
+EA       NOP
+CA       DEX
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 04    LDY #4
+EA       NOP
+88       DEY
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 02    LDX #2
+EA       NOP
+CA       DEX
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 03    LDY #3
+EA       NOP
+88       DEY
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+28       PLP
+08       PHP
+C5 C5    CMP $C5
+28       PLP
+20 xx xx JSR @rts12</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+C5 C5    CMP $C5
+28       PLP
+08       PHP
+36 36    ROL $36,X
+76 36    ROR $36,X
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="30_cycles">30 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18   ... CLC      × 2
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18   ... CLC      × 2
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 6A    LDA #$6A ;hides 'ROR A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="31_cycles">31 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+28       PLP
+20 xx xx JSR @rts12× 2</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+A6 A6    LDX $A6
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A4 A4    LDY $A4
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+36 36    ROL $36,X \ × 2
+76 36    ROR $36,X /
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="32_cycles">32 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A2 05    LDX #5 ;hides 'ORA zp'
+CA       DEX ;first loop only
+CA       DEX
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 05    LDY #5 ;hides 'ORA zp'
+88       DEY ;first loop only
+88       DEY
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A9 2A    LDA #$2A ;hides 'ROL A'
+EA   ... NOP      × 3
+10 FA    BPL *-4</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 04    LDX #4
+EA       NOP
+CA       DEX
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A4 A4    LDY $A4
+A0 04    LDY #4
+EA       NOP
+88       DEY
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+98       TYA
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+98       TYA
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A2 04    LDX #4
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18   ... CLC      × 2
+A9 6A    LDA #$6A ;hides 'ROR A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="33_cycles">33 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>18   ... CLC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+28       PLP
+20 xx xx JSR @rts12× 2</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP       \ × 2
+28       PLP       /
+08       PHP
+36 36    ROL $36,X
+76 36    ROR $36,X
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="34_cycles">34 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A0 88    LDY #136 ;hides 'DEY'
+88       DEY
+30 FC    BMI *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>C5 C5    CMP $C5
+48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A5 A5    LDA $A5
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="35_cycles">35 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A9 2A    LDA #$2A ;hides 'ROL A'
+08       PHP
+28       PLP
+10 FB    BPL *-3</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 F8    LDX #248 ;hides 'SED'
+E8   ... INX      × 2
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers X, Z&amp;N, and D
+</td></tr>
+<tr>
+<td><pre>A0 88    LDY #136 ;hides 'DEY'
+88   ... DEY      × 2
+30 FB    BMI *-3</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+38   ... SEC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+38   ... SEC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="36_cycles">36 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>A9 E9    LDA #$E9 ;hides 'SBC #$2A'
+2A       ROL A ;first loop only
+B0 FC    BCS *-2</pre></td>
+<td>Clobbers A, Z&amp;N, C, and V
+</td></tr>
+<tr>
+<td><pre>A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>38       SEC
+A9 0A    LDA #$0A ;hides 'ASL A'
+38       SEC
+10 FC    BPL *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA       NOP
+90 FC    BCC *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA       NOP
+90 FC    BCC *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 04    LDX #4
+EA       NOP
+CA       DEX
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 04    LDY #4
+EA       NOP
+88       DEY
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>20 xx xx JSR @rts12× 3</pre></td>
+<td>Requires @rts12
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+38       SEC
+10 FC    BPL *-2
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="37_cycles">37 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A5 A5    LDA $A5
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 04    LDX #4
+EA   ... NOP      × 2
+CA       DEX
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 04    LDY #4
+EA   ... NOP      × 2
+88       DEY
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+98       TYA
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A2 04    LDX #4
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18   ... CLC      × 2
+A9 2A    LDA #$2A ;hides 'ROL A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="38_cycles">38 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>38       SEC
+A9 69    LDA #$69 ;hides 'ADC #$EA'
+EA       NOP ;first loop only
+B0 FC    BCS *-2</pre></td>
+<td>Clobbers A, Z&amp;N, C, and V
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="39_cycles">39 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A4 A4    LDY $A4
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 88    LDY #136 ;hides 'DEY'
+88   ... DEY      × 2
+30 FB    BMI *-3
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 05    LDX #5 ;hides 'ORA zp'
+CA       DEX ;first loop only
+CA       DEX
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers A, and X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 05    LDY #5 ;hides 'ORA zp'
+88       DEY ;first loop only
+88       DEY
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers A, and Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA   ... NOP      × 3
+10 FA    BPL *-4
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA   ... NOP      × 3
+10 FA    BPL *-4
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+48       PHA
+98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A6 A6    LDX $A6
+A2 04    LDX #4
+EA       NOP
+CA       DEX
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A4 A4    LDY $A4
+A0 04    LDY #4
+EA       NOP
+88       DEY
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">11 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+98       TYA
+A0 04    LDY #4
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="40_cycles">40 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A2 05    LDX #5 ;hides 'ORA zp'
+EA       NOP
+CA       DEX
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 05    LDY #5 ;hides 'ORA zp'
+EA       NOP
+88       DEY
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+18   ... CLC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+18   ... CLC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="41_cycles">41 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>38       SEC
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 08    LDX #8
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 08    LDY #8
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 88    LDY #136 ;hides 'DEY'
+88       DEY
+30 FC    BMI *-2
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+A6 A6    LDX $A6
+A2 05    LDX #5
+CA       DEX
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A5 A5    LDA $A5
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="42_cycles">42 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A5 A5    LDA $A5
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+A2 05    LDX #5 ;hides 'ORA zp'
+EA       NOP
+CA       DEX
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 05    LDY #5 ;hides 'ORA zp'
+EA       NOP
+88       DEY
+D0 FB    BNE *-3</pre></td>
+<td>Clobbers A, Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+08       PHP
+28       PLP
+10 FB    BPL *-3
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 2A    LDA #$2A ;hides 'ROL A'
+08       PHP
+28       PLP
+10 FB    BPL *-3
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 F8    LDX #248 ;hides 'SED'
+E8   ... INX      × 2
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 88    LDY #136 ;hides 'DEY'
+88   ... DEY      × 2
+30 FB    BMI *-3
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+98       TYA
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+38   ... SEC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+10 FD    BPL *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="43_cycles">43 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>38   ... SEC      × 2
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A2 05    LDX #5
+EA       NOP
+CA       DEX
+10 FC    BPL *-2</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 06    LDY #6
+EA       NOP
+88       DEY
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 E9    LDA #$E9 ;hides 'SBC #$2A'
+2A       ROL A ;first loop only
+B0 FC    BCS *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, C, and V
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 E9    LDA #$E9 ;hides 'SBC #$2A'
+2A       ROL A ;first loop only
+B0 FC    BCS *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+38       SEC
+A9 0A    LDA #$0A ;hides 'ASL A'
+38       SEC
+10 FC    BPL *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA       NOP
+90 FC    BCC *-2
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="44_cycles">44 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A9 0A    LDA #$0A ;hides 'ASL A'
+EA   ... NOP      × 2
+10 FB    BPL *-3</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A0 88    LDY #136 ;hides 'DEY'
+EA       NOP
+88       DEY
+30 FB    BMI *-3</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 08    LDX #8
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>C5 C5    CMP $C5
+48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A5 A5    LDA $A5
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 04    LDX #4
+EA   ... NOP      × 2
+CA       DEX
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 04    LDY #4
+EA   ... NOP      × 2
+88       DEY
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+48       PHA
+98       TYA
+A0 06    LDY #6
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">11 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+98       TYA
+A0 05    LDY #5
+88       DEY
+D0 FD    BNE *-1
+A8       TAY
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="45_cycles">45 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 08    LDY #8
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A2 08    LDX #8
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+A0 08    LDY #8
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+38       SEC
+A9 69    LDA #$69 ;hides 'ADC #$EA'
+EA       NOP ;first loop only
+B0 FC    BCS *-2
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, C, and V
+</td></tr>
+<tr>
+<td><pre>08       PHP
+38       SEC
+A9 69    LDA #$69 ;hides 'ADC #$EA'
+EA       NOP ;first loop only
+B0 FC    BCS *-2
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+08       PHP
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18       CLC
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="46_cycles">46 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">5 bytes
+</th></tr>
+<tr>
+<td><pre>A2 08    LDX #8
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 09    LDY #9
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+A6 A6    LDX $A6
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A4 A4    LDY $A4
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+98       TYA
+A0 88    LDY #136 ;hides 'DEY'
+88   ... DEY      × 2
+30 FB    BMI *-3
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">11 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+EA   ... NOP      × 3
+10 FA    BPL *-4
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="47_cycles">47 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 06    LDY #6
+EA       NOP
+88       DEY
+D0 FC    BNE *-2
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+A2 08    LDX #8
+CA       DEX
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 05    LDX #5 ;hides 'ORA zp'
+EA       NOP
+CA       DEX
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers A, and X
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 3
+A0 08    LDY #8
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 05    LDY #5 ;hides 'ORA zp'
+EA       NOP
+88       DEY
+D0 FB    BNE *-3
+28       PLP</pre></td>
+<td>Clobbers A, and Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+98       TYA
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+A8       TAY
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N
+</td></tr>
+<tr>
+<td><pre>08       PHP
+98       TYA
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+A8       TAY
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A2 07    LDX #7
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>EA   ... NOP      × 2
+08       PHP
+A0 06    LDY #6
+88       DEY
+10 FD    BPL *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+18   ... CLC      × 2
+A9 0A    LDA #$0A ;hides 'ASL A'
+90 FD    BCC *-1
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="48_cycles">48 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>EA       NOP
+A2 08    LDX #8
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>EA       NOP
+A0 09    LDY #9
+88       DEY
+D0 FD    BNE *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+38       SEC
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+38       SEC
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 08    LDX #8
+CA       DEX
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 08    LDY #8
+88       DEY
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 0A    LDA #$0A ;hides 'ASL A'
+18       CLC
+10 FC    BPL *-2
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="49_cycles">49 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">4 bytes
+</th></tr>
+<tr>
+<td><pre>A0 88    LDY #136 ;hides 'DEY'
+30 FD    BMI *-1</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>18       CLC
+A9 2A    LDA #$2A ;hides 'ROL A'
+08       PHP
+28       PLP
+90 FB    BCC *-3</pre></td>
+<td>Clobbers A, Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>A6 A6    LDX $A6
+A2 08    LDX #8
+CA       DEX
+10 FD    BPL *-1</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>C5 C5    CMP $C5
+48       PHA
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A5 A5    LDA $A5
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<th colspan="2">10 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 2A    LDA #$2A ;hides 'ROL A'
+08       PHP
+28       PLP
+10 FB    BPL *-3
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="50_cycles">50 cycles</h3></div>
+<table class="wikitable testtable">
+<tbody><tr>
+<th colspan="2">6 bytes
+</th></tr>
+<tr>
+<td><pre>A9 E9    LDA #$E9 ;hides 'SBC #$2A'
+2A       ROL A ;first loop only
+EA       NOP
+B0 FB    BCS *-3</pre></td>
+<td>Clobbers A, Z&amp;N, C, and V
+</td></tr>
+<tr>
+<td><pre>A2 07    LDX #7
+EA       NOP
+CA       DEX
+D0 FC    BNE *-2</pre></td>
+<td>Clobbers X, and Z&amp;N
+</td></tr>
+<tr>
+<td><pre>A0 06    LDY #6
+EA       NOP
+88       DEY
+10 FC    BPL *-2</pre></td>
+<td>Clobbers Y, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">7 bytes
+</th></tr>
+<tr>
+<td><pre>98       TYA
+A0 09    LDY #9
+88       DEY
+D0 FD    BNE *-1
+A8       TAY</pre></td>
+<td>Clobbers A, and Z&amp;N
+</td></tr>
+<tr>
+<th colspan="2">8 bytes
+</th></tr>
+<tr>
+<td><pre>48       PHA
+38   ... SEC      × 2
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+68       PLA</pre></td>
+<td>Clobbers Z&amp;N, and C
+</td></tr>
+<tr>
+<td><pre>08       PHP
+38   ... SEC      × 2
+A9 4A    LDA #$4A ;hides 'LSR A'
+D0 FD    BNE *-1
+28       PLP</pre></td>
+<td>Clobbers A
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A2 05    LDX #5
+EA       NOP
+CA       DEX
+10 FC    BPL *-2
+28       PLP</pre></td>
+<td>Clobbers X
+</td></tr>
+<tr>
+<td><pre>08       PHP
+A0 06    LDY #6
+EA       NOP
+88       DEY
+D0 FC    BNE *-2
+28       PLP</pre></td>
+<td>Clobbers Y
+</td></tr>
+<tr>
+<th colspan="2">9 bytes
+</th></tr>
+<tr>
+<td><pre>08       PHP
+48       PHA
+A9 E9    LDA #$E9 ;hides 'SBC #$2A'
+2A       ROL A ;first loop only
+B0 FC    BCS *-2
+68       PLA
+28       PLP</pre></td>
+<td>No requirements
+</td></tr>
+</tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Sanity_checks">Sanity checks</h2></div>
+<p>It is possible to verify on compile time that no page wrap occurs,
+by replacing all branches with these macros:
+</p>
+<pre>.macro branch_check opc, dest
+    opc dest
+    .assert &gt;* = &gt;(dest), warning, "branch_check: failed, crosses page"
+.endmacro
+.macro bccnw dest
+        branch_check bcc, dest
+.endmacro
+.macro bcsnw dest
+        branch_check bcs, dest
+.endmacro
+.macro beqnw dest
+        branch_check beq, dest
+.endmacro
+.macro bnenw dest
+        branch_check bne, dest
+.endmacro
+.macro bminw dest
+        branch_check bmi, dest
+.endmacro
+.macro bplnw dest
+        branch_check bpl, dest
+.endmacro
+.macro bvcnw dest
+        branch_check bvc, dest
+.endmacro
+.macro bvsnw dest
+        branch_check bvs, dest
+.endmacro</pre>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/programming__cycle-counting.html" title="Cycle counting">Cycle counting</a></li>
+<li><a href="../item/misc__delay-code.html" title="Delay code">Delay code</a> for functions that produce runtime-determined amount of delay</li>
+<li>Bisqwit’s “vending machine” for producing a ca65-compatible delay_n macro for arbitrary number of cycles, with more fine-grained configurable constraints: <a rel="nofollow" class="external free" href="http://bisqwit.iki.fi/utils/nesdelay.php">http://bisqwit.iki.fi/utils/nesdelay.php</a> The samples on this page are excerpts from files generated by this online tool.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/programming__cycle-counting.html">Cycle counting</a></li>
+<li><a href="../item/misc__delay-code.html">Delay code</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__fixed-bit-length-encoding.html">≪ 前: Fixed Bit Length Encoding</a></span><span><a href="../item/misc__fonts.html">次: Fonts ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

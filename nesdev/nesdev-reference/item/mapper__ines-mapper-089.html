@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 089 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 089</div>
+</header>
+<h1>INES Mapper 089 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_089">INES Mapper 089</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:41:06Z（rev 24544）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 089</div>
+<h2>説明</h2>
+<p>This is part of a family of Sunsoft mappers used largely by Japanese games: (<a class="mw-selflink selflink">iNES Mapper 089</a>, <a href="../item/mapper__ines-mapper-093.html" title="INES Mapper 093">iNES Mapper 093</a>, <a href="../item/mapper__ines-mapper-184.html" title="INES Mapper 184">iNES Mapper 184</a>)
+</p><p>This mapper is used by Tenka no Goikenban: Mito Koumon (J). This game uses the <a href="../item/hardware__sunsoft-2-pinout.html" title="Sunsoft 2 pinout">Sunsoft-2</a> chip on the Sunsoft-3 board, and so works differently than <a href="../item/mapper__ines-mapper-093.html" title="INES Mapper 093">Mapper 93</a>
+</p><p>Here is the documentation in <a href="../item/mapper__ines-mapper-dischdocs.html" title="INES Mapper DischDocs">disch's original style</a>:    
+</p>
+<pre> Registers **BUS CONFLICTS**:
+ --------------------------
+ 
+   $8000-FFFF:  [CPPP MCCC]
+     C = Select 8k CHR @ $0000
+     P = Select 16k PRG @ $8000
+     M = Mirroring:
+       0 = 1ScA
+       1 = 1ScB
+ 
+ 
+ PRG Setup:
+ --------------------------
+ 
+       $8000   $A000   $C000   $E000  
+     +---------------+---------------+
+     |     $8000     |     { -1}     |
+     +---------------+---------------+
+</pre>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-093.html">INES Mapper 093</a></li>
+<li><a href="../item/mapper__ines-mapper-184.html">INES Mapper 184</a></li>
+<li><a href="../item/hardware__sunsoft-2-pinout.html">Sunsoft 2 pinout</a></li>
+<li><a href="../item/mapper__ines-mapper-dischdocs.html">INES Mapper DischDocs</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-088.html">≪ 前: INES Mapper 088</a></span><span><a href="../item/mapper__ines-mapper-091.html">次: INES Mapper 091 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

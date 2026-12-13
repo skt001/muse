@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 594 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 594</div>
+</header>
+<h1>NES 2.0 Mapper 594 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_594">NES 2.0 Mapper 594</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-12-04T18:49:21Z（rev 24762）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a>, <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_using_%244020-%245FFF">Category:Mappers using $4020-$5FFF</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 594</div>
+<h2>説明</h2>
+<p><b>NES 2.0 Mapper 594</b> denotes the combination of <i>Rinco Talkman 3-in-1</i> multicart (PSG code <b>FSG2</b>) using the enhanced audio features of Rinco's <i>Talkman RS-7600</i> famiclone console.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Hardware_overview">Hardware overview</h1></div>
+<ul><li>3 MiB of PRG-ROM, spread across a 2 MiB and a 1 MiB chip</li>
+<li>1 MiB of CHR-ROM</li>
+<li>CPU $8000-$FFFF mapped by <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a> clone from 512 KiB window into the 3 MiB of PRG-ROM</li>
+<li>CPU $6000-$7FFF mapped by discrete chips into the entire PRG-ROM address space</li>
+<li>PPU $0000-$1FFF mapped either like <a href="../item/mapper__ines-mapper-187.html" title="INES Mapper 187">INES Mapper 187</a> (512 KiB window) or like normal MMC3 (256 KiB window)</li>
+<li>The 6502 program sends ADPCM data to an Advanced Micro Devices Am7202A 1024-byte FIFO until it is at least half full</li>
+<li>The FIFO serves an OKI MSM6585 ADPCM IC</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<p>These registers exist in addition or, where their address ranges would overlap, in lieu of the standard MMC3 registers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Extra_Bank_($9000,_write)"><span id="Extra_Bank_.28.249000.2C_write.29"></span>Extra Bank ($9000, write)</h2></div>
+<pre>D~[BBBB BBBB] (Address AND $F001)=$9000
+   ++++-++++-- PRG A20..A13
+</pre>
+<p>Selects the 8 KiB bank number that is mapped to CPU $6000-$7FFF. Up to an entire 2 MiB are accessible, depending on the register $B000 configuration, while the MMC3 can only address 512 KiB. The respective 2 MiB and 512 KiB address spaces are set by register $B000.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Unknown_Register_($9001,_write)"><span id="Unknown_Register_.28.249001.2C_write.29"></span>Unknown Register ($9001, write)</h2></div>
+<pre>D~[...? ....] (Address AND $F001)=$9001
+</pre>
+<p>The function of this register is not known; the three games always write $10 to $9001 before writing to $9000.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Address_Space_and_Mode_($B000,_write)"><span id="Address_Space_and_Mode_.28.24B000.2C_write.29"></span>Address Space and Mode ($B000, write)</h2></div>
+<pre>D~[BB.. ....] (Address AND $F000)=$B000
+   ++--------- PRG and CHR address space and mode
+</pre>
+<p>Meanining of the BB bits:
+</p>
+<pre>00: Extra Bank addresses PRG $000000-$1FFFFF
+    MMC3 addresses PRG $000000-$07FFFF
+               and CHR $00000-$3FFFF (PPU $0000-$0FFF)
+               and CHR $40000-$7FFFF (PPU $1000-$1FFF)
+40: Extra Bank addresses PRG $180000-$1FFFFF
+    MMC3 addresses PRG $180000-$1FFFFF
+               and CHR $80000-$BFFFF (PPU $0000-$1FFF)
+80: Extra Bank addresses PRG $200000-$2FFFFF
+    MMC3 addresses PRG $200000-$27FFFF
+               and CHR $C0000-$FFFFF (PPU $0000-$1FFF)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="FIFO_Data_($5000,_write)"><span id="FIFO_Data_.28.245000.2C_write.29"></span>FIFO Data ($5000, write)</h2></div>
+<pre>D~[DDDD DDDD] (Address AND $F001)=$5000
+   ++++-++++-- ADPCM data byte
+</pre>
+<p>Writes a data byte into the 1024-byte FIFO. Probably only a good idea if the FIFO isn't full.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="FIFO_Reset_and_ADPCM_Playback_Rate($5001,_write)"><span id="FIFO_Reset_and_ADPCM_Playback_Rate.28.245001.2C_write.29"></span>FIFO Reset and ADPCM Playback Rate($5001, write)</h2></div>
+<pre>D~[DD.. ..] (Address AND $F001)=$5001
+   ++--------- Playback Rate
+               0: 4 kHz
+               1: 8 kHz
+               2: 16 kHz
+               3: 32 kHz
+</pre>
+<p>Writing to this register empties the FIFO and sets the sampling rate of the OKI MSM6585.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="FIFO_Status_($5001,_read)"><span id="FIFO_Status_.28.245001.2C_read.29"></span>FIFO Status ($5001, read)</h2></div>
+<pre>D~[?D?? .....] (Address AND $F001)=$5001
+    +---------- FIFO half-full status
+                0=FIFO at least half-full
+                1=FIFO not at least half full
+</pre>
+<p>Games keep writing bytes to the FIFO as long as bit 6 is set. Since this register exists in the Rinco console, and a normal console returns open bus on reads with bit 6 set, games will never exit the "fill-FIFO" loop on a normal console.
+</p>
+<div class="mw-heading mw-heading1"><h1 id="Further_Reading">Further Reading</h1></div>
+<ul><li><a rel="nofollow" class="external text" href="https://rocelec.widen.net/view/pdf/fpsxe16aba/AMDIS02260-1.pdf?t.download=true&amp;u=5oefqw">Advanced Micro Devices Am7202A datasheet</a></li>
+<li><a rel="nofollow" class="external text" href="https://datasheet.datasheetarchive.com/originals/library/Datasheet-027/DSA00482771.pdf">OKI MSM6585 datasheet</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+<li><a href="../item/mapper__ines-mapper-187.html">INES Mapper 187</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-562.html">≪ 前: NES 2.0 Mapper 562</a></span><span><a href="../item/mapper__nes-2-0-mapper-595.html">次: NES 2.0 Mapper 595 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

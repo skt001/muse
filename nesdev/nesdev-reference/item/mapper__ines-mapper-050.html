@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 050 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 050</div>
+</header>
+<h1>INES Mapper 050 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_050">INES Mapper 050</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2019-08-26T22:13:07Z（rev 4310）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_fixed-timing_cycle_IRQs">Category:Mappers with fixed-timing cycle IRQs</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 050</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 050</b> denotes the <b>N-32</b> conversion of <i>Super Mario Bros. 2 (J)</i>. A hack of the <a href="../item/mapper__nes-2-0-mapper-368.html" title="NES 2.0 Mapper 368">YUNG-08</a> conversion, it replaces references to "Mario" with "Romeo". Its PCB code is <b>761214</b>.
+</p>
+<pre> Here are Disch's original notes:  
+ ========================
+ =  Mapper 050          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ Super Mario Bros. (JU) (Alt Levels)   (SMB2j pirate cart)
+ 
+ 
+ Notes:
+ ---------------------------
+ No PRG-RAM.  PRG setup is bizarre, as is the scrambled PRG reg.
+ 
+ 
+ Registers:
+ ---------------------------
+ 
+ Range,Mask:   $4020-5FFF, $4120
+ 
+ 
+   $4020:  [.... HLLM]
+     L,M,H = Low, middle, and high bits of PRG Reg
+ 
+ 
+   $4120:  [.... ...E]  IRQ Enable (0=Disabled, 1=Enabled)
+ 
+ 
+ 
+ PRG Setup:
+ ---------------------------
+ 
+       $6000   $8000   $A000   $C000   $E000  
+     +-------+-------+-------+-------+-------+
+     | {$0F} | { 8 } | { 9 } | $4020 | {$0B} |
+     +-------+-------+-------+-------+-------+
+ 
+ 
+ IRQs:
+ ---------------------------
+ 
+   Writing to $4120 with E=0 will disable IRQs, acknowledge the pending IRQ, and reset the IRQ counter to 0.
+ Writing with E=1 will just enable IRQs (but will not change anything else).
+ 
+   When enabled, The IRQ counter will count up every CPU cycle.  When it makes the transition from
+ $0FFF-&gt;$1000, and IRQ is generated.  The counter appears to be a full 16-bits (so it will not wrap until
+ $FFFF)
+</pre>
+<p>The purported 16-bit counter seems unlikely. Both FCEUX and Nestopia disable the counter when it fires. The actual hardware is more likely a 13-bit counter with its MSB inverted into the Famicom's /IRQ line.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nes-2-0-mapper-368.html">NES 2.0 Mapper 368</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-049.html">≪ 前: INES Mapper 049</a></span><span><a href="../item/mapper__ines-mapper-051.html">次: INES Mapper 051 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

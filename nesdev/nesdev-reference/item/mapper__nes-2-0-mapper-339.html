@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 339 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 339</div>
+</header>
+<h1>NES 2.0 Mapper 339 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_339">NES 2.0 Mapper 339</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-09-20T16:00:23Z（rev 22997）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:MMC3-like_mappers">Category:MMC3-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_scanline_IRQs">Category:Mappers with scanline IRQs</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 339</div>
+<h2>説明</h2>
+<p><b>NES 2.0 mapper 339</b> denotes several very similar <a href="../item/mapper__mmc3.html" title="MMC3">MMC3</a>+NROM multicarts, differentiated by submapper numbers that determine the address bits that select NROM-256 over NROM-128 PRG banking mode.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Outer_Bank_($6000-$7FFF,_write)"><span id="Outer_Bank_.28.246000-.247FFF.2C_write.29"></span>Outer Bank ($6000-$7FFF, write)</h2></div>
+<pre>A~[0110 .... P.MC Cbba] (Address AND $E000)==$6000, MMC3 $A001.7=1, $A001.6=0
+             | || |||+- PRG A14 in NROM-128 mode
+             | || |++-- PRG A16..A15 in NROM modes
+             | |+-+---- PRG/CHR A18..A17 in all modes
+             | +------- 0: NROM-128/-256 PRG mode: PRG A16..A14 from bits "bba", register remains writable
+             |          1: MMC3 PRG mode: PRG A16..A14 from MMC3 output, register write-protected
+             +--------- 0: Normal PRG-ROM addressing
+                        1: PRG A1..A0 from solder pad for menu selection
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="NROM-256_selection">NROM-256 selection</h2></div>
+<p>Every multicart using this mapper has its own method of selecting NROM-256 mode, in which PRG A14 comes directly from CPU A14 rather than the "a" bit, that is denoted by NES 2.0 submapper:
+</p>
+<ul><li><b>Submapper 0</b>: NROM-256 if (Address AND $06) == $06 (K-3006 PCB, UNIF MAPR <b>BMC-K-3006</b>)</li>
+<li><b>Submapper 1</b>: NROM-256 if (Address AND $04) != $00 (unmarked PCB)</li>
+<li><b>Submapper 2</b>: NROM-256 if (Address AND $11) != $00 (Realtec 8058 PCB)</li>
+<li><b>Submapper 3</b>: NROM-256 if (Address AND $18) != $00 (K-3091/GN-16 PCB)</li>
+<li><b>Submapper 4</b>: NROM-256 if (Address AND $14) != $00 (GR-002-31 PCB)</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=304532">GR-002-31 PCB analysis</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc3.html">MMC3</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-338.html">≪ 前: NES 2.0 Mapper 338</a></span><span><a href="../item/mapper__nes-2-0-mapper-340.html">次: NES 2.0 Mapper 340 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

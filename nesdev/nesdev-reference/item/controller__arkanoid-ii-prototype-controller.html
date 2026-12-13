@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arkanoid II prototype controller | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/controller.html">コントローラ</a> ／ Arkanoid II prototype controller</div>
+</header>
+<h1>Arkanoid II prototype controller <span class="tag">[コントローラ]</span></h1>
+<div class="meta"><strong>分類:</strong> コントローラ<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Arkanoid_II_prototype_controller">Arkanoid II prototype controller</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-06-14T22:29:10Z（rev 22723）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Controllers">Category:Controllers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Arkanoid II prototype controller</div>
+<h2>説明</h2>
+<p>The <a class="mw-selflink selflink">Arkanoid II prototype controller</a> is a Famicom expansion port controller that was discovered through a prototype of <i>Arkanoid II</i>, which expects a different interface and behavior than that of the production <a href="../item/controller__arkanoid-controller.html" title="Arkanoid controller">Arkanoid controller</a>. This behavior has been inferred purely from software.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Summary">Summary</h2></div>
+<p>The prototype controller has the following known differences compared to the production controller:
+</p>
+<ul><li>The analog control knob data and button data for both players are returned on different register bits.</li>
+<li>The control knob data is 8 bits instead of 9. Reading past 8 bits returns 1.</li></ul>
+<p>It is suspected the prototype controller also has these differences, but they don't matter for the prototype software and thus cannot be confirmed:
+</p>
+<ul><li>Both players' controllers may be hardwired together rather than using an additional port for daisy chaining.</li>
+<li>The write interface may use OUT0 to latch the shift register and OUT1 to start a conversion, rather than simply using OUT0 to start a conversion and automatically latching when finished.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Layout">Layout</h2></div>
+<p>The prototype controller has the same knob and button controls as the production controller, so it is expected to have a similar layout. It is not known if it contains potentiometers for calibration. It is suspected that the prototype may have had two controllers connected to the same expansion port plug, rather than the daisy chain design of the production Arkanoid II controller. This is because the prototype checks for the presence of controller 1 but not controller 2, while checking for both would make more sense in a daisy chain design.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Interface">Interface</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Input_($4016_write)"><span id="Input_.28.244016_write.29"></span>Input ($4016 write)</h3></div>
+<p>The write interface for the prototype controller is not known for certain, but it is compatible with the <a href="../item/controller__arkanoid-controller.html#Input_($4016_write)" title="Arkanoid controller">OUT0 strobe interface</a> used for production Arkanoid controllers and may function the same way. However, like the final version of the game, the prototype also strobes OUT1 after it is done reading both players' inputs, which normally has no effect. Although it is impossible to verify this without access to the controller itself, it is speculated that the prototype may use OUT0 to latch the control knob data into the shift register and OUT1 to start a conversion. In contrast, the production Arkanoid II controller works the same way as the original Arkanoid controller, using OUT0 to start a conversion and automatically loading the result into the shift register when the conversion completes.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Output_($4016/$4017_read)"><span id="Output_.28.244016.2F.244017_read.29"></span>Output ($4016/$4017 read)</h3></div>
+<pre>$4016 read:
+7  bit  0
+---- ----
+xxxx xxDx
+       |
+       +- Controller 1 serial control knob data (8-bit, inverted, MSb first, followed by 1's)
+
+$4017 read:
+7  bit  0
+---- ----
+xxxB BxDx
+   | | |
+   | | +- Controller 2 serial control knob data (8-bit, inverted, MSb first, followed by 1's)
+   | +--- Controller 1 fire button
+   +----- Controller 2 fire button
+</pre>
+<p>Notably, the prototype controller appears to only expose an 8-bit control knob conversion value, not 9-bit like the production version. The production controllers connect the least significant bit of the 9-bit conversion value to the shift register's serial input, while the prototype appears to connect this to ground, causing it to return 1. This is inferred from the prototype game replacing the control knob data with $FF if bit 8 is not 1. This was likely done to detect whether the controller is plugged in; if it isn't, this bit is 0.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Control_knob_data">Control knob data</h3></div>
+<p>It is not known what the control knob's value range is nor whether there are potentiometers for centering or scaling. However, the <i>Arkanoid II</i> prototype expects the following value ranges:
+</p>
+<ul><li>1P mode: $26-$B9</li>
+<li>VS player 1: $4C-$D3</li>
+<li>VS player 2: $5D-$E4</li></ul>
+<p>Values outside of these ranges are clamped, so the game is playable even if allowing the full 8-bit range.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/controller.html">分類ページ: コントローラ</a></li>
+<li><a href="../item/controller__arkanoid-controller.html">Arkanoid controller</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/controller__arkanoid-controller.html">次: Arkanoid controller ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mask ROM pinout | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ Mask ROM pinout</div>
+</header>
+<h1>Mask ROM pinout <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Mask_ROM_pinout">Mask ROM pinout</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-04T15:37:30Z（rev 23042）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Pinouts">Category:Pinouts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Mask ROM pinout</div>
+<h2>説明</h2>
+
+
+<div class="mw-heading mw-heading2"><h2 id="8kB_/_16kB_/_32kB_/_64kBytes_(28pin)_ROMs"><span id="8kB_.2F_16kB_.2F_32kB_.2F_64kBytes_.2828pin.29_ROMs"></span>8kB / 16kB / 32kB / 64kBytes (28pin) ROMs</h2></div>
+<p>Nintendo used by default JEDEC standard compatible pinouts for all their mask ROMs of 64 kBytes and below (but some particular boards might be exceptions !).
+Names [in brackets] applies when the corresponding address pin is unused. On boards where an adress pin is never used (for example, A15 is never used on <a href="../item/mapper__nrom.html" title="NROM">NROM</a> boards as the ROM can't be greater than 32k), what is in brackets connects to the unused pin.
+</p>
+<pre>  27C64/128/256/512 EPROM pinout
+
+              ---_---
+ [+5V] A15 - |01   28| - +5V
+       A12 - |02   27| - A14 [PGM]
+       A7  - |03   26| - A13 [NC]
+       A6  - |04   25| - A8
+       A5  - |05   24| - A9
+       A4  - |06   23| - A11
+       A3  - |07   22| - /OE
+       A2  - |08   21| - A10
+       A1  - |09   20| - /CE
+       A0  - |10   19| - D7
+       D0  - |11   18| - D6
+       D1  - |12   17| - D5
+       D2  - |13   16| - D4
+       GND - |14   15| - D3
+              -------
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="128/256/512_KBytes_(28/32pin)_ROMs"><span id="128.2F256.2F512_KBytes_.2828.2F32pin.29_ROMs"></span>128/256/512 KBytes (28/32pin) ROMs</h2></div>
+<p>Nintendo used the standard pinout for (extremely rare) prototype boards intended to take a 27C010/020/040 EPROM.
+But retail Game Paks made by Nintendo have mask ROMs with a different pinout which is not compatible.
+This pinout, with reshuffled enable lines and higher address lines, allows a 32-pin hole to take a 28-pin 128 KiB PRG ROM in pin 3 to pin 30.
+</p><p>For games using 256 KiB and larger ROMs, other companies producing Famicom or NES boards used either epoxy blobs or standard EPROM pinout. But games with 128 KiB of PRG were more often in a 28-pin package than not.
+</p><p>On Nintendo's boards where PRG A18 is never used, pin 2 is connected with pin 22.
+</p><p>Nintendo's MMC5 boards use the same pinout for both PRG and CHR ROMs, and even 128 KB PRG ROMs are 32-pin so they can have a VCC pin.
+</p>
+<pre style="display:inline-block">        CHR ROM, PRG ROM, and 27C010/020/040/080 EPROM pinouts compared
+ 
+ MMC5    CHR        PRG      EPROM                   EPROM        PRG   CHR   MMC5
+                                         ---_---
+ A17    A17 [+5V]  A17      [VPP] A19 - |01   32| - +5V
+ A18    /OE        A18 [/CE]      A16 - |02   31| - A18 [PGM]    +5V    /CE2   /CE2
+                                  A15 - |03   30| - A17 [NC]     +5V    +5V    A19
+                                  A12 - |04   29| - A14
+                                  A7  - |05   28| - A13
+                                  A6  - |06   27| - A8
+                                  A5  - |07   26| - A9
+                                  A4  - |08   25| - A11
+                                  A3  - |09   24| - /OE          A16    A16    A16
+                                  A2  - |10   23| - A10
+                                  A1  - |11   22| - /CE          /CE    GND    /CE
+                                  A0  - |12   21| - D7
+                                  D0  - |13   20| - D6
+                                  D1  - |14   19| - D5
+                                  D2  - |15   18| - D4
+                                  GND - |16   17| - D3
+                                         -------
+
+PRG and CHR pins are listed only if they differ from EPROM.
+
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Variants">Variants</h2></div>
+<p>Here is a list of multiple variants of Nintendo's pinouts above. Only a couple of enable pins typically differs (which are shown in bold).
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Nintendo_RROM_CHR_ROM_pinout_-_8_KBytes_(28pin)"><span id="Nintendo_RROM_CHR_ROM_pinout_-_8_KBytes_.2828pin.29"></span>Nintendo RROM CHR ROM pinout - 8 KBytes (28pin)</h3></div>
+<p>This particular board is functionally identical to NROM but with a strange CHR pinout :
+</p>
+<pre>  <a rel="nofollow" class="external text" href="https://nescartdb.com/nescartdb.com/profile/view/2314">RROM</a> Non-standard 64-kbit CHR pinout
+             ---_---
+      <b>A7</b>  - |01   28| - +5V
+      <b>A6</b>  - |02   27| - <b>A8</b>
+      <b>A5</b>  - |03   26| - <b>A9</b>
+      <b>A4</b>  - |04   25| - <b>A12</b>
+      <b>A3</b>  - |05   24| - <b>/CE</b>
+      <b>+5V</b> - |06   23| - <b>NC</b>
+      <b>+5V</b> - |07   22| - /OE
+      A2  - |08   21| - A10
+      A1  - |09   20| - <b>A11</b>
+      A0  - |10   19| - D7
+      D0  - |11   18| - D6
+      D1  - |12   17| - D5
+      D2  - |13   16| - D4
+      GND - |14   15| - D3
+             -------
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Nintendo_SROM_CHR_ROM_pinout_-_8_KBytes_(24pin)"><span id="Nintendo_SROM_CHR_ROM_pinout_-_8_KBytes_.2824pin.29"></span>Nintendo SROM CHR ROM pinout - 8 KBytes (24pin)</h3></div>
+<p>This particular board is functionally identical to NROM but the CHR uses a 24-pin 8KB ROM with pinout very similar to the 27C32:
+</p>
+<pre>  SROM  23C62/64 JEDEC-Standard 64-kbit CHR pinout
+            ---_---
+      A7 - |01   24| - Vcc
+      A6 - |02   23| - A8
+      A5 - |03   22| - A9
+      A4 - |04   21| - <b>A12</b>
+      A3 - |05   20| - /OE
+      A2 - |06   19| - A10
+      A1 - |07   18| - <b>A11</b>
+      A0 - |08   17| - D7
+      D0 - |09   16| - D6
+      D1 - |10   15| - D5
+      D2 - |11   14| - D4
+     Gnd - |12   13| - D3
+            -------
+</pre>
+<p>With only one output enable, the board synthesizes the signal (/OE = PPU A13 + PPU /RD) using two transistors and a resistor.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Nintendo_STROM">Nintendo STROM</h3></div>
+<p>This board uses three 23C62, 8 KBytes, 24 pin MASK ROMs (two as PRG-ROM and one as CHR-ROM) and a few discrete elements for an address decoder <a rel="nofollow" class="external autonumber" href="https://forums.nesdev.org/viewtopic.php?f=9&amp;t=3447&amp;p=274110#p25434">[1]</a>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Nintendo_AOROM_PRG_ROM_pinout_-_128/256/KBytes_(32pin)"><span id="Nintendo_AOROM_PRG_ROM_pinout_-_128.2F256.2FKBytes_.2832pin.29"></span>Nintendo AOROM PRG ROM pinout - 128/256/KBytes (32pin)</h3></div>
+<p>Very slight variant of the standard PRG-ROM pinout above, where an additional active high enable line is used to prevent bus conflicts.
+</p>
+<pre>              ---_---
+       A17 - |01   32| - +5V
+       /CE - |02   31| - <b>CE (R/W)</b>
+       A15 - |03   30| - +5V
+       A12 - |04   29| - A14
+       A7  - |05   28| - A13
+       A6  - |06   27| - A8 
+       A5  - |07   26| - A9
+       A4  - |08   25| - A11
+       A3  - |09   24| - A16
+       A2  - |10   23| - A10
+       A1  - |11   22| - /CE
+       A0  - |12   21| - D7
+       D0  - |13   20| - D6
+       D1  - |14   19| - D5
+       D2  - |15   18| - D4
+      GND  - |16   17| - D3
+              -------
+</pre>
+<p>Japanese <i>After Burner</i> connects two such 128 kB mask roms in parallel (pin 2 = PPU /RD, pin 22 = SS4-CHR-/CE, pin31 = SS4-CHR-A17), which implies that one of them needs to have pin 31 active low and the other active high. <a rel="nofollow" class="external autonumber" href="https://nescartdb.com/profile/view/3806/after-burner">[2]</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<dl><dt>A0-A12</dt>
+<dd>address</dd>
+<dt>D0-D7</dt>
+<dd>data</dd>
+<dt>/CE, /OE</dt>
+<dd>The ROM will output data at address A on pins D only if all its CE (chip enable) and OE (output enable) pins are active (CE active high, /CE active low). /CE is sometimes called /CS (chip select). A memory responds faster to /OE than to /CE but draws less current while /CE is not asserted.</dd>
+<dt>PGM, VPP</dt>
+<dd>Used only during EPROM programing / erasing process.</dd></dl>
+<p>See <a href="../item/hardware__cartridge-connector.html" title="Cartridge connector">Cartridge connector</a> for other signals descriptions.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Converting_a_donor_board">Converting a donor board</h2></div>
+<p>To convert a cartridge board to accept EPROM:
+</p>
+<ol><li>Compare the pinout of your EPROM to the mask ROM pinout expected by the board.</li>
+<li>Lift any pins whose signals differ.</li>
+<li>Solder short wires to the corresponding holes.</li>
+<li>Solder down the memory or socket with the pins that do not differ.</li>
+<li>Solder each lifted pin to the hole with the same signal.</li></ol>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://nesdev.org/NES%20EPROM%20Conversions.txt">NES EPROM Conversions</a> by Drk. Instructions on how to modify certain boards to use EPROMs.</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/NES%20ROM%20Pinouts.txt">NES ROM pinouts</a> by Drk. Covers all PRG, CHR, and RAM chips used in NES cartridges.</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/EPROM%20Pinouts.txt">EPROM pinouts</a> by Drk.</li>
+<li><a rel="nofollow" class="external text" href="http://callanbrown.com/index.php/advanced-mmc3-nes-reproduction">Advanced MMC3 NES Reproduction Tutorial</a> by Callan Brown</li>
+<li><a rel="nofollow" class="external text" href="http://forums.nesdev.org/viewtopic.php?p=171375#p171375">SNROM to SUROM</a> by Ice Man</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__nrom.html">NROM</a></li>
+<li><a href="../item/hardware__cartridge-connector.html">Cartridge connector</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__mk5060-pinout.html">≪ 前: MK5060 pinout</a></span><span><a href="../item/hardware__nes-game-genie-ic-pinout.html">次: NES Game Genie IC pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

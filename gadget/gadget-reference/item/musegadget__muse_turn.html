@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>musegadget.muse_turn | Muse Gadget リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">Muse Gadget リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/linux-sdk.html">Linux SDK 実装モジュール</a> ／ musegadget.muse_turn</div>
+</header>
+<h1>musegadget.muse_turn <span class="tag">[Linux SDK 実装モジュール]</span></h1>
+<div class="meta"><strong>分類:</strong> Linux SDK 実装モジュール<br>
+<strong>出典ファイル:</strong> <code>linux/src/musegadget/muse_turn.py</code></div>
+<h2>書式</h2>
+<div class="syntax">musegadget.muse_turn</div>
+<h2>説明</h2>
+<p>One request a gadget sends to Muse, followed through Muse's chat event stream.</p>
+<p>Create a :class:<code>MuseTurn</code> before sending the request, feed it every event from <code>LinkSession.subscribe_chat</code>, and acknowledge it with the <code>send_chat</code> or <code>send_voice</code> response. It returns typed events for this request only:</p>
+<ul><li>:class:<code>AgentStatus</code> when Muse reports public progress on the request.</li><li>:class:<code>Reply</code> each time one of Muse's answer messages changes.</li><li>:class:<code>TaskFinished</code> when Muse reports the request's task terminal.</li></ul>
+<p>Events that arrive before the acknowledgement are held and returned by :meth:<code>MuseTurn.acknowledge</code>. Events from other chats, other requests, and earlier turns (see :class:<code>ReplayScope</code>) are dropped. :meth:<code>MuseTurn.complete</code> says when Muse is done answering.</p>
+<h2>公開シンボル</h2>
+<table><thead><tr><th>区分</th><th>名前</th><th>シグネチャ・値</th><th>説明 (docstring または直前のコメント)</th></tr></thead><tbody><tr><td>定数</td><td><code>REPLY_QUIET_S</code></td><td><code>REPLY_QUIET_S = 3.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>DETAIL_REPLY_QUIET_S</code></td><td><code>DETAIL_REPLY_QUIET_S = 30.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>定数</td><td><code>EMPTY_REPLY_GRACE_S</code></td><td><code>EMPTY_REPLY_GRACE_S = 1.0</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>AgentStatus</code></td><td><code>class AgentStatus</code></td><td><p>Muse's public status for this request; either field is None when absent.</p>
+<p><code>activity_text</code> has its control characters removed, except tab and newline.</p></td></tr>
+<tr><td>クラス</td><td><code>Reply</code></td><td><code>class Reply</code></td><td><p>One assistant message answering the request, as it stands after the latest event.</p>
+<p><code>text</code> is the best current text: the streamed deltas, replaced by Muse's final text when it sends one. <code>streamed</code> is the deltas alone, in arrival order. <code>bound</code> is True once the message is proven to answer this request (it arrived on the gadget's own chat, or its parent chain reaches the request) rather than merely carrying no parent on a shared chat. Both texts have their control characters removed, except tab and newline.</p></td></tr>
+<tr><td>クラス</td><td><code>TaskFinished</code></td><td><code>class TaskFinished</code></td><td><p>Muse reported the request's task terminal.</p></td></tr>
+<tr><td>定数</td><td><code>TurnEvent</code></td><td><code>TurnEvent = Union[AgentStatus, Reply, TaskFinished]</code></td><td><span class="none-note">docstring・直前のコメントはありません。</span></td></tr>
+<tr><td>クラス</td><td><code>ReplayScope</code></td><td><code>class ReplayScope</code></td><td><p>Chat IDs retired by earlier turns on one connection, bounded to <code>limit</code> entries.</p>
+<p>Share one scope across the turns of a gadget that owns its chat: events carrying a retired ID are replays and never reach a later turn.</p></td></tr>
+<tr><td>関数</td><td><code>transcript_text</code></td><td><code>transcript_textvalue, message_id: Optional[str]=None -&gt; str</code></td><td><p>Read only assistant text content from Muse's structured transcript.</p></td></tr>
+<tr><td>クラス</td><td><code>MuseTurn</code></td><td><code>class MuseTurn</code></td><td><p>Muse's work on one request, bound to the request's acknowledged user message.</p>
+<p><code>session_id</code> is the chat the request goes to; None learns it from the acknowledgement. <code>owns_chat</code> means the gadget owns that chat, so every event on it belongs to the current turn, and the acknowledgement must confirm the chat as a thread; <code>replay_scope</code> then filters replays of earlier turns. Assistant messages without a parent that first appear before <code>ignore_parentless_until</code> (a <code>time.monotonic()</code> value) are ignored, for example answers to a stop request.</p>
+<p>Raises ValueError when Muse's events exceed this turn's size bounds.</p>
+<p>Read-only state:</p>
+<ul><li><code>acknowledged</code>: the request's user message is known, so events bind as they arrive.</li><li><code>busy</code>: Muse reports work in progress on the request.</li><li><code>task_finished</code>: Muse reported the request's task terminal, and no other task of it runs.</li><li><code>activity_code</code>: Muse's latest agent activity code, or <code>"other"</code> for an unknown code.</li><li><code>last_activity</code>: the <code>time.monotonic()</code> of the last event that changed this turn.</li></ul></td></tr>
+</tbody></table>
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/linux-sdk.html">分類ページ: Linux SDK 実装モジュール</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/musegadget__muse_api.html">≪ 前: musegadget.muse_api</a></span><span><a href="../item/musegadget__network.html">次: musegadget.network ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">Muse Gadget SDK</a> (protocols/ のプロトコル文書と linux/ の Python 実装)。このリファレンスは SDK を再構成したもので、意味は SDK によります。ライセンスは <a href="http://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a> です。著作権表示は各ファイル冒頭の Copyright (c) Meta Platforms, Inc. and affiliates. によります (protocols/PIXEL_AVATAR.md には冒頭表示がありません)。</p>
+<p>出典: <a href="https://github.com/facebookincubator/muse-gadget-sdk">https://github.com/facebookincubator/muse-gadget-sdk</a> ／ 生成日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

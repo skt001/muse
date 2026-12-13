@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 174 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 174</div>
+</header>
+<h1>INES Mapper 174 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_174">INES Mapper 174</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2017-07-13T01:32:45Z（rev 5296）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Multicart_mappers">Category:Multicart mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 174</div>
+<h2>説明</h2>
+<pre> Here are Bisqwit's original notes:  
+ ========================
+ =  Mapper 174          =
+ ========================
+ 
+ Example Game:
+ --------------------------
+ NTDec 5-in-1 (NTSC), Famicom cartridge format
+ 
+ PRG ROM size: 128 kB
+ CHR ROM size: 64 kB 
+ 
+ Registers:
+ ---------------------------
+ 
+  $8000-FFFF:     A~[.... .... OPPP CCCM]
+     M = Mirroring (1=Horizontal, 0=Vertical)
+     P = when O=0 selects 16k both @ $8000 and @ $C000
+         when O=1, the top two bits select 32k @ $8000 and the bottom bit is ignored
+     O = PRG mode: selects 16 kB (when 0) or 32 kB mode (when 1).
+     C = Selects 8 kB page for CHR memory $0000
+ 
+ All of the mapper register access seems to be done in $FF00-$FFFF range, however the entire range works.
+ 
+ The cartridge powers on in a state where all registers are 0.
+ 
+ The cartridge expect the RAM contents to be kept when reset is pressed,
+ whereupon it boots the game. The only way to return to the main menu after
+ selecting a game is to power cycle the console (cold reboot).
+ 
+ This mapper is functionally identical to <a href="../item/mapper__ines-mapper-058.html" title="INES Mapper 058">mapper 58</a> except the bits are moved around.
+ 
+ Notes:
+ ---------------------------
+ This mapper is probably unique to that board, constructed from
+ two <a href="../item/hardware__74161.html" title="74161">GD74LS161As</a> (4-bit binary counter) and one <a href="../item/hardware__74153.html" title="74153">GD74LS153</a> (dual 4-input multiplexer).
+ 
+ It is a multicart that consists of games of different sizes.
+ - Three games with PRG size = 32 kB (The Legend of Kage, The Goonies, Arkanoid)
+ - One game with PRG size = 16 kB (Urban Champion)
+ - One game with PRG size = 8 kB (Galaxian), which shares a 16 kB page together with the main menu.
+ 
+ The main menu does some writes to $4028 once in a while, and one of
+ the games (Urban Champion) writes to $4025. The purpose of these writes
+ is unknown, as the cartridge does not trap those writes, and there is
+ (probably) no hardware in the NTDec famiclone that responds at those addresses.
+ It can be noted though, that $4025 is the <a href="../item/mapper__family-computer-disk-system.html" class="mw-redirect" title="FDS">FDS</a> motor control register,
+ and the value written would safely stop a disk system motor.
+ It is possibly a leftover from porting the game or its library routines
+ from the FDS to the Famicom.
+</pre>
+<p>More information: <a rel="nofollow" class="external autonumber" href="http://forums.nesdev.org/viewtopic.php?p=96276#p96276">[1]</a>
+</p><p>Similar mappers: <a href="../item/mapper__ines-mapper-058.html" title="INES Mapper 058">58</a>, <a href="../item/mapper__ines-mapper-060.html" title="INES Mapper 060">60</a>, <a href="../item/mapper__ines-mapper-212.html" title="INES Mapper 212">212</a>, <a href="../item/mapper__ines-mapper-231.html" title="INES Mapper 231">231</a>
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-058.html">INES Mapper 058</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__74153.html">74153</a></li>
+<li><a href="../item/mapper__family-computer-disk-system.html">Family Computer Disk System</a></li>
+<li><a href="../item/mapper__ines-mapper-060.html">INES Mapper 060</a></li>
+<li><a href="../item/mapper__ines-mapper-212.html">INES Mapper 212</a></li>
+<li><a href="../item/mapper__ines-mapper-231.html">INES Mapper 231</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-173.html">≪ 前: INES Mapper 173</a></span><span><a href="../item/mapper__ines-mapper-175.html">次: INES Mapper 175 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

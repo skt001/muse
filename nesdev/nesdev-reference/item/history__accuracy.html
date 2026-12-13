@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accuracy | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/history.html">歴史・用語</a> ／ Accuracy</div>
+</header>
+<h1>Accuracy <span class="tag">[歴史・用語]</span></h1>
+<div class="meta"><strong>分類:</strong> 歴史・用語<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Accuracy">Accuracy</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2025-10-23T23:23:07Z（rev 23181）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Accuracy</div>
+<h2>説明</h2>
+<p><b>Compatibility</b> is how well an emulator produces the same output as the original system when running a particular known program.
+<b>Accuracy</b> refers to how well an emulator produces the same output as the original system when running an arbitrary unknown program.
+An emulator can be highly compatible without being very accurate; NESticle was this way back in the 1990s, running a wide selection of popular North American commercial games.
+</p><p>Accuracy cannot be measured directly.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> Compatibility with <a href="../item/misc__emulator-tests.html" title="Emulator tests">ROMs designed to test obscure behaviors</a> and <a href="https://www.nesdev.org/wiki/Tricky-to-emulate_games" title="Tricky-to-emulate games">games relying on obscure behaviors</a> is a good (though not perfect) predictor of accuracy.
+</p><p>In many cases, an emulator is more forgiving than the hardware, especially in when a program is allowed to write to a register.
+NESticle, for instance, allowed writes to <a href="../item/ppu__ppu-registers.html" title="PPU registers">$2007</a> at any time, while the NES only allows it during scanlines 240-260 of each frame (vertical blanking) or when $2001 &amp; #$18 == 0 (forced blanking).
+Most emulators allow the program to twiddle PPU registers immediately, while the NES PPU <a href="../item/ppu__ppu-power-up-state.html" title="PPU power up state">ignores most writes for the first frame after a reset</a>.
+Inaccuracies like these led to inadvertent development of <a href="../item/misc__program-compatibility.html" title="Program compatibility">programs that the NES itself cannot run</a> during the early years of NES homebrew.
+</p><p>Whenever you discover a difference in behavior between the NES and best-of-breed <a href="https://www.nesdev.org/wiki/Emulators" title="Emulators">emulators</a> (like Mesen, Nintendulator, and Nestopia), you can help emulators become more accurate.
+First reduce your program to a <a rel="nofollow" class="external text" href="http://sscce.org/">minimal test case</a>: keep removing things while the program continues to exhibit this difference.
+Then characterize the behavior difference as best you can, add it to the <a href="../item/misc__emulator-tests.html" title="Emulator tests">test suite</a>, and notify emulator developers through their projects' issue trackers.
+</p><p>Some emulators attempt to <a href="../item/misc__enhancement.html" title="Enhancement">enhance</a> the games to make them appear more appealing than they did on the original NES.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a href="../item/misc__emulator-tests.html" title="Emulator tests">Emulator tests</a></li>
+<li><a href="https://www.nesdev.org/wiki/Tricky-to-emulate_games" title="Tricky-to-emulate games">Tricky-to-emulate games</a></li>
+<li><a href="../item/misc__game-bugs.html" title="Game bugs">Game bugs</a> - Accurate emulation should correctly reproduce known software bugs.</li>
+<li><a href="../item/misc__program-compatibility.html" title="Program compatibility">Program compatibility</a> - Homebrew games that may suffer from compatibility problems.</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">Measuring an arbitrary emulator's accuracy reduces to the <a href="https://en.wikipedia.org/wiki/Halting_problem" class="extiw" title="wikipedia:Halting problem">halting problem</a> over <a href="https://en.wikipedia.org/wiki/Linear_bounded_automaton" class="extiw" title="wikipedia:Linear bounded automaton">linear bounded automata</a>, which is intractable. It'd be easier to <a href="https://en.wikipedia.org/wiki/Formal_verification" class="extiw" title="wikipedia:Formal verification">formally prove</a> equivalence to the netlist of <a href="../item/misc__visual-circuit-tutorial.html" title="Visual circuit tutorial">Visual 2A03 and 2C02</a>.</span>
+</li>
+</ol></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=5797">Topic on BBS</a></li>
+<li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=30784#p30784">Different grades of accuracy on BBS</a></li>
+<li><a rel="nofollow" class="external text" href="https://wiki.mozilla.org/QA/Minimal_Test_Cases">How to make a minimal test case</a> (focuses on HTML, but applies to any virtual machine)</li></ul>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/history.html">分類ページ: 歴史・用語</a></li>
+<li><a href="../item/misc__emulator-tests.html">Emulator tests</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/ppu__ppu-power-up-state.html">PPU power up state</a></li>
+<li><a href="../item/misc__program-compatibility.html">Program compatibility</a></li>
+<li><a href="../item/misc__enhancement.html">Enhancement</a></li>
+<li><a href="../item/misc__game-bugs.html">Game bugs</a></li>
+<li><a href="../item/misc__visual-circuit-tutorial.html">Visual circuit tutorial</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/history__forbidden-four.html">次: Forbidden Four ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 148 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 148</div>
+</header>
+<h1>INES Mapper 148 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_148">INES Mapper 148</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-10-28T02:35:13Z（rev 24534）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:GNROM-like_mappers">Category:GNROM-like mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_bus_conflicts">Category:Mappers with bus conflicts</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 148</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 148</b> denotes the <b>Sachen SA-008-A</b> and <b>Tengen 800008</b> circuit boards, which switch up to 64 KiB of PRG-ROM in 32 KiB amounts and up to 64 KiB of CHR-ROM in 8 KiB amounts using a data latch. The bit assignment of the data latch is the same as <a href="../item/mapper__nina-003-006.html" class="mw-redirect" title="INES Mapper 079">INES Mapper 079</a>'s, but unlike mapper 79, the latch register is in the CPU $8000-$FFFF range instead of $4100-$5FFF, introducing bus conflicts. 
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Data_Latch">Data Latch</h2></div>
+<pre> Mask: $8000
+ Bus conflicts:
+ $8000: [.... PCCC] - Select 32 KiB PRG bank and 8 KiB CHR bank
+</pre>
+<p>Sachen's SA-008-A board uses a mask of $E000 but is otherwise the same.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li><a rel="nofollow" class="external free" href="http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt">http://cah4e3.shedevr.org.ru/%5Blst%5D-sachen-mappers.txt</a></li>
+<li><a rel="nofollow" class="external text" href="http://kevtris.org/mappers/tengen/800008.html">Kev's analysis of Tengen 800008</a></li>
+<li><a rel="nofollow" class="external text" href="https://www.flickr.com/photos/153392699@N08/sets/72157680729618601">Box, cart, and PCB pictures</a></li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__nina-003-006.html">NINA-003-006</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-147.html">≪ 前: INES Mapper 147</a></span><span><a href="../item/mapper__ines-mapper-149.html">次: INES Mapper 149 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

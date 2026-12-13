@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CE Decoder | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ CE Decoder</div>
+</header>
+<h1>CE Decoder <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/CE_Decoder">CE Decoder</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-06-22T00:10:03Z（rev 23921）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">CE Decoder</div>
+<h2>説明</h2>
+<p>A <a href="../item/hardware__74139.html" title="74139">74LS139</a> decoder circuit generates the chip enables for the internal work RAM at $0000-$1FFF, the <a href="../item/ppu__ppu.html" title="PPU">PPU</a> at $2000-$3FFF, and PRG ROM at $8000-$FFFF.
+</p><p>The '139 (U3 in <a href="https://www.nesdev.org/wiki/File:Neswires.jpg" title="File:Neswires.jpg">the schematic</a>) has two halves, each of which has an enable input, two address inputs, and four enable outputs. The two halves work on the most significant bits (A15, A14, and A13) of the 2A03's address bus.
+</p>
+<ol><li>One half combines M2 (the CPU clock) with A15 to produce /ROMSEL (M2 NAND A15) at $8000-$FFFF, a signal that enables PRG ROM on the vast majority of cartridges, and a signal that $0000-$7FFF is being accessed. You might call this /M07 = A15 OR NOT M2.</li>
+<li>The other half is enabled by /M07 and uses A14 and A13 to sort $0000-$7FFF into four smaller ranges. It produces four chip enable signals: $0000-$1FFF for work RAM, $2000-$3FFF for the <a href="../item/ppu__ppu.html" title="PPU">PPU</a>, and two that are not connected to anything ($4000-$5FFF and $6000-$7FFF).</li></ol>
+<p>These enable signals are active low, meaning they are driven to ground when the address is within the range and high when the address its outside the range.
+</p><p>The decoding is incomplete, producing address <a href="../item/ppu__mirroring.html" title="Mirroring">mirroring</a> effects.
+</p>
+<ul><li>Work RAM is 2 KiB, canonically at $0000-$07FF, and appears four times throughout $0000-$1FFF because A12 and A11 are connected to nothing while is selected.</li>
+<li><a href="../item/ppu__ppu-registers.html" title="PPU registers">PPU registers</a> are 8 bytes, canonically at $2000-$2007, and appear 2,048 times throughout $2000-$3FFF because A12 through A2 are connected to nothing while is selected.</li></ul>
+<p>The outputs that are low for $4000 and $6000 are not connected to SRAM (PRG RAM), which is <a href="../item/hardware__prg-ram-circuit.html" title="PRG RAM circuit">decoded by the cartridge</a>, nor APU registers, which are decoded internally by the 2A03.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/hardware__74139.html">74139</a></li>
+<li><a href="../item/ppu__ppu.html">PPU</a></li>
+<li><a href="../item/ppu__mirroring.html">Mirroring</a></li>
+<li><a href="../item/ppu__ppu-registers.html">PPU registers</a></li>
+<li><a href="../item/hardware__prg-ram-circuit.html">PRG RAM circuit</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__board-table.html">≪ 前: Board table</a></span><span><a href="../item/misc__chr-rom-vs-chr-ram.html">次: CHR ROM vs. CHR RAM ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74174 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/hardware.html">ハードウェア・ピンナウト</a> ／ 74174</div>
+</header>
+<h1>74174 <span class="tag">[ハードウェア・ピンナウト]</span></h1>
+<div class="meta"><strong>分類:</strong> ハードウェア・ピンナウト<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/74174">74174</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2012-07-14T22:55:09Z（rev 164）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:7400_series">Category:7400 series</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">74174</div>
+<h2>説明</h2>
+<p>The <b>74174</b> (common variants 74LS174, 74HC174) is a 74-series logic Hex D-Type Flip-Flop with clear.
+Several discrete logic <a href="../item/mapper__mapper.html" title="Mapper">mappers</a> use it as a latch.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="74174_Pinout">74174 Pinout</h2></div>
+<pre>              .--\/--.
+     /Clear -o|01  16|-- +5V
+         Q0 --|02  15|-- Q5
+         D0 --|03  14|-- D5
+         D1 --|04  13|-- D4
+         Q1 --|05  12|-- Q4
+         D2 --|06  11|-- D3
+         Q2 --|07  10|-- Q3
+        Gnd --|08  09|&lt;- Clock
+              `------'
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="Signal_descriptions">Signal descriptions</h2></div>
+<p>While /Clear is low, Q is reset to 0.
+</p><p>A low-to-high transition of Clock causes Q to be set to the value of D.
+</p>
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/hardware.html">分類ページ: ハードウェア・ピンナウト</a></li>
+<li><a href="../item/mapper__mapper.html">Mapper</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/hardware__74161.html">≪ 前: 74161</a></span><span><a href="../item/hardware__74193.html">次: 74193 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

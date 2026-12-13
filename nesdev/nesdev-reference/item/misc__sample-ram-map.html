@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample RAM map | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/misc.html">その他</a> ／ Sample RAM map</div>
+</header>
+<h1>Sample RAM map <span class="tag">[その他]</span></h1>
+<div class="meta"><strong>分類:</strong> その他<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sample_RAM_map">Sample RAM map</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2023-02-17T02:00:37Z（rev 20419）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sample RAM map</div>
+<h2>説明</h2>
+<p>Documents about programming for systems using the 6502 CPU often refer to RAM in 256-byte "pages".
+As described in <a href="../item/cpu__cpu-memory-map.html" title="CPU memory map">CPU memory map</a>, the NES has a 2048 byte RAM connected to the CPU, which provides eight such pages at $0000-$07FF.
+The optional PRG RAM chip on some cartridge boards is an 8192 byte SRAM that provides 32 pages at $6000-$7FFF.
+</p><p>It's up to you to find uses for this memory, within certain restrictions imposed by the NES's architecture.
+Indirect addressing modes on 6502 rely on the "zero page" (or "direct page"), which lies at $0000-$00FF.
+Some other addressing modes can read or write the zero page slightly faster.
+The stack instructions (PHA, PLA, PHP, PLP, JSR, RTS, BRK, RTI) always access the "stack page", which lies at $0100-$01FF.
+But you can use the parts of the stack page that those instructions aren't using.
+</p><p>Here's a sketch of a memory map that may work for your programs.
+Feel free to adapt it to fit your needs.
+</p>
+<table class="tabular">
+
+<tbody><tr>
+<th>Addresses</th>
+<th>Size</th>
+<th>What can go there
+</th></tr>
+<tr>
+<td>$0000-$000F</td>
+<td>16 bytes</td>
+<td>Local variables and function arguments
+</td></tr>
+<tr>
+<td>$0010-$00FF</td>
+<td>240 bytes</td>
+<td>Global variables accessed most often, including certain pointer tables
+</td></tr>
+<tr>
+<td>$0100-$019F</td>
+<td>160 bytes</td>
+<td>Data to be copied to <a href="../item/ppu__ppu-nametables.html" title="PPU nametables">nametable</a> during next vertical blank (see <a href="../item/programming__the-frame-and-nmis.html" title="The frame and NMIs">The frame and NMIs</a>)
+</td></tr>
+<tr>
+<td>$01A0-$01FF</td>
+<td>96 bytes</td>
+<td>Stack
+</td></tr>
+<tr>
+<td>$0200-$02FF</td>
+<td>256 bytes</td>
+<td>Data to be copied to <a href="../item/ppu__ppu-oam.html" class="mw-redirect" title="OAM">OAM</a> during next vertical blank
+</td></tr>
+<tr>
+<td>$0300-$03FF</td>
+<td>256 bytes</td>
+<td>Variables used by sound player, and possibly other variables
+</td></tr>
+<tr>
+<td>$0400-$07FF</td>
+<td>1024 bytes</td>
+<td>Arrays and less-often-accessed global variables
+</td></tr></tbody></table>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/misc.html">分類ページ: その他</a></li>
+<li><a href="../item/cpu__cpu-memory-map.html">CPU memory map</a></li>
+<li><a href="../item/ppu__ppu-nametables.html">PPU nametables</a></li>
+<li><a href="../item/programming__the-frame-and-nmis.html">The frame and NMIs</a></li>
+<li><a href="../item/ppu__ppu-oam.html">PPU OAM</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/misc__sachen-8259.html">≪ 前: Sachen 8259</a></span><span><a href="../item/misc__scanning-large-tables.html">次: Scanning large tables ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

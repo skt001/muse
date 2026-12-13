@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExROM | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ ExROM</div>
+</header>
+<h1>ExROM <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/ExROM">ExROM</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-04T17:00:18Z（rev 19094）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Nintendo_licensed_mappers">Category:Nintendo licensed mappers</a><br>
+<strong>画像:</strong> 1 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">ExROM</div>
+<h2>説明</h2>
+<p>The generic designation <b>ExROM</b> refers to cartridge boards made by Nintendo that use the <a href="../item/mapper__mmc5.html" title="MMC5">Nintendo MMC5</a> mapper.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Board_Types">Board Types</h2></div>
+<p>The following ExROM boards are known to exist:
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Board</th>
+<th>PRG ROM</th>
+<th>PRG RAM</th>
+<th>CHR
+</th></tr>
+<tr>
+<td>EKROM</td>
+<td>128 / 256 / 512 / 1024 KB</td>
+<td>8 KB</td>
+<td>128 / 256 / 512 / 1024 KB ROM
+</td></tr>
+<tr>
+<td>ELROM</td>
+<td>128 / 256 / 512 / 1024 KB</td>
+<td></td>
+<td>128 / 256 / 512 / 1024 KB ROM
+</td></tr>
+<tr>
+<td>ETROM</td>
+<td>128 / 256 / 512 / 1024 KB</td>
+<td>16 KB (2x 8KB)</td>
+<td>128 / 256 / 512 / 1024 KB ROM
+</td></tr>
+<tr>
+<td>EWROM</td>
+<td>128 / 256 / 512 / 1024 KB</td>
+<td>32 KB</td>
+<td>128 / 256 / 512 / 1024 KB ROM
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Solder_Pad_Config">Solder Pad Config</h2></div>
+<ul><li>MMC5 in 'CL mode' (default) : 'CL4', 'CL5', and 'CL6' connected; 'SL4', 'SL5', and 'SL6' disconnected.</li>
+<li>MMC5 in 'SL mode' : 'CL4', 'CL5', and 'CL6' disconnected; 'SL4', 'SL5', and 'SL6' connected.</li></ul>
+<p>Unlike <a href="../item/mapper__mmc1.html" class="mw-redirect" title="SxROM">SOROM</a>, which battery-backs the second RAM, ETROM battery-backs the <i>first</i> RAM.
+</p>
+<ul><li>RAM chip with data retention (default) : 'CL2' connected, 'SL2' disconnected, with Battery, D1, R5, R6, and R8 present.</li>
+<li>RAM chip without data retention : 'CL2' disconnected, 'SL2' connected, with Battery, D1, R5, and R6 removed.</li>
+<li>Second RAM chip (if present) with data retention : 'CL1' disconnected, with battery, D1, R7, and R8 present.</li>
+<li>Second RAM chip (if present) without data retention (default) : 'CL1' connected, 'SL1' disconnected, R7 removed.</li></ul>
+<ul><li>NES-ETROM can be trivially modified to support 2×32 KiB RAMs without needing rewiring, using the CL15 and SL15 solder jumpers. 'CL15' by default connects SRAM pin 26 (PRG RAM +CE on an 8 KiB RAM) to MMC5 pin 83 (PRG RAM +CE). 'SL15' instead connects the same pin 26 (PRG RAM A13 on a 32 KiB RAM) to MMC5 pin 69 (PRG RAM A13). PRG RAM pin 1 (no connection / PRG RAM A14) is always connected to the MMC5.</li></ul>
+<p><span class="mw-default-size" typeof="mw:File"><p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:%E7%94%BB%E5%83%8F">File:画像</a>]</p></span>
+</p>
+<ul><li>Sound circuitry used (Famicom): R1, R2, R3, R4, C2, C3, and C4 present (HVC-ExROM). No Famicom cartridges ever disabled the MMC5 audio as the traces on the circuit board do not permit the MMC5's amplifier to be bypassed.</li>
+<li>Sound circuitry used (NES) : R1, R2, R4, R9, C2, C3 present (NES-ExROM). An American or European NES must be modified to output cartridge audio, even if the audio circuitry is implemented.</li>
+<li>Sound circuitry unused : R1, R2, R4, R9, C2, and C3 not present (NES-ExROM).</li></ul>
+<p>NES-ExROM boards entirely omitted R3 and C4, and added R9 (nominally 10kΩ) between R4 and the output to the cartridge edge. The silkscreened values on NES-EKROM and NES-EWROM, and Famicom games that actually used the expansion audio, replace R1 with 6.8kΩ. This increases the volume of the pulse waves by 6.9dB, and is believed to equalize the volume of the MMC5 pulse waves to the internal ones. MMC5 pins 1 and 100 are some kind of inverter used as an amplifier.
+</p>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__mmc5.html">MMC5</a></li>
+<li><a href="../item/mapper__mmc1.html">MMC1</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__epoxy-package-mapper-pinouts.html">≪ 前: Epoxy package mapper pinouts</a></span><span><a href="../item/mapper__famicombox.html">次: FamicomBox ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

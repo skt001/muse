@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunsoft 5B audio | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/apu.html">APU・音源</a> ／ Sunsoft 5B audio</div>
+</header>
+<h1>Sunsoft 5B audio <span class="tag">[APU・音源]</span></h1>
+<div class="meta"><strong>分類:</strong> APU・音源<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Sunsoft_5B_audio">Sunsoft 5B audio</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-29T18:24:52Z（rev 24170）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Expansion_audio">Category:Expansion audio</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Sunsoft 5B audio</div>
+<h2>説明</h2>
+<p>The <b>Sunsoft 5B</b> is a superset of the <a href="../item/mapper__sunsoft-fme-7.html" title="Sunsoft FME-7">Sunsoft FME-7</a>. The IC is very close to FME-7, noticeably includes an extra audio. This audio hardware was only used in one game, <b><a rel="nofollow" class="external text" href="https://nescartdb.com/profile/view/2695/gimmick">Gimmick!</a></b>. Because this game did not use many features of the chip (e.g. noise, envelope), its features are often only partially implemented by emulators.
+</p><p>The audio hardware is a type of <a href="../item/apu__ym2149f-pinout.html" title="YM2149F pinout">Yamaha YM2149F SSG</a>, which is itself a variant of the <a href="../item/apu__ym2149f-pinout.html" title="YM2149F pinout">General Instrument AY-3-8910 PSG</a>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<p>The two audio registers on the 5B correspond to writes to the internal YM2149F registers,
+first selecting the internal register through $C000, then writing to it through $E000.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Audio_Register_Select_($C000-$DFFF)"><span id="Audio_Register_Select_.28.24C000-.24DFFF.29"></span>Audio Register Select ($C000-$DFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+DDDD RRRR
+|||| ++++- The 4-bit internal register to select for use with $E000
+++++------ Disable writes to $E000 if nonzero (like the original YM2149F)
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Audio_Register_Write_($E000-$FFFF)"><span id="Audio_Register_Write_.28.24E000-.24FFFF.29"></span>Audio Register Write ($E000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+VVVV VVVV
+++++-++++- The 8-bit value to write to the internal register selected with $C000
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Internal_audio_registers">Internal audio registers</h3></div>
+<p>The YM2149F has 16 internal audio registers, selected with $C000 and written to with $E000.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>Register</th>
+<th>Bitfield</th>
+<th>Description
+</th></tr>
+<tr>
+<td>$00</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel A low period
+</td></tr>
+<tr>
+<td>$01</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel A high period
+</td></tr>
+<tr>
+<td>$02</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel B low period
+</td></tr>
+<tr>
+<td>$03</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel B high period
+</td></tr>
+<tr>
+<td>$04</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Channel C low period
+</td></tr>
+<tr>
+<td>$05</td>
+<td><tt>---- HHHH</tt></td>
+<td>Channel C high period
+</td></tr>
+<tr>
+<td>$06</td>
+<td><tt>---P PPPP</tt></td>
+<td>Noise period
+</td></tr>
+<tr>
+<td>$07</td>
+<td><tt>--CB Acba</tt></td>
+<td>Noise disable on channels C/B/A, Tone disable on channels c/b/a
+</td></tr>
+<tr>
+<td>$08</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel A envelope enable (E), volume (V)
+</td></tr>
+<tr>
+<td>$09</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel B envelope enable (E), volume (V)
+</td></tr>
+<tr>
+<td>$0A</td>
+<td><tt>---E VVVV</tt></td>
+<td>Channel C envelope enable (E), volume (V)
+</td></tr>
+<tr>
+<td>$0B</td>
+<td><tt>LLLL LLLL</tt></td>
+<td>Envelope low period
+</td></tr>
+<tr>
+<td>$0C</td>
+<td><tt>HHHH HHHH</tt></td>
+<td>Envelope high period
+</td></tr>
+<tr>
+<td>$0D</td>
+<td><tt>---- CAaH</tt></td>
+<td>Envelope reset and shape: continue (C), attack (A), alternate (a), hold (H)
+</td></tr>
+<tr>
+<td>$0E</td>
+<td><tt>---- ----</tt></td>
+<td>I/O port A (unused)
+</td></tr>
+<tr>
+<td>$0F</td>
+<td><tt>---- ----</tt></td>
+<td>I/O port B (unused)
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading2"><h2 id="Sound">Sound</h2></div>
+<p>There are three channels that output a square wave tone. In addition there is one noise generator, and one envelope generator, both of which may be shared by any of the three channels.
+</p><p>The 5B's audio is driven by the <a href="../item/programming__cycle-reference-chart.html" class="mw-redirect" title="Clock rate">CPU clock</a> (1.789773 MHz). It operates equivalent to a YM2149F with its SEL pin held low (see <a href="#References">datasheet</a>). This causes the tone and noise channels to operate at half the speed of an AY-3-8190 with an equivalent clock.
+</p><p>To use an AY-3-8910 as a substitute, you would need an external divider to reduce the clock speed by half.
+</p><p>Unlike the <a href="../item/apu__apu-pulse.html" title="APU Pulse">2A03</a> and <a href="../item/mapper__vrc6-audio.html" title="VRC6 audio">VRC6</a> pulse channels' frequency formulas, the formula for 5B does not add 1 to the period. A period value of 0 appears to produce the same result as a period value of 1, for tone<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup>, noise and envelope<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup>.
+</p><p>Correct behaviour can be implemented as a counter that counts up on every 16th clock cycle until it is equal to or greater than the period register, at which point the output flips and the counter resets to 0. (This means that shortening the period can cause an immediate flip if the phase counter is already past the new new period value.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>)
+</p><p>None of the various generators (tone, noise, envelope) can be halted. Setting them to volume or disabling their output does not affect their internal continued operation<sup id="cite_ref-4" class="reference"><a href="#cite_note-4"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></a></sup>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Tone">Tone</h3></div>
+<p>The tone generators produce a square wave with a period controlled by the CPU clock and the 12-bit period value in registers $00-05.
+</p>
+<ul><li><i>Frequency</i> = <i>Clock</i> / (32 * <i>Period</i>)</li>
+<li><i>Period</i> = <i>Clock</i> / (32 * <i>Frequency</i>)</li></ul>
+<p>This means that the high/low state of the square wave is toggled every 16 clocks.
+</p><p>Register $07 controls the mixing of tone and noise components of each channel. A bit of 0 enables the noise/tone on the specified channel, and a bit of 1 disables it. If both bits are 1, the channel outputs a constant signal at the specified volume. If both bits are 0, the result is the logical and of noise and tone.
+</p><p>If bit 4 of registers $08-$0A is set, the volume of the channel is controlled by the envelope generator (see below). Otherwise, it is controlled by the 4-bit value in bits 3-0 of the same register. Volume 0 is completely silent<sup id="cite_ref-5" class="reference"><a href="#cite_note-5"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></a></sup>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Noise">Noise</h3></div>
+<p>The noise generator produces a 1-bit random output with a period controlled by the CPU clock and the 5-bit period value in register $06.
+</p>
+<ul><li><i>Frequency</i> = <i>Clock</i> / (32 * <i>Period</i>)</li>
+<li><i>Period</i> = <i>Clock</i> / (32 * <i>Frequency</i>)</li></ul>
+<p>This produces a new random bit every 32 clocks.
+</p><p>It is implemented as a 17-bit linear feedback shift register with taps at bits 16 and 13.<sup id="cite_ref-6" class="reference"><a href="#cite_note-6"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Envelope">Envelope</h3></div>
+<p>The envelope produces a ramp that can be directed up or down, or to oscillate by various shape parameters.
+</p><p>It has a 5-bit series of output levels. Its maximum level 31 corresponds to the 4-bit volume register level 15<sup id="cite_ref-7" class="reference"><a href="#cite_note-7"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></a></sup>.
+Every 2 down from maximum is equivalent to 1 step down in the 4-bit volume register,
+and finally envelope levels 0 and 1 are both equivalent to volume 0 (silent).
+The others fall in between at 1.5db logarithmic steps.
+</p>
+<table class="tabular">
+<tbody><tr>
+<th>5-bit envelope
+</th>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7
+</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15
+</td>
+<td>16</td>
+<td>17</td>
+<td>18</td>
+<td>19</td>
+<td>20</td>
+<td>21</td>
+<td>22</td>
+<td>23
+</td>
+<td>24</td>
+<td>25</td>
+<td>26</td>
+<td>27</td>
+<td>28</td>
+<td>29</td>
+<td>30</td>
+<td>31
+</td></tr>
+<tr>
+<th>4-bit volume
+</th>
+<td>0</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>2</td>
+<td></td>
+<td>3
+</td>
+<td></td>
+<td>4</td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>6</td>
+<td></td>
+<td>7
+</td>
+<td></td>
+<td>8</td>
+<td></td>
+<td>9</td>
+<td></td>
+<td>10</td>
+<td></td>
+<td>11
+</td>
+<td></td>
+<td>12</td>
+<td></td>
+<td>13</td>
+<td></td>
+<td>14</td>
+<td></td>
+<td>15
+</td></tr></tbody></table>
+<p><br>
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Period">Period</h4></div>
+<p>The ramp has a frequency controlled by the CPU clock and the 16-bit period value in registers $0B-0C. Note this formula is the frequency of a single step of the ramp.
+</p>
+<ul><li><i>Frequency</i> = <i>Clock</i> / (16 * <i>Period</i>)</li>
+<li><i>Period</i> = <i>Clock</i> / (16 * <i>Frequency</i>)</li></ul>
+<p>The 5B divides each ramp into 32 steps, so for continued ("sawtooth") envelope shapes the resulting frequency will be 1/32 of the step frequency, and for the continued alternating ("triangle") envelope shapes it will sound at 1/64 of the step frequency. Thus the overall period for the continued envelope has a factor of 512 (or 1024 if alternating), rather than just 16.
+</p><p>Because the envelope is primarily intended for low (sub-audio) frequencies, its pitch control is not as accurate in audio frequency ranges as the tone channels.
+</p>
+<div class="mw-heading mw-heading4"><h4 id="Shape">Shape</h4></div>
+<p>Writing register $0D resets the envelope<sup id="cite_ref-8" class="reference"><a href="#cite_note-8"><span class="cite-bracket">[</span>8<span class="cite-bracket">]</span></a></sup> and chooses its shape. The shape has four parameters: continue, attack, alternate, and hold.
+</p>
+<ul><li>Continue specifies whether the envelope continues to oscillate after the attack. If it is 0, the alternate and hold parameters have no effect.</li></ul>
+<ul><li>Attack specifies whether the attack goes from high to low (0) or low to high (1).</li></ul>
+<ul><li>Alternate specifies whether the signal continues to alternate up and down after the attack. If combined with hold it provides an immediate flip after the attack followed by the hold.</li></ul>
+<ul><li>Hold specifies that the value shall be held after the attack. If combined with alternate, the value at the end of the attack will be immediately flipped before holding.</li></ul>
+<table class="tabular">
+<tbody><tr>
+<th>Value</th>
+<th>Continue</th>
+<th>Attack</th>
+<th>Alternate</th>
+<th>Hold</th>
+<th>Shape
+</th></tr>
+<tr>
+<td>$00 - $03</td>
+<td>0</td>
+<td>0</td>
+<td>x</td>
+<td>x</td>
+<td><tt>\_______</tt>
+</td></tr>
+<tr>
+<td>$04 - $07</td>
+<td>0</td>
+<td>1</td>
+<td>x</td>
+<td>x</td>
+<td><tt>/_______</tt>
+</td></tr>
+<tr>
+<td>$08</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td><tt>\\\\\\\\</tt>
+</td></tr>
+<tr>
+<td>$09</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td><tt>\_______</tt>
+</td></tr>
+<tr>
+<td>$0A</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td><tt>\/\/\/\/</tt>
+</td></tr>
+<tr>
+<td>$0B</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td><tt>\¯¯¯¯¯¯¯</tt>
+</td></tr>
+<tr>
+<td>$0C</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td><tt>////////</tt>
+</td></tr>
+<tr>
+<td>$0D</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td><tt>/¯¯¯¯¯¯¯</tt>
+</td></tr>
+<tr>
+<td>$0E</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td><tt>/\/\/\/\</tt>
+</td></tr>
+<tr>
+<td>$0F</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td><tt>/_______</tt>
+</td></tr></tbody></table>
+<div class="mw-heading mw-heading3"><h3 id="Output">Output</h3></div>
+<p>The tone channels each produce a 5-bit signal which is then converted to analog with a logarithmic DAC. Note that the least significant bit cannot be controlled by the volume register, it is only used by the YM2149F's double-resolution envelope generator. The logarithmic curve increases by 1.5 decibels for each step in the 5-bit signal. This can easily be implemented as a lookup table.
+</p><p>Some emulator implementations that are based on the AY-3-8190 instead treat it as a 4-bit signal with a 3dB per step curve. Since the only extant 5B game does not use the envelope, the difference is unimportant unless accuracy is desired for homebrew 5B work.
+</p><p>The three output channels are mixed together linearly. The output is mixed with the 2A03 and amplified. It is very loud compared to other audio expansion carts.
+</p><p>The amplifier becomes nonlinear at higher amplitudes, and includes some filtering.<sup id="cite_ref-9" class="reference"><a href="#cite_note-9"><span class="cite-bracket">[</span>9<span class="cite-bracket">]</span></a></sup>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<ul><li>YM2149 datasheet: <a rel="nofollow" class="external text" href="http://pdf1.alldatasheet.com/datasheet-pdf/view/103366/ETC/YM2149.html">http://pdf1.alldatasheet.com/datasheet-pdf/view/103366/ETC/YM2149.html</a></li>
+<li>GI AY-3-8910 datasheet: <a rel="nofollow" class="external text" href="http://www.speccy.org/hardware/datasheet/ay38910.pdf">http://www.speccy.org/hardware/datasheet/ay38910.pdf</a></li></ul>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236701#p236701">Period 0 verification for tone/noise</a></span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236672#p236672">Period 0 verification for envelope</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236734#p236734">Phase counting verification</a></span>
+</li>
+<li id="cite_note-4"><span class="mw-cite-backlink"><a href="#cite_ref-4">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236745#p236745">No halt verification</a></span>
+</li>
+<li id="cite_note-5"><span class="mw-cite-backlink"><a href="#cite_ref-5">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236734#p236734">Volume 0 silence verification</a></span>
+</li>
+<li id="cite_note-6"><span class="mw-cite-backlink"><a href="#cite_ref-6">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236703#p236703">LFSR verification</a></span>
+</li>
+<li id="cite_note-7"><span class="mw-cite-backlink"><a href="#cite_ref-7">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236734#p236734">Envelope-Volume equivalence verification</a></span>
+</li>
+<li id="cite_note-8"><span class="mw-cite-backlink"><a href="#cite_ref-8">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=236672#p236672">Envelope phase reset verification</a></span>
+</li>
+<li id="cite_note-9"><span class="mw-cite-backlink"><a href="#cite_ref-9">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?f=2&amp;t=17745">Sunsoft 5B amplifier investigation</a> (ongoing)</span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/apu.html">分類ページ: APU・音源</a></li>
+<li><a href="../item/mapper__sunsoft-fme-7.html">Sunsoft FME-7</a></li>
+<li><a href="../item/apu__ym2149f-pinout.html">YM2149F pinout</a></li>
+<li><a href="../item/programming__cycle-reference-chart.html">Cycle reference chart</a></li>
+<li><a href="../item/apu__apu-pulse.html">APU Pulse</a></li>
+<li><a href="../item/mapper__vrc6-audio.html">VRC6 audio</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/apu__nerdy-nights-square-1.html">≪ 前: Nerdy Nights: Square 1</a></span><span><a href="../item/apu__um5100-pinout.html">次: UM5100 pinout ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

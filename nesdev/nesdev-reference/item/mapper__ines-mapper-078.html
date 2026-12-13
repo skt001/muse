@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 078 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 078</div>
+</header>
+<h1>INES Mapper 078 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_078">INES Mapper 078</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2024-02-01T09:43:24Z（rev 21584）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Discrete_logic_mappers">Category:Discrete logic mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:In_NesCartDB">Category:In NesCartDB</a>, <a href="https://www.nesdev.org/wiki/Category:NES_2.0_mappers_with_submappers">Category:NES 2.0 mappers with submappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 078</div>
+<h2>説明</h2>
+<p><a class="mw-selflink selflink">iNES Mapper 078</a> was used for two games: <i>Holy Diver</i> and <i>Uchuusen - Cosmo Carrier</i>.
+</p>
+
+
+<div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2></div>
+<ul><li>PRG ROM size: 128 KiB</li>
+<li>PRG ROM bank size: 16 KiB</li>
+<li>PRG RAM: No</li>
+<li>CHR capacity: 128KiB ROM</li>
+<li>CHR bank size: 8 KiB</li>
+<li>Nametable mirroring: Mapper controlled</li>
+<li>Subject to <a href="../item/hardware__bus-conflict.html" title="Bus conflict">bus conflicts</a>: Yes</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Banks">Banks</h2></div>
+<ul><li>CPU $8000-$BFFF: 16KiB switchable PRG ROM bank</li>
+<li>CPU $C000-$FFFF: Fixed to last 16KiB of PRG ROM</li>
+<li>PPU $0000-$1FFF: 8KiB switchable CHR ROM bank</li></ul>
+<div class="mw-heading mw-heading2"><h2 id="Registers">Registers</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Bank_Select_($8000-$FFFF)"><span id="Bank_Select_.28.248000-.24FFFF.29"></span>Bank Select ($8000-$FFFF)</h3></div>
+<pre>7  bit  0
+---- ----
+CCCC MPPP
+|||| ||||
+|||| |+++-- Select 16 KiB PRG ROM bank for CPU $8000-$BFFF
+|||| +----- Mirroring.  Holy Diver: 0 = H, 1 = V.  Cosmo Carrier: 0 = 1scA, 1 = 1scB.
+++++------- Select 8KiB CHR ROM bank for PPU $0000-$1FFF
+</pre>
+<p>The two mirroring modes are not compatible, and trying to run either game with the other's hardware will produce major graphical glitching or lockups.
+</p><p>iNES1 ROM image headers often set the "alternative nametables" flag for Holy Diver and cleared it for Cosmo Carrier. NES2.0 uses submappers.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Hardware">Hardware</h2></div>
+<p>In both cases, the hardware implementation is simply a <a href="../item/mapper__cnrom.html" title="CNROM">CNROM</a> and a <a href="../item/mapper__uxrom.html" class="mw-redirect" title="UNROM">UNROM</a> put together.  Two <a href="../item/hardware__74161.html" title="74161">74HC161</a> are used to form an 8 bit latch, with 4 bits connecting the CHR ROM's high address lines, and 3 bits connecting to a <a href="../item/hardware__7432.html" title="7432">74HC32</a>, which provides the logic to fix the top bank of PRG ROM while swapping the first 16KiB.  The last latched bit is connected directly to CIRAM A10 on Cosmo Carrier, as in <a href="../item/mapper__axrom.html" title="AxROM">AxROM</a>.  On Holy Diver, that bit is connected to a <a href="../item/hardware__7400.html" title="7400">74HC00</a>, which serves as a 2:1 mux of PPU A10 and PPU A11 into CIRAM A10 to provide the desired mirroring.  Holy Diver also contains a 74HC245 to compensate for a slow CHR ROM chip.
+</p><p>For homebrew, both Nestopia-1.4.0 and FCEUX-2.1.5 default to the 1scA/1scB mirroring provided by Uchuusen.
+Emulators SHOULD support <a href="../item/mapper__nes-2-0-submappers.html" title="NES 2.0 submappers">NES 2.0 submappers</a>: 1 for Uchuusen and 3 for Holy Diver.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<ul><li><a rel="nofollow" class="external text" href="http://www.romhacking.net/documents/362/">NES Mapper list</a> by Disch.</li>
+<li><a rel="nofollow" class="external text" href="http://nesdev.org/mappers.zip">Comprehensive NES Mapper Document</a> by \Firebug\. Information on mapper's initial state is innacurate.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/hardware__bus-conflict.html">Bus conflict</a></li>
+<li><a href="../item/mapper__cnrom.html">CNROM</a></li>
+<li><a href="../item/mapper__uxrom.html">UxROM</a></li>
+<li><a href="../item/hardware__74161.html">74161</a></li>
+<li><a href="../item/hardware__7432.html">7432</a></li>
+<li><a href="../item/mapper__axrom.html">AxROM</a></li>
+<li><a href="../item/hardware__7400.html">7400</a></li>
+<li><a href="../item/mapper__nes-2-0-submappers.html">NES 2.0 submappers</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-077.html">≪ 前: INES Mapper 077</a></span><span><a href="../item/mapper__ines-mapper-081.html">次: INES Mapper 081 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual6502wiki/6502DecimalMode | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/cpu.html">CPU</a> ／ Visual6502wiki/6502DecimalMode</div>
+</header>
+<h1>Visual6502wiki/6502DecimalMode <span class="tag">[CPU]</span></h1>
+<div class="meta"><strong>分類:</strong> CPU<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/Visual6502wiki/6502DecimalMode">Visual6502wiki/6502DecimalMode</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2022-02-11T01:24:34Z（rev 19143）<br>
+<strong>Wikiカテゴリ:</strong> （なし）<br>
+<strong>画像:</strong> 3 件の画像を同梱せず、元のファイルページへのリンクに置き換えています<br>
+</div>
+<h2>書式</h2>
+<div class="syntax">Visual6502wiki/6502DecimalMode</div>
+<h2>説明</h2>
+<p>The 6502 had a couple of unique selling points compared to its predecessor the 6800, and the decimal mode was crucial because it was patent protected. It saves an instruction and a couple of cycles from each byte of decimal arithmetic, and removes the half-carry from the status byte - it also works for both addition and subtraction.
+</p><p>Decimal mode only affects ADC and SBC instructions, and on the NMOS 6502 only usefully sets the C flag. The N, V and Z flags are set, but don't correspond to what you might expect from a 10's complement decimal operation.
+</p><p>Nonetheless, all four flags are set, so it's worth understanding how they are set, and why. (See <a rel="nofollow" class="external text" href="http://www.atariage.com/forums/topic/163876-flags-on-decimal-mode-on-the-nmos-6502">Ijor's paper</a>, and <a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/decimal_mode.html">Bruce Clark's tutorial</a>)
+</p><p>Many (software) emulators have decimal mode correct, and many have it incorrect or missing. The same is true for <a rel="nofollow" class="external text" href="http://forum.6502.org/viewtopic.php?t=1673">various re-implemented 6502 cores</a>. Because the CMOS 6502 and later parts set the flags differently from the NMOS 6502, correctness can only be judged relative to a specific part.
+</p><p>Bruce Clark's tutorial contains a test program which can test all the flags (for the various CPU models) and will report the first failing case.  Using this, we can collect some specific 'difficult' cases for use on a slow model, or for a rapid test of new code, or for illustration of the 6502 datapath in action.  Some of the following tests are now found in the <a rel="nofollow" class="external text" href="https://github.com/mnaberez/py65/tree/master/src/py65/tests/devices">py65 test suite</a>
+</p><p>We need a list of interesting signals to probe to observe the decimal mode adjustments. (The presently released JSSim doesn't have C34 named, but it will on next update)
+</p><p>The two operands, and the carry in, are added as a pair of nibbles. The carry-out from bit3 is adjusted in decimal mode, but only for ADC. So the ALU is not a binary byte-wide ALU with a decimal adjustment, it is a pair of binary nibble ALUs with a decimal adjustment.  In the tests, we don't specifically need to test that carry-in is used (except to prove that carry-out is changing the carry bit, if we have that freedom)
+</p><p>Some of the tests below are found in Bruce Clark's <a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/vflag.html#b">V flag tutorial</a>. Others are taken from failing cases when running his <a rel="nofollow" class="external text" href="http://www.6502.org/tutorials/decimal_mode.html#B">decimal mode test suite</a>.
+</p><p>(For other test suites, see <a href="../item/cpu__visual6502wiki-6502testprograms.html" title="Visual6502wiki/6502TestPrograms">Visual6502wiki/6502TestPrograms</a>)
+</p>
+
+
+<div class="mw-heading mw-heading3"><h3 id="Tests_for_ADC">Tests for ADC</h3></div>
+<ul><li>00 + 00 and C=0 gives 00 and N=0 V=0 Z=1 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=30&amp;a=0&amp;d=a9c848a900286900ea08aa6849c2ea">simulate</a>)</li>
+<li>79 + 00 and C=1 gives 80 and N=1 V=1 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a90f48a979286900ea08aa6849c2ea">simulate</a>)</li>
+<li>24 + 56 and C=0 gives 80 and N=1 V=1 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a90a48a924286956ea08aa6849c2ea">simulate</a>)</li>
+<li>93 + 82 and C=0 gives 75 and N=0 V=1 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a98e48a993286982ea08aa6849c2ea">simulate</a>)</li>
+<li>89 + 76 and C=0 gives 65 and N=0 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9fe48a989286976ea08aa6849c2ea">simulate</a>)</li>
+<li>89 + 76 and C=1 gives 66 and N=0 V=0 Z=1 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9fd48a989286976ea08aa6849c2ea">simulate</a>)</li>
+<li>80 + f0 and C=0 gives d0 and N=0 V=1 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9ba48a9802869f0ea08aa6849c2ea">simulate</a>)</li>
+<li>80 + fa and C=0 gives e0 and N=1 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a97e48a9802869faea08aa6849c2ea">simulate</a>)</li>
+<li>2f + 4f and C=0 gives 74 and N=0 V=0 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9fe48a92f28694fea08aa6849c2ea">simulate</a>)</li>
+<li>6f + 00 and C=1 gives 76 and N=0 V=0 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9ff48a96f286900ea08aa6849c2ea">simulate</a>)</li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Tests_for_SBC">Tests for SBC</h3></div>
+<ul><li>00 - 00 and C=0 gives 99 and N=1 V=0 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a94e48a90028e900ea08aa6849c2ea">simulate</a>)</li>
+<li>00 - 00 and C=1 gives 00 and N=0 V=0 Z=1 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9c948a90028e900ea08aa6849c2ea">simulate</a>)</li>
+<li>00 - 01 and C=1 gives 99 and N=1 V=0 Z=0 C=0 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a97f48a90028e901ea08aa6849c2ea">simulate</a>)</li>
+<li>0a - 00 and C=1 gives 0a and N=0 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9cb48a90a28e900ea08aa6849c2ea">simulate</a>)</li>
+<li>0b - 00 and C=0 gives 0a and N=0 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a9ca48a90b28e900ea08aa6849c2ea">simulate</a>)</li>
+<li>9a - 00 and C=1 gives 9a and N=1 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a94b48a99a28e900ea08aa6849c2ea">simulate</a>)</li>
+<li>9b - 00 and C=0 gives 9a and N=1 V=0 Z=0 C=1 (<a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?graphics=f&amp;steps=56&amp;a=0&amp;d=a94a48a99b28e900ea08aa6849c2ea">simulate</a>)</li></ul>
+<p>One form of test program sets all the input flags using PLP:
+</p>
+<pre>lda #$c8
+pha
+lda #$00
+plp
+adc #$00
+nop
+</pre>
+<p>and to calculate what that initial value of PLP should be, we can use a bit more code
+</p>
+<pre>php
+pla
+eor #$c3   // #$c2 if we don't want to invert the carry
+nop
+</pre>
+<div class="mw-heading mw-heading3"><h3 id="Decimal_mode_and_the_NES&#x27;_RP2A03G"><span id="Decimal_mode_and_the_NES.27_RP2A03G"></span>Decimal mode and the NES' RP2A03G</h3></div>
+<p>The CPU in the NES' RP2A03G does not implement decimal mode for ADC and SBC operations, but it does correctly handle the setting and clearing of the D flag.
+</p><p>In <a rel="nofollow" class="external text" href="http://metopal.com/2012/02/12/famicom-brain/">this blog post</a> by Nathan Altice, Brian Bagnall’s "On the Edge: The Spectacular Rise and Fall of Commodore (2006)" is quoted:
+</p>
+<blockquote>
+<p>[Commodore 64 programmer] Robert Russell investigated the NES, along with one of the original 6502 engineers, Will Mathis. “I remember we had the chip designer of the 6502,” recalls Russell. “He scraped the [NES] chip down to the die and took pictures.”
+</p>
+</blockquote>
+<blockquote>
+<p>The excavation amazed Russell. “The Nintendo core processor was a 6502 designed with the patented technology scraped off,” says Russell. “We actually skimmed off the top of the chip inside of it to see what it was, and it was exactly a 6502. We looked at where we had the patents and they had gone in and deleted the circuitry where our patents were.”
+</p>
+</blockquote>
+<p>With visual6502 and images from Quietust's investigation of the 2A03 we can see that a small number of changes, only to the polysilicon mask, disable the decimal adjustment by removing 5 transistors.  When poly shapes are deleted, the former source and drain of transistor become contiguous, so the effect is of shorting the transistor, or making it permanently on. (These are pulldown transistors, and it's normal for them to be on, although they would typically have a 10k resistance.  Shorting them will cause some additional power dissipation from the corresponding pullup but presumably insignificant compared to the thousands of other pullups which will be active at any give time.)
+</p><p>The first note of the difference is this odd contact cut which has no surrounding poly or active: see <a rel="nofollow" class="external text" href="http://uxul.org/~noname/chips/strange-via-1.png">this image</a> - which turns out to be due to the removal of <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=t1329&amp;panx=289.2&amp;pany=446.7&amp;zoom=12.4">the t1329 transistor</a>.  It's one of two transistors normally used by the <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=dpc18_~DAA&amp;panx=257.4&amp;pany=417.3&amp;zoom=2.4">"dpc22_#DSA"</a> signal as a pulldown to effect decimal adjust during subtraction. The other is <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=t3212,t1329&amp;panx=287.0&amp;pany=437.6&amp;zoom=12.4">t3212</a> which is just off the top of the two images linked above.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:6502-decimal-subtract-visual6502.png">File:6502-decimal-subtract-visual6502.png</a>] Transistors t3212 and t1329 in visual6502</p>
+<p>The corresponding adjustment for ADC <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=dpc18_~DAA&amp;panx=257.4&amp;pany=417.3&amp;zoom=2.4">(dpc18_#DAA)</a> affects three transistors: <a rel="nofollow" class="external text" href="http://visual6502.org/JSSim/expert.html?nosim=t&amp;find=t2750,t2202,t2556&amp;panx=249.9&amp;pany=456.7&amp;zoom=5.0">t2750, t2202, t2556</a>
+</p><p>In the case of t2556 the control line runs through the transistor - but still the poly is removed locally with a minimal change. That leaves some floating poly, but as the other two transistors don't exist any more, it's irrelevant.
+</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:NES-2A03-decimal-DAA-removed.png">File:NES-2A03-decimal-DAA-removed.png</a>] Transistor t2556 in NES 2A03</p>
+<p class="img-note">［画像: <a href="https://www.nesdev.org/wiki/File:6502-decimal-DAA-removed-visual6502.png">File:6502-decimal-DAA-removed-visual6502.png</a>] Transistor t2556 in visual6502</p>
+<p>With these 5 transistors removed, there was no need to change the decode ROM and no need to change the status register.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="References">References</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?t=2828">Post</a> "What Commodore Found in the NES" on NESdev forum</li>
+<li><a rel="nofollow" class="external text" href="http://metopal.com/2012/02/12/famicom-brain/">Blog post</a> "Whence Came the Famicom’s Brain?" by Nathan Altice</li>
+<li><a rel="nofollow" class="external text" href="http://www.qmtpro.com/~nes/chipimages/#rp2a03">2A03 chip images</a> on Quietus' reverse-engineering site</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/cpu.html">分類ページ: CPU</a></li>
+<li><a href="../item/cpu__visual6502wiki-6502testprograms.html">Visual6502wiki/6502TestPrograms</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/cpu__visual6502wiki-6502-traces-of-6501.html">≪ 前: Visual6502wiki/6502 traces of 6501</a></span><span><a href="../item/cpu__visual6502wiki-6502observations.html">次: Visual6502wiki/6502Observations ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

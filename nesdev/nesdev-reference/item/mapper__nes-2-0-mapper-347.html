@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NES 2.0 Mapper 347 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ NES 2.0 Mapper 347</div>
+</header>
+<h1>NES 2.0 Mapper 347 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/NES_2.0_Mapper_347">NES 2.0 Mapper 347</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2020-07-18T08:34:41Z（rev 7902）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:FDS_conversion_mappers">Category:FDS conversion mappers</a>, <a href="https://www.nesdev.org/wiki/Category:Mappers_with_CHR_RAM">Category:Mappers with CHR RAM</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">NES 2.0 Mapper 347</div>
+<h2>説明</h2>
+<p>NES 2.0 Mapper 347 is used for Kaiser's cartridge conversion of the Famicom Disk System game <i>Yume Koujou: Doki Doki Panic</i>. Its UNIF board name is <b>UNL-KS7030</b>.
+</p>
+
+
+<div class="mw-heading mw-heading1"><h1 id="Banks">Banks</h1></div>
+<p>A typical example of a board designed to accomodate a single (converted) FDS game while using only 8 KiB of PRG-RAM, its memory map is quite complicated.
+</p>
+<ul><li>CPU $6000-$6BFF: 3 KiB PRG-RAM bank</li>
+<li>CPU $6C00-$6FFF: 1 KiB PRG-ROM bank, selected by register at $9000</li>
+<li>CPU $7000-$7FFF: 4 KiB PRG-ROM bank, selected by register at $8000</li>
+<li>CPU $8000-$B7FF: 14 KiB PRG-ROM bank, hard-wired</li>
+<li>CPU $B800-$BFFF: 2 KiB PRG-RAM bank</li>
+<li>CPU $C000-$CBFF: 3 KiB PRG-ROM bank, selected by register at $9000</li>
+<li>CPU $CC00-$D7FF: 3 KiB PRG-RAM bank</li>
+<li>CPU $D800-$FFFF: 10 KiB PRG-ROM bank, hard-wired</li></ul>
+<div class="mw-heading mw-heading1"><h1 id="Registers">Registers</h1></div>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_#1/Mirroring_Select_($8000-$8FFF,_write)"><span id="PRG-ROM_Bank_Select_.231.2FMirroring_Select_.28.248000-.248FFF.2C_write.29"></span>PRG-ROM Bank Select #1/Mirroring Select ($8000-$8FFF, write)</h2></div>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  1000 .... .... MBBB
+                 |+++- Select 4 KiB PRG-ROM bank at CPU $7000-$7FFF
+                 +---- Select nametable mirroring type
+                        0: Vertical
+                        1: Horizontal
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="PRG-ROM_Bank_Select_#2_($9000-$9FFF,_write)"><span id="PRG-ROM_Bank_Select_.232_.28.249000-.249FFF.2C_write.29"></span>PRG-ROM Bank Select #2 ($9000-$9FFF, write)</h2></div>
+<pre>A~FEDC BA98 7654 3210
+  -------------------
+  1001 .... .... BBBB
+                 ++++- Select 4 KiB PRG-ROM bank,
+                       the first 3 KiB of which mapped to CPU $C000-$CBFF,
+                       the second 1 KiB of which mapped to CPU $6C00-$6FFF
+</pre>
+<div class="mw-heading mw-heading1"><h1 id="Notes">Notes</h1></div>
+<ul><li>As the <a rel="nofollow" class="external text" href="https://github.com/OpenEmu/FCEU-Core/blob/master/src/boards/ks7030.cpp">FCEUX</a> source code comment indicates, the actual bank order in the 128 KiB mask ROM was unknown until July 2020. Emulators expected the ROM image to be laid out like this:
+<ul><li>the first 32 KiB to contain the eight banks selected by register $8000 mapped to $7000-$7FFF;</li>
+<li>the next 64 KiB to contain the sixteen banks selected by register $9000, with the first 1 KiB mapped to CPU $6C00-$6FFF and the second 3 KiB mapped to CPU $C000-$CBFF;</li>
+<li>the final 32 KiB mapped to CPU $8000-$FFFF except where replaced by RAM and the switchable PRG-ROM bank.</li></ul></li>
+<li>The actual mask ROM layout is as follows:
+<ul><li>the first 64 KiB contain the sixteen banks selected by register $9000, with the first 3 KiB mapped to CPU $C000-$CBFF and the second 1 KiB mapped to CPU $6C00-$6FFF;</li>
+<li>the next 32 KiB contain the eight banks selected by register $8000 mapped to $7000-$7FFF;</li>
+<li>the final 32 KiB mapped to CPU $8000-$FFFF except where replaced by RAM and the switchable PRG-ROM bank.</li></ul></li>
+<li>The conversion retains all writes to the FDS sound channel registers, so an emulator could provide the expansion sound channel even though the original Kaiser cartridge did not.</li>
+<li>A different cartridge conversion of the same game is described by <a href="../item/mapper__ines-mapper-103.html" title="INES Mapper 103">INES Mapper 103</a>. Its memory map is simpler, at the cost of requiring 16 KiB of WRAM instead of just 8 KiB.</li></ul>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-103.html">INES Mapper 103</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__nes-2-0-mapper-346.html">≪ 前: NES 2.0 Mapper 346</a></span><span><a href="../item/mapper__nes-2-0-mapper-348.html">次: NES 2.0 Mapper 348 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>

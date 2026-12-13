@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INES Mapper 084 | NESdev リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/search.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">NESdev リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/mapper.html">マッパー</a> ／ INES Mapper 084</div>
+</header>
+<h1>INES Mapper 084 <span class="tag">[マッパー]</span></h1>
+<div class="meta"><strong>分類:</strong> マッパー<br>
+<strong>出典ページ:</strong> <a href="https://www.nesdev.org/wiki/INES_Mapper_084">INES Mapper 084</a>（NESdev Wiki）<br>
+<strong>最終編集:</strong> 2026-08-10T18:34:09Z（rev 24088）<br>
+<strong>Wikiカテゴリ:</strong> <a href="https://www.nesdev.org/wiki/Category:Bad_iNES_Mappers">Category:Bad iNES Mappers</a>, <a href="https://www.nesdev.org/wiki/Category:INES_Mappers">Category:INES Mappers</a><br>
+</div>
+<h2>書式</h2>
+<div class="syntax">INES Mapper 084</div>
+<h2>説明</h2>
+<p><b>iNES Mapper 084</b> appears to have two conflicting allocations.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Pasofami">Pasofami</h2></div>
+<p><a rel="nofollow" class="external text" href="https://nesdev.org/neshdr20.txt">neshdr20.txt by VmprHntrD</a> claims the mapper as reserved for Pasofami, an emulator made by Nobuyuki Andou. <a rel="nofollow" class="external text" href="https://github.com/mamedev/mame/blob/2cd762097742c10d8e784086d4ffa056d073a389/src/devices/bus/nes/nes_ines.hxx#L119">MAME's source</a> reflects this but does not include any code to handle it.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="PC-SMB2J">PC-SMB2J</h2></div>
+<p>fwNES 0.30 replaced the Pasofami mapper assignment with "PC-SMB2J" (PC = Pirate Cart) used by "SMBJ2".<sup id="cite_ref-1" class="reference"><a href="#cite_note-1"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></a></sup> The name is also given as "PC-Super Mario Bros 2 J Custom Mapper" and "Super Mario Bros. 2J (HK hacked)" in other mapper lists for the emulator.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></a></sup><sup id="cite_ref-3" class="reference"><a href="#cite_note-3"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></a></sup>
+</p><p>Details are unknown, however the implementation in fwNES appears to be different from other FDS conversion mappers such as iNES Mapper <a href="../item/mapper__ines-mapper-040.html" title="INES Mapper 040">40</a>, <a href="../item/mapper__ines-mapper-050.html" title="INES Mapper 050">50</a> or <a href="../item/mapper__ines-mapper-142.html" title="INES Mapper 142">142</a>.
+</p><p>(TODO: <a rel="nofollow" class="external text" href="https://forums.nesdev.org/viewtopic.php?p=310019#p310019">Register documentation</a> &amp; comparison with equivalent handling in Pasofami - it's possible that this is still the Pasofami mapper implementation)
+</p><p>At some point, FCEUX lost support for this mapper.<sup>[<b><i>citation needed</i></b>]</sup>
+</p><p>Currently a few registers of fwNES' implementation were discovered:
+</p>
+<pre>Bank Map:
+
+CPU $6000-$7FFF - PRG-RAM Bank
+CPU $8000-$9FFF - Switchable PRG-ROM Bank
+CPU $A000-$BFFF - Switchable PRG-ROM Bank
+CPU $C000-$DFFF - Switchable PRG-ROM Bank
+CPU $E000-$FFFF - Switchable PRG-ROM Bank
+
+PPU $0000-$03FF - Switchable CHR-ROM Bank
+PPU $0400-$07FF - Switchable CHR-ROM Bank
+PPU $0800-$0BFF - Switchable CHR-ROM Bank
+PPU $0C00-$0FFF - Switchable CHR-ROM Bank
+PPU $1000-$13FF - Switchable CHR-ROM Bank
+PPU $1400-$17FF - Switchable CHR-ROM Bank
+PPU $1800-$1BFF - Switchable CHR-ROM Bank
+PPU $1C00-$1FFF - Switchable CHR-ROM Bank
+
+Registers (Write):
+Unless otherwise mentioned, these register aren't mirrored at any other addresses.
+
+$8000 - Set 8 KiB PRG-ROM Bank at CPU $8000-$9FFF
+$8001 - Set 8 KiB PRG-ROM Bank at CPU $A000-$BFFF
+$8002 - Set 8 KiB PRG-ROM Bank at CPU $C000-$DFFF
+$8003 - Set 8 KiB PRG-ROM Bank at CPU $E000-$FFFF
+
+$A000 - Set 1 KiB CHR-ROM Bank at PPU $0000-$03FF
+$A001 - Set 1 KiB CHR-ROM Bank at PPU $0400-$07FF
+$A002 - Set 1 KiB CHR-ROM Bank at PPU $0800-$0BFF
+$A003 - Set 1 KiB CHR-ROM Bank at PPU $0C00-$0FFF
+$A004 - Set 1 KiB CHR-ROM Bank at PPU $1000-$13FF
+$A005 - Set 1 KiB CHR-ROM Bank at PPU $1400-$17FF
+$A006 - Set 1 KiB CHR-ROM Bank at PPU $1800-$1BFF
+$A007 - Set 1 KiB CHR-ROM Bank at PPU $1C00-$1FFF
+
+$C002 - IRQ Disable (?)
+$C003 - IRQ Enable (?)
+
+$D000 - Set Nametable Arrangement
+
+$E000 - IRQ Count Enable (Bit 0 = Enable) (?)
+</pre>
+<div class="mw-heading mw-heading2"><h2 id="References">References</h2></div>
+<div class="mw-references-wrap"><ol class="references">
+<li id="cite_note-1"><span class="mw-cite-backlink"><a href="#cite_ref-1">↑</a></span> <span class="reference-text">WHATSNEW.TXT &amp; FWNES98E.TXT, fwNES 0.302b, 1998/11/16, by FanWen Yang</span>
+</li>
+<li id="cite_note-2"><span class="mw-cite-backlink"><a href="#cite_ref-2">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://web.archive.org/web/20000818031458fw_/http://fwnes.vintagegaming.com/mappers.htm">https://web.archive.org/web/20000818031458fw_/http://fwnes.vintagegaming.com/mappers.htm</a></span>
+</li>
+<li id="cite_note-3"><span class="mw-cite-backlink"><a href="#cite_ref-3">↑</a></span> <span class="reference-text"><a rel="nofollow" class="external free" href="https://web.archive.org/web/20000818031534fw_/http://fwnes.vintagegaming.com/faq-mppr.txt">https://web.archive.org/web/20000818031534fw_/http://fwnes.vintagegaming.com/faq-mppr.txt</a></span>
+</li>
+</ol></div>
+
+
+
+
+
+
+
+<h2>関連項目</h2>
+<ul>
+<li><a href="../category/mapper.html">分類ページ: マッパー</a></li>
+<li><a href="../item/mapper__ines-mapper-040.html">INES Mapper 040</a></li>
+<li><a href="../item/mapper__ines-mapper-050.html">INES Mapper 050</a></li>
+<li><a href="../item/mapper__ines-mapper-142.html">INES Mapper 142</a></li>
+</ul>
+<div class="prevnext"><span><a href="../item/mapper__ines-mapper-083.html">≪ 前: INES Mapper 083</a></span><span><a href="../item/mapper__ines-mapper-086.html">次: INES Mapper 086 ≫</a></span></div>
+<footer>
+<p>出典: <a href="https://www.nesdev.org/wiki/">NESdev Wiki</a> (MediaWiki API 経由で取得し項目ごとに再構成)。Wiki の免責ページは投稿情報はパブリックドメインとみなす旨を宣言していますが、既定ライセンスの設定はなく、投稿者によっては個別のライセンス表明があります。権利関係はこの一式の LICENSES.md を参照してください。</p>
+<p>出典: <a href="https://www.nesdev.org/wiki/">https://www.nesdev.org/wiki/</a> ／ 生成日: 2026-12-13 ／ 取得日: 2026-12-12</p>
+</footer>
+</div>
+</body>
+</html>
