@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OnExecuteHTTPInfo | UKADOC リファレンス</title>
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="crumbs"><a href="../index.html">UKADOC リファレンス</a> ／ <a href="../all-items.html">索引</a> ／ <a href="../category/shiori-event__other-communication.html">その他通信イベント</a> ／ OnExecuteHTTPInfo</div>
+</header>
+<h1>OnExecuteHTTPInfo <span class="tag">[イベント]</span></h1>
+<div class="meta"><strong>カテゴリ:</strong> その他通信イベント<br>
+<strong>分類:</strong> SHIORI Event ／ その他通信イベント<br>
+<strong>対応:</strong> SSP 2.9.47<br>
+<strong>原稿:</strong> <a href="https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/other-communication/OnExecuteHTTPInfo.md">list/shiori-event/other-communication/OnExecuteHTTPInfo.md</a></div>
+<h2>書式</h2>
+<div class="syntax">OnExecuteHTTPInfo</div><p class="none-note">書式は原稿の項目名です。イベントの場合はこの名前で通知されます。</p>
+<h2>引数・Reference</h2>
+<table><thead><tr><th>Reference</th><th>説明（原稿）</th></tr></thead><tbody><tr><td><code>Reference0</code></td><td>async ID (無ければからっぽ)</td></tr><tr><td><code>Reference1</code></td><td>取得URL</td></tr><tr><td><code>Reference2～</code></td><td><code>キー</code>、バイト値1、<code>値</code>を並べた文字列を、1件ずつ1つのReferenceに入れる。</td></tr></tbody></table>
+<h2>説明</h2>
+<p><code>--info</code>オプションを付けた取得ごとに、結果の成否にかかわらず1回発生する。cURLの<code>-w</code>で使える変数(<code>%{time_total}</code>など)と同じ名前で、転送の情報を通知する。</p>
+<p><a href="../item/shiori-event__other-communication__OnExecuteHTTPSSLInfo.html">OnExecuteHTTPSSLInfo</a>が発生するときはその直後、<a href="../item/shiori-event__other-communication__OnExecuteHTTPComplete.html">OnExecuteHTTPComplete</a>または<a href="../item/shiori-event__other-communication__OnExecuteHTTPFailure.html">OnExecuteHTTPFailure</a>の前に通知される。同じURLの取得がすでに進行中でReference4が<code>downloading</code>になる失敗のように、取得を試みなかった場合は発生しない。</p>
+<p>--async・--syncでOnから始まるIDを指定した場合でも、イベント名は置き換わらず常に本イベントで通知される。どの取得のものかはReference0とReference1の組で判別すること。</p>
+<p>Reference2以降は次の決まりに従う。</p>
+<ul>
+<li>キーは必ず一意で、同じキーが複数並ぶことはない。複数ある値は<code>名前_N</code>(Nは1から)とし、個数は別のキーで通知する。</li>
+<li>並びの順序は保証しない。ゴーストはキーで値を引くこと。知らないキーは無視すること。</li>
+<li>値が取れなかったキーと、その取得に当てはまらないキーは含まれない。</li>
+<li>値にバイト値1と改行は含まれない。</li>
+</ul>
+<h3 id="キー">キー</h3>
+<p>名前はcURLの<code>-w</code>の変数に合わせてある。cURLに無い<code>ssl_version</code>、<code>content_encoding</code>、<code>redirect_url_N</code>は、近い名前を付けた独自のキーである。</p>
+<ul>
+<li><strong>response_code</strong>: 最終応答のステータスコード(10進)。応答が無ければ含まれない。</li>
+<li><strong>http_version</strong>: <code>1.1</code>、<code>2</code>、<code>3</code>のいずれか。HTTP/2で通信したときは<code>2</code>、<a href="../item/sakura-script__misc__bang-execute-http-options-URL.note.html">--http3 / --http3-only</a>で指定してHTTP/3で通信したときは<code>3</code>になる。</li>
+<li><strong>url_effective</strong>: 最後に取得しようとしたURL。リダイレクトを追ったときは転送先のURLになる。ユーザー名とパスワードは含まれない。<code>--param</code>で付けたパラメータも含まれない。</li>
+<li><strong>num_redirects</strong>: 追った転送の回数。0のときも含まれる。接続に失敗した転送先も数える。</li>
+<li><strong>redirect_url_N</strong>: N番目の転送先URL(絶対URL)。Nは1から<code>num_redirects</code>まで。ユーザー名とパスワードは含まれない。</li>
+<li><strong>content_type</strong>: 応答の<code>Content-Type</code>ヘッダの値全体(パラメータつき)。</li>
+<li><strong>content_encoding</strong>: 実際に復号したcontent-coding(<code>gzip</code>、<code>br</code>など)。圧縮されていなければ含まれない。</li>
+<li><strong>size_download</strong>: 受信した本文のバイト数。圧縮されていたときは、復号前の転送量になる。本文を読まなかった応答(HEAD、204、304)では含まれない。</li>
+<li><strong>speed_download</strong>: <code>size_download</code>を<code>time_total</code>で割った、1秒あたりのバイト数(整数)。</li>
+<li><strong>remote_ip</strong>: 接続先のIPアドレス。HTTPプロキシやHTTPSプロキシを経由したときは、プロキシのアドレスになる。</li>
+<li><strong>remote_port</strong>: 接続先のポート番号。<code>remote_ip</code>と同じく、プロキシを経由したときはプロキシのポートになる。</li>
+<li><strong>ssl_version</strong>: 交渉されたTLSのバージョン(<code>TLSv1.3</code>など)。TLSでなければ含まれない。</li>
+<li><strong>time_namelookup</strong>: 取得を始めてから、名前解決が終わるまでの時間。</li>
+<li><strong>time_connect</strong>: 取得を始めてから、TCP接続が終わるまでの時間。</li>
+<li><strong>time_appconnect</strong>: 取得を始めてから、TLSハンドシェイクが終わるまでの時間。TLSでなければ含まれない。</li>
+<li><strong>time_starttransfer</strong>: 取得を始めてから、最終応答の最初の1バイトを受け取るまでの時間。</li>
+<li><strong>time_total</strong>: 取得を始めてから、終わるまでの時間。</li>
+<li><strong>errormsg</strong>: 失敗の補足(<code>connect() Failed.</code>など)。証明書の検証に失敗したときは、末尾に理由が付く(<code>TLS handshake failed. Retry limit reached. (certificate verify failed: self-signed certificate)</code>など。理由はOpenSSLの文言)。補足が無ければ含まれない。Failureイベントの<code>Reference4</code>のエラー名とは別のもので、文面は将来変わることがある。</li>
+</ul>
+<h3 id="時間の表記">時間の表記</h3>
+<p><code>time_</code>で始まる値は秒を小数点以下3桁で書く(例:<code>0.164</code>)。意味はcURLの<code>%{time_total}</code>などと同じである。ミリ秒より細かい値は通知しない。</p>
+<p>各値は取得を始めてからの累計で、互いに重ならない区間の長さではない。足し算の結果が<code>time_total</code>と一致するとは限らない。</p>
+<ul>
+<li>「取得を始めた時点」は接続を始める直前である。</li>
+<li>リダイレクトを追ったときの<code>time_namelookup</code>、<code>time_connect</code>、<code>time_appconnect</code>、<code>time_starttransfer</code>は、最後に接続して送った要求のぶんである。<code>time_total</code>は全体の時間である。</li>
+<li>接続を使い回したときなど、取得を始める前に済んでいた段階は0になる。</li>
+</ul>
+<h2>使用例</h2>
+<p class="none-note">原稿に記述例はありません。</p>
+<h2>関連項目</h2>
+<ul class="item-list"><li><a href="../item/shiori-event__other-communication__OnExecuteHTTPSSLInfo.html">OnExecuteHTTPSSLInfo</a> <span class="count">その他通信イベント</span></li><li><a href="../item/shiori-event__other-communication__OnExecuteHTTPComplete.html">OnExecuteHTTPComplete</a> <span class="count">その他通信イベント</span></li><li><a href="../item/shiori-event__other-communication__OnExecuteHTTPFailure.html">OnExecuteHTTPFailure</a> <span class="count">その他通信イベント</span></li><li><a href="../item/sakura-script__misc__bang-execute-http-options-URL.note.html">http/rss/ical/websocket オプション</a> <span class="count">さくらスクリプト</span></li><li><a href="../category/shiori-event__other-communication.html">その他通信イベント</a> <span class="count">（目次）</span></li></ul>
+<p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
+<div class="prevnext"><span>← 前: <a href="../item/shiori-event__other-communication__OnExecuteHTTPSSLInfo.html">OnExecuteHTTPSSLInfo</a></span><span><a href="../category/shiori-event__other-communication.html">目次へ</a></span><span>次: <a href="../item/shiori-event__other-communication__OnExecuteICalComplete.html">OnExecuteICalComplete</a> →</span></div>
+<footer>
+<p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-18</p>
+</footer>
+</div>
+</body>
+</html>
