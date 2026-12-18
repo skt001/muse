@@ -29,17 +29,24 @@
 <ul>
 <li>--host=ホスト名またはIP</li>
 <li>--event=イベントまたは識別子……Onではじまる文字列を指定すると(後述のイベントの替わりに)そのイベントが起きる</li>
+<li>--type=レコードの型 [2.9.48]……DNSに問い合わせて、指定した型のレコードを調べる。指定できるのは<code>A</code>・<code>AAAA</code>・<code>NS</code>・<code>CNAME</code>・<code>SOA</code>・<code>PTR</code>・<code>MX</code>・<code>TXT</code>・<code>SRV</code>・<code>SVCB</code>・<code>HTTPS</code>・<code>CAA</code>で、大文字小文字は区別しない。番号(<code>65</code>や<code>TYPE65</code>)でもよい。それ以外の型(<code>TLSA</code>や<code>DNSKEY</code>など)は失敗する。省略したときは、IPを指定すれば<code>PTR</code>(逆引き)、ホスト名を指定すれば<code>A</code>になる。</li>
+<li>--server=DNSサーバー [2.9.48]……問い合わせるDNSサーバー。IPv4のアドレスかホスト名で、IPv6のサーバーは指定できない。省略するとWindowsに設定されたサーバーに問い合わせる。</li>
+<li>--tcp [2.9.48]……TCPだけで問い合わせる。値はない。</li>
+<li>--norecurse [2.9.48]……再帰的な問い合わせを求めない。値はない。結果はサーバーによって変わる。</li>
 </ul>
+<p>--type・--server・--tcp・--norecurseのどれかを指定したときだけ、DNSに直接問い合わせる。どれも指定しなければ、これまでどおりWindowsの名前解決(hostsファイルなども使う)で、IPかホスト名を1つだけ調べる。<br>
+DNSに直接問い合わせたときは、見つかったレコードがすべて通知される。書き方はdigコマンドに近いが、名前の末尾のドットは付かない(例: MXは<code>10 mx.example.com</code>、CAAは<code>0 issue "example.net"</code>、HTTPSは<code>1 . alpn="h3,h2"</code>)。応答しないサーバーに問い合わせると、失敗の通知まで10秒ほどかかる。</p>
 <p>動作中・動作後のイベントに関する仕様は<a href="../item/shiori-event__other-communication__OnNSLookupComplete.html">OnNSLookupComplete</a>・<a href="../item/shiori-event__other-communication__OnNSLookupFailure.html">OnNSLookupFailure</a>を参照。</p>
 <h2>使用例</h2>
 <pre><code class="language-sakurascript">\![execute,nslookup,--host=ssp.shillest.net,--event=nslookupテスト]ばぐとら研究所のホスト名指定でIPを調べる。調べた内容は成功時に通知されるOnNSLookupCompleteのReference3に入っている。</code></pre>
+<pre><code class="language-sakurascript">\![execute,nslookup,--host=gmail.com,--type=MX]gmail.comのMXレコードを調べる。Reference3に最初の1つ、Reference4以降にすべてのレコードが入る。</code></pre>
 <h2>関連項目</h2>
 <ul class="item-list"><li><a href="../item/shiori-event__other-communication__OnNSLookupComplete.html">OnNSLookupComplete</a> <span class="count">その他通信イベント</span></li><li><a href="../item/shiori-event__other-communication__OnNSLookupFailure.html">OnNSLookupFailure</a> <span class="count">その他通信イベント</span></li><li><a href="../category/sakura-script__misc.html">未分類コマンド</a> <span class="count">（目次）</span></li></ul>
 <p class="none-note">「関連項目」は、原稿本文中のリンクと所属する目次から作っています。</p>
 <div class="prevnext"><span>← 前: <a href="../item/sakura-script__misc__bang-execute-ping-1-2.html"><code>\![execute,ping,パラメータ1,パラメータ2,...]</code></a></span><span><a href="../category/sakura-script__misc.html">目次へ</a></span><span>次: <a href="../item/sakura-script__misc__bang-execute-filewatch.html"><code>\![execute,filewatch,パス,オプション...]</code></a> →</span></div>
 <footer>
 <p>出典: <a href="https://github.com/ukatech/ukadoc-spec">UKADOC project</a> 「<a href="https://ukatech.shillest.net/ukadoc-spec/">UKADOC</a>」(<a href="https://ukatech.shillest.net/ukadoc-spec/llms.txt">llms.txt</a> / 各ページの Markdown 原稿)。このリファレンスは原稿を再構成したもので、仕様の意味は原稿によります。ライセンスは <a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a> です。</p>
-<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-10</p>
+<p>原稿: <a href="https://ukatech.shillest.net/ukadoc-spec/">https://ukatech.shillest.net/ukadoc-spec/</a> ／ 生成日: 2026-12-18</p>
 </footer>
 </div>
 </body>
