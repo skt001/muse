@@ -7,7 +7,7 @@ description: UKADOC仕様（ファイル構成、設定ファイル、さくら�
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-このスキルは、UKADOC の Markdown 原稿の全 1941 項目（トップページ 1、ファイル構成 8、設定ファイル 568、さくらスクリプト 383、プロパティシステム 201、SHIORI Event 331、SHIORI Event（外部） 179、SHIORI Resource 162、PLUGIN Event 19、規格 80、HowTo 6、その他 2、移行メモ 1）を、項目ごとに「書式／引数・Reference／説明／使用例／関連項目」へ再構成して同梱したものです。仕様の意味は原稿によります。
+このスキルは、UKADOC の Markdown 原稿の全 1941 項目（トップページ 1、ファイル構成 8、設定ファイル 567、さくらスクリプト 382、プロパティシステム 200、SHIORI Event 335、SHIORI Event（外部） 179、SHIORI Resource 162、PLUGIN Event 19、規格 80、HowTo 6、その他 2、移行メモ 0）を、項目ごとに「書式／引数・Reference／説明／使用例／関連項目」へ再構成して同梱したものです。仕様の意味は原稿によります。
 
 ## いつ使うか
 
@@ -39,14 +39,14 @@ description: UKADOC仕様（ファイル構成、設定ファイル、さくら�
 - `reference/INDEX.md` — 全項目の索引（項目名・原稿パス・同梱ファイル）
 - `reference/top.md` — トップページ（1 項目）
 - `reference/manual.md` — ファイル構成（8 項目）
-- `reference/descript.md` — 設定ファイル（568 項目）
-- `reference/sakura-script.md` — さくらスクリプト（383 項目）
-- `reference/propertysystem.md` — プロパティシステム（201 項目）
-- `reference/shiori-event.md` — SHIORI Event（331 項目）
+- `reference/descript.md` — 設定ファイル（567 項目）
+- `reference/sakura-script.md` — さくらスクリプト（382 項目）
+- `reference/propertysystem.md` — プロパティシステム（200 項目）
+- `reference/shiori-event.md` — SHIORI Event（335 項目）
 - `reference/shiori-event-ex.md` — SHIORI Event（外部）（179 項目）
 - `reference/shiori-resource.md` — SHIORI Resource（162 項目）
 - `reference/plugin-event.md` — PLUGIN Event（19 項目）
 - `reference/spec.md` — 規格（80 項目）
 - `reference/dev.md` — HowTo（6 項目）
 - `reference/memo.md` — その他（2 項目）
-- `reference/migration.md` — 移行メモ（1 項目）
+- `reference/migration.md` — 移行メモ（0 項目）

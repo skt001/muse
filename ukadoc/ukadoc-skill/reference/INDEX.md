@@ -2,7 +2,7 @@
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-対象: UKADOC 原稿の全 1941 項目（トップページ・ファイル構成・設定ファイル・さくらスクリプト・プロパティシステム・SHIORI Event・SHIORI Event（外部）・SHIORI Resource・PLUGIN Event・規格・HowTo・その他・移行メモ）。生成日: 2026-12-10。
+対象: UKADOC 原稿の全 1941 項目（トップページ・ファイル構成・設定ファイル・さくらスクリプト・プロパティシステム・SHIORI Event・SHIORI Event（外部）・SHIORI Resource・PLUGIN Event・規格・HowTo・その他・移行メモ）。生成日: 2026-12-18。
 
 探し方: 項目名（例 `OnBoot`、`\![execute,filewatch]`）でこのファイル内を検索し、該当項目の「同梱ファイル」と見出しを確認してから、対応する分類ファイルの該当見出しを開いてください。ファイル名（スラッグ）ではなく本文の見出し（項目名）で検索してください。
 
@@ -21,7 +21,7 @@
 - `トランスレータ` — manual/translator.md — manual.md （見出し: `## トランスレータ`）
 - `バルーン` — manual/balloon.md — manual.md （見出し: `## バルーン`）
 
-## 設定ファイル (`descript/`) — 568 項目 — 同梱ファイル: `descript.md`
+## 設定ファイル (`descript/`) — 567 項目 — 同梱ファイル: `descript.md`
 
 - `descript.txt（Ghostの）` — descript/ghost/descript-txt/introduction_descript.txt.md — descript.md （見出し: `## descript.txt（Ghostの）`）
 - `charset,文字コード` — descript/ghost/descript-txt/charset.md — descript.md （見出し: `## charset,文字コード`）
@@ -540,7 +540,6 @@
 - `arrow.filename,ファイル名` — descript/balloon/balloonsoption/arrow.filename.md — descript.md （見出し: `## arrow.filename,ファイル名`）
 - `sstpmarker.filename,ファイル名` — descript/balloon/balloonsoption/sstpmarker.filename.md — descript.md （見出し: `## sstpmarker.filename,ファイル名`）
 - `marker.filename,ファイル名` — descript/balloon/balloonsoption/marker.filename.md — descript.md （見出し: `## marker.filename,ファイル名`）
-- `onlinemarker.filename,ファイル名` — descript/balloon/balloonsoption/onlinemarker.filename.md — descript.md （見出し: `## onlinemarker.filename,ファイル名`）
 - `clickwaitmarker.filename,ファイル名` — descript/balloon/balloonsoption/clickwaitmarker.filename.md — descript.md （見出し: `## clickwaitmarker.filename,ファイル名`）
 - `recommended.ghost,ゴースト名` — descript/balloon/recommended-ghost/recommended.ghost.md — descript.md （見出し: `## recommended.ghost,ゴースト名`）
 - `recommended.ghost.path,パス` — descript/balloon/recommended-ghost/recommended.ghost.path.md — descript.md （見出し: `## recommended.ghost.path,パス`）
@@ -592,7 +591,7 @@
 - `補足` — descript/install/updates_def-txt/note-1.md — descript.md （見出し: `## 補足`）
 - `相対パス,ignore` — descript/install/updates_def-txt/entry.md — descript.md （見出し: `## 相対パス,ignore`）
 
-## さくらスクリプト (`list/sakura-script/`) — 383 項目 — 同梱ファイル: `sakura-script.md`
+## さくらスクリプト (`list/sakura-script/`) — 382 項目 — 同梱ファイル: `sakura-script.md`
 
 - `さくらスクリプトのエスケープ` — list/sakura-script/notes_escape.md — sakura-script.md （見出し: `## さくらスクリプトのエスケープ`）
 - `さくらスクリプトの寿命` — list/sakura-script/notes_lifespan.md — sakura-script.md （見出し: `## さくらスクリプトの寿命`）
@@ -665,7 +664,6 @@
 - `\![set,balloonnum,ファイル名,現在の数,最大数]` — list/sakura-script/balloon-text/bang-set-balloonnum.md — sakura-script.md （見出し: `## \![set,balloonnum,ファイル名,現在の数,最大数]`）
 - `\![set,balloontimeout,時間]` — list/sakura-script/balloon-text/bang-set-balloontimeout.md — sakura-script.md （見出し: `## \![set,balloontimeout,時間]`）
 - `\![set,balloonwait,倍率]` — list/sakura-script/balloon-text/bang-set-balloonwait.md — sakura-script.md （見出し: `## \![set,balloonwait,倍率]`）
-- `\![set,serikotalk,true/false]` — list/sakura-script/balloon-text/bang-set-serikotalk-true-false.md — sakura-script.md （見出し: `## \![set,serikotalk,true/false]`）
 - `\![*]` — list/sakura-script/balloon-text/bang-star.md — sakura-script.md （見出し: `## \![*]`）
 - `\![enter,onlinemode]` — list/sakura-script/balloon-text/bang-enter-onlinemode.md — sakura-script.md （見出し: `## \![enter,onlinemode]`）
 - `\![leave,onlinemode]` — list/sakura-script/balloon-text/bang-leave-onlinemode.md — sakura-script.md （見出し: `## \![leave,onlinemode]`）
@@ -978,7 +976,7 @@
 - `\![move]、\![moveasync]について` — list/sakura-script/surface/bang-moveasync.note.md — sakura-script.md （見出し: `## \![move]、\![moveasync]について`）
 - `\![set,alignmenttodesktop,osuwari]について` — list/sakura-script/surface/bang-set-alignmenttodesktop.note.md — sakura-script.md （見出し: `## \![set,alignmenttodesktop,osuwari]について`）
 
-## プロパティシステム (`list/propertysystem/`) — 201 項目 — 同梱ファイル: `propertysystem.md`
+## プロパティシステム (`list/propertysystem/`) — 200 項目 — 同梱ファイル: `propertysystem.md`
 
 - `プロパティシステム` — list/propertysystem/property-system/introduction_propertysystem.md — propertysystem.md （見出し: `## プロパティシステム`）
 - `system.year` — list/propertysystem/property-system/system.year.md — propertysystem.md （見出し: `## system.year`）
@@ -1005,7 +1003,6 @@
 - `system.theme.app.mode` — list/propertysystem/property-system/system.theme.app.mode.md — propertysystem.md （見出し: `## system.theme.app.mode`）
 - `system.theme.os.mode` — list/propertysystem/property-system/system.theme.os.mode.md — propertysystem.md （見出し: `## system.theme.os.mode`）
 - `system.dnd.mode` — list/propertysystem/property-system/system.dnd.mode.md — propertysystem.md （見出し: `## system.dnd.mode`）
-- `baseware.version` — list/propertysystem/property-system/baseware.version.md — propertysystem.md （見出し: `## baseware.version`）
 - `baseware.name` — list/propertysystem/property-system/baseware.name.md — propertysystem.md （見出し: `## baseware.name`）
 - `baseware.windowmode` — list/propertysystem/property-system/baseware.windowmode.md — propertysystem.md （見出し: `## baseware.windowmode`）
 - `ghostlist.count` — list/propertysystem/property-system/ghostlist.count.md — propertysystem.md （見出し: `## ghostlist.count`）
@@ -1182,7 +1179,7 @@
 - `サウンドプロパティの書き込みについて \[2.8.72\]` — list/propertysystem/property-system/sound-property/sound.pause.note.md — propertysystem.md （見出し: `## サウンドプロパティの書き込みについて \[2.8.72\]`）
 - `system.disk.index(ID).(キー)` — list/propertysystem/property-system/system.disk.index.md — propertysystem.md （見出し: `## system.disk.index(ID).(キー)`）
 
-## SHIORI Event (`list/shiori-event/`) — 331 項目 — 同梱ファイル: `shiori-event.md`
+## SHIORI Event (`list/shiori-event/`) — 335 項目 — 同梱ファイル: `shiori-event.md`
 
 - `このページの書式について` — list/shiori-event/caption_format.md — shiori-event.md （見出し: `## このページの書式について`）
 - `OnFirstBoot` — list/shiori-event/boot-close-change/OnFirstBoot.md — shiori-event.md （見出し: `## OnFirstBoot`）
@@ -1380,13 +1377,16 @@
 - `OnExecuteHTTPProgress` — list/shiori-event/other-communication/OnExecuteHTTPProgress.md — shiori-event.md （見出し: `## OnExecuteHTTPProgress`）
 - `OnExecuteHTTPStreaming` — list/shiori-event/other-communication/OnExecuteHTTPStreaming.md — shiori-event.md （見出し: `## OnExecuteHTTPStreaming`）
 - `OnExecuteHTTPSSLInfo` — list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md — shiori-event.md （見出し: `## OnExecuteHTTPSSLInfo`）
+- `OnExecuteHTTPInfo` — list/shiori-event/other-communication/OnExecuteHTTPInfo.md — shiori-event.md （見出し: `## OnExecuteHTTPInfo`）
 - `OnExecuteICalComplete` — list/shiori-event/other-communication/OnExecuteICalComplete.md — shiori-event.md （見出し: `## OnExecuteICalComplete`）
 - `OnExecuteICalFailure` — list/shiori-event/other-communication/OnExecuteICalFailure.md — shiori-event.md （見出し: `## OnExecuteICalFailure`）
 - `OnExecuteICalProgress` — list/shiori-event/other-communication/OnExecuteICalProgress.md — shiori-event.md （見出し: `## OnExecuteICalProgress`）
 - `OnExecuteICal_SSLInfo` — list/shiori-event/other-communication/OnExecuteICal_SSLInfo.md — shiori-event.md （見出し: `## OnExecuteICal_SSLInfo`）
+- `OnExecuteICal_Info` — list/shiori-event/other-communication/OnExecuteICal_Info.md — shiori-event.md （見出し: `## OnExecuteICal_Info`）
 - `OnExecuteRSSComplete` — list/shiori-event/other-communication/OnExecuteRSSComplete.md — shiori-event.md （見出し: `## OnExecuteRSSComplete`）
 - `OnExecuteRSSFailure` — list/shiori-event/other-communication/OnExecuteRSSFailure.md — shiori-event.md （見出し: `## OnExecuteRSSFailure`）
 - `OnExecuteRSS_SSLInfo` — list/shiori-event/other-communication/OnExecuteRSS_SSLInfo.md — shiori-event.md （見出し: `## OnExecuteRSS_SSLInfo`）
+- `OnExecuteRSS_Info` — list/shiori-event/other-communication/OnExecuteRSS_Info.md — shiori-event.md （見出し: `## OnExecuteRSS_Info`）
 - `OnExecuteScheduleComplete` — list/shiori-event/other-communication/OnExecuteScheduleComplete.md — shiori-event.md （見出し: `## OnExecuteScheduleComplete`）
 - `OnExecuteScheduleFailure` — list/shiori-event/other-communication/OnExecuteScheduleFailure.md — shiori-event.md （見出し: `## OnExecuteScheduleFailure`）
 - `OnExecuteScheduleGetComplete` — list/shiori-event/other-communication/OnExecuteScheduleGetComplete.md — shiori-event.md （見出し: `## OnExecuteScheduleGetComplete`）
@@ -1398,6 +1398,7 @@
 - `OnExecuteWebSocketClose` — list/shiori-event/other-communication/OnExecuteWebSocketClose.md — shiori-event.md （見出し: `## OnExecuteWebSocketClose`）
 - `OnExecuteWebSocketFailure` — list/shiori-event/other-communication/OnExecuteWebSocketFailure.md — shiori-event.md （見出し: `## OnExecuteWebSocketFailure`）
 - `OnExecuteWebSocket_SSLInfo` — list/shiori-event/other-communication/OnExecuteWebSocket_SSLInfo.md — shiori-event.md （見出し: `## OnExecuteWebSocket_SSLInfo`）
+- `OnExecuteWebSocket_Info` — list/shiori-event/other-communication/OnExecuteWebSocket_Info.md — shiori-event.md （見出し: `## OnExecuteWebSocket_Info`）
 - `OnPingComplete` — list/shiori-event/other-communication/OnPingComplete.md — shiori-event.md （見出し: `## OnPingComplete`）
 - `OnPingProgress` — list/shiori-event/other-communication/OnPingProgress.md — shiori-event.md （見出し: `## OnPingProgress`）
 - `OnNSLookupComplete` — list/shiori-event/other-communication/OnNSLookupComplete.md — shiori-event.md （見出し: `## OnNSLookupComplete`）
@@ -1982,7 +1983,6 @@
 - `補足: SHIORI Eventとは` — memo/shiori-event.md — memo.md （見出し: `## 補足: SHIORI Eventとは`）
 - `メモ` — memo/memo.md — memo.md （見出し: `## メモ`）
 
-## 移行メモ (`migration/`) — 1 項目 — 同梱ファイル: `migration.md`
+## 移行メモ (`migration/`) — 0 項目 — 同梱ファイル: `migration.md`
 
-- `HTML 版からの移行メモ` — migration/README.md — migration.md （見出し: `## HTML 版からの移行メモ`）
 

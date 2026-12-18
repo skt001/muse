@@ -2,7 +2,7 @@
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-原稿範囲: `descript/`（568 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
+原稿範囲: `descript/`（567 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
 
 ## descript.txt（Ghostの）
 
@@ -19026,40 +19026,6 @@ SSTPマーカーの画像ファイル名を指定する。拡張子は不要。
 ### 説明
 
 `\![*]`タグで表示する画像ファイル名を指定する。拡張子は不要。
-
-### 使用例
-
-原稿に記述例はありません。
-
-### 関連項目
-
-- 目次: descript/balloon/balloonsoption/index.md
-
----
-
-## onlinemarker.filename,ファイル名
-
-<!-- source: descript/balloon/balloonsoption/onlinemarker.filename.md -->
-**カテゴリ:** balloons\*s.txt/balloonk\*s.txt/balloonc\*s.txt(個別指定)
-
-**分類:** 設定ファイル
-
-**既定値:** online / 個別 : onlines,onlinek,onlinep\*def
-
-**対応:** SSP 2.5.51
-
-### 書式
-
-`onlinemarker.filename,ファイル名`
-
-### 引数・Reference
-
-原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。
-
-### 説明
-
-オンライン表示の画像ファイル名を指定する。拡張子は不要。<br />
-例えばonlineと設定すると、online0・online1・online2…の順に画像を読み込み、オンライン中にアニメーション表示する。
 
 ### 使用例
 
