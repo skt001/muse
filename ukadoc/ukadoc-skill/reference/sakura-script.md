@@ -2,7 +2,7 @@
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-原稿範囲: `list/sakura-script/`（383 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
+原稿範囲: `list/sakura-script/`（382 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
 
 ## さくらスクリプトのエスケープ
 
@@ -2915,45 +2915,6 @@ SSTP受信時に表示するマーカー文字列を表示する。<br />
 指定が0：常時即時表示
 
 スクリプト実行終了後に100%指定相当にリセットされる。
-
-### 使用例
-
-原稿に記述例はありません。
-
-### 関連項目
-
-- 目次: list/sakura-script/balloon-text/index.md
-
----
-
-## \![set,serikotalk,true/false]
-
-<!-- source: list/sakura-script/balloon-text/bang-set-serikotalk-true-false.md -->
-**カテゴリ:** バルーン、テキストコマンド
-
-**分類:** さくらスクリプト
-
-**対応:** SSP 2.6.87
-
-### 書式
-
-`\![set,serikotalk,true/false]`
-
-### 引数・Reference
-
-書式に現れる要素（原稿の書式表記の順序どおり）:
-
-- `set`
-- `serikotalk`
-- `true/false`
-
-各要素の意味は「説明」を参照してください。
-
-### 説明
-
-SERIKOの口パクアニメーション(talk指定)を一時的に無効・有効にする
-
-スクリプト実行終了後にtrueにリセットされる。
 
 ### 使用例
 
@@ -13111,7 +13072,7 @@ SSTPマーカーとballoonnumを除いて、\0のバルーンをdumpフォルダ
 - --data=文字列……ICMP Echoのデータフィールドに埋め込む文字列(UTF-8に変換される)
 - --event=イベントまたは識別子……Onではじまる文字列を指定すると(後述のイベントの替わりに)そのイベントが起きる
 
-動作中・動作後のイベントに関する仕様は[OnPingProgress](../../shiori-event/other-communication/OnPingProgress.md)・[OnPingComplete](../../shiori-event/other-communication/OnPingProgress.md)を参照。
+動作中・動作後のイベントに関する仕様は[OnPingProgress](../../shiori-event/other-communication/OnPingProgress.md)・[OnPingComplete](../../shiori-event/other-communication/OnPingComplete.md)を参照。
 
 ### 使用例
 
@@ -13122,6 +13083,7 @@ SSTPマーカーとballoonnumを除いて、\0のバルーンをdumpフォルダ
 ### 関連項目
 
 - [list/shiori-event/other-communication/OnPingProgress.md](list/shiori-event/other-communication/OnPingProgress.md)
+- [list/shiori-event/other-communication/OnPingComplete.md](list/shiori-event/other-communication/OnPingComplete.md)
 
 - 目次: list/sakura-script/misc/index.md
 
@@ -13159,6 +13121,13 @@ SSTPマーカーとballoonnumを除いて、\0のバルーンをdumpフォルダ
 
 - --host=ホスト名またはIP
 - --event=イベントまたは識別子……Onではじまる文字列を指定すると(後述のイベントの替わりに)そのイベントが起きる
+- --type=レコードの型 \[2.9.48\]……DNSに問い合わせて、指定した型のレコードを調べる。指定できるのは`A`・`AAAA`・`NS`・`CNAME`・`SOA`・`PTR`・`MX`・`TXT`・`SRV`・`SVCB`・`HTTPS`・`CAA`で、大文字小文字は区別しない。番号(`65`や`TYPE65`)でもよい。それ以外の型(`TLSA`や`DNSKEY`など)は失敗する。省略したときは、IPを指定すれば`PTR`(逆引き)、ホスト名を指定すれば`A`になる。
+- --server=DNSサーバー \[2.9.48\]……問い合わせるDNSサーバー。IPv4のアドレスかホスト名で、IPv6のサーバーは指定できない。省略するとWindowsに設定されたサーバーに問い合わせる。
+- --tcp \[2.9.48\]……TCPだけで問い合わせる。値はない。
+- --norecurse \[2.9.48\]……再帰的な問い合わせを求めない。値はない。結果はサーバーによって変わる。
+
+--type・--server・--tcp・--norecurseのどれかを指定したときだけ、DNSに直接問い合わせる。どれも指定しなければ、これまでどおりWindowsの名前解決(hostsファイルなども使う)で、IPかホスト名を1つだけ調べる。<br />
+DNSに直接問い合わせたときは、見つかったレコードがすべて通知される。書き方はdigコマンドに近いが、名前の末尾のドットは付かない(例: MXは`10 mx.example.com`、CAAは`0 issue "example.net"`、HTTPSは`1 . alpn="h3,h2"`)。応答しないサーバーに問い合わせると、失敗の通知まで10秒ほどかかる。
 
 動作中・動作後のイベントに関する仕様は[OnNSLookupComplete](../../shiori-event/other-communication/OnNSLookupComplete.md)・[OnNSLookupFailure](../../shiori-event/other-communication/OnNSLookupFailure.md)を参照。
 
@@ -13166,6 +13135,10 @@ SSTPマーカーとballoonnumを除いて、\0のバルーンをdumpフォルダ
 
 ```sakurascript
 \![execute,nslookup,--host=ssp.shillest.net,--event=nslookupテスト]ばぐとら研究所のホスト名指定でIPを調べる。調べた内容は成功時に通知されるOnNSLookupCompleteのReference3に入っている。
+```
+
+```sakurascript
+\![execute,nslookup,--host=gmail.com,--type=MX]gmail.comのMXレコードを調べる。Reference3に最初の1つ、Reference4以降にすべてのレコードが入る。
 ```
 
 ### 関連項目
@@ -15513,7 +15486,20 @@ OSの連続起動時間。
   \[2.8.92\] rss-get/rss-postでは返す項目の更新日時の下限（その日の0時から）。省略時は下限なし。
 - **--header=SomeHeader: リクエストヘッダの中身 \[2.6.40\]**: 任意の名前のリクエストヘッダを設定する。名前と中身を区切るコロンは必須。<br />
   SSPが用意したヘッダ情報を上書きするため、指定に矛盾がないよう利用時に注意すること。
+- **--http3 \[2.9.47\]**: HTTP/3(QUIC)で接続する。値はなく、既定ではHTTP/3は使わない(HTTP/1.1か、サーバーが選べばHTTP/2になる)。互換のための明示指定であり、ゴーストの更新のような、あまり頻繁でない通信に向く。QUICで接続するのは、DNSのHTTPSレコード(RFC 9460)のalpnにh3があるホストだけである(Windows 11以降)。レコードがない・h3の告知がない・問い合わせに失敗した・IPアドレスで指定した・Windows 10以前のときは、QUICを試さずにHTTP/2かHTTP/1.1で通信する。QUICで接続できなかったときも、リクエストを送る前ならHTTP/2かHTTP/1.1で続ける。<br />
+- **--http3-only \[2.9.47\]**: DNSのHTTPSレコードを確認せず、HTTP/3(QUIC)だけで接続する。値はない。HTTPSレコードを持たないサーバーや、IPアドレスで指定したサーバー、Windows 10でもHTTP/3を使える。QUICで接続できなかったときは、HTTP/2やHTTP/1.1へは切り替えず失敗する。プロキシを使う設定、`http://`、WebSocketのようにQUICにできない接続も失敗する。`--http3`と併記したときは、こちらが優先される。<br />
+  UDPが通らない・QUICの握手が成立しないなどでQUICの接続を張れなかったときは、リクエストを送る前に限り、TCP(HTTP/2かHTTP/1.1)で取得を続ける。そのサーバー(ホストとポート)には、以後SSPを終了するまでHTTP/3を試さない。リクエストを送ったあとの失敗では切り替えず、通常の再試行になる。<br />
+  SOCKSやプロキシの設定中、WebSocket、http(TLSなし)では無視され、HTTP/3は使われない。QUICのためUDPを使うので、ファイアウォールでUDPを遮断していると、最初の接続に数秒の待ちが入ってからTCPに切り替わる。
+- **--info \[2.9.47\]**: 取得ごとに、転送の情報(ステータスコード、リダイレクト、所要時間、受信サイズなど。cURLの`-w`の変数と同じ名前)を通知する。値はなく、HTTPは[OnExecuteHTTPInfo](../../shiori-event/other-communication/OnExecuteHTTPInfo.md)、RSSは[OnExecuteRSS_Info](../../shiori-event/other-communication/OnExecuteRSS_Info.md)、iCalは[OnExecuteICal_Info](../../shiori-event/other-communication/OnExecuteICal_Info.md)、WebSocketは[OnExecuteWebSocket_Info](../../shiori-event/other-communication/OnExecuteWebSocket_Info.md)で通知される。指定しなければ通知されない。<br />
+  成功と失敗のどちらでも通知され、SSLInfo系イベントの直後、CompleteやFailureの前に発生する。--async・--syncでOnから始まるIDを指定しても、イベント名は変わらない。
 - **--insecure \[2.7.34\]**: TLS証明書の検証をスキップする。
+- **--ipv4 \[2.9.51\]**: 名前解決で得たIPv4のアドレスだけで接続する(cURLの`-4`と同じ)。値はない。IPv4のアドレスが無いときは、IPv6へは切り替えず失敗する。SSPの設定(IPv4/IPv6の優先)より優先される。`--ipv6`と併記したときは、後に書いた方が効く。<br />
+  HTTP/3(`--http3`・`--http3-only`)の接続にも効く。プロキシを使う設定では、プロキシへの接続に効く(HTTPプロキシでは、接続先の名前はプロキシが解決する)。どちらで接続したかは、[OnExecuteHTTPInfo](../../shiori-event/other-communication/OnExecuteHTTPInfo.md)の`remote_ip`で分かる(`--info`を付けたとき)。
+- **--ipv6 \[2.9.51\]**: 名前解決で得たIPv6のアドレスだけで接続する(cURLの`-6`と同じ)。値はない。IPv6のアドレスが無いときは、IPv4へは切り替えず失敗する。ほかは`--ipv4`と同じ。
+- **--keep-error-body \[2.9.47\]**: エラー応答(4xxや5xxなど、ステータスが200・202・203以外の応答)の本文も、正常時と同じ経路で取り込む。--fileを指定していればそのファイルへ、--nofileを指定していればメモリへ(Reference3)入る。--sync・--asyncのどちらでも同じである。<br />
+  指定しなければ、エラー応答の本文は保存せずに読み捨てる。\[2.9.47\] より、--asyncでも保存しなくなった(それ以前の--asyncは、常にエラー応答の本文を保存していた)。エラー応答の本文を使っているゴーストは、このオプションを付けること。<br />
+  --fileと一緒に指定すると、エラー応答の本文が、そのファイルの以前の内容を置き換える。本文だけを見たいときは--nofileを使うとよい。<br />
+  転送(3xx)、認証(401)、本文のない応答(HEAD、204、304)の扱いは変わらない。[OnExecuteHTTPFailure](../../shiori-event/other-communication/OnExecuteHTTPFailure.md)のReference4(ステータス番号)とReference6(応答ヘッダ)は、指定の有無にかかわらず入る。WebSocketには適用されない。
 - **--limit=件数 \[2.8.90\]**: ical-get/ical-post・rss-get/rss-post \[2.8.92\] 限定。[※iCal絞り込みオプション](bang-execute-ical-post-URL.note.md)・[※RSS絞り込みオプション](bang-execute-rss-post-URL.note.md)を参照。<br />
   返すイベントの最大件数。省略時は200件、0を指定すると無制限。<br />
   --limitだけを書いた場合は、開始日を当日とする期間モードになる。--from・--to・--expand・--limitをどれも書かなかった場合は件数の上限も無い（全件返す）。<br />
@@ -15556,7 +15542,7 @@ OSの連続起動時間。
 - **--to=yyyymmdd \[2.8.90\]**: ical-get/ical-post・rss-get/rss-post \[2.8.92\] 限定。[※iCal絞り込みオプション](bang-execute-ical-post-URL.note.md)・[※RSS絞り込みオプション](bang-execute-rss-post-URL.note.md)を参照。<br />
   返すイベントの期間の終了日（この日を含む）。<br />
   \[2.8.92\] rss-get/rss-postでは返す項目の更新日時の上限（その日の終わりまで）。省略時は上限なし。
-- **--m_websocketProtocol=Sec-Websocket-Protocol \[2.8.08\]**: WebSocket接続の際に使用する、Sec-Websocket-Protocolヘッダを指定する。指定しなければこのヘッダ自体が送られれない。
+- **--websocket-protocol=Sec-Websocket-Protocol \[2.8.08\]**: WebSocket接続の際に使用する、Sec-Websocket-Protocolヘッダを指定する。指定しなければこのヘッダ自体が送られない。
 
 ### 使用例
 
@@ -15581,6 +15567,10 @@ OSの連続起動時間。
 - [list/shiori-event/other-communication/OnExecuteWebSocket_SSLInfo.md](list/shiori-event/other-communication/OnExecuteWebSocket_SSLInfo.md)
 - [list/sakura-script/misc/bang-execute-ical-post-URL.note.md](list/sakura-script/misc/bang-execute-ical-post-URL.note.md)
 - [list/sakura-script/misc/bang-execute-rss-post-URL.note.md](list/sakura-script/misc/bang-execute-rss-post-URL.note.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPInfo.md](list/shiori-event/other-communication/OnExecuteHTTPInfo.md)
+- [list/shiori-event/other-communication/OnExecuteRSS_Info.md](list/shiori-event/other-communication/OnExecuteRSS_Info.md)
+- [list/shiori-event/other-communication/OnExecuteICal_Info.md](list/shiori-event/other-communication/OnExecuteICal_Info.md)
+- [list/shiori-event/other-communication/OnExecuteWebSocket_Info.md](list/shiori-event/other-communication/OnExecuteWebSocket_Info.md)
 - [list/shiori-event/other-communication/OnExecuteHTTPProgress.md](list/shiori-event/other-communication/OnExecuteHTTPProgress.md)
 - [list/shiori-event/other-communication/OnExecuteICalProgress.md](list/shiori-event/other-communication/OnExecuteICalProgress.md)
 - [list/shiori-event/other-communication/OnExecuteHTTPStreaming.md](list/shiori-event/other-communication/OnExecuteHTTPStreaming.md)

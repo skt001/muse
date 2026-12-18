@@ -2,7 +2,7 @@
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-原稿範囲: `list/shiori-event/`（331 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
+原稿範囲: `list/shiori-event/`（335 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
 
 ## このページの書式について
 
@@ -6751,11 +6751,11 @@ SSTPがブレイクされた際に発生。
 
 ### 引数・Reference
 
-- **Reference0**: post/get/head/put/delete のいずれか
+- **Reference0**: post/get/head/put/delete/patch/options のいずれか
 - **Reference1**: --sync・--asyncオプションで指定した文字列。
 - **Reference2**: 対象のURL。
 - **Reference3**: --nofileオプションがある場合、取得したデータの中身。ただし改行コードはバイト値1に置き換えられている。<br /> そうでない場合は取得したファイルのフルパス。
-- **Reference4**: 取得結果コード。(timeout|fileio|200|204|403|404)等。[\[失敗理由\]](../network-update/caption_updateresultfailure.md)も参照。
+- **Reference4**: 取得結果コード。正常に取得できたときは200が入る。失敗したときは[OnExecuteHTTPFailure](OnExecuteHTTPFailure.md)が発生し、そちらのReference4に失敗の理由かステータス番号が入る。[\[失敗理由\]](../network-update/caption_updateresultfailure.md)も参照。
 - **Reference5**: Cookieの文字列。
 - **Reference6**: 受け取ったすべてのレスポンスヘッダ。改行の代わりにバイト値1で区切られている。 \[2.6.40\]
 
@@ -6769,6 +6769,7 @@ execute-httpで正常に取得完了した際に発生。
 
 ### 関連項目
 
+- [list/shiori-event/other-communication/OnExecuteHTTPFailure.md](list/shiori-event/other-communication/OnExecuteHTTPFailure.md)
 - [list/shiori-event/network-update/caption_updateresultfailure.md](list/shiori-event/network-update/caption_updateresultfailure.md)
 
 - 目次: list/shiori-event/other-communication/index.md
@@ -6790,11 +6791,14 @@ execute-httpで正常に取得完了した際に発生。
 
 ### 引数・Reference
 
-原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。
+- **Reference3**: --nofileオプションがある場合は取得したデータの中身、そうでない場合は保存先のファイルのフルパス。エラー応答(4xxや5xxなど)の本文が入るのは`--keep-error-body`を付けたときだけで、付けなければ--nofileのときは空になり、--fileのときのファイルの中身は変わらない。\[2.9.47\]
+- **Reference4**: 失敗の理由か、HTTPのステータス番号(404、500など)。理由には timeout、fileio、readonly、artificial(中断)、parse、virusdetect、toomanyredirect、downloading、paramerror、error がある。[\[失敗理由\]](../network-update/caption_updateresultfailure.md)も参照。
+- **Reference6**: 応答を受け取れたときの応答ヘッダ。--keep-error-bodyの指定の有無にかかわらず入る。
 
 ### 説明
 
-execute-httpで取得エラーした際に発生。ReferenceはCompleteと同じ。
+execute-httpで取得エラーした際に発生。ReferenceはCompleteと同じ。ただし次の点が異なる。
+
 
 \[2.8.90\] 同じURLの取得がすでに進行中の場合、後から出したリクエストは実行されずこのイベント(Reference4=downloading)が発生する。それ以前はタグが黙って無視されていた。
 
@@ -6803,6 +6807,8 @@ execute-httpで取得エラーした際に発生。ReferenceはCompleteと同じ
 原稿に記述例はありません。
 
 ### 関連項目
+
+- [list/shiori-event/network-update/caption_updateresultfailure.md](list/shiori-event/network-update/caption_updateresultfailure.md)
 
 - 目次: list/shiori-event/other-communication/index.md
 
@@ -6887,14 +6893,24 @@ execute-httpで--streamingを指定した際に発生。Reference4以外はCompl
 
 - **Reference0**: async ID (無ければからっぽ)
 - **Reference1**: 取得URL
-- **Reference2**: httpレスポンスコード (エラーでも通知される)
-- **Reference3**: 通信バージョン 今時はだいたい "TLSv1/SSLv3" (SSP内部でSSLv2は蹴るので実はこれだけしか来ない)
-- **Reference4**: 暗号化方法<br /> 例：AES256-SHA
+- **Reference2**: httpレスポンスコード (エラーでも通知される)。証明書の検証に失敗してTLSの接続が成立しなかったとき(\[2.9.47\])は、レスポンスが無いので`sslverify`が入る。理由は[OnExecuteHTTPInfo](OnExecuteHTTPInfo.md)の`errormsg`に入る(`--info`を付けたとき)
+- **Reference3**: 通信バージョン。使われた暗号スイートが使えるTLSの最低のバージョンで、"TLSv1.2"や"TLSv1.3"などが入る。交渉された実際のバージョンではない(交渉されたバージョンは[OnExecuteHTTPInfo](OnExecuteHTTPInfo.md)の`ssl_version`で分かる)。
+- **Reference4**: 暗号化方法<br /> 例：TLS_AES_256_GCM_SHA384、ECDHE-ECDSA-AES256-GCM-SHA384
 - **Reference5**: 発行先 名前を確認したい場合は、/O=の後に続く文字列を抜き出すと良い<br /> プログラマさん向け：OpenSSLのX509_NAME_onelineに通した結果が入る<br /> 例：/1.3.6.1.4.1.311.60.2.1.3=US/1.3.6.1.4.1.311.60.2.1.2=Delaware/businessCategory=Private Organization/serialNumber=4337446/C=US/postalCode=94107/ST=California/L=San Francisco/street=795 Folsom St, Suite 600/O=Twitter, Inc./OU=Twitter Operations/CN=twitter.com
 - **Reference6**: 有効期限開始日時 年,月,日,時,分,秒<br /> 例：2011,7,7,9,0,0
 - **Reference7**: 有効期限終了日時 年,月,日,時,分,秒<br /> 例：2012,7,28,8,59,59
 - **Reference8**: 発行者 名前を確認したい場合は、/O=の後に続く文字列を抜き出すと良い<br /> プログラマさん向け：OpenSSLのX509_NAME_onelineに通した結果が入る<br /> 例：/C=US/O=VeriSign, Inc./OU=VeriSign Trust Network/OU=Terms of use at https://www.verisign.com/rpa (c)06/CN=VeriSign Class 3 Extended Validation SSL CA
 - **Reference9 (2.4.51～)**: 証明書チェーン CommonName(CN)をカンマ区切りで順番に列挙
+- **Reference10 (2.9.50～)**: 証明書のシリアル番号。大文字の16進数で、区切りは入らない<br /> 例：FB3A17E4DCC74B6810C9B065269B22B4
+- **Reference11 (2.9.50～)**: 証明書(DER)のSHA-256フィンガープリント。大文字の16進数64桁
+- **Reference12 (2.9.50～)**: 証明書(DER)のSHA-1フィンガープリント。大文字の16進数40桁
+- **Reference13 (2.9.50～)**: 証明書のSCT(Signed Certificate Timestamp。証明書がCTログに登録された証拠)の一覧。1件は「ログID\[バイト値1\]タイムスタンプ\[バイト値1\]出どころ」で、件と件の間はバイト値2で区切る。SCTが無いとき(自己署名の証明書など)はからっぽ。 - ログID: CTログの識別子(32バイト)をBase64にしたもの。CTログの一覧(log_list.json)のlog_idと同じ形 - タイムスタンプ: CTログが受け付けた日時。UTCの1970年1月1日0時からのミリ秒 - 出どころ: embedded(証明書に埋め込まれていた)、ocsp(OCSPステープリングの応答に入っていた)。ほかの値が増えることがある
+- **Reference14 (2.9.51～)**: Windowsで確かめた証明書の失効状態。チェーンの証明書(ルートを除く)について、WindowsがCRLやOCSPを取りにいって確かめた結果が入る。確かめていないとき(Windows 7以前、`--insecure`で初めて接続したときなど)はからっぽ。確かめた結果は証明書ごとに1時間覚えているので、セッションを再開した接続や、`--insecure`を付けた接続でも、その間に確かめた結果が入る。 - good: 失効していない - revoked: 失効している - distrusted: Windowsの「信頼されていない証明書」に入っているなど、明示的に信頼されていない - unknown: オフラインやタイムアウトで、失効状態を確かめられなかった
+- **Reference15 (2.9.51～)**: OCSPステープリング(サーバーがTLSの握手で一緒に送ってくる、失効状態の証明)の中身。サーバーが送ってこなかったとき(送らないサーバーが多い)と、`--insecure`を付けたときはからっぽ。 - good: 失効していない - revoked: 失効している - unknown: 応答者(OCSPレスポンダー)がこの証明書を知らない - invalid: 応答が使えない(署名を確かめられない、この証明書についての応答が無い、有効期間の外など)
+- **Reference16 (2.9.51～)**: Reference15がrevokedのときの失効日時 年,月,日,時,分,秒。ほかはからっぽ
+- **Reference17 (2.9.51～)**: Reference15がrevokedのときの失効の理由。keyCompromise(秘密鍵の漏洩)、superseded(置き換え)、cessationOfOperation(運用の終了)など、RFC 5280のCRLReasonの名前が入る。応答に理由が無いとき、ほかはからっぽ
+- **Reference18 (2.9.51～)**: OCSPステープリングの応答の作成日時(thisUpdate) 年,月,日,時,分,秒。Reference15がからっぽのときはからっぽ
+- **Reference19 (2.9.51～)**: OCSPステープリングの応答の有効期限(nextUpdate) 年,月,日,時,分,秒。応答に無いとき、Reference15がからっぽのときはからっぽ
 
 ### 説明
 
@@ -6902,11 +6918,107 @@ execute-httpで--streamingを指定した際に発生。Reference4以外はCompl
 
 --async・--syncでOnから始まるIDを指定した場合でも、イベント名は置き換わらず常に本イベントで通知される。どのリクエストのものかはReference0で判別すること。
 
+\[2.9.47\] 最後に接続した相手のTLSの情報を通知する。リダイレクトでTLSでない接続に替わったときは通知されない。それ以前は、取得を終えて接続を閉じたあとに通知の準備をしていたため、https接続でも通知されなかった。証明書の検証に失敗した接続でも、相手の証明書の情報(Reference3以降。取れたもの)が通知される。このときのReference2は`sslverify`で、続けて[OnExecuteHTTPFailure](OnExecuteHTTPFailure.md)が通知される。
+
+
+  例：ABpdGhwtk3W2SFV4+C9xoa5u7zl9KXyK4xV7yt7hoB4=\[バイト値1\]1796031425359\[バイト値1\]embedded\[バイト値2\]jspHC6zeavOiBrCkeoS3Rv4fxr+VPiXmm07kAkjzxug=\[バイト値1\]1796031425924\[バイト値1\]embedded
+
+Reference10～13は、証明書をCT(Certificate Transparency)ログと突き合わせるためのもの。CTログには、最終的な証明書ではなく事前証明書(precertificate)だけが登録されていることが多い。このため、Reference11やReference12のフィンガープリントで探して見つからないときは、Reference10のシリアル番号とReference8の発行者で探すとよい。
+
+
+失効している証明書のサイトは、証明書の検証に失敗するので接続できない。このとき、Reference2は`sslverify`で、Reference14かReference15にrevokedが入る。Reference14とReference15がどちらもからっぽのときは、失効していないことではなく、確かめられなかったことを表す。
+
 ### 使用例
 
 原稿に記述例はありません。
 
 ### 関連項目
+
+- [list/shiori-event/other-communication/OnExecuteHTTPFailure.md](list/shiori-event/other-communication/OnExecuteHTTPFailure.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPInfo.md](list/shiori-event/other-communication/OnExecuteHTTPInfo.md)
+
+- 目次: list/shiori-event/other-communication/index.md
+
+---
+
+## OnExecuteHTTPInfo
+
+<!-- source: list/shiori-event/other-communication/OnExecuteHTTPInfo.md -->
+**カテゴリ:** その他通信イベント
+
+**分類:** SHIORI Event
+
+**対応:** SSP 2.9.47
+
+### 書式
+
+`OnExecuteHTTPInfo`
+
+### 引数・Reference
+
+- **Reference0**: async ID (無ければからっぽ)
+- **Reference1**: 取得URL
+- **Reference2～**: `キー`、バイト値1、`値`を並べた文字列を、1件ずつ1つのReferenceに入れる。
+
+### 説明
+
+`--info`オプションを付けた取得ごとに、結果の成否にかかわらず1回発生する。cURLの`-w`で使える変数(`%{time_total}`など)と同じ名前で、転送の情報を通知する。
+
+[OnExecuteHTTPSSLInfo](OnExecuteHTTPSSLInfo.md)が発生するときはその直後、[OnExecuteHTTPComplete](OnExecuteHTTPComplete.md)または[OnExecuteHTTPFailure](OnExecuteHTTPFailure.md)の前に通知される。同じURLの取得がすでに進行中でReference4が`downloading`になる失敗のように、取得を試みなかった場合は発生しない。
+
+--async・--syncでOnから始まるIDを指定した場合でも、イベント名は置き換わらず常に本イベントで通知される。どの取得のものかはReference0とReference1の組で判別すること。
+
+
+Reference2以降は次の決まりに従う。
+
+- キーは必ず一意で、同じキーが複数並ぶことはない。複数ある値は`名前_N`(Nは1から)とし、個数は別のキーで通知する。
+- 並びの順序は保証しない。ゴーストはキーで値を引くこと。知らないキーは無視すること。
+- 値が取れなかったキーと、その取得に当てはまらないキーは含まれない。
+- 値にバイト値1と改行は含まれない。
+
+## キー
+
+名前はcURLの`-w`の変数に合わせてある。cURLに無い`ssl_version`、`content_encoding`、`redirect_url_N`は、近い名前を付けた独自のキーである。
+
+- **response_code**: 最終応答のステータスコード(10進)。応答が無ければ含まれない。
+- **http_version**: `1.1`、`2`、`3`のいずれか。HTTP/2で通信したときは`2`、[--http3 / --http3-only](../../sakura-script/misc/bang-execute-http-options-URL.note.md)で指定してHTTP/3で通信したときは`3`になる。
+- **url_effective**: 最後に取得しようとしたURL。リダイレクトを追ったときは転送先のURLになる。ユーザー名とパスワードは含まれない。`--param`で付けたパラメータも含まれない。
+- **num_redirects**: 追った転送の回数。0のときも含まれる。接続に失敗した転送先も数える。
+- **redirect_url_N**: N番目の転送先URL(絶対URL)。Nは1から`num_redirects`まで。ユーザー名とパスワードは含まれない。
+- **content_type**: 応答の`Content-Type`ヘッダの値全体(パラメータつき)。
+- **content_encoding**: 実際に復号したcontent-coding(`gzip`、`br`など)。圧縮されていなければ含まれない。
+- **size_download**: 受信した本文のバイト数。圧縮されていたときは、復号前の転送量になる。本文を読まなかった応答(HEAD、204、304)では含まれない。
+- **speed_download**: `size_download`を`time_total`で割った、1秒あたりのバイト数(整数)。
+- **remote_ip**: 接続先のIPアドレス。HTTPプロキシやHTTPSプロキシを経由したときは、プロキシのアドレスになる。
+- **remote_port**: 接続先のポート番号。`remote_ip`と同じく、プロキシを経由したときはプロキシのポートになる。
+- **ssl_version**: 交渉されたTLSのバージョン(`TLSv1.3`など)。TLSでなければ含まれない。
+- **time_namelookup**: 取得を始めてから、名前解決が終わるまでの時間。
+- **time_connect**: 取得を始めてから、TCP接続が終わるまでの時間。
+- **time_appconnect**: 取得を始めてから、TLSハンドシェイクが終わるまでの時間。TLSでなければ含まれない。
+- **time_starttransfer**: 取得を始めてから、最終応答の最初の1バイトを受け取るまでの時間。
+- **time_total**: 取得を始めてから、終わるまでの時間。
+- **errormsg**: 失敗の補足(`connect() Failed.`など)。証明書の検証に失敗したときは、末尾に理由が付く(`TLS handshake failed. Retry limit reached. (certificate verify failed: self-signed certificate)`など。理由はOpenSSLの文言)。補足が無ければ含まれない。Failureイベントの`Reference4`のエラー名とは別のもので、文面は将来変わることがある。
+
+## 時間の表記
+
+`time_`で始まる値は秒を小数点以下3桁で書く(例:`0.164`)。意味はcURLの`%{time_total}`などと同じである。ミリ秒より細かい値は通知しない。
+
+各値は取得を始めてからの累計で、互いに重ならない区間の長さではない。足し算の結果が`time_total`と一致するとは限らない。
+
+- 「取得を始めた時点」は接続を始める直前である。
+- リダイレクトを追ったときの`time_namelookup`、`time_connect`、`time_appconnect`、`time_starttransfer`は、最後に接続して送った要求のぶんである。`time_total`は全体の時間である。
+- 接続を使い回したときなど、取得を始める前に済んでいた段階は0になる。
+
+### 使用例
+
+原稿に記述例はありません。
+
+### 関連項目
+
+- [list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md](list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPComplete.md](list/shiori-event/other-communication/OnExecuteHTTPComplete.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPFailure.md](list/shiori-event/other-communication/OnExecuteHTTPFailure.md)
+- [list/sakura-script/misc/bang-execute-http-options-URL.note.md](list/sakura-script/misc/bang-execute-http-options-URL.note.md)
 
 - 目次: list/shiori-event/other-communication/index.md
 
@@ -7051,6 +7163,44 @@ Reference0がカレンダー全体の情報、Reference1以降が予定1件ず�
 
 ---
 
+## OnExecuteICal_Info
+
+<!-- source: list/shiori-event/other-communication/OnExecuteICal_Info.md -->
+**カテゴリ:** その他通信イベント
+
+**分類:** SHIORI Event
+
+**対応:** SSP 2.9.47
+
+### 書式
+
+`OnExecuteICal_Info`
+
+### 引数・Reference
+
+- **Reference0～**: [OnExecuteHTTPInfoと同じ](OnExecuteHTTPInfo.md)
+
+### 説明
+
+`--info`オプションを付けた`ical-get`・`ical-post`の取得ごとに、結果の成否にかかわらず1回発生する。[OnExecuteICal_SSLInfo](OnExecuteICal_SSLInfo.md)が発生するときはその直後、iCalendarの解析と[OnExecuteICalComplete](OnExecuteICalComplete.md)または[OnExecuteICalFailure](OnExecuteICalFailure.md)の前に通知される。
+
+--async・--syncでOnから始まるIDを指定した場合でも、イベント名は置き換わらず常に本イベントで通知される。
+
+### 使用例
+
+原稿に記述例はありません。
+
+### 関連項目
+
+- [list/shiori-event/other-communication/OnExecuteICal_SSLInfo.md](list/shiori-event/other-communication/OnExecuteICal_SSLInfo.md)
+- [list/shiori-event/other-communication/OnExecuteICalComplete.md](list/shiori-event/other-communication/OnExecuteICalComplete.md)
+- [list/shiori-event/other-communication/OnExecuteICalFailure.md](list/shiori-event/other-communication/OnExecuteICalFailure.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPInfo.md](list/shiori-event/other-communication/OnExecuteHTTPInfo.md)
+
+- 目次: list/shiori-event/other-communication/index.md
+
+---
+
 ## OnExecuteRSSComplete
 
 <!-- source: list/shiori-event/other-communication/OnExecuteRSSComplete.md -->
@@ -7149,6 +7299,44 @@ Reference0がカレンダー全体の情報、Reference1以降が予定1件ず�
 ### 関連項目
 
 - [list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md](list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md)
+
+- 目次: list/shiori-event/other-communication/index.md
+
+---
+
+## OnExecuteRSS_Info
+
+<!-- source: list/shiori-event/other-communication/OnExecuteRSS_Info.md -->
+**カテゴリ:** その他通信イベント
+
+**分類:** SHIORI Event
+
+**対応:** SSP 2.9.47
+
+### 書式
+
+`OnExecuteRSS_Info`
+
+### 引数・Reference
+
+- **Reference0～**: [OnExecuteHTTPInfoと同じ](OnExecuteHTTPInfo.md)
+
+### 説明
+
+`--info`オプションを付けた`rss-get`・`rss-post`の取得ごとに、結果の成否にかかわらず1回発生する。[OnExecuteRSS_SSLInfo](OnExecuteRSS_SSLInfo.md)が発生するときはその直後、RSSの解析と[OnExecuteRSSComplete](OnExecuteRSSComplete.md)または[OnExecuteRSSFailure](OnExecuteRSSFailure.md)の前に通知される。
+
+--async・--syncでOnから始まるIDを指定した場合でも、イベント名は置き換わらず常に本イベントで通知される。
+
+### 使用例
+
+原稿に記述例はありません。
+
+### 関連項目
+
+- [list/shiori-event/other-communication/OnExecuteRSS_SSLInfo.md](list/shiori-event/other-communication/OnExecuteRSS_SSLInfo.md)
+- [list/shiori-event/other-communication/OnExecuteRSSComplete.md](list/shiori-event/other-communication/OnExecuteRSSComplete.md)
+- [list/shiori-event/other-communication/OnExecuteRSSFailure.md](list/shiori-event/other-communication/OnExecuteRSSFailure.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPInfo.md](list/shiori-event/other-communication/OnExecuteHTTPInfo.md)
 
 - 目次: list/shiori-event/other-communication/index.md
 
@@ -7530,7 +7718,7 @@ WebSocket接続が最終的に切断されたときに発生。自動再接続�
 
 ### 説明
 
-wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時のみ発火し、Upgradeの成否にかかわらず発火する。イベント名は常に固定で--asyncオプションによる変更は不可。
+wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時のみ発火し、Upgradeの成否にかかわらず発火する。イベント名は常に固定で--asyncオプションによる変更は不可。\[2.9.47\] より、Upgradeが成功したときにも発火する(それ以前は、成功すると発火しなかった)。
 
 ### 使用例
 
@@ -7539,6 +7727,43 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 ### 関連項目
 
 - [list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md](list/shiori-event/other-communication/OnExecuteHTTPSSLInfo.md)
+
+- 目次: list/shiori-event/other-communication/index.md
+
+---
+
+## OnExecuteWebSocket_Info
+
+<!-- source: list/shiori-event/other-communication/OnExecuteWebSocket_Info.md -->
+**カテゴリ:** その他通信イベント
+
+**分類:** SHIORI Event
+
+**対応:** SSP 2.9.47
+
+### 書式
+
+`OnExecuteWebSocket_Info`
+
+### 引数・Reference
+
+- **Reference0**: Sakura Scriptの--asyncオプションで指定されたイベント識別子。
+- **Reference1～**: [OnExecuteHTTPInfoのReference1以降と同じ](OnExecuteHTTPInfo.md)。ただし、メッセージ単位の通信になるため`size_download`、`speed_download`、`content_type`、`content_encoding`は含まれない。`time_total`はUpgradeの応答を受け取るまでの時間で、成功したときの`response_code`は通常`101`である。
+
+### 説明
+
+`--info`オプションを付けた`websocket`の初回接続(Upgrade)ごとに、成否にかかわらず1回発生する。自動再接続では発生しない。[OnExecuteWebSocket_SSLInfo](OnExecuteWebSocket_SSLInfo.md)が発生するときはその直後、[OnExecuteWebSocketOpen](OnExecuteWebSocketOpen.md)または[OnExecuteWebSocketFailure](OnExecuteWebSocketFailure.md)の前に通知される。イベント名は常に固定で、--asyncオプションによる変更はできない。
+
+### 使用例
+
+原稿に記述例はありません。
+
+### 関連項目
+
+- [list/shiori-event/other-communication/OnExecuteWebSocket_SSLInfo.md](list/shiori-event/other-communication/OnExecuteWebSocket_SSLInfo.md)
+- [list/shiori-event/other-communication/OnExecuteWebSocketOpen.md](list/shiori-event/other-communication/OnExecuteWebSocketOpen.md)
+- [list/shiori-event/other-communication/OnExecuteWebSocketFailure.md](list/shiori-event/other-communication/OnExecuteWebSocketFailure.md)
+- [list/shiori-event/other-communication/OnExecuteHTTPInfo.md](list/shiori-event/other-communication/OnExecuteHTTPInfo.md)
 
 - 目次: list/shiori-event/other-communication/index.md
 
@@ -7561,7 +7786,7 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 
 - **Reference0**: --eventで指定した文字列そのもの
 - **Reference1**: 送信元アドレス \[`\1`\] 全送信回数 \[`\1`\] 成功回数 \[`\1`\] 失敗回数 \[`\1`\]はバイト値1
-- **Reference2**: 「OK」またはエラー情報 \[`\1`\] 返答元アドレス \[`\1`\] RTT(往復にかかった時間ms) \[`\1`\]はバイト値1<br /> Reference2以降、送信済みのPingの1回ごとの情報が記録される。Progressの場合は不完全。<br /> エラー情報は[ICMP_ECHO_REPLY Structure の Statusヘッダ](http://msdn.microsoft.com/en-us/library/aa366053%28v=vs.85%29.aspx)を参照。
+- **Reference2**: 「OK」またはエラー情報 \[`\1`\] 返答元アドレス \[`\1`\] RTT(往復にかかった時間ms) \[`\1`\]はバイト値1<br /> Reference2以降、送信済みのPingの1回ごとの情報が記録される。Progressの場合は不完全。<br /> エラー情報は[ICMP_ECHO_REPLY Structure の Statusヘッダ](https://learn.microsoft.com/ja-jp/windows/win32/api/ipexport/ns-ipexport-icmp_echo_reply)を参照。
 
 ### 説明
 
@@ -7594,7 +7819,7 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 
 - **Reference0**: --eventで指定した文字列そのもの
 - **Reference1**: 送信元アドレス \[`\1`\] 全送信回数 \[`\1`\] 成功回数 \[`\1`\] 失敗回数 \[`\1`\]はバイト値1
-- **Reference2**: 「OK」またはエラー情報 \[`\1`\] 返答元アドレス \[`\1`\] RTT(往復にかかった時間ms) \[`\1`\]はバイト値1<br /> Reference2以降、送信済みのPingの1回ごとの情報が記録される。Progressの場合は不完全。<br /> エラー情報は[ICMP_ECHO_REPLY Structure の Statusヘッダ](http://msdn.microsoft.com/en-us/library/aa366053%28v=vs.85%29.aspx)を参照。
+- **Reference2**: 「OK」またはエラー情報 \[`\1`\] 返答元アドレス \[`\1`\] RTT(往復にかかった時間ms) \[`\1`\]はバイト値1<br /> Reference2以降、送信済みのPingの1回ごとの情報が記録される。Progressの場合は不完全。<br /> エラー情報は[ICMP_ECHO_REPLY Structure の Statusヘッダ](https://learn.microsoft.com/ja-jp/windows/win32/api/ipexport/ns-ipexport-icmp_echo_reply)を参照。
 
 ### 説明
 
@@ -7628,7 +7853,8 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 - **Reference0**: --eventで指定した文字列そのもの
 - **Reference1**: --hostで指定した文字列そのもの
 - **Reference2**: 正引きでlookup、逆引きでreverse
-- **Reference3**: 実行結果。正引きでIP、逆引きでホスト名。
+- **Reference3**: 実行結果。正引きでIP、逆引きでホスト名。--typeなどを指定してDNSに直接問い合わせたとき(\[2.9.48\])は、指定した型の最初のレコードの内容(例: MXなら`10 mx.example.com`)。
+- **Reference4以降**: \[2.9.48\]: --typeなどを指定してDNSに直接問い合わせたときだけ。見つかったレコード1つにつき1つで、名前・TTL(秒)・型・内容・セクションをバイト値1(`\1`)で区切ったもの。セクションは`answer`・`authority`・`additional`のどれか。指定した型のほかに、CNAMEなど関連するレコードも入ることがある。内容を文字列にできない関連レコードは入らない。
 
 ### 説明
 
@@ -7662,6 +7888,7 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 - **Reference0**: --eventで指定した文字列そのもの
 - **Reference1**: --hostで指定した文字列そのもの
 - **Reference2**: 正引きでlookup、逆引きでreverse
+- **Reference3**: \[2.9.48\]: --typeなどを指定してDNSに直接問い合わせたときだけ。失敗の理由で、次のどれか。 - `nxdomain`: その名前がない - `nodata`: 名前はあるが、その型のレコードがない - `servfail`: サーバーが失敗を返した - `refused`: サーバーが問い合わせを拒否した - `timeout`: サーバーが応答しない - `empty`: 成功したが結果が空だった(Windows 10でHTTPSを調べたときなど) - `invalid`: 名前が正しくない、またはIPに対してPTR以外の型を指定した - `unsupported`: 調べられない型を指定した - `unreadable`: 指定した型のレコードの内容を文字列にできなかった - `badserver`: --serverのサーバーがIPv4のアドレスにならない - `failed`: その他の失敗
 
 ### 説明
 
@@ -8020,10 +8247,10 @@ wss://接続時にSSL/TLS接続が確立したときに発生。初回接続時�
 
 - **Reference0**: onlineまたはoffline。
 - **Reference1**: 現在居るマシンに割り当てられているIPアドレスのバイト値1区切りリスト。
-- **Reference2**: 接続の種類。 \[SSP 2.4.22\]<br /> cellular : 携帯回線もしくは通常のPPP(PPPoE等除く)<br /> ethernet : Ethernet (有線LAN)<br /> none : 接続なし<br /> wifi : 無線LAN<br /> wimax : WiMAX<br /> other : その他不明<br /> unknown : 検出に失敗
-- **Reference3**: 接続回線のダウンロード側の最大通信速度を示す数値。単位はMBps。 \[SSP 2.4.22\]
-- **Reference4**: 接続回線のダウンロード側の推定有効通信速度を示す数値。単位はMBps。 \[SSP 2.5.26\]<br /> 通信統計が取得できない環境や、統計値が不正確な状態ではReference3と同じ値となる。
-- **Reference5**: 接続回線が従量課金回線かどうかを通知する。 \[SSP 2.6.15\]<br /> unknown : 未設定/不明<br /> unrestricted : 完全使い放題<br /> fixed : データ量の上限がある定額制<br /> variable : 従量課金<br /> Windwos 10/11で「従量制課金接続」を設定するとfixedになる。
+- **Reference2**: 接続の種類。 \[SSP 2.4.22\]<br /> bluetooth : Bluetooth<br /> cellular : 携帯回線もしくは通常のPPP(PPPoE等除く)<br /> ethernet : Ethernet (有線LAN)<br /> none : 接続なし<br /> wifi : 無線LAN<br /> wimax : WiMAX<br /> other : その他不明<br /> unknown : 検出に失敗
+- **Reference3**: 接続回線のダウンロード側の最大通信速度を示す数値。単位はMbps。 \[SSP 2.4.22\]
+- **Reference4**: 接続回線のダウンロード側の推定有効通信速度を示す数値。単位はMbps。 \[SSP 2.5.26\]<br /> 通信統計が取得できない環境や、統計値が不正確な状態ではReference3と同じ値となる。
+- **Reference5**: 接続回線が従量課金回線かどうかを通知する。 \[SSP 2.6.15\]<br /> unknown : 未設定/不明<br /> unrestricted : 完全使い放題<br /> fixed : データ量の上限がある定額制<br /> variable : 従量課金<br /> Windows 10/11で「従量制課金接続」を設定するとfixedになる。
 
 ### 説明
 

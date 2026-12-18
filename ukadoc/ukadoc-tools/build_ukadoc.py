@@ -893,6 +893,19 @@ def item_link_html(it, item_by_path, cat_pages, depth=1):
         title_html = f"<code>{title_html}</code>"
     return f'<a href="{prefix}item/{urllib.parse.quote(it["slug"])}.html">{title_html}</a>'
 
+def first_sentence(it):
+    for line in it.get("desc_lines", []):
+        t = line.strip()
+        if not t or t.startswith("#") or t.startswith("|") or t.startswith("```"):
+            continue
+        t = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", t)
+        t = t.replace("**", "").replace("`", "").strip()
+        if not t:
+            continue
+        m = re.match(r"^.*?[。．]", t)
+        return m.group(0) if m else t
+    return ""
+
 def build_item_page(it, item_by_path, cat_pages, prevnext):
     group_label = GROUP_LABEL[it["group"]]
     cat = cat_pages.get(it["cat_index"], {"title": group_label})
@@ -1044,6 +1057,9 @@ def build_category_page(cat_path, cat, item_by_path, cat_pages, by_group):
             lis += f'<li data-search="{search_attr(it)}">{item_link_html(it, item_by_path, cat_pages, depth=1)}'
             if it.get("support"):
                 lis += f' <span class="count">対応: {html.escape(it["support"])}</span>'
+            desc = first_sentence(it)
+            if desc:
+                lis += f'<br><span class="count">{html.escape(desc)}</span>'
             lis += "</li>"
         parts.append('<ul class="item-list">' + lis + "</ul>")
     body = "\n".join(parts)
@@ -1104,7 +1120,11 @@ def build_all_items(item_by_path, cat_pages, by_group):
         parts.append(f'<h2 data-bucket="{html.escape(b)}" id="bucket-{html.escape(b)}">{html.escape(b)} <span class="count">({len(lst)})</span></h2>')
         lis = ""
         for it in lst:
-            lis += f'<li data-bucket="{html.escape(b)}" data-search="{search_attr(it)}">{item_link_html(it, item_by_path, cat_pages, depth=0)} <span class="count">{html.escape(GROUP_LABEL[it["group"]])}</span></li>'
+            lis += f'<li data-bucket="{html.escape(b)}" data-search="{search_attr(it)}">{item_link_html(it, item_by_path, cat_pages, depth=0)} <span class="count">{html.escape(GROUP_LABEL[it["group"]])}</span>'
+            desc = first_sentence(it)
+            if desc:
+                lis += f'<br><span class="count">{html.escape(desc)}</span>'
+            lis += "</li>"
         parts.append('<ul class="item-list">' + lis + "</ul>")
     body = "\n".join(parts)
     body = fix_tokens(body, 0, item_by_path, cat_pages)

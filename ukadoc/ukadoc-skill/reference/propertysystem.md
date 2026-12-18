@@ -2,7 +2,7 @@
 
 出典: UKADOC project「UKADOC」 https://ukatech.shillest.net/ukadoc-spec/ (各ページの Markdown 原稿)。ライセンスは CC BY 4.0 https://creativecommons.org/licenses/by/4.0/deed.ja です。原著作者は UKADOC project です。
 
-原稿範囲: `list/propertysystem/`（201 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
+原稿範囲: `list/propertysystem/`（200 項目）。項目は原稿の目次順です。各項目の末尾に原稿パスを示すコメントがあります。
 
 ## プロパティシステム
 
@@ -837,37 +837,6 @@ OSのテーマモード。dark（ダークテーマ）またはlight（ライト
 ### 説明
 
 システムのDo Not Disturb（邪魔しない）モードの状態。quiet（有効）またはnormal（無効）。
-
-### 使用例
-
-原稿に記述例はありません。
-
-### 関連項目
-
-- 目次: list/propertysystem/property-system/index.md
-
----
-
-## baseware.version
-
-<!-- source: list/propertysystem/property-system/baseware.version.md -->
-**カテゴリ:** プロパティシステム
-
-**分類:** プロパティシステム
-
-**対応:** SSP / CROW
-
-### 書式
-
-`baseware.version`
-
-### 引数・Reference
-
-原稿に独立した引数・Referenceの一覧はありません。「説明」にそのまま記載されています。
-
-### 説明
-
-ベースウェアのバージョン情報。
 
 ### 使用例
 
